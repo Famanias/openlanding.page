@@ -14,6 +14,7 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[]; includeDownload?: boolean }
 > = {
+  sonde: { name: "Sonde", dependencies: ["lenis"], includeDownload: true },
   "dither-city": { name: "DITHER//CITY", dependencies: ["lucide-react", "motion"], includeDownload: true },
   asagiri: { name: "Asagiri", dependencies: ["lucide-react", "motion"], includeDownload: true },
   kirigami: { name: "KIRIGAMI", dependencies: ["lucide-react", "motion"], includeDownload: true },
