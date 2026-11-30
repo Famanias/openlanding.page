@@ -14,13 +14,25 @@
       {
         "name": "Color / Palette 1",
         "cssVar": "--color-palette-1",
-        "value": "#0B0B0B",
+        "value": "#05070A",
         "isCustomExpression": false
       },
       {
         "name": "Color / Palette 2",
         "cssVar": "--color-palette-2",
-        "value": "#F4F0E8",
+        "value": "#F8FAFC",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 3",
+        "cssVar": "--color-palette-3",
+        "value": "#090D14",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 4",
+        "cssVar": "--color-palette-4",
+        "value": "#2563EB",
         "isCustomExpression": false
       }
     ],
