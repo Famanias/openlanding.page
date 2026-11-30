@@ -1,0 +1,517 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-serif), "Source Serif 4", Georgia, serif;
+  --font-sans: var(--font-sans), "Inter Tight", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "Geist Mono", ui-monospace, monospace;
+
+  --color-limestone: #F5F3EE;
+  --color-gravel: #E6E4DC;
+  --color-basalt: #131714;
+  --color-loam: #1E2420;
+  --color-lichen: #626961;
+  --color-terracotta: #B8532A;
+  --color-moss: #2B6E4F;
+  --color-frost: #3B6E8C;
+}
+
+:root {
+  --bg-limestone: #F5F3EE;
+  --bg-gravel: #E6E4DC;
+  --bg-basalt: #131714;
+  --bg-loam: #1E2420;
+  --ink-basalt: #131714;
+  --ink-limestone: #F5F3EE;
+  --muted-lichen: #626961;
+  --accent-terracotta: #B8532A;
+  --accent-moss: #2B6E4F;
+  --accent-frost: #3B6E8C;
+  --rule-hairline-light: rgba(19, 23, 20, 0.14);
+  --rule-hairline-dark: rgba(245, 243, 238, 0.14);
+
+  /* Settled / Monumental Motion Tokens */
+  --ease-plane: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-settle: cubic-bezier(0.25, 1, 0.35, 1);
+  --ease-wipe: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: linear(0, 0.42 10%, 0.88 24%, 1.03 36%, 1.00 56%, 1);
+
+  --dur-instant: 90ms;
+  --dur-fast: 190ms;
+  --dur-base: 460ms;
+  --dur-slow: 880ms;
+  --dur-hero: 1250ms;
+  --stagger: 65ms;
+
+  /* Scroll-driven rAF vars (zero setState per pixel) */
+  --scroll-p: 0;
+  --hero-p: 0;
+  --scroll-vel: 0;
+}
+
+/* Accessible focus outlines in terracotta */
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 3px;
+}
+
+/* Tabular figures everywhere data appears */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grade Progress Rail along top viewport edge */
+.grade-progress-rail {
+  transform: scaleX(var(--scroll-p, 0));
+  transform-origin: left center;
+  background: linear-gradient(90deg, #B8532A 0%, #B8532A 48%, #2B6E4F 100%);
+  will-change: transform;
+}
+
+/* Reactive Header States */
+.site-header {
+  background-color: rgba(19, 23, 20, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(245, 243, 238, 0.14);
+  transition:
+    transform var(--dur-base) var(--ease-plane),
+    background-color var(--dur-base) var(--ease-settle),
+    border-color var(--dur-base) var(--ease-settle),
+    padding var(--dur-base) var(--ease-settle);
+}
+
+.site-header[data-state="hidden"] {
+  transform: translate3d(0, -104%, 0);
+}
+
+.site-header[data-state="scrolled"] {
+  background-color: rgba(19, 23, 20, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(245, 243, 238, 0.14);
+}
+
+.site-header[data-state="top"] {
+  background-color: rgba(19, 23, 20, 0.56);
+  backdrop-filter: blur(8px);
+  border-bottom-color: rgba(245, 243, 238, 0.12);
+}
+
+/* Hero scroll-linked exit handoff */
+.hero-stage {
+  transform: scale(calc(1 - var(--hero-p, 0) * 0.035));
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.hero-bg-media {
+  transform: translate3d(0, calc(var(--hero-p, 0) * -6%), 0);
+  will-change: transform;
+}
+
+.hero-exit-veil {
+  opacity: calc(var(--hero-p, 0) * 0.48);
+  will-change: opacity;
+}
+
+/* Choreographed Hero Load Sequence (0ms - 1250ms, CLS = 0) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes heroShutterUnclip {
+    0% {
+      clip-path: inset(0 0 6% 0);
+      transform: scale(1.07);
+    }
+    100% {
+      clip-path: inset(0 0 0% 0);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes headerDrop {
+    0% {
+      transform: translate3d(0, -14px, 0);
+      opacity: 0;
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes heroLineRise {
+    0% {
+      transform: translate3d(0, 112%, 0);
+      letter-spacing: -0.012em;
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+      letter-spacing: -0.028em;
+    }
+  }
+
+  @keyframes heroDockRise {
+    0% {
+      transform: translate3d(0, 18px, 0);
+      opacity: 0;
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes heroCtaWipe {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    100% {
+      clip-path: inset(0 0% 0 0);
+    }
+  }
+
+  @keyframes logoLaserDraw {
+    0% {
+      stroke-dashoffset: 40;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .hero-shutter {
+    animation: heroShutterUnclip var(--dur-hero) var(--ease-plane) both;
+  }
+
+  .hero-header-enter {
+    animation: headerDrop var(--dur-base) var(--ease-plane) 150ms backwards;
+  }
+
+  .hero-nav-item {
+    animation: headerDrop var(--dur-base) var(--ease-plane) calc(165ms + var(--i, 0) * 55ms) backwards;
+  }
+
+  .logo-laser-stroke {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: logoLaserDraw 680ms var(--ease-plane) 210ms forwards;
+  }
+
+  .hero-mask-line {
+    display: block;
+    animation: heroLineRise 820ms var(--ease-plane) calc(260ms + var(--line, 0) * 85ms) backwards;
+  }
+
+  .hero-dock-enter {
+    animation: heroDockRise 640ms var(--ease-settle) 580ms backwards;
+  }
+
+  .hero-cta-wipe {
+    animation: heroCtaWipe 560ms var(--ease-wipe) 620ms backwards;
+  }
+
+  /* Five Distinct Scroll Reveal Vocabularies */
+  [data-reveal="mask-rise"] .reveal-line {
+    display: block;
+    transform: translate3d(0, 108%, 0);
+    transition: transform var(--dur-slow) var(--ease-plane) calc(var(--i, 0) * var(--stagger));
+  }
+
+  [data-reveal="mask-rise"][data-in="true"] .reveal-line {
+    transform: translate3d(0, 0, 0);
+  }
+
+  [data-reveal="photo-wipe"] {
+    clip-path: inset(0 0 18% 0);
+    transition: clip-path var(--dur-slow) var(--ease-wipe);
+  }
+
+  [data-reveal="photo-wipe"] img {
+    transform: scale(1.07);
+    transition: transform var(--dur-slow) var(--ease-plane);
+  }
+
+  [data-reveal="photo-wipe"][data-in="true"] {
+    clip-path: inset(0 0 0% 0);
+  }
+
+  [data-reveal="photo-wipe"][data-in="true"] img {
+    transform: scale(1);
+  }
+
+  [data-reveal="photo-wipe-x"] {
+    clip-path: inset(0 18% 0 0);
+    transition: clip-path var(--dur-slow) var(--ease-wipe);
+  }
+
+  [data-reveal="photo-wipe-x"] img {
+    transform: scale(1.07);
+    transition: transform var(--dur-slow) var(--ease-plane);
+  }
+
+  [data-reveal="photo-wipe-x"][data-in="true"] {
+    clip-path: inset(0 0% 0 0);
+  }
+
+  [data-reveal="photo-wipe-x"][data-in="true"] img {
+    transform: scale(1);
+  }
+
+  [data-reveal="rule-draw"] {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 760ms var(--ease-plane);
+  }
+
+  [data-reveal="rule-draw"][data-in="true"] {
+    transform: scaleX(1);
+  }
+
+  [data-reveal="cascade-snap"] {
+    transform: translate3d(0, 30px, 0) scale(0.97);
+    opacity: 0;
+    transition:
+      transform 640ms var(--ease-settle) calc(var(--i, 0) * var(--stagger)),
+      opacity 520ms var(--ease-settle) calc(var(--i, 0) * var(--stagger));
+  }
+
+  [data-reveal="cascade-snap"][data-in="true"] {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Primary CTA Magnetic Pull + Directional Fill Wipe + Dual-Label Roll */
+.btn-terracotta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    border-color var(--dur-fast) var(--ease-settle),
+    color var(--dur-fast) var(--ease-settle);
+}
+
+.btn-terracotta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #9A411E;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 340ms var(--ease-plane);
+}
+
+.btn-terracotta:hover::before,
+.btn-terracotta:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn-terracotta:active {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(0.97);
+}
+
+.btn-roll-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 1.25em;
+  line-height: 1.25em;
+}
+
+.btn-roll-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: transform 320ms var(--ease-plane);
+}
+
+.btn-terracotta:hover .btn-roll-label,
+.btn-terracotta:focus-visible .btn-roll-label {
+  transform: translate3d(0, -100%, 0);
+}
+
+/* Text Link Underline L->R Enter, Exit Right */
+.link-datum {
+  position: relative;
+}
+
+.link-datum::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms var(--ease-plane);
+}
+
+.link-datum:hover::after,
+.link-datum:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Section 3 Service Card Physics: Pointer Spotlight + Lift + Photo Zoom + Sibling Dim */
+.scope-card {
+  position: relative;
+  transition:
+    transform 340ms var(--ease-settle),
+    opacity 320ms var(--ease-settle),
+    border-color 280ms var(--ease-settle);
+}
+
+.scope-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 35%),
+    rgba(184, 83, 42, 0.16),
+    transparent 68%
+  );
+  transition: opacity 280ms var(--ease-settle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scope-card:hover {
+    transform: translate3d(0, -6px, 0);
+    border-color: rgba(184, 83, 42, 0.55);
+  }
+
+  .scope-card:hover::after {
+    opacity: 1;
+  }
+
+  .scope-card:hover .scope-card-img {
+    transform: scale(1.05);
+  }
+
+  .scope-grid:has(.scope-card:hover) .scope-card:not(:hover) {
+    opacity: 0.62;
+  }
+}
+
+.scope-card-img {
+  transition: transform 560ms var(--ease-plane);
+}
+
+/* Grid-template-rows Spec Accordion (zero height animation) */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 380ms var(--ease-plane);
+}
+
+.accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Slide-over Drawer Panel (Right Clip + Translate) */
+.drawer-panel {
+  transform: translate3d(100%, 0, 0);
+  clip-path: inset(0 0 0 12%);
+  transition:
+    transform 460ms var(--ease-wipe),
+    clip-path 460ms var(--ease-wipe);
+}
+
+.drawer-panel[data-open="true"] {
+  transform: translate3d(0, 0, 0);
+  clip-path: inset(0 0 0 0%);
+}
+
+/* Full-screen Mobile Menu Circle Clip-Path */
+.mobile-menu-panel {
+  clip-path: circle(0% at calc(100% - 28px) 28px);
+  pointer-events: none;
+  transition: clip-path 520ms var(--ease-wipe);
+}
+
+.mobile-menu-panel[data-open="true"] {
+  clip-path: circle(150% at calc(100% - 28px) 28px);
+  pointer-events: auto;
+}
+
+/* Global [X] Grade Laser Overlay */
+.grade-laser-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleX(0.96);
+  transition:
+    opacity 240ms var(--ease-plane),
+    transform 320ms var(--ease-plane);
+}
+
+[data-grade-laser="true"] .grade-laser-overlay {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Pinned Masonry Stage Cross-Clip */
+.macro-stage-frame {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transition:
+    clip-path 620ms var(--ease-wipe),
+    opacity 420ms var(--ease-settle);
+}
+
+.macro-stage-frame[data-active="true"] {
+  clip-path: inset(0 0 0% 0);
+  opacity: 1;
+}
+
+/* Disable magnetic pull on touch devices */
+@media (hover: none) {
+  .btn-terracotta {
+    transform: none !important;
+  }
+  .btn-terracotta:active {
+    transform: scale(0.97) !important;
+  }
+}
+
+/* Range slider architectural styling */
+input[type="range"].grade-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(19, 23, 20, 0.22);
+  border-radius: 0;
+}
+
+input[type="range"].grade-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #B8532A;
+  border: 2px solid #F5F3EE;
+  box-shadow: 0 0 0 1px #131714;
+  cursor: pointer;
+  transition: transform 150ms var(--ease-spring);
+}
+
+input[type="range"].grade-slider::-webkit-slider-thumb:active {
+  transform: scale(1.15);
+}
+
+input[type="range"].grade-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: #B8532A;
+  border: 2px solid #F5F3EE;
+  box-shadow: 0 0 0 1px #131714;
+  cursor: pointer;
+}

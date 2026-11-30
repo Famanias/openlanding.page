@@ -52,6 +52,8 @@ const KNOWN_GOOGLE_FONTS: Record<
   "Merriweather": { importName: "Merriweather", variable: "--font-merriweather", weight: ["400", "700"] },
   "Crimson Pro": { importName: "Crimson_Pro", variable: "--font-crimson-pro" },
   "Italiana": { importName: "Italiana", variable: "--font-italiana", weight: "400" },
+  "Source Serif 4": { importName: "Source_Serif_4", variable: "--font-source-serif-4", weight: ["400", "600", "700"], style: ["normal", "italic"] },
+  "Inter Tight": { importName: "Inter_Tight", variable: "--font-inter-tight", weight: ["400", "500", "600", "700"] },
 };
 
 export interface ParsedMeta {
