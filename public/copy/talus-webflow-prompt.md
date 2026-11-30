@@ -23,8 +23,10 @@ Create or select a Variable Collection named **`talus Tokens`**, then create the
 ### Color Variables (`create_color_variable`)
 | Variable Name | CSS Token | Value | Mode |
 |---|---|---|---|
-| `Color / Palette 1` | `--color-palette-1` | `#0B0B0B` | `static_value` |
-| `Color / Palette 2` | `--color-palette-2` | `#F4F0E8` | `static_value` |
+| `Color / Palette 1` | `--color-palette-1` | `#05070A` | `static_value` |
+| `Color / Palette 2` | `--color-palette-2` | `#F8FAFC` | `static_value` |
+| `Color / Palette 3` | `--color-palette-3` | `#090D14` | `static_value` |
+| `Color / Palette 4` | `--color-palette-4` | `#2563EB` | `static_value` |
 
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |

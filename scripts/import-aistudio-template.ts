@@ -272,6 +272,12 @@ export function extractMetadata(sourceDir: string, fallbackTitle: string): Parse
     if (nextLayoutPath) {
       const layoutSrc = fs.readFileSync(nextLayoutPath, "utf-8");
 
+      const layoutTitleMatch = layoutSrc.match(/export\s+const\s+metadata[\s\S]*?title:\s*['"]([^'"]+)['"]/);
+      if (layoutTitleMatch && layoutTitleMatch[1].trim().length > title.length) {
+        title = layoutTitleMatch[1].trim();
+        brandName = title.split(/[—–:-]/)[0].trim();
+      }
+
       const nextFontImport = layoutSrc.match(/import\s*\{([^}]+)\}\s*from\s*['"]next\/font\/google['"]/);
       if (nextFontImport) {
         const importedNames = nextFontImport[1]
@@ -935,12 +941,20 @@ export function importTemplate() {
   }
   fs.writeFileSync(path.join(destTemplateDir, `${pascalSlug}App.tsx`), appContent, "utf-8");
 
-  // 5. Copy all subdirectories and helper files in src/ or root-level Next.js directories
+  // 5. Copy all subdirectories and helper files in src/ and root-level Next.js directories
+  const isRootNextApp =
+    fs.existsSync(path.join(sourceDir, "app", "page.tsx")) ||
+    fs.existsSync(path.join(sourceDir, "app", "page.jsx"));
   const srcDir = path.join(sourceDir, "src");
   if (fs.existsSync(srcDir)) {
     const srcEntries = fs.readdirSync(srcDir, { withFileTypes: true });
     for (const entry of srcEntries) {
-      if (entry.isDirectory() && entry.name !== "node_modules" && entry.name !== "app") {
+      if (
+        entry.isDirectory() &&
+        entry.name !== "node_modules" &&
+        entry.name !== "app" &&
+        !(isRootNextApp && entry.name === "assets")
+      ) {
         const srcSub = path.join(srcDir, entry.name);
         const destSub = path.join(destTemplateDir, entry.name);
         copyDirectoryRecursive(srcSub, destSub, slug, destTemplateDir);
@@ -960,13 +974,13 @@ export function importTemplate() {
         fs.writeFileSync(path.join(destTemplateDir, entry.name), content, "utf-8");
       }
     }
-  } else {
-    const rootSourceDirs = ["components", "hooks", "lib", "data", "utils", "motion", "types", "styles"];
-    for (const dirName of rootSourceDirs) {
-      const srcSub = path.join(sourceDir, dirName);
-      if (fs.existsSync(srcSub) && fs.statSync(srcSub).isDirectory()) {
-        copyDirectoryRecursive(srcSub, path.join(destTemplateDir, dirName), slug, destTemplateDir);
-      }
+  }
+
+  const rootSourceDirs = ["components", "hooks", "lib", "data", "utils", "motion", "types", "styles"];
+  for (const dirName of rootSourceDirs) {
+    const srcSub = path.join(sourceDir, dirName);
+    if (fs.existsSync(srcSub) && fs.statSync(srcSub).isDirectory()) {
+      copyDirectoryRecursive(srcSub, path.join(destTemplateDir, dirName), slug, destTemplateDir);
     }
   }
 
