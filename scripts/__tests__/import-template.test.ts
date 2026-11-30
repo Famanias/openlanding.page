@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { enableTemplateDownload, updateGalleryRegistrations, type ParsedMeta } from "../import-aistudio-template";
+import { enableTemplateDownload, extractMetadata, updateGalleryRegistrations, type ParsedMeta } from "../import-aistudio-template";
 
 describe("import-template gallery registration", () => {
   const sampleMeta: ParsedMeta = {
@@ -128,6 +128,43 @@ describe("import-template gallery registration", () => {
       const updated = fs.readFileSync(file, "utf8");
       expect(updated).toContain('slug: "alpha",\n    hasDownload: false,');
       expect(updated).toContain('slug: "beta",\n    hasDownload: true,');
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("extracts fonts, classes, and palette from Next.js App Router templates", () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "import-test-next-"));
+    try {
+      fs.mkdirSync(path.join(tempDir, "app"), { recursive: true });
+      fs.writeFileSync(
+        path.join(tempDir, "metadata.json"),
+        JSON.stringify({ name: "talus — Foundry", description: "Local inference." })
+      );
+      fs.writeFileSync(
+        path.join(tempDir, "app", "layout.tsx"),
+        `import { Manrope, Instrument_Serif, IBM_Plex_Mono } from 'next/font/google';
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={\`\${manrope.variable} dark scroll-smooth\`}>
+      <body suppressHydrationWarning className="bg-[#05070A] text-[#F8FAFC] font-sans">
+        {children}
+      </body>
+    </html>
+  );
+}`
+      );
+      fs.writeFileSync(
+        path.join(tempDir, "app", "globals.css"),
+        `@import "tailwindcss";\nhtml { background-color: #05070a; color: #f8fafc; }\n.card { background: #090d14; }\n`
+      );
+
+      const meta = extractMetadata(tempDir, "fallback");
+      expect(meta.brandName).toBe("talus");
+      expect(meta.fonts.map((f) => f.name)).toEqual(["Manrope", "Instrument Serif", "IBM Plex Mono"]);
+      expect(meta.htmlClasses).toBe("dark scroll-smooth");
+      expect(meta.bodyClasses).toBe("bg-[#05070A] text-[#F8FAFC] font-sans");
+      expect(meta.palette).toEqual(["#05070A", "#F8FAFC", "#090D14"]);
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
