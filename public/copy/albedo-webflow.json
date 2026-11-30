@@ -1,0 +1,100 @@
+{
+  "slug": "albedo",
+  "title": "albedo",
+  "industry": "Digital Experience & Technology",
+  "description": "Generate physically accurate 3D training environments for autonomous vehicles, robotic manipulation, and industrial digital twins at 120 Hz.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/albedo",
+  "downloadUrl": "https://www.openlanding.page/downloads/albedo.html",
+  "manifestUrl": "https://www.openlanding.page/copy/albedo-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/albedo-webflow-prompt.md",
+  "variables": {
+    "collectionName": "albedo Tokens",
+    "colors": [
+      {
+        "name": "Color / Palette 1",
+        "cssVar": "--color-palette-1",
+        "value": "#F4F6F9",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 2",
+        "cssVar": "--color-palette-2",
+        "value": "#17191C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 3",
+        "cssVar": "--color-palette-3",
+        "value": "#DCE8FD",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "Manrope",
+        "fallback": "ui-sans-serif, system-ui, sans-serif",
+        "googleFont": "Manrope"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "ui-monospace, SFMono-Regular, monospace",
+        "googleFont": "IBM Plex Mono"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "albedo.webp",
+      "publicPath": "https://www.openlanding.page/gallery/albedo.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/albedo/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Main Landing Page",
+      "summary": "Generate physically accurate 3D training environments for autonomous vehicles, robotic manipulation, and industrial digital twins at 120 Hz.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Uses custom motion or 3D runtime dependencies alongside native Webflow layout elements."
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "albedo-styles-1",
+      "location": "head",
+      "title": "albedo Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 381,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme inline {\r\n  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    background-color: #F4F6F9;\r\n    color: #17191C;\r\n  }\r\n\r\n  button:not(:disabled),\r\n  [role=\"button\"]:not([aria-disabled=\"true\"]),\r\n  a[href] {\r\n    cursor: pointer;\r\n  }\r\n}"
+    },
+    {
+      "id": "albedo-runtime-1",
+      "location": "footer",
+      "title": "albedo Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 270,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// albedo — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}
