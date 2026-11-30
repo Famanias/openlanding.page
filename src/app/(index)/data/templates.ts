@@ -3541,7 +3541,7 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/talus/preview-1600.webp",
     promptMarkdown: TALUS_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
@@ -3557,7 +3557,7 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/corbel/preview-1600.webp",
     promptMarkdown: CORBEL_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
@@ -3573,7 +3573,7 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/albedo/preview-1600.webp",
     promptMarkdown: ALBEDO_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
@@ -3589,7 +3589,7 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/coursegrade/preview-1600.webp",
     promptMarkdown: COURSEGRADE_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 );
 
