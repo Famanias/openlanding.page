@@ -14,6 +14,7 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[]; includeDownload?: boolean }
 > = {
+  albedo: { name: "albedo", dependencies: ["lucide-react", "motion"] },
   corbel: { name: "corbel", dependencies: ["lucide-react", "motion"] },
   talus: { name: "talus", dependencies: ["lucide-react", "motion"] },
   sonde: { name: "Sonde", dependencies: ["lenis"], includeDownload: true },
