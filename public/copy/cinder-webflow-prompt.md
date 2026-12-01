@@ -1,0 +1,90 @@
+# Webflow MCP Import Prompt: Cinder (cinder)
+
+Import the **Cinder** (Restaurant & Hospitality) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+
+- **Live Reference:** https://www.openlanding.page/templates/cinder
+- **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/cinder-webflow.json
+
+## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
+
+1. **If the `openlanding` MCP server is connected in your environment:**
+   - Call `get_webflow_manifest({ slug: "cinder" })` to load the structured token, asset, and section manifest.
+   - As you build each section below, call `get_webflow_section({ slug: "cinder", sectionId: "section-1" })` (and so on) to pull that section's scoped CSS and custom-code blocks one section at a time.
+2. **If only the official `webflow` MCP server is connected:**
+   - Fetch `https://www.openlanding.page/copy/cinder-webflow.json` for the structured JSON manifest and use the token and section specifications embedded below.
+   - Always call `webflow_guide_tool` once at the start of the session before calling other Webflow MCP tools.
+
+---
+
+## 1. Webflow Variables (`data_variable_tool`)
+
+Create or select a Variable Collection named **`Cinder Tokens`**, then create these native Webflow variables so the user can restyle colors, fonts, and spacing globally in the Webflow Designer:
+
+### Color Variables (`create_color_variable`)
+| Variable Name | CSS Token | Value | Mode |
+|---|---|---|---|
+| `Color / Char` | `--color-char` | `#15110E` | `static_value` |
+| `Color / Coal` | `--color-coal` | `#2A221D` | `static_value` |
+| `Color / Ash` | `--color-ash` | `#EDE6DB` | `static_value` |
+| `Color / Bone` | `--color-bone` | `#F7F2EA` | `static_value` |
+| `Color / Smoke` | `--color-smoke` | `#615850` | `static_value` |
+| `Color / Ember` | `--color-ember` | `#B9381E` | `static_value` |
+| `Color / Flame` | `--color-flame` | `#F2A33A` | `static_value` |
+| `Color / Glow` | `--glow` | `color-mix(in oklab, var(--color-flame) calc(var(--heat) * 100%), var(--color-ember))` | `custom_value` |
+
+### Font Family Variables (`create_font_family_variable`)
+| Variable Name | CSS Token | Primary Family | Source |
+|---|---|---|---|
+| `Font / Display` | `--font-display` | `var(--font-cin-display)` | Fallback: `Georgia, serif` |
+| `Font / Body` | `--font-body` | `var(--font-cin-body)` | Fallback: `system-ui, sans-serif` |
+| `Font / Mono` | `--font-mono` | `var(--font-cin-mono)` | Fallback: `ui-monospace, monospace` |
+| `Font / Gloock` | `--font-gloock` | `Gloock` | Google Font: `Gloock` |
+| `Font / Hanken Grotesk` | `--font-hanken-grotesk` | `Hanken Grotesk` | Google Font: `Hanken Grotesk` |
+| `Font / Martian Mono` | `--font-martian-mono` | `Martian Mono` | Google Font: `Martian Mono` |
+
+### Size Variables (`create_size_variable`)
+| Variable Name | CSS Token | Value | Mode |
+|---|---|---|---|
+| `Size / Reveal Shift` | `--reveal-shift` | `28px` | `static_value` |
+| `Size / Gutter` | `--gutter` | `clamp(20px, 5vw, 72px)` | `custom_value` |
+
+---
+
+## 2. Fonts & Site Assets (`data_fonts_tool` & `data_assets_tool`)
+
+1. **Fonts:** Load the Google Fonts listed above in the page/site `<head>` (or upload custom `.woff2` files via `data_fonts_tool` > `create_font`) and bind the font family variables to your base `Body`, heading, and mono classes.
+2. **Images & SVGs:** Create an asset folder named `Cinder` with `data_assets_tool` > `create_asset_folder`, upload the template's media assets via `create_asset`, and attach them to native Webflow `Image` elements so the user can double-click any image on the canvas to swap it:
+- `cinder.webp` (image/webp) — https://www.openlanding.page/gallery/cinder.webp (Gallery preview capture)
+- `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/preview-1600.webp (Template media asset)
+
+---
+
+## 3. Section-by-Section Build Plan (`data_whtml_builder`, `data_element_builder`, `data_style_tool`)
+
+Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
+
+1. **Header** (`section-1`, mode: `native-whtml`): fixed; global 2px scroll-progress hairline driven by `--scroll-progress`; transparent, then a blurred char backdrop after 40px. Logo, anchor links (The fire, The wood, The cooks, Reserve) with a GPU-composited sliding active indicator, a **live heat chip** (glowing dot + current °C), a Reserve button, and a clip-path mobile drawer under 900px (locks scroll, closes on Escape).
+2. **Hero (char)** (`section-2`, mode: `native-whtml`): "Lit at six. / Ash by ten." (second line in the glow colour), a lead, "Reserve a seat" (magnetic) and "Follow the fire" CTAs, and a hero hearth frame with a mono stamp. Load sequence is pure CSS keyframes: eyebrow ember flickers, headline lines mask-rise, hearth media clip-wipes with scale settle, and header drops in. Scroll exit subtly lifts copy and trails media via `--hero-drift`.
+3. **The fire (signature)** (`section-3`, mode: `hybrid-embed`): a section `courses × 90svh` tall with a sticky 100svh stage. A pure `sectionTravel()` turns cached section offsets (zero layout reads during scroll) into progress; `heatAt(progress)` interpolates °C between the seven course stops, and `courseIndexAt(progress)` gives each course an equal slice. A `FireProvider` writes `--heat` (0..1), `--burn` (0..1, in the last 18% of the track), `--scroll-progress`, and `--hero-drift` on the page root in one rAF loop and shares discrete `{ temp, index, phase, activeSection }` via context. The stage background is `color-mix(ash calc(var(--burn)*100%), char)`; text flips to char once progress > 0.92. The stage contains a vertical mercury gauge (horizontal on phones) with ticks and numeric readout, a **course card you can turn over** (CSS 3D flip: plate + thermal bar on the front; wood, heat, minutes on fire and serving time on the back), a 7-course desktop rail, and a 7-course mobile tap strip.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+4. **The wood (ash)** (`section-4`, mode: `native-whtml`): three rAF tilt cards (grapevine, sessile oak, wild cherry) with pointer-following flame spotlight, static shadow fade-in, sibling dimming, and media zoom on hover.
+5. **The cooks (coal)** (`section-5`, mode: `native-whtml`): an image clip-wipe reveal with inner scale settle and a three-line mask-rise quote, "We don't set the fire to the menu. We write the menu to the fire."
+6. **The counter / Reserve (ash)** (`section-6`, mode: `native-whtml`): facts (12 seats, 1 fire, 7 courses, 0 gas) animated with `CountUp` (tabular-nums + visually hidden final value), three off-screen-paused ambient ash flecks, and a reservation card: name, email, evening (date), and a **12-seat arc chart around the hearth** (seats booked per date come from a deterministic hash; max party 4). Validation is a pure function; invalid fields shake and focus the first error; on success, a drawn checkmark and "Your seat is warm." settle in. No network.
+7. **Footer (char)** (`section-7`, mode: `native-whtml`): a huge wordmark, the address, links.
+
+---
+
+## 4. Native Webflow IX3 Interactions (`data_interactions_tool`)
+
+- Recreate section entrance reveals (fade-in, slide-up, staggered card entrances) and simple click/hover toggles with `data_interactions_tool` > `create_interaction`.
+- Always animate opacity under `wf:transform` (e.g. `{"wf:transform": {"opacity": ["0%", "100%"]}}`), never `wf:style`.
+- Include `conditionalPlayback: [{ type: "prefers-reduced-motion", behavior: "skip-to-end" }]` on every entrance interaction.
+
+---
+
+## 5. Custom-Code Islands & Page Scripts (`data_scripts_tool` & `HtmlEmbed`)
+
+Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
+
+- **Cinder Scoped Styles** (`cinder-styles-1`, placement: `head`, 31844 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Cinder Interactive Runtime Bridge** (`cinder-runtime-1`, placement: `footer`, 343 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard.
