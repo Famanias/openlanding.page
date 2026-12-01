@@ -4,8 +4,8 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { clamp, pageProgress, sectionTravel } from "../motion/math";
 import { courseIndexAt, heatAt, heatNorm, phaseOf, type Phase } from "./heat";
 
-export type SectionId = "the-fire" | "the-wood" | "the-cooks" | "reserve";
-const SECTION_IDS: readonly SectionId[] = ["the-fire", "the-wood", "the-cooks", "reserve"];
+export type SectionId = "the-fire" | "the-menu" | "the-wood" | "the-cooks" | "reserve";
+const SECTION_IDS: readonly SectionId[] = ["the-fire", "the-menu", "the-wood", "the-cooks", "reserve"];
 
 type FireState = { temp: number; index: number; phase: Phase; activeSection: SectionId | null };
 

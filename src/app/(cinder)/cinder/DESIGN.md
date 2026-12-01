@@ -32,7 +32,7 @@ Tints come only from `color-mix()` of these. The heat glow is `color-mix(in okla
 ## Layout
 - Gutter `clamp(20px, 5vw, 72px)`, max width 1280px, 12-column grid.
 - Corners: 6px on cards and inputs, 999px on buttons.
-- Sections: Header → Hero (char) → The Fire (pinned gauge, background burns char→ash) → The Wood (ash) → The Cooks (coal) → The Counter / Reserve (ash) → Footer (char).
+- Sections: Header → Hero (char) → The Fire (pinned gauge, background burns char→ash) → The Menu (ash, bone ledger + sticky dish plate) → The Wood (ash, continuous carousel) → The Cooks (coal) → The Counter / Reserve (ash) → Footer (char).
 
 ## The mechanic
 - `fire/heat.ts` (tested): seven courses with temperatures; `heatAt(progress)` interpolates °C between course stops; `phaseOf(temp)` → flame / coals / embers / ash; `courseIndexAt(progress)`; `heatNorm(temp)` → 0..1.
@@ -57,6 +57,7 @@ Tints come only from `color-mix()` of these. The heat glow is `color-mix(in okla
 | Hero glow | radial glow breathes (`6.4s` irregular) | drifts gently with hero | — | pauses off-screen / hidden tab (`AmbientStage`) |
 | The Fire stage | eyebrow rule draws; title mask-rises | sticky; gauge scales with `--level`; course name swaps with mask-rise; background `color-mix` char→ash with `--burn` | course card tilts subtly on hover and flips 180° on click/tap; button icon rotates & presses to .96 | stage unpins cleanly into ash for The Wood |
 | Course list (rail / dots) | items present with active step marker | active item reveals flame dot (`scale(0.4→1)`) and shifts right via `translateX` | items: brighten + smooth-scroll jump to course on click | — |
+| The Menu ledger & plate | eyebrow rule draws; heading mask-rises; bone ledger & sticky dish plate settle | dish plate stays sticky beside the 7-row sheet on desktop | row hover/focus cross-fades dish photo (`opacity` + `scale 1.04→1`) and shifts row title right; click locks selection (inline `grid-template-rows` accordion on mobile); `"See it on the fire ↑"` jumps back to that course in `02` | hairline separator hands off cleanly to `04 — The wood` |
 | The Wood carousel | continuous 3-timber looping track settles in | glides seamlessly via rAF (`translate3d` modulo wrap); pauses off-screen & on hidden tab | card hover eases drift gently to reading speed with rAF tilt, flame spotlight & 1.04× zoom; pointer drag with momentum, arrow keys, timber pills, prev/next & Pause/Play controls | — |
 | The Cooks | portrait clip-wipes up with inner scale settle; quote splits by line and mask-rises | — | — | hands off from coal slab into ash reserve |
 | Counter seat chart | seats settle in staggered left→right | — | seat: lift + ember border; selected: fill with spring scale 1.12; press scale .92; taken: struck through | — |
@@ -82,10 +83,11 @@ Reduced motion: all reveals are visible, no flicker, no smooth scroll, no magnet
 - `brand/Logo.tsx`
 - `motion/` — `math.ts` (+test), `useReducedMotion.ts`, `useInView.ts`, `Reveal.tsx`, `SplitLines.tsx`, `CountUp.tsx`, `AmbientStage.tsx`, `SmoothScroll.tsx`, `TiltCard.tsx`, `Magnetic.tsx`
 - `fire/` — `heat.ts` (+test), `FireContext.tsx`, `FireTrack.tsx`, `CourseCard.tsx`
+- `menu/` — `selection.ts` (+test), `MenuLedger.tsx`
 - `wood/` — `carousel.ts` (+test), `WoodCarousel.tsx`
 - `counter/` — `seats.ts` (+test), `SeatChart.tsx`
 - `forms/` — `reserve.ts` (+test), `ReserveForm.tsx`
-- `sections/` — Header, Hero, Wood, Cooks, Reserve, Footer, `content.ts`
+- `sections/` — Header, Hero, Menu, Wood, Cooks, Reserve, Footer, `content.ts`
 
 ## Imagery
 Warm, low-key, documentary photographs lit only by the fire: dark char shadows, ember highlights, no blue light, no people facing the camera, no text. Keys: `hero-hearth`, `wood-oak`, `wood-cherry`, `wood-vine`, `cooks-hands`, plus the seven dishes in `02 — The fire` (`course-sardine`, `course-flatbread`, `course-leeks`, `course-duck`, `course-hake`, `course-beetroot`, `course-custard`). Prompts in `docs/image-prompts/cinder.md`.
