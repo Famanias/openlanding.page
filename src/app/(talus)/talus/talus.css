@@ -47,27 +47,7 @@
     0 24px 60px -30px rgba(37, 99, 235, 0.35);
 }
 
-/* Subtle breathing animation for hero light beams (disabled under reduced motion) */
-@keyframes talus-beam-breathe {
-  0%,
-  100% {
-    opacity: 0.88;
-    transform: scaleY(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scaleY(1.03);
-  }
-}
-
-.talus-beam-pulse {
-  animation: talus-beam-breathe 7s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .talus-beam-pulse {
-    animation: none !important;
-  }
   *,
   *::before,
   *::after {
