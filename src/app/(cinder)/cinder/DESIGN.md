@@ -53,7 +53,7 @@ Tints come only from `color-mix()` of these. The heat glow is `color-mix(in okla
 | Section / component | Entrance | Scroll | Hover / press | Exit / handoff |
 |---|---|---|---|---|
 | Header | slides down 100% → 0 at 650 ms | top hairline fills (`--scroll-progress`); gains blurred char backdrop after 40 px; active nav indicator slides (`translate3d` + `scaleX`); heat readout updates | links: underline draws from left; CTA: ember wipe and press scale .96; mobile drawer clip-path wipes | always visible |
-| Hero | ember mark flickers on; headline mask-rises by line (staggered); hearth media clip-wipes with scale settle; lead & CTAs settle | copy lifts & dims (`--hero-drift`), media trails subtly | CTA magnetic pull + wipe; secondary arrow springs down | glow pauses off-screen; fades into The Fire's char |
+| Hero | ember mark flickers on; full-bleed 16:9 hearth backdrop settles (`scale 1.08 → 1`); headline mask-rises by line (staggered); lead, CTAs & stamp settle | copy lifts & dims (`--hero-drift`), backdrop subtly parallax-drifts & zooms | CTA magnetic pull + wipe; secondary arrow springs down | glow pauses off-screen; bottom char scrim dissolves seamlessly into The Fire |
 | Hero glow | radial glow breathes (`6.4s` irregular) | drifts gently with hero | — | pauses off-screen / hidden tab (`AmbientStage`) |
 | The Fire stage | eyebrow rule draws; title mask-rises | sticky; gauge scales with `--level`; course name swaps with mask-rise; background `color-mix` char→ash with `--burn` | course card tilts subtly on hover and flips 180° on click/tap; button icon rotates & presses to .96 | stage unpins cleanly into ash for The Wood |
 | Course list (rail / dots) | items present with active step marker | active item reveals flame dot (`scale(0.4→1)`) and shifts right via `translateX` | items: brighten + smooth-scroll jump to course on click | — |
@@ -87,4 +87,4 @@ Reduced motion: all reveals are visible, no flicker, no smooth scroll, no magnet
 - `sections/` — Header, Hero, Wood, Cooks, Reserve, Footer, `content.ts`
 
 ## Imagery
-Warm, low-key, documentary photographs lit only by the fire: dark char shadows, ember highlights, no blue light, no people facing the camera, no text. Keys: `hero-hearth`, `wood-oak`, `wood-cherry`, `wood-vine`, `cooks-hands`. Prompts in `docs/image-prompts/cinder.md`.
+Warm, low-key, documentary photographs lit only by the fire: dark char shadows, ember highlights, no blue light, no people facing the camera, no text. Keys: `hero-hearth`, `wood-oak`, `wood-cherry`, `wood-vine`, `cooks-hands`, plus the seven dishes in `02 — The fire` (`course-sardine`, `course-flatbread`, `course-leeks`, `course-duck`, `course-hake`, `course-beetroot`, `course-custard`). Prompts in `docs/image-prompts/cinder.md`.

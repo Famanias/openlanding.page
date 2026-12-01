@@ -7,6 +7,11 @@ describe("heat", () => {
     expect(COURSES[0].temp).toBe(MAX_HEAT);
     expect(COURSES[COURSES.length - 1].temp).toBe(MIN_HEAT);
     for (let i = 1; i < COURSES.length; i++) expect(COURSES[i].temp).toBeLessThan(COURSES[i - 1].temp);
+    expect(new Set(COURSES.map((c) => c.imageKey)).size).toBe(7);
+    for (const c of COURSES) {
+      expect(c.imageKey).toMatch(/^course-/);
+      expect(c.imageAlt.length).toBeGreaterThan(20);
+    }
   });
 
   it("interpolates heat between course stops and clamps out-of-range progress", () => {
