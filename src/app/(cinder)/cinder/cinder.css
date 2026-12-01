@@ -328,32 +328,91 @@ picture.cin-hero-pic, picture.cin-wood-pic, picture.cin-cooks-pic, picture.cin-c
 .cin-coal { background: var(--color-coal); color: var(--color-bone); }
 .cin-section-head { max-width: 760px; margin-bottom: 64px; }
 
-.cin-woods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.cin-wood-carousel { position: relative; }
+.cin-wood-viewport {
+  position: relative; overflow: clip; padding: 12px 0 36px;
+  cursor: grab; touch-action: pan-y; user-select: none;
+  mask-image: linear-gradient(90deg, transparent 0%, var(--color-char) 5%, var(--color-char) 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, var(--color-char) 5%, var(--color-char) 95%, transparent 100%);
+}
+.cin-wood-viewport[data-dragging="true"] { cursor: grabbing; }
+.cin-wood-track {
+  display: flex; gap: 24px; width: max-content; will-change: transform;
+}
+.cin-wood-slide {
+  flex: 0 0 clamp(300px, 34vw, 420px);
+}
+
 .cin-tilt {
   --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
   transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
-.cin-wood { position: relative; height: 100%; border-radius: 6px; overflow: hidden; background: var(--color-bone); }
+.cin-wood {
+  position: relative; height: 100%; border-radius: 6px; overflow: hidden; background: var(--color-bone);
+  border: 1px solid color-mix(in oklab, var(--color-char) 10%, transparent);
+}
 .cin-wood::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
-  box-shadow: 0 30px 60px -26px color-mix(in oklab, var(--color-ember) 55%, transparent);
+  box-shadow: 0 36px 70px -28px color-mix(in oklab, var(--color-char) 48%, transparent);
   transition: opacity var(--dur-base) var(--ease-out);
 }
 .cin-wood::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--dur-base) var(--ease-out);
-  background: radial-gradient(240px circle at var(--mx) var(--my), color-mix(in oklab, var(--color-flame) 26%, transparent), transparent 70%);
+  background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in oklab, var(--color-flame) 24%, transparent), transparent 70%);
 }
-.cin-wood-media { aspect-ratio: 4 / 5; overflow: hidden; }
+.cin-wood-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
 .cin-wood-pic { height: 100%; transition: transform var(--dur-slow) var(--ease-out); }
-.cin-wood-body { padding: 24px; }
+.cin-wood-spec {
+  position: absolute; left: 14px; right: 14px; bottom: 14px; margin: 0;
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 8px 12px; border-radius: 4px;
+  background: color-mix(in oklab, var(--color-char) 82%, transparent);
+  color: var(--color-bone);
+  border: 1px solid color-mix(in oklab, var(--color-bone) 16%, transparent);
+}
+.cin-wood-body { padding: 24px 26px 26px; }
+.cin-wood-index { margin: 0 0 8px; color: var(--color-smoke); }
 .cin-wood-body p { margin: 8px 0 0; }
 .cin-wood-heat { color: var(--color-ember); }
+
+.cin-wood-controls {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  margin-top: 8px; padding-top: 20px;
+  border-top: 1px solid color-mix(in oklab, var(--color-char) 14%, transparent);
+}
+.cin-wood-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.cin-wood-tab {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  background: var(--color-bone); color: var(--color-char);
+  border: 1px solid color-mix(in oklab, var(--color-char) 18%, transparent);
+  font: 500 15px/1 var(--font-body);
+  transition: transform var(--dur-instant) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.cin-wood-tab .cin-mono { color: var(--color-smoke); }
+.cin-wood-tab[aria-current="true"] {
+  background: var(--color-char); color: var(--color-bone); border-color: var(--color-char);
+}
+.cin-wood-tab[aria-current="true"] .cin-mono { color: var(--color-flame); }
+.cin-wood-tab:active { transform: scale(0.96); }
+.cin-wood-actions { display: flex; align-items: center; gap: 8px; }
+.cin-wood-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+  background: var(--color-bone); color: var(--color-char);
+  border: 1px solid color-mix(in oklab, var(--color-char) 22%, transparent);
+  transition: transform var(--dur-instant) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.cin-wood-pause { padding: 0 16px; }
+.cin-wood-btn[aria-pressed="true"] { background: var(--color-ember); border-color: var(--color-ember); color: var(--color-bone); }
+.cin-wood-btn:active { transform: scale(0.94); }
+
 @media (hover: hover) and (pointer: fine) {
-  .cin-woods:has(.cin-wood:hover) .cin-wood:not(:hover) { opacity: 0.72; }
   .cin-wood:hover::before { opacity: 1; }
   .cin-wood:hover::after { opacity: 1; }
-  .cin-wood:hover .cin-wood-pic { transform: scale(1.05); }
+  .cin-wood:hover .cin-wood-pic { transform: scale(1.04); }
+  .cin-wood-tab:hover:not([aria-current="true"]), .cin-wood-btn:hover { border-color: var(--color-ember); }
   .cin-turn:hover { border-color: var(--glow); }
   .cin-rail-item:hover { opacity: 1; }
 }
@@ -555,7 +614,9 @@ picture.cin-hero-pic, picture.cin-wood-pic, picture.cin-cooks-pic, picture.cin-c
       );
   }
   .cin-cooks-grid, .cin-reserve-grid { grid-template-columns: 1fr; }
-  .cin-woods { grid-template-columns: 1fr; }
+  .cin-wood-viewport { mask-image: none; -webkit-mask-image: none; }
+  .cin-wood-slide { flex: 0 0 80vw; }
+  .cin-wood-controls { justify-content: center; }
   .cin-fire-grid { grid-template-columns: 1fr; grid-template-areas: "head" "gauge" "card" "dots"; gap: 14px; padding-top: 56px; padding-bottom: 16px; }
   .cin-fire-head .cin-eyebrow { margin-bottom: 10px; }
   .cin-gauge { min-height: 0; height: 48px; flex-direction: row; align-items: center; }

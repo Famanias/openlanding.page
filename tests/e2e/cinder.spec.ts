@@ -68,6 +68,40 @@ test.describe("Cinder", () => {
     await expect(page.getByText("Your seat is warm.")).toBeVisible({ timeout: 3000 });
   });
 
+  test("wood carousel continuously loops in real time and responds to controls and pause toggle", async ({ page }) => {
+    await page.goto("/templates/cinder");
+    await page.locator("#the-wood").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
+
+    const track = page.locator(".cin-wood-track");
+    const readX = () =>
+      track.evaluate((el) => {
+        const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+        return m.m41;
+      });
+
+    const x0 = await readX();
+    await page.waitForTimeout(550);
+    const x1 = await readX();
+    // Continuously gliding leftward without any user click
+    expect(Math.abs(x1 - x0)).toBeGreaterThan(10);
+
+    // Pause toggle stops motion
+    await page.getByRole("button", { name: /Pause timber rotation/i }).click();
+    await expect(page.getByRole("button", { name: /Play timber rotation/i })).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(600);
+    const p0 = await readX();
+    await page.waitForTimeout(350);
+    const p1 = await readX();
+    expect(Math.abs(p1 - p0)).toBeLessThan(2);
+
+    // Next button glides the track even while paused
+    await page.getByRole("button", { name: "Next timber" }).click();
+    await page.waitForTimeout(450);
+    const afterNext = await readX();
+    expect(Math.abs(afterNext - p1)).toBeGreaterThan(40);
+  });
+
   test("mobile viewport has no horizontal overflow, opens menu with Escape close, and offers course dots", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/templates/cinder");
