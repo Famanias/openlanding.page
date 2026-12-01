@@ -6,7 +6,72 @@ export function assetSrc(key: string, width: 800 | 1600, format: "webp" | "avif"
   return key in ASSETS ? `${BASE}/${key}-${width}.${format}` : null;
 }
 
+function CoursePlaceholderArt({ assetKey }: { assetKey: string }) {
+  return (
+    <svg className="cin-placeholder-svg" viewBox="0 0 480 300" aria-hidden="true" focusable="false">
+      {/* Stoneware rim */}
+      <ellipse cx="240" cy="158" rx="164" ry="96" fill="var(--color-char)" fillOpacity="0.48" stroke="var(--color-bone)" strokeOpacity="0.2" strokeWidth="1.2" />
+      <ellipse cx="240" cy="158" rx="122" ry="68" fill="none" stroke="var(--color-bone)" strokeOpacity="0.12" strokeWidth="1" />
+      {assetKey === "course-sardine" && (
+        <g stroke="var(--color-flame)" strokeOpacity="0.6" fill="none" strokeWidth="1.5">
+          <path d="M148 164c46-32 132-32 184 0-52 28-138 28-184 0z" fill="var(--color-ember)" fillOpacity="0.22" />
+          <path d="M332 164l24-16v32z" />
+          <circle cx="178" cy="159" r="3" fill="var(--color-bone)" stroke="none" />
+        </g>
+      )}
+      {assetKey === "course-flatbread" && (
+        <g>
+          <path d="M156 172c-12-34 24-66 86-66s100 28 84 64-48 44-96 42-62-6-74-40z" fill="var(--color-ember)" fillOpacity="0.24" stroke="var(--color-flame)" strokeOpacity="0.55" strokeWidth="1.4" />
+          <circle cx="204" cy="146" r="10" fill="var(--color-char)" fillOpacity="0.55" />
+          <circle cx="272" cy="166" r="14" fill="var(--color-char)" fillOpacity="0.5" />
+          <circle cx="242" cy="134" r="6" fill="var(--color-flame)" fillOpacity="0.45" />
+        </g>
+      )}
+      {assetKey === "course-leeks" && (
+        <g stroke="var(--color-flame)" strokeOpacity="0.55" strokeWidth="1.4">
+          <rect x="150" y="138" width="180" height="18" rx="9" transform="rotate(-6 240 147)" fill="var(--color-ember)" fillOpacity="0.24" />
+          <rect x="156" y="166" width="172" height="16" rx="8" transform="rotate(-3 242 174)" fill="var(--color-flame)" fillOpacity="0.2" />
+        </g>
+      )}
+      {assetKey === "course-duck" && (
+        <g>
+          <line x1="126" y1="186" x2="358" y2="128" stroke="var(--color-bone)" strokeOpacity="0.55" strokeWidth="2" />
+          {[184, 232, 280].map((cx, idx) => (
+            <ellipse key={cx} cx={cx} cy={171 - idx * 12} rx="18" ry="13" fill="var(--color-ember)" fillOpacity="0.42" stroke="var(--color-flame)" strokeOpacity="0.6" strokeWidth="1.2" />
+          ))}
+        </g>
+      )}
+      {assetKey === "course-hake" && (
+        <g>
+          <ellipse cx="240" cy="160" rx="108" ry="56" fill="var(--color-bone)" fillOpacity="0.08" />
+          <rect x="174" y="136" width="132" height="44" rx="12" fill="var(--color-ember)" fillOpacity="0.25" stroke="var(--color-flame)" strokeOpacity="0.55" strokeWidth="1.4" />
+          <path d="M188 152h104M196 164h88" stroke="var(--color-bone)" strokeOpacity="0.3" strokeWidth="1.2" />
+        </g>
+      )}
+      {assetKey === "course-beetroot" && (
+        <g>
+          <path d="M168 176c26 22 118 22 144 0" fill="none" stroke="var(--color-bone)" strokeOpacity="0.28" strokeWidth="10" strokeLinecap="round" />
+          <circle cx="216" cy="154" r="30" fill="var(--color-ember)" fillOpacity="0.45" stroke="var(--color-flame)" strokeOpacity="0.5" strokeWidth="1.2" />
+          <circle cx="268" cy="162" r="24" fill="var(--color-ember)" fillOpacity="0.35" stroke="var(--color-bone)" strokeOpacity="0.3" strokeWidth="1.2" />
+        </g>
+      )}
+      {assetKey === "course-custard" && (
+        <g>
+          <ellipse cx="240" cy="158" rx="92" ry="52" fill="var(--color-bone)" fillOpacity="0.14" stroke="var(--color-bone)" strokeOpacity="0.3" strokeWidth="1.2" />
+          <circle cx="222" cy="150" r="2.5" fill="var(--color-smoke)" />
+          <circle cx="256" cy="164" r="2" fill="var(--color-smoke)" />
+          <circle cx="240" cy="156" r="22" fill="var(--color-flame)" fillOpacity="0.14" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
 function PlaceholderArt({ assetKey }: { assetKey: string }) {
+  if (assetKey.startsWith("course-")) {
+    return <CoursePlaceholderArt assetKey={assetKey} />;
+  }
+
   if (assetKey === "hero-hearth") {
     return (
       <svg className="cin-placeholder-svg" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
