@@ -57,7 +57,7 @@ Tints come only from `color-mix()` of these. The heat glow is `color-mix(in okla
 | Hero glow | radial glow breathes (`6.4s` irregular) | drifts gently with hero | — | pauses off-screen / hidden tab (`AmbientStage`) |
 | The Fire stage | eyebrow rule draws; title mask-rises | sticky; gauge scales with `--level`; course name swaps with mask-rise; background `color-mix` char→ash with `--burn` | course card tilts subtly on hover and flips 180° on click/tap; button icon rotates & presses to .96 | stage unpins cleanly into ash for The Wood |
 | Course list (rail / dots) | items present with active step marker | active item reveals flame dot (`scale(0.4→1)`) and shifts right via `translateX` | items: brighten + smooth-scroll jump to course on click | — |
-| The Wood cards | staggered rise with scale .96 & slight rotation | — | tilt toward pointer (max 5°, rAF), flame spotlight follows pointer, static shadow layer fades in, media zooms 1.05×, sibling cards dim to .72 | — |
+| The Wood carousel | continuous 3-timber looping track settles in | glides seamlessly via rAF (`translate3d` modulo wrap); pauses off-screen & on hidden tab | card hover eases drift gently to reading speed with rAF tilt, flame spotlight & 1.04× zoom; pointer drag with momentum, arrow keys, timber pills, prev/next & Pause/Play controls | — |
 | The Cooks | portrait clip-wipes up with inner scale settle; quote splits by line and mask-rises | — | — | hands off from coal slab into ash reserve |
 | Counter seat chart | seats settle in staggered left→right | — | seat: lift + ember border; selected: fill with spring scale 1.12; press scale .92; taken: struck through | — |
 | Reserve facts & form | facts count up (`CountUp`, tabular-nums + sr-only final); form card settles | — | input focus: ember border; invalid fields shake 280 ms and errors slide in; submit pulses while holding; success panel draws checkmark & settles "Your seat is warm." | — |
@@ -82,6 +82,7 @@ Reduced motion: all reveals are visible, no flicker, no smooth scroll, no magnet
 - `brand/Logo.tsx`
 - `motion/` — `math.ts` (+test), `useReducedMotion.ts`, `useInView.ts`, `Reveal.tsx`, `SplitLines.tsx`, `CountUp.tsx`, `AmbientStage.tsx`, `SmoothScroll.tsx`, `TiltCard.tsx`, `Magnetic.tsx`
 - `fire/` — `heat.ts` (+test), `FireContext.tsx`, `FireTrack.tsx`, `CourseCard.tsx`
+- `wood/` — `carousel.ts` (+test), `WoodCarousel.tsx`
 - `counter/` — `seats.ts` (+test), `SeatChart.tsx`
 - `forms/` — `reserve.ts` (+test), `ReserveForm.tsx`
 - `sections/` — Header, Hero, Wood, Cooks, Reserve, Footer, `content.ts`
