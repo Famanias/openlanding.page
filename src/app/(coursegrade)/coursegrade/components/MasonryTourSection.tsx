@@ -10,7 +10,6 @@ export function MasonryTourSection() {
   const manualLockRef = useRef<boolean>(false);
   const lockTimerRef = useRef<number>(0);
 
-  // Scroll-linked stage selection when user scrolls through the 4 stages
   useEffect(() => {
     const els = stageRefs.current.filter(Boolean) as HTMLButtonElement[];
     if (els.length === 0) return;
@@ -54,22 +53,12 @@ export function MasonryTourSection() {
       aria-labelledby="masonry-heading"
       className="relative z-20 bg-[#E6E4DC] text-[#131714] border-t border-[#131714]/14"
     >
-      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <span className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-[#626961]">
-            04 · Pinned Masonry &amp; Subgrade Macro Tour
-          </span>
-          <span className="font-mono text-[11px] tracking-[0.06em] uppercase text-[#626961] tabular-nums">
-            Stage {currentStage.index} of 04 · {currentStage.metric}
-          </span>
-        </div>
-        <div data-reveal="rule-draw" className="mt-3 h-px w-full bg-[#131714]/16" />
-
-        <div className="mt-10 max-w-3xl">
+      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
+        <div className="max-w-3xl">
           <h2
             id="masonry-heading"
             data-reveal="mask-rise"
-            className="font-serif text-[clamp(2rem,3.8vw,3.35rem)] font-bold leading-[1.03] tracking-[-0.024em] text-[#131714] [text-wrap:balance]"
+            className="font-serif text-[clamp(2.1rem,3.8vw,3.35rem)] font-bold leading-[1.03] tracking-[-0.024em] text-[#131714] [text-wrap:balance]"
           >
             <span className="block overflow-clip">
               <span className="reveal-line" style={{ '--i': 0 } as React.CSSProperties}>
@@ -77,15 +66,18 @@ export function MasonryTourSection() {
               </span>
             </span>
             <span className="block overflow-clip">
-              <span className="reveal-line italic font-semibold text-[#B8532A]" style={{ '--i': 1 } as React.CSSProperties}>
+              <span
+                className="reveal-line italic font-semibold text-[#B8532A]"
+                style={{ '--i': 1 } as React.CSSProperties}
+              >
                 verified before stone sets.
               </span>
             </span>
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Sticky Left 4:5 Macro Photograph Frame with Cross-Clip Wipe */}
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Sticky Left 4:5 Macro Photograph */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <div
               data-testid="masonry-macro-frame"
@@ -105,7 +97,6 @@ export function MasonryTourSection() {
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover"
                   />
-                  {/* Grade Laser Datum Overlay */}
                   <div
                     aria-hidden="true"
                     className="grade-laser-overlay absolute inset-0 flex flex-col justify-between p-4"
@@ -126,19 +117,16 @@ export function MasonryTourSection() {
                 </div>
               ))}
 
-              {/* Bottom caption plate */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#131714]/92 via-[#131714]/65 to-transparent p-5 pt-12 text-[#F5F3EE]">
-                <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-[#B8532A] tabular-nums">
-                  {currentStage.index} / {currentStage.metric}
-                </p>
-                <p className="mt-1 font-serif text-[20px] font-semibold leading-snug">
-                  {currentStage.title}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#131714]/92 via-[#131714]/55 to-transparent p-4 pt-10 text-[#F5F3EE]">
+                <p className="font-mono text-[11px] tracking-[0.06em] text-[#F5F3EE] tabular-nums">
+                  <span className="text-[#E8835B] font-semibold">{currentStage.index}</span> ·{' '}
+                  {currentStage.metric}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Column: 4 Interactive Masonry Stages */}
+          {/* Right Column: 4 Interactive Masonry Layers */}
           <div className="lg:col-span-7 flex flex-col border-t border-[#131714]/16">
             {MASONRY_STAGES.map((stage, idx) => {
               const isActive = idx === activeIndex;
@@ -152,11 +140,10 @@ export function MasonryTourSection() {
                   data-stage-index={idx}
                   aria-current={isActive ? 'step' : undefined}
                   onClick={() => handleSelectStage(idx)}
-                  className={`group relative flex w-full flex-col gap-3 border-b border-[#131714]/16 py-8 sm:py-10 text-left transition-transform duration-300 cursor-pointer ${
+                  className={`group relative flex w-full flex-col gap-2 border-b border-[#131714]/16 py-6 sm:py-7 text-left transition-transform duration-300 cursor-pointer ${
                     isActive ? 'translate-x-1.5' : 'hover:translate-x-1.5'
                   }`}
                 >
-                  {/* Expanding terracotta datum rule */}
                   <span
                     aria-hidden="true"
                     className={`absolute left-0 top-0 h-[2px] bg-[#B8532A] transition-transform duration-300 origin-left w-full ${
@@ -164,27 +151,23 @@ export function MasonryTourSection() {
                     }`}
                   />
 
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.08em] uppercase tabular-nums">
-                    <span className={isActive ? 'text-[#B8532A] font-semibold' : 'text-[#626961]'}>
-                      {stage.index} / Stage Spec
+                  <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.06em] tabular-nums">
+                    <span className={isActive ? 'text-[#9A411E] font-semibold' : 'text-[#131714]/65'}>
+                      {stage.index}
                     </span>
                     <span className="text-[#131714]/75 font-medium">{stage.metric}</span>
                   </div>
 
                   <h3
-                    className={`font-serif text-[26px] sm:text-[32px] font-bold leading-[1.1] tracking-[-0.02em] transition-colors ${
-                      isActive ? 'text-[#131714]' : 'text-[#131714]/70 group-hover:text-[#131714]'
+                    className={`font-serif text-[25px] sm:text-[30px] font-bold leading-[1.1] tracking-[-0.02em] transition-colors ${
+                      isActive ? 'text-[#131714]' : 'text-[#131714]/72 group-hover:text-[#131714]'
                     }`}
                   >
                     {stage.title}
                   </h3>
 
-                  <p className="max-w-[58ch] text-[15px] leading-[1.64] text-[#131714]/82">
+                  <p className="max-w-[52ch] text-[15px] leading-[1.55] text-[#131714]/82">
                     {stage.description}
-                  </p>
-
-                  <p className="font-mono text-[11px] tracking-[0.04em] text-[#626961]">
-                    {stage.technicalNote}
                   </p>
                 </button>
               );
