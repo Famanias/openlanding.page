@@ -24,17 +24,17 @@ const SCOPE_OPTIONS: {
   {
     id: 'retaining-wall',
     label: 'Retaining Wall',
-    rateNote: '$86 / face sq ft base',
+    rateNote: '$86 / sf',
     min: 100,
     max: 650,
     step: 10,
     defaultQty: 260,
-    unitShort: 'face sq ft',
+    unitShort: 'sq ft',
   },
   {
     id: 'bluestone-terrace',
     label: 'Bluestone Terrace',
-    rateNote: '$48 / sq ft base',
+    rateNote: '$48 / sf',
     min: 250,
     max: 1400,
     step: 25,
@@ -43,8 +43,8 @@ const SCOPE_OPTIONS: {
   },
   {
     id: 'french-drain',
-    label: 'French Drain & Grading',
-    rateNote: '$42 / linear ft base',
+    label: 'French Drain',
+    rateNote: '$42 / lf',
     min: 40,
     max: 220,
     step: 5,
@@ -53,10 +53,10 @@ const SCOPE_OPTIONS: {
   },
 ];
 
-const ACCESS_OPTIONS: { id: SlopeAccessId; label: string; detail: string }[] = [
-  { id: 'flat-yard', label: 'Flat Yard', detail: 'Standard mini-skid & material access' },
-  { id: 'terraced-slope', label: '10%+ Terraced Slope', detail: 'Steep cut shoring & tracked hauler' },
-  { id: 'narrow-gate', label: 'Narrow 36" Gate', detail: 'Micro-excavator & motorized stone buggy' },
+const ACCESS_OPTIONS: { id: SlopeAccessId; label: string }[] = [
+  { id: 'flat-yard', label: 'Flat Yard' },
+  { id: 'terraced-slope', label: '10%+ Slope' },
+  { id: 'narrow-gate', label: '36" Gate' },
 ];
 
 interface EstimatorSectionProps {
@@ -157,49 +157,36 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
       aria-labelledby="estimator-heading"
       className="relative z-20 bg-[#F5F3EE] text-[#131714] border-t border-[#131714]/14"
     >
-      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <span className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-[#626961]">
-            06 · Instant Hardscape &amp; Drainage Estimator
-          </span>
-          <span className="font-mono text-[11px] tracking-[0.06em] uppercase text-[#2B6E4F] tabular-nums">
-            Current Crew Mobilization Window · {estimate.mobilizationDays} Business Days
-          </span>
-        </div>
-        <div data-reveal="rule-draw" className="mt-3 h-px w-full bg-[#131714]/16" />
-
-        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Column: Configurator */}
-          <div className="lg:col-span-7 space-y-8">
-            <div>
-              <h2
-                id="estimator-heading"
-                data-reveal="mask-rise"
-                className="font-serif text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.04] tracking-[-0.024em] text-[#131714] [text-wrap:balance]"
-              >
-                <span className="block overflow-clip">
-                  <span className="reveal-line" style={{ '--i': 0 } as React.CSSProperties}>
-                    Price your subgrade, then
-                  </span>
+          <div className="lg:col-span-7 space-y-7">
+            <h2
+              id="estimator-heading"
+              data-reveal="mask-rise"
+              className="font-serif text-[clamp(2.1rem,3.8vw,3.35rem)] font-bold leading-[1.03] tracking-[-0.024em] text-[#131714] [text-wrap:balance]"
+            >
+              <span className="block overflow-clip">
+                <span className="reveal-line" style={{ '--i': 0 } as React.CSSProperties}>
+                  Estimate your build,
                 </span>
-                <span className="block overflow-clip">
-                  <span className="reveal-line italic font-semibold text-[#B8532A]" style={{ '--i': 1 } as React.CSSProperties}>
-                    lock a laser site walk.
-                  </span>
+              </span>
+              <span className="block overflow-clip">
+                <span
+                  className="reveal-line italic font-semibold text-[#B8532A]"
+                  style={{ '--i': 1 } as React.CSSProperties}
+                >
+                  book a site walk.
                 </span>
-              </h2>
-              <p className="mt-3 max-w-[58ch] text-[15px] leading-[1.6] text-[#131714]/78">
-                Dial in approximate yard dimensions and access width for a real planning range.
-                Our lead estimator verifies exact elevation drop on site with a rotary transit.
-              </p>
-            </div>
+              </span>
+            </h2>
 
-            {/* Step 1: Primary Scope */}
-            <fieldset className="space-y-3">
-              <legend className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#626961]">
-                01. Primary Design-Build Scope
+            {/* Scope */}
+            <fieldset className="space-y-2.5">
+              <legend className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#131714]/70">
+                Scope
               </legend>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {SCOPE_OPTIONS.map((opt) => {
                   const selected = scope === opt.id;
                   return (
@@ -208,16 +195,16 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
                       type="button"
                       aria-pressed={selected}
                       onClick={() => handleSelectScope(opt.id)}
-                      className={`flex flex-col items-start border p-4 text-left transition-all duration-200 cursor-pointer ${
+                      className={`flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 border px-4 py-3 text-left transition-colors duration-200 cursor-pointer ${
                         selected
-                          ? 'border-[#B8532A] bg-[#131714] text-[#F5F3EE] -translate-y-0.5'
-                          : 'border-[#131714]/18 bg-[#E6E4DC]/45 text-[#131714] hover:-translate-y-0.5 hover:border-[#B8532A]'
+                          ? 'border-[#131714] bg-[#131714] text-[#F5F3EE]'
+                          : 'border-[#131714]/20 bg-[#E6E4DC]/45 text-[#131714] hover:border-[#B8532A]'
                       }`}
                     >
                       <span className="text-[14px] font-semibold">{opt.label}</span>
                       <span
-                        className={`mt-1 font-mono text-[11px] tabular-nums ${
-                          selected ? 'text-[#E6E4DC]/80' : 'text-[#626961]'
+                        className={`font-mono text-[11px] tabular-nums whitespace-nowrap ${
+                          selected ? 'text-[#E6E4DC]/80' : 'text-[#131714]/65'
                         }`}
                       >
                         {opt.rateNote}
@@ -228,14 +215,14 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
               </div>
             </fieldset>
 
-            {/* Step 2: Area / Length Slider */}
+            {/* Size Slider */}
             <div className="border-t border-[#131714]/14 pt-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex items-baseline justify-between gap-2">
                 <label
                   htmlFor="estimator-qty-slider"
-                  className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#626961]"
+                  className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#131714]/70"
                 >
-                  02. Estimated {scope === 'french-drain' ? 'Trench Length' : 'Finished Area'}
+                  {scope === 'french-drain' ? 'Trench Length' : 'Finished Area'}
                 </label>
                 <span
                   data-testid="estimator-qty-readout"
@@ -252,194 +239,158 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
                 step={activeScopeCfg.step}
                 value={quantity}
                 onChange={(e) => setQuantity(Number(e.target.value))}
-                className="grade-slider mt-4 w-full"
+                className="grade-slider mt-3.5 w-full"
               />
-              <div className="mt-2 flex justify-between font-mono text-[11px] text-[#626961] tabular-nums">
-                <span>
-                  {activeScopeCfg.min} {activeScopeCfg.unitShort}
-                </span>
-                <span>
-                  {activeScopeCfg.max.toLocaleString()} {activeScopeCfg.unitShort}
-                </span>
-              </div>
             </div>
 
-            {/* Step 3: Slope Access */}
-            <fieldset className="border-t border-[#131714]/14 pt-6 space-y-3">
-              <legend className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#626961]">
-                03. Yard Grade &amp; Equipment Access
-              </legend>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {ACCESS_OPTIONS.map((opt) => {
-                  const selected = slopeAccess === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setSlopeAccess(opt.id)}
-                      className={`flex flex-col items-start border p-3.5 text-left transition-all duration-200 cursor-pointer ${
-                        selected
-                          ? 'border-[#B8532A] bg-[#131714] text-[#F5F3EE] -translate-y-0.5'
-                          : 'border-[#131714]/18 bg-[#F5F3EE] text-[#131714] hover:-translate-y-0.5 hover:border-[#B8532A]'
-                      }`}
-                    >
-                      <span className="text-[13px] font-semibold">{opt.label}</span>
-                      <span
-                        className={`mt-1 text-[12px] leading-snug ${
-                          selected ? 'text-[#E6E4DC]/80' : 'text-[#626961]'
+            {/* Access */}
+            <div className="border-t border-[#131714]/14 pt-6">
+              <fieldset className="space-y-2.5">
+                <legend className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#131714]/70">
+                  Yard Access
+                </legend>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {ACCESS_OPTIONS.map((opt) => {
+                    const selected = slopeAccess === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setSlopeAccess(opt.id)}
+                        className={`border px-3 py-2.5 text-center text-[13px] font-semibold transition-colors duration-200 cursor-pointer ${
+                          selected
+                            ? 'border-[#131714] bg-[#131714] text-[#F5F3EE]'
+                            : 'border-[#131714]/20 bg-[#F5F3EE] text-[#131714] hover:border-[#B8532A]'
                         }`}
                       >
-                        {opt.detail}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            </div>
 
-            {/* Step 4: Engineering Add-ons */}
-            <fieldset className="border-t border-[#131714]/14 pt-6 space-y-3">
-              <legend className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#626961]">
-                04. Optional Subsurface &amp; Lighting Add-Ons
-              </legend>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <label className="flex items-start gap-3 border border-[#131714]/18 bg-[#E6E4DC]/40 p-4 cursor-pointer hover:border-[#B8532A] transition-colors">
-                  <input
-                    type="checkbox"
-                    checked={addStepLights}
-                    onChange={(e) => setAddStepLights(e.target.checked)}
-                    className="mt-1 h-4 w-4 accent-[#B8532A]"
-                  />
-                  <span>
-                    <span className="block text-[14px] font-semibold text-[#131714]">
-                      Low-Voltage Brass Step Lights
+            {/* Add-ons */}
+            <div className="border-t border-[#131714]/14 pt-6">
+              <fieldset className="space-y-2.5">
+                <legend className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#131714]/70">
+                  Add-Ons
+                </legend>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <label className="flex items-center justify-between gap-3 border border-[#131714]/18 bg-[#E6E4DC]/40 px-4 py-3 cursor-pointer hover:border-[#B8532A] transition-colors">
+                    <span className="flex items-center gap-2.5 text-[14px] font-medium text-[#131714]">
+                      <input
+                        type="checkbox"
+                        checked={addStepLights}
+                        onChange={(e) => setAddStepLights(e.target.checked)}
+                        className="h-4 w-4 accent-[#B8532A]"
+                      />
+                      Brass Step Lights
                     </span>
-                    <span className="mt-0.5 block font-mono text-[11px] text-[#626961] tabular-nums">
-                      +$1,450 · Under-coping solid brass LEDs &amp; transformer
+                    <span className="font-mono text-[12px] text-[#131714]/70 tabular-nums">
+                      +$1,450
                     </span>
-                  </span>
-                </label>
+                  </label>
 
-                <label className="flex items-start gap-3 border border-[#131714]/18 bg-[#E6E4DC]/40 p-4 cursor-pointer hover:border-[#B8532A] transition-colors">
-                  <input
-                    type="checkbox"
-                    checked={addDownspoutTieIn}
-                    onChange={(e) => setAddDownspoutTieIn(e.target.checked)}
-                    className="mt-1 h-4 w-4 accent-[#B8532A]"
-                  />
-                  <span>
-                    <span className="block text-[14px] font-semibold text-[#131714]">
-                      Downspout Buried Tie-In
+                  <label className="flex items-center justify-between gap-3 border border-[#131714]/18 bg-[#E6E4DC]/40 px-4 py-3 cursor-pointer hover:border-[#B8532A] transition-colors">
+                    <span className="flex items-center gap-2.5 text-[14px] font-medium text-[#131714]">
+                      <input
+                        type="checkbox"
+                        checked={addDownspoutTieIn}
+                        onChange={(e) => setAddDownspoutTieIn(e.target.checked)}
+                        className="h-4 w-4 accent-[#B8532A]"
+                      />
+                      Downspout Tie-In
                     </span>
-                    <span className="mt-0.5 block font-mono text-[11px] text-[#626961] tabular-nums">
-                      +$680 · Dedicated solid SDR-35 trunk past root zone
+                    <span className="font-mono text-[12px] text-[#131714]/70 tabular-nums">
+                      +$680
                     </span>
-                  </span>
-                </label>
-              </div>
-            </fieldset>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
           </div>
 
-          {/* Right Column: Live Estimate Summary + Validated Walk Booking Form / Stamped Ticket */}
-          <div className="lg:col-span-5 border border-[#131714]/18 bg-[#131714] p-6 sm:p-8 text-[#F5F3EE]">
-            {/* Live Planning Range Header */}
+          {/* Right Column: Live Estimate + Site Walk Form */}
+          <div className="lg:col-span-5 border border-[#131714]/18 bg-[#131714] p-6 sm:p-7 text-[#F5F3EE]">
             <div className="border-b border-[#F5F3EE]/14 pb-5">
-              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-[#E6E4DC]/70">
-                <span>Turnkey Build Planning Range</span>
-                <span className="text-[#4BA67A] tabular-nums">
-                  {estimate.mobilizationDays} Business Days
+              <div className="flex items-center justify-between text-[12px] text-[#E6E4DC]/75">
+                <span>Planning Range</span>
+                <span className="font-mono text-[11px] text-[#4BA67A] tabular-nums">
+                  {estimate.mobilizationDays} business days
                 </span>
               </div>
               <p
                 data-testid="estimate-range"
-                className="mt-2 font-serif text-[34px] sm:text-[40px] font-bold leading-none tracking-[-0.02em] text-[#F5F3EE] tabular-nums"
+                className="mt-2 font-serif text-[34px] sm:text-[38px] font-bold leading-none tracking-[-0.02em] text-[#F5F3EE] tabular-nums"
               >
                 {formatUsd(estimate.lowEstimate)} – {formatUsd(estimate.highEstimate)}
               </p>
-              <p className="mt-2.5 font-mono text-[11px] leading-relaxed text-[#E6E4DC]/75">
-                Spec: {estimate.subgradeSpecNote}
-              </p>
               {bagSummaryNote && (
-                <p className="mt-2 font-mono text-[11px] text-[#B8532A]">{bagSummaryNote}</p>
+                <p className="mt-2.5 font-mono text-[11px] text-[#E8835B]">{bagSummaryNote}</p>
               )}
             </div>
 
             {submittedTicket ? (
-              /* Stamped Laser Survey Ticket Confirmation */
               <div
                 data-testid="survey-ticket"
-                className="mt-6 space-y-5 border border-[#2B6E4F] bg-[#1E2420] p-5"
+                className="mt-6 space-y-4 border border-[#2B6E4F] bg-[#1E2420] p-5"
               >
-                <div className="flex items-start justify-between gap-3 border-b border-[#F5F3EE]/14 pb-4">
+                <div className="flex items-start justify-between gap-3 border-b border-[#F5F3EE]/14 pb-3.5">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4BA67A]">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4BA67A]">
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                      Laser Survey Ticket Logged
+                      Site Walk Logged
                     </span>
-                    <h3 className="mt-1.5 font-serif text-[26px] font-bold tracking-[-0.01em] text-[#F5F3EE] tabular-nums">
+                    <h3 className="mt-1 font-serif text-[24px] font-bold text-[#F5F3EE] tabular-nums">
                       {submittedTicket.ticketCode}
                     </h3>
                   </div>
-                  <CalendarCheck className="h-6 w-6 text-[#B8532A] shrink-0" aria-hidden="true" />
+                  <CalendarCheck className="h-5 w-5 text-[#B8532A] shrink-0" aria-hidden="true" />
                 </div>
 
-                <dl className="space-y-2.5 font-mono text-[12px] tabular-nums">
+                <dl className="space-y-2 font-mono text-[12px] tabular-nums">
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#E6E4DC]/60">Owner</dt>
+                    <dt className="text-[#E6E4DC]/65">Owner</dt>
                     <dd className="text-right text-[#F5F3EE]">{submittedTicket.fullName}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#E6E4DC]/60">Site Address</dt>
+                    <dt className="text-[#E6E4DC]/65">Address</dt>
                     <dd className="text-right text-[#F5F3EE]">
                       {submittedTicket.propertyAddress}, {submittedTicket.zip}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#E6E4DC]/60">Configured Scope</dt>
+                    <dt className="text-[#E6E4DC]/65">Scope</dt>
                     <dd className="text-right text-[#F5F3EE]">{submittedTicket.scopeLabel}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#E6E4DC]/60">Planning Range</dt>
+                    <dt className="text-[#E6E4DC]/65">Range</dt>
                     <dd className="text-right text-[#4BA67A] font-semibold">
                       {submittedTicket.estimateText}
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-[#E6E4DC]/60">Mobilization Est.</dt>
-                    <dd className="text-right text-[#F5F3EE]">
-                      {submittedTicket.mobilizationDays} Business Days
-                    </dd>
-                  </div>
                 </dl>
-
-                <p className="border-t border-[#F5F3EE]/12 pt-3 text-[13px] leading-relaxed text-[#E6E4DC]/80">
-                  Our field estimator will confirm your rotary-laser walk window within 1 business
-                  day with your local watershed elevation packet.
-                </p>
 
                 <button
                   type="button"
                   onClick={handleResetTicket}
-                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#E6E4DC] hover:text-[#B8532A] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 pt-1 text-[12px] font-medium text-[#E6E4DC] hover:text-[#B8532A] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  Configure Another Property
+                  New Estimate
                 </button>
               </div>
             ) : (
-              /* Validated Walk Booking Form */
-              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#B8532A]">
-                  Book Your On-Site Rotary Laser Walk
-                </p>
-
+              <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3.5">
                 <div>
                   <label
                     htmlFor="booking-name"
                     className="block text-[12px] font-medium text-[#E6E4DC]"
                   >
-                    Full Name
+                    Name
                   </label>
                   <input
                     id="booking-name"
@@ -449,10 +400,10 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
                       setFormValues((v) => ({ ...v, fullName: e.target.value }))
                     }
                     placeholder="Clara Henderson"
-                    className="mt-1.5 w-full border border-[#F5F3EE]/22 bg-[#1E2420] px-3.5 py-2.5 text-[14px] text-[#F5F3EE] placeholder:text-[#E6E4DC]/35"
+                    className="mt-1 w-full border border-[#F5F3EE]/22 bg-[#1E2420] px-3.5 py-2.5 text-[14px] text-[#F5F3EE] placeholder:text-[#E6E4DC]/55"
                   />
                   {formErrors.fullName && (
-                    <p role="alert" className="mt-1 font-mono text-[11px] text-[#E8835B]">
+                    <p role="alert" className="mt-1 text-[12px] text-[#E8835B]">
                       {formErrors.fullName}
                     </p>
                   )}
@@ -463,7 +414,7 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
                     htmlFor="booking-contact"
                     className="block text-[12px] font-medium text-[#E6E4DC]"
                   >
-                    Email or Direct Phone
+                    Email or Phone
                   </label>
                   <input
                     id="booking-contact"
@@ -472,11 +423,11 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
                     onChange={(e) =>
                       setFormValues((v) => ({ ...v, contact: e.target.value }))
                     }
-                    placeholder="clara@ridgehouse.org or (828) 555-0142"
-                    className="mt-1.5 w-full border border-[#F5F3EE]/22 bg-[#1E2420] px-3.5 py-2.5 text-[14px] text-[#F5F3EE] placeholder:text-[#E6E4DC]/35"
+                    placeholder="clara@ridgehouse.org"
+                    className="mt-1 w-full border border-[#F5F3EE]/22 bg-[#1E2420] px-3.5 py-2.5 text-[14px] text-[#F5F3EE] placeholder:text-[#E6E4DC]/55"
                   />
                   {formErrors.contact && (
-                    <p role="alert" className="mt-1 font-mono text-[11px] text-[#E8835B]">
+                    <p role="alert" className="mt-1 text-[12px] text-[#E8835B]">
                       {formErrors.contact}
                     </p>
                   )}
@@ -488,7 +439,7 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
                       htmlFor="booking-address"
                       className="block text-[12px] font-medium text-[#E6E4DC]"
                     >
-                      Property Street Address
+                      Street Address
                     </label>
                     <input
                       id="booking-address"
@@ -498,10 +449,10 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
                         setFormValues((v) => ({ ...v, propertyAddress: e.target.value }))
                       }
                       placeholder="412 Kenilworth Rd"
-                      className="mt-1.5 w-full border border-[#F5F3EE]/22 bg-[#1E2420] px-3.5 py-2.5 text-[14px] text-[#F5F3EE] placeholder:text-[#E6E4DC]/35"
+                      className="mt-1 w-full border border-[#F5F3EE]/22 bg-[#1E2420] px-3.5 py-2.5 text-[14px] text-[#F5F3EE] placeholder:text-[#E6E4DC]/55"
                     />
                     {formErrors.propertyAddress && (
-                      <p role="alert" className="mt-1 font-mono text-[11px] text-[#E8835B]">
+                      <p role="alert" className="mt-1 text-[12px] text-[#E8835B]">
                         {formErrors.propertyAddress}
                       </p>
                     )}
@@ -512,7 +463,7 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
                       htmlFor="booking-zip"
                       className="block text-[12px] font-medium text-[#E6E4DC]"
                     >
-                      Zip Code
+                      Zip
                     </label>
                     <input
                       id="booking-zip"
@@ -524,10 +475,10 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
                         setFormValues((v) => ({ ...v, zip: e.target.value }))
                       }
                       placeholder="28801"
-                      className="mt-1.5 w-full border border-[#F5F3EE]/22 bg-[#1E2420] px-3.5 py-2.5 font-mono text-[14px] text-[#F5F3EE] tabular-nums placeholder:text-[#E6E4DC]/35"
+                      className="mt-1 w-full border border-[#F5F3EE]/22 bg-[#1E2420] px-3.5 py-2.5 font-mono text-[14px] text-[#F5F3EE] tabular-nums placeholder:text-[#E6E4DC]/55"
                     />
                     {formErrors.zip && (
-                      <p role="alert" className="mt-1 font-mono text-[11px] text-[#E8835B]">
+                      <p role="alert" className="mt-1 text-[12px] text-[#E8835B]">
                         {formErrors.zip}
                       </p>
                     )}
@@ -538,21 +489,20 @@ export function EstimatorSection({ preselectedScope, bagSummaryNote }: Estimator
                   type="submit"
                   onMouseMove={magneticSubmit.onMouseMove}
                   onMouseLeave={magneticSubmit.onMouseLeave}
-                  className="btn-terracotta mt-2 flex w-full items-center justify-center bg-[#B8532A] px-5 py-3.5 text-[14px] font-semibold tracking-[0.02em] text-[#F5F3EE] cursor-pointer"
+                  className="btn-terracotta mt-2 flex w-full items-center justify-center bg-[#B8532A] px-5 py-3.5 text-[14px] font-semibold tracking-[0.015em] text-[#F5F3EE] cursor-pointer"
                 >
                   <span className="btn-roll-wrap">
                     <span className="btn-roll-label">
-                      Request Laser Site Walk <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      Book Site Walk <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="btn-roll-label" aria-hidden="true">
-                      Request Laser Site Walk <ArrowRight className="h-4 w-4" />
+                      Book Site Walk <ArrowRight className="h-4 w-4" />
                     </span>
                   </span>
                 </button>
 
-                <p className="font-mono text-[10px] leading-relaxed text-[#E6E4DC]/60">
-                  Zero-obligation elevation shoot · Written subgrade line-item quote delivered
-                  within 48 hours of site walk.
+                <p className="text-[12px] text-[#E6E4DC]/70">
+                  Written line-item quote within 48 hours.
                 </p>
               </form>
             )}

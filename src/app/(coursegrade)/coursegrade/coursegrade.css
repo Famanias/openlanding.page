@@ -48,6 +48,17 @@
   --scroll-vel: 0;
 }
 
+/* Browser surface theming */
+html {
+  caret-color: var(--accent-terracotta);
+  scrollbar-color: #626961 #131714;
+  scrollbar-width: thin;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
 /* Accessible focus outlines in terracotta */
 :focus-visible {
   outline: 2px solid var(--accent-terracotta);
@@ -405,11 +416,18 @@
 .accordion-grid {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 380ms var(--ease-plane);
+  visibility: hidden;
+  transition:
+    grid-template-rows 380ms var(--ease-plane),
+    visibility 0ms linear 380ms;
 }
 
 .accordion-grid[data-open="true"] {
   grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 380ms var(--ease-plane),
+    visibility 0ms linear 0ms;
 }
 
 .accordion-inner {
@@ -469,6 +487,13 @@
 .macro-stage-frame[data-active="true"] {
   clip-path: inset(0 0 0% 0);
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .macro-stage-frame,
+  .accordion-grid {
+    transition: none;
+  }
 }
 
 /* Disable magnetic pull on touch devices */

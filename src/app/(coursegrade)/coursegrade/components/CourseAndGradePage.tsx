@@ -12,10 +12,6 @@ import { EstimatorSection } from './EstimatorSection';
 import { FooterSection } from './FooterSection';
 import { ScopeBagDrawer, SurveyDossierDrawer } from './SlideOverDrawers';
 import {
-  getScrollTelemetryPhase,
-  type ScrollTelemetryPhase,
-} from '../lib/hydrology';
-import {
   calculateBagSummary,
   type AccessWidthId,
   type BagItem,
@@ -31,9 +27,6 @@ export function CourseAndGradePage() {
   const [gradeLaserActive, setGradeLaserActive] = useState(false);
   const [headerState, setHeaderState] = useState<'top' | 'scrolled' | 'hidden'>('top');
   const [activeSection, setActiveSection] = useState<NavSectionId>('runoff-lab');
-  const [telemetry, setTelemetry] = useState<ScrollTelemetryPhase>(() =>
-    getScrollTelemetryPhase(0)
-  );
 
   // Scope & Sample Bag state (pre-seeded empty so user actions visibly add/update items)
   const [bagOpen, setBagOpen] = useState(false);
@@ -46,7 +39,6 @@ export function CourseAndGradePage() {
 
   // Refs to avoid setState per scroll pixel
   const lastScrollYRef = useRef(0);
-  const lastPhaseIndexRef = useRef(0);
   const lastHeaderStateRef = useRef<'top' | 'scrolled' | 'hidden'>('top');
   const lastActiveSectionRef = useRef<NavSectionId>('runoff-lab');
 
@@ -86,13 +78,6 @@ export function CourseAndGradePage() {
       if (nextHeader !== lastHeaderStateRef.current) {
         lastHeaderStateRef.current = nextHeader;
         setHeaderState(nextHeader);
-      }
-
-      // Throttled numeric telemetry phase change (only 3 phase boundaries, zero per-pixel React re-renders)
-      const phase = getScrollTelemetryPhase(scrollP);
-      if (phase.index !== lastPhaseIndexRef.current) {
-        lastPhaseIndexRef.current = phase.index;
-        setTelemetry(phase);
       }
 
       // Active navigation section check
@@ -276,9 +261,9 @@ export function CourseAndGradePage() {
 
   const bagSummaryNote =
     bagSummary.itemCount > 0
-      ? `Bag Packet Attached: ${bagSummary.itemCount} item(s) · ${
+      ? `Bag attached: ${bagSummary.itemCount} item(s) · ${
           bagRegion === 'asheville-nc' ? 'Asheville NC' : 'Charlottesville VA'
-        }${bagSummary.sampleCreditApplied > 0 ? ' · $65 Sample Credit Applied' : ''}`
+        }${bagSummary.sampleCreditApplied > 0 ? ' · $65 credit applied' : ''}`
       : undefined;
 
   return (
@@ -289,7 +274,6 @@ export function CourseAndGradePage() {
       <Header
         headerState={headerState}
         activeSection={activeSection}
-        telemetry={telemetry}
         gradeLaserActive={gradeLaserActive}
         onToggleGradeLaser={() => setGradeLaserActive((v) => !v)}
         bagCount={bagSummary.itemCount}
@@ -331,7 +315,7 @@ export function CourseAndGradePage() {
       >
         <a
           href="tel:+18285550192"
-          className="flex flex-1 items-center justify-center gap-2 border-r border-[#F5F3EE]/14 font-mono text-[12px] font-medium text-[#F5F3EE] active:bg-[#1E2420]"
+          className="flex flex-1 items-center justify-center gap-2 border-r border-[#F5F3EE]/14 font-sans text-[13px] font-medium text-[#F5F3EE] active:bg-[#1E2420]"
         >
           <Phone className="h-3.5 w-3.5 text-[#B8532A]" aria-hidden="true" />
           <span>Call Crew</span>
