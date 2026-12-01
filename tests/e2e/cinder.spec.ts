@@ -68,6 +68,41 @@ test.describe("Cinder", () => {
     await expect(page.getByText("Your seat is warm.")).toBeVisible({ timeout: 3000 });
   });
 
+  test("full tasting menu previews dishes on hover/click, jumps back to the fire, and expands inline on mobile", async ({ page }) => {
+    await page.goto("/templates/cinder");
+    await page.locator("#the-menu").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
+
+    const rows = page.locator(".cin-menu-row");
+    await expect(rows).toHaveCount(7);
+    await expect(page.locator(".cin-menu-plate-name")).toContainText("Sardine, vine flame");
+
+    // Hover previews course 05 in the sticky plate
+    await rows.nth(4).hover();
+    await expect(page.locator(".cin-menu-plate-name")).toContainText("Hake, slow grate");
+    await expect(page.locator('.cin-menu-plate-layer[data-active="true"] [data-asset]')).toHaveAttribute("data-asset", "course-hake");
+
+    // Click locks course 04 (Duck heart) even after pointer leaves the list
+    await rows.nth(3).click();
+    await page.mouse.move(10, 10);
+    await expect(rows.nth(3)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".cin-menu-plate-name")).toContainText("Duck heart, skewered");
+
+    // "See it on the fire" scrolls back up to course 04 inside #the-fire
+    await page.locator(".cin-menu-plate .cin-menu-jump").click();
+    await page.waitForTimeout(700);
+    await expect(page.locator(".cin-course-name")).toContainText("Duck heart, skewered");
+
+    // Mobile inline accordion expands tapped row with zero horizontal overflow
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator("#the-menu").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    await rows.nth(5).click();
+    await expect(page.locator(".cin-menu-item").nth(5)).toHaveAttribute("data-open", "true");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
   test("wood carousel continuously loops in real time and responds to controls and pause toggle", async ({ page }) => {
     await page.goto("/templates/cinder");
     await page.locator("#the-wood").scrollIntoViewIfNeeded();
