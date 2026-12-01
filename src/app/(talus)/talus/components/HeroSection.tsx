@@ -17,6 +17,7 @@ import {
   resolveLocalInferenceResponse,
   type LocalInferenceResult,
 } from '../lib/talus-data';
+import { HeroWaveBackdrop } from './HeroWaveBackdrop';
 
 export interface HeroSectionHandle {
   focusConsole: () => void;
@@ -266,144 +267,16 @@ export function HeroSection({ sectionRef }: HeroSectionProps) {
         </motion.div>
       </div>
 
-      {/* Volumetric Steel-Blue Light Curtain Stage + Interactive Command Box */}
+      {/* Animated Volumetric Steel-Blue Optical Wave Stage + Interactive Command Box */}
       <div className="relative mt-10 pt-8 pb-10">
-        {/* Symmetrical Volumetric Light Beams behind the Command Box */}
         <motion.div
           aria-hidden="true"
           initial={prefersReduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.65, delay: 0.16, ease: PRECISION_EASE }}
-          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[380px] sm:h-[430px] overflow-hidden"
+          transition={{ duration: 0.72, delay: 0.14, ease: PRECISION_EASE }}
+          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[460px] sm:h-[540px] overflow-hidden"
         >
-          {/* Wide deep cobalt horizontal horizon halo */}
-          <div
-            className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[290px]"
-            style={{
-              background:
-                'radial-gradient(62% 52% at 50% 50%, rgba(59,130,246,0.52) 0%, rgba(30,58,138,0.42) 48%, rgba(5,7,10,0) 86%)',
-            }}
-          />
-
-          {/* Symmetrical fluted vertical steel-blue & ice-white light curtain */}
-          <div className="talus-beam-pulse absolute inset-0 max-w-[1360px] mx-auto">
-            {/* Left Symmetrical Vertical Beams */}
-            <div
-              className="absolute top-2 bottom-2 left-[4%] sm:left-[7%] w-[70px] sm:w-[110px] blur-[22px]"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(5,7,10,0) 0%, rgba(30,58,138,0.55) 28%, rgba(147,197,253,0.75) 54%, rgba(37,99,235,0.45) 78%, rgba(5,7,10,0) 100%)',
-              }}
-            />
-            <div
-              className="absolute top-0 bottom-0 left-[12%] sm:left-[15%] w-[90px] sm:w-[140px] blur-[20px]"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(5,7,10,0) 0%, rgba(59,130,246,0.75) 26%, rgba(224,242,254,0.95) 52%, rgba(59,130,246,0.7) 78%, rgba(5,7,10,0) 100%)',
-              }}
-            />
-            <div
-              className="absolute top-4 bottom-4 left-[22%] sm:left-[24%] w-[64px] sm:w-[95px] blur-[16px]"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(5,7,10,0) 0%, rgba(37,99,235,0.65) 30%, rgba(219,234,254,0.88) 55%, rgba(30,58,138,0.5) 82%, rgba(5,7,10,0) 100%)',
-              }}
-            />
-
-            {/* Right Symmetrical Vertical Beams (exact mirror) */}
-            <div
-              className="absolute top-4 bottom-4 right-[22%] sm:right-[24%] w-[64px] sm:w-[95px] blur-[16px]"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(5,7,10,0) 0%, rgba(37,99,235,0.65) 30%, rgba(219,234,254,0.88) 55%, rgba(30,58,138,0.5) 82%, rgba(5,7,10,0) 100%)',
-              }}
-            />
-            <div
-              className="absolute top-0 bottom-0 right-[12%] sm:right-[15%] w-[90px] sm:w-[140px] blur-[20px]"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(5,7,10,0) 0%, rgba(59,130,246,0.75) 26%, rgba(224,242,254,0.95) 52%, rgba(59,130,246,0.7) 78%, rgba(5,7,10,0) 100%)',
-              }}
-            />
-            <div
-              className="absolute top-2 bottom-2 right-[4%] sm:right-[7%] w-[70px] sm:w-[110px] blur-[22px]"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(5,7,10,0) 0%, rgba(30,58,138,0.55) 28%, rgba(147,197,253,0.75) 54%, rgba(37,99,235,0.45) 78%, rgba(5,7,10,0) 100%)',
-              }}
-            />
-
-            {/* Symmetrical shoulder flares behind left & right edges of the command box */}
-            <div
-              className="absolute left-[14%] sm:left-[18%] top-1/2 -translate-y-1/2 w-[300px] sm:w-[420px] h-[220px] blur-[38px]"
-              style={{
-                background:
-                  'radial-gradient(ellipse at center, rgba(224,242,254,0.72) 0%, rgba(59,130,246,0.52) 42%, rgba(30,58,138,0.18) 72%, rgba(5,7,10,0) 100%)',
-              }}
-            />
-            <div
-              className="absolute right-[14%] sm:right-[18%] top-1/2 -translate-y-1/2 w-[300px] sm:w-[420px] h-[220px] blur-[38px]"
-              style={{
-                background:
-                  'radial-gradient(ellipse at center, rgba(224,242,254,0.72) 0%, rgba(59,130,246,0.52) 42%, rgba(30,58,138,0.18) 72%, rgba(5,7,10,0) 100%)',
-              }}
-            />
-          </div>
-
-          {/* Feathered optical fluted glass light-curtain SVG overlay */}
-          <svg
-            className="absolute inset-0 w-full h-full opacity-65 mix-blend-screen"
-            preserveAspectRatio="none"
-            viewBox="0 0 1440 420"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <filter id="beam-soft-blur" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="14" />
-              </filter>
-              <linearGradient id="beam-vert-fade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#05070A" stopOpacity="0" />
-                <stop offset="22%" stopColor="#3B82F6" stopOpacity="0.52" />
-                <stop offset="50%" stopColor="#E0F2FE" stopOpacity="0.92" />
-                <stop offset="78%" stopColor="#2563EB" stopOpacity="0.48" />
-                <stop offset="100%" stopColor="#05070A" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="beam-soft-fade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#05070A" stopOpacity="0" />
-                <stop offset="28%" stopColor="#1E3A8A" stopOpacity="0.4" />
-                <stop offset="52%" stopColor="#93C5FD" stopOpacity="0.68" />
-                <stop offset="82%" stopColor="#1E3A8A" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#05070A" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <g filter="url(#beam-soft-blur)">
-              <rect x="120" y="30" width="38" height="360" rx="19" fill="url(#beam-soft-fade)" />
-              <rect x="196" y="10" width="56" height="400" rx="28" fill="url(#beam-vert-fade)" />
-              <rect x="278" y="25" width="40" height="370" rx="20" fill="url(#beam-soft-fade)" />
-              <rect x="342" y="42" width="26" height="336" rx="13" fill="url(#beam-vert-fade)" />
-              <rect x="1072" y="42" width="26" height="336" rx="13" fill="url(#beam-vert-fade)" />
-              <rect x="1122" y="25" width="40" height="370" rx="20" fill="url(#beam-soft-fade)" />
-              <rect x="1188" y="10" width="56" height="400" rx="28" fill="url(#beam-vert-fade)" />
-              <rect x="1282" y="30" width="38" height="360" rx="19" fill="url(#beam-soft-fade)" />
-            </g>
-          </svg>
-
-          {/* Seamless top, bottom, and lateral obsidian vignette */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, #05070A 0%, rgba(5,7,10,0) 24%, rgba(5,7,10,0) 76%, #05070A 100%)',
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(90deg, #05070A 0%, rgba(5,7,10,0) 14%, rgba(5,7,10,0) 86%, #05070A 100%)',
-            }}
-          />
+          <HeroWaveBackdrop isActive={isStreaming} pulseKey={egressPulseKey} />
         </motion.div>
 
         {/* Dark Interactive Local Inference Command Box (Terminal Boot Reveal) */}
