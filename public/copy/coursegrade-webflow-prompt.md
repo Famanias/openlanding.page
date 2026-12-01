@@ -50,7 +50,9 @@ Create or select a Variable Collection named **`Course & Grade Tokens`**, then c
 |---|---|---|---|
 | `Font / Serif` | `--font-serif` | `var(--font-serif)` | Fallback: `Source Serif 4, Georgia, serif` |
 | `Font / Sans` | `--font-sans` | `var(--font-sans)` | Fallback: `Inter Tight, system-ui, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-mono)` | Fallback: `var(--font-geist-mono), Geist Mono, ui-monospace, monospace` |
+| `Font / Mono` | `--font-mono` | `var(--font-mono)` | Fallback: `Geist Mono, ui-monospace, monospace` |
+| `Font / Source Serif 4` | `--font-source-serif-4` | `Source Serif 4` | Google Font: `Source Serif 4` |
+| `Font / Inter Tight` | `--font-inter-tight` | `Inter Tight` | Google Font: `Inter Tight` |
 | `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
 
 ### Size Variables (`create_size_variable`)
@@ -95,5 +97,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Course & Grade Scoped Styles** (`coursegrade-styles-1`, placement: `head`, 12502 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Course & Grade Scoped Styles** (`coursegrade-styles-1`, placement: `head`, 12478 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **Course & Grade Interactive Runtime Bridge** (`coursegrade-runtime-1`, placement: `footer`, 278 / 45000 chars): Loads motion in page footer custom code with prefers-reduced-motion guard.
