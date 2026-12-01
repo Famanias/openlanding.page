@@ -44,9 +44,8 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
 
   return (
     <div className="bg-white">
-      {/* Velvety Full-Bleed Dual-Wash Atmospheric Pre-Footer CTA Band */}
-      <section className="relative overflow-hidden py-24 sm:py-32">
-        {/* Seamless Soft Apricot (Left) -> Pure Luminous White (Center) -> Soft Iris (Right) Drifting Horizon Wash */}
+      {/* Atmospheric Pre-Footer CTA Band */}
+      <section className="relative overflow-hidden py-20 sm:py-28">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -58,10 +57,10 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                 : { x: [-20, 24, -20], y: [-12, 16, -12], scale: [1, 1.04, 1] }
             }
             transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -bottom-24 -left-24 w-[660px] h-[460px] rounded-full blur-[95px] opacity-90 will-change-transform"
+            className="absolute -bottom-24 -left-24 w-[660px] h-[460px] rounded-full blur-[95px] opacity-85 will-change-transform"
             style={{
               background:
-                'radial-gradient(ellipse 62% 72% at 50% 50%, rgba(252,226,208,0.92) 0%, rgba(253,236,226,0.45) 52%, rgba(255,255,255,0) 78%)',
+                'radial-gradient(ellipse 62% 72% at 50% 50%, rgba(252,226,208,0.9) 0%, rgba(253,236,226,0.42) 52%, rgba(255,255,255,0) 78%)',
             }}
           />
           <motion.div
@@ -71,10 +70,10 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                 : { x: [22, -22, 22], y: [14, -14, 14], scale: [1, 0.97, 1] }
             }
             transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -top-16 -right-24 w-[680px] h-[480px] rounded-full blur-[95px] opacity-90 will-change-transform"
+            className="absolute -top-16 -right-24 w-[680px] h-[480px] rounded-full blur-[95px] opacity-85 will-change-transform"
             style={{
               background:
-                'radial-gradient(ellipse 62% 74% at 50% 50%, rgba(212,224,255,0.92) 0%, rgba(224,231,255,0.46) 52%, rgba(255,255,255,0) 78%)',
+                'radial-gradient(ellipse 62% 74% at 50% 50%, rgba(212,224,255,0.9) 0%, rgba(224,231,255,0.44) 52%, rgba(255,255,255,0) 78%)',
             }}
           />
           <div
@@ -87,27 +86,20 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.48, ease: EASE_PRECISION }}
+          transition={{ duration: 0.45, ease: EASE_PRECISION }}
           className="relative max-w-[1280px] mx-auto px-6 text-center"
         >
-          <p className="font-mono text-xs font-medium text-[#4F46E5]">
-            Production Ready
-          </p>
-          <h2 className="mt-3 text-3xl sm:text-5xl lg:text-[50px] font-semibold tracking-[-0.036em] leading-[1.06] text-balance max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-5xl lg:text-[50px] font-semibold tracking-[-0.036em] leading-[1.06] text-balance max-w-2xl mx-auto">
             <span className="block text-[#11131A]">
               Ship agents your ops team
             </span>
-            <span className="block text-[#606575]">can actually trust.</span>
+            <span className="block text-[#606575]">can trust.</span>
           </h2>
-          <p className="mt-5 text-sm sm:text-base text-[#606575] max-w-lg mx-auto leading-relaxed">
-            Deploy typed tool contracts, idempotent retries, and human-in-the-loop
-            approval gates in under ten minutes.
-          </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <MagneticButton
               type="button"
               onClick={() => onOpenModal({ mode: 'start' })}
@@ -118,39 +110,36 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
             <button
               type="button"
               onClick={() => onOpenModal({ mode: 'demo' })}
-              className="rounded-full px-6 py-3 text-sm font-medium text-[#11131A] bg-white/95 border border-[#E3E7F2] shadow-[0_2px_12px_rgba(17,19,26,0.04),inset_0_1px_0_rgba(255,255,255,1)] hover:bg-[#F9FAFD] hover:border-[#CFD6EA] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2"
+              className="rounded-full px-6 py-3 text-sm font-medium text-[#11131A] bg-white border border-[#E3E7F2] hover:bg-[#F9FAFD] hover:border-[#CFD6EA] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2"
             >
-              Book Architecture Review
+              Book Review
             </button>
           </div>
         </motion.div>
       </section>
 
-      {/* Full Editorial Footer */}
+      {/* Editorial Footer */}
       <footer
         id="footer-docs"
-        className="bg-white border-t border-[#EAEDF6] pt-16 pb-0 overflow-hidden"
+        className="bg-white border-t border-[#EAEDF6] pt-14 pb-0 overflow-hidden"
       >
-        <div className="max-w-[1280px] mx-auto px-6 pb-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Column 1: Brand & Contact */}
+        <div className="max-w-[1280px] mx-auto px-6 pb-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-3">
             <WeftLogo />
-            <p className="mt-4 text-sm text-[#606575] leading-relaxed max-w-[26ch]">
-              Deterministic multi-step AI workflow runtime for engineering and
-              operations teams.
+            <p className="mt-3 text-sm text-[#606575]">
+              Deterministic AI workflow runtime.
             </p>
             <a
               href="mailto:hello@weft.agents"
-              className="mt-4 inline-block font-mono text-xs text-[#4F46E5] hover:text-[#3730A3] transition-colors"
+              className="mt-3 inline-block font-mono text-xs text-[#4F46E5] hover:text-[#3730A3] transition-colors"
             >
               hello@weft.agents
             </a>
           </div>
 
-          {/* Column 2: Product */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-semibold text-[#11131A]">Product</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#606575]">
+            <ul className="mt-3.5 space-y-2 text-sm text-[#606575]">
               <li>
                 <a
                   href="#control-plane"
@@ -172,7 +161,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                   href="#reliability"
                   className="hover:text-[#11131A] transition-colors"
                 >
-                  Guardrails
+                  Reliability
                 </a>
               </li>
               <li>
@@ -186,16 +175,15 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
             </ul>
           </div>
 
-          {/* Column 3: Developers */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-semibold text-[#11131A]">Developers</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#606575]">
+            <ul className="mt-3.5 space-y-2 text-sm text-[#606575]">
               <li>
                 <a
                   href="#control-plane"
                   className="hover:text-[#11131A] transition-colors"
                 >
-                  Documentation
+                  Docs
                 </a>
               </li>
               <li>
@@ -225,14 +213,12 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
             </ul>
           </div>
 
-          {/* Column 4: Release Notes Dispatch */}
           <div className="lg:col-span-5">
             <h3 className="text-xs font-semibold text-[#11131A]">
               Release Notes
             </h3>
-            <p className="mt-2.5 text-sm text-[#606575]">
-              Monthly runtime engineering notes, connector schemas, and SLA
-              benchmarks. Zero marketing fluff.
+            <p className="mt-2 text-sm text-[#606575]">
+              Monthly runtime engineering notes.
             </p>
 
             {subscribedEmail ? (
@@ -243,11 +229,10 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                 <div className="flex items-center gap-2.5 text-xs text-[#3730A3]">
                   <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
                   <span>
-                    Dispatch confirmed for{' '}
+                    Subscribed:{' '}
                     <strong className="font-mono font-medium">
                       {subscribedEmail}
                     </strong>
-                    .
                   </span>
                 </div>
                 <button
@@ -276,7 +261,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                     if (error) setError(null);
                   }}
                   placeholder="eng@company.com"
-                  className="flex-1 min-w-0 rounded-full bg-[#F9FAFD] border border-[#E5E8F2] px-4 py-2.5 text-sm text-[#11131A] placeholder:text-[#8E94A8] focus:outline-none focus:border-[#6366F1] focus:bg-white transition-colors"
+                  className="flex-1 min-w-0 rounded-full bg-[#F9FAFD] border border-[#E5E8F2] px-4 py-2.5 text-sm text-[#11131A] placeholder:text-[#666D80] focus:outline-none focus:border-[#6366F1] focus:bg-white transition-colors"
                 />
                 <button
                   type="submit"
@@ -295,17 +280,11 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
           </div>
         </div>
 
-        {/* Quiet Baseline Bar */}
-        <div className="max-w-[1280px] mx-auto px-6 py-5 border-t border-[#EAEDF6] flex flex-wrap items-center justify-between gap-4 text-xs text-[#606575]">
-          <p className="font-mono">
-            © 2026 weft workflows · MIT Template · Privacy · Security
-          </p>
-          <p className="font-mono text-[11px] text-[#8E94A8]">
-            Deterministic State-Machine Runtime
-          </p>
+        <div className="max-w-[1280px] mx-auto px-6 py-4 border-t border-[#EAEDF6] flex flex-wrap items-center justify-between gap-4 text-xs text-[#606575]">
+          <p className="font-mono">© 2026 weft · MIT · Privacy · Security</p>
         </div>
 
-        {/* Signature Edge-to-Edge Oversized Bottom-Cropped Display Wordmark with Scroll Parallax */}
+        {/* Signature Oversized Bottom-Cropped Display Wordmark */}
         <div
           ref={wordmarkRef}
           className="w-full overflow-hidden pt-2"
@@ -313,7 +292,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
         >
           <motion.div
             style={prefersReducedMotion ? undefined : { y: wordmarkY }}
-            className={`text-[20vw] font-bold tracking-[-0.055em] leading-[0.72] bg-gradient-to-b from-[#6366F1] to-[#4F46E5] bg-clip-text text-transparent opacity-90 select-none text-center will-change-transform ${
+            className={`text-[20vw] font-bold tracking-[-0.04em] leading-[0.72] text-[#4F46E5] opacity-90 select-none text-center will-change-transform ${
               prefersReducedMotion ? 'translate-y-[18%]' : ''
             }`}
           >
