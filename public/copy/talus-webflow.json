@@ -91,8 +91,7 @@
       "cssSelectors": [
         ".talus-surface",
         ".055",
-        ".talus-surface-featured",
-        ".talus-beam-pulse"
+        ".talus-surface-featured"
       ]
     }
   ],
@@ -102,10 +101,10 @@
       "location": "head",
       "title": "talus Scoped Styles",
       "maxChars": 45000,
-      "charCount": 1918,
+      "charCount": 1518,
       "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
       "dependencies": [],
-      "code": "@theme inline {\r\n  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;\r\n  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    background-color: #05070a;\r\n    color: #f8fafc;\r\n    color-scheme: dark;\r\n  }\r\n\r\n  body {\r\n    background-color: #05070a;\r\n    color: #f8fafc;\r\n  }\r\n}\r\n\r\n/* Deep matte obsidian surface with subtle inner micro-grid texture */\r\n.talus-surface {\r\n  background-color: #090d14;\r\n  background-image:\r\n    radial-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px);\r\n  background-size: 20px 20px;\r\n  border: 1px solid rgba(255, 255, 255, 0.08);\r\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);\r\n}\r\n\r\n/* Featured matte obsidian card with precision 1px steel-blue top-edge highlight */\r\n.talus-surface-featured {\r\n  background-color: #090d14;\r\n  background-image:\r\n    radial-gradient(\r\n      65% 36% at 50% 0%,\r\n      rgba(59, 130, 246, 0.1) 0%,\r\n      rgba(9, 13, 20, 0) 100%\r\n    ),\r\n    radial-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px);\r\n  background-size: 100% 100%, 20px 20px;\r\n  border: 1px solid rgba(255, 255, 255, 0.09);\r\n  border-top-color: rgba(96, 165, 250, 0.55);\r\n  box-shadow:\r\n    inset 0 1px 0 rgba(147, 197, 253, 0.35),\r\n    0 24px 60px -30px rgba(37, 99, 235, 0.35);\r\n}\r\n\r\n/* Subtle breathing animation for hero light beams (disabled under reduced motion) */\r\n@keyframes talus-beam-breathe {\r\n  0%,\r\n  100% {\r\n    opacity: 0.88;\r\n    transform: scaleY(1);\r\n  }\r\n  50% {\r\n    opacity: 1;\r\n    transform: scaleY(1.03);\r\n  }\r\n}\r\n\r\n.talus-beam-pulse {\r\n  animation: talus-beam-breathe 7s ease-in-out infinite;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .talus-beam-pulse {\r\n    animation: none !important;\r\n  }\r\n  *,\r\n  *::before,\r\n  *::after {\r\n    scroll-behavior: auto !important;\r\n  }\r\n}"
+      "code": "@theme inline {\r\n  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;\r\n  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    background-color: #05070a;\r\n    color: #f8fafc;\r\n    color-scheme: dark;\r\n  }\r\n\r\n  body {\r\n    background-color: #05070a;\r\n    color: #f8fafc;\r\n  }\r\n}\r\n\r\n/* Deep matte obsidian surface with subtle inner micro-grid texture */\r\n.talus-surface {\r\n  background-color: #090d14;\r\n  background-image:\r\n    radial-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px);\r\n  background-size: 20px 20px;\r\n  border: 1px solid rgba(255, 255, 255, 0.08);\r\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);\r\n}\r\n\r\n/* Featured matte obsidian card with precision 1px steel-blue top-edge highlight */\r\n.talus-surface-featured {\r\n  background-color: #090d14;\r\n  background-image:\r\n    radial-gradient(\r\n      65% 36% at 50% 0%,\r\n      rgba(59, 130, 246, 0.1) 0%,\r\n      rgba(9, 13, 20, 0) 100%\r\n    ),\r\n    radial-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px);\r\n  background-size: 100% 100%, 20px 20px;\r\n  border: 1px solid rgba(255, 255, 255, 0.09);\r\n  border-top-color: rgba(96, 165, 250, 0.55);\r\n  box-shadow:\r\n    inset 0 1px 0 rgba(147, 197, 253, 0.35),\r\n    0 24px 60px -30px rgba(37, 99, 235, 0.35);\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  *,\r\n  *::before,\r\n  *::after {\r\n    scroll-behavior: auto !important;\r\n  }\r\n}"
     },
     {
       "id": "talus-runtime-1",
