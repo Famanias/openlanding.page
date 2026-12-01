@@ -15,7 +15,7 @@ export function Cooks() {
           />
         </Reveal>
         <div>
-          <Reveal as="p" variant="draw" className="cin-eyebrow cin-mono"><span className="cin-rule" />04 — The cooks</Reveal>
+          <Reveal as="p" variant="draw" className="cin-eyebrow cin-mono"><span className="cin-rule" />05 — The cooks</Reveal>
           <h2 id="cooks-title" className="cin-sr-only">The cooks</h2>
           <SplitLines
             as="blockquote"

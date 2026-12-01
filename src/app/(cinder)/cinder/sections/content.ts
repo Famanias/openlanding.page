@@ -2,6 +2,7 @@ import type { SectionId } from "../fire/FireContext";
 
 export const NAV: readonly { id: SectionId; href: string; label: string }[] = [
   { id: "the-fire", href: "#the-fire", label: "The fire" },
+  { id: "the-menu", href: "#the-menu", label: "The menu" },
   { id: "the-wood", href: "#the-wood", label: "The wood" },
   { id: "the-cooks", href: "#the-cooks", label: "The cooks" },
   { id: "reserve", href: "#reserve", label: "Reserve" },
