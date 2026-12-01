@@ -14,6 +14,7 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[]; includeDownload?: boolean }
 > = {
+  solway: { name: "solway", dependencies: ["lucide-react", "motion"] },
   cinder: { name: "Cinder", dependencies: ["lenis"] },
   coursegrade: { name: "Course & Grade", dependencies: ["lucide-react", "motion"] },
   albedo: { name: "albedo", dependencies: ["lucide-react", "motion"] },
