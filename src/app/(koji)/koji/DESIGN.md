@@ -2,7 +2,7 @@
 
 A landing page for a fictional fermentation-focused Japanese restaurant inside an imagined 1972 Metabolist concrete tower in Ginza. **Everything is flat 1960s–90s Japanese brutalism, except the food, which is 3D:**
 
-- a real-time, procedural nigiri in the hero;
+- a real-time, procedural nigiri in the reservation section;
 - a scroll-scrubbed video "food flight" through the omakase courses.
 
 ## Requirements
@@ -53,9 +53,9 @@ npm i three @types/three
 
 - **Top bar** (sticky, 72px, sumi): the hanko plus "KŌJI 麹" on the left, and the **noren curtain** on the right. That's five hanging panels split by 4px slits, each a nav link: kanji, with the English label from 900px up, and a 4px shu hem. On hover a panel turns shu and drops 4px.
 - **Hero** (sumi):
-  - The mono kicker, the giant wordmark, a lead paragraph and a shu "Reserve a seat" button.
-  - The dish (square, up to 560px).
-  - A **vertical 麹** column at washi 14% on desktop, or a faint background glyph on phones.
+  - Full-bleed 16:9 background photograph (`hero-bg`) of the fourteenth-floor board-marked concrete counter, steaming stoneware bowl and circular Metabolist porthole window, with a dark left-side sumi scrim for typography legibility.
+  - The mono kicker, the giant wordmark, a lead paragraph and a shu "Reserve a seat" button anchored on the dark left side.
+  - A **vertical 麹** glyph in the upper-left at washi 14%.
   - Underneath, the full-width **shu signage strip**: `OPEN 18:00–23:00 · 11 COURSES · 12 SEATS · B1–14F · TOWER 1972 · GINZA`.
 - **Slabs:** each section is a full-width slab with a 3px rule on top, alternating béton (kitchen, reserve), sumi (omakase, chef) and washi (building). Gutter `clamp(16px, 4vw, 64px)`. Corners are square. The only shadow is the reservation card's hard `10px 10px 0` sumi offset.
 
@@ -65,11 +65,11 @@ npm i three @types/three
 | `omakase` | sumi | "Eleven courses. One counter." The **food flight**, then the menu card: hanko, "Autumn menu · ¥38,000", and the 11 courses in five groups in DM Mono |
 | `building` | washi | `building-exterior` (3:4), "A tower built to be rebuilt.", the Metabolist story, a facts list, the `stoneware` detail |
 | `chef` | sumi | "Ren Ishikawa." A pull quote with a 6px shu rule, bio, `chef` photo (4:5) |
-| `reserve` | béton | "Twelve seats. Two seatings." The reservation card (below) |
+| `reserve` | béton | "Twelve seats. Two seatings." The reservation card alongside the interactive 3D nigiri (`#dish`) |
 
-## 3D: the hero dish (`dish/`)
+## 3D: the reserve dish (`dish/`)
 
-- `three/webgpu` `WebGPURenderer`, with `forceWebGL` when there's no WebGPU adapter. Alpha canvas over sumi, ACES tone mapping at exposure 0.9, PCF soft shadows.
+- `three/webgpu` `WebGPURenderer`, with `forceWebGL` when there's no WebGPU adapter. Alpha canvas over béton, ACES tone mapping at exposure 0.9, PCF soft shadows.
 - **Procedural, no model files:**
   - **Rice:** an ellipsoid bed (1.05 × 0.42 × 0.52) with lumpy TSL noise, plus **680 instanced capsule grains** laid tangent to the surface (seeded RNG, so it's identical on every load).
   - **Fish:** a box slab (2.36 × 0.13 × 1.12, 64×3×28 segments) draped as `0.34 − 0.4u⁴ − 0.1u²` along its length, with a slight sag across.
@@ -180,7 +180,8 @@ Flight stills also get this locked-camera clause:
 
 | # | Filename | Aspect | Where it's used |
 |---|---|---|---|
-| 1 | `hero-dish-poster.png` | 1:1 | Hero: static poster shown before and instead of the real-time 3D dish |
+| 0 | `hero-bg.jpg` | 16:9 | Hero: full-bleed 14th-floor counter architectural background at dusk |
+| 1 | `hero-dish-poster.png` | 1:1 | Reserve: static poster shown before and instead of the real-time 3D dish |
 | 2 | `flight-sakizuke.png` | 16:9 | Food flight scene 1: sakizuke (first bites). Video start frame |
 | 3 | `flight-mukozuke.png` | 16:9 | Food flight scene 2: mukōzuke (sashimi). Video start frame |
 | 4 | `flight-yakimono.png` | 16:9 | Food flight scene 3: yakimono (grilled). Video start frame |
