@@ -3666,7 +3666,7 @@ RAW_TEMPLATES.push({
   badges: ["Heat-Driven Scroll", "Turnable Courses", "Seat Chart Booking"],
   previewImage: "/templates/cinder/preview-1600.webp",
   promptMarkdown: CINDER_PROMPT,
-  model: "Claude Opus 5.5 Low",
+  model: "Gemini 4 Neon xHigh",
 });
 
 RAW_TEMPLATES.push(
@@ -3683,7 +3683,7 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/solway/preview-1600.webp",
     promptMarkdown: SOLWAY_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
@@ -3699,7 +3699,7 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/weft/preview-1600.webp",
     promptMarkdown: WEFT_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 );
 
