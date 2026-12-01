@@ -3,21 +3,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Crosshair, Menu, ShoppingBag, X, ArrowRight } from 'lucide-react';
 import { Logo } from './Logo';
-import type { ScrollTelemetryPhase } from '../lib/hydrology';
 
 export type NavSectionId = 'runoff-lab' | 'scopes' | 'masonry' | 'surveys';
 
 const NAV_ITEMS: { id: NavSectionId; label: string; href: string }[] = [
-  { id: 'runoff-lab', label: 'Runoff Lab', href: '#runoff-lab' },
+  { id: 'runoff-lab', label: 'Runoff', href: '#runoff-lab' },
   { id: 'scopes', label: 'Scopes', href: '#scopes' },
-  { id: 'masonry', label: 'Masonry', href: '#masonry' },
+  { id: 'masonry', label: 'Craft', href: '#masonry' },
   { id: 'surveys', label: 'Surveys', href: '#surveys' },
 ];
 
 interface HeaderProps {
   headerState: 'top' | 'scrolled' | 'hidden';
   activeSection: NavSectionId;
-  telemetry: ScrollTelemetryPhase;
   gradeLaserActive: boolean;
   onToggleGradeLaser: () => void;
   bagCount: number;
@@ -28,7 +26,6 @@ interface HeaderProps {
 export function Header({
   headerState,
   activeSection,
-  telemetry,
   gradeLaserActive,
   onToggleGradeLaser,
   bagCount,
@@ -80,14 +77,12 @@ export function Header({
           headerState === 'scrolled' ? 'py-2.5' : 'py-3 sm:py-3.5'
         }`}
       >
-        {/* 2px Grade Progress Rail */}
         <div
           aria-hidden="true"
           className="grade-progress-rail pointer-events-none absolute top-0 left-0 right-0 h-[2px]"
         />
 
-        <div className="hero-header-enter mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-6 lg:px-10">
-          {/* Left: Brand Logo */}
+        <div className="hero-header-enter mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-10">
           <a
             href="#top"
             onClick={(e) => handleNavClick(e, '#top')}
@@ -97,11 +92,10 @@ export function Header({
             <Logo tone="light" showWordmark />
           </a>
 
-          {/* Center: Clean Text Navigation with Sliding Active Bar */}
           <nav
             ref={navRef}
             aria-label="Primary sections"
-            className="relative hidden lg:flex items-center gap-6"
+            className="relative hidden lg:flex items-center gap-7"
           >
             {NAV_ITEMS.map((item, idx) => {
               const isActive = activeSection === item.id;
@@ -133,18 +127,7 @@ export function Header({
             />
           </nav>
 
-          {/* Right: Telemetry Readout, [X] Grade Laser Toggle, Bag, Primary CTA */}
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            {/* Scroll-Linked Grade & Runoff Telemetry Readout (clean unboxed mono rule) */}
-            <div
-              data-testid="header-telemetry"
-              className="hidden xl:flex items-center gap-2 border-r border-[#F5F3EE]/16 pr-3.5 font-mono text-[11px] tracking-[0.05em] text-[#E6E4DC] tabular-nums whitespace-nowrap shrink-0"
-            >
-              <span className="text-[#B8532A]">+</span>
-              <span>{telemetry.primaryText}</span>
-            </div>
-
-            {/* Global [X] Grade Laser Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onToggleGradeLaser}
@@ -157,11 +140,10 @@ export function Header({
               }`}
             >
               <Crosshair className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">[X] Grade Laser</span>
+              <span className="hidden sm:inline">[X] Laser</span>
               <span className="sm:hidden">X</span>
             </button>
 
-            {/* Scope & Sample Bag Drawer Button */}
             <button
               type="button"
               onClick={onOpenBag}
@@ -170,15 +152,11 @@ export function Header({
             >
               <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Bag</span>
-              <span
-                data-testid="bag-count"
-                className="tabular-nums text-[#E6E4DC]"
-              >
+              <span data-testid="bag-count" className="tabular-nums text-[#E6E4DC]">
                 ({bagCount})
               </span>
             </button>
 
-            {/* Primary CTA */}
             <a
               href="#estimator"
               onClick={(e) => handleNavClick(e, '#estimator')}
@@ -186,15 +164,14 @@ export function Header({
             >
               <span className="btn-roll-wrap">
                 <span className="btn-roll-label">
-                  Book Site Walk <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  Site Walk <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="btn-roll-label" aria-hidden="true">
-                  Book Site Walk <ArrowRight className="h-3.5 w-3.5" />
+                  Site Walk <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </span>
             </a>
 
-            {/* Mobile Menu Trigger */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
@@ -208,43 +185,36 @@ export function Header({
         </div>
       </header>
 
-      {/* Full-Screen Mobile Menu Panel expanding via clip-path: circle() */}
       <div
         data-open={mobileMenuOpen ? 'true' : 'false'}
         aria-hidden={!mobileMenuOpen}
         className="mobile-menu-panel fixed inset-0 z-40 flex flex-col justify-between bg-[#131714] px-6 pt-24 pb-24 text-[#F5F3EE] lg:hidden"
       >
-        <div>
-          <p className="font-mono text-[11px] tracking-[0.1em] uppercase text-[#B8532A]">
-            ASHEVILLE, NC · CHARLOTTESVILLE, VA
-          </p>
-          <div className="mt-6 flex flex-col border-t border-[#F5F3EE]/14">
-            {[
-              ...NAV_ITEMS,
-              { id: 'estimator', label: 'Yard Estimator & Site Walk', href: '#estimator' },
-            ].map((item, idx) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                style={{
-                  transitionDelay: mobileMenuOpen ? `${120 + idx * 55}ms` : '0ms',
-                }}
-                className={`flex items-center justify-between border-b border-[#F5F3EE]/14 py-4 font-serif text-2xl font-semibold text-[#F5F3EE] transition-transform duration-300 ${
-                  mobileMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-                }`}
-              >
-                <span>{item.label}</span>
-                <ArrowRight className="h-5 w-5 text-[#B8532A]" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
+        <div className="flex flex-col border-t border-[#F5F3EE]/14">
+          {[
+            ...NAV_ITEMS,
+            { id: 'estimator', label: 'Estimator', href: '#estimator' },
+          ].map((item, idx) => (
+            <a
+              key={item.id}
+              href={item.href}
+              onClick={(e) => handleNavClick(e, item.href)}
+              style={{
+                transitionDelay: mobileMenuOpen ? `${120 + idx * 55}ms` : '0ms',
+              }}
+              className={`flex items-center justify-between border-b border-[#F5F3EE]/14 py-4 font-serif text-2xl font-semibold text-[#F5F3EE] transition-transform duration-300 ${
+                mobileMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+              }`}
+            >
+              <span>{item.label}</span>
+              <ArrowRight className="h-5 w-5 text-[#B8532A]" aria-hidden="true" />
+            </a>
+          ))}
         </div>
 
-        <div className="space-y-2 border-t border-[#F5F3EE]/14 pt-5 font-mono text-xs text-[#E6E4DC]/80 tabular-nums">
-          <p>{telemetry.primaryText}</p>
-          <p>NC LGC #84192 · VA CLASS A #2705-194032</p>
-        </div>
+        <p className="border-t border-[#F5F3EE]/14 pt-5 text-xs text-[#E6E4DC]/80">
+          Asheville, NC · Charlottesville, VA
+        </p>
       </div>
     </>
   );
