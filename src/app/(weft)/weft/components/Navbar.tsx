@@ -16,7 +16,6 @@ const NAV_LINKS = [
   { label: 'Playbooks', href: '#playbooks' },
   { label: 'Reliability', href: '#reliability' },
   { label: 'Pricing', href: '#pricing' },
-  { label: 'Docs', href: '#footer-docs' },
 ];
 
 export default function Navbar({ onOpenModal }: NavbarProps) {
@@ -33,7 +32,6 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-[#E6E9F2]">
       <div className="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
-        {/* Left: Brand */}
         <a
           href="#"
           aria-label="weft home"
@@ -42,7 +40,6 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           <WeftLogo />
         </a>
 
-        {/* Center: Quiet Desktop Nav */}
         <nav
           aria-label="Primary"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#606575]"
@@ -58,7 +55,6 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Right: Sign in + Tactile Beveled Iris CTA */}
         <div className="hidden md:flex items-center gap-4 shrink-0">
           <button
             type="button"
@@ -76,7 +72,6 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           </MagneticButton>
         </div>
 
-        {/* Mobile Drawer Trigger */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -88,7 +83,6 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         </button>
       </div>
 
-      {/* Responsive Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -136,7 +130,6 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         )}
       </AnimatePresence>
 
-      {/* Scroll-linked reading progress hairline */}
       <ScrollProgressBar />
     </header>
   );

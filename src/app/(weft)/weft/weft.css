@@ -10,6 +10,8 @@
     scroll-behavior: smooth;
     background-color: #ffffff;
     color: #11131a;
+    scrollbar-color: #cbd5e1 transparent;
+    scrollbar-width: thin;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -21,7 +23,22 @@
   body {
     background-color: #ffffff;
     color: #11131a;
+    caret-color: #4f46e5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #e0e7ff;
+    color: #11131a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
   }
 }

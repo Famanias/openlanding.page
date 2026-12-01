@@ -43,97 +43,97 @@ export interface WorkflowPreset {
 export const WORKFLOW_PRESETS: WorkflowPreset[] = [
   {
     id: 'invoice',
-    label: 'Invoice Reconciliation',
-    shortLabel: 'Invoice Reconciliation',
+    label: 'Invoices',
+    shortLabel: 'Invoices',
     traceId: 'tr_94a8c1',
     auditId: 'WF-8841',
     trigger: {
       event: 'stripe.invoice.overdue',
-      source: 'Stripe Billing Webhook',
-      timestamp: '09:14:02 UTC',
-      payloadPreview: '{ invoice: "inv_4921", amount: 18400, days_past: 14 }',
+      source: 'Stripe',
+      timestamp: '09:14 UTC',
+      payloadPreview: '{ id: "inv_4921", usd: 18400, days: 14 }',
       latencyMs: 24,
     },
     reasoning: {
       model: 'weft-router-small',
-      toolCall: 'query_ledger({ customer: "acme_eu", window: "90d" })',
+      toolCall: 'query_ledger({ customer: "acme_eu" })',
       scope: 'read:ledger',
-      schemaName: 'SplitTermProposal.v2',
-      summary: 'Verified 18-month on-time history; proposed 2x net-15 split plan.',
+      schemaName: 'SplitTerm.v2',
+      summary: 'Proposed 2× net-15 split plan.',
       latencyMs: 142,
     },
     approval: {
-      proposedAction: 'Send reminder + split terms',
-      targetSystem: 'Stripe + Gmail',
-      approverRole: 'AR Controller',
+      proposedAction: 'Send 2× split schedule',
+      targetSystem: 'Stripe · Gmail',
+      approverRole: 'Controller',
       idempotencyKey: 'idem_inv4921_v1',
-      diffPreview: 'POST /v1/invoices/inv_4921/schedule · 2 installments ($9,200)',
+      diffPreview: 'POST /inv_4921/schedule · 2 × $9,200',
       dispatchLabel: 'Approve & Dispatch',
-      completedSummary: 'Dispatched · Audit #WF-8841',
+      completedSummary: 'Dispatched · #WF-8841',
       latencyMs: 88,
     },
   },
   {
     id: 'security',
-    label: 'PR Security Triage',
-    shortLabel: 'PR Security Triage',
+    label: 'PR Security',
+    shortLabel: 'PR Security',
     traceId: 'tr_71d3e9',
     auditId: 'WF-8842',
     trigger: {
       event: 'github.pr.opened',
-      source: 'GitHub App Event',
-      timestamp: '09:18:45 UTC',
-      payloadPreview: '{ repo: "core-api", pr: 1408, files_changed: 7 }',
+      source: 'GitHub',
+      timestamp: '09:18 UTC',
+      payloadPreview: '{ repo: "core-api", pr: 1408, files: 7 }',
       latencyMs: 19,
     },
     reasoning: {
       model: 'weft-router-small',
-      toolCall: 'scan_diff({ pr: 1408, ruleset: "sql-authz-strict" })',
+      toolCall: 'scan_diff({ pr: 1408, rules: "sql-strict" })',
       scope: 'read:pull_request',
-      schemaName: 'SecurityReviewPatch.v3',
-      summary: 'Detected unparameterized WHERE clause in migration helper; drafted patch.',
+      schemaName: 'ReviewPatch.v3',
+      summary: 'Flagged raw WHERE clause; patch ready.',
       latencyMs: 168,
     },
     approval: {
-      proposedAction: 'Post inline patch',
-      targetSystem: 'GitHub Pull Request #1408',
+      proposedAction: 'Post inline SQL patch',
+      targetSystem: 'GitHub PR #1408',
       approverRole: 'Security Lead',
       idempotencyKey: 'idem_pr1408_patch',
-      diffPreview: 'REVIEW COMMENT · db/queries.ts:84 · bind $1 parameter',
+      diffPreview: 'db/queries.ts:84 · bind $1 parameter',
       dispatchLabel: 'Approve & Dispatch',
-      completedSummary: 'Dispatched · Audit #WF-8842',
+      completedSummary: 'Dispatched · #WF-8842',
       latencyMs: 74,
     },
   },
   {
     id: 'support',
-    label: 'Support Escalation',
-    shortLabel: 'Support Escalation',
+    label: 'Support',
+    shortLabel: 'Support',
     traceId: 'tr_52f0b4',
     auditId: 'WF-8843',
     trigger: {
       event: 'zendesk.ticket.p1',
-      source: 'Zendesk Priority Queue',
-      timestamp: '09:22:11 UTC',
-      payloadPreview: '{ ticket: "ZD-7712", tier: "Enterprise", region: "eu-west" }',
+      source: 'Zendesk',
+      timestamp: '09:22 UTC',
+      payloadPreview: '{ ticket: "ZD-7712", tier: "Enterprise" }',
       latencyMs: 21,
     },
     reasoning: {
       model: 'weft-router-small',
-      toolCall: 'inspect_account_health({ org: "northstar", logs: "15m" })',
+      toolCall: 'account_health({ org: "northstar" })',
       scope: 'read:telemetry',
-      schemaName: 'EscalationBrief.v1',
-      summary: 'Correlated 429 webhook spikes to expired OAuth token; drafted recovery reply.',
+      schemaName: 'Escalation.v1',
+      summary: 'Matched 429s to expired OAuth token.',
       latencyMs: 129,
     },
     approval: {
-      proposedAction: 'Escalate & send recovery steps',
-      targetSystem: 'Zendesk + Linear',
-      approverRole: 'On-Call Support Eng',
+      proposedAction: 'Escalate & send fix',
+      targetSystem: 'Zendesk · Linear',
+      approverRole: 'On-Call Eng',
       idempotencyKey: 'idem_zd7712_esc',
-      diffPreview: 'CREATE LIN-4821 · SEND customer reply with token rotation link',
+      diffPreview: 'LINK LIN-4821 · send rotation link',
       dispatchLabel: 'Approve & Dispatch',
-      completedSummary: 'Dispatched · Audit #WF-8843',
+      completedSummary: 'Dispatched · #WF-8843',
       latencyMs: 81,
     },
   },
@@ -152,7 +152,9 @@ export function createInitialRunState(
   return {
     presetId,
     phase: 'awaiting_approval',
-    elapsedMs: getPresetById(presetId).trigger.latencyMs + getPresetById(presetId).reasoning.latencyMs,
+    elapsedMs:
+      getPresetById(presetId).trigger.latencyMs +
+      getPresetById(presetId).reasoning.latencyMs,
     runCount: 1,
   };
 }
@@ -241,7 +243,6 @@ export function getStepStatus(
     if (phase === 'step2') return 'active';
     return 'done';
   }
-  // stepIndex === 3
   if (phase === 'step1' || phase === 'step2') return 'pending';
   if (phase === 'awaiting_approval') return 'paused';
   return 'done';
@@ -269,199 +270,193 @@ export interface PlaybookItem {
 export const PLAYBOOKS: PlaybookItem[] = [
   {
     id: 'ar-followup',
-    title: 'AR Follow-Up & Split-Term Collector',
+    title: 'AR Split-Term Collector',
     category: 'Finance',
-    metric: 'Avg recovery: -11 days DSO',
-    description:
-      'Monitors overdue Stripe invoices, checks historical ledger reliability, and drafts tailored split-payment schedules for controller sign-off.',
+    metric: '-11d DSO',
+    description: 'Drafts split plans on overdue Stripe invoices.',
     tools: ['Stripe', 'PostgreSQL', 'Slack'],
     trigger: 'stripe.invoice.overdue (days_past_due >= 7)',
     steps: [
       {
-        title: 'Fetch customer payment history',
+        title: 'Fetch payment history',
         tool: 'postgres.query_ledger',
-        detail: 'Read-only lookup of 12-month payment reliability and active contracts.',
+        detail: 'Read-only lookup of 12-month payment history.',
       },
       {
-        title: 'Generate split-term proposal',
+        title: 'Generate split proposal',
         tool: 'weft.structured_output',
-        detail: 'Produces typed JSON schedule validated against AR policy thresholds.',
+        detail: 'Validated JSON schedule matching AR policy.',
       },
       {
-        title: 'Controller approval & dispatch',
-        tool: 'slack.approval_gate → stripe.update',
-        detail: 'Blocks external email and Stripe schedule write until signed off.',
+        title: 'Approve & dispatch',
+        tool: 'slack.gate → stripe.update',
+        detail: 'Blocks external writes until controller signs off.',
       },
     ],
     guardrails: [
-      'Max discount cap strictly enforced at 0%',
-      'Idempotency key scoped per invoice ID + billing cycle',
-      'Human sign-off required for invoices above $2,500',
+      '0% max discount cap',
+      'Idempotency key per invoice + billing cycle',
+      'Human sign-off required above $2,500',
     ],
-    slaTarget: 'Median dispatch in 4.2 min',
+    slaTarget: '4.2 min median dispatch',
   },
   {
     id: 'vendor-invoice-matching',
-    title: 'Automated Vendor Invoice Matching',
+    title: 'Vendor Invoice Matching',
     category: 'Finance',
-    metric: '99.2% PO reconciliation',
-    description:
-      'Extracts line items from incoming vendor PDFs, reconciles against approved purchase orders, and flags variances over 2% before ERP sync.',
+    metric: '99.2% match',
+    description: 'Reconciles vendor PDFs against POs before ERP sync.',
     tools: ['Webhook', 'PostgreSQL', 'Notion'],
-    trigger: 'ap.invoice.received (PDF attachment parsed)',
+    trigger: 'ap.invoice.received',
     steps: [
       {
-        title: 'Normalize line items to schema',
+        title: 'Parse line items',
         tool: 'weft.parse_invoice_schema',
-        detail: 'Extracts SKU, unit price, tax rate, and currency with strict decimal types.',
+        detail: 'Extracts SKU, unit price, and tax with strict decimals.',
       },
       {
-        title: 'Three-way PO & receipt match',
+        title: '3-way PO match',
         tool: 'postgres.match_purchase_order',
-        detail: 'Cross-checks quantities and approved vendor rate cards deterministically.',
+        detail: 'Verifies quantities and approved vendor rate cards.',
       },
       {
-        title: 'Variance gate & ERP journal write',
+        title: 'Variance gate',
         tool: 'erp.stage_payment_batch',
-        detail: 'Auto-stages exact matches; routes >2% variance to Finance Ops.',
+        detail: 'Auto-stages exact matches; routes >2% variance to Finance.',
       },
     ],
     guardrails: [
-      'Zero silent rounding—currency precision locked to 4 decimals',
-      'Duplicate invoice hash check blocks double-payment',
-      'Scoped ephemeral ERP write token expires in 60s',
+      '4-decimal currency precision lock',
+      'Duplicate hash check blocks double-pay',
+      '60s ephemeral ERP write token',
     ],
-    slaTarget: '99.2% touchless match rate',
+    slaTarget: '99.2% touchless match',
   },
   {
     id: 'pr-security-auditor',
-    title: 'PR Security & Migration Auditor',
+    title: 'PR Security Auditor',
     category: 'Engineering',
-    metric: 'Flags breaking SQL in 18s',
-    description:
-      'Inspects database migrations and auth middleware diffs on every pull request, posting verified remediation patches when policies are breached.',
+    metric: '18s review',
+    description: 'Scans migrations and auth diffs for policy violations.',
     tools: ['GitHub', 'PostgreSQL', 'Slack'],
     trigger: 'github.pull_request.synchronize',
     steps: [
       {
-        title: 'Extract AST & SQL migration diff',
+        title: 'Extract SQL & auth diff',
         tool: 'github.fetch_pr_diff',
-        detail: 'Isolates schema DDL statements and authorization route handlers.',
+        detail: 'Isolates DDL migrations and auth middleware changes.',
       },
       {
-        title: 'Evaluate locking & injection rules',
+        title: 'Run policy checks',
         tool: 'weft.policy_eval',
-        detail: 'Checks for table-locking ALTERs, missing indexes, and raw string interpolation.',
+        detail: 'Detects table locks, missing indexes, and raw SQL.',
       },
       {
-        title: 'Approve & post inline patch',
+        title: 'Post inline patch',
         tool: 'github.create_review_comment',
-        detail: 'Queues suggested code diff for Security Lead approval on high-severity findings.',
+        detail: 'Queues verified patch for Security Lead approval.',
       },
     ],
     guardrails: [
-      'Read-only repository token; zero direct branch pushes',
-      'Deterministic AST check runs before LLM reasoning',
-      'Full diff snapshot archived in append-only audit log',
+      'Read-only repo token; no direct pushes',
+      'Deterministic AST check before LLM step',
+      'Diff snapshot archived to audit log',
     ],
-    slaTarget: 'p95 review latency 18s',
+    slaTarget: '18s p95 latency',
   },
   {
     id: 'incident-triage-rollback',
-    title: 'Incident Triage & Rollback Assistant',
+    title: 'Incident Rollback',
     category: 'Engineering',
-    metric: 'Cuts MTTR by 46%',
-    description:
-      'Correlates error spikes with recent commits, builds a concise root-cause brief, and stages a verified rollback PR awaiting on-call confirmation.',
+    metric: '-46% MTTR',
+    description: 'Correlates 5xx spikes and stages a revert PR.',
     tools: ['Webhook', 'GitHub', 'Linear'],
     trigger: 'monitoring.alert.sev1_fired',
     steps: [
       {
-        title: 'Correlate deploys & error traces',
+        title: 'Correlate deploys',
         tool: 'telemetry.query_recent_deploys',
-        detail: 'Joins 5xx spike timestamps against the last 5 production releases.',
+        detail: 'Joins error spikes against the last 5 releases.',
       },
       {
-        title: 'Assemble incident brief & revert diff',
+        title: 'Stage revert branch',
         tool: 'github.prepare_revert_branch',
-        detail: 'Drafts clean revert commit and links suspect stack traces in Linear.',
+        detail: 'Drafts clean revert PR and links Linear traces.',
       },
       {
-        title: 'On-call rollback approval',
+        title: 'On-call approval',
         tool: 'slack.interactive_gate',
-        detail: 'Single-click approval triggers CI rollback workflow with audit signature.',
+        detail: 'One-click approval triggers CI rollback with signature.',
       },
     ],
     guardrails: [
-      'Never auto-deploys to production without explicit on-call sign-off',
-      'Hard step limit of 6 tool calls per incident run',
-      'Dead-letter replay preserves full alert context on timeout',
+      'Never deploys without explicit on-call sign-off',
+      'Hard cap of 6 tool calls per incident',
+      'Dead-letter replay preserves full alert context',
     ],
-    slaTarget: 'Brief ready in 22s',
+    slaTarget: '22s brief ready',
   },
   {
     id: 'vip-ticket-escalation',
-    title: 'VIP Ticket Routing & Draft Escalation',
+    title: 'VIP Ticket Escalation',
     category: 'Operations',
-    metric: 'Sub-30s first response',
-    description:
-      'Identifies enterprise SLA tickets, gathers account telemetry and open bugs, and drafts a contextual response ready for support engineer approval.',
+    metric: '<30s draft',
+    description: 'Hydrates enterprise tickets and drafts replies.',
     tools: ['Slack', 'Linear', 'Supabase'],
     trigger: 'support.ticket.created (tier == "Enterprise")',
     steps: [
       {
-        title: 'Hydrate account & SLA context',
+        title: 'Hydrate SLA context',
         tool: 'supabase.get_org_entitlements',
-        detail: 'Pulls active workspace plan, region, and recent error signatures.',
+        detail: 'Fetches workspace plan, region, and recent errors.',
       },
       {
-        title: 'Link matching engineering issues',
+        title: 'Link matching bugs',
         tool: 'linear.search_open_bugs',
-        detail: 'Matches stack trace or feature area against active Linear cycles.',
+        detail: 'Matches stack traces against active Linear cycles.',
       },
       {
-        title: 'Engineer review & customer send',
+        title: 'Review & send',
         tool: 'slack.draft_approval',
-        detail: 'Routes verified draft to dedicated account channel before dispatching.',
+        detail: 'Routes draft to account channel before sending.',
       },
     ],
     guardrails: [
-      'PII fields automatically redacted before model context',
-      'Strict tone & SLA citation schema enforced on every draft',
-      'Idempotent ticket link prevents duplicate Linear issues',
+      'PII redacted before model context',
+      'SLA citation schema enforced per draft',
+      'Idempotent link prevents duplicate Linear issues',
     ],
-    slaTarget: 'Sub-30s draft readiness',
+    slaTarget: '<30s draft ready',
   },
   {
     id: 'crm-enrichment',
-    title: 'CRM Enrichment & Lead Qualification',
+    title: 'CRM Account Dedup',
     category: 'Operations',
-    metric: 'Zero duplicate records',
-    description:
-      'Enriches inbound signups with firmographic signals, deduplicates against existing parent accounts, and assigns territory owners deterministically.',
+    metric: '0 dupes',
+    description: 'Deduplicates signups and assigns territory owners.',
     tools: ['Supabase', 'Notion', 'Slack'],
     trigger: 'signup.workspace.created',
     steps: [
       {
-        title: 'Canonical domain deduplication',
+        title: 'Domain dedup',
         tool: 'supabase.lookup_account_domain',
-        detail: 'Normalizes corporate domains and matches subsidiaries before writes.',
+        detail: 'Normalizes domains and matches parent accounts.',
       },
       {
-        title: 'Score ICP fit & routing rules',
+        title: 'Score ICP fit',
         tool: 'weft.classify_territory',
-        detail: 'Uses small fast router model for deterministic territory assignment.',
+        detail: 'Fast router model assigns regional owner.',
       },
       {
-        title: 'Upsert CRM & notify account owner',
+        title: 'Upsert & notify',
         tool: 'crm.idempotent_upsert',
-        detail: 'Writes validated payload using domain-scoped idempotency key.',
+        detail: 'Writes validated record using domain idempotency key.',
       },
     ],
     guardrails: [
-      'Upsert-only write permission—delete operations disabled',
-      'Rejects personal free-mail domains from enterprise routing',
-      'Automatic retry with exponential backoff on rate limits',
+      'Upsert-only permission; deletes disabled',
+      'Filters free-mail domains from enterprise routing',
+      'Exponential backoff on rate limits',
     ],
     slaTarget: '100% deduped writes',
   },
@@ -481,8 +476,8 @@ export interface PricingTier {
   id: 'builder' | 'team' | 'enterprise';
   name: string;
   tagline: string;
-  monthlyPrice: number | null; // null = Custom
-  annualPrice: number | null; // 20% off monthly
+  monthlyPrice: number | null;
+  annualPrice: number | null;
   popular?: boolean;
   ctaLabel: string;
   features: string[];
@@ -492,47 +487,44 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'builder',
     name: 'Builder',
-    tagline: 'For solo engineers prototyping deterministic workflows.',
+    tagline: 'For solo engineers prototyping agents.',
     monthlyPrice: 0,
     annualPrice: 0,
     ctaLabel: 'Start Building Free',
     features: [
-      '2,500 workflow runs / month',
-      '3 active production agents',
-      'Community stack connectors',
-      'Typed JSON schema validation',
-      '7-day trace & replay retention',
+      '2,500 runs / month',
+      '3 active agents',
+      'Typed JSON validation',
+      '7-day trace replay',
     ],
   },
   {
     id: 'team',
     name: 'Team',
-    tagline: 'For engineering & ops teams running governed production agents.',
+    tagline: 'For teams running production agents.',
     monthlyPrice: 149,
     annualPrice: 119,
     popular: true,
     ctaLabel: 'Start Team Workspace',
     features: [
-      '50,000 workflow runs / month',
-      'Unlimited active agents & branches',
-      'Human-in-the-loop Slack & Email gates',
-      'Dead-letter queues & time-travel replay',
-      '90-day append-only audit logs',
+      '50,000 runs / month',
+      'Unlimited agents & branches',
+      'Slack & email approval gates',
+      '90-day audit ledger',
     ],
   },
   {
     id: 'enterprise',
     name: 'Enterprise',
-    tagline: 'Dedicated execution infrastructure for regulated workloads.',
+    tagline: 'Dedicated infrastructure for regulated teams.',
     monthlyPrice: null,
     annualPrice: null,
-    ctaLabel: 'Book Architecture Review',
+    ctaLabel: 'Book Review',
     features: [
-      'Dedicated VPC or self-hosted workers',
-      'Custom RBAC, SAML SSO & SCIM',
-      'Unlimited SIEM-exportable retention',
-      'Scoped ephemeral vault credentials',
-      'Contractual 99.95% workflow SLA',
+      'Dedicated VPC or self-hosted',
+      'SAML SSO, SCIM & RBAC',
+      'SIEM log export',
+      '99.95% workflow SLA',
     ],
   },
 ];
@@ -551,18 +543,18 @@ export function formatTierPrice(
   const savingsNote =
     cycle === 'annual'
       ? `Billed annually · Save $${(tier.monthlyPrice - tier.annualPrice) * 12}/yr`
-      : 'Switch to annual to save 20%';
+      : 'Save 20% annually';
   return { display: `$${active}`, period: '/mo', savingsNote };
 }
 
 export function validateEmail(email: string): { valid: boolean; error?: string } {
   const trimmed = email.trim();
   if (!trimmed) {
-    return { valid: false, error: 'Please enter your work email address.' };
+    return { valid: false, error: 'Enter your work email.' };
   }
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   if (!emailRegex.test(trimmed)) {
-    return { valid: false, error: 'Enter a valid email address (e.g. alex@company.com).' };
+    return { valid: false, error: 'Enter a valid email (e.g. alex@company.com).' };
   }
   return { valid: true };
 }

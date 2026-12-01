@@ -19,6 +19,7 @@ import {
   validateEmail,
   PlaybookItem,
 } from '../lib/workflow-engine';
+import { EASE_PRECISION } from './MotionPrimitives';
 
 export interface ModalIntent {
   mode: 'start' | 'demo' | 'signin';
@@ -30,8 +31,6 @@ interface WorkspaceModalProps {
   intent: ModalIntent | null;
   onClose: () => void;
 }
-
-const EASE_PRECISION: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function getDefaultUseCase(intent: ModalIntent): UseCaseOption {
   if (intent.clonedPlaybook) {
@@ -85,12 +84,18 @@ function WorkspaceModalInner({
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
+  const contextTag = intent.clonedPlaybook
+    ? `Blueprint · ${intent.clonedPlaybook.title}`
+    : intent.planName
+    ? `${intent.planName} Plan`
+    : null;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (intent.mode === 'signin') {
       const check = validateEmail(workEmail);
       if (!check.valid) {
-        setError(check.error ?? 'Please enter a valid work email.');
+        setError(check.error ?? 'Enter a valid work email.');
         return;
       }
       setError(null);
@@ -100,7 +105,7 @@ function WorkspaceModalInner({
 
     const check = validateWorkspaceSubmission({ email: workEmail, useCase });
     if (!check.valid) {
-      setError(check.error ?? 'Please complete the required fields.');
+      setError(check.error ?? 'Complete all required fields.');
       return;
     }
     setError(null);
@@ -114,194 +119,169 @@ function WorkspaceModalInner({
       aria-labelledby="workspace-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
     >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-[#11131A]/35 backdrop-blur-xs"
-          />
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="fixed inset-0 bg-[#11131A]/35 backdrop-blur-xs"
+      />
 
-          <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: EASE_PRECISION }}
-            className="relative z-10 w-full max-w-lg rounded-3xl bg-white/95 backdrop-blur-md border border-[#E5E8F2] shadow-[0_28px_70px_-20px_rgba(17,19,26,0.22)] overflow-hidden"
+      <motion.div
+        initial={{ opacity: 0, y: 16, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 12, scale: 0.98 }}
+        transition={{ duration: 0.22, ease: EASE_PRECISION }}
+        className="relative z-10 w-full max-w-lg rounded-2xl bg-white border border-[#E5E8F2] shadow-[0_28px_70px_-20px_rgba(17,19,26,0.22)] overflow-hidden"
+      >
+        <div
+          className="px-6 py-4 border-b border-[#EAEDF6] flex items-center justify-between gap-4"
+          style={{
+            background:
+              'linear-gradient(125deg, rgba(224,231,255,0.45) 0%, rgba(255,255,255,0.95) 55%, rgba(253,236,226,0.55) 100%)',
+          }}
+        >
+          <WeftLogo size="sm" />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-white border border-[#E5E8F2] text-[#606575] hover:text-[#11131A] transition-colors cursor-pointer"
           >
-            {/* Header */}
-            <div
-              className="px-6 py-5 border-b border-[#EAEDF6] flex items-center justify-between gap-4"
-              style={{
-                background:
-                  'linear-gradient(125deg, rgba(224,231,255,0.45) 0%, rgba(255,255,255,0.95) 55%, rgba(253,236,226,0.55) 100%)',
-              }}
-            >
-              <WeftLogo size="sm" />
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="p-6">
+          {submitted ? (
+            <div className="py-4 text-center">
+              <div className="mx-auto inline-flex items-center justify-center h-11 w-11 rounded-xl bg-gradient-to-b from-[#6366F1] to-[#4F46E5] text-white">
+                <Check className="w-5 h-5" />
+              </div>
+              <h3
+                id="workspace-modal-title"
+                className="mt-4 text-xl font-semibold tracking-[-0.025em] text-[#11131A]"
+              >
+                {intent.mode === 'signin'
+                  ? 'Sign-in link sent'
+                  : intent.mode === 'demo'
+                  ? 'Review scheduled'
+                  : 'Workspace ready'}
+              </h3>
+              <p className="mt-2 text-sm text-[#606575]">
+                Sent to{' '}
+                <span className="font-mono text-[#11131A]">
+                  {workEmail.trim()}
+                </span>
+                {intent.mode !== 'signin' && (
+                  <>
+                    {' '}
+                    · <span className="text-[#11131A]">{useCase}</span>
+                  </>
+                )}
+                .
+              </p>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close modal"
-                className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-white border border-[#E5E8F2] text-[#606575] hover:text-[#11131A] transition-colors cursor-pointer"
+                className="mt-6 rounded-full px-6 py-2.5 text-sm font-medium text-white cursor-pointer bg-gradient-to-b from-[#6366F1] to-[#4F46E5] shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_10px_24px_-8px_rgba(79,70,229,0.52)] hover:brightness-105 transition-all"
               >
-                <X className="w-4 h-4" />
+                Done
               </button>
             </div>
-
-            {/* Body */}
-            <div className="p-6 sm:p-7">
-              {submitted ? (
-                <div className="py-4 text-center">
-                  <div className="mx-auto inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-gradient-to-b from-[#6366F1] to-[#4F46E5] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_10px_24px_-8px_rgba(79,70,229,0.52)]">
-                    <Check className="w-6 h-6" />
-                  </div>
-                  <h3
-                    id="workspace-modal-title"
-                    className="mt-4 text-xl font-semibold tracking-[-0.025em] text-[#11131A]"
-                  >
-                    {intent.mode === 'signin'
-                      ? 'Magic sign-in link dispatched'
-                      : intent.mode === 'demo'
-                      ? 'Architecture review scheduled'
-                      : 'Workspace provisioned'}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#606575] leading-relaxed">
-                    {intent.mode === 'signin' ? (
-                      <>
-                        We sent a single-use SSO link to{' '}
-                        <span className="font-mono text-[#11131A]">
-                          {workEmail.trim()}
-                        </span>
-                        .
-                      </>
-                    ) : (
-                      <>
-                        Confirmation sent to{' '}
-                        <span className="font-mono text-[#11131A]">
-                          {workEmail.trim()}
-                        </span>{' '}
-                        for{' '}
-                        <span className="font-medium text-[#11131A]">
-                          {useCase}
-                        </span>
-                        {intent.clonedPlaybook
-                          ? ` with the ${intent.clonedPlaybook.title} blueprint pre-loaded.`
-                          : '.'}
-                      </>
-                    )}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="mt-6 rounded-full px-6 py-2.5 text-sm font-medium text-white cursor-pointer bg-gradient-to-b from-[#6366F1] to-[#4F46E5] shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_10px_24px_-8px_rgba(79,70,229,0.52)] hover:brightness-105 transition-all"
-                  >
-                    Return to weft
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate>
-                  <p className="font-mono text-[11px] text-[#4F46E5]">
-                    {intent.clonedPlaybook
-                      ? `Clone Blueprint · ${intent.clonedPlaybook.title}`
-                      : intent.planName
-                      ? `${intent.planName} Plan`
-                      : intent.mode === 'demo'
-                      ? '30-Minute Solutions Engineering Call'
-                      : intent.mode === 'signin'
-                      ? 'Workspace Access'
-                      : 'Instant Sandbox Provisioning'}
-                  </p>
-                  <h3
-                    id="workspace-modal-title"
-                    className="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-[#11131A]"
-                  >
-                    {intent.mode === 'signin'
-                      ? 'Sign in to weft'
-                      : intent.mode === 'demo'
-                      ? 'Book an Architecture Review'
-                      : 'Start building with weft'}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#606575]">
-                    {intent.mode === 'signin'
-                      ? 'Enter your work email to receive a passwordless sign-in link.'
-                      : 'Configure your deterministic workflow runtime with typed connectors and approval gates.'}
-                  </p>
-
-                  {intent.mode !== 'signin' && (
-                    <fieldset className="mt-6">
-                      <legend className="text-xs font-semibold text-[#11131A]">
-                        Primary Use Case
-                      </legend>
-                      <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-                        {USE_CASE_OPTIONS.map((option) => {
-                          const active = option === useCase;
-                          return (
-                            <button
-                              key={option}
-                              type="button"
-                              onClick={() => setUseCase(option)}
-                              aria-pressed={active}
-                              className={`rounded-xl px-3.5 py-2.5 text-left text-xs font-medium border transition-all cursor-pointer ${
-                                active
-                                  ? 'bg-[#EEF2FF] border-[#A5B4FC] text-[#11131A] shadow-[0_4px_12px_-4px_rgba(79,70,229,0.18)]'
-                                  : 'bg-[#F9FAFD] border-[#E6E9F2] text-[#606575] hover:border-[#CFD5E6] hover:text-[#11131A]'
-                              }`}
-                            >
-                              {option}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </fieldset>
-                  )}
-
-                  <div className="mt-5">
-                    <label
-                      htmlFor="workspace-work-email"
-                      className="block text-xs font-semibold text-[#11131A]"
-                    >
-                      Work Email
-                    </label>
-                    <input
-                      id="workspace-work-email"
-                      type="email"
-                      autoComplete="email"
-                      value={workEmail}
-                      onChange={(e) => {
-                        setWorkEmail(e.target.value);
-                        if (error) setError(null);
-                      }}
-                      placeholder="alex@company.com"
-                      className="mt-2 w-full rounded-xl bg-[#F9FAFD] border border-[#E5E8F2] px-4 py-2.5 text-sm text-[#11131A] placeholder:text-[#8E94A8] focus:outline-none focus:border-[#6366F1] focus:bg-white transition-colors"
-                    />
-                    {error && (
-                      <p
-                        role="alert"
-                        className="mt-2 font-mono text-xs text-[#4F46E5]"
-                      >
-                        {error}
-                      </p>
-                    )}
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full py-3 px-5 text-sm font-medium text-white cursor-pointer bg-gradient-to-b from-[#6366F1] to-[#4F46E5] shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_10px_24px_-8px_rgba(79,70,229,0.52)] hover:brightness-105 active:scale-[0.99] transition-all"
-                  >
-                    <span>
-                      {intent.mode === 'signin'
-                        ? 'Send Sign-In Link'
-                        : intent.mode === 'demo'
-                        ? 'Request Architecture Review'
-                        : 'Create Workspace'}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </form>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate>
+              {contextTag && (
+                <p className="font-mono text-[11px] text-[#4F46E5] mb-1">
+                  {contextTag}
+                </p>
               )}
-            </div>
-          </motion.div>
+              <h3
+                id="workspace-modal-title"
+                className="text-2xl font-semibold tracking-[-0.025em] text-[#11131A]"
+              >
+                {intent.mode === 'signin'
+                  ? 'Sign in to weft'
+                  : intent.mode === 'demo'
+                  ? 'Book an Architecture Review'
+                  : 'Create your workspace'}
+              </h3>
+
+              {intent.mode !== 'signin' && (
+                <fieldset className="mt-5">
+                  <legend className="text-xs font-semibold text-[#11131A]">
+                    Primary Use Case
+                  </legend>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    {USE_CASE_OPTIONS.map((option) => {
+                      const active = option === useCase;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => setUseCase(option)}
+                          aria-pressed={active}
+                          className={`rounded-xl px-3.5 py-2.5 text-left text-xs font-medium border transition-all cursor-pointer ${
+                            active
+                              ? 'bg-[#EEF2FF] border-[#A5B4FC] text-[#11131A]'
+                              : 'bg-[#F9FAFD] border-[#E6E9F2] text-[#606575] hover:border-[#CFD5E6] hover:text-[#11131A]'
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              )}
+
+              <div className="mt-4">
+                <label
+                  htmlFor="workspace-work-email"
+                  className="block text-xs font-semibold text-[#11131A]"
+                >
+                  Work Email
+                </label>
+                <input
+                  id="workspace-work-email"
+                  type="email"
+                  autoComplete="email"
+                  value={workEmail}
+                  onChange={(e) => {
+                    setWorkEmail(e.target.value);
+                    if (error) setError(null);
+                  }}
+                  placeholder="alex@company.com"
+                  className="mt-1.5 w-full rounded-xl bg-[#F9FAFD] border border-[#E5E8F2] px-4 py-2.5 text-sm text-[#11131A] placeholder:text-[#666D80] focus:outline-none focus:border-[#6366F1] focus:bg-white transition-colors"
+                />
+                {error && (
+                  <p
+                    role="alert"
+                    className="mt-2 font-mono text-xs text-[#4F46E5]"
+                  >
+                    {error}
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full py-3 px-5 text-sm font-medium text-white cursor-pointer bg-gradient-to-b from-[#6366F1] to-[#4F46E5] shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_10px_24px_-8px_rgba(79,70,229,0.52)] hover:brightness-105 active:scale-[0.99] transition-all"
+              >
+                <span>
+                  {intent.mode === 'signin'
+                    ? 'Send Sign-In Link'
+                    : intent.mode === 'demo'
+                    ? 'Request Review'
+                    : 'Create Workspace'}
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          )}
         </div>
+      </motion.div>
+    </div>
   );
 }
 
@@ -315,10 +295,10 @@ const WALKTHROUGH_CHAPTERS = [
   {
     step: '01',
     duration: '0:00 – 0:28',
-    title: 'Define Typed State-Machine Graphs',
+    title: 'Typed State Graph',
     icon: GitBranch,
     detail:
-      'Declare triggers, read-only lookup tools, and Zod output schemas in TypeScript. Every node transition is deterministic and version-controlled.',
+      'Declare triggers, read-only tools, and Zod schemas in TypeScript.',
     snippet: `export const invoiceAgent = weft.workflow({
   trigger: stripe.on('invoice.overdue'),
   steps: [queryLedger, draftSplitPlan, approveAndDispatch],
@@ -328,10 +308,10 @@ const WALKTHROUGH_CHAPTERS = [
   {
     step: '02',
     duration: '0:28 – 0:58',
-    title: 'Enforce Scoped Permissions & Idempotency',
+    title: 'Scoped Idempotency',
     icon: ShieldCheck,
     detail:
-      'Each node mints an ephemeral credential restricted strictly to its declared scope and attaches an idempotency lock so retries never duplicate writes.',
+      'Mint short-lived per-step tokens and lock writes with idempotency keys.',
     snippet: `await step.tool('stripe.createSchedule', {
   scope: 'write:invoice_schedule',
   idempotencyKey: \`idem_\${ctx.invoiceId}_v1\`,
@@ -341,15 +321,15 @@ const WALKTHROUGH_CHAPTERS = [
   {
     step: '03',
     duration: '0:58 – 1:30',
-    title: 'Pause for Human Sign-Off & Audit Replay',
+    title: 'Human Gate & Replay',
     icon: UserCheck,
     detail:
-      'Hibernate runs cleanly until an authorized reviewer approves the exact write diff in Slack or the Web Inbox. Replay failed steps with zero re-execution of prior nodes.',
+      'Pause runs until approved in Slack, and replay failed nodes cleanly.',
     snippet: `const decision = await step.approvalGate({
   channel: '#finance-approvals',
-  approverRole: 'AR Controller',
+  approverRole: 'Controller',
   payloadDiff: proposal,
-}); // Logs cryptographic Audit #WF-8841`,
+});`,
   },
 ];
 
@@ -394,26 +374,21 @@ export function WalkthroughModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.22, ease: EASE_PRECISION }}
-            className="relative z-10 w-full max-w-2xl rounded-3xl bg-white border border-[#E5E8F2] shadow-[0_28px_70px_-20px_rgba(17,19,26,0.22)] overflow-hidden"
+            className="relative z-10 w-full max-w-2xl rounded-2xl bg-white border border-[#E5E8F2] shadow-[0_28px_70px_-20px_rgba(17,19,26,0.22)] overflow-hidden"
           >
             <div
-              className="px-6 py-5 border-b border-[#EAEDF6] flex items-center justify-between gap-4"
+              className="px-6 py-4 border-b border-[#EAEDF6] flex items-center justify-between gap-4"
               style={{
                 background:
                   'linear-gradient(125deg, rgba(224,231,255,0.5) 0%, rgba(255,255,255,0.95) 55%, rgba(253,236,226,0.6) 100%)',
               }}
             >
-              <div>
-                <p className="font-mono text-[11px] text-[#4F46E5]">
-                  90-Second Interactive Architecture Tour
-                </p>
-                <h3
-                  id="walkthrough-modal-title"
-                  className="mt-1 text-lg font-semibold text-[#11131A]"
-                >
-                  How weft executes deterministic agents
-                </h3>
-              </div>
+              <h3
+                id="walkthrough-modal-title"
+                className="text-lg font-semibold text-[#11131A]"
+              >
+                How weft executes deterministic agents
+              </h3>
               <button
                 type="button"
                 onClick={onClose}
@@ -424,9 +399,8 @@ export function WalkthroughModal({
               </button>
             </div>
 
-            <div className="p-6 sm:p-7">
-              {/* Chapter Switcher */}
-              <div className="grid sm:grid-cols-3 gap-2.5">
+            <div className="p-6">
+              <div className="grid sm:grid-cols-3 gap-2">
                 {WALKTHROUGH_CHAPTERS.map((ch, idx) => (
                   <button
                     key={ch.step}
@@ -444,32 +418,24 @@ export function WalkthroughModal({
                       </span>
                       <span>{ch.duration}</span>
                     </div>
-                    <p className="mt-1 text-xs font-semibold line-clamp-1">
+                    <p className="mt-1 text-xs font-semibold truncate">
                       {ch.title}
                     </p>
                   </button>
                 ))}
               </div>
 
-              {/* Active Chapter Detail */}
-              <div className="mt-6 rounded-2xl bg-[#F9FAFD] border border-[#E6E9F2] p-5">
+              <div className="mt-5 rounded-xl bg-[#F9FAFD] border border-[#E6E9F2] p-5">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center justify-center h-9 w-9 rounded-xl bg-gradient-to-b from-[#6366F1] to-[#4F46E5] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38)]">
+                  <span className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-gradient-to-b from-[#6366F1] to-[#4F46E5] text-white">
                     <Icon className="w-4 h-4" />
                   </span>
-                  <div>
-                    <h4 className="text-base font-semibold text-[#11131A]">
-                      {chapter.title}
-                    </h4>
-                    <p className="font-mono text-[11px] text-[#606575]">
-                      Chapter {chapter.step} · {chapter.duration}
-                    </p>
-                  </div>
+                  <h4 className="text-base font-semibold text-[#11131A]">
+                    {chapter.title}
+                  </h4>
                 </div>
 
-                <p className="mt-3 text-sm text-[#606575] leading-relaxed">
-                  {chapter.detail}
-                </p>
+                <p className="mt-2 text-sm text-[#606575]">{chapter.detail}</p>
 
                 <div className="mt-4 rounded-xl bg-white border border-[#E5E8F2] p-4 overflow-x-auto">
                   <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#606575] mb-2">
@@ -482,7 +448,7 @@ export function WalkthroughModal({
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between gap-3">
+              <div className="mt-5 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() =>
@@ -493,8 +459,8 @@ export function WalkthroughModal({
                   className="rounded-full px-4 py-2 text-xs font-medium text-[#11131A] bg-white border border-[#E5E8F2] hover:bg-[#F9FAFD] cursor-pointer"
                 >
                   {chapterIdx < WALKTHROUGH_CHAPTERS.length - 1
-                    ? 'Next Chapter →'
-                    : 'Replay from Chapter 01'}
+                    ? 'Next Chapter'
+                    : 'Replay 01'}
                 </button>
                 <button
                   type="button"
