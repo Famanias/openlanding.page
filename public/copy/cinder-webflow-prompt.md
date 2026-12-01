@@ -55,7 +55,55 @@ Create or select a Variable Collection named **`Cinder Tokens`**, then create th
 1. **Fonts:** Load the Google Fonts listed above in the page/site `<head>` (or upload custom `.woff2` files via `data_fonts_tool` > `create_font`) and bind the font family variables to your base `Body`, heading, and mono classes.
 2. **Images & SVGs:** Create an asset folder named `Cinder` with `data_assets_tool` > `create_asset_folder`, upload the template's media assets via `create_asset`, and attach them to native Webflow `Image` elements so the user can double-click any image on the canvas to swap it:
 - `cinder.webp` (image/webp) — https://www.openlanding.page/gallery/cinder.webp (Gallery preview capture)
+- `cooks-hands-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/cooks-hands-1600.avif (Template media asset)
+- `cooks-hands-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/cooks-hands-1600.webp (Template media asset)
+- `cooks-hands-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/cooks-hands-800.avif (Template media asset)
+- `cooks-hands-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/cooks-hands-800.webp (Template media asset)
+- `course-beetroot-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-beetroot-1600.avif (Template media asset)
+- `course-beetroot-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-beetroot-1600.webp (Template media asset)
+- `course-beetroot-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-beetroot-800.avif (Template media asset)
+- `course-beetroot-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-beetroot-800.webp (Template media asset)
+- `course-custard-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-custard-1600.avif (Template media asset)
+- `course-custard-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-custard-1600.webp (Template media asset)
+- `course-custard-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-custard-800.avif (Template media asset)
+- `course-custard-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-custard-800.webp (Template media asset)
+- `course-duck-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-duck-1600.avif (Template media asset)
+- `course-duck-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-duck-1600.webp (Template media asset)
+- `course-duck-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-duck-800.avif (Template media asset)
+- `course-duck-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-duck-800.webp (Template media asset)
+- `course-flatbread-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-flatbread-1600.avif (Template media asset)
+- `course-flatbread-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-flatbread-1600.webp (Template media asset)
+- `course-flatbread-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-flatbread-800.avif (Template media asset)
+- `course-flatbread-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-flatbread-800.webp (Template media asset)
+- `course-hake-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-hake-1600.avif (Template media asset)
+- `course-hake-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-hake-1600.webp (Template media asset)
+- `course-hake-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-hake-800.avif (Template media asset)
+- `course-hake-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-hake-800.webp (Template media asset)
+- `course-leeks-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-leeks-1600.avif (Template media asset)
+- `course-leeks-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-leeks-1600.webp (Template media asset)
+- `course-leeks-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-leeks-800.avif (Template media asset)
+- `course-leeks-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-leeks-800.webp (Template media asset)
+- `course-sardine-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-sardine-1600.avif (Template media asset)
+- `course-sardine-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-sardine-1600.webp (Template media asset)
+- `course-sardine-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/course-sardine-800.avif (Template media asset)
+- `course-sardine-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/course-sardine-800.webp (Template media asset)
+- `hero-hearth-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/hero-hearth-1600.avif (Template media asset)
+- `hero-hearth-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/hero-hearth-1600.webp (Template media asset)
+- `hero-hearth-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/hero-hearth-800.avif (Template media asset)
+- `hero-hearth-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/hero-hearth-800.webp (Template media asset)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/preview-1600.webp (Template media asset)
+- `wood-cherry-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/wood-cherry-1600.avif (Template media asset)
+- `wood-cherry-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/wood-cherry-1600.webp (Template media asset)
+- `wood-cherry-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/wood-cherry-800.avif (Template media asset)
+- `wood-cherry-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/wood-cherry-800.webp (Template media asset)
+- `wood-oak-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/wood-oak-1600.avif (Template media asset)
+- `wood-oak-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/wood-oak-1600.webp (Template media asset)
+- `wood-oak-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/wood-oak-800.avif (Template media asset)
+- `wood-oak-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/wood-oak-800.webp (Template media asset)
+- `wood-vine-1600.avif` (image/avif) — https://www.openlanding.page/templates/cinder/wood-vine-1600.avif (Template media asset)
+- `wood-vine-1600.webp` (image/webp) — https://www.openlanding.page/templates/cinder/wood-vine-1600.webp (Template media asset)
+- `wood-vine-800.avif` (image/avif) — https://www.openlanding.page/templates/cinder/wood-vine-800.avif (Template media asset)
+- `wood-vine-800.webp` (image/webp) — https://www.openlanding.page/templates/cinder/wood-vine-800.webp (Template media asset)
 
 ---
 
@@ -64,7 +112,7 @@ Create or select a Variable Collection named **`Cinder Tokens`**, then create th
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
 1. **Header** (`section-1`, mode: `native-whtml`): fixed; global 2px scroll-progress hairline driven by `--scroll-progress`; transparent, then a blurred char backdrop after 40px. Logo, anchor links (The fire, The wood, The cooks, Reserve) with a GPU-composited sliding active indicator, a **live heat chip** (glowing dot + current °C), a Reserve button, and a clip-path mobile drawer under 900px (locks scroll, closes on Escape).
-2. **Hero (char)** (`section-2`, mode: `native-whtml`): "Lit at six. / Ash by ten." (second line in the glow colour), a lead, "Reserve a seat" (magnetic) and "Follow the fire" CTAs, and a hero hearth frame with a mono stamp. Load sequence is pure CSS keyframes: eyebrow ember flickers, headline lines mask-rise, hearth media clip-wipes with scale settle, and header drops in. Scroll exit subtly lifts copy and trails media via `--hero-drift`.
+2. **Hero (char)** (`section-2`, mode: `native-whtml`): full-bleed 16:9 hearth photograph behind an asymmetric directional char scrim (dark negative space on the left for AA/AAA legibility, warm open fire on the right, seamless bottom dissolve into `#15110E`). Foreground: "Lit at six. / Ash by ten." (second line in the glow colour, wide 780px column so it stays two crisp lines), lead copy, "Reserve a seat" (magnetic) and "Follow the fire" CTAs, and a translucent bottom-right mono stamp (`18:00 · 900 °C · vine & oak`). Load sequence is pure CSS keyframes: backdrop settles from `scale(1.08)`, eyebrow ember flickers, headline lines mask-rise, copy/CTAs settle, and header drops in. Scroll exit lifts copy and gently drifts the backdrop via `--hero-drift`.
 3. **The fire (signature)** (`section-3`, mode: `hybrid-embed`): a section `courses × 90svh` tall with a sticky 100svh stage. A pure `sectionTravel()` turns cached section offsets (zero layout reads during scroll) into progress; `heatAt(progress)` interpolates °C between the seven course stops, and `courseIndexAt(progress)` gives each course an equal slice. A `FireProvider` writes `--heat` (0..1), `--burn` (0..1, in the last 18% of the track), `--scroll-progress`, and `--hero-drift` on the page root in one rAF loop and shares discrete `{ temp, index, phase, activeSection }` via context. The stage background is `color-mix(ash calc(var(--burn)*100%), char)`; text flips to char once progress > 0.92. The stage contains a vertical mercury gauge (horizontal on phones) with ticks and numeric readout, a **course card you can turn over** (CSS 3D flip: plate + thermal bar on the front; wood, heat, minutes on fire and serving time on the back), a 7-course desktop rail, and a 7-course mobile tap strip.
    - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
 4. **The wood (ash)** (`section-4`, mode: `native-whtml`): three rAF tilt cards (grapevine, sessile oak, wild cherry) with pointer-following flame spotlight, static shadow fade-in, sibling dimming, and media zoom on hover.
@@ -86,5 +134,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Cinder Scoped Styles** (`cinder-styles-1`, placement: `head`, 31844 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Cinder Scoped Styles** (`cinder-styles-1`, placement: `head`, 34128 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **Cinder Interactive Runtime Bridge** (`cinder-runtime-1`, placement: `footer`, 343 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard.

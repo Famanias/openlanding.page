@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { Picture } from "../assets";
 import type { Course } from "./heat";
 import { heatNorm, phaseOf } from "./heat";
 
 const WOOD_LABEL: Record<Course["wood"], string> = { vine: "Grapevine", oak: "Sessile oak", cherry: "Wild cherry" };
 
-/** A course you can turn over: the plate on the front, the fire on the back. */
+/** A course you can turn over: the dish photograph & plate on the front, the fire specs on the back. */
 export function CourseCard({ course, number }: { course: Course; number: number }) {
   const [turned, setTurned] = useState(false);
   const norm = heatNorm(course.temp);
@@ -15,21 +16,31 @@ export function CourseCard({ course, number }: { course: Course; number: number 
     <article className="cin-course" data-turned={turned}>
       <div className="cin-course-inner" key={course.id}>
         <div className="cin-course-face cin-course-front" aria-hidden={turned}>
-          <p className="cin-mono cin-course-meta">
-            <span>Course {String(number).padStart(2, "0")} / 07</span>
-            <span>{course.time} · {phaseOf(course.temp)}</span>
-          </p>
-          <h3 className="cin-course-name">
-            <span className="cin-swap">{course.name}</span>
-          </h3>
-          <p className="cin-course-detail cin-swap" style={{ animationDelay: "80ms" }}>
-            {course.detail}
-          </p>
-          <div className="cin-course-foot">
-            <span className="cin-mono">{WOOD_LABEL[course.wood]} · {course.temp}&#8201;°C</span>
-            <span className="cin-course-bar" aria-hidden="true">
-              <span className="cin-course-bar-fill" style={{ "--bar": Math.max(0.08, norm) } as CSSProperties} />
-            </span>
+          <div className="cin-course-media">
+            <Picture
+              assetKey={course.imageKey}
+              alt={course.imageAlt}
+              sizes="(min-width: 900px) 38vw, 92vw"
+              className="cin-course-pic"
+            />
+          </div>
+          <div className="cin-course-content">
+            <p className="cin-mono cin-course-meta">
+              <span>Course {String(number).padStart(2, "0")} / 07</span>
+              <span>{course.time} · {phaseOf(course.temp)}</span>
+            </p>
+            <h3 className="cin-course-name">
+              <span className="cin-swap">{course.name}</span>
+            </h3>
+            <p className="cin-course-detail cin-swap" style={{ animationDelay: "80ms" }}>
+              {course.detail}
+            </p>
+            <div className="cin-course-foot">
+              <span className="cin-mono">{WOOD_LABEL[course.wood]} · {course.temp}&#8201;°C</span>
+              <span className="cin-course-bar" aria-hidden="true">
+                <span className="cin-course-bar-fill" style={{ "--bar": Math.max(0.08, norm) } as CSSProperties} />
+              </span>
+            </div>
           </div>
         </div>
         <dl className="cin-course-face cin-course-back" aria-hidden={!turned}>

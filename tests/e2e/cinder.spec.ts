@@ -23,6 +23,7 @@ test.describe("Cinder", () => {
       await lastRailBtn.click();
       await page.waitForTimeout(700);
       await expect(page.locator(".cin-course-name")).toContainText("Milk, smoked custard");
+      await expect(page.locator(".cin-course-media [data-asset]")).toHaveAttribute("data-asset", "course-custard");
     }
 
     // Turn the course card over and back
