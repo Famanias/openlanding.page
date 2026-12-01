@@ -1,7 +1,12 @@
 'use client';
 
+import MotionProvider from './components/MotionProvider';
 import WeftLandingPage from './components/WeftLandingPage';
 
 export default function WeftApp() {
-  return <WeftLandingPage />;
+  return (
+    <MotionProvider>
+      <WeftLandingPage />
+    </MotionProvider>
+  );
 }
