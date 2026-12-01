@@ -4,7 +4,7 @@ test.describe("KŌJI reservation", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   test("a valid reservation shows the success state without a network request", async ({ page }) => {
-    await page.goto("/koji#reserve");
+    await page.goto("/koji#reserve", { waitUntil: "networkidle" });
     const form = page.locator("form");
     const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
     await form.getByLabel("Date").fill(tomorrow);
@@ -28,23 +28,26 @@ test.describe("KŌJI reservation", () => {
   });
 });
 
-test.describe("KŌJI hero dish (reduced motion)", () => {
+test.describe("KŌJI reserve dish (reduced motion)", () => {
   test.use({ reducedMotion: "reduce" });
 
   test("shows the static poster and no canvas", async ({ page }) => {
-    await page.goto("/koji");
-    await expect(page.locator("#dish [data-asset='hero-dish-poster']")).toBeVisible();
+    await page.goto("/koji#reserve");
+    await expect(page.locator(".kj-hero [data-asset='hero-bg']")).toBeAttached();
+    await expect(page.locator(".kj-hero canvas")).toHaveCount(0);
+    await expect(page.locator("#reserve #dish [data-asset='hero-dish-poster']")).toBeVisible();
     await page.waitForTimeout(1500);
-    await expect(page.locator("#dish canvas")).toHaveCount(0);
+    await expect(page.locator("#reserve #dish canvas")).toHaveCount(0);
   });
 });
 
-test.describe("KŌJI hero dish (3D)", () => {
+test.describe("KŌJI reserve dish (3D)", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("renders the real-time dish", async ({ page }) => {
-    await page.goto("/koji");
-    await expect(page.locator('#dish canvas[data-ready="true"]')).toBeAttached({ timeout: 8_000 });
+  test("renders the real-time dish in the reserve section", async ({ page }) => {
+    await page.goto("/koji#reserve");
+    await expect(page.locator(".kj-hero canvas")).toHaveCount(0);
+    await expect(page.locator('#reserve #dish canvas[data-ready="true"]')).toBeAttached({ timeout: 8_000 });
   });
 });
 
@@ -104,11 +107,12 @@ test.describe("KŌJI food flight on phones", () => {
   });
 });
 
-test.describe("KŌJI hero dish on phones", () => {
+test.describe("KŌJI reserve dish on phones", () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
 
   test("waits for a tap before loading 3D", async ({ page }) => {
-    await page.goto("/koji");
+    await page.goto("/koji#reserve");
+    await page.locator("#dish").scrollIntoViewIfNeeded();
     await expect(page.locator("#dish [data-asset='hero-dish-poster']")).toBeVisible();
     await page.waitForTimeout(1500);
     await expect(page.locator("#dish canvas")).toHaveCount(0);

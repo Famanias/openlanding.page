@@ -50,19 +50,27 @@ export async function createDishScene(
   fill.position.set(0.5, 5, 3);
   scene.add(fill);
 
-  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
-  camera.position.set(0, 2.25, 5.6);
-  camera.lookAt(0, 0.05, 0);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  const cameraTarget = new THREE.Vector3(0, -0.32, 0);
+  const cameraDir = new THREE.Vector3(0, 3.25, 8.1).normalize();
 
   const dish = buildNigiri();
   scene.add(dish);
 
-  // Size to the canvas box.
+  // Size to the canvas box and fit camera distance so the plate never clips at any yaw or drag tilt.
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
+    const aspect = w / h;
+    const vHalfFov = THREE.MathUtils.degToRad(camera.fov) / 2;
+    const hHalfFov = Math.atan(Math.tan(vHalfFov) * aspect);
+    const distH = 2.45 / Math.sin(hHalfFov) / 0.88;
+    const distV = 1.95 / Math.sin(vHalfFov) / 0.88;
+    const dist = Math.max(distH, distV);
+    camera.aspect = aspect;
+    camera.position.copy(cameraTarget).addScaledVector(cameraDir, dist);
+    camera.lookAt(cameraTarget);
     camera.updateProjectionMatrix();
   };
   const ro = new ResizeObserver(resize);
