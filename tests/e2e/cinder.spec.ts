@@ -1,0 +1,109 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Cinder", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("renders hero, scrubs fire heat and courses on scroll, and turns course cards", async ({ page }) => {
+    await page.goto("/templates/cinder");
+    await expect(page.getByRole("heading", { level: 1, name: /Lit at six/i })).toBeVisible();
+    await expect(page.locator(".cin-heat-chip")).toContainText("900");
+
+    // Scroll into the middle of the fire track and verify temperature drops & course advances
+    const trackBox = await page.locator("#the-fire").boundingBox();
+    expect(trackBox).not.toBeNull();
+    if (trackBox) {
+      await page.evaluate((y) => window.scrollTo(0, y), Math.round(trackBox.y + trackBox.height * 0.52));
+      await page.waitForTimeout(250);
+      const midTemp = Number(await page.locator(".cin-gauge-temp").textContent());
+      expect(midTemp).toBeLessThan(700);
+      expect(midTemp).toBeGreaterThan(150);
+
+      // Jump directly to the last course via the rail button
+      const lastRailBtn = page.locator(".cin-rail-item").last();
+      await lastRailBtn.click();
+      await page.waitForTimeout(700);
+      await expect(page.locator(".cin-course-name")).toContainText("Milk, smoked custard");
+    }
+
+    // Turn the course card over and back
+    const turnBtn = page.locator(".cin-turn");
+    await expect(turnBtn).toHaveAttribute("aria-pressed", "false");
+    await turnBtn.click();
+    await expect(turnBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".cin-course")).toHaveAttribute("data-turned", "true");
+    await turnBtn.click();
+    await expect(turnBtn).toHaveAttribute("aria-pressed", "false");
+  });
+
+  test("reveals sections on scroll, validates form, picks seats, and reaches warm success state", async ({ page }) => {
+    await page.goto("/templates/cinder");
+
+    // Scroll through Wood, Cooks, Reserve so reveals flip data-in="true"
+    for (const id of ["#the-wood", "#the-cooks", "#reserve"]) {
+      await page.locator(id).scrollIntoViewIfNeeded();
+      await page.waitForTimeout(250);
+    }
+    const revealedCount = await page.locator('[data-reveal][data-in="true"]').count();
+    expect(revealedCount).toBeGreaterThan(4);
+
+    // Submitting empty form shows validation errors and focuses name input
+    await page.getByRole("button", { name: /Hold my seats/i }).click();
+    await expect(page.locator("#cin-name-err")).toBeVisible();
+    await expect(page.locator("#cin-name")).toBeFocused();
+
+    // Fill valid reservation and select two open seats
+    await page.fill("#cin-name", "Ada Okafor");
+    await page.fill("#cin-email", "ada@example.com");
+    await page.fill("#cin-date", "2027-06-15");
+
+    const openSeats = page.locator('.cin-seat[data-state="open"]');
+    const openCount = await openSeats.count();
+    expect(openCount).toBeGreaterThanOrEqual(6);
+    await openSeats.nth(0).click();
+    await openSeats.nth(1).click();
+    await expect(page.locator('.cin-seat[data-state="selected"]')).toHaveCount(2);
+
+    await page.getByRole("button", { name: /Hold my seats/i }).click();
+    await expect(page.getByText("Your seat is warm.")).toBeVisible({ timeout: 3000 });
+  });
+
+  test("mobile viewport has no horizontal overflow, opens menu with Escape close, and offers course dots", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/templates/cinder");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+
+    const menuBtn = page.locator(".cin-menu-btn");
+    await menuBtn.click();
+    await expect(menuBtn).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(menuBtn).toHaveAttribute("aria-expanded", "false");
+
+    await page.locator("#the-fire").scrollIntoViewIfNeeded();
+    await expect(page.locator(".cin-course-dot")).toHaveCount(7);
+  });
+
+  test("reduced motion keeps all revealed elements visible", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/templates/cinder");
+    const opacities = await page.locator("[data-reveal]").evaluateAll((els) =>
+      els.map((el) => Number(getComputedStyle(el).opacity)),
+    );
+    expect(opacities.length).toBeGreaterThan(0);
+    for (const o of opacities) expect(o).toBeGreaterThanOrEqual(0.8);
+  });
+
+  test("javascript disabled keeps all content visible via noscript override", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.goto("/templates/cinder");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const opacities = await page.locator("[data-reveal]").evaluateAll((els) =>
+      els.map((el) => Number(getComputedStyle(el).opacity)),
+    );
+    for (const o of opacities) expect(o).toBe(1);
+    await context.close();
+  });
+});

@@ -1,0 +1,266 @@
+{
+  "slug": "cinder",
+  "title": "Cinder",
+  "industry": "Restaurant & Hospitality",
+  "description": "Lit at six. Ash by ten. A twelve-seat wood-fire tasting counter where scrolling burns the hearth down from 900 °C to ash, re-grading the whole page as each course arrives at its temperature.",
+  "stack": "Next.js 16 · React 19 · Lenis · CSS scroll engine · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/cinder",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/cinder-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/cinder-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Cinder Tokens",
+    "colors": [
+      {
+        "name": "Color / Char",
+        "cssVar": "--color-char",
+        "value": "#15110E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Coal",
+        "cssVar": "--color-coal",
+        "value": "#2A221D",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ash",
+        "cssVar": "--color-ash",
+        "value": "#EDE6DB",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bone",
+        "cssVar": "--color-bone",
+        "value": "#F7F2EA",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Smoke",
+        "cssVar": "--color-smoke",
+        "value": "#615850",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ember",
+        "cssVar": "--color-ember",
+        "value": "#B9381E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Flame",
+        "cssVar": "--color-flame",
+        "value": "#F2A33A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glow",
+        "cssVar": "--glow",
+        "value": "color-mix(in oklab, var(--color-flame) calc(var(--heat) * 100%), var(--color-ember))",
+        "isCustomExpression": true
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "var(--font-cin-display)",
+        "fallback": "Georgia, serif"
+      },
+      {
+        "name": "Font / Body",
+        "cssVar": "--font-body",
+        "family": "var(--font-cin-body)",
+        "fallback": "system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "var(--font-cin-mono)",
+        "fallback": "ui-monospace, monospace"
+      },
+      {
+        "name": "Font / Gloock",
+        "cssVar": "--font-gloock",
+        "family": "Gloock",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Gloock"
+      },
+      {
+        "name": "Font / Hanken Grotesk",
+        "cssVar": "--font-hanken-grotesk",
+        "family": "Hanken Grotesk",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Hanken Grotesk"
+      },
+      {
+        "name": "Font / Martian Mono",
+        "cssVar": "--font-martian-mono",
+        "family": "Martian Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Martian Mono"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Size / Reveal Shift",
+        "cssVar": "--reveal-shift",
+        "value": "28px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Gutter",
+        "cssVar": "--gutter",
+        "value": "clamp(20px, 5vw, 72px)",
+        "isCustomExpression": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "fileName": "cinder.webp",
+      "publicPath": "https://www.openlanding.page/gallery/cinder.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/cinder/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Header",
+      "summary": "fixed; global 2px scroll-progress hairline driven by `--scroll-progress`; transparent, then a blurred char backdrop after 40px. Logo, anchor links (The fire, The wood, The cooks, Reserve) with a GPU-composited sliding active indicator, a **live heat chip** (glowing dot + current °C), a Reserve button, and a clip-path mobile drawer under 900px (locks scroll, closes on Escape).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".cin-header",
+        ".cin-header-row",
+        ".cin-header-logo",
+        ".cin-header-cta"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero (char)",
+      "summary": "\"Lit at six. / Ash by ten.\" (second line in the glow colour), a lead, \"Reserve a seat\" (magnetic) and \"Follow the fire\" CTAs, and a hero hearth frame with a mono stamp. Load sequence is pure CSS keyframes: eyebrow ember flickers, headline lines mask-rise, hearth media clip-wipes with scale settle, and header drops in. Scroll exit subtly lifts copy and trails media via `--hero-drift`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".cin-hero",
+        ".cin-hero-glow",
+        ".cin-hero-grid",
+        ".cin-hero-ctas",
+        ".cin-hero-media",
+        ".cin-hero-pic",
+        ".cin-hero-stamp",
+        ".cin-hero-item",
+        ".cin-hero-wipe",
+        ".cin-hero-copy"
+      ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "The fire (signature)",
+      "summary": "a section `courses × 90svh` tall with a sticky 100svh stage. A pure `sectionTravel()` turns cached section offsets (zero layout reads during scroll) into progress; `heatAt(progress)` interpolates °C between the seven course stops, and `courseIndexAt(progress)` gives each course an equal slice. A `FireProvider` writes `--heat` (0..1), `--burn` (0..1, in the last 18% of the track), `--scroll-progress`, and `--hero-drift` on the page root in one rAF loop and shares discrete `{ temp, index, phase, activeSection }` via context. The stage background is `color-mix(ash calc(var(--burn)*100%), char)`; text flips to char once progress > 0.92. The stage contains a vertical mercury gauge (horizontal on phones) with ticks and numeric readout, a **course card you can turn over** (CSS 3D flip: plate + thermal bar on the front; wood, heat, minutes on fire and serving time on the back), a 7-course desktop rail, and a 7-course mobile tap strip.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".cin-fire",
+        ".cin-fire-stage",
+        ".cin-fire-glow",
+        ".cin-fire-grid",
+        ".cin-fire-head",
+        ".cin-fire-card"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "The wood (ash)",
+      "summary": "three rAF tilt cards (grapevine, sessile oak, wild cherry) with pointer-following flame spotlight, static shadow fade-in, sibling dimming, and media zoom on hover.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".cin-ash",
+        ".cin-wood-pic",
+        ".cin-woods",
+        ".cin-wood",
+        ".cin-wood-media",
+        ".cin-wood-body",
+        ".cin-wood-heat",
+        ".cin-ashfall"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "The cooks (coal)",
+      "summary": "an image clip-wipe reveal with inner scale settle and a three-line mask-rise quote, \"We don't set the fire to the menu. We write the menu to the fire.\"",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".cin-coal",
+        ".cin-cooks-pic",
+        ".cin-cooks-grid",
+        ".cin-cooks-media",
+        ".cin-cooks-sign",
+        ".cin-cooks-body"
+      ]
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "The counter / Reserve (ash)",
+      "summary": "facts (12 seats, 1 fire, 7 courses, 0 gas) animated with `CountUp` (tabular-nums + visually hidden final value), three off-screen-paused ambient ash flecks, and a reservation card: name, email, evening (date), and a **12-seat arc chart around the hearth** (seats booked per date come from a deterministic hash; max party 4). Validation is a pure function; invalid fields shake and focus the first error; on success, a drawn checkmark and \"Your seat is warm.\" settle in. No network.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".cin-ash",
+        ".cin-reserve",
+        ".cin-reserve-grid",
+        ".cin-reserve-card",
+        ".cin-ashfall"
+      ]
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Footer (char)",
+      "summary": "a huge wordmark, the address, links.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".cin-footer",
+        ".cin-footer-mark",
+        ".cin-footer-row",
+        ".cin-footer-nav"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "cinder-styles-1",
+      "location": "head",
+      "title": "Cinder Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 31844,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme {\n  --color-char: #15110E;\n  --color-coal: #2A221D;\n  --color-ash: #EDE6DB;\n  --color-bone: #F7F2EA;\n  --color-smoke: #615850;\n  --color-ember: #B9381E;\n  --color-flame: #F2A33A;\n\n  --font-display: var(--font-cin-display), Georgia, serif;\n  --font-body: var(--font-cin-body), system-ui, sans-serif;\n  --font-mono: var(--font-cin-mono), ui-monospace, monospace;\n\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n  --ease-spring: linear(0, 0.35 8%, 0.82 20%, 1.06 30%, 1.02 42%, 0.99 58%, 1);\n  --dur-instant: 90ms;\n  --dur-fast: 180ms;\n  --dur-base: 420ms;\n  --dur-slow: 800ms;\n  --dur-hero: 1200ms;\n  --reveal-shift: 28px;\n  --stagger: 70ms;\n}\n\n/* ---------- base ---------- */\n.cin-body {\n  margin: 0;\n  background: var(--color-char);\n  color: var(--color-bone);\n  font-family: var(--font-body);\n  font-size: 17px;\n  line-height: 1.6;\n  -webkit-font-smoothing: antialiased;\n}\n.cin-page {\n  --heat: 1;\n  --burn: 0;\n  --scroll-progress: 0;\n  --hero-drift: 0;\n  --glow: color-mix(in oklab, var(--color-flame) calc(var(--heat) * 100%), var(--color-ember));\n  --gutter: clamp(20px, 5vw, 72px);\n  overflow-x: clip;\n}\n.cin-page ::selection { background: var(--color-ember); color: var(--color-bone); }\n.cin-wrap { max-width: 1280px; margin-inline: auto; padding-inline: var(--gutter); }\n.cin-mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }\n.cin-sr-only {\n  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;\n  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;\n}\n.cin-countup { font-variant-numeric: tabular-nums; }\n.cin-page :focus-visible { outline: 2px solid var(--color-flame); outline-offset: 3px; border-radius: 4px; }\n.cin-ash :focus-visible { outline-color: var(--color-ember); }\n.cin-skip {\n  position: fixed; left: 12px; top: 12px; z-index: 100; padding: 10px 16px; border-radius: 999px;\n  background: var(--color-bone); color: var(--color-char); transform: translateY(-160%);\n  transition: transform var(--dur-fast) var(--ease-out);\n}\n.cin-skip:focus { transform: none; }\n\n.cin-h1, .cin-h2, .cin-h3, .cin-quote, .cin-course-name, .cin-gauge-temp, .cin-fact-value, .cin-success-title {\n  font-family: var(--font-display); font-weight: 400; margin: 0;\n}\n.cin-h1 { font-size: clamp(56px, 9vw, 132px); line-height: 0.92; letter-spacing: -0.02em; }\n.cin-h2 { font-size: clamp(40px, 5.6vw, 80px); line-height: 0.95; letter-spacing: -0.015em; }\n.cin-h3 { font-size: 30px; line-height: 1.05; }\n.cin-lead { font-size: clamp(17px, 1.4vw, 20px); max-width: 34em; margin: 24px 0 0; opacity: 0.88; }\n.cin-line { display: block; overflow: clip; padding-bottom: 0.06em; }\n.cin-line > span { display: block; }\n.cin-line[data-accent] { color: var(--color-ember); }\n.cin-coal .cin-line[data-accent], .cin-fire .cin-line[data-accent], .cin-hero .cin-line[data-accent] { color: var(--glow); }\n.cin-page[data-burnt=\"true\"] .cin-fire .cin-line[data-accent] { color: var(--color-ember); }\n\n.cin-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; color: inherit; opacity: 0.84; }\n.cin-rule { display: inline-block; width: 28px; height: 1px; background: currentColor; transform-origin: left; }\n\n/* ---------- buttons & links ---------- */\n.cin-btn {\n  position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 26px;\n  border-radius: 999px; font: 500 15px/1 var(--font-body); text-decoration: none; cursor: pointer;\n  border: 1px solid currentColor; color: inherit; background: transparent; overflow: hidden; isolation: isolate;\n  transition: transform var(--dur-instant) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);\n}\n.cin-btn::before {\n  content: \"\"; position: absolute; inset: 0; z-index: -1; border-radius: inherit;\n  background: var(--color-bone); transform: translateY(101%); transition: transform var(--dur-base) var(--ease-out-expo);\n}\n.cin-btn-ember { background: var(--color-ember); border-color: var(--color-ember); color: var(--color-bone); }\n.cin-btn-ember::before { background: var(--color-char); }\n.cin-btn:active { transform: scale(0.96); }\n.cin-btn:disabled { cursor: progress; opacity: 0.82; }\n.cin-btn:disabled span { animation: cin-pulse 1s var(--ease-in-out) infinite alternate; }\n.cin-btn-arrow svg { transition: transform var(--dur-base) var(--ease-spring); }\n.cin-link { position: relative; color: inherit; text-decoration: none; padding-block: 6px; }\n.cin-link::after {\n  content: \"\"; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;\n  transform: scaleX(0); transform-origin: right; transition: transform var(--dur-base) var(--ease-out-expo);\n}\n.cin-link:focus-visible::after { transform: scaleX(1); }\n.cin-magnetic { display: inline-block; transform: translate3d(var(--tx, 0), var(--ty, 0), 0); transition: transform var(--dur-base) var(--ease-spring); }\n\n@media (hover: hover) and (pointer: fine) {\n  .cin-btn:hover::before { transform: translateY(0); }\n  .cin-btn-ghost:hover { color: var(--color-char); border-color: var(--color-bone); }\n  .cin-ash .cin-btn-ghost:hover { color: var(--color-bone); border-color: var(--color-char); }\n  .cin-ash .cin-btn-ghost::before { background: var(--color-char); }\n  .cin-btn-arrow:hover svg { transform: translateY(3px); }\n  .cin-link:hover::after { transform: scaleX(1); transform-origin: left; }\n}\n\n/* ---------- header ---------- */\n.cin-header {\n  position: fixed; inset: 0 0 auto; z-index: 50; color: var(--color-bone);\n  transition: background-color var(--dur-base) var(--ease-out);\n}\n.cin-header[data-scrolled=\"true\"], .cin-header[data-open=\"true\"] {\n  background: color-mix(in oklab, var(--color-char) 88%, transparent);\n  backdrop-filter: blur(10px);\n}\n.cin-progress-bar {\n  position: absolute; inset: 0 0 auto; height: 2px; transform-origin: left;\n  background: linear-gradient(90deg, var(--color-flame), var(--color-ember));\n  transform: scaleX(var(--scroll-progress, 0));\n  pointer-events: none;\n}\n.cin-header-row { display: flex; align-items: center; gap: 28px; height: 72px; }\n.cin-header-logo { color: inherit; text-decoration: none; margin-right: auto; }\n.cin-nav { position: relative; display: flex; gap: 28px; font-size: 15px; }\n.cin-nav-indicator {\n  position: absolute; left: 0; bottom: 0; height: 2px; width: 1px; background: var(--glow);\n  transform-origin: left; opacity: 0; pointer-events: none;\n  transform: translate3d(var(--px, 0px), 0, 0) scaleX(var(--pw-num, 0));\n  transition: transform var(--dur-base) var(--ease-out-expo), opacity var(--dur-fast) var(--ease-out);\n}\n.cin-nav-indicator[data-show=\"true\"] { opacity: 1; }\n.cin-heat-chip {\n  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 999px;\n  border: 1px solid color-mix(in oklab, var(--color-bone) 24%, transparent); font-variant-numeric: tabular-nums; min-width: 9ch;\n}\n.cin-heat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 10px var(--glow); }\n.cin-header-cta { min-height: 40px; padding: 0 18px; font-size: 14px; }\n.cin-menu-btn { display: none; min-height: 40px; background: none; border: 1px solid currentColor; color: inherit; border-radius: 999px; padding: 0 16px; cursor: pointer; }\n\n.cin-logo { display: inline-flex; align-items: baseline; font-family: var(--font-display); font-size: 30px; line-height: 1; letter-spacing: -0.01em; }\n.cin-logo-i { position: relative; display: inline-block; }\n.cin-logo-ember { position: absolute; left: 50%; top: -0.18em; transform: translateX(-50%); }\n\n/* ---------- hero ---------- */\n.cin-hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 72px; overflow: clip; }\n.cin-hero-glow {\n  position: absolute; inset: auto -10% -30% -10%; height: 80%; pointer-events: none;\n  background: radial-gradient(50% 60% at 60% 100%, color-mix(in oklab, var(--color-ember) 60%, transparent), transparent 70%);\n  opacity: 0.85;\n}\n.cin-hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(32px, 5vw, 80px); align-items: end; width: 100%; }\n.cin-hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }\n.cin-hero-media { position: relative; }\n.cin-hero-pic { aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; }\npicture.cin-hero-pic, picture.cin-wood-pic, picture.cin-cooks-pic { display: block; }\n.cin-hero-pic img, .cin-wood-pic img, .cin-cooks-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }\n.cin-hero-stamp {\n  position: absolute; left: 16px; bottom: 16px; margin: 0; padding: 8px 12px; border-radius: 4px;\n  background: color-mix(in oklab, var(--color-char) 86%, transparent); color: var(--color-bone);\n  border: 1px solid color-mix(in oklab, var(--color-bone) 16%, transparent);\n}\n\n.cin-placeholder {\n  position: relative; display: grid; place-items: center; width: 100%; height: 100%; min-height: 220px; color: var(--color-bone);\n  overflow: hidden;\n  background:\n    radial-gradient(65% 55% at 50% 100%, color-mix(in oklab, var(--color-ember) 42%, transparent), transparent 70%),\n    repeating-linear-gradient(135deg, color-mix(in oklab, var(--color-bone) 4%, transparent) 0 1px, transparent 1px 12px),\n    var(--color-coal);\n}\n.cin-placeholder-svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }\n.cin-placeholder-label {\n  position: relative; z-index: 1; padding: 6px 12px; border-radius: 4px;\n  background: color-mix(in oklab, var(--color-char) 82%, transparent);\n  border: 1px solid color-mix(in oklab, var(--color-bone) 18%, transparent);\n  color: var(--color-bone);\n}\n\n/* ---------- the fire (signature) ---------- */\n.cin-fire { position: relative; height: calc(var(--courses) * 90svh); }\n.cin-fire-stage {\n  position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; align-items: center;\n  background: color-mix(in oklab, var(--color-ash) calc(var(--burn) * 100%), var(--color-char));\n  color: var(--color-bone);\n}\n.cin-page[data-burnt=\"true\"] .cin-fire-stage { color: var(--color-char); }\n.cin-fire-glow {\n  position: absolute; left: 50%; bottom: -35%; width: 120vmax; height: 90vmax; transform: translateX(-50%);\n  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 68%, transparent), transparent);\n  opacity: calc(0.15 + var(--heat) * 0.72 - var(--burn) * 0.87); pointer-events: none;\n}\n.cin-fire-grid {\n  position: relative; width: 100%; display: grid; gap: 28px 44px;\n  grid-template-columns: 196px minmax(0, 1fr) minmax(0, 300px);\n  grid-template-areas: \"head head head\" \"gauge card rail\";\n  padding-top: 72px;\n}\n.cin-fire-head { grid-area: head; }\n.cin-gauge { grid-area: gauge; display: flex; gap: 16px; align-items: stretch; min-height: 340px; }\n.cin-gauge-tube {\n  position: relative; flex: 0 0 14px; width: 14px; border-radius: 999px; overflow: visible;\n  background: color-mix(in oklab, currentColor 16%, transparent);\n}\n.cin-gauge-fill {\n  position: absolute; inset: 0; border-radius: inherit; transform-origin: bottom;\n  background: linear-gradient(to top, var(--color-ember), var(--glow));\n  box-shadow: 0 0 18px var(--glow);\n  transform: scaleY(var(--level, 1));\n  transition: transform var(--dur-fast) linear;\n}\n.cin-gauge-tick { position: absolute; left: 22px; transform: translateY(50%); opacity: 0.72; font-size: 10px; }\n.cin-gauge-readout { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; margin-left: 40px; }\n.cin-gauge-temp { font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--glow); }\n.cin-page[data-burnt=\"true\"] .cin-gauge-temp { color: var(--color-ember); }\n.cin-fire-card { grid-area: card; perspective: 1400px; align-self: center; }\n.cin-rail { grid-area: rail; list-style: none; margin: 0; padding: 0; align-self: center; display: grid; gap: 2px; }\n.cin-rail-item {\n  position: relative; width: 100%; display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: baseline;\n  padding: 11px 0 11px 22px; background: none; border: 0; border-top: 1px solid color-mix(in oklab, currentColor 18%, transparent);\n  color: inherit; text-align: left; font: inherit; font-size: 15px; cursor: pointer; opacity: 0.7;\n  transition: opacity var(--dur-fast) var(--ease-out);\n}\n.cin-rail-item > span { transition: transform var(--dur-base) var(--ease-out-expo); }\n.cin-rail-item::before {\n  content: \"\"; position: absolute; left: 2px; top: 50%; width: 7px; height: 7px; margin-top: -3px; border-radius: 50%;\n  background: var(--glow); opacity: 0; transform: scale(0.4);\n  transition: transform var(--dur-base) var(--ease-spring), opacity var(--dur-fast) var(--ease-out);\n}\n.cin-page[data-burnt=\"true\"] .cin-rail-item::before { background: var(--color-ember); }\n.cin-rail-item[aria-current=\"step\"] { opacity: 1; }\n.cin-rail-item[aria-current=\"step\"] > span { transform: translateX(6px); }\n.cin-rail-item[aria-current=\"step\"]::before { opacity: 1; transform: scale(1); }\n.cin-rail-temp { opacity: 0.88; font-variant-numeric: tabular-nums; }\n.cin-course-dots { display: none; }\n\n.cin-course { position: relative; }\n.cin-course-inner {\n  position: relative; display: grid; transform-style: preserve-3d; min-height: 316px;\n  transition: transform var(--dur-slow) var(--ease-in-out);\n}\n.cin-course[data-turned=\"true\"] .cin-course-inner { transform: rotateY(180deg); }\n.cin-course-face {\n  grid-area: 1 / 1; backface-visibility: hidden; border-radius: 6px; padding: clamp(24px, 3vw, 40px); margin: 0;\n  background: color-mix(in oklab, var(--color-coal) 92%, transparent);\n  border: 1px solid color-mix(in oklab, var(--glow) 38%, transparent);\n  box-shadow: 0 30px 70px -40px var(--glow);\n  color: var(--color-bone);\n  display: flex; flex-direction: column;\n}\n.cin-course-back { transform: rotateY(180deg); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: center; }\n.cin-course-back dd { margin: 6px 0 0; font-family: var(--font-display); font-size: 28px; }\n.cin-course-meta { display: flex; justify-content: space-between; margin: 0 0 28px; color: var(--color-flame); }\n.cin-course-name { font-size: clamp(34px, 4vw, 56px); line-height: 1; overflow: clip; padding-bottom: 0.08em; }\n.cin-course-name .cin-swap { display: block; }\n.cin-course-foot {\n  margin-top: auto; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;\n  border-top: 1px solid color-mix(in oklab, var(--color-bone) 14%, transparent);\n}\n.cin-course-detail { margin: 16px 0 24px; max-width: 30em; opacity: 0.88; }\n.cin-course-bar {\n  position: relative; flex: 0 0 96px; height: 4px; border-radius: 999px;\n  background: color-mix(in oklab, var(--color-bone) 18%, transparent); overflow: hidden;\n}\n.cin-course-bar-fill {\n  position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--bar, 1));\n  background: linear-gradient(90deg, var(--color-ember), var(--color-flame));\n}\n.cin-turn {\n  display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; min-height: 44px; padding: 0 18px; border-radius: 999px;\n  background: none; border: 1px solid color-mix(in oklab, currentColor 38%, transparent); color: inherit; cursor: pointer;\n  transition: transform var(--dur-instant) var(--ease-out), border-color var(--dur-fast) var(--ease-out);\n}\n.cin-turn:active { transform: scale(0.96); }\n.cin-turn svg { transition: transform var(--dur-slow) var(--ease-in-out); }\n.cin-turn[aria-pressed=\"true\"] svg { transform: rotate(180deg); }\n\n/* ---------- sections ---------- */\n.cin-section { position: relative; padding: clamp(96px, 12vw, 168px) 0; }\n.cin-ash { background: var(--color-ash); color: var(--color-char); }\n.cin-ash .cin-lead { color: var(--color-char); opacity: 1; }\n.cin-coal { background: var(--color-coal); color: var(--color-bone); }\n.cin-section-head { max-width: 760px; margin-bottom: 64px; }\n\n.cin-woods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }\n.cin-tilt {\n  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;\n  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));\n  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast) var(--ease-out);\n}\n.cin-wood { position: relative; height: 100%; border-radius: 6px; overflow: hidden; background: var(--color-bone); }\n.cin-wood::before {\n  content: \"\"; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;\n  box-shadow: 0 30px 60px -26px color-mix(in oklab, var(--color-ember) 55%, transparent);\n  transition: opacity var(--dur-base) var(--ease-out);\n}\n.cin-wood::after {\n  content: \"\"; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--dur-base) var(--ease-out);\n  background: radial-gradient(240px circle at var(--mx) var(--my), color-mix(in oklab, var(--color-flame) 26%, transparent), transparent 70%);\n}\n.cin-wood-media { aspect-ratio: 4 / 5; overflow: hidden; }\n.cin-wood-pic { height: 100%; transition: transform var(--dur-slow) var(--ease-out); }\n.cin-wood-body { padding: 24px; }\n.cin-wood-body p { margin: 8px 0 0; }\n.cin-wood-heat { color: var(--color-ember); }\n@media (hover: hover) and (pointer: fine) {\n  .cin-woods:has(.cin-wood:hover) .cin-wood:not(:hover) { opacity: 0.72; }\n  .cin-wood:hover::before { opacity: 1; }\n  .cin-wood:hover::after { opacity: 1; }\n  .cin-wood:hover .cin-wood-pic { transform: scale(1.05); }\n  .cin-turn:hover { border-color: var(--glow); }\n  .cin-rail-item:hover { opacity: 1; }\n}\n\n.cin-cooks-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: center; }\n.cin-cooks-media { border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 5; }\n.cin-cooks-pic { height: 100%; }\n.cin-quote { font-size: clamp(32px, 4vw, 56px); line-height: 1.02; margin: 0; }\n.cin-cooks-sign { margin: 28px 0 0; color: var(--color-flame); }\n.cin-cooks-body { max-width: 36em; opacity: 0.88; }\n\n.cin-reserve { overflow: clip; }\n.cin-reserve-grid { position: relative; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }\n.cin-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 48px 0 0; }\n.cin-facts dd { margin: 4px 0 0; color: var(--color-smoke); }\n.cin-fact-value { font-size: 56px; line-height: 1; color: var(--color-ember); }\n.cin-reserve-card {\n  background: var(--color-bone); border-radius: 6px; padding: clamp(24px, 3vw, 40px);\n  box-shadow: 0 40px 80px -50px color-mix(in oklab, var(--color-char) 48%, transparent);\n}\n\n.cin-form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }\n.cin-field { display: grid; gap: 8px; min-width: 0; }\n.cin-field:first-child { grid-column: 1 / -1; }\n.cin-field-wide { grid-column: 1 / -1; }\n.cin-label { color: var(--color-smoke); }\n.cin-input {\n  width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; border-radius: 6px; font: inherit; color: var(--color-char);\n  background: var(--color-ash); border: 1px solid color-mix(in oklab, var(--color-char) 16%, transparent); outline: none;\n  border-bottom: 2px solid color-mix(in oklab, var(--color-char) 24%, transparent);\n  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);\n}\n.cin-input:focus { border-color: var(--color-ember); background: var(--color-bone); }\n.cin-input[aria-invalid=\"true\"] { border-color: var(--color-ember); }\n.cin-error { margin: 0; color: var(--color-ember); font-size: 14px; font-weight: 500; }\n.cin-hint { margin: 0; color: var(--color-smoke); font-size: 14px; }\n.cin-form .cin-btn { justify-content: center; }\n\n.cin-seats { border: 0; margin: 0; padding: 0; min-width: 0; }\n.cin-seats .cin-label { padding: 0; margin-bottom: 12px; }\n.cin-seats-hearth {\n  height: 36px; margin: 0 18% 10px; border-radius: 0 0 999px 999px; display: grid; place-items: center;\n  background: radial-gradient(60% 120% at 50% 0%, var(--color-flame), var(--color-ember) 62%, var(--color-coal));\n}\n.cin-seats-hearth span {\n  padding: 2px 10px; border-radius: 999px; background: var(--color-char); color: var(--color-bone);\n}\n.cin-seats-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: start; padding-bottom: 22px; }\n.cin-seat {\n  aspect-ratio: 1; min-height: 32px; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--color-char) 34%, transparent);\n  background: var(--color-bone); color: var(--color-char); font: 500 12px/1 var(--font-mono); cursor: pointer; padding: 0;\n  translate: 0 calc((1 - var(--arc)) * 18px);\n  transition: transform var(--dur-base) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);\n}\n.cin-seat[data-state=\"selected\"] { background: var(--color-ember); border-color: var(--color-ember); color: var(--color-bone); transform: scale(1.12); }\n.cin-seat[data-state=\"taken\"] {\n  cursor: not-allowed; color: var(--color-smoke); border-style: dashed;\n  background: linear-gradient(135deg, transparent 46%, color-mix(in oklab, var(--color-char) 35%, transparent) 47% 53%, transparent 54%), var(--color-ash);\n}\n.cin-seat:not(:disabled):active { transform: scale(0.92); }\n@media (hover: hover) and (pointer: fine) {\n  .cin-seat[data-state=\"open\"]:hover { transform: translateY(-3px); border-color: var(--color-ember); }\n}\n\n.cin-success { display: grid; gap: 14px; justify-items: start; }\n.cin-success p { margin: 0; }\n.cin-success-title { font-size: clamp(40px, 5vw, 64px); line-height: 1; color: var(--color-ember); }\n.cin-success-badge {\n  position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;\n  background: var(--color-ember); color: var(--color-bone);\n}\n.cin-success-ember {\n  position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;\n  border: 1px solid var(--color-flame); opacity: 0.65;\n}\n.cin-success-check path { stroke-dasharray: 28; stroke-dashoffset: 0; }\n\n.cin-ashfall { position: absolute; inset: 0; pointer-events: none; }\n.cin-ashfall span { position: absolute; top: -10px; width: 4px; height: 4px; border-radius: 50%; background: var(--color-smoke); opacity: 0; }\n\n.cin-footer { background: var(--color-char); color: var(--color-bone); padding: 96px 0 40px; }\n.cin-footer-mark .cin-logo { font-size: clamp(80px, 18vw, 260px); line-height: 0.9; }\n.cin-footer-mark .cin-logo-ember { width: 0.45em; height: 0.45em; }\n.cin-footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; margin-top: 48px; padding-top: 24px; border-top: 1px solid color-mix(in oklab, var(--color-bone) 16%, transparent); }\n.cin-footer-row address { font-style: normal; }\n.cin-footer-row p { margin: 0; opacity: 0.72; }\n.cin-footer-nav { display: flex; gap: 20px; }\n\n/* ---------- motion (only when allowed) ---------- */\n@media (prefers-reduced-motion: no-preference) {\n  /* Hero load: pure CSS, plays before hydration, no layout shift. */\n  .cin-hero-item { animation: cin-settle var(--dur-slow) var(--ease-out-expo) both; animation-delay: var(--d); }\n  .cin-hero-wipe { animation: cin-wipe-in var(--dur-slow) var(--ease-in-out) both; animation-delay: var(--d); }\n  .cin-hero-wipe .cin-hero-pic { animation: cin-scale-settle var(--dur-hero) var(--ease-out-expo) both; animation-delay: var(--d); }\n  .cin-line-load > span { animation: cin-mask-rise var(--dur-slow) var(--ease-out-expo) both; animation-delay: var(--d); }\n  .cin-header { animation: cin-drop var(--dur-slow) var(--ease-out-expo) 380ms both; }\n  .cin-hero-glow { animation: cin-flicker-glow 6.4s var(--ease-in-out) infinite; }\n  .cin-hero-glow[data-active=\"false\"] { animation-play-state: paused; }\n  .cin-hero-copy { transform: translate3d(0, calc(var(--hero-drift, 0) * -28px), 0); opacity: calc(1 - var(--hero-drift, 0) * 0.35); }\n  .cin-hero-media { transform: translate3d(0, calc(var(--hero-drift, 0) * 20px), 0); }\n  .cin-flicker, .cin-ember-core { animation: cin-flicker 3.2s steps(1, end) infinite; transform-origin: 50% 90%; }\n\n  /* Scroll reveals */\n  [data-in] .cin-line > span, [data-in] > .cin-line > span { transition: transform var(--dur-slow) var(--ease-out-expo); transition-delay: var(--delay, 0ms); }\n  [data-in=\"false\"] .cin-line > span { transform: translateY(110%); }\n\n  [data-reveal] {\n    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out-expo), clip-path var(--dur-slow) var(--ease-in-out);\n    transition-delay: var(--delay, 0ms);\n  }\n  [data-reveal=\"rise\"][data-in=\"false\"] { opacity: 0; transform: translateY(var(--reveal-shift)); }\n  [data-reveal=\"settle\"][data-in=\"false\"] { opacity: 0; transform: translateY(-14px) scale(0.98); }\n  [data-reveal=\"card\"][data-in=\"false\"] { opacity: 0; transform: translateY(40px) scale(0.96) rotate(-0.6deg); }\n  [data-reveal=\"wipe\"][data-in=\"false\"] { clip-path: inset(100% 0 0 0); }\n  [data-reveal=\"wipe\"] img, [data-reveal=\"wipe\"] .cin-placeholder { transition: transform var(--dur-hero) var(--ease-out-expo); transition-delay: var(--delay, 0ms); }\n  [data-reveal=\"wipe\"][data-in=\"false\"] img, [data-reveal=\"wipe\"][data-in=\"false\"] .cin-placeholder { transform: scale(1.12); }\n  [data-reveal=\"draw\"] .cin-rule { transition: transform var(--dur-slow) var(--ease-out-expo); }\n  [data-reveal=\"draw\"][data-in=\"false\"] { opacity: 0; }\n  [data-reveal=\"draw\"][data-in=\"false\"] .cin-rule { transform: scaleX(0); }\n\n  /* Course swap, form validation shake, and success choreography */\n  .cin-swap { animation: cin-mask-rise var(--dur-slow) var(--ease-out-expo) both; }\n  .cin-course-detail.cin-swap { animation-name: cin-settle; }\n  .cin-field[data-shake=\"a\"] { animation: cin-shake-a 280ms var(--ease-out); }\n  .cin-field[data-shake=\"b\"] { animation: cin-shake-b 280ms var(--ease-out); }\n  .cin-error { animation: cin-err-in var(--dur-fast) var(--ease-out) both; }\n  .cin-seat { animation: cin-settle var(--dur-slow) var(--ease-out-expo) both; animation-delay: calc(var(--i) * 30ms); }\n  .cin-success > * { animation: cin-settle var(--dur-slow) var(--ease-out-expo) both; }\n  .cin-success > :nth-child(2) { animation-delay: 80ms; }\n  .cin-success > :nth-child(3) { animation-delay: 160ms; }\n  .cin-success > :nth-child(4) { animation-delay: 240ms; }\n  .cin-success > :nth-child(5) { animation-delay: 320ms; }\n  .cin-success-check path { animation: cin-draw-check var(--dur-base) var(--ease-out-expo) 140ms both; }\n\n  /* Ambient ash: 3 particles, paused whenever off-screen or tab hidden */\n  .cin-ashfall span { animation: cin-ash 12s linear infinite; }\n  .cin-ashfall[data-active=\"false\"] span { animation-play-state: paused; }\n  .cin-ashfall span:nth-child(1) { left: 16%; animation-delay: 0s; }\n  .cin-ashfall span:nth-child(2) { left: 54%; animation-delay: -4.2s; animation-duration: 14s; }\n  .cin-ashfall span:nth-child(3) { left: 86%; animation-delay: -8.1s; animation-duration: 13s; }\n\n  @media (hover: hover) and (pointer: fine) {\n    .cin-fire-card:hover .cin-course:not([data-turned=\"true\"]) .cin-course-inner { transform: rotateY(-8deg) rotateX(3deg); }\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .cin-course-inner, .cin-tilt, .cin-magnetic { transition: none; transform: none; }\n  .cin-gauge-fill, .cin-nav-indicator { transition: none; }\n  .cin-course[data-turned=\"true\"] .cin-course-inner { transform: rotateY(180deg); }\n}\n\n@keyframes cin-mask-rise { from { transform: translateY(110%); } to { transform: none; } }\n@keyframes cin-settle { from { opacity: 0; transform: translateY(var(--reveal-shift)); } to { opacity: 1; transform: none; } }\n@keyframes cin-wipe-in { from { clip-path: inset(18% 0 0 0); } to { clip-path: inset(0); } }\n@keyframes cin-scale-settle { from { transform: scale(1.08); } to { transform: none; } }\n@keyframes cin-drop { from { transform: translateY(-100%); } to { transform: none; } }\n@keyframes cin-pulse { from { opacity: 1; } to { opacity: 0.55; } }\n@keyframes cin-shake-a { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 55% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }\n@keyframes cin-shake-b { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 55% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }\n@keyframes cin-err-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }\n@keyframes cin-draw-check { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }\n@keyframes cin-flicker { 0%, 100% { opacity: 1; } 14% { opacity: 0.78; } 19% { opacity: 1; } 58% { opacity: 0.86; } 63% { opacity: 1; } }\n@keyframes cin-flicker-glow { 0%, 100% { opacity: 0.82; transform: scale(1); } 38% { opacity: 0.9; transform: scale(1.03); } 72% { opacity: 0.72; transform: scale(0.99); } }\n@keyframes cin-ash {\n  0% { transform: translate3d(0, 0, 0); opacity: 0; }\n  10% { opacity: 0.55; }\n  50% { transform: translate3d(24px, 50vh, 0); }\n  90% { opacity: 0.35; }\n  100% { transform: translate3d(-12px, 105vh, 0); opacity: 0; }\n}\n\n/* ---------- responsive ---------- */\n@media (max-width: 899px) {\n  .cin-nav {\n    position: fixed; inset: 72px 0 auto; flex-direction: column; gap: 6px; padding: 20px var(--gutter) 28px;\n    background: var(--color-char); font-size: 24px; font-family: var(--font-display);\n    clip-path: inset(0 0 100% 0); opacity: 0; pointer-events: none; visibility: hidden;\n    transition: clip-path var(--dur-base) var(--ease-out-expo), opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-base);\n  }\n  .cin-header[data-open=\"true\"] .cin-nav {\n    clip-path: inset(0 0 0 0); opacity: 1; pointer-events: auto; visibility: visible;\n    transition: clip-path var(--dur-base) var(--ease-out-expo), opacity var(--dur-fast) var(--ease-out), visibility 0s;\n  }\n  .cin-nav-indicator { display: none; }\n  .cin-menu-btn { display: inline-flex; align-items: center; }\n  .cin-header-cta { display: none; }\n  .cin-hero-grid, .cin-cooks-grid, .cin-reserve-grid { grid-template-columns: 1fr; }\n  .cin-hero-pic { aspect-ratio: 3 / 2; }\n  .cin-woods { grid-template-columns: 1fr; }\n  .cin-fire-grid { grid-template-columns: 1fr; grid-template-areas: \"head\" \"gauge\" \"card\" \"dots\"; gap: 14px; padding-top: 56px; padding-bottom: 16px; }\n  .cin-fire-head .cin-eyebrow { margin-bottom: 10px; }\n  .cin-gauge { min-height: 0; height: 48px; flex-direction: row; align-items: center; }\n  .cin-gauge-tube { flex: 1 1 auto; width: auto; height: 10px; }\n  .cin-gauge-fill { transform-origin: left; transform: scaleX(var(--level, 1)); }\n  .cin-gauge-tick { display: none; }\n  .cin-gauge-readout { margin-left: 8px; }\n  .cin-gauge-temp { font-size: 40px; }\n  .cin-rail { display: none; }\n  .cin-course-dots { grid-area: dots; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }\n  .cin-course-dot {\n    min-height: 44px; border-radius: 6px; border: 1px solid color-mix(in oklab, currentColor 24%, transparent);\n    background: transparent; color: inherit; cursor: pointer; opacity: 0.72;\n    transition: opacity var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-instant) var(--ease-out);\n  }\n  .cin-course-dot:active { transform: scale(0.95); }\n  .cin-course-dot[aria-current=\"step\"] {\n    opacity: 1; background: var(--color-ember); border-color: var(--color-ember); color: var(--color-bone);\n  }\n  .cin-course-inner { min-height: 276px; }\n  .cin-form { grid-template-columns: 1fr; }\n  .cin-seats-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding-bottom: 0; }\n  .cin-seat { translate: none; min-height: 44px; }\n}"
+    },
+    {
+      "id": "cinder-runtime-1",
+      "location": "footer",
+      "title": "Cinder Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 343,
+      "description": "Loads lenis in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "lenis"
+      ],
+      "code": "// Cinder — Webflow Custom Code Runtime Bridge\n// Dependencies: lenis\nimport Lenis from \"https://cdn.jsdelivr.net/npm/lenis@1.3.27/+esm\";\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  const lenis = new Lenis({ autoRaf: true });\n  window.__openlandingLenis = lenis;\n}"
+    }
+  ]
+}

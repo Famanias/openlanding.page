@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 
@@ -3592,6 +3592,61 @@ RAW_TEMPLATES.push(
     model: "Gemini 4 Neon xHigh",
   }
 );
+
+
+export const CINDER_PROMPT = `# Cinder — Lit at six. Ash by ten.
+
+Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing page at \`/templates/cinder\` for **Cinder**, a fictional twelve-seat wood-fire tasting counter. One fire is lit at 18:00 and seven courses are cooked as it burns down. Dependencies: \`lenis\` for optional desktop smooth scroll, otherwise pure CSS plus lightweight client hooks.
+
+## Central idea
+
+**The fire burns down over one evening, so the page burns down as you scroll.** A heat gauge falls from 900 °C to 80 °C, the page's light shifts from flame to ember to ash, and each course appears at the temperature it's cooked at.
+
+## Brand
+
+- **Palette (seven colours, tints only via \`color-mix()\`):** char \`#15110E\` (night, text on ash), coal \`#2A221D\` (dark surfaces), ash \`#EDE6DB\` (paper), bone \`#F7F2EA\` (cards, text on char), smoke \`#615850\` (muted text, AA on ash/bone), ember \`#B9381E\` (primary accent, AA on ash/bone), flame \`#F2A33A\` (high heat, AAA on char). The live glow colour is \`color-mix(in oklab, flame calc(var(--heat) * 100%), ember)\`.
+- **Type (\`next/font/google\`):** Gloock 400 for display (tight 0.92–0.95 leading); Hanken Grotesk 400/500/600 for body, 17px / 1.6; Martian Mono 400 for temperatures, times and labels, 11px uppercase, 0.08em tracking. Temperatures are written with a thin space: \`640 °C\`.
+- **Logo:** lowercase "cinder" in Gloock, with the dot of the "i" replaced by an ember (a teardrop flame with an amber core). The favicon is the ember on a char rounded square.
+- **Geometry:** 6px corners on cards and inputs, pill buttons, gutter \`clamp(20px, 5vw, 72px)\`, max width 1280px.
+
+## Sections
+
+1. **Header:** fixed; global 2px scroll-progress hairline driven by \`--scroll-progress\`; transparent, then a blurred char backdrop after 40px. Logo, anchor links (The fire, The wood, The cooks, Reserve) with a GPU-composited sliding active indicator, a **live heat chip** (glowing dot + current °C), a Reserve button, and a clip-path mobile drawer under 900px (locks scroll, closes on Escape).
+2. **Hero (char):** "Lit at six. / Ash by ten." (second line in the glow colour), a lead, "Reserve a seat" (magnetic) and "Follow the fire" CTAs, and a hero hearth frame with a mono stamp. Load sequence is pure CSS keyframes: eyebrow ember flickers, headline lines mask-rise, hearth media clip-wipes with scale settle, and header drops in. Scroll exit subtly lifts copy and trails media via \`--hero-drift\`.
+3. **The fire (signature):** a section \`courses × 90svh\` tall with a sticky 100svh stage. A pure \`sectionTravel()\` turns cached section offsets (zero layout reads during scroll) into progress; \`heatAt(progress)\` interpolates °C between the seven course stops, and \`courseIndexAt(progress)\` gives each course an equal slice. A \`FireProvider\` writes \`--heat\` (0..1), \`--burn\` (0..1, in the last 18% of the track), \`--scroll-progress\`, and \`--hero-drift\` on the page root in one rAF loop and shares discrete \`{ temp, index, phase, activeSection }\` via context. The stage background is \`color-mix(ash calc(var(--burn)*100%), char)\`; text flips to char once progress > 0.92. The stage contains a vertical mercury gauge (horizontal on phones) with ticks and numeric readout, a **course card you can turn over** (CSS 3D flip: plate + thermal bar on the front; wood, heat, minutes on fire and serving time on the back), a 7-course desktop rail, and a 7-course mobile tap strip.
+   Courses: Sardine, vine flame 900 °C · Flatbread, blistered 760 · Leeks, buried 620 · Duck heart, skewered 480 · Hake, slow grate 340 · Beetroot, ash-roasted 200 · Milk, smoked custard 80. Phases: ≥700 flame, ≥400 coals, ≥150 embers, otherwise ash.
+4. **The wood (ash):** three rAF tilt cards (grapevine, sessile oak, wild cherry) with pointer-following flame spotlight, static shadow fade-in, sibling dimming, and media zoom on hover.
+5. **The cooks (coal):** an image clip-wipe reveal with inner scale settle and a three-line mask-rise quote, "We don't set the fire to the menu. We write the menu to the fire."
+6. **The counter / Reserve (ash):** facts (12 seats, 1 fire, 7 courses, 0 gas) animated with \`CountUp\` (tabular-nums + visually hidden final value), three off-screen-paused ambient ash flecks, and a reservation card: name, email, evening (date), and a **12-seat arc chart around the hearth** (seats booked per date come from a deterministic hash; max party 4). Validation is a pure function; invalid fields shake and focus the first error; on success, a drawn checkmark and "Your seat is warm." settle in. No network.
+7. **Footer (char):** a huge wordmark, the address, links.
+
+## Motion
+
+Organic / analog, expressive. Verbs: *flicker* and *settle*. Tokens live in \`@theme\` (\`--ease-out\`, \`--ease-out-expo\`, \`--ease-in-out\`, \`--ease-spring\`, \`--dur-instant\` to \`--dur-hero\`, \`--reveal-shift\`, \`--stagger\`). Reveal variants: mask-rise lines, rise, settle, card (rise + scale + slight rotation), wipe (clip-path + inner scale), draw (rules), count-up. Only compositor-friendly properties (\`transform\`, \`opacity\`, \`clip-path\`) animate. All hidden states are scoped to \`prefers-reduced-motion: no-preference\`, with a \`noscript\` override; hover effects are scoped to \`(hover: hover) and (pointer: fine)\`. Ambient loops pause off-screen and on hidden tabs.
+
+## Logic and tests
+
+Pure modules with Vitest tests beside them: \`fire/heat.ts\`, \`counter/seats.ts\`, \`forms/reserve.ts\`, \`motion/math.ts\`.
+
+## Imagery
+
+Labelled placeholders with firelit SVG marks until real photographs exist: \`hero-hearth\`, \`wood-vine\`, \`wood-oak\`, \`wood-cherry\`, \`cooks-hands\`. Firelit documentary photography, no blue light, no faces to camera, no text.`;
+
+RAW_TEMPLATES.push({
+  slug: "cinder",
+  createdAt: "2026-12-01",
+  hasDownload: false,
+  title: "Cinder",
+  description: "Lit at six. Ash by ten. A twelve-seat wood-fire tasting counter where scrolling burns the hearth down from 900 °C to ash, re-grading the whole page as each course arrives at its temperature.",
+  category: "food",
+  categories: ["food"],
+  industry: "Restaurant & Hospitality",
+  stack: "Next.js 16 · React 19 · Lenis · CSS scroll engine · Tailwind v4",
+  badges: ["Heat-Driven Scroll", "Turnable Courses", "Seat Chart Booking"],
+  previewImage: "/templates/cinder/preview-1600.webp",
+  promptMarkdown: CINDER_PROMPT,
+  model: "Claude Opus 5.5 Low",
+});
 
 const registeredTemplates: TemplateItem[] = RAW_TEMPLATES.map((template, registrationOrder) => ({
   ...template,
