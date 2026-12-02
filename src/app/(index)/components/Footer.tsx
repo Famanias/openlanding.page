@@ -5,6 +5,9 @@ import { FooterScene } from "./FooterScene";
 import { Contribute } from "./Contribute";
 import "./footer/footer-scene.css";
 
+// Static year keeps Footer compatible with Next 16 cacheComponents prerendering outside "use cache".
+const COPYRIGHT_YEAR = 2026;
+
 export function Footer() {
   return (
     <footer id="contact" className="site-footer" aria-labelledby="contact-title">
@@ -14,13 +17,25 @@ export function Footer() {
       </div>
       <div className="page-container footer-inner">
         <p>
-          © {new Date().getFullYear()} OpenLandingPage. MIT Licensed. Templates and contributed
+          © {COPYRIGHT_YEAR} OpenLandingPage. MIT Licensed. Templates and contributed
           HTML downloads use the MIT License. External community websites keep their own terms.
         </p>
         <p className="footer-meta-links">
           <span>Curated with craft for modern AI pair programming.</span>{" "}
           <Link href={catalogIndexPath()} className="community-credit-link">
             All templates
+          </Link>{" "}
+          ·{" "}
+          <Link href="/mcp" className="community-credit-link">
+            MCP
+          </Link>{" "}
+          ·{" "}
+          <Link href="/skill" className="community-credit-link">
+            Skill
+          </Link>{" "}
+          ·{" "}
+          <Link href="/figma-plugin" className="community-credit-link">
+            Figma plugin
           </Link>{" "}
           ·{" "}
           <Link href="/about" className="community-credit-link">

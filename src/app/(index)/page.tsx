@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { GalleryShell } from "./components/GalleryShell";
-import { CategoryLinks } from "./components/CategoryLinks";
 import { Faq } from "./components/Faq";
 import { Footer } from "./components/Footer";
 import { buildFaq } from "./data/faq";
+import { toGalleryTemplate } from "./data/categories";
 import { faqJsonLd, galleryJsonLd, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "../../lib/json-ld";
 import { PUBLIC_TEMPLATES } from "../../lib/seo";
 
@@ -16,6 +16,7 @@ export default async function IndexPage() {
 
   const faq = buildFaq(PUBLIC_TEMPLATES.length);
   const jsonLd = serializeJsonLd([organizationJsonLd(), websiteJsonLd(), galleryJsonLd(PUBLIC_TEMPLATES), faqJsonLd(faq)]);
+  const galleryTemplates = PUBLIC_TEMPLATES.map(toGalleryTemplate);
 
   return (
     <div className="site-shell">
@@ -23,8 +24,7 @@ export default async function IndexPage() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <GalleryShell />
-        <CategoryLinks />
+        <GalleryShell templates={galleryTemplates} />
         <Faq entries={faq} />
       </main>
       <Footer />

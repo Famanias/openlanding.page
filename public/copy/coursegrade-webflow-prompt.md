@@ -4,6 +4,7 @@ Import the **Course & Grade** (Digital Experience & Technology) landing page tem
 
 - **Live Reference:** https://www.openlanding.page/templates/coursegrade
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/coursegrade-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/coursegrade.html
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

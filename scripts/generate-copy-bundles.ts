@@ -12,7 +12,7 @@ import {
 
 const COPY_METADATA: Record<
   TemplateSlug,
-  { name: string; dependencies: string[]; includeDownload?: boolean }
+  { name: string; dependencies: string[] }
 > = {
   weft: { name: "weft", dependencies: ["lucide-react", "motion"] },
   solway: { name: "solway", dependencies: ["lucide-react", "motion"] },
@@ -21,26 +21,26 @@ const COPY_METADATA: Record<
   albedo: { name: "albedo", dependencies: ["lucide-react", "motion"] },
   corbel: { name: "corbel", dependencies: ["lucide-react", "motion"] },
   talus: { name: "talus", dependencies: ["lucide-react", "motion"] },
-  sonde: { name: "Sonde", dependencies: ["lenis"], includeDownload: true },
-  "dither-city": { name: "DITHER//CITY", dependencies: ["lucide-react", "motion"], includeDownload: true },
-  asagiri: { name: "Asagiri", dependencies: ["lucide-react", "motion"], includeDownload: true },
-  kirigami: { name: "KIRIGAMI", dependencies: ["lucide-react", "motion"], includeDownload: true },
-  "bloom-decay": { name: "BLOOM//DECAY", dependencies: ["lucide-react", "motion"], includeDownload: true },
-  thelastlight: { name: "The Last Light", dependencies: ["lucide-react", "motion"], includeDownload: true },
-  "celestial-horizon": { name: "Celestial Horizon", dependencies: ["three", "@react-three/fiber", "@react-three/drei", "lucide-react", "motion"], includeDownload: true },
-  solstice: { name: "Solstice", dependencies: ["lucide-react", "motion"], includeDownload: true },
-  tolvar: { name: "TOLVAR EARTHWORKS", dependencies: ["lenis"], includeDownload: true },
-  snoot: { name: "Snoot", dependencies: ["lenis", "three"], includeDownload: true },
-  elsewhere: { name: "ELSEWHERE", dependencies: ["lenis"], includeDownload: true },
-  serraform: { name: "SERRAFORM", dependencies: ["lucide-react", "motion"], includeDownload: true },
-  mizunowa: { name: "MIZUNOWA", dependencies: ["lucide-react", "motion"], includeDownload: true },
-  afterwalk: { name: "AFTERWALK", dependencies: ["motion"], includeDownload: true },
+  sonde: { name: "Sonde", dependencies: ["lenis"] },
+  "dither-city": { name: "DITHER//CITY", dependencies: ["lucide-react", "motion"] },
+  asagiri: { name: "Asagiri", dependencies: ["lucide-react", "motion"] },
+  kirigami: { name: "KIRIGAMI", dependencies: ["lucide-react", "motion"] },
+  "bloom-decay": { name: "BLOOM//DECAY", dependencies: ["lucide-react", "motion"] },
+  thelastlight: { name: "The Last Light", dependencies: ["lucide-react", "motion"] },
+  "celestial-horizon": { name: "Celestial Horizon", dependencies: ["three", "@react-three/fiber", "@react-three/drei", "lucide-react", "motion"] },
+  solstice: { name: "Solstice", dependencies: ["lucide-react", "motion"] },
+  tolvar: { name: "TOLVAR EARTHWORKS", dependencies: ["lenis"] },
+  snoot: { name: "Snoot", dependencies: ["lenis", "three"] },
+  elsewhere: { name: "ELSEWHERE", dependencies: ["lenis"] },
+  serraform: { name: "SERRAFORM", dependencies: ["lucide-react", "motion"] },
+  mizunowa: { name: "MIZUNOWA", dependencies: ["lucide-react", "motion"] },
+  afterwalk: { name: "AFTERWALK", dependencies: ["motion"] },
   surface08: { name: "SURFACE/08", dependencies: ["lucide-react", "motion"] },
   tessera: { name: "TESSERA", dependencies: ["lucide-react", "motion"] },
-  mesamarket: { name: "MESA MARKET", dependencies: ["lucide-react", "motion", "three", "gsap"], includeDownload: true },
-  postmark: { name: "POSTMARK", dependencies: ["lucide-react", "motion"], includeDownload: true },
-  rooted: { name: "ROOTED", dependencies: [], includeDownload: true },
-  echolog: { name: "ECHOLOG", dependencies: ["three"], includeDownload: true },
+  mesamarket: { name: "MESA MARKET", dependencies: ["lucide-react", "motion", "three", "gsap"] },
+  postmark: { name: "POSTMARK", dependencies: ["lucide-react", "motion"] },
+  rooted: { name: "ROOTED", dependencies: [] },
+  echolog: { name: "ECHOLOG", dependencies: ["three"] },
   aerune: { name: "AERUNE", dependencies: ["lenis"] },
   orbitbeyond: { name: "ORBIT & BEYOND", dependencies: ["lucide-react", "motion"] },
   forum: { name: "FORUM", dependencies: ["lucide-react", "motion", "three"] },
@@ -51,25 +51,25 @@ const COPY_METADATA: Record<
   holloway: { name: "HOLLOWAY", dependencies: ["lucide-react", "motion"] },
   glyphwork: { name: "GLYPHWORK", dependencies: ["lucide-react", "motion"] },
   radius: { name: "RADIUS", dependencies: [] },
-  patchbay: { name: "Patchbay", dependencies: ["lenis"], includeDownload: true },
-  kairok: { name: "KAIRO K", dependencies: ["lucide-react", "motion"], includeDownload: true },
-  auven: { name: "AUVEN", dependencies: [], includeDownload: true },
-  nema: { name: "NEMA", dependencies: [], includeDownload: true },
-  velora: { name: "VELORA", dependencies: [], includeDownload: true },
-  tourne: { name: "TOURNE", dependencies: ["three", "lenis"], includeDownload: true },
-  cirro: { name: "CIRRO", dependencies: [], includeDownload: true },
-  orova: { name: "OROVA", dependencies: [], includeDownload: true },
-  vyra: { name: "VYRA", dependencies: [], includeDownload: true },
-  aurel: { includeDownload: true, name: "AUREL", dependencies: ["lucide-react", "motion"] },
-  waypoint: { name: "Waypoint", dependencies: ["gsap", "@gsap/react", "@phosphor-icons/react"], includeDownload: true },
-  lenus: { includeDownload: true, name: "LENUS", dependencies: ["three", "lucide-react"] },
-  arcsignal: { includeDownload: true, name: "Arc & Signal", dependencies: ["lucide-react", "motion"] },
-  khora: { name: "KHORA", dependencies: [], includeDownload: true },
-  pitchlane: { name: "Pitchlane", dependencies: [], includeDownload: true },
-  strata: { name: "STRATA", dependencies: [], includeDownload: true },
-  savepoint: { includeDownload: true, name: "SAVEPOINT.", dependencies: ["three", "@types/three", "gsap", "zustand"] },
-  penumbra: { includeDownload: true, name: "PENUMBRA", dependencies: ["lucide-react", "motion"] },
-  zeno: { includeDownload: true, name: "ZENO.", dependencies: ["lucide-react", "motion"] },
+  patchbay: { name: "Patchbay", dependencies: ["lenis"] },
+  kairok: { name: "KAIRO K", dependencies: ["lucide-react", "motion"] },
+  auven: { name: "AUVEN", dependencies: [] },
+  nema: { name: "NEMA", dependencies: [] },
+  velora: { name: "VELORA", dependencies: [] },
+  tourne: { name: "TOURNE", dependencies: ["three", "lenis"] },
+  cirro: { name: "CIRRO", dependencies: [] },
+  orova: { name: "OROVA", dependencies: [] },
+  vyra: { name: "VYRA", dependencies: [] },
+  aurel: { name: "AUREL", dependencies: ["lucide-react", "motion"] },
+  waypoint: { name: "Waypoint", dependencies: ["gsap", "@gsap/react", "@phosphor-icons/react"] },
+  lenus: { name: "LENUS", dependencies: ["three", "lucide-react"] },
+  arcsignal: { name: "Arc & Signal", dependencies: ["lucide-react", "motion"] },
+  khora: { name: "KHORA", dependencies: [] },
+  pitchlane: { name: "Pitchlane", dependencies: [] },
+  strata: { name: "STRATA", dependencies: [] },
+  savepoint: { name: "SAVEPOINT.", dependencies: ["three", "@types/three", "gsap", "zustand"] },
+  penumbra: { name: "PENUMBRA", dependencies: ["lucide-react", "motion"] },
+  zeno: { name: "ZENO.", dependencies: ["lucide-react", "motion"] },
   halodesk: { name: "Halo Desk", dependencies: ["lucide-react", "motion"] },
   riff: { name: "Riff", dependencies: ["lucide-react", "motion"] },
   inesvale: { name: "Ines Vale", dependencies: ["lucide-react", "motion"] },
@@ -79,128 +79,113 @@ const COPY_METADATA: Record<
   nexus: { name: "nexus", dependencies: ["lucide-react", "motion"] },
   starriot: { name: "STAR RIOT", dependencies: ["lucide-react", "motion"] },
 
-  stillwater: { name: "Stillwater", dependencies: [], includeDownload: true },
-  mercer: { includeDownload: true, name: "Jules Mercer", dependencies: ["three", "lucide-react"] },
+  stillwater: { name: "Stillwater", dependencies: [] },
+  mercer: { name: "Jules Mercer", dependencies: ["three", "lucide-react"] },
   landingx: { name: "Landing X", dependencies: [] },
   avel: { name: "Avel", dependencies: [] },
-  pello: { includeDownload: true, name: "Pello", dependencies: ["@phosphor-icons/react"] },
-  noiseclub: { includeDownload: true, name: "NOISE CLUB", dependencies: ["gsap", "lenis", "lucide-react"] },
-  warpwander: { includeDownload: true, name: "WARP & WANDER", dependencies: ["gsap"] },
-  ctrlroom: { includeDownload: true, name: "CTRL/ROOM", dependencies: ["lucide-react", "motion"] },
-  parallel: { includeDownload: true, name: "PARALLEL", dependencies: ["three", "zustand", "gsap", "lenis"] },
-  lumen: { includeDownload: true, name: "LUMEN", dependencies: ["three", "gsap", "motion", "lucide-react", "lenis"] },
-  morta: { includeDownload: true, name: "MORTA", dependencies: ["three"] },
-  synapxe: { includeDownload: true, name: "Synapxe", dependencies: ["three"] },
-  perigee: { includeDownload: true, name: "PERIGEE", dependencies: ["three", "gsap", "lenis"] },
-  xibalba: { includeDownload: true, name: "XIBALBA", dependencies: [] },
-  loam: { includeDownload: true, name: "LOAM", dependencies: ["three", "gsap", "lenis"] },
-  lowtide: { includeDownload: true, name: "LOWTIDE", dependencies: ["three", "gsap", "lenis", "troika-three-text", "tone"] },
-  nightline: { includeDownload: true, name: "NIGHTLINE", dependencies: [] },
-  cullet: { includeDownload: true, name: "Cullet", dependencies: ["three", "lenis"] },
-  amaoto: { includeDownload: true, name: "AMAOTO", dependencies: ["three", "gsap", "lenis"] },
-  understudy: { includeDownload: true, name: "Understudy", dependencies: ["lenis"] },
-  firstday: { includeDownload: true, name: "FIRSTDAY", dependencies: ["lenis"] },
-  flori: { includeDownload: true, name: "Flori", dependencies: ["lenis"] },
-  pipkin: { includeDownload: true, name: "Pipkin", dependencies: ["lenis"] },
-  satoyama: { includeDownload: true, name: "Satoyama Biyori", dependencies: [] },
-  fixture: { includeDownload: true, name: "FIXTURE", dependencies: ["lenis"] },
-  chinagraph: { includeDownload: true, name: "CHINAGRAPH", dependencies: ["lenis"] },
+  pello: { name: "Pello", dependencies: ["@phosphor-icons/react"] },
+  noiseclub: { name: "NOISE CLUB", dependencies: ["gsap", "lenis", "lucide-react"] },
+  warpwander: { name: "WARP & WANDER", dependencies: ["gsap"] },
+  ctrlroom: { name: "CTRL/ROOM", dependencies: ["lucide-react", "motion"] },
+  parallel: { name: "PARALLEL", dependencies: ["three", "zustand", "gsap", "lenis"] },
+  lumen: { name: "LUMEN", dependencies: ["three", "gsap", "motion", "lucide-react", "lenis"] },
+  morta: { name: "MORTA", dependencies: ["three"] },
+  synapxe: { name: "Synapxe", dependencies: ["three"] },
+  perigee: { name: "PERIGEE", dependencies: ["three", "gsap", "lenis"] },
+  xibalba: { name: "XIBALBA", dependencies: [] },
+  loam: { name: "LOAM", dependencies: ["three", "gsap", "lenis"] },
+  lowtide: { name: "LOWTIDE", dependencies: ["three", "gsap", "lenis", "troika-three-text", "tone"] },
+  nightline: { name: "NIGHTLINE", dependencies: [] },
+  cullet: { name: "Cullet", dependencies: ["three", "lenis"] },
+  amaoto: { name: "AMAOTO", dependencies: ["three", "gsap", "lenis"] },
+  understudy: { name: "Understudy", dependencies: ["lenis"] },
+  firstday: { name: "FIRSTDAY", dependencies: ["lenis"] },
+  flori: { name: "Flori", dependencies: ["lenis"] },
+  pipkin: { name: "Pipkin", dependencies: ["lenis"] },
+  satoyama: { name: "Satoyama Biyori", dependencies: [] },
+  fixture: { name: "FIXTURE", dependencies: ["lenis"] },
+  chinagraph: { name: "CHINAGRAPH", dependencies: ["lenis"] },
   kazeko: {
-    includeDownload: true,
     name: "Studio Kazeko",
     dependencies: ["lenis"],
   },
   orrery: {
-    includeDownload: true,
     name: "Orrery",
     dependencies: ["gsap", "motion", "@phosphor-icons/react"],
   },
-  keytu: { includeDownload: true,
+  keytu: {
     name: "KEYTU",
     dependencies: ["gsap", "lenis", "motion", "@phosphor-icons/react"],
   },
   koji: {
-    includeDownload: true,
     name: "KŌJI",
     dependencies: ["three"],
   },
   trace: {
-    includeDownload: true,
     name: "TRACE",
     dependencies: ["three"],
   },
   calder: {
-    includeDownload: true,
     name: "CALDER & ROWE",
     dependencies: ["lenis"],
   },
   vector: {
-    includeDownload: true,
     name: "VECTOR/90",
     dependencies: ["three"],
   },
-  loophouse: { includeDownload: true,
+  loophouse: {
     name: "LOOPHOUSE",
     dependencies: [],
   },
-  wowflutter: { includeDownload: true,
+  wowflutter: {
     name: "WOWFLUTTER",
     dependencies: [],
   },
   verane: {
-    includeDownload: true,
     name: "Maison Vérane",
     dependencies: [],
   },
   noctiluca: {
-    includeDownload: true,
     name: "Noctiluca",
     dependencies: [],
   },
   iridia: {
-    includeDownload: true,
     name: "IRIDIA",
     dependencies: [],
   },
   bathys: {
-    includeDownload: true,
     name: "BATHYS",
     dependencies: [],
   },
-  aubade: { includeDownload: true,
+  aubade: {
     name: "AUBADE",
     dependencies: ["lenis"],
   },
-  satsuma: { includeDownload: true,
+  satsuma: {
     name: "Satsuma",
     dependencies: ["lenis"],
   },
-  kinetic: { includeDownload: true,
+  kinetic: {
     name: "KINETIC",
     dependencies: ["three", "lenis"],
   },
   "volume-zero": {
-    includeDownload: true,
     name: "VOLUME ZERO",
     dependencies: ["three"],
   },
   openhouse: {
-    includeDownload: true,
     name: "OPENHOUSE",
     dependencies: [],
   },
   handoff: {
-    includeDownload: true,
     name: "HANDOFF",
     dependencies: [],
   },
   truecut: {
-    includeDownload: true,
     name: "TRUECUT Works",
     dependencies: [],
   },
   nomi: {
-    includeDownload: true,
     name: "NOMI",
     dependencies: [],
   },
@@ -209,46 +194,41 @@ const COPY_METADATA: Record<
     dependencies: [],
   },
   rill: {
-    includeDownload: true,
     name: "RILL",
     dependencies: [],
   },
-  mio: { includeDownload: true, name: "Mio Hazuki", dependencies: ["lenis"] },
-  hiyas: { includeDownload: true,
+  mio: { name: "Mio Hazuki", dependencies: ["lenis"] },
+  hiyas: {
     name: "HIYAS",
     dependencies: [],
   },
-tally: { includeDownload: true,
+tally: {
     name: "TALLY",
     dependencies: ["lenis"],
   },
   aftercart: {
-    includeDownload: true,
     name: "AFTERCART",
     dependencies: [],
   },
-  valence: { includeDownload: true,
+  valence: {
     name: "VALENCE",
     dependencies: ["three", "lenis"],
   },
   serein: {
-    includeDownload: true,
     name: "SEREIN Bureau",
     dependencies: [],
   },
   nulo: {
-    includeDownload: true,
     name: "NULO",
     dependencies: ["lenis"],
   },
-  assemblage: { includeDownload: true,
+  assemblage: {
     name: "Assemblage",
     dependencies: ["three"],
   },
   datum: {
     name: "DATUM",
     dependencies: ["three", "lenis"],
-    includeDownload: true,
   },
 };
 
@@ -256,71 +236,7 @@ export const TEMPLATE_METADATA = Object.fromEntries(Object.entries(COPY_METADATA
   ...meta,
   createdAt: TEMPLATES[slug as TemplateSlug]?.createdAt ?? "",
   downloadPath: TEMPLATES[slug as TemplateSlug]?.hasDownload ? `/downloads/${slug}.html` : null,
-}])) as Record<TemplateSlug, { name: string; dependencies: string[]; createdAt: string; downloadPath: string | null; includeDownload?: boolean }>;
-
-export function getPackageDependencies(packageJsonPath?: string): Record<string, string> {
-  try {
-    const targetPath = packageJsonPath ?? path.resolve(process.cwd(), "package.json");
-    if (fs.existsSync(targetPath)) {
-      const raw = fs.readFileSync(targetPath, "utf8");
-      const parsed = JSON.parse(raw);
-      return { ...(parsed.dependencies || {}), ...(parsed.devDependencies || {}) };
-    }
-  } catch {
-    // fallback
-  }
-  return {};
-}
-
-export function resolveDependencyVersions(
-  dependencies: string[] | Record<string, string>,
-  packageJsonPath?: string
-): Record<string, string> {
-  if (!Array.isArray(dependencies)) {
-    return dependencies;
-  }
-  const pkgDeps = getPackageDependencies(packageJsonPath);
-  const resolved: Record<string, string> = {};
-  for (const dep of dependencies) {
-    resolved[dep] = pkgDeps[dep] ?? "*";
-  }
-  return resolved;
-}
-
-export function formatRepomixBundle(
-  slug: string,
-  name: string,
-  files: Array<{ path: string; source: string }>,
-  dependencies: string[] | Record<string, string>
-): string {
-  const resolvedDeps = resolveDependencyVersions(dependencies);
-  const depsJson = JSON.stringify({ dependencies: resolvedDeps }, null, 2);
-  const indentedDeps = depsJson
-    .split("\n")
-    .map((line) => `    ${line}`)
-    .join("\n");
-
-  const filesXml = files
-    .map((file) => {
-      const posixPath = file.path.replace(/\\/g, "/");
-      const escaped = file.source.replace(/\]\]>/g, "]]]]><![CDATA[>");
-      return `    <file path="${posixPath}">\n<![CDATA[${escaped}]]>\n    </file>`;
-    })
-    .join("\n");
-
-  return `<template slug="${slug}" name="${name}">
-  <dependencies>
-${indentedDeps}
-  </dependencies>
-  <instructions>
-    Recreate the following files in your Next.js App Router project preserving relative paths.
-  </instructions>
-  <files>
-${filesXml}
-  </files>
-</template>
-`;
-}
+}])) as Record<TemplateSlug, { name: string; dependencies: string[]; createdAt: string; downloadPath: string | null }>;
 
 export function readTemplatePrompt(slug: string): string {
   const directPath = path.join(process.cwd(), "src", "app", `(${slug})`, slug, "PROMPT.md");

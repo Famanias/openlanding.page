@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Copy, DownloadSimple, Check, ThumbsUp, ThumbsDown, Info } from "@phosphor-icons/react/dist/ssr";
-import type { TemplateItem } from "../data/templates";
+import type { GalleryTemplate } from "../data/categories";
 import { downloadStandalone } from "../lib/download";
 import { templatePath } from "../../../lib/template-routing";
 import { templateDetailPath } from "../../../lib/catalog-routes";
@@ -12,7 +12,7 @@ import { McpSetupDialog } from "./McpSetupDialog";
 import type { VoteCounts, VoteDirection } from "../../../lib/votes/types";
 
 export interface TemplateCardProps {
-  template: TemplateItem; isEager?: boolean; instantMotion?: boolean;
+  template: GalleryTemplate; isEager?: boolean; instantMotion?: boolean;
   counts?: VoteCounts; myVote?: VoteDirection; votesReady?: boolean; votePending?: boolean;
   voteError?: string; onVote?: (dir: VoteDirection) => void;
 }

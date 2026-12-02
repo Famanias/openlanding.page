@@ -4,29 +4,30 @@ import React, { useDeferredValue, useMemo } from "react";
 import { LayoutGroup } from "motion/react";
 import {
   CATEGORIES,
-  TEMPLATES,
   type CategoryId,
+  type GalleryTemplate,
   type TemplateCategory,
   getTemplateCategories,
-} from "../data/templates";
+} from "../data/categories";
 import { filterTemplates, sortTemplates, type GalleryFilters } from "../data/filters";
 import { FilterBar } from "./FilterBar";
 import { TemplateCard } from "./TemplateCard";
 import { updateGalleryFilters } from "./useGalleryFilters";
-import { useGalleryVotes } from "./useGalleryVotes";
+import type { useGalleryVotes } from "./useGalleryVotes";
 
 export interface TemplateGalleryProps {
+  templates: readonly GalleryTemplate[];
   filters: GalleryFilters;
   keyboardInput: boolean;
+  votes: ReturnType<typeof useGalleryVotes>;
 }
 
-export function TemplateGallery({ filters, keyboardInput }: TemplateGalleryProps) {
-  const votes = useGalleryVotes();
+export function TemplateGallery({ templates, filters, keyboardInput, votes }: TemplateGalleryProps) {
   const query = useDeferredValue(filters.query);
   const activeCategory = filters.category;
 
   const categoryCounts = useMemo(() => {
-    const matching = filterTemplates(TEMPLATES, {
+    const matching = filterTemplates(templates, {
       category: "all",
       model: filters.model,
       query,
@@ -41,10 +42,10 @@ export function TemplateGallery({ filters, keyboardInput }: TemplateGalleryProps
             ).length,
       ]),
     );
-  }, [filters.model, query]);
+  }, [templates, filters.model, query]);
 
   const filteredTemplates = sortTemplates(
-    filterTemplates(TEMPLATES, { ...filters, query }),
+    filterTemplates(templates, { ...filters, query }),
     filters.sort,
     filters.dir,
     votes.counts,
@@ -64,7 +65,7 @@ export function TemplateGallery({ filters, keyboardInput }: TemplateGalleryProps
         <FilterBar
           activeCategory={activeCategory}
           onSelectCategory={handleSelectCategory}
-          totalCount={TEMPLATES.length}
+          totalCount={templates.length}
           filteredCount={filteredTemplates.length}
           onReset={handleReset}
           categoryCounts={categoryCounts}

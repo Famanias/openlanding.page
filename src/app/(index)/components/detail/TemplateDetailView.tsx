@@ -52,8 +52,8 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
               <ArrowSquareOut size={18} aria-hidden="true" />
               <span>View live template</span>
             </a>
-            <CopyPromptButton prompt={t.promptMarkdown} className="detail-action" />
-            <CopyWebflowPromptButton template={t} className="detail-action" />
+            <CopyPromptButton slug={t.slug} className="detail-action" />
+            <CopyWebflowPromptButton slug={t.slug} className="detail-action" />
             <a href={promptPath(t.slug)} className="detail-action">
               <FileText size={18} aria-hidden="true" />
               <span>Open prompt (Markdown)</span>

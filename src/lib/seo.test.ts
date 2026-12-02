@@ -75,10 +75,17 @@ describe("manifest", () => {
 });
 
 describe("brand and about discovery", () => {
-  it("lists the About page in the sitemap and name variants in llms.txt", () => {
-    expect(sitemap().map(entry => entry.url)).toContain("https://www.openlanding.page/about");
+  it("lists the About, MCP, Skill, and Figma plugin pages in the sitemap and llms.txt", () => {
+    const urls = sitemap().map(entry => entry.url);
+    expect(urls).toContain("https://www.openlanding.page/about");
+    expect(urls).toContain("https://www.openlanding.page/mcp");
+    expect(urls).toContain("https://www.openlanding.page/skill");
+    expect(urls).toContain("https://www.openlanding.page/figma-plugin");
     const txt = buildLlmsTxt();
     expect(txt).toContain("- Also written as: Open Landing Page, openlandingpage, OpenLanding.page, openlanding page");
     expect(txt).toContain("- About: https://www.openlanding.page/about");
+    expect(txt).toContain("- MCP server: https://www.openlanding.page/api/mcp (setup: https://www.openlanding.page/mcp)");
+    expect(txt).toContain("- Agent skill: https://www.openlanding.page/skill");
+    expect(txt).toContain("- Figma plugin: https://www.openlanding.page/figma-plugin");
   });
 });

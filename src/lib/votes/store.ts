@@ -1,5 +1,5 @@
-import { Redis } from "@upstash/redis";
-import { Ratelimit } from "@upstash/ratelimit";
+import type { Redis } from "@upstash/redis";
+import { createMemoryRateLimiter, createUpstashRateLimiter, type RateLimiterFn } from "../upstash-runtime";
 import type { CountsBySlug, VoteCounts, VoteDirection, VoteResult, VotesBySlug, VoteStore } from "./types";
 
 export const VOTE_SCRIPT = `
@@ -30,13 +30,17 @@ return {tonumber(redis.call('HGET', KEYS[2], 'up') or '0'),
         tonumber(redis.call('HGET', KEYS[2], 'down') or '0'), current, accepted}
 `;
 
+const VOTER_INIT_FIELD = "_init";
+
 export class UpstashVoteStore implements VoteStore {
-  private minute: Ratelimit;
-  private daily: Ratelimit;
+  private limiter: RateLimiterFn;
   constructor(private redis: Redis) {
-    const options = { redis, analytics: false, ephemeralCache: false as const, timeout: 0 };
-    this.minute = new Ratelimit({ ...options, prefix: "olp:limit:minute", limiter: Ratelimit.slidingWindow(20, "1 m") });
-    this.daily = new Ratelimit({ ...options, prefix: "olp:limit:daily", limiter: Ratelimit.fixedWindow(5, "1 d") });
+    this.limiter = createUpstashRateLimiter(redis, {
+      prefix: "olp:limit",
+      minuteLimit: 20,
+      dailyLimit: 5,
+      unavailableMessage: "Vote limiter unavailable",
+    });
   }
   async counts(slugs: string[]) {
     const pipeline = this.redis.pipeline();
@@ -45,14 +49,29 @@ export class UpstashVoteStore implements VoteStore {
     return Object.fromEntries(slugs.map((slug, i) => [slug, { up: Number(values[i]?.up ?? 0), down: Number(values[i]?.down ?? 0) }]));
   }
   async mine(slugs: string[], voter: string): Promise<VotesBySlug> {
+    const key = `voter:${voter}`;
+    const cached = await this.redis.hgetall<Record<string, string>>(key);
+    if (cached?.[VOTER_INIT_FIELD] === "1") {
+      return Object.fromEntries(
+        slugs.flatMap((slug) => {
+          const dir = cached[slug];
+          return dir === "up" || dir === "down" ? [[slug, dir]] : [];
+        }),
+      );
+    }
     const pipeline = this.redis.pipeline();
     for (const slug of slugs) pipeline.hget(`votes:{${slug}}`, voter);
     const values = await pipeline.exec<(VoteDirection | null)[]>();
-    return Object.fromEntries(slugs.flatMap((slug, i) => values[i] === "up" || values[i] === "down" ? [[slug, values[i]]] : []));
+    const found = Object.fromEntries(
+      slugs.flatMap((slug, i) => (values[i] === "up" || values[i] === "down" ? [[slug, values[i]]] : [])),
+    );
+    await this.redis.hset(key, { [VOTER_INIT_FIELD]: "1", ...found });
+    return found;
   }
   async vote(slug: string, voter: string, dir: VoteDirection): Promise<VoteResult> {
     const [up, down, myVote, accepted] = await this.redis.eval<[string, VoteDirection], [number, number, VoteDirection, number]>(
       VOTE_SCRIPT, [`votes:{${slug}}`, `counts:{${slug}}`], [voter, dir]);
+    if (accepted === 1) await this.redis.hset(`voter:${voter}`, { [slug]: myVote });
     return { up, down, myVote, accepted: accepted === 1 };
   }
   async hasVoted(slug: string, voter: string) {
@@ -61,13 +80,11 @@ export class UpstashVoteStore implements VoteStore {
   async revoke(slug: string, voter: string, dir: VoteDirection): Promise<VoteResult> {
     const [up, down, current, accepted] = await this.redis.eval<[string, VoteDirection], [number, number, VoteDirection | "", number]>(
       REVOKE_SCRIPT, [`votes:{${slug}}`, `counts:{${slug}}`], [voter, dir]);
+    if (accepted === 1) await this.redis.hdel(`voter:${voter}`, slug);
     return { up, down, myVote: current || null, accepted: accepted === 1 };
   }
   async limit(key: string, kind: "minute" | "daily") {
-    const result = await this[kind].limit(key);
-    await result.pending;
-    if (result.reason === "timeout") throw new Error("Vote limiter unavailable");
-    return { success: result.success, reset: result.reset };
+    return this.limiter(key, kind);
   }
 }
 
@@ -75,7 +92,7 @@ export class UpstashVoteStore implements VoteStore {
 export class MemoryVoteStore implements VoteStore {
   private votes = new Map<string, Map<string, VoteDirection | null>>();
   private totals = new Map<string, VoteCounts>();
-  private limits = new Map<string, { count: number; reset: number }>();
+  private limiter = createMemoryRateLimiter({ minuteLimit: 20, dailyLimit: 5 });
   async counts(slugs: string[]): Promise<CountsBySlug> {
     return Object.fromEntries(slugs.map((slug) => [slug, { ...(this.totals.get(slug) ?? { up: 0, down: 0 }) }]));
   }
@@ -110,13 +127,6 @@ export class MemoryVoteStore implements VoteStore {
     return { ...counts, myVote: existing === dir ? null : existing, accepted: existing === dir };
   }
   async limit(key: string, kind: "minute" | "daily") {
-    const now = Date.now();
-    // Expired buckets are removed so the development fake stays bounded.
-    for (const [id, value] of this.limits) if (value.reset <= now) this.limits.delete(id);
-    const id = `${kind}:${key}`;
-    const value = this.limits.get(id) ?? { count: 0, reset: now + (kind === "minute" ? 60_000 : 86_400_000) };
-    value.count++;
-    this.limits.set(id, value);
-    return { success: value.count <= (kind === "minute" ? 20 : 5), reset: value.reset };
+    return this.limiter(key, kind);
   }
 }

@@ -104,7 +104,7 @@ function hideBanner(el: UiElements): void {
 function captureHtmlAtWidth(html: string, width: number, runId: string): Promise<SerializedDocument> {
   return new Promise((resolve, reject) => {
     const iframe = document.createElement("iframe");
-    iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
+    iframe.setAttribute("sandbox", "allow-scripts");
     // Keep the capture frame intersecting the UI viewport (behind the UI) so Chromium does not
     // render-throttle rAF, WebGL, or IntersectionObserver inside Figma's sandboxed plugin UI.
     iframe.style.position = "fixed";
@@ -469,6 +469,7 @@ function initPluginUi(): void {
   });
 
   window.addEventListener("message", (event: MessageEvent) => {
+    if (event.source !== parent) return;
     const pluginMessage = (event.data as { pluginMessage?: PluginToUiMessage } | null)?.pluginMessage;
     if (!pluginMessage) return;
 

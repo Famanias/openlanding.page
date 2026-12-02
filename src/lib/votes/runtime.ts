@@ -1,23 +1,13 @@
-import { createHmac, randomBytes } from "node:crypto";
-import { Redis } from "@upstash/redis";
+import { createHmac } from "node:crypto";
+import { getSharedRedisRuntime } from "../upstash-runtime";
 import { MemoryVoteStore, UpstashVoteStore } from "./store";
 import type { VoteStore } from "./types";
 
 let runtime: { store: VoteStore; secret: string } | undefined;
 export function getVoteRuntime() {
   if (runtime) return runtime;
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  const secret = process.env.VOTES_HMAC_SECRET;
-  const localMemory = process.env.VOTES_ALLOW_MEMORY === "1" && !process.env.VERCEL;
-  if (url || token || process.env.VERCEL || process.env.NODE_ENV === "production" && !localMemory) {
-    if (!url || !token || !secret || Buffer.byteLength(secret) < 32 || !url.startsWith("https://")) {
-      throw new Error("Voting requires Redis and a VOTES_HMAC_SECRET of at least 32 bytes");
-    }
-    runtime = { store: new UpstashVoteStore(new Redis({ url, token })), secret };
-  } else {
-    runtime = { store: new MemoryVoteStore(), secret: secret || randomBytes(32).toString("hex") };
-  }
+  const { redis, secret } = getSharedRedisRuntime("Voting");
+  runtime = { store: redis ? new UpstashVoteStore(redis) : new MemoryVoteStore(), secret };
   return runtime;
 }
 export function voterHash(secret: string, vid: string) {

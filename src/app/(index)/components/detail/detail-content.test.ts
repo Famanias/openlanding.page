@@ -1,10 +1,12 @@
-import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { TEMPLATES, type TemplateItem } from "../../data/templates";
 import {
   buildHowToSteps, buildTemplateFaq, DETAIL_DESCRIPTION_MAX, DETAIL_TITLE_MAX, detailDescription, detailHeading, detailSummary,
   detailTitle, findTemplate, formatCreatedDate, formatStack, relatedTemplates, templatePlatform, webflowManifestPath, webflowPromptPath,
 } from "./detail-content";
-import { fetchOrBuildWebflowPrompt } from "./CopyWebflowPromptButton";
+import { fetchWebflowPrompt } from "./CopyWebflowPromptButton";
 
 const calder = TEMPLATES.find(t => t.slug === "calder")!;
 const sample = (patch: Partial<TemplateItem>): TemplateItem => ({ ...calder, ...patch });
@@ -96,10 +98,27 @@ describe("how-to and FAQ", () => {
     expect(buildTemplateFaq(sample({ hasDownload: false }))[0].answer).not.toContain("download");
   });
 
-  it("falls back to building the Webflow prompt client-side when fetch is unavailable or fails", async () => {
-    const prompt = await fetchOrBuildWebflowPrompt(calder);
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("fetches the static Webflow prompt by slug without bundling the manifest builder on the client", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response("# Webflow MCP Import Prompt: CALDER & ROWE\nUse data_variable_tool", { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const prompt = await fetchWebflowPrompt("calder");
+    expect(fetchMock).toHaveBeenCalledExactlyOnceWith("/copy/calder-webflow-prompt.md");
     expect(prompt).toContain("Webflow MCP Import Prompt: CALDER & ROWE");
-    expect(prompt).toContain("data_variable_tool");
+
+    fetchMock.mockResolvedValueOnce(new Response("not found", { status: 404 }));
+    await expect(fetchWebflowPrompt("calder")).rejects.toThrow("404");
+
+    for (const rel of ["CopyPromptButton.tsx", "CopyWebflowPromptButton.tsx", "../McpSetupDialog.tsx"]) {
+      const src = fs.readFileSync(path.resolve(import.meta.dirname, rel), "utf8");
+      expect(src).not.toContain("webflow/manifest");
+    }
   });
 });
 

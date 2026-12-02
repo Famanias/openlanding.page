@@ -2,9 +2,18 @@
 
 import React, { useEffect, useState } from "react";
 import { Check, Copy } from "@phosphor-icons/react/dist/ssr";
+import { promptPath } from "./detail-content";
+
+export async function fetchPromptText(path: string): Promise<string> {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`Failed to fetch prompt (${res.status})`);
+  const text = await res.text();
+  if (text.trim().length === 0) throw new Error("Prompt is empty");
+  return text;
+}
 
 /** Small client island; its label is server-rendered, so the action is visible in the initial HTML. */
-export function CopyPromptButton({ prompt, className = "" }: { prompt: string; className?: string }) {
+export function CopyPromptButton({ slug, className = "" }: { slug: string; className?: string }) {
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
 
   useEffect(() => {
@@ -16,7 +25,8 @@ export function CopyPromptButton({ prompt, className = "" }: { prompt: string; c
   const copy = async () => {
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(prompt);
+      const text = await fetchPromptText(promptPath(slug));
+      await navigator.clipboard.writeText(text);
       setState("copied");
     } catch {
       setState("error");
