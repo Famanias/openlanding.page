@@ -5,7 +5,7 @@
   "description": "Lit at six. Ash by ten. A twelve-seat wood-fire tasting counter where scrolling burns the hearth down from 900 °C to ash, re-grading the whole page as each course arrives at its temperature.",
   "stack": "Next.js 16 · React 19 · Lenis · CSS scroll engine · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/cinder",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/downloads/cinder.html",
   "manifestUrl": "https://www.openlanding.page/copy/cinder-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/cinder-webflow-prompt.md",
   "variables": {
