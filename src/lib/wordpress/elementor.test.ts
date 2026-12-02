@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildWebflowManifest } from "../webflow/manifest";
+import { loadWordPressManifest } from "./loader";
 import { buildWordPressManifest } from "./manifest";
 import {
   ELEMENTOR_SCHEMA_VERSION,
@@ -11,6 +12,28 @@ import {
 
 function collectNodes(nodes: ElementorElementNode[]): ElementorElementNode[] {
   return nodes.flatMap((n) => [n, ...collectNodes(n.elements)]);
+}
+
+function testHexContrast(hexA: string, hexB: string): number {
+  const parse = (hex: string): [number, number, number] => {
+    const clean = hex.trim().replace(/^#/, "");
+    const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+    return [
+      parseInt(full.slice(0, 2), 16),
+      parseInt(full.slice(2, 4), 16),
+      parseInt(full.slice(4, 6), 16),
+    ];
+  };
+  const lum = ([r, g, b]: [number, number, number]): number => {
+    const ch = (v: number) => {
+      const s = v / 255;
+      return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b);
+  };
+  const l1 = lum(parse(hexA));
+  const l2 = lum(parse(hexB));
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
 const makeWpManifest = (overrides?: Partial<{ title: string; promptMarkdown: string; css: string }>) =>
@@ -101,5 +124,34 @@ describe("Elementor v0.4 template builder", () => {
     expect(md).toContain("elementor_canvas");
     expect(md).toContain("get_elementor_template");
     expect(md).toContain(wp.elementorJsonUrl);
+  });
+
+  it("ensures >= 4.5:1 hero CTA button contrast and matching section _element_id anchors across flagship templates", () => {
+    for (const slug of ["calder", "forum", "lenus", "aftercart", "kinfield", "halodesk"]) {
+      const wp = loadWordPressManifest(slug)!;
+      const json = buildElementorTemplateJson(wp);
+      const nodes = collectNodes(json.content);
+
+      const heroButton = nodes.find((n) => n.widgetType === "button");
+      expect(heroButton, `${slug} hero button`).toBeDefined();
+      const btnBg = String(heroButton!.settings.background_color ?? "");
+      const btnText = String(heroButton!.settings.button_text_color ?? "");
+      expect(btnBg, `${slug} button background_color`).toMatch(/^#[0-9a-f]{3,8}$/i);
+      expect(btnText, `${slug} button button_text_color`).toMatch(/^#[0-9a-f]{3,8}$/i);
+      expect(testHexContrast(btnBg, btnText), `${slug} button contrast`).toBeGreaterThanOrEqual(4.5);
+
+      const expectedTarget = `#${wp.sections[1]?.id ?? wp.sections[0].id}`;
+      expect((heroButton!.settings.link as { url?: string })?.url, `${slug} CTA target`).toBe(expectedTarget);
+
+      for (const section of wp.sections) {
+        const container = json.content.find((c) => c.settings._title === `${section.index}. ${section.title}`);
+        expect(container?.settings._element_id, `${slug} ${section.id}`).toBe(section.id);
+      }
+    }
+
+    const singleSectionWp = makeWpManifest({ promptMarkdown: "1. **Only Hero** — Standalone section." });
+    const singleJson = buildElementorTemplateJson(singleSectionWp);
+    const singleButton = collectNodes(singleJson.content).find((n) => n.widgetType === "button");
+    expect((singleButton?.settings.link as { url?: string })?.url).toBe(`#${singleSectionWp.sections[0].id}`);
   });
 });

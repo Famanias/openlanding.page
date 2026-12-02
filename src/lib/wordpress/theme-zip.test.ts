@@ -102,6 +102,17 @@ describe("WordPress Block Theme zip builder", () => {
     expect(pattern1).toContain('class="wp-block-heading"');
     expect(pattern1).toContain('class="wp-block-buttons"');
 
+    const indexHtml = await zip.file(`${root}templates/index.html`)!.async("string");
+    expect(indexHtml).toContain('<!-- wp:group {"anchor":"content","tagName":"main","layout":{"type":"default"}} -->');
+    expect(indexHtml).toContain('<main class="wp-block-group" id="content">');
+
+    const customTargetWp = {
+      ...wp,
+      sections: wp.sections.map((s, idx) => (idx === 1 ? { ...s, id: "custom-next-section" } : s)),
+    };
+    const customFiles = buildWordPressThemeFiles(customTargetWp);
+    expect(customFiles["openlanding-calder/patterns/section-1.php"]).toContain('href="#custom-next-section"');
+
     const pattern2 = await zip.file(`${root}patterns/section-2.php`)!.async("string");
     expect(pattern2).toContain("<!-- wp:html -->");
     expect(pattern2).toContain('class="olp-embed-stage"');

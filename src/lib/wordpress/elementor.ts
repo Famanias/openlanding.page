@@ -1,6 +1,12 @@
 import { createHash } from "node:crypto";
 import { stripDataUrls } from "../webflow/manifest";
-import type { WordPressSectionSpec, WordPressTemplateManifest } from "./manifest";
+import {
+  BG_TOKEN_HINT_RE,
+  type WordPressSectionSpec,
+  type WordPressTemplateManifest,
+  contrastRatioHex,
+  parseHexColor,
+} from "./manifest";
 
 export const ELEMENTOR_SCHEMA_VERSION = "0.4" as const;
 
@@ -74,6 +80,86 @@ function resolvePrimaryFontFamily(wpManifest: WordPressTemplateManifest): string
   return primary || "system-ui";
 }
 
+function isSameColor(a: string, b: string): boolean {
+  const rgbA = parseHexColor(a);
+  const rgbB = parseHexColor(b);
+  if (rgbA && rgbB) {
+    return rgbA[0] === rgbB[0] && rgbA[1] === rgbB[1] && rgbA[2] === rgbB[2];
+  }
+  return a.trim().toLowerCase() === b.trim().toLowerCase();
+}
+
+function selectButtonTextColorWithRatio(
+  accentColor: string,
+  resolvedBgColor: string,
+  resolvedTextColor: string
+): { color: string; ratio: number } {
+  const primaryCandidates = [resolvedBgColor, resolvedTextColor, "#ffffff", "#111111"];
+  let bestColor = resolvedBgColor;
+  let bestRatio = -1;
+
+  for (const candidate of primaryCandidates) {
+    const ratio = contrastRatioHex(accentColor, candidate);
+    if (ratio !== null && ratio > bestRatio) {
+      bestRatio = ratio;
+      bestColor = candidate;
+    }
+  }
+
+  // Fallback to pure black only if mid-luminance accent fails 4.5:1 against #111111 and #ffffff.
+  if (bestRatio >= 0 && bestRatio < 4.5) {
+    const blackRatio = contrastRatioHex(accentColor, "#000000");
+    if (blackRatio !== null && blackRatio > bestRatio) {
+      bestRatio = blackRatio;
+      bestColor = "#000000";
+    }
+  }
+
+  return { color: bestColor, ratio: bestRatio };
+}
+
+function selectAccentColor(
+  palette: WordPressTemplateManifest["themeJson"]["settings"]["color"]["palette"],
+  resolvedBgColor: string,
+  resolvedTextColor: string
+): string {
+  const hexCandidates = palette.filter(
+    (item) =>
+      parseHexColor(item.color) !== null &&
+      !isSameColor(item.color, resolvedBgColor) &&
+      !isSameColor(item.color, resolvedTextColor)
+  );
+
+  if (hexCandidates.length === 0) {
+    return resolvedTextColor;
+  }
+
+  const minBgContrast = hexCandidates.filter(
+    (item) => (contrastRatioHex(item.color, resolvedBgColor) ?? 0) >= 3
+  );
+
+  if (minBgContrast.length > 0) {
+    const accessibleButtonPool = minBgContrast.filter(
+      (item) =>
+        selectButtonTextColorWithRatio(item.color, resolvedBgColor, resolvedTextColor).ratio >= 4.5
+    );
+    const pool = accessibleButtonPool.length > 0 ? accessibleButtonPool : minBgContrast;
+    return (pool.find((item) => !BG_TOKEN_HINT_RE.test(item.slug)) ?? pool[0]).color;
+  }
+
+  let bestCandidate = hexCandidates[0];
+  let bestBgRatio = contrastRatioHex(bestCandidate.color, resolvedBgColor) ?? 0;
+  for (const candidate of hexCandidates.slice(1)) {
+    const ratio = contrastRatioHex(candidate.color, resolvedBgColor) ?? 0;
+    if (ratio > bestBgRatio) {
+      bestBgRatio = ratio;
+      bestCandidate = candidate;
+    }
+  }
+
+  return bestCandidate.color;
+}
+
 function sanitizePublicAssetUrl(url: string): string {
   const trimmed = url.trim();
   if (!trimmed || /^data:/i.test(trimmed)) {
@@ -131,6 +217,7 @@ function buildSectionContainer(params: {
   bgColor: string;
   textColor: string;
   accentColor: string;
+  buttonTextColor: string;
   fontFamily: string;
   footerJs: string;
   includeFooterBridge: boolean;
@@ -141,6 +228,7 @@ function buildSectionContainer(params: {
     bgColor,
     textColor,
     accentColor,
+    buttonTextColor,
     fontFamily,
     footerJs,
     includeFooterBridge,
@@ -178,6 +266,7 @@ function buildSectionContainer(params: {
   ];
 
   if (section.index === 1) {
+    const ctaTargetId = wpManifest.sections[1]?.id ?? wpManifest.sections[0]?.id ?? section.id;
     elements.push({
       id: deterministicElementorId(`${seedBase}:button`),
       elType: "widget",
@@ -185,9 +274,9 @@ function buildSectionContainer(params: {
       isInner: false,
       settings: {
         text: "Get Started",
-        link: { url: "#section-2", is_external: "", nofollow: "" },
+        link: { url: `#${ctaTargetId}`, is_external: "", nofollow: "" },
         background_color: accentColor,
-        button_text_color: bgColor,
+        button_text_color: buttonTextColor,
         typography_typography: "custom",
         typography_font_family: fontFamily,
       },
@@ -240,6 +329,7 @@ function buildSectionContainer(params: {
     elType: "container",
     isInner: false,
     settings: {
+      _element_id: section.id,
       content_width: "boxed",
       flex_direction: "column",
       flex_gap: { column: "20", row: "20", isLinked: true, unit: "px" },
@@ -266,10 +356,12 @@ export function buildElementorTemplateJson(
     palette,
     palette[1]?.color ?? "#111111"
   );
-  const accentColor =
-    palette.find(
-      (item) => item.color !== resolvedBgColor && item.color !== resolvedTextColor
-    )?.color ?? resolvedTextColor;
+  const accentColor = selectAccentColor(palette, resolvedBgColor, resolvedTextColor);
+  const buttonTextColor = selectButtonTextColorWithRatio(
+    accentColor,
+    resolvedBgColor,
+    resolvedTextColor
+  ).color;
   const primaryFontFamily = resolvePrimaryFontFamily(wpManifest);
 
   const footerJs = wpManifest.customCodeBlocks
@@ -299,6 +391,7 @@ export function buildElementorTemplateJson(
         bgColor: resolvedBgColor,
         textColor: resolvedTextColor,
         accentColor,
+        buttonTextColor,
         fontFamily: primaryFontFamily,
         footerJs,
         includeFooterBridge,

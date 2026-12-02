@@ -60,7 +60,7 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
               href={wordpressPromptPath(t.slug)}
               label="Copy WordPress prompt"
               copiedLabel="Copied WordPress prompt"
-              errorMessage="Couldn't copy. Open the WordPress prompt instead."
+              errorMessage="Couldn't copy WordPress prompt. Please try again."
               className="detail-action"
             />
             <CopyPromptButton
@@ -68,7 +68,7 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
               href={wordpressPromptPath(t.slug, "elementor")}
               label="Copy Elementor prompt"
               copiedLabel="Copied Elementor prompt"
-              errorMessage="Couldn't copy. Open the Elementor prompt instead."
+              errorMessage="Couldn't copy Elementor prompt. Please try again."
               className="detail-action"
             />
             <a href={promptPath(t.slug)} className="detail-action">
