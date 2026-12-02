@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import { Check, Copy, X } from "@phosphor-icons/react/dist/ssr";
 import { SITE_URL } from "../../../lib/site";
@@ -248,7 +249,10 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
           </p>
         )}
 
-        <div className="community-dialog-actions">
+        <div className="community-dialog-actions" style={{ justifyContent: "space-between", alignItems: "center" }}>
+          <Link href="/mcp" className="community-credit-link" onClick={onClose} style={{ fontSize: "13px" }}>
+            Full MCP setup guide →
+          </Link>
           <button type="button" className="community-secondary-btn" onClick={onClose}>
             Close
           </button>
