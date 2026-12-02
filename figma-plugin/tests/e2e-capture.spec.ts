@@ -114,7 +114,7 @@ test.describe("DOM serializer bridge end-to-end capture", () => {
       return await new Promise<{ doc: SerializedDocument; assetBytes: Record<string, number[]> }>(
         (resolve, reject) => {
           const iframe = document.createElement("iframe");
-          iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
+          iframe.setAttribute("sandbox", "allow-scripts");
           iframe.style.width = "1920px";
           iframe.style.height = "1080px";
           iframe.style.border = "0";
