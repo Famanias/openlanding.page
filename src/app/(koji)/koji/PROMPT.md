@@ -32,9 +32,9 @@ Build a landing page in **Next.js (App Router) + React + TypeScript + Tailwind C
 
 1. **Sticky 72px top bar** (sumi): the hanko plus "KŌJI 麹", and on the right a **noren curtain** nav. That's five hanging shadow-grey panels split by slits, each with kanji (厨房 献立 塔 板前 予約), an English label from 900px up, and a 4px shu hem. On hover a panel turns shu and drops 4px.
 2. **Hero** (sumi):
-   - A mono kicker, the giant wordmark (h1), a one-sentence lead and a shu "Reserve a seat" button.
-   - The **3D dish** in a square.
-   - A **vertical 麹** column (washi at ~14%) on desktop.
+   - Full-bleed 16:9 architectural background photograph (`hero-bg`) of the 14th-floor concrete counter, steaming stoneware bowl, and round Metabolist porthole window, with a dark left-side sumi scrim.
+   - A mono kicker, the giant wordmark (h1), a one-sentence lead and a shu "Reserve a seat" button anchored on the left.
+   - A **vertical 麹** glyph (washi at ~14%) in the upper-left.
    - A full-width **shu signage strip** below: `OPEN 18:00–23:00 · 11 COURSES · 12 SEATS · B1–14F · TOWER 1972 · GINZA`.
 3. **Kitchen** (béton slab): "Fermentation is the kitchen." Three pillars, each with giant kanji: 麹 Kōji, 味噌 Miso, 塩 Shio. Two photos.
 4. **Omakase** (sumi): "Eleven courses. One counter." The **food flight** (below), then a menu card with the hanko, "Autumn menu · ¥38,000", and 11 courses in 5 groups in mono:
@@ -45,7 +45,7 @@ Build a landing page in **Next.js (App Router) + React + TypeScript + Tailwind C
    - Shokuji 食事: 10–11
 5. **Building** (washi): a tower photo, "A tower built to be rebuilt.", the Metabolist idea (a core with plug-in capsules), a facts list.
 6. **Chef** (sumi): "Ren Ishikawa.", a pull quote with a 6px shu left rule, photo.
-7. **Reserve** (béton): "Twelve seats. Two seatings." A washi form card with these fields:
+7. **Reserve** (béton): "Twelve seats. Two seatings." Two-column body pairing a washi form card on the left with the interactive **3D dish** (`#dish`) on the right. Form fields:
    - date (not in the past)
    - seating `18:00 / 18:30 / 20:45 / 21:15`
    - guests 1–4, error "Parties of 1–4 only"
@@ -55,7 +55,7 @@ Build a landing page in **Next.js (App Router) + React + TypeScript + Tailwind C
    On success, show "Your seats are held. A confirmation will follow by email." **Never send a network request.**
 8. **Footer** (sumi, shu top rule): the hanko plus wordmark, address, hours, contact.
 
-## 3D dish (hero): procedural, no model files
+## 3D dish (reserve): procedural, no model files
 
 - `WebGPURenderer` (with `forceWebGL` when `navigator.gpu.requestAdapter()` fails), an alpha canvas, ACES tone mapping at exposure 0.9, soft shadows.
 - **Rice:** an ellipsoid bed with noise lumps, plus ~680 **instanced capsule grains** laid tangent to its surface.
