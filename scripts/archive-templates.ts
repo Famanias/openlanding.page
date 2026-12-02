@@ -11,6 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import ts from "typescript";
 import { generateCopyBundles } from "./generate-copy-bundles";
 import { templatePath } from "../src/lib/template-routing";
 
@@ -145,32 +146,107 @@ export function resolveTemplates(rawTargets: string[], allTemplates: TemplateInf
   return { matched, unknown };
 }
 
-export function updateTemplatesDataFile(filePath: string, slug: string, archive: boolean): { changed: boolean } {
-  let content = fs.readFileSync(filePath, "utf8");
+function getObjectProperty(
+  node: ts.ObjectLiteralExpression,
+  name: string,
+): ts.PropertyAssignment | undefined {
+  for (const prop of node.properties) {
+    if (ts.isPropertyAssignment(prop) && ts.isIdentifier(prop.name) && prop.name.text === name) {
+      return prop;
+    }
+  }
+  return undefined;
+}
 
-  // Regex to locate the template object block for `slug: "<slug>"`
-  const blockRegex = new RegExp(`({\\s*slug:\\s*["']${slug}["'][\\s\\S]*?\\n  },)`, "m");
-  const match = content.match(blockRegex);
-  if (!match) {
+function getStringProp(node: ts.ObjectLiteralExpression, name: string): string | undefined {
+  const prop = getObjectProperty(node, name);
+  return prop && ts.isStringLiteralLike(prop.initializer) ? prop.initializer.text : undefined;
+}
+
+function findTemplateObjects(sourceFile: ts.SourceFile): ts.ObjectLiteralExpression[] {
+  const objects: ts.ObjectLiteralExpression[] = [];
+  const visit = (node: ts.Node) => {
+    if (ts.isObjectLiteralExpression(node) && getStringProp(node, "slug") && getStringProp(node, "title")) {
+      objects.push(node);
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return objects;
+}
+
+export function updateTemplatesDataFile(filePath: string, slug: string, archive: boolean): { changed: boolean } {
+  const content = fs.readFileSync(filePath, "utf8");
+  const sourceFile = ts.createSourceFile(filePath, content, ts.ScriptTarget.Latest, true);
+  const node = findTemplateObjects(sourceFile).find((obj) => getStringProp(obj, "slug") === slug);
+  if (!node) {
     throw new Error(`Template block for slug "${slug}" not found in ${filePath}`);
   }
 
-  const originalBlock = match[1];
-  let updatedBlock = originalBlock;
+  const archivedProp = getObjectProperty(node, "archived");
+  let updated = content;
 
   if (archive) {
-    if (!/archived:\s*true/.test(originalBlock)) {
-      // Insert before closing `\n  },`
-      updatedBlock = originalBlock.replace(/\r?\n  },$/, `\n    archived: true,\n  },`);
+    if (archivedProp) {
+      if (archivedProp.initializer.kind === ts.SyntaxKind.TrueKeyword) {
+        return { changed: false };
+      }
+      updated =
+        content.slice(0, archivedProp.initializer.getStart(sourceFile)) +
+        "true" +
+        content.slice(archivedProp.initializer.getEnd());
+    } else {
+      const lastProp = node.properties[node.properties.length - 1];
+      const nodeText = node.getText(sourceFile);
+      const isMultiline = nodeText.includes("\n");
+      const closeBracePos = node.getEnd() - 1;
+      const between = content.slice(lastProp.getEnd(), closeBracePos);
+      const commaIndex = between.indexOf(",");
+
+      if (isMultiline) {
+        const lineStart = content.lastIndexOf("\n", lastProp.getStart(sourceFile)) + 1;
+        const indent = content.slice(lineStart, lastProp.getStart(sourceFile)).match(/^[ \t]*/)?.[0] ?? "    ";
+        if (commaIndex !== -1) {
+          const insertAt = lastProp.getEnd() + commaIndex + 1;
+          updated = `${content.slice(0, insertAt)}\n${indent}archived: true,${content.slice(insertAt)}`;
+        } else {
+          const insertAt = lastProp.getEnd();
+          updated = `${content.slice(0, insertAt)},\n${indent}archived: true,${content.slice(insertAt)}`;
+        }
+      } else if (commaIndex !== -1) {
+        const insertAt = lastProp.getEnd() + commaIndex + 1;
+        updated = `${content.slice(0, insertAt)} archived: true,${content.slice(insertAt)}`;
+      } else {
+        const insertAt = lastProp.getEnd();
+        updated = `${content.slice(0, insertAt)}, archived: true${content.slice(insertAt)}`;
+      }
     }
   } else {
-    // Restore: remove `archived: true,`
-    updatedBlock = originalBlock.replace(/\r?\n\s*archived:\s*true,?\r?/g, "");
+    if (!archivedProp || archivedProp.initializer.kind === ts.SyntaxKind.FalseKeyword) {
+      return { changed: false };
+    }
+    const start = archivedProp.getStart(sourceFile);
+    const end = archivedProp.getEnd();
+    const trailingComma = content.slice(end).match(/^[ \t]*,/)?.[0] ?? "";
+    const lineStart = content.lastIndexOf("\n", start) + 1;
+    const beforeOnLine = content.slice(lineStart, start);
+    const afterProp = content.slice(end + trailingComma.length);
+    const afterOnLine = afterProp.match(/^[ \t]*\r?\n/)?.[0];
+
+    if (/^[ \t]*$/.test(beforeOnLine) && afterOnLine !== undefined) {
+      updated = content.slice(0, lineStart) + content.slice(end + trailingComma.length + afterOnLine.length);
+    } else if (trailingComma) {
+      const trailingSpace = afterProp.match(/^[ \t]*/)?.[0] ?? "";
+      updated = content.slice(0, start) + content.slice(end + trailingComma.length + trailingSpace.length);
+    } else {
+      const leadingComma = content.slice(0, start).match(/,[ \t]*$/)?.[0] ?? "";
+      updated = content.slice(0, start - leadingComma.length) + content.slice(end);
+    }
   }
 
-  if (updatedBlock !== originalBlock) {
-    content = content.replace(originalBlock, updatedBlock);
-    fs.writeFileSync(filePath, content, "utf8");
+  if (updated !== content) {
+    fs.writeFileSync(filePath, updated, "utf8");
     return { changed: true };
   }
 
@@ -258,18 +334,12 @@ export function updateE2eTemplatesList(filePath: string, slug: string, archive: 
 
 export function loadTemplatesData(filePath: string): TemplateInfo[] {
   const content = fs.readFileSync(filePath, "utf8");
-  const templates: TemplateInfo[] = [];
-
-  const entryRegex = /{\s*slug:\s*["']([^"']+)["'],\s*title:\s*["']([^"']+)["']([\s\S]*?)\n  },/g;
-  for (const match of content.matchAll(entryRegex)) {
-    const slug = match[1];
-    const title = match[2];
-    const body = match[3];
-    const archived = /archived:\s*true/.test(body);
-    templates.push({ slug, title, archived });
-  }
-
-  return templates;
+  const sourceFile = ts.createSourceFile(filePath, content, ts.ScriptTarget.Latest, true);
+  return findTemplateObjects(sourceFile).map((obj) => ({
+    slug: getStringProp(obj, "slug")!,
+    title: getStringProp(obj, "title")!,
+    archived: getObjectProperty(obj, "archived")?.initializer.kind === ts.SyntaxKind.TrueKeyword,
+  }));
 }
 
 export async function archiveTemplatesCli(args: string[]): Promise<void> {
