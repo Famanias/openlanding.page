@@ -23,5 +23,7 @@ describe("plugin manifest and build output", () => {
     expect(uiHtml).not.toMatch(/<script\b[^>]*\bsrc=/i);
     expect(uiHtml).not.toContain("__BRIDGE_SCRIPT__");
     expect(uiHtml).toContain("h2f:capture");
+    expect(uiHtml).not.toContain("allow-same-origin");
+    expect(uiHtml).toMatch(/\.source\s*!==\s*parent/);
   });
 });
