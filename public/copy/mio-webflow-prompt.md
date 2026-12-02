@@ -36,10 +36,12 @@ Create or select a Variable Collection named **`Mio Hazuki Tokens`**, then creat
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Mh Display` | `--font-mh-display` | `var(--font-mh-kaisei)` | Fallback: `Georgia, serif` |
+| `Font / Mh Display` | `--font-mh-display` | `Kaisei Decol` | Google Font: `Kaisei Decol` |
 | `Font / Mh Body` | `--font-mh-body` | `Karla` | Google Font: `Karla` |
 | `Font / Mh Utility` | `--font-mh-utility` | `Inconsolata` | Google Font: `Inconsolata` |
-| `Font / Kaisei Decol` | `--font-kaisei-decol` | `Kaisei Decol` | Google Font: `Kaisei Decol` |
+| `Font / Kaisei Decol` | `--font-mh-kaisei` | `Kaisei Decol` | Google Font: `Kaisei Decol` |
+| `Font / Karla` | `--font-mh-karla` | `Karla` | Google Font: `Karla` |
+| `Font / Inconsolata` | `--font-mh-inconsolata` | `Inconsolata` | Google Font: `Inconsolata` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

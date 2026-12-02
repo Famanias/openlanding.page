@@ -36,12 +36,12 @@ Create or select a Variable Collection named **`Studio Kazeko Tokens`**, then cr
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-kazeko-mincho)` | Fallback: `Georgia, serif` |
-| `Font / Body` | `--font-body` | `var(--font-kazeko-dm)` | Fallback: `Arial, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-kazeko-plex)` | Fallback: `monospace` |
-| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
-| `Font / Shippori Mincho` | `--font-shippori-mincho` | `Shippori Mincho` | Google Font: `Shippori Mincho` |
+| `Font / Display` | `--font-display` | `Shippori Mincho` | Google Font: `Shippori Mincho` |
+| `Font / Body` | `--font-body` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / Mono` | `--font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / DM Sans` | `--font-kazeko-dm` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / IBM Plex Mono` | `--font-kazeko-plex` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Shippori Mincho` | `--font-kazeko-mincho` | `Shippori Mincho` | Google Font: `Shippori Mincho` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

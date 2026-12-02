@@ -2,15 +2,18 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MCP_TOOLS } from "../../../lib/mcp/openlanding-mcp";
 import McpPage, { generateMetadata } from "./page";
+import { MCP_PAIRING_GUIDES } from "./McpToolPicker";
 
 describe("/mcp page", () => {
-  it("generates canonical metadata", async () => {
+  it("generates canonical metadata covering Next.js, Webflow, WordPress, and Elementor", async () => {
     const meta = await generateMetadata();
     expect(meta.alternates?.canonical).toBe("/mcp");
     expect(meta.title).toContain("OpenLanding MCP");
+    expect(meta.description).toContain("WordPress");
+    expect(meta.description).toContain("Elementor");
   });
 
-  it("server-renders setup tabs, /api/mcp endpoint, all MCP tools, and shared header/footer", async () => {
+  it("server-renders setup tabs, platform pairing tabs, direct WordPress/Elementor exports, and all 9 MCP tools", async () => {
     const html = renderToStaticMarkup(await McpPage());
     expect(html).toContain('class="site-header"');
     expect(html).toContain('class="site-footer"');
@@ -20,8 +23,22 @@ describe("/mcp page", () => {
     expect(html).toContain("Claude Code");
     expect(html).toContain("Cursor");
     expect(html).toContain("Codex");
+    expect(html).toContain("WordPress (WP-CLI)");
+    expect(html).toContain("WordPress (Remote HTTP)");
+    expect(html).toContain("WordPress MCP Adapter");
+    expect(html).toContain("Elementor");
+    expect(html).toContain("get_wordpress_manifest");
+    expect(html).toContain('href="/api/wordpress/calder/theme"');
+    expect(html).toContain('href="/api/wordpress/calder/elementor?download=1"');
+    expect(html).toContain('href="/api/wordpress/calder/prompt"');
     for (const tool of MCP_TOOLS) {
       expect(html).toContain(tool.name);
     }
+
+    const wpLocal = MCP_PAIRING_GUIDES.find((g) => g.id === "wordpress-local");
+    const wpRemote = MCP_PAIRING_GUIDES.find((g) => g.id === "wordpress-remote");
+    expect(wpLocal?.snippet).toContain("mcp-adapter");
+    expect(wpRemote?.snippet).toContain("@automattic/mcp-wordpress-remote@latest");
+    expect(wpRemote?.snippet).toContain("/wp-json/mcp/mcp-adapter-default-server");
   });
 });

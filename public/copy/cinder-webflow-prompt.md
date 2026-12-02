@@ -36,12 +36,12 @@ Create or select a Variable Collection named **`Cinder Tokens`**, then create th
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-cin-display)` | Fallback: `Georgia, serif` |
-| `Font / Body` | `--font-body` | `var(--font-cin-body)` | Fallback: `system-ui, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-cin-mono)` | Fallback: `ui-monospace, monospace` |
-| `Font / Gloock` | `--font-gloock` | `Gloock` | Google Font: `Gloock` |
-| `Font / Hanken Grotesk` | `--font-hanken-grotesk` | `Hanken Grotesk` | Google Font: `Hanken Grotesk` |
-| `Font / Martian Mono` | `--font-martian-mono` | `Martian Mono` | Google Font: `Martian Mono` |
+| `Font / Display` | `--font-display` | `Gloock` | Google Font: `Gloock` |
+| `Font / Body` | `--font-body` | `Hanken Grotesk` | Google Font: `Hanken Grotesk` |
+| `Font / Mono` | `--font-mono` | `Martian Mono` | Google Font: `Martian Mono` |
+| `Font / Gloock` | `--font-cin-display` | `Gloock` | Google Font: `Gloock` |
+| `Font / Hanken Grotesk` | `--font-cin-body` | `Hanken Grotesk` | Google Font: `Hanken Grotesk` |
+| `Font / Martian Mono` | `--font-cin-mono` | `Martian Mono` | Google Font: `Martian Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

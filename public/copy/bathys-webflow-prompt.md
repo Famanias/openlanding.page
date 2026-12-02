@@ -36,11 +36,12 @@ Create or select a Variable Collection named **`BATHYS Tokens`**, then create th
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-chakra)` | Fallback: `-apple-system, BlinkMacSystemFont, sans-serif` |
+| `Font / Display` | `--font-display` | `Chakra Petch` | Google Font: `Chakra Petch` |
 | `Font / Body` | `--font-body` | `Sora` | Google Font: `Sora` |
-| `Font / Mono` | `--font-mono` | `var(--font-share-mono)` | Fallback: `ui-monospace, Menlo, monospace` |
-| `Font / Chakra Petch` | `--font-chakra-petch` | `Chakra Petch` | Google Font: `Chakra Petch` |
-| `Font / Share Tech Mono` | `--font-share-tech-mono` | `Share Tech Mono` | Google Font: `Share Tech Mono` |
+| `Font / Mono` | `--font-mono` | `Share Tech Mono` | Google Font: `Share Tech Mono` |
+| `Font / Chakra Petch` | `--font-chakra` | `Chakra Petch` | Google Font: `Chakra Petch` |
+| `Font / Sora` | `--font-sora` | `Sora` | Google Font: `Sora` |
+| `Font / Share Tech Mono` | `--font-share-mono` | `Share Tech Mono` | Google Font: `Share Tech Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

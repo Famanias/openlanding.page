@@ -64,38 +64,41 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-kazeko-mincho)",
-        "fallback": "Georgia, serif"
+        "family": "Shippori Mincho",
+        "fallback": "Georgia, serif",
+        "googleFont": "Shippori Mincho"
       },
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-kazeko-dm)",
-        "fallback": "Arial, sans-serif"
+        "family": "DM Sans",
+        "fallback": "Arial, sans-serif",
+        "googleFont": "DM Sans"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-kazeko-plex)",
-        "fallback": "monospace"
+        "family": "IBM Plex Mono",
+        "fallback": "monospace",
+        "googleFont": "IBM Plex Mono"
       },
       {
         "name": "Font / DM Sans",
-        "cssVar": "--font-dm-sans",
+        "cssVar": "--font-kazeko-dm",
         "family": "DM Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "DM Sans"
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--font-kazeko-plex",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"
       },
       {
         "name": "Font / Shippori Mincho",
-        "cssVar": "--font-shippori-mincho",
+        "cssVar": "--font-kazeko-mincho",
         "family": "Shippori Mincho",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Shippori Mincho"

@@ -12,7 +12,17 @@ describe("/api/mcp route", () => {
     const info = await getRes.json();
     expect(info.name).toBe("openlanding-mcp");
     expect(info.tools).toEqual(
-      expect.arrayContaining(["list_templates", "get_webflow_manifest", "get_webflow_section", "get_webflow_prompt"])
+      expect.arrayContaining([
+        "list_templates",
+        "get_template_prompt",
+        "get_webflow_manifest",
+        "get_webflow_section",
+        "get_webflow_prompt",
+        "get_wordpress_manifest",
+        "get_wordpress_section",
+        "get_wordpress_prompt",
+        "get_elementor_template",
+      ])
     );
   });
 
@@ -36,7 +46,7 @@ describe("/api/mcp route", () => {
       })
     );
     const listJson = await listRes.json();
-    expect(listJson.result.tools).toHaveLength(4);
+    expect(listJson.result.tools).toHaveLength(9);
   });
 
   it("returns HTTP 202 with empty body for JSON-RPC notifications without an id", async () => {
@@ -83,6 +93,65 @@ describe("/api/mcp route", () => {
 
     const promptOut = await callTool("get_webflow_prompt", { slug: "snoot" });
     expect(promptOut.result.content[0].text).toContain("data_variable_tool");
+  });
+
+  it("executes get_template_prompt, get_wordpress_manifest, get_wordpress_section, get_wordpress_prompt, and get_elementor_template", async () => {
+    const callTool = async (name: string, args: Record<string, unknown>) => {
+      const res = await POST(
+        new Request("http://localhost/api/mcp", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 20, method: "tools/call", params: { name, arguments: args } }),
+        }),
+      );
+      return res.json();
+    };
+
+    const listOut = await callTool("list_templates", { query: "calder", limit: 5 });
+    expect(JSON.parse(listOut.result.content[0].text)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          slug: "calder",
+          codePromptUrl: "https://www.openlanding.page/copy/calder-prompt.md",
+          wordpressPromptUrl: "https://www.openlanding.page/api/wordpress/calder/prompt",
+          wordpressThemeZipUrl: "https://www.openlanding.page/api/wordpress/calder/theme",
+          elementorJsonUrl: "https://www.openlanding.page/api/wordpress/calder/elementor",
+        }),
+      ]),
+    );
+
+    const codePrompt = await callTool("get_template_prompt", { slug: "calder" });
+    expect(codePrompt.result.isError).toBeFalsy();
+    expect(codePrompt.result.content[0].text.length).toBeGreaterThan(100);
+
+    const wpManifestOut = await callTool("get_wordpress_manifest", { slug: "calder" });
+    const wpManifest = JSON.parse(wpManifestOut.result.content[0].text);
+    expect(wpManifest.themeJson.version).toBe(3);
+    expect(wpManifest.wordpressPromptUrl).toBe("https://www.openlanding.page/api/wordpress/calder/prompt");
+
+    const wpSectionOut = await callTool("get_wordpress_section", {
+      slug: "calder",
+      sectionId: wpManifest.sections[0].id,
+    });
+    expect(wpSectionOut.result.isError).toBeFalsy();
+    expect(JSON.parse(wpSectionOut.result.content[0].text).section.patternSlug).toBe("openlanding-calder/section-1");
+
+    const wpPrompt = await callTool("get_wordpress_prompt", { slug: "calder" });
+    expect(wpPrompt.result.content[0].text).toContain("theme.json");
+
+    const elPrompt = await callTool("get_wordpress_prompt", { slug: "calder", builder: "elementor" });
+    expect(elPrompt.result.content[0].text).toContain("Import Templates");
+
+    const elTemplate = JSON.parse((await callTool("get_elementor_template", { slug: "calder" })).result.content[0].text);
+    expect(elTemplate.version).toBe("0.4");
+    expect(elTemplate.type).toBe("page");
+
+    const badSlug = await callTool("get_wordpress_manifest", { slug: "../bad" });
+    expect(badSlug.result.isError).toBe(true);
+    const badSection = await callTool("get_wordpress_section", { slug: "calder", sectionId: "section-999" });
+    expect(badSection.result.isError).toBe(true);
+    const badBuilder = await callTool("get_wordpress_prompt", { slug: "calder", builder: "divi" });
+    expect(badBuilder.result.isError).toBe(true);
   });
 
   it("returns structured JSON-RPC and tool errors for invalid JSON, unknown methods, and unknown slugs", async () => {

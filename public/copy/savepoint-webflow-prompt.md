@@ -38,9 +38,9 @@ Create or select a Variable Collection named **`SAVEPOINT. Tokens`**, then creat
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Space Grotesk` | `--font-space-grotesk` | `Space Grotesk` | Google Font: `Space Grotesk` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Space Grotesk` | `--font-display` | `Space Grotesk` | Google Font: `Space Grotesk` |
+| `Font / IBM Plex Mono` | `--font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Plus Jakarta Sans` | `--font-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -4,6 +4,8 @@ import {
   buildWebflowManifest,
   buildWebflowPromptMarkdown,
   extractCustomCodeBlocks,
+  extractTemplateVariables,
+  stripDataUrls,
 } from "./manifest";
 import { TEMPLATES } from "../../app/(index)/data/templates";
 
@@ -119,5 +121,70 @@ describe("webflow manifest builder", () => {
     expect(md).toContain("data_scripts_tool");
     expect(md).toContain("/copy/snoot-webflow.json");
     expect(md).toContain("get_webflow_manifest");
+  });
+
+  it("stripDataUrls removes quoted inline SVG data URLs with inner parens/quotes as well as single-quoted and unquoted data URLs", () => {
+    const doubleQuotedSvg =
+      `background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect filter='url(%23n)'/%3E%3C/svg%3E");`;
+    const singleQuotedSvg =
+      `background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"%3E%3Crect filter="url(%23n)"/%3E%3C/svg%3E');`;
+    const unquotedData = `background-image: url(data:image/png;base64,iVBORw0KGgo=);`;
+
+    const strippedDouble = stripDataUrls(doubleQuotedSvg);
+    const strippedSingle = stripDataUrls(singleQuotedSvg);
+    const strippedUnquoted = stripDataUrls(unquotedData);
+
+    expect(strippedDouble).toBe(`background-image: url("about:blank");`);
+    expect(strippedDouble).not.toContain("data:");
+    expect(strippedSingle).toBe(`background-image: url("about:blank");`);
+    expect(strippedSingle).not.toContain("data:");
+    expect(strippedUnquoted).toBe(`background-image: url("about:blank");`);
+    expect(strippedUnquoted).not.toContain("data:");
+  });
+
+  it("extractTemplateVariables resolves semantic next/font/google variables and preserves declared cssVar entries", () => {
+    const css = `
+      @theme inline {
+        --font-ac-display: var(--font-aftercart-display), sans-serif;
+        --font-ac-body: var(--font-aftercart-body), sans-serif;
+      }
+    `;
+    const layout = `
+      import { Manrope, Plus_Jakarta_Sans as BodyFont } from "next/font/google";
+      const display = Manrope({ subsets: ["latin"], variable: "--font-aftercart-display" });
+      const body = BodyFont({ subsets: ["latin"], variable: "--font-aftercart-body" });
+    `;
+
+    const vars = extractTemplateVariables({
+      slug: "aftercart",
+      title: "AFTERCART",
+      cssSources: [css],
+      layoutSource: layout,
+    });
+
+    expect(vars.fonts).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          cssVar: "--font-ac-display",
+          family: "Manrope",
+          googleFont: "Manrope",
+        }),
+        expect.objectContaining({
+          cssVar: "--font-aftercart-display",
+          family: "Manrope",
+          googleFont: "Manrope",
+        }),
+        expect.objectContaining({
+          cssVar: "--font-ac-body",
+          family: "Plus Jakarta Sans",
+          googleFont: "Plus Jakarta Sans",
+        }),
+        expect.objectContaining({
+          cssVar: "--font-aftercart-body",
+          family: "Plus Jakarta Sans",
+          googleFont: "Plus Jakarta Sans",
+        }),
+      ])
+    );
   });
 });

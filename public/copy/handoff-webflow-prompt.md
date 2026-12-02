@@ -38,9 +38,9 @@ Create or select a Variable Collection named **`HANDOFF Tokens`**, then create t
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / DM Serif Display` | `--font-dm-serif-display` | `DM Serif Display` | Google Font: `DM Serif Display` |
-| `Font / Geist` | `--font-geist` | `Geist` | Google Font: `Geist` |
-| `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / DM Serif Display` | `--font-handoff-display` | `DM Serif Display` | Google Font: `DM Serif Display` |
+| `Font / Geist` | `--font-handoff-body` | `Geist` | Google Font: `Geist` |
+| `Font / Geist Mono` | `--font-handoff-mono` | `Geist Mono` | Google Font: `Geist Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

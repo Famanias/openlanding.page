@@ -36,10 +36,10 @@ Create or select a Variable Collection named **`ASSEMBLAGE Tokens`**, then creat
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / As Body` | `--font-as-body` | `var(--font-assemblage-body)` | Fallback: `system-ui, sans-serif` |
-| `Font / As Mono` | `--font-as-mono` | `var(--font-assemblage-mono)` | Fallback: `ui-monospace, monospace` |
-| `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
-| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
+| `Font / As Body` | `--font-as-body` | `Manrope` | Google Font: `Manrope` |
+| `Font / As Mono` | `--font-as-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Geist Mono` | `--font-assemblage-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Manrope` | `--font-assemblage-body` | `Manrope` | Google Font: `Manrope` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -82,5 +82,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **ASSEMBLAGE Scoped Styles** (`assemblage-styles-1`, placement: `head`, 31528 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **ASSEMBLAGE Scoped Styles** (`assemblage-styles-1`, placement: `head`, 31242 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **ASSEMBLAGE Interactive Runtime Bridge** (`assemblage-runtime-1`, placement: `footer`, 347 / 45000 chars): Loads three in page footer custom code with prefers-reduced-motion guard.

@@ -30,9 +30,9 @@ Create or select a Variable Collection named **`BLOOM//DECAY Tokens`**, then cre
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Cormorant Garamond` | `--font-cormorant-garamond` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
-| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Cormorant Garamond` | `--font-serif` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
+| `Font / DM Sans` | `--font-sans` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / IBM Plex Mono` | `--font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -34,9 +34,11 @@ Create or select a Variable Collection named **`LOOPHOUSE Tokens`**, then create
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
 | `Font / Display` | `--font-display` | `Chivo` | Google Font: `Chivo` |
-| `Font / Body` | `--font-body` | `var(--font-jakarta)` | Fallback: `-apple-system, system-ui, sans-serif` |
-| `Font / Mono` | `--font-mono` | `Chivo Mono` | Google Font: `Chivo Mono` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Body` | `--font-body` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Mono` | `--font-mono` | `Chivo` | Google Font: `Chivo` |
+| `Font / Chivo` | `--font-chivo` | `Chivo` | Google Font: `Chivo` |
+| `Font / Plus Jakarta Sans` | `--font-jakarta` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Chivo Mono` | `--font-chivo-mono` | `Chivo Mono` | Google Font: `Chivo Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

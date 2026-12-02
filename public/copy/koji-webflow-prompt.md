@@ -33,11 +33,12 @@ Create or select a Variable Collection named **`KŌJI Tokens`**, then create the
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-dela-gothic)` | Fallback: `Arial Black, sans-serif` |
-| `Font / Body` | `--font-body` | `var(--font-zen-kaku)` | Fallback: `system-ui, sans-serif` |
+| `Font / Display` | `--font-display` | `Dela Gothic One` | Google Font: `Dela Gothic One` |
+| `Font / Body` | `--font-body` | `Zen Kaku Gothic New` | Google Font: `Zen Kaku Gothic New` |
 | `Font / Mono` | `--font-mono` | `DM Mono` | Google Font: `DM Mono` |
-| `Font / Dela Gothic One` | `--font-dela-gothic-one` | `Dela Gothic One` | Google Font: `Dela Gothic One` |
-| `Font / Zen Kaku Gothic New` | `--font-zen-kaku-gothic-new` | `Zen Kaku Gothic New` | Google Font: `Zen Kaku Gothic New` |
+| `Font / DM Mono` | `--font-dm-mono` | `DM Mono` | Google Font: `DM Mono` |
+| `Font / Dela Gothic One` | `--font-dela-gothic` | `Dela Gothic One` | Google Font: `Dela Gothic One` |
+| `Font / Zen Kaku Gothic New` | `--font-zen-kaku` | `Zen Kaku Gothic New` | Google Font: `Zen Kaku Gothic New` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

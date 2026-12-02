@@ -33,12 +33,9 @@ Create or select a Variable Collection named **`PERIGEE Tokens`**, then create t
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Sans` | `--font-sans` | `var(--font-sans` | Fallback: `Inter Tight, -apple-system, BlinkMacSystemFont, sans-serif)` |
-| `Font / Serif` | `--font-serif` | `var(--font-serif` | Fallback: `Cormorant Garamond, Georgia, serif)` |
-| `Font / Mono` | `--font-mono` | `var(--font-mono` | Fallback: `JetBrains Mono, monospace)` |
-| `Font / Cormorant Garamond` | `--font-cormorant-garamond` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
-| `Font / Inter Tight` | `--font-inter-tight` | `Inter Tight` | Google Font: `Inter Tight` |
-| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Sans` | `--font-sans` | `Inter Tight` | Google Font: `Inter Tight` |
+| `Font / Serif` | `--font-serif` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
+| `Font / Mono` | `--font-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

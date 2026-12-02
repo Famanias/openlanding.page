@@ -4,8 +4,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { TEMPLATES, type TemplateItem } from "../../data/templates";
 import {
   buildHowToSteps, buildTemplateFaq, DETAIL_DESCRIPTION_MAX, DETAIL_TITLE_MAX, detailDescription, detailHeading, detailSummary,
-  detailTitle, findTemplate, formatCreatedDate, formatStack, relatedTemplates, templatePlatform, webflowManifestPath, webflowPromptPath,
+  detailTitle, elementorTemplatePath, findTemplate, formatCreatedDate, formatStack, relatedTemplates, templatePlatform,
+  webflowManifestPath, webflowPromptPath, wordpressPromptPath, wordpressThemeZipPath,
 } from "./detail-content";
+import { fetchPromptText } from "./CopyPromptButton";
 import { fetchWebflowPrompt } from "./CopyWebflowPromptButton";
 
 const calder = TEMPLATES.find(t => t.slug === "calder")!;
@@ -80,7 +82,7 @@ describe("how-to and FAQ", () => {
     expect(buildHowToSteps(sample({ stack: "HTML · CSS", hasDownload: false }))[3].text).toContain("No build step");
   });
 
-  it("answers five template-specific questions including Webflow import", () => {
+  it("answers six template-specific questions including Webflow, WordPress, and Elementor import", () => {
     const faq = buildTemplateFaq(calder);
     expect(faq.map(q => q.question)).toEqual([
       "Is CALDER & ROWE free?",
@@ -88,11 +90,15 @@ describe("how-to and FAQ", () => {
       "Can I use CALDER & ROWE commercially?",
       "How do I customise CALDER & ROWE with AI?",
       "Can I import CALDER & ROWE into Webflow?",
+      "Can I use CALDER & ROWE in WordPress or Elementor?",
     ]);
     expect(faq[0].answer.startsWith("Yes.")).toBe(true);
     expect(faq[1].answer).toContain(calder.model);
     expect(faq[4].answer).toContain("Copy Webflow prompt");
     expect(faq[4].answer).toContain("/api/mcp");
+    expect(faq[5].answer).toContain(".zip");
+    expect(faq[5].answer).toContain("Elementor");
+    expect(faq[5].answer).toContain("/api/mcp");
     expect(webflowPromptPath("snoot")).toBe("/copy/snoot-webflow-prompt.md");
     expect(webflowManifestPath("snoot")).toBe("/copy/snoot-webflow.json");
     expect(buildTemplateFaq(sample({ hasDownload: false }))[0].answer).not.toContain("download");
@@ -118,6 +124,31 @@ describe("how-to and FAQ", () => {
     for (const rel of ["CopyPromptButton.tsx", "CopyWebflowPromptButton.tsx", "../McpSetupDialog.tsx"]) {
       const src = fs.readFileSync(path.resolve(import.meta.dirname, rel), "utf8");
       expect(src).not.toContain("webflow/manifest");
+    }
+  });
+
+  it("fetches WordPress and Elementor prompts without bundling server builders or jszip on the client", async () => {
+    expect(wordpressPromptPath("calder")).toBe("/api/wordpress/calder/prompt");
+    expect(wordpressPromptPath("calder", "elementor")).toBe("/api/wordpress/calder/prompt?format=elementor");
+    expect(wordpressThemeZipPath("calder")).toBe("/api/wordpress/calder/theme");
+    expect(elementorTemplatePath("calder", true)).toBe("/api/wordpress/calder/elementor?download=1");
+
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("# WordPress Block Theme", { status: 200 }))
+      .mockResolvedValueOnce(new Response("# Elementor Playbook", { status: 200 }))
+      .mockResolvedValueOnce(new Response("boom", { status: 500 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    expect(await fetchPromptText(wordpressPromptPath("calder"))).toContain("WordPress Block Theme");
+    expect(await fetchPromptText(wordpressPromptPath("calder", "elementor"))).toContain("Elementor Playbook");
+    await expect(fetchPromptText(wordpressPromptPath("calder"))).rejects.toThrow("500");
+
+    for (const rel of ["CopyPromptButton.tsx", "CopyWebflowPromptButton.tsx", "DownloadHtmlLink.tsx", "../McpSetupDialog.tsx", "../TemplateCard.tsx"]) {
+      const src = fs.readFileSync(path.resolve(import.meta.dirname, rel), "utf8");
+      expect(src, rel).not.toContain("webflow/manifest");
+      expect(src, rel).not.toContain("lib/wordpress");
+      expect(src, rel).not.toContain("jszip");
     }
   });
 });

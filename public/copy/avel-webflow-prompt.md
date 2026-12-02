@@ -34,9 +34,9 @@ Create or select a Variable Collection named **`Avel Tokens`**, then create thes
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Newsreader` | `--font-newsreader` | `Newsreader` | Google Font: `Newsreader` |
-| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
-| `Font / DM Mono` | `--font-dm-mono` | `DM Mono` | Google Font: `DM Mono` |
+| `Font / Newsreader` | `--avl-newsreader` | `Newsreader` | Google Font: `Newsreader` |
+| `Font / Manrope` | `--avl-manrope` | `Manrope` | Google Font: `Manrope` |
+| `Font / DM Mono` | `--avl-mono` | `DM Mono` | Google Font: `DM Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

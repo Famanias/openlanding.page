@@ -64,38 +64,41 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-cin-display)",
-        "fallback": "Georgia, serif"
+        "family": "Gloock",
+        "fallback": "Georgia, serif",
+        "googleFont": "Gloock"
       },
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-cin-body)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Hanken Grotesk",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Hanken Grotesk"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-cin-mono)",
-        "fallback": "ui-monospace, monospace"
+        "family": "Martian Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "Martian Mono"
       },
       {
         "name": "Font / Gloock",
-        "cssVar": "--font-gloock",
+        "cssVar": "--font-cin-display",
         "family": "Gloock",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Gloock"
       },
       {
         "name": "Font / Hanken Grotesk",
-        "cssVar": "--font-hanken-grotesk",
+        "cssVar": "--font-cin-body",
         "family": "Hanken Grotesk",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Hanken Grotesk"
       },
       {
         "name": "Font / Martian Mono",
-        "cssVar": "--font-martian-mono",
+        "cssVar": "--font-cin-mono",
         "family": "Martian Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Martian Mono"

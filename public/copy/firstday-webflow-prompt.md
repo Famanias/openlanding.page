@@ -38,9 +38,9 @@ Create or select a Variable Collection named **`FIRSTDAY Tokens`**, then create 
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
-| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Manrope` | `--font-fd-manrope` | `Manrope` | Google Font: `Manrope` |
+| `Font / DM Sans` | `--font-fd-dm` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / IBM Plex Mono` | `--font-fd-plex` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
