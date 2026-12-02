@@ -33,21 +33,22 @@ describe("automatic standalone template discovery", () => {
     expect(resolveStandaloneTemplate("future-page", root, [{ slug: "future-page" }]).entry).toBe(entry);
   });
   it("derives selectors from the current registry, independently of export publication", () => {
-    const root = fixture(); for (const slug of ["fresh-scene", "published", "fresh-shop"]) page(root, slug);
+    const root = fixture(); for (const slug of ["fresh-scene", "published", "missing-published", "fresh-shop"]) page(root, slug);
     const templates = [
       { slug: "fresh-scene", categories: ["editorial", "3d"], hasDownload: false },
       { slug: "published", category: "3d", hasDownload: true },
+      { slug: "missing-published", categories: ["studio"], hasDownload: true },
       { slug: "fresh-shop", categories: ["commerce"] },
     ];
     const options = { root, templates };
-    expect(selectSlugs([], options)).toEqual(["fresh-scene", "published", "fresh-shop"]);
+    expect(selectSlugs([], options)).toEqual(["fresh-scene", "published", "missing-published", "fresh-shop"]);
     expect(selectSlugs(["--all"], options)).toEqual(selectSlugs([], options));
     expect(selectSlugs(["--3d"], options)).toEqual(["fresh-scene", "published"]);
     expect(selectSlugs(["--remaining"], options)).toEqual(["fresh-scene", "fresh-shop"]);
     const downloads = path.join(root, "public/downloads");
     fs.mkdirSync(downloads, { recursive: true });
     fs.writeFileSync(path.join(downloads, "published.html"), "<!doctype html>");
-    expect(selectSlugs(["--missing"], options)).toEqual(["fresh-scene", "fresh-shop"]);
+    expect(selectSlugs(["--missing"], options)).toEqual(["missing-published"]);
   });
   it("leaves imported HTML route handlers out of component generation and explains explicit requests", () => {
     const root = fixture(); page(root, "provided-html", "route.ts");
