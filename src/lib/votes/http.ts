@@ -41,7 +41,7 @@ export async function handleVote(request: NextRequest, slug: string, slugs: stri
   if (!dir) return voteError("Choose a like or dislike.", 400);
 
   // Vercel overwrites this header. Never accept arbitrary forwarded IPs off-platform.
-  const ip = process.env.VERCEL ? request.headers.get("x-vercel-forwarded-for")?.trim() : "127.0.0.1";
+  const ip = process.env.VERCEL ? request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() : "127.0.0.1";
   if (!ip || !isIP(ip)) return voteError("Voting is temporarily unavailable.", 503);
   const ipHash = dailyIpHash(secret, ip);
   const minute = await store.limit(ipHash, "minute");

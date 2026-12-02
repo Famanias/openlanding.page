@@ -96,7 +96,7 @@ export async function handleDownloadTrack(
   if (request.headers.get("origin") !== new URL(request.url).origin) return voteError("Download from openlanding.page.", 403);
 
   // Vercel overwrites this header. Never accept arbitrary forwarded IPs off-platform.
-  const ip = process.env.VERCEL ? request.headers.get("x-vercel-forwarded-for")?.trim() : "127.0.0.1";
+  const ip = process.env.VERCEL ? request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() : "127.0.0.1";
   if (!ip || !isIP(ip)) return voteError("Download tracking is temporarily unavailable.", 503);
 
   const ipHash = dailyIpHash(secret, ip);
