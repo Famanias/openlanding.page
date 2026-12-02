@@ -3551,7 +3551,7 @@ RAW_TEMPLATES.push(
   {
     slug: "talus",
     createdAt: "2026-11-30",
-    hasDownload: false,
+    hasDownload: true,
     title: "talus",
     description: "Turnkey, air-gapped hardware nodes running fine-tuned small models and local RAG pipelines inside your own network with zero cloud API leakage and sub-40ms latency.",
     category: "studio" as TemplateCategory,
@@ -3567,7 +3567,7 @@ RAW_TEMPLATES.push(
   {
     slug: "corbel",
     createdAt: "2026-11-30",
-    hasDownload: false,
+    hasDownload: true,
     title: "corbel",
     description: "Sovereign AI compute and direct-to-chip liquid-cooled infrastructure for finance, healthcare, and national research labs.",
     category: "studio" as TemplateCategory,
@@ -3599,7 +3599,7 @@ RAW_TEMPLATES.push(
   {
     slug: "coursegrade",
     createdAt: "2026-11-30",
-    hasDownload: false,
+    hasDownload: true,
     title: "Course & Grade",
     description: "Design-build dry-stone retaining walls, thermal bluestone terraces, and permeable subgrade storm grading in Asheville, NC and Charlottesville, VA.",
     category: "studio" as TemplateCategory,
@@ -3656,7 +3656,7 @@ Labelled placeholders with firelit SVG marks until real photographs exist: \`her
 RAW_TEMPLATES.push({
   slug: "cinder",
   createdAt: "2026-12-01",
-  hasDownload: false,
+  hasDownload: true,
   title: "Cinder",
   description: "Lit at six. Ash by ten. A twelve-seat wood-fire tasting counter where scrolling burns the hearth down from 900 °C to ash, re-grading the whole page as each course arrives at its temperature.",
   category: "food",
