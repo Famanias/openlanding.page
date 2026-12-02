@@ -207,7 +207,7 @@ The live template at `/templates/<slug>` is a fictional brand page (e.g. "CALDER
 
 ## Download watermark and attribution
 
-Standalone HTML files in `public/downloads/<slug>.html` are automatically watermarked by `scripts/standalone/watermark.ts` (`watermarkHtml`), invoked both during export (`scripts/standalone/export.ts`, `scripts/export-waypoint.ts`) and across all committed downloads via `bun run watermark:downloads` (`scripts/watermark-downloads.ts`):
+Standalone HTML files in `public/downloads/<slug>.html` are automatically watermarked by `scripts/standalone/watermark.ts` (`watermarkHtml`), invoked both during export (`scripts/standalone/export.ts`) and across all committed downloads via `bun run watermark:downloads` (`scripts/watermark-downloads.ts`):
 
 - **MIT license header:** Inserted immediately after `<!DOCTYPE html>` (above any existing generator comment) with the template title from `TEMPLATES` (falling back to `<title>`), canonical template URL (`https://www.openlanding.page/templates/<slug>`), `Copyright (c) 2026 Famanias`, and the full MIT permission text from `LICENSE`.
 - **Generator meta:** Ensures `<head>` contains exactly one `<meta name="generator" content="openlanding.page">`.
