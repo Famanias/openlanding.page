@@ -2,31 +2,19 @@
 
 import React, { useEffect, useState } from "react";
 import { Check, Copy } from "@phosphor-icons/react/dist/ssr";
-import {
-  buildFallbackWebflowPrompt,
-  type ManifestTemplateInput,
-} from "../../../../lib/webflow/manifest";
+import { fetchPromptText } from "./CopyPromptButton";
 import { webflowPromptPath } from "./detail-content";
 
-export async function fetchOrBuildWebflowPrompt(template: ManifestTemplateInput): Promise<string> {
-  try {
-    const res = await fetch(webflowPromptPath(template.slug));
-    if (res.ok) {
-      const text = await res.text();
-      if (text.trim().length > 0) return text;
-    }
-  } catch {
-    // Fallback to client-side prompt generation when offline or in test environments
-  }
-  return buildFallbackWebflowPrompt(template);
+export async function fetchWebflowPrompt(slug: string): Promise<string> {
+  return fetchPromptText(webflowPromptPath(slug));
 }
 
 /** Small client island to copy the Webflow MCP prompt for a template. */
 export function CopyWebflowPromptButton({
-  template,
+  slug,
   className = "",
 }: {
-  template: ManifestTemplateInput;
+  slug: string;
   className?: string;
 }) {
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
@@ -40,7 +28,7 @@ export function CopyWebflowPromptButton({
   const copy = async () => {
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-      const text = await fetchOrBuildWebflowPrompt(template);
+      const text = await fetchWebflowPrompt(slug);
       await navigator.clipboard.writeText(text);
       setState("copied");
     } catch {
