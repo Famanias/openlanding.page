@@ -3,11 +3,24 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { GithubLogo, MagnifyingGlass, X, BracketsAngle, Star } from "@phosphor-icons/react/dist/ssr";
-import { requestOpenCommunitySubmission } from "./GalleryShell";
+import { catalogIndexPath } from "../../../lib/catalog-routes";
+import {
+  COMMUNITY_SUBMISSION_OPEN_EVENT,
+  requestOpenCommunitySubmission,
+  SubmissionDialog,
+} from "./community/SubmissionDialog";
 import { updateGalleryFilters, useGalleryFilters } from "./useGalleryFilters";
 
-export function Header() {
-  const { query } = useGalleryFilters();
+export interface HeaderProps {
+  /** On "/" the search box controls live gallery filters; on subpages it navigates to "/?q=...#gallery". */
+  isHome?: boolean;
+  currentNav?: "index" | "category" | "about";
+}
+
+export function Header({ isHome = true, currentNav }: HeaderProps = {}) {
+  const { query: urlQuery } = useGalleryFilters();
+  const [subpageQuery, setSubpageQuery] = useState("");
+  const query = isHome ? urlQuery : subpageQuery;
   const searchRef = useRef<HTMLInputElement>(null);
   const [stars, setStars] = useState<number | null>(null);
   const [starsUnavailable, setStarsUnavailable] = useState(false);
@@ -35,6 +48,7 @@ export function Header() {
   const starDescription = stars === null
     ? (starsUnavailable ? "Star count unavailable" : "Loading star count")
     : `${stars.toLocaleString("en-US")} ${stars === 1 ? "star" : "stars"}`;
+
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -45,68 +59,126 @@ export function Header() {
     document.addEventListener("keydown", shortcut);
     return () => document.removeEventListener("keydown", shortcut);
   }, []);
-  return (
-    <header className="site-header">
-      <div className="scroll-progress" aria-hidden="true" />
-      <a href="#gallery" className="skip-link">Skip to templates</a>
-      <div className="page-container header-inner">
-        <Link
-          href="/"
-          className="wordmark"
-          aria-label="openlandingpage home"
-        >
-          <BracketsAngle size={24} weight="bold" aria-hidden="true" />
-          <span>openlandingpage</span>
-        </Link>
 
-        <form role="search" className="header-search" action="/#gallery" onSubmit={(event) => {
-          event.preventDefault();
-          document.getElementById("gallery")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-        }}>
-          <MagnifyingGlass size={20} aria-hidden="true" />
-          <input ref={searchRef} type="search" name="q" aria-label="Search templates" placeholder="Find your next starting point…" value={query} maxLength={160}
-            onChange={(event) => updateGalleryFilters({ query: event.target.value })}
-            onKeyDown={(event) => { if (event.key === "Escape") { updateGalleryFilters({ query: "" }); searchRef.current?.blur(); } }} />
-          {query ? <button type="button" aria-label="Clear search" onClick={() => { updateGalleryFilters({ query: "" }); searchRef.current?.focus(); }}><X size={16} /></button>
-            : <kbd aria-hidden="true">Ctrl K</kbd>}
-        </form>
-        <nav className="header-nav" aria-label="Main Navigation">
-          <a
-            href="#gallery"
-            className="nav-link"
+  const setQuery = (next: string) => {
+    if (isHome) updateGalleryFilters({ query: next });
+    else setSubpageQuery(next);
+  };
+
+  const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isHome) {
+      document.getElementById("gallery")?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+      return;
+    }
+    const trimmed = subpageQuery.trim();
+    const target = trimmed ? `/?q=${encodeURIComponent(trimmed)}#gallery` : "/#gallery";
+    window.location.assign(target);
+  };
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="scroll-progress" aria-hidden="true" />
+        <a href={isHome ? "#gallery" : "#main-content"} className="skip-link">
+          {isHome ? "Skip to templates" : "Skip to content"}
+        </a>
+        <div className="page-container header-inner">
+          <Link
+            href="/"
+            className="wordmark"
+            aria-label="openlandingpage home"
           >
-            Gallery
-          </a>
-          <button
-            type="button"
-            onClick={requestOpenCommunitySubmission}
-            className="nav-link nav-button-link"
-          >
-            Add your website
-          </button>
-          <a
-            href="#contact"
-            className="nav-link"
-          >
-            Request a template
-          </a>
-          <a
-            href="https://github.com/Famanias/openlanding.page"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-github"
-            aria-label={`GitHub repository, ${starDescription}`}
-            title={starDescription}
-          >
-            <GithubLogo className="size-4" weight="bold" aria-hidden="true" />
-            <span className="nav-github-label">GitHub</span>
-            <span className="nav-github-stars" aria-hidden="true" aria-busy={stars === null && !starsUnavailable}>
-              <Star size={12} weight="fill" />
-              <span>{starCount ?? (starsUnavailable ? "—" : "…")}</span>
-            </span>
-          </a>
-        </nav>
-      </div>
-    </header>
+            <BracketsAngle size={24} weight="bold" aria-hidden="true" />
+            <span>openlandingpage</span>
+          </Link>
+
+          <form role="search" className="header-search" action="/#gallery" method="get" onSubmit={handleSearchSubmit}>
+            <MagnifyingGlass size={20} aria-hidden="true" />
+            <input
+              ref={searchRef}
+              type="search"
+              name="q"
+              aria-label="Search templates"
+              placeholder="Find your next starting point…"
+              value={query}
+              maxLength={160}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  setQuery("");
+                  searchRef.current?.blur();
+                }
+              }}
+            />
+            {query ? (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => {
+                  setQuery("");
+                  searchRef.current?.focus();
+                }}
+              >
+                <X size={16} />
+              </button>
+            ) : (
+              <kbd aria-hidden="true">Ctrl K</kbd>
+            )}
+          </form>
+
+          <nav className="header-nav" aria-label="Main Navigation">
+            <a href={isHome ? "#gallery" : "/#gallery"} className="nav-link">
+              Gallery
+            </a>
+            <Link
+              href={catalogIndexPath()}
+              aria-current={currentNav === "index" ? "page" : undefined}
+              className="nav-link"
+            >
+              All templates
+            </Link>
+            <a href={isHome ? "#faq" : "/#faq"} className="nav-link">
+              FAQ
+            </a>
+            <Link
+              href="/about"
+              aria-current={currentNav === "about" ? "page" : undefined}
+              className="nav-link"
+            >
+              About
+            </Link>
+            <button
+              type="button"
+              onClick={requestOpenCommunitySubmission}
+              className="nav-link nav-button-link"
+            >
+              Add your website
+            </button>
+            <a href="#contact" className="nav-link">
+              Request a template
+            </a>
+            <a
+              href="https://github.com/Famanias/openlanding.page"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-github"
+              aria-label={`GitHub repository, ${starDescription}`}
+              title={starDescription}
+            >
+              <GithubLogo className="size-4" weight="bold" aria-hidden="true" />
+              <span className="nav-github-label">GitHub</span>
+              <span className="nav-github-stars" aria-hidden="true" aria-busy={stars === null && !starsUnavailable}>
+                <Star size={12} weight="fill" />
+                <span>{starCount ?? (starsUnavailable ? "—" : "…")}</span>
+              </span>
+            </a>
+          </nav>
+        </div>
+      </header>
+      <SubmissionDialog openEventName={COMMUNITY_SUBMISSION_OPEN_EVENT} />
+    </>
   );
 }
