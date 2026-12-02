@@ -3,11 +3,10 @@ import path from "node:path";
 import { TEMPLATES } from "../../app/(index)/data/templates";
 import { findTemplate } from "../../app/(index)/components/detail/detail-content";
 import { SITE_URL } from "../site";
-import {
-  buildWebflowManifest,
-  buildWebflowPromptMarkdown,
-  type WebflowTemplateManifest,
-} from "../webflow/manifest";
+import { loadOrBuildWebflowManifest } from "../webflow/loader";
+import { buildWebflowPromptMarkdown } from "../webflow/manifest";
+
+export { loadOrBuildWebflowManifest };
 
 export const MCP_PROTOCOL_VERSION = "2024-11-05";
 
@@ -93,25 +92,6 @@ export const MCP_TOOLS = [
     },
   },
 ] as const;
-
-export function loadOrBuildWebflowManifest(slug: string): WebflowTemplateManifest | null {
-  const normalized = slug.trim().toLowerCase();
-  if (!/^[a-z0-9-]+$/.test(normalized)) return null;
-
-  const template = findTemplate(TEMPLATES, normalized);
-  if (!template) return null;
-
-  const jsonPath = path.join(process.cwd(), "public", "copy", `${normalized}-webflow.json`);
-  if (fs.existsSync(jsonPath)) {
-    try {
-      return JSON.parse(fs.readFileSync(jsonPath, "utf8")) as WebflowTemplateManifest;
-    } catch {
-      // Fall through to in-memory build if JSON on disk is unreadable
-    }
-  }
-
-  return buildWebflowManifest({ template });
-}
 
 export function loadOrBuildWebflowPrompt(slug: string): string | null {
   const normalized = slug.trim().toLowerCase();
