@@ -113,6 +113,7 @@ describe("/api/mcp route", () => {
         expect.objectContaining({
           slug: "calder",
           codePromptUrl: "https://www.openlanding.page/copy/calder-prompt.md",
+          wordpressPromptUrl: "https://www.openlanding.page/api/wordpress/calder/prompt",
           wordpressThemeZipUrl: "https://www.openlanding.page/api/wordpress/calder/theme",
           elementorJsonUrl: "https://www.openlanding.page/api/wordpress/calder/elementor",
         }),
