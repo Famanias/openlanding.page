@@ -199,7 +199,6 @@ export function HeroScene() {
       }
 
       sim.movePointer(event.clientX - rect.left, event.clientY - rect.top);
-      renderFrame();
       ensureLoop();
     };
 
