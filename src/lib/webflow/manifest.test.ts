@@ -3,7 +3,6 @@ import {
   WEBFLOW_MAX_CUSTOM_CODE_CHARS,
   buildWebflowManifest,
   buildWebflowPromptMarkdown,
-  buildFallbackWebflowPrompt,
   extractCustomCodeBlocks,
 } from "./manifest";
 import { TEMPLATES } from "../../app/(index)/data/templates";
@@ -120,6 +119,5 @@ describe("webflow manifest builder", () => {
     expect(md).toContain("data_scripts_tool");
     expect(md).toContain("/copy/snoot-webflow.json");
     expect(md).toContain("get_webflow_manifest");
-    expect(buildFallbackWebflowPrompt(snoot)).toContain("data_variable_tool");
   });
 });

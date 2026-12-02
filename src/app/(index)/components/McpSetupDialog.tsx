@@ -4,13 +4,12 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, Copy, X } from "@phosphor-icons/react/dist/ssr";
 import { SITE_URL } from "../../../lib/site";
-import type { ManifestTemplateInput } from "../../../lib/webflow/manifest";
-import { fetchOrBuildWebflowPrompt } from "./detail/CopyWebflowPromptButton";
+import type { GalleryTemplate } from "../data/categories";
+import { fetchPromptText } from "./detail/CopyPromptButton";
+import { fetchWebflowPrompt } from "./detail/CopyWebflowPromptButton";
 import { promptPath } from "./detail/detail-content";
 
-export type McpDialogTemplate = Omit<ManifestTemplateInput, "promptMarkdown"> & {
-  promptMarkdown?: string;
-};
+export type McpDialogTemplate = Pick<GalleryTemplate, "slug" | "title">;
 
 export const OPENLANDING_MCP_CONFIG_JSON = JSON.stringify(
   {
@@ -76,17 +75,10 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
     if (!template) return;
     setCopyError("");
     try {
-      const res = await fetch(promptPath(template.slug));
-      const text = res.ok ? await res.text() : "";
-      const prompt = text.trim().length > 0 ? text : (template.promptMarkdown ?? "");
-      if (!prompt) throw new Error("Prompt unavailable");
+      const prompt = await fetchPromptText(promptPath(template.slug));
       await copyText(prompt, "prompt");
     } catch {
-      if (template.promptMarkdown) {
-        await copyText(template.promptMarkdown, "prompt");
-      } else {
-        setCopyError("Couldn't copy code prompt. Please try again.");
-      }
+      setCopyError("Couldn't copy code prompt. Please try again.");
     }
   };
 
@@ -94,10 +86,7 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
     if (!template) return;
     setCopyError("");
     try {
-      const webflowPrompt = await fetchOrBuildWebflowPrompt({
-        ...template,
-        promptMarkdown: template.promptMarkdown ?? "",
-      });
+      const webflowPrompt = await fetchWebflowPrompt(template.slug);
       await copyText(webflowPrompt, "webflow");
     } catch {
       setCopyError("Couldn't copy Webflow prompt. Please try again.");
