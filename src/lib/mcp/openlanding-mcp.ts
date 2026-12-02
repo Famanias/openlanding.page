@@ -286,7 +286,7 @@ function executeToolCall(name: string, args: Record<string, unknown> = {}): McpT
           codePromptUrl: `${SITE_URL}/copy/${t.slug}-prompt.md`,
           manifestUrl: `${SITE_URL}/copy/${t.slug}-webflow.json`,
           webflowPromptUrl: `${SITE_URL}/copy/${t.slug}-webflow-prompt.md`,
-          wordpressPromptUrl: `${SITE_URL}/copy/${t.slug}-wordpress-prompt.md`,
+          wordpressPromptUrl: `${SITE_URL}/api/wordpress/${t.slug}/prompt`,
           wordpressThemeZipUrl: `${SITE_URL}/api/wordpress/${t.slug}/theme`,
           elementorJsonUrl: `${SITE_URL}/api/wordpress/${t.slug}/elementor`,
         }));
