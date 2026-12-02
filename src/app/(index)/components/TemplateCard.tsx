@@ -7,9 +7,16 @@ import type { GalleryTemplate } from "../data/categories";
 import { downloadStandalone } from "../lib/download";
 import { templatePath } from "../../../lib/template-routing";
 import { templateDetailPath } from "../../../lib/catalog-routes";
-import { McpSetupDialog } from "./McpSetupDialog";
+import { McpSetupDialog, type PromptCopyKind } from "./McpSetupDialog";
 
 import type { VoteCounts, VoteDirection } from "../../../lib/votes/types";
+
+const PROMPT_COPY_LABELS: Record<Exclude<PromptCopyKind, "mcp">, string> = {
+  prompt: "Copied prompt",
+  webflow: "Copied Webflow prompt",
+  wordpress: "Copied WordPress prompt",
+  elementor: "Copied Elementor prompt",
+};
 
 export interface TemplateCardProps {
   template: GalleryTemplate; isEager?: boolean; instantMotion?: boolean;
@@ -18,7 +25,7 @@ export interface TemplateCardProps {
 }
 export function TemplateCard({ template, isEager = false, instantMotion = false,
   counts = { up: 0, down: 0 }, myVote, votesReady = false, votePending = false, voteError, onVote }: TemplateCardProps) {
-  const [copiedAction, setCopiedAction] = useState<"prompt" | "webflow" | "mcp" | "template" | null>(null);
+  const [copiedAction, setCopiedAction] = useState<PromptCopyKind | "template" | null>(null);
   const [copyError, setCopyError] = useState("");
   const [busy, setBusy] = useState(false);
   const [promptDialogOpen, setPromptDialogOpen] = useState(false);
@@ -47,13 +54,12 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
     finally { setBusy(false); }
   };
 
-  const isPromptCopied = copiedAction === "prompt" || copiedAction === "webflow";
-  const copyButtonLabel =
-    copiedAction === "prompt"
-      ? "Copied prompt"
-      : copiedAction === "webflow"
-        ? "Copied Webflow prompt"
-        : "Copy prompt";
+  const copiedPromptLabel =
+    copiedAction && copiedAction !== "mcp" && copiedAction !== "template"
+      ? PROMPT_COPY_LABELS[copiedAction]
+      : null;
+  const isPromptCopied = copiedPromptLabel !== null;
+  const copyButtonLabel = copiedPromptLabel ?? "Copy prompt";
 
   return (
     <>

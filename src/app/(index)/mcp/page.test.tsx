@@ -20,6 +20,10 @@ describe("/mcp page", () => {
     expect(html).toContain("Claude Code");
     expect(html).toContain("Cursor");
     expect(html).toContain("Codex");
+    expect(html).toContain("WordPress");
+    expect(html).toContain("Elementor");
+    expect(html).toContain("WordPress MCP Adapter");
+    expect(html).toContain("get_wordpress_manifest");
     for (const tool of MCP_TOOLS) {
       expect(html).toContain(tool.name);
     }

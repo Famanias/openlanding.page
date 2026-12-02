@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowSquareOut, FileText } from "@phosphor-icons/react/dist/ssr";
+import { ArrowSquareOut, DownloadSimple, FileText } from "@phosphor-icons/react/dist/ssr";
 import type { TemplateItem } from "../../data/templates";
 import { catalogIndexPath, categoryHubPath, templateDetailPath } from "../../../../lib/catalog-routes";
 import { hubBreadcrumbJsonLd, type HubBreadcrumbItem } from "../../../../lib/hub-json-ld";
@@ -9,8 +9,9 @@ import { CopyPromptButton } from "./CopyPromptButton";
 import { CopyWebflowPromptButton } from "./CopyWebflowPromptButton";
 import { DownloadHtmlLink } from "./DownloadHtmlLink";
 import {
-  buildHowToSteps, buildTemplateFaq, categoryLabel, detailHeading, detailSummary, downloadPath, formatCreatedDate,
-  formatStack, galleryCapturePath, howToSummary, promptPath, relatedTemplates, webflowPromptPath,
+  buildHowToSteps, buildTemplateFaq, categoryLabel, detailHeading, detailSummary, downloadPath, elementorTemplatePath,
+  formatCreatedDate, formatStack, galleryCapturePath, howToSummary, promptPath, relatedTemplates, webflowPromptPath,
+  wordpressPromptPath, wordpressThemeZipPath,
 } from "./detail-content";
 
 const MIT_URL = "https://opensource.org/licenses/MIT";
@@ -54,6 +55,22 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
             </a>
             <CopyPromptButton slug={t.slug} className="detail-action" />
             <CopyWebflowPromptButton slug={t.slug} className="detail-action" />
+            <CopyPromptButton
+              slug={t.slug}
+              href={wordpressPromptPath(t.slug)}
+              label="Copy WordPress prompt"
+              copiedLabel="Copied WordPress prompt"
+              errorMessage="Couldn't copy. Open the WordPress prompt instead."
+              className="detail-action"
+            />
+            <CopyPromptButton
+              slug={t.slug}
+              href={wordpressPromptPath(t.slug, "elementor")}
+              label="Copy Elementor prompt"
+              copiedLabel="Copied Elementor prompt"
+              errorMessage="Couldn't copy. Open the Elementor prompt instead."
+              className="detail-action"
+            />
             <a href={promptPath(t.slug)} className="detail-action">
               <FileText size={18} aria-hidden="true" />
               <span>Open prompt (Markdown)</span>
@@ -65,6 +82,22 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
             {t.hasDownload && (
               <DownloadHtmlLink slug={t.slug} href={downloadPath(t.slug)} className="detail-action" />
             )}
+            <a
+              href={wordpressThemeZipPath(t.slug)}
+              download={`openlanding-${t.slug}-wp-theme.zip`}
+              className="detail-action"
+            >
+              <DownloadSimple size={18} aria-hidden="true" />
+              <span>Download WordPress Theme (.zip)</span>
+            </a>
+            <a
+              href={elementorTemplatePath(t.slug, true)}
+              download={`${t.slug}-elementor.json`}
+              className="detail-action"
+            >
+              <DownloadSimple size={18} aria-hidden="true" />
+              <span>Download Elementor (.json)</span>
+            </a>
           </div>
         </div>
         <figure className="detail-preview">
