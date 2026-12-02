@@ -4,6 +4,7 @@ Import the **Cinder** (Restaurant & Hospitality) landing page template from Open
 
 - **Live Reference:** https://www.openlanding.page/templates/cinder
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/cinder-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/cinder.html
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
