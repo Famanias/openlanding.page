@@ -9,28 +9,6 @@ export const HERO_PAINT_PALETTE: readonly PaintColorRGB[] = [
 
 const PAPER_RGB: PaintColorRGB = [16, 18, 17]; // --color-paper
 
-export interface RibbonNode {
-  theta: number;
-  baseX: number;
-  baseY: number;
-  offsetX: number;
-  offsetY: number;
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  spread: number;
-}
-
-export interface PaintRibbon {
-  id: "coral" | "moss";
-  outerColor: PaintColorRGB;
-  innerColor: PaintColorRGB;
-  opacity: number;
-  baseWidth: number;
-  nodes: RibbonNode[];
-}
-
 export interface PaintSmudge {
   x: number;
   y: number;
@@ -68,82 +46,12 @@ export interface HeroPaintSimulationOptions {
   maxParticles?: number;
 }
 
-const RIBBON_NODE_COUNT = 96;
 const FIELD_COLS = 48;
 const FIELD_ROWS = 24;
 
 function smoothstep(edge0: number, edge1: number, x: number): number {
   const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
   return t * t * (3 - 2 * t);
-}
-
-function computeRibbonBasePoint(
-  id: "coral" | "moss",
-  theta: number,
-  width: number
-): { x: number; y: number } {
-  const isMobile = width < 640;
-  const boxWidth = (isMobile ? 2.2 : 1.45) * width;
-  const boxHeight = 480;
-  const left = (id === "coral" ? (isMobile ? -0.6 : -0.2) : 0.12) * width;
-  const top = id === "coral" ? 185 : -340;
-  const cx = left + boxWidth * 0.5;
-  const cy = top + boxHeight * 0.5;
-
-  const ringFactor = id === "coral" ? 0.686 : 0.7;
-  const rx = boxWidth * 0.5 * ringFactor;
-  const ry = boxHeight * 0.5 * ringFactor;
-  const rot = ((id === "coral" ? -12 : -20) * Math.PI) / 180;
-  const cosR = Math.cos(rot);
-  const sinR = Math.sin(rot);
-
-  const ex = Math.cos(theta) * rx;
-  const ey = Math.sin(theta) * ry;
-
-  return {
-    x: cx + ex * cosR - ey * sinR,
-    y: cy + ex * sinR + ey * cosR,
-  };
-}
-
-function buildRibbon(id: "coral" | "moss", width: number): PaintRibbon {
-  const nodes: RibbonNode[] = [];
-  for (let i = 0; i < RIBBON_NODE_COUNT; i++) {
-    const theta = (i / RIBBON_NODE_COUNT) * Math.PI * 2;
-    const pt = computeRibbonBasePoint(id, theta, width);
-    nodes.push({
-      theta,
-      baseX: pt.x,
-      baseY: pt.y,
-      offsetX: 0,
-      offsetY: 0,
-      x: pt.x,
-      y: pt.y,
-      vx: 0,
-      vy: 0,
-      spread: 1,
-    });
-  }
-
-  if (id === "coral") {
-    return {
-      id,
-      outerColor: HERO_PAINT_PALETTE[0],
-      innerColor: HERO_PAINT_PALETTE[1],
-      opacity: width < 640 ? 0.28 : 0.72,
-      baseWidth: 52,
-      nodes,
-    };
-  }
-
-  return {
-    id,
-    outerColor: HERO_PAINT_PALETTE[2],
-    innerColor: HERO_PAINT_PALETTE[3],
-    opacity: 0.3,
-    baseWidth: 46,
-    nodes,
-  };
 }
 
 function pickPaletteColor(normX: number, normY: number, index: number): PaintColorRGB {
@@ -182,10 +90,6 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
   const maxSmudges = options.maxSmudges ?? 64;
   const maxParticles = options.maxParticles ?? 140;
 
-  const ribbons: PaintRibbon[] = [
-    buildRibbon("coral", width),
-    buildRibbon("moss", width),
-  ];
   const smudges: PaintSmudge[] = [];
   const particles: PaintParticle[] = [];
 
@@ -201,29 +105,10 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
   let lastY: number | null = null;
   let strokeCount = 0;
 
-  const ribbonOffset = {
-    x: 0,
-    y: 0,
-    targetX: 0,
-    targetY: 0,
-    scaleX: 1,
-    targetScaleX: 1,
-  };
-
-  const spreadFieldAndRibbons = (
-    ax: number,
-    ay: number,
-    bx: number,
-    by: number
-  ): PaintRibbon | null => {
+  const spreadField = (ax: number, ay: number, bx: number, by: number) => {
     const dx = bx - ax;
     const dy = by - ay;
     const dist = Math.hypot(dx, dy);
-    const brushRadius = 175;
-    let strongestRibbon: PaintRibbon | null = null;
-    let strongestInfluence = 0;
-
-    // 1. Deform & spread the 2D multi-fold silk field cells permanently
     const du = dx / width;
     const dv = dy / height;
     const fieldRadiusPx = Math.max(150, Math.min(width, height) * 0.28);
@@ -263,78 +148,6 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
         fieldVelV[idx] += dv * 2.4 * influence;
       }
     }
-
-    // 2. Deform & spread ribbon nodes permanently
-    for (const ribbon of ribbons) {
-      for (const node of ribbon.nodes) {
-        const d = distanceToSegment(node.x, node.y, ax, ay, bx, by);
-        if (d >= brushRadius) continue;
-
-        const influence = Math.pow(1 - d / brushRadius, 1.35);
-        if (influence > strongestInfluence) {
-          strongestInfluence = influence;
-          strongestRibbon = ribbon;
-        }
-
-        const outDx = node.x - bx;
-        const outDy = node.y - by;
-        const outLen = Math.hypot(outDx, outDy) || 1;
-        const outUnitX = outDx / outLen;
-        const outUnitY = outDy / outLen;
-
-        node.spread = Math.min(3.4, node.spread + (0.14 + dist * 0.008) * influence);
-        node.offsetX += (dx * 0.36 + outUnitX * (3.2 + dist * 0.08)) * influence;
-        node.offsetY += (dy * 0.36 + outUnitY * (3.2 + dist * 0.08)) * influence;
-        node.vx += (dx * 4.8 + outUnitX * (22 + dist * 0.35)) * influence;
-        node.vy += (dy * 4.8 + outUnitY * (22 + dist * 0.35)) * influence;
-        node.x = node.baseX + node.offsetX;
-        node.y = node.baseY + node.offsetY;
-      }
-    }
-
-    return strongestInfluence > 0.12 ? strongestRibbon : ribbons[0];
-  };
-
-  const sampleFieldCell = (
-    u: number,
-    v: number
-  ): { offsetU: number; offsetV: number; spread: number } => {
-    const gx = Math.max(0, Math.min(FIELD_COLS - 1.001, u * (FIELD_COLS - 1)));
-    const gy = Math.max(0, Math.min(FIELD_ROWS - 1.001, v * (FIELD_ROWS - 1)));
-    const c0 = Math.floor(gx);
-    const r0 = Math.floor(gy);
-    const c1 = Math.min(FIELD_COLS - 1, c0 + 1);
-    const r1 = Math.min(FIELD_ROWS - 1, r0 + 1);
-    const tx = gx - c0;
-    const ty = gy - r0;
-
-    const i00 = r0 * FIELD_COLS + c0;
-    const i10 = r0 * FIELD_COLS + c1;
-    const i01 = r1 * FIELD_COLS + c0;
-    const i11 = r1 * FIELD_COLS + c1;
-
-    const w00 = (1 - tx) * (1 - ty);
-    const w10 = tx * (1 - ty);
-    const w01 = (1 - tx) * ty;
-    const w11 = tx * ty;
-
-    return {
-      offsetU:
-        fieldOffsetU[i00] * w00 +
-        fieldOffsetU[i10] * w10 +
-        fieldOffsetU[i01] * w01 +
-        fieldOffsetU[i11] * w11,
-      offsetV:
-        fieldOffsetV[i00] * w00 +
-        fieldOffsetV[i10] * w10 +
-        fieldOffsetV[i01] * w01 +
-        fieldOffsetV[i11] * w11,
-      spread:
-        fieldSpread[i00] * w00 +
-        fieldSpread[i10] * w10 +
-        fieldSpread[i01] * w01 +
-        fieldSpread[i11] * w11,
-    };
   };
 
   const renderFieldToBuffer = (
@@ -348,19 +161,61 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
     const [mintR, mintG, mintB] = HERO_PAINT_PALETTE[3];
     const [paperR, paperG, paperB] = PAPER_RGB;
 
+    const invBufH = 1 / Math.max(1, bufHeight - 1);
+    const invBufW = 1 / Math.max(1, bufWidth - 1);
+    const maxGx = FIELD_COLS - 1.001;
+    const maxGy = FIELD_ROWS - 1.001;
+
     for (let y = 0; y < bufHeight; y++) {
-      const v = y / Math.max(1, bufHeight - 1);
+      const v = y * invBufH;
       const topBottomVignette = smoothstep(0.0, 0.2, v) * smoothstep(1.0, 0.82, v);
+      const gy = Math.max(0, Math.min(maxGy, v * (FIELD_ROWS - 1)));
+      const r0 = Math.floor(gy);
+      const r1 = Math.min(FIELD_ROWS - 1, r0 + 1);
+      const ty = gy - r0;
+      const invTy = 1 - ty;
+      const row0 = r0 * FIELD_COLS;
+      const row1 = r1 * FIELD_COLS;
 
       for (let x = 0; x < bufWidth; x++) {
-        const u = x / Math.max(1, bufWidth - 1);
-        const { offsetU, offsetV, spread } = sampleFieldCell(u, v);
+        const u = x * invBufW;
+        const gx = Math.max(0, Math.min(maxGx, u * (FIELD_COLS - 1)));
+        const c0 = Math.floor(gx);
+        const c1 = Math.min(FIELD_COLS - 1, c0 + 1);
+        const tx = gx - c0;
+        const invTx = 1 - tx;
+
+        const i00 = row0 + c0;
+        const i10 = row0 + c1;
+        const i01 = row1 + c0;
+        const i11 = row1 + c1;
+
+        const w00 = invTx * invTy;
+        const w10 = tx * invTy;
+        const w01 = invTx * ty;
+        const w11 = tx * ty;
+
+        const offsetU =
+          fieldOffsetU[i00] * w00 +
+          fieldOffsetU[i10] * w10 +
+          fieldOffsetU[i01] * w01 +
+          fieldOffsetU[i11] * w11;
+        const offsetV =
+          fieldOffsetV[i00] * w00 +
+          fieldOffsetV[i10] * w10 +
+          fieldOffsetV[i01] * w01 +
+          fieldOffsetV[i11] * w11;
+        const spread =
+          fieldSpread[i00] * w00 +
+          fieldSpread[i10] * w10 +
+          fieldSpread[i01] * w01 +
+          fieldSpread[i11] * w11;
 
         // Advected coordinates where the user's hand smeared the silk folds
         const su = u - offsetU;
         const sv = v - offsetV;
 
-        // Diagonal fold coordinates sweeping bottom-left to top-right (matching reference image)
+        // Diagonal fold coordinates sweeping bottom-left to top-right
         const s = su * 0.92 - sv * 0.39;
         const t = su * 0.39 + sv * 0.92;
 
@@ -378,7 +233,7 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
         const exponent = Math.max(0.58, 1.62 / spread);
         const ridge = Math.pow(rawCrest, exponent) * subHarmonic;
 
-        // Diagonal curtain envelope + right-side radiant bloom (matching reference composition)
+        // Diagonal curtain envelope + right-side radiant bloom
         const curtainWidth = 0.42 + (spread - 1) * 0.14;
         const curtainEnv = Math.exp(-Math.pow((t - 0.55) / curtainWidth, 2));
         const rightBloom =
@@ -420,19 +275,13 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
     vx: number,
     vy: number,
     angle: number,
-    speed: number,
-    sourceRibbon: PaintRibbon | null
+    speed: number
   ) => {
     const normX = Math.max(0, Math.min(1, x / width));
     const normY = Math.max(0, Math.min(1, y / height));
     const index = strokeCount++;
-    const color = sourceRibbon
-      ? index % 2 === 0
-        ? sourceRibbon.outerColor
-        : sourceRibbon.innerColor
-      : pickPaletteColor(normX, normY, index);
+    const color = pickPaletteColor(normX, normY, index);
     const clampedSpeed = Math.min(420, Math.max(25, speed));
-    const persistent = sourceRibbon !== null;
 
     smudges.push({
       x,
@@ -440,20 +289,19 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
       vx: vx * 0.55,
       vy: vy * 0.55,
       angle,
-      radiusX: (persistent ? 68 : 52) + clampedSpeed * 0.16,
-      radiusY: (persistent ? 44 : 34) + clampedSpeed * 0.06,
+      radiusX: 68 + clampedSpeed * 0.16,
+      radiusY: 44 + clampedSpeed * 0.06,
       spreadRateX: 48 + clampedSpeed * 0.24,
       spreadRateY: 26 + clampedSpeed * 0.1,
-      alpha: persistent ? 0.13 : 0.11,
+      alpha: 0.13,
       age: 0,
       maxAge: 2.1,
-      persistent,
+      persistent: true,
       color,
     });
 
     if (smudges.length > maxSmudges) {
-      const removableIdx = smudges.findIndex((s) => !s.persistent);
-      smudges.splice(removableIdx >= 0 ? removableIdx : 0, 1);
+      smudges.shift();
     }
   };
 
@@ -464,16 +312,11 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
     vy: number,
     angle: number,
     speed: number,
-    idx: number,
-    sourceRibbon: PaintRibbon | null
+    idx: number
   ) => {
     const normX = Math.max(0, Math.min(1, x / width));
     const normY = Math.max(0, Math.min(1, y / height));
-    const color = sourceRibbon
-      ? (strokeCount + idx) % 2 === 0
-        ? sourceRibbon.innerColor
-        : sourceRibbon.outerColor
-      : pickPaletteColor(normX, normY, strokeCount + idx);
+    const color = pickPaletteColor(normX, normY, strokeCount + idx);
     const spreadAngle = angle + ((idx % 5) - 2) * 0.42 + Math.sin(strokeCount * 1.7 + idx) * 0.28;
     const burstSpeed = 24 + Math.min(180, speed * 0.38) * (0.55 + ((idx * 37) % 10) * 0.06);
     const lateralOffset = ((idx % 3) - 1) * 14;
@@ -499,39 +342,24 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
   };
 
   return {
-    ribbons,
     smudges,
     particles,
-    ribbonOffset,
     renderFieldToBuffer,
     resize: (nextWidth: number, nextHeight: number) => {
       width = Math.max(1, nextWidth);
       height = Math.max(1, nextHeight);
-      for (const ribbon of ribbons) {
-        ribbon.opacity = ribbon.id === "coral" ? (width < 640 ? 0.28 : 0.72) : 0.3;
-        for (const node of ribbon.nodes) {
-          const pt = computeRibbonBasePoint(ribbon.id, node.theta, width);
-          node.baseX = pt.x;
-          node.baseY = pt.y;
-          node.x = node.baseX + node.offsetX;
-          node.y = node.baseY + node.offsetY;
-        }
-      }
     },
     leavePointer: () => {
       lastX = null;
       lastY = null;
-      ribbonOffset.targetX = 0;
-      ribbonOffset.targetY = 0;
-      ribbonOffset.targetScaleX = 1;
     },
     movePointer: (x: number, y: number) => {
       if (lastX === null || lastY === null) {
         lastX = x;
         lastY = y;
-        const touchedRibbon = spreadFieldAndRibbons(x, y, x, y);
-        spawnSmudge(x, y, 0, 0, -0.2, 30, touchedRibbon);
-        spawnParticle(x, y, 18, -12, -0.2, 30, 0, touchedRibbon);
+        spreadField(x, y, x, y);
+        spawnSmudge(x, y, 0, 0, -0.2, 30);
+        spawnParticle(x, y, 18, -12, -0.2, 30, 0);
         return;
       }
 
@@ -545,7 +373,7 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
       const vx = Math.cos(angle) * speed;
       const vy = Math.sin(angle) * speed;
 
-      const touchedRibbon = spreadFieldAndRibbons(lastX, lastY, x, y);
+      spreadField(lastX, lastY, x, y);
 
       const handRadius = 165;
       for (const smudge of smudges) {
@@ -575,16 +403,12 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
         const t = s / steps;
         const sx = lastX + dx * t;
         const sy = lastY + dy * t;
-        spawnSmudge(sx, sy, vx, vy, angle, speed, touchedRibbon);
+        spawnSmudge(sx, sy, vx, vy, angle, speed);
         const particleCount = dist > 18 ? 3 : 2;
         for (let p = 0; p < particleCount; p++) {
-          spawnParticle(sx, sy, vx, vy, angle, speed, p, touchedRibbon);
+          spawnParticle(sx, sy, vx, vy, angle, speed, p);
         }
       }
-
-      ribbonOffset.targetX = Math.max(-42, Math.min(42, ribbonOffset.targetX + dx * 0.22));
-      ribbonOffset.targetY = Math.max(-28, Math.min(28, ribbonOffset.targetY + dy * 0.22));
-      ribbonOffset.targetScaleX = Math.min(1.14, 1 + Math.min(0.14, dist * 0.0022));
 
       lastX = x;
       lastY = y;
@@ -592,14 +416,6 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
     step: (dt: number) => {
       const safeDt = Math.max(0, Math.min(dt, 0.1));
       if (safeDt === 0) return;
-
-      const ribbonFollow = 1 - Math.exp(-safeDt * 6);
-      ribbonOffset.x += (ribbonOffset.targetX - ribbonOffset.x) * ribbonFollow;
-      ribbonOffset.y += (ribbonOffset.targetY - ribbonOffset.y) * ribbonFollow;
-      ribbonOffset.scaleX += (ribbonOffset.targetScaleX - ribbonOffset.scaleX) * ribbonFollow;
-      ribbonOffset.targetX *= Math.exp(-safeDt * 1.8);
-      ribbonOffset.targetY *= Math.exp(-safeDt * 1.8);
-      ribbonOffset.targetScaleX = 1 + (ribbonOffset.targetScaleX - 1) * Math.exp(-safeDt * 2.2);
 
       const nodeDrag = Math.exp(-safeDt * 4.2);
       for (let i = 0; i < cellCount; i++) {
@@ -611,23 +427,8 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
         }
       }
 
-      for (const ribbon of ribbons) {
-        const nodes = ribbon.nodes;
-        const count = nodes.length;
-        for (let i = 0; i < count; i++) {
-          const node = nodes[i];
-          if (Math.abs(node.vx) > 0.01 || Math.abs(node.vy) > 0.01) {
-            node.offsetX += node.vx * safeDt;
-            node.offsetY += node.vy * safeDt;
-            node.vx *= nodeDrag;
-            node.vy *= nodeDrag;
-            node.x = node.baseX + node.offsetX;
-            node.y = node.baseY + node.offsetY;
-          }
-        }
-      }
-
       const smudgeDrag = Math.exp(-safeDt * 3.1);
+      const spreadDrag = Math.exp(-safeDt * 2.1);
       for (let i = smudges.length - 1; i >= 0; i--) {
         const s = smudges[i];
         s.age += safeDt;
@@ -641,8 +442,8 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
         s.vy *= smudgeDrag;
         s.radiusX += s.spreadRateX * safeDt;
         s.radiusY += s.spreadRateY * safeDt;
-        s.spreadRateX *= Math.exp(-safeDt * 2.1);
-        s.spreadRateY *= Math.exp(-safeDt * 2.1);
+        s.spreadRateX *= spreadDrag;
+        s.spreadRateY *= spreadDrag;
       }
 
       const particleDrag = Math.exp(-safeDt * 2.6);
@@ -668,11 +469,6 @@ export function createHeroPaintSimulation(options: HeroPaintSimulationOptions) {
       for (const s of smudges) {
         if (!s.persistent || Math.hypot(s.vx, s.vy) > 0.25 || s.spreadRateX > 0.4) {
           return true;
-        }
-      }
-      for (const ribbon of ribbons) {
-        for (const node of ribbon.nodes) {
-          if (Math.hypot(node.vx, node.vy) > 0.25) return true;
         }
       }
       return false;

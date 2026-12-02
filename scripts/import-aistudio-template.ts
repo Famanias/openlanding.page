@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { templatePath } from "../src/lib/template-routing";
 
@@ -113,18 +113,25 @@ function sanitizeSlug(raw: string): string {
   return raw.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+export function buildGitCloneUrl(fullRepo: string): string {
+  if (/^https?:\/\//i.test(fullRepo) || /^git@/i.test(fullRepo)) {
+    return fullRepo;
+  }
+  return `https://github.com/${fullRepo.replace(/\.git$/i, "")}.git`;
+}
+
 function resolveSourceDir(target: string, repoRoot: string): { sourceDir: string; repoName: string } {
   const localCandidate = path.isAbsolute(target) ? target : path.resolve(process.cwd(), target);
   if (fs.existsSync(localCandidate) && fs.statSync(localCandidate).isDirectory()) {
     return { sourceDir: localCandidate, repoName: path.basename(localCandidate) };
   }
 
-  let fullRepo = target;
-  if (!fullRepo.includes("/") && !fullRepo.startsWith("http")) {
+  let fullRepo = target.trim();
+  if (!fullRepo.includes("/") && !/^https?:\/\//i.test(fullRepo) && !/^git@/i.test(fullRepo)) {
     fullRepo = `Famanias/${fullRepo}`;
   }
 
-  const repoName = fullRepo.split("/").pop()!.replace(/\.git$/, "");
+  const repoName = fullRepo.replace(/\/+$/, "").split("/").pop()!.replace(/\.git$/i, "");
   const tempBase = path.join(repoRoot, ".openlanding-page", ".temp-imports");
   fs.mkdirSync(tempBase, { recursive: true });
   const cloneTarget = path.join(tempBase, repoName);
@@ -132,16 +139,16 @@ function resolveSourceDir(target: string, repoRoot: string): { sourceDir: string
   if (fs.existsSync(cloneTarget)) {
     console.log(`[import] Existing clone found at ${cloneTarget}, pulling latest...`);
     try {
-      execSync("git pull", { cwd: cloneTarget, stdio: "ignore" });
+      execFileSync("git", ["pull"], { cwd: cloneTarget, stdio: "ignore" });
     } catch {
       // Ignore
     }
   } else {
     console.log(`[import] Cloning ${fullRepo} into ${cloneTarget}...`);
     try {
-      execSync(`gh repo clone ${fullRepo} "${cloneTarget}"`, { stdio: "inherit" });
+      execFileSync("gh", ["repo", "clone", fullRepo, cloneTarget], { stdio: "inherit" });
     } catch {
-      execSync(`git clone https://github.com/${fullRepo}.git "${cloneTarget}"`, { stdio: "inherit" });
+      execFileSync("git", ["clone", "--", buildGitCloneUrl(fullRepo), cloneTarget], { stdio: "inherit" });
     }
   }
 
@@ -825,7 +832,8 @@ export function enableTemplateDownload(slug: string, repoRoot: string): boolean 
   const templatesDataPath = path.join(repoRoot, "src", "app", "(index)", "data", "templates.ts");
   if (!fs.existsSync(templatesDataPath)) return false;
   const content = fs.readFileSync(templatesDataPath, "utf8");
-  const entryPattern = new RegExp(`(slug:\\s*"${slug}",[\\s\\S]*?hasDownload:\\s*)false`);
+  const escapedSlug = slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const entryPattern = new RegExp(`(slug:\\s*"${escapedSlug}",[^}]*?hasDownload:\\s*)false`);
   const updated = content.replace(entryPattern, "$1true");
   if (updated === content) return false;
   fs.writeFileSync(templatesDataPath, updated, "utf8");

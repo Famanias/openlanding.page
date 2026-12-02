@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { enableTemplateDownload, extractMetadata, updateGalleryRegistrations, type ParsedMeta } from "../import-aistudio-template";
+import { buildGitCloneUrl, enableTemplateDownload, extractMetadata, updateGalleryRegistrations, type ParsedMeta } from "../import-aistudio-template";
 
 describe("import-template gallery registration", () => {
   const sampleMeta: ParsedMeta = {
@@ -133,6 +133,24 @@ describe("import-template gallery registration", () => {
     }
   });
 
+  it("does not cross into a following template when target already has hasDownload: true", () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "import-test-dl-guard-"));
+    try {
+      const dataDir = path.join(tempDir, "src", "app", "(index)", "data");
+      fs.mkdirSync(dataDir, { recursive: true });
+      const file = path.join(dataDir, "templates.ts");
+      fs.writeFileSync(
+        file,
+        `export const RAW_TEMPLATES = [\n  {\n    slug: "alpha",\n    hasDownload: true,\n  },\n  {\n    slug: "beta",\n    hasDownload: false,\n  },\n];\n`
+      );
+      expect(enableTemplateDownload("alpha", tempDir)).toBe(false);
+      const unchanged = fs.readFileSync(file, "utf8");
+      expect(unchanged).toContain('slug: "beta",\n    hasDownload: false,');
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
   it("extracts fonts, classes, and palette from Next.js App Router templates", () => {
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "import-test-next-"));
     try {
@@ -168,5 +186,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
+  });
+
+  it("builds valid git clone URLs for both owner/repo shorthands and full URLs", () => {
+    expect(buildGitCloneUrl("Famanias/demo")).toBe("https://github.com/Famanias/demo.git");
+    expect(buildGitCloneUrl("Famanias/demo.git")).toBe("https://github.com/Famanias/demo.git");
+    expect(buildGitCloneUrl("https://github.com/Famanias/demo")).toBe("https://github.com/Famanias/demo");
+    expect(buildGitCloneUrl("https://github.com/Famanias/demo.git")).toBe("https://github.com/Famanias/demo.git");
+    expect(buildGitCloneUrl("git@github.com:Famanias/demo.git")).toBe("git@github.com:Famanias/demo.git");
   });
 });

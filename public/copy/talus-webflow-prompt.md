@@ -4,6 +4,7 @@ Import the **talus** (Digital Experience & Technology) landing page template fro
 
 - **Live Reference:** https://www.openlanding.page/templates/talus
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/talus-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/talus.html
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

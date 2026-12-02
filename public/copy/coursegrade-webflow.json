@@ -5,7 +5,7 @@
   "description": "Design-build dry-stone retaining walls, thermal bluestone terraces, and permeable subgrade storm grading in Asheville, NC and Charlottesville, VA.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/coursegrade",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/downloads/coursegrade.html",
   "manifestUrl": "https://www.openlanding.page/copy/coursegrade-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/coursegrade-webflow-prompt.md",
   "variables": {
