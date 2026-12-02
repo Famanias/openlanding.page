@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { HubBreadcrumbItem } from "../../../lib/hub-json-ld";
-import { Header } from "../components/Header";
+import { Header, type SiteNavSection } from "../components/Header";
 import { Footer } from "../components/Footer";
 
 export function CatalogBreadcrumb({
@@ -42,7 +42,7 @@ export function CatalogChrome({
   children,
 }: {
   breadcrumbs?: readonly HubBreadcrumbItem[];
-  currentNav?: "index" | "category" | "about";
+  currentNav?: SiteNavSection;
   children: React.ReactNode;
 }) {
   return (
