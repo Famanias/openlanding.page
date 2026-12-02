@@ -75,21 +75,21 @@
     "fonts": [
       {
         "name": "Font / Manrope",
-        "cssVar": "--font-manrope",
+        "cssVar": "--font-fd-manrope",
         "family": "Manrope",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Manrope"
       },
       {
         "name": "Font / DM Sans",
-        "cssVar": "--font-dm-sans",
+        "cssVar": "--font-fd-dm",
         "family": "DM Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "DM Sans"
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--font-fd-plex",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"

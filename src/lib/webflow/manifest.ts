@@ -88,7 +88,9 @@ const HYBRID_SECTION_RE =
 export function stripDataUrls(source: string): string {
   return source
     .replace(/@font-face\s*\{[^}]*data:[^}]*\}/gi, "")
-    .replace(/url\(\s*(['"]?)data:[^)'"]+\1\s*\)/gi, 'url("about:blank")')
+    .replace(/url\(\s*"data:[^"]*"\s*\)/gi, 'url("about:blank")')
+    .replace(/url\(\s*'data:[^']*'\s*\)/gi, 'url("about:blank")')
+    .replace(/url\(\s*data:[^)\s]+\s*\)/gi, 'url("about:blank")')
     .replace(/data:[a-zA-Z0-9/+.-]+;base64,[A-Za-z0-9+/=]+/g, "");
 }
 
@@ -177,25 +179,42 @@ export function extractTemplateVariables(params: {
   if (params.layoutSource) {
     const googleImportMatch = params.layoutSource.match(/import\s*\{([^}]+)\}\s*from\s*["']next\/font\/google["']/);
     if (googleImportMatch) {
-      const identifiers = googleImportMatch[1]
+      const specs = googleImportMatch[1]
         .split(",")
-        .map((id) => id.trim().split(/\s+as\s+/)[0].trim())
-        .filter(Boolean);
-      for (const id of identifiers) {
-        const familyName = id.replace(/_/g, " ");
-        const slugName = id.toLowerCase().replace(/_/g, "-");
-        const existing = fonts.find(
-          (f) => f.family.toLowerCase().includes(slugName) || f.cssVar.toLowerCase().includes(slugName)
-        );
-        if (existing) {
-          existing.googleFont = familyName;
-          if (existing.family.startsWith("var(")) {
-            existing.family = familyName;
+        .map((id) => id.trim())
+        .filter(Boolean)
+        .map((spec) => {
+          const [orig, local] = spec.split(/\s+as\s+/).map((s) => s.trim());
+          return { orig, local: local || orig };
+        });
+
+      for (const { orig, local } of specs) {
+        if (!orig) continue;
+        const familyName = orig.replace(/_/g, " ");
+        const slugName = orig.toLowerCase().replace(/_/g, "-");
+        const callMatch = params.layoutSource.match(new RegExp(`\\b${local}\\s*\\(([\\s\\S]*?)\\)`));
+        const declaredCssVar = callMatch?.[1].match(/variable\s*:\s*["'](--[a-zA-Z0-9_-]+)["']/)?.[1];
+
+        let matchedAny = false;
+        for (const f of fonts) {
+          const matchesDeclared =
+            Boolean(declaredCssVar) && (f.family.includes(declaredCssVar!) || f.cssVar === declaredCssVar);
+          const matchesSlug =
+            f.family.toLowerCase().includes(slugName) || f.cssVar.toLowerCase().includes(slugName);
+          if (matchesDeclared || matchesSlug) {
+            matchedAny = true;
+            f.googleFont = familyName;
+            if (f.family.startsWith("var(")) {
+              f.family = familyName;
+            }
           }
-        } else {
+        }
+
+        const hasDeclaredEntry = Boolean(declaredCssVar) && fonts.some((f) => f.cssVar === declaredCssVar);
+        if ((declaredCssVar && !hasDeclaredEntry) || !matchedAny) {
           fonts.push({
             name: `Font / ${familyName}`,
-            cssVar: `--font-${slugName}`,
+            cssVar: declaredCssVar ?? `--font-${slugName}`,
             family: familyName,
             fallback: "system-ui, sans-serif",
             googleFont: familyName,

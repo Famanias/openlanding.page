@@ -53,8 +53,10 @@ Create or select a Variable Collection named **`Synapxe Tokens`**, then create t
 |---|---|---|---|
 | `Font / Display` | `--font-display` | `Oswald` | Google Font: `Oswald` |
 | `Font / Body` | `--font-body` | `Manrope` | Google Font: `Manrope` |
-| `Font / Mono Tech` | `--font-mono-tech` | `var(--font-jetbrains)` | Fallback: `monospace` |
-| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Mono Tech` | `--font-mono-tech` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Oswald` | `--font-oswald` | `Oswald` | Google Font: `Oswald` |
+| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
+| `Font / JetBrains Mono` | `--font-jetbrains` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -40,9 +40,9 @@ Create or select a Variable Collection named **`GRANDSTAND Tokens`**, then creat
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Anton` | `--font-anton` | `Anton` | Google Font: `Anton` |
-| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Anton` | `--font-gs-anton` | `Anton` | Google Font: `Anton` |
+| `Font / DM Sans` | `--font-gs-dm` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / IBM Plex Mono` | `--font-gs-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

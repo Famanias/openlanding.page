@@ -91,11 +91,11 @@ Create or select a Variable Collection named **`里山日和 — Satoyama Tokens
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / St Display` | `--font-st-display` | `var(--font-sato-mincho)` | Fallback: `Georgia, serif` |
-| `Font / St Body` | `--font-st-body` | `var(--font-sato-sans)` | Fallback: `var(--font-sato-japanese), sans-serif` |
-| `Font / Sato Japanese` | `--font-sato-japanese` | `var(--font-sato-mincho)` | Fallback: `system-ui, sans-serif` |
-| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
-| `Font / Shippori Mincho` | `--font-shippori-mincho` | `Shippori Mincho` | Google Font: `Shippori Mincho` |
+| `Font / St Display` | `--font-st-display` | `Shippori Mincho` | Google Font: `Shippori Mincho` |
+| `Font / St Body` | `--font-st-body` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / Sato Japanese` | `--font-sato-japanese` | `Shippori Mincho` | Google Font: `Shippori Mincho` |
+| `Font / DM Sans` | `--font-sato-sans` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / Shippori Mincho` | `--font-sato-mincho` | `Shippori Mincho` | Google Font: `Shippori Mincho` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

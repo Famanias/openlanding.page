@@ -30,10 +30,8 @@ Create or select a Variable Collection named **`Asagiri Tokens`**, then create t
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Sans` | `--font-sans` | `var(--font-sans)` | Fallback: `ui-sans-serif, system-ui, sans-serif` |
-| `Font / Display` | `--font-display` | `var(--font-display)` | Fallback: `Georgia, serif` |
-| `Font / Cormorant Garamond` | `--font-cormorant-garamond` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Sans` | `--font-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Display` | `--font-display` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

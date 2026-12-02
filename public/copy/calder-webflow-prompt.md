@@ -41,10 +41,11 @@ Create or select a Variable Collection named **`CALDER & ROWE Tokens`**, then cr
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
 | `Font / Display` | `--font-display` | `Fraunces` | Google Font: `Fraunces` |
-| `Font / Body` | `--font-body` | `var(--font-instrument)` | Fallback: `system-ui, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-cutive)` | Fallback: `ui-monospace, Courier New, monospace` |
-| `Font / Cutive Mono` | `--font-cutive-mono` | `Cutive Mono` | Google Font: `Cutive Mono` |
-| `Font / Instrument Sans` | `--font-instrument-sans` | `Instrument Sans` | Google Font: `Instrument Sans` |
+| `Font / Body` | `--font-body` | `Instrument Sans` | Google Font: `Instrument Sans` |
+| `Font / Mono` | `--font-mono` | `Cutive Mono` | Google Font: `Cutive Mono` |
+| `Font / Cutive Mono` | `--font-cutive` | `Cutive Mono` | Google Font: `Cutive Mono` |
+| `Font / Fraunces` | `--font-fraunces` | `Fraunces` | Google Font: `Fraunces` |
+| `Font / Instrument Sans` | `--font-instrument` | `Instrument Sans` | Google Font: `Instrument Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -104,6 +105,6 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **CALDER & ROWE Scoped Styles (Part 1/2)** (`calder-styles-1`, placement: `head`, 44914 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **CALDER & ROWE Scoped Styles (Part 2/2)** (`calder-styles-2`, placement: `head`, 11850 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **CALDER & ROWE Scoped Styles (Part 1/2)** (`calder-styles-1`, placement: `head`, 44832 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **CALDER & ROWE Scoped Styles (Part 2/2)** (`calder-styles-2`, placement: `head`, 11587 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **CALDER & ROWE Interactive Runtime Bridge** (`calder-runtime-1`, placement: `footer`, 350 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard.

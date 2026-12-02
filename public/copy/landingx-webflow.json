@@ -57,21 +57,21 @@
     "fonts": [
       {
         "name": "Font / Barlow Condensed",
-        "cssVar": "--font-barlow-condensed",
+        "cssVar": "--lx-font-display",
         "family": "Barlow Condensed",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Barlow Condensed"
       },
       {
         "name": "Font / Manrope",
-        "cssVar": "--font-manrope",
+        "cssVar": "--lx-font-body",
         "family": "Manrope",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Manrope"
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--lx-font-mono",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"

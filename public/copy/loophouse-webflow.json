@@ -53,22 +53,37 @@
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-jakarta)",
-        "fallback": "-apple-system, system-ui, sans-serif"
+        "family": "Plus Jakarta Sans",
+        "fallback": "-apple-system, system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "Chivo Mono",
+        "family": "Chivo",
         "fallback": "ui-monospace, monospace",
-        "googleFont": "Chivo Mono"
+        "googleFont": "Chivo"
+      },
+      {
+        "name": "Font / Chivo",
+        "cssVar": "--font-chivo",
+        "family": "Chivo",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Chivo"
       },
       {
         "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
+        "cssVar": "--font-jakarta",
         "family": "Plus Jakarta Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / Chivo Mono",
+        "cssVar": "--font-chivo-mono",
+        "family": "Chivo Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Chivo Mono"
       }
     ],
     "sizes": [

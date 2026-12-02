@@ -42,6 +42,9 @@ Create or select a Variable Collection named **`PENUMBRA Tokens`**, then create 
 | `Font / Sans` | `--font-sans` | `Manrope` | Google Font: `Manrope` |
 | `Font / Mono` | `--font-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
 | `Font / Cormorant Garamond` | `--font-cormorant-garamond` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
+| `Font / Instrument Serif` | `--font-instrument-serif` | `Instrument Serif` | Google Font: `Instrument Serif` |
+| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

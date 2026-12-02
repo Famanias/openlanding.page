@@ -143,6 +143,10 @@ export function buildTemplateFaq(t: Pick<TemplateItem, "title" | "stack" | "mode
       question: `Can I import ${t.title} into Webflow?`,
       answer: `Yes. Use Copy Webflow prompt on this page or connect the OpenLanding MCP (/api/mcp) alongside the official Webflow MCP in ${AI_AGENTS} to build native Webflow variables, styles, sections and custom-code embeds.`,
     },
+    {
+      question: `Can I use ${t.title} in WordPress or Elementor?`,
+      answer: `Yes. Download the ready-to-upload WordPress Block Theme .zip (theme.json v3 and block patterns) or the Elementor Flexbox Container .json directly on this page, or copy the WordPress or Elementor prompt and connect OpenLanding MCP (/api/mcp) alongside the WordPress MCP Adapter in ${AI_AGENTS}.`,
+    },
   ];
 }
 
@@ -185,6 +189,22 @@ export function webflowPromptPath(slug: string): string {
 
 export function webflowManifestPath(slug: string): string {
   return `/copy/${slug}-webflow.json`;
+}
+
+export function wordpressPromptPath(slug: string, format?: "block-theme" | "elementor"): string {
+  return format === "elementor"
+    ? `/api/wordpress/${slug}/prompt?format=elementor`
+    : `/api/wordpress/${slug}/prompt`;
+}
+
+export function wordpressThemeZipPath(slug: string): string {
+  return `/api/wordpress/${slug}/theme`;
+}
+
+export function elementorTemplatePath(slug: string, download = false): string {
+  return download
+    ? `/api/wordpress/${slug}/elementor?download=1`
+    : `/api/wordpress/${slug}/elementor`;
 }
 
 export function downloadPath(slug: string): string {

@@ -38,10 +38,12 @@ Create or select a Variable Collection named **`Snoot Tokens`**, then create the
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-lilita)` | Fallback: `Arial Rounded MT Bold, Trebuchet MS, system-ui, sans-serif` |
+| `Font / Display` | `--font-display` | `Lilita One` | Google Font: `Lilita One` |
 | `Font / Body` | `--font-body` | `Figtree` | Google Font: `Figtree` |
 | `Font / Chart` | `--font-chart` | `Ubuntu Sans Mono` | Google Font: `Ubuntu Sans Mono` |
-| `Font / Lilita One` | `--font-lilita-one` | `Lilita One` | Google Font: `Lilita One` |
+| `Font / Figtree` | `--font-figtree` | `Figtree` | Google Font: `Figtree` |
+| `Font / Lilita One` | `--font-lilita` | `Lilita One` | Google Font: `Lilita One` |
+| `Font / Ubuntu Sans Mono` | `--font-ubuntu-sans-mono` | `Ubuntu Sans Mono` | Google Font: `Ubuntu Sans Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -148,6 +150,6 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Snoot Scoped Styles (Part 1/2)** (`snoot-styles-1`, placement: `head`, 44947 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **Snoot Scoped Styles (Part 2/2)** (`snoot-styles-2`, placement: `head`, 29385 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Snoot Scoped Styles (Part 1/2)** (`snoot-styles-1`, placement: `head`, 44956 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Snoot Scoped Styles (Part 2/2)** (`snoot-styles-2`, placement: `head`, 28956 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **Snoot Interactive Runtime Bridge** (`snoot-runtime-1`, placement: `footer`, 423 / 45000 chars): Loads lenis, three in page footer custom code with prefers-reduced-motion guard.

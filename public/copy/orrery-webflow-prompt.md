@@ -40,6 +40,9 @@ Create or select a Variable Collection named **`Orrery Tokens`**, then create th
 | `Font / Display` | `--font-display` | `Instrument Serif` | Google Font: `Instrument Serif` |
 | `Font / Body` | `--font-body` | `Inter Tight` | Google Font: `Inter Tight` |
 | `Font / Mono` | `--font-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Instrument Serif` | `--font-instrument-serif` | `Instrument Serif` | Google Font: `Instrument Serif` |
+| `Font / Inter Tight` | `--font-inter-tight` | `Inter Tight` | Google Font: `Inter Tight` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -100,6 +100,27 @@
         "family": "Cormorant Garamond",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Cormorant Garamond"
+      },
+      {
+        "name": "Font / Instrument Serif",
+        "cssVar": "--font-instrument-serif",
+        "family": "Instrument Serif",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Instrument Serif"
+      },
+      {
+        "name": "Font / JetBrains Mono",
+        "cssVar": "--font-jetbrains-mono",
+        "family": "JetBrains Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "JetBrains Mono"
+      },
+      {
+        "name": "Font / Manrope",
+        "cssVar": "--font-manrope",
+        "family": "Manrope",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Manrope"
       }
     ],
     "sizes": [

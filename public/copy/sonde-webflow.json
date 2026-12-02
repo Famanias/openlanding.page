@@ -64,38 +64,41 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-snd-display)",
-        "fallback": "system-ui, -apple-system, sans-serif"
+        "family": "Wix Madefor Display",
+        "fallback": "system-ui, -apple-system, sans-serif",
+        "googleFont": "Wix Madefor Display"
       },
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-snd-body)",
-        "fallback": "system-ui, -apple-system, sans-serif"
+        "family": "Golos Text",
+        "fallback": "system-ui, -apple-system, sans-serif",
+        "googleFont": "Golos Text"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-snd-mono)",
-        "fallback": "ui-monospace, SFMono-Regular, monospace"
+        "family": "Roboto Mono",
+        "fallback": "ui-monospace, SFMono-Regular, monospace",
+        "googleFont": "Roboto Mono"
       },
       {
         "name": "Font / Golos Text",
-        "cssVar": "--font-golos-text",
+        "cssVar": "--font-snd-body",
         "family": "Golos Text",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Golos Text"
       },
       {
         "name": "Font / Roboto Mono",
-        "cssVar": "--font-roboto-mono",
+        "cssVar": "--font-snd-mono",
         "family": "Roboto Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Roboto Mono"
       },
       {
         "name": "Font / Wix Madefor Display",
-        "cssVar": "--font-wix-madefor-display",
+        "cssVar": "--font-snd-display",
         "family": "Wix Madefor Display",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Wix Madefor Display"

@@ -28,28 +28,16 @@
       {
         "name": "Font / Sans",
         "cssVar": "--font-sans",
-        "family": "var(--font-sans)",
-        "fallback": "ui-sans-serif, system-ui, sans-serif"
+        "family": "Plus Jakarta Sans",
+        "fallback": "ui-sans-serif, system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
       },
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-display)",
-        "fallback": "Georgia, serif"
-      },
-      {
-        "name": "Font / Cormorant Garamond",
-        "cssVar": "--font-cormorant-garamond",
         "family": "Cormorant Garamond",
-        "fallback": "system-ui, sans-serif",
+        "fallback": "Georgia, serif",
         "googleFont": "Cormorant Garamond"
-      },
-      {
-        "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
-        "family": "Plus Jakarta Sans",
-        "fallback": "system-ui, sans-serif",
-        "googleFont": "Plus Jakarta Sans"
       }
     ],
     "sizes": []

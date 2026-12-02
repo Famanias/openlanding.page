@@ -286,8 +286,9 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-bricolage)",
-        "fallback": "system-ui, -apple-system, sans-serif"
+        "family": "Bricolage Grotesque",
+        "fallback": "system-ui, -apple-system, sans-serif",
+        "googleFont": "Bricolage Grotesque"
       },
       {
         "name": "Font / Body",
@@ -299,31 +300,41 @@
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-jetbrains)",
-        "fallback": "ui-monospace, monospace"
+        "family": "JetBrains Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "JetBrains Mono"
       },
       {
         "name": "Font / Roboto Mono",
         "cssVar": "--font-roboto-mono",
-        "family": "var(--font-jetbrains)",
-        "fallback": "ui-monospace, monospace"
+        "family": "JetBrains Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "JetBrains Mono"
       },
       {
         "name": "Font / Ui",
         "cssVar": "--font-ui",
-        "family": "var(--font-inter)",
-        "fallback": "system-ui, -apple-system, sans-serif"
+        "family": "Inter",
+        "fallback": "system-ui, -apple-system, sans-serif",
+        "googleFont": "Inter"
       },
       {
         "name": "Font / Bricolage Grotesque",
-        "cssVar": "--font-bricolage-grotesque",
+        "cssVar": "--font-bricolage",
         "family": "Bricolage Grotesque",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Bricolage Grotesque"
       },
       {
+        "name": "Font / Inter",
+        "cssVar": "--font-inter",
+        "family": "Inter",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Inter"
+      },
+      {
         "name": "Font / JetBrains Mono",
-        "cssVar": "--font-jetbrains-mono",
+        "cssVar": "--font-jetbrains",
         "family": "JetBrains Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "JetBrains Mono"

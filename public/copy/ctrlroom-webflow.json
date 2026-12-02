@@ -309,21 +309,21 @@
     "fonts": [
       {
         "name": "Font / Chakra Petch",
-        "cssVar": "--font-chakra-petch",
+        "cssVar": "--font-display",
         "family": "Chakra Petch",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Chakra Petch"
       },
       {
         "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
+        "cssVar": "--font-sans",
         "family": "Plus Jakarta Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Plus Jakarta Sans"
       },
       {
         "name": "Font / JetBrains Mono",
-        "cssVar": "--font-jetbrains-mono",
+        "cssVar": "--font-mono",
         "family": "JetBrains Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "JetBrains Mono"

@@ -35,12 +35,9 @@ Create or select a Variable Collection named **`RAZORLINE Tokens`**, then create
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-display` | Fallback: `Barlow Condensed, Impact, Arial Narrow, sans-serif)` |
-| `Font / Sans` | `--font-sans` | `var(--font-sans` | Fallback: `Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif)` |
-| `Font / Mono` | `--font-mono` | `var(--font-mono` | Fallback: `JetBrains Mono, monospace)` |
-| `Font / Barlow Condensed` | `--font-barlow-condensed` | `Barlow Condensed` | Google Font: `Barlow Condensed` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
-| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Display` | `--font-display` | `Barlow Condensed` | Google Font: `Barlow Condensed` |
+| `Font / Sans` | `--font-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Mono` | `--font-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

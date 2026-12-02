@@ -417,6 +417,27 @@
         "family": "IBM Plex Mono",
         "fallback": "ui-monospace, SFMono-Regular, monospace",
         "googleFont": "IBM Plex Mono"
+      },
+      {
+        "name": "Font / Anton",
+        "cssVar": "--font-anton",
+        "family": "Anton",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Anton"
+      },
+      {
+        "name": "Font / IBM Plex Mono",
+        "cssVar": "--font-ibm-plex-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "IBM Plex Mono"
+      },
+      {
+        "name": "Font / Public Sans",
+        "cssVar": "--font-public-sans",
+        "family": "Public Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Public Sans"
       }
     ],
     "sizes": []

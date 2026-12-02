@@ -3,11 +3,13 @@ import path from "node:path";
 import { TEMPLATES } from "../../app/(index)/data/templates";
 import { findTemplate } from "../../app/(index)/components/detail/detail-content";
 import { SITE_URL } from "../site";
-import {
-  buildWebflowManifest,
-  buildWebflowPromptMarkdown,
-  type WebflowTemplateManifest,
-} from "../webflow/manifest";
+import { loadOrBuildWebflowManifest } from "../webflow/loader";
+import { buildWebflowPromptMarkdown } from "../webflow/manifest";
+import { loadWordPressManifest } from "../wordpress/loader";
+import { buildWordPressPromptMarkdown } from "../wordpress/manifest";
+import { buildElementorPromptMarkdown, buildElementorTemplateJson } from "../wordpress/elementor";
+
+export { loadOrBuildWebflowManifest };
 
 export const MCP_PROTOCOL_VERSION = "2024-11-05";
 
@@ -20,7 +22,7 @@ export const MCP_TOOLS = [
   {
     name: "list_templates",
     description:
-      "List public OpenLandingPage templates with their categories, stack, live preview URL, and Webflow manifest URL.",
+      "List public OpenLandingPage templates with their categories, stack, live preview URL, Next.js code prompt URL, Webflow manifest/prompt URLs, and WordPress/Elementor export URLs.",
     inputSchema: {
       type: "object",
       properties: {
@@ -37,6 +39,22 @@ export const MCP_TOOLS = [
           description: "Maximum number of templates to return (1-200, default 50).",
         },
       },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_template_prompt",
+    description:
+      "Retrieve the full Next.js / React / Tailwind CSS implementation prompt Markdown for a template slug.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: {
+          type: "string",
+          description: "Template slug (e.g. 'calder', 'snoot', 'tolvar').",
+        },
+      },
+      required: ["slug"],
       additionalProperties: false,
     },
   },
@@ -92,25 +110,101 @@ export const MCP_TOOLS = [
       additionalProperties: false,
     },
   },
+  {
+    name: "get_wordpress_manifest",
+    description:
+      "Retrieve the WordPress 6.6+ Block Theme manifest for a template slug: theme.json v3 design tokens, Google Fonts URL, assets, Gutenberg section pattern specs, and custom-code blocks.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: {
+          type: "string",
+          description: "Template slug (e.g. 'calder', 'snoot').",
+        },
+      },
+      required: ["slug"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_wordpress_section",
+    description:
+      "Retrieve a single WordPress Gutenberg section specification with its patternSlug, suggested core blocks, theme.json tokens, and relevant custom-code blocks.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: {
+          type: "string",
+          description: "Template slug (e.g. 'calder').",
+        },
+        sectionId: {
+          type: "string",
+          description: "Section identifier from get_wordpress_manifest (e.g. 'section-1').",
+        },
+      },
+      required: ["slug", "sectionId"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_wordpress_prompt",
+    description:
+      "Retrieve the WordPress Block Theme or Elementor import Markdown playbook for a template slug.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: {
+          type: "string",
+          description: "Template slug (e.g. 'calder').",
+        },
+        builder: {
+          type: "string",
+          enum: ["block-theme", "elementor"],
+          description: "Optional WordPress builder target: 'block-theme' (default) or 'elementor'.",
+        },
+      },
+      required: ["slug"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_elementor_template",
+    description:
+      "Retrieve the Elementor v0.4 Flexbox Container page template JSON for importing a template directly into Elementor Free or Pro.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: {
+          type: "string",
+          description: "Template slug (e.g. 'calder', 'snoot').",
+        },
+      },
+      required: ["slug"],
+      additionalProperties: false,
+    },
+  },
 ] as const;
 
-export function loadOrBuildWebflowManifest(slug: string): WebflowTemplateManifest | null {
+/**
+ * Load the Next.js / React implementation prompt Markdown for an allowlisted template slug.
+ */
+export function loadTemplateCodePrompt(slug: string): string | null {
   const normalized = slug.trim().toLowerCase();
   if (!/^[a-z0-9-]+$/.test(normalized)) return null;
 
   const template = findTemplate(TEMPLATES, normalized);
   if (!template) return null;
 
-  const jsonPath = path.join(process.cwd(), "public", "copy", `${normalized}-webflow.json`);
-  if (fs.existsSync(jsonPath)) {
+  const mdPath = path.join(process.cwd(), "public", "copy", `${normalized}-prompt.md`);
+  if (fs.existsSync(mdPath)) {
     try {
-      return JSON.parse(fs.readFileSync(jsonPath, "utf8")) as WebflowTemplateManifest;
+      return fs.readFileSync(mdPath, "utf8");
     } catch {
-      // Fall through to in-memory build if JSON on disk is unreadable
+      // Fall through to in-memory promptMarkdown
     }
   }
 
-  return buildWebflowManifest({ template });
+  return template.promptMarkdown;
 }
 
 export function loadOrBuildWebflowPrompt(slug: string): string | null {
@@ -157,6 +251,10 @@ function toolError(message: string): McpToolResult {
   };
 }
 
+function unknownSlugError(slug: string): McpToolResult {
+  return toolError(`Unknown template slug '${slug}'. Call list_templates to see available slugs.`);
+}
+
 function executeToolCall(name: string, args: Record<string, unknown> = {}): McpToolResult {
   switch (name) {
     case "list_templates": {
@@ -185,11 +283,27 @@ function executeToolCall(name: string, args: Record<string, unknown> = {}): McpT
           stack: t.stack,
           hasDownload: Boolean(t.hasDownload),
           liveUrl: `${SITE_URL}/templates/${t.slug}`,
+          codePromptUrl: `${SITE_URL}/copy/${t.slug}-prompt.md`,
           manifestUrl: `${SITE_URL}/copy/${t.slug}-webflow.json`,
           webflowPromptUrl: `${SITE_URL}/copy/${t.slug}-webflow-prompt.md`,
+          wordpressPromptUrl: `${SITE_URL}/api/wordpress/${t.slug}/prompt`,
+          wordpressThemeZipUrl: `${SITE_URL}/api/wordpress/${t.slug}/theme`,
+          elementorJsonUrl: `${SITE_URL}/api/wordpress/${t.slug}/elementor`,
         }));
 
       return toolSuccess(items);
+    }
+
+    case "get_template_prompt": {
+      const slug = typeof args.slug === "string" ? args.slug : "";
+      if (!slug.trim()) {
+        return toolError("Missing required parameter 'slug'.");
+      }
+      const prompt = loadTemplateCodePrompt(slug);
+      if (prompt === null) {
+        return unknownSlugError(slug);
+      }
+      return toolSuccess(prompt);
     }
 
     case "get_webflow_manifest": {
@@ -199,7 +313,7 @@ function executeToolCall(name: string, args: Record<string, unknown> = {}): McpT
       }
       const manifest = loadOrBuildWebflowManifest(slug);
       if (!manifest) {
-        return toolError(`Unknown template slug '${slug}'. Call list_templates to see available slugs.`);
+        return unknownSlugError(slug);
       }
       return toolSuccess(manifest);
     }
@@ -212,7 +326,7 @@ function executeToolCall(name: string, args: Record<string, unknown> = {}): McpT
       }
       const manifest = loadOrBuildWebflowManifest(slug);
       if (!manifest) {
-        return toolError(`Unknown template slug '${slug}'. Call list_templates to see available slugs.`);
+        return unknownSlugError(slug);
       }
       const section = manifest.sections.find((s) => s.id === sectionId);
       if (!section) {
@@ -238,9 +352,83 @@ function executeToolCall(name: string, args: Record<string, unknown> = {}): McpT
       }
       const prompt = loadOrBuildWebflowPrompt(slug);
       if (!prompt) {
-        return toolError(`Unknown template slug '${slug}'. Call list_templates to see available slugs.`);
+        return unknownSlugError(slug);
       }
       return toolSuccess(prompt);
+    }
+
+    case "get_wordpress_manifest": {
+      const slug = typeof args.slug === "string" ? args.slug : "";
+      if (!slug.trim()) {
+        return toolError("Missing required parameter 'slug'.");
+      }
+      const manifest = loadWordPressManifest(slug);
+      if (!manifest) {
+        return unknownSlugError(slug);
+      }
+      return toolSuccess(manifest);
+    }
+
+    case "get_wordpress_section": {
+      const slug = typeof args.slug === "string" ? args.slug : "";
+      const sectionId = typeof args.sectionId === "string" ? args.sectionId.trim() : "";
+      if (!slug.trim() || !sectionId) {
+        return toolError("Missing required parameters 'slug' and 'sectionId'.");
+      }
+      const manifest = loadWordPressManifest(slug);
+      if (!manifest) {
+        return unknownSlugError(slug);
+      }
+      const section = manifest.sections.find((s) => s.id === sectionId);
+      if (!section) {
+        const validIds = manifest.sections.map((s) => s.id).join(", ");
+        return toolError(`Unknown sectionId '${sectionId}' for template '${slug}'. Valid sectionIds: ${validIds}`);
+      }
+      return toolSuccess({
+        slug: manifest.slug,
+        themeSlug: manifest.themeSlug,
+        title: manifest.title,
+        section,
+        themeJson: manifest.themeJson,
+        customCodeBlocks:
+          section.deliveryMode === "hybrid-html-block"
+            ? manifest.customCodeBlocks
+            : manifest.customCodeBlocks.filter((b) => b.location === "head"),
+      });
+    }
+
+    case "get_wordpress_prompt": {
+      const slug = typeof args.slug === "string" ? args.slug : "";
+      if (!slug.trim()) {
+        return toolError("Missing required parameter 'slug'.");
+      }
+      const builder = args.builder === undefined ? "block-theme" : args.builder;
+      if (builder !== "block-theme" && builder !== "elementor") {
+        return toolError(
+          `Invalid builder '${String(args.builder)}'. Expected 'block-theme' or 'elementor'.`
+        );
+      }
+      const manifest = loadWordPressManifest(slug);
+      if (!manifest) {
+        return unknownSlugError(slug);
+      }
+      const prompt =
+        builder === "elementor"
+          ? buildElementorPromptMarkdown(manifest)
+          : buildWordPressPromptMarkdown(manifest);
+      return toolSuccess(prompt);
+    }
+
+    case "get_elementor_template": {
+      const slug = typeof args.slug === "string" ? args.slug : "";
+      if (!slug.trim()) {
+        return toolError("Missing required parameter 'slug'.");
+      }
+      const manifest = loadWordPressManifest(slug);
+      if (!manifest) {
+        return unknownSlugError(slug);
+      }
+      return toolSuccess(buildElementorTemplateJson(manifest));
     }
 
     default:
@@ -285,7 +473,7 @@ function handleSingleJsonRpc(req: unknown): Record<string, unknown> | null {
           capabilities: { tools: {} },
           serverInfo: MCP_SERVER_INFO,
           instructions:
-            "Use list_templates to discover OpenLandingPage templates, get_webflow_manifest(slug) for Webflow tokens/assets/sections, and get_webflow_section(slug, sectionId) to import each section into Webflow with the official Webflow MCP.",
+            "Use list_templates to discover OpenLandingPage templates. Pull full Next.js/React implementation briefs with get_template_prompt(slug); import into Webflow with get_webflow_manifest(slug), get_webflow_section(slug, sectionId), and get_webflow_prompt(slug); build WordPress 6.6+ Block Themes with get_wordpress_manifest(slug), get_wordpress_section(slug, sectionId), and get_wordpress_prompt(slug, builder); or export Elementor Flexbox Container pages with get_elementor_template(slug).",
         },
       };
 

@@ -66,12 +66,27 @@
       {
         "name": "Font / Lt Mono",
         "cssVar": "--font-lt-mono",
-        "family": "var(--font-lt-xanh)",
-        "fallback": "ui-monospace, monospace"
+        "family": "Xanh Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "Xanh Mono"
+      },
+      {
+        "name": "Font / Imbue",
+        "cssVar": "--font-lt-imbue",
+        "family": "Imbue",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Imbue"
+      },
+      {
+        "name": "Font / Onest",
+        "cssVar": "--font-lt-onest",
+        "family": "Onest",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Onest"
       },
       {
         "name": "Font / Xanh Mono",
-        "cssVar": "--font-xanh-mono",
+        "cssVar": "--font-lt-xanh",
         "family": "Xanh Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Xanh Mono"

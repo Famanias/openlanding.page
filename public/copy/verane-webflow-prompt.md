@@ -37,8 +37,10 @@ Create or select a Variable Collection named **`Maison Vérane Tokens`**, then c
 |---|---|---|---|
 | `Font / Display` | `--font-display` | `Bodoni Moda` | Google Font: `Bodoni Moda` |
 | `Font / Body` | `--font-body` | `Hanken Grotesk` | Google Font: `Hanken Grotesk` |
-| `Font / Mono` | `--font-mono` | `var(--font-spline-mono)` | Fallback: `ui-monospace, Menlo, monospace` |
-| `Font / Spline Sans Mono` | `--font-spline-sans-mono` | `Spline Sans Mono` | Google Font: `Spline Sans Mono` |
+| `Font / Mono` | `--font-mono` | `Spline Sans Mono` | Google Font: `Spline Sans Mono` |
+| `Font / Bodoni Moda` | `--font-bodoni-moda` | `Bodoni Moda` | Google Font: `Bodoni Moda` |
+| `Font / Hanken Grotesk` | `--font-hanken-grotesk` | `Hanken Grotesk` | Google Font: `Hanken Grotesk` |
+| `Font / Spline Sans Mono` | `--font-spline-mono` | `Spline Sans Mono` | Google Font: `Spline Sans Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -46,14 +46,16 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-dela-gothic)",
-        "fallback": "Arial Black, sans-serif"
+        "family": "Dela Gothic One",
+        "fallback": "Arial Black, sans-serif",
+        "googleFont": "Dela Gothic One"
       },
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-zen-kaku)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Zen Kaku Gothic New",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Zen Kaku Gothic New"
       },
       {
         "name": "Font / Mono",
@@ -63,15 +65,22 @@
         "googleFont": "DM Mono"
       },
       {
+        "name": "Font / DM Mono",
+        "cssVar": "--font-dm-mono",
+        "family": "DM Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "DM Mono"
+      },
+      {
         "name": "Font / Dela Gothic One",
-        "cssVar": "--font-dela-gothic-one",
+        "cssVar": "--font-dela-gothic",
         "family": "Dela Gothic One",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Dela Gothic One"
       },
       {
         "name": "Font / Zen Kaku Gothic New",
-        "cssVar": "--font-zen-kaku-gothic-new",
+        "cssVar": "--font-zen-kaku",
         "family": "Zen Kaku Gothic New",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Zen Kaku Gothic New"

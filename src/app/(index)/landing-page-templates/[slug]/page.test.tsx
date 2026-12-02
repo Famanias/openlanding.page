@@ -79,9 +79,15 @@ describe("template detail page", () => {
     expect(html).toContain("View live template");
     expect(html).toContain("Copy prompt");
     expect(html).toContain("Copy Webflow prompt");
+    expect(html).toContain("Copy WordPress prompt");
+    expect(html).toContain("Copy Elementor prompt");
     expect(html).toContain('href="/copy/calder-prompt.md"');
     expect(html).toContain('href="/copy/calder-webflow-prompt.md"');
     expect(html).toContain('href="/downloads/calder.html"');
+    expect(html).toContain('href="/api/wordpress/calder/theme"');
+    expect(html).toContain('download="openlanding-calder-wp-theme.zip"');
+    expect(html).toContain('href="/api/wordpress/calder/elementor?download=1"');
+    expect(html).toContain('download="calder-elementor.json"');
     expect(html).toContain("How to use this template with an AI coding agent");
     expect(html).toContain('id="step-4"');
     expect(html).toContain("Is CALDER &amp; ROWE free?");

@@ -37,6 +37,9 @@ Create or select a Variable Collection named **`HIYAS Tokens`**, then create the
 | `Font / Hy Display` | `--font-hy-display` | `Oswald` | Google Font: `Oswald` |
 | `Font / Hy Body` | `--font-hy-body` | `Outfit` | Google Font: `Outfit` |
 | `Font / Hy Mono` | `--font-hy-mono` | `Roboto Mono` | Google Font: `Roboto Mono` |
+| `Font / Oswald` | `--font-oswald` | `Oswald` | Google Font: `Oswald` |
+| `Font / Outfit` | `--font-outfit` | `Outfit` | Google Font: `Outfit` |
+| `Font / Roboto Mono` | `--font-roboto-mono` | `Roboto Mono` | Google Font: `Roboto Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

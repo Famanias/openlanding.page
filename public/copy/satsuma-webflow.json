@@ -76,8 +76,9 @@
       {
         "name": "Font / Sa Display",
         "cssVar": "--font-sa-display",
-        "family": "var(--font-bricolage)",
-        "fallback": "ui-sans-serif, system-ui, sans-serif"
+        "family": "Bricolage Grotesque",
+        "fallback": "ui-sans-serif, system-ui, sans-serif",
+        "googleFont": "Bricolage Grotesque"
       },
       {
         "name": "Font / Sa Body",
@@ -88,10 +89,17 @@
       },
       {
         "name": "Font / Bricolage Grotesque",
-        "cssVar": "--font-bricolage-grotesque",
+        "cssVar": "--font-bricolage",
         "family": "Bricolage Grotesque",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Bricolage Grotesque"
+      },
+      {
+        "name": "Font / Inter",
+        "cssVar": "--font-inter-body",
+        "family": "Inter",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Inter"
       }
     ],
     "sizes": [

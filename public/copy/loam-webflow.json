@@ -286,40 +286,22 @@
       {
         "name": "Font / Serif",
         "cssVar": "--font-serif",
-        "family": "var(--font-serif",
-        "fallback": "EB Garamond, Georgia, serif)"
+        "family": "EB Garamond",
+        "fallback": "EB Garamond, Georgia, serif)",
+        "googleFont": "EB Garamond"
       },
       {
         "name": "Font / Sans",
         "cssVar": "--font-sans",
-        "family": "var(--font-sans",
-        "fallback": "Host Grotesk, -apple-system, BlinkMacSystemFont, sans-serif)"
+        "family": "Host Grotesk",
+        "fallback": "Host Grotesk, -apple-system, BlinkMacSystemFont, sans-serif)",
+        "googleFont": "Host Grotesk"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-mono",
-        "fallback": "Sono, ui-monospace, SFMono-Regular, monospace)"
-      },
-      {
-        "name": "Font / EB Garamond",
-        "cssVar": "--font-eb-garamond",
-        "family": "EB Garamond",
-        "fallback": "system-ui, sans-serif",
-        "googleFont": "EB Garamond"
-      },
-      {
-        "name": "Font / Host Grotesk",
-        "cssVar": "--font-host-grotesk",
-        "family": "Host Grotesk",
-        "fallback": "system-ui, sans-serif",
-        "googleFont": "Host Grotesk"
-      },
-      {
-        "name": "Font / Sono",
-        "cssVar": "--font-sono",
         "family": "Sono",
-        "fallback": "system-ui, sans-serif",
+        "fallback": "Sono, ui-monospace, SFMono-Regular, monospace)",
         "googleFont": "Sono"
       }
     ],

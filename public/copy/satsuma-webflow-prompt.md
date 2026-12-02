@@ -38,9 +38,10 @@ Create or select a Variable Collection named **`Satsuma Tokens`**, then create t
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Sa Display` | `--font-sa-display` | `var(--font-bricolage)` | Fallback: `ui-sans-serif, system-ui, sans-serif` |
+| `Font / Sa Display` | `--font-sa-display` | `Bricolage Grotesque` | Google Font: `Bricolage Grotesque` |
 | `Font / Sa Body` | `--font-sa-body` | `Inter` | Google Font: `Inter` |
-| `Font / Bricolage Grotesque` | `--font-bricolage-grotesque` | `Bricolage Grotesque` | Google Font: `Bricolage Grotesque` |
+| `Font / Bricolage Grotesque` | `--font-bricolage` | `Bricolage Grotesque` | Google Font: `Bricolage Grotesque` |
+| `Font / Inter` | `--font-inter-body` | `Inter` | Google Font: `Inter` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

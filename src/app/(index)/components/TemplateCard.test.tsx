@@ -125,6 +125,12 @@ describe("TemplateCard", () => {
     expect(openDialogHtml).toContain("Copy Snoot prompt");
     expect(openDialogHtml).toContain("Copy code prompt");
     expect(openDialogHtml).toContain("Copy Webflow prompt");
+    expect(openDialogHtml).toContain("Copy WordPress prompt");
+    expect(openDialogHtml).toContain("Copy Elementor prompt");
+    expect(openDialogHtml).toContain('href="/api/wordpress/snoot/theme"');
+    expect(openDialogHtml).toContain('href="/api/wordpress/snoot/elementor?download=1"');
+    expect(openDialogHtml).toContain("WordPress Theme (.zip)");
+    expect(openDialogHtml).toContain("Elementor (.json)");
     expect(openDialogHtml).toContain("https://www.openlanding.page/api/mcp");
     expect(openDialogHtml).toContain("https://mcp.webflow.com/mcp");
     expect(openDialogHtml).toContain("Copy MCP config");

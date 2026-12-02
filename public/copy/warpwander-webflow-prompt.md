@@ -52,13 +52,15 @@ Create or select a Variable Collection named **`WARP & WANDER Tokens`**, then cr
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Ww Display` | `--font-ww-display` | `var(--font-pixelify` | Fallback: `Pixelify Sans, monospace)` |
+| `Font / Ww Display` | `--font-ww-display` | `Pixelify Sans` | Google Font: `Pixelify Sans` |
 | `Font / Ww Body` | `--font-ww-body` | `DM Sans` | Google Font: `DM Sans` |
 | `Font / Ww Hud` | `--font-ww-hud` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
-| `Font / Display` | `--font-display` | `var(--font-pixelify` | Fallback: `Pixelify Sans, monospace)` |
-| `Font / Body` | `--font-body` | `var(--font-dm-sans` | Fallback: `DM Sans, -apple-system, BlinkMacSystemFont, sans-serif)` |
-| `Font / Hud` | `--font-hud` | `var(--font-jetbrains-mono` | Fallback: `JetBrains Mono, monospace)` |
-| `Font / Pixelify Sans` | `--font-pixelify-sans` | `Pixelify Sans` | Google Font: `Pixelify Sans` |
+| `Font / Display` | `--font-display` | `Pixelify Sans` | Google Font: `Pixelify Sans` |
+| `Font / Body` | `--font-body` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / Hud` | `--font-hud` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Pixelify Sans` | `--font-pixelify` | `Pixelify Sans` | Google Font: `Pixelify Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -72,12 +72,12 @@ Create or select a Variable Collection named **`NOMI Tokens`**, then create thes
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-nomi-display)` | Fallback: `Schibsted Grotesk, ui-sans-serif, sans-serif` |
-| `Font / Body` | `--font-body` | `var(--font-nomi-body)` | Fallback: `Instrument Sans, ui-sans-serif, sans-serif` |
-| `Font / Outlier` | `--font-outlier` | `var(--font-nomi-mono)` | Fallback: `DM Mono, ui-monospace, monospace` |
-| `Font / DM Mono` | `--font-dm-mono` | `DM Mono` | Google Font: `DM Mono` |
-| `Font / Instrument Sans` | `--font-instrument-sans` | `Instrument Sans` | Google Font: `Instrument Sans` |
-| `Font / Schibsted Grotesk` | `--font-schibsted-grotesk` | `Schibsted Grotesk` | Google Font: `Schibsted Grotesk` |
+| `Font / Display` | `--font-display` | `Schibsted Grotesk` | Google Font: `Schibsted Grotesk` |
+| `Font / Body` | `--font-body` | `Instrument Sans` | Google Font: `Instrument Sans` |
+| `Font / Outlier` | `--font-outlier` | `DM Mono` | Google Font: `DM Mono` |
+| `Font / DM Mono` | `--font-nomi-mono` | `DM Mono` | Google Font: `DM Mono` |
+| `Font / Instrument Sans` | `--font-nomi-body` | `Instrument Sans` | Google Font: `Instrument Sans` |
+| `Font / Schibsted Grotesk` | `--font-nomi-display` | `Schibsted Grotesk` | Google Font: `Schibsted Grotesk` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -137,4 +137,4 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
 - **NOMI Scoped Styles (Part 1/2)** (`nomi-styles-1`, placement: `head`, 44901 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **NOMI Scoped Styles (Part 2/2)** (`nomi-styles-2`, placement: `head`, 11197 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **NOMI Scoped Styles (Part 2/2)** (`nomi-styles-2`, placement: `head`, 10833 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.

@@ -38,6 +38,9 @@ Create or select a Variable Collection named **`ELSEWHERE Tokens`**, then create
 | `Font / Sign` | `--font-sign` | `National Park` | Google Font: `National Park` |
 | `Font / Book` | `--font-book` | `Spectral` | Google Font: `Spectral` |
 | `Font / Post` | `--font-post` | `Reddit Mono` | Google Font: `Reddit Mono` |
+| `Font / National Park` | `--font-national-park` | `National Park` | Google Font: `National Park` |
+| `Font / Reddit Mono` | `--font-reddit-mono` | `Reddit Mono` | Google Font: `Reddit Mono` |
+| `Font / Spectral` | `--font-spectral` | `Spectral` | Google Font: `Spectral` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

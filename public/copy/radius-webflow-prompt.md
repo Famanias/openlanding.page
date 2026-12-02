@@ -38,9 +38,9 @@ Create or select a Variable Collection named **`RADIUS Tokens`**, then create th
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Exo 2` | `--font-exo-2` | `Exo 2` | Google Font: `Exo 2` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
-| `Font / Space Grotesk` | `--font-space-grotesk` | `Space Grotesk` | Google Font: `Space Grotesk` |
+| `Font / Exo 2` | `--font-rd-exo` | `Exo 2` | Google Font: `Exo 2` |
+| `Font / IBM Plex Mono` | `--font-rd-plex` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Space Grotesk` | `--font-rd-space` | `Space Grotesk` | Google Font: `Space Grotesk` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

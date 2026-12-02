@@ -55,6 +55,9 @@ Create or select a Variable Collection named **`SEREIN Bureau Tokens`**, then cr
 | `Font / Display` | `--font-display` | `Lora` | Google Font: `Lora` |
 | `Font / Body` | `--font-body` | `Public Sans` | Google Font: `Public Sans` |
 | `Font / Outlier` | `--font-outlier` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Lora` | `--font-lora` | `Lora` | Google Font: `Lora` |
+| `Font / Public Sans` | `--font-public-sans` | `Public Sans` | Google Font: `Public Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -37,6 +37,9 @@ Create or select a Variable Collection named **`NIGHTLINE Tokens`**, then create
 | `Font / Nl Display` | `--font-nl-display` | `Instrument Serif` | Google Font: `Instrument Serif` |
 | `Font / Nl Body` | `--font-nl-body` | `DM Sans` | Google Font: `DM Sans` |
 | `Font / Nl Mono` | `--font-nl-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Instrument Serif` | `--font-instrument-serif` | `Instrument Serif` | Google Font: `Instrument Serif` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

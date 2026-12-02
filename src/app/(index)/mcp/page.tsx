@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowSquareOut } from "@phosphor-icons/react/dist/ssr";
+import { ArrowDown, ArrowSquareOut, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 import { catalogIndexPath } from "../../../lib/catalog-routes";
 import { hubBreadcrumbJsonLd, type HubBreadcrumbItem } from "../../../lib/hub-json-ld";
 import { serializeJsonLd } from "../../../lib/json-ld";
@@ -17,8 +17,45 @@ const H1 = "OpenLanding MCP server";
 const TITLE = `OpenLanding MCP Server — Connect ${SITE_NAME} to Claude, Cursor & Codex`;
 
 function buildDescription(count: number): string {
-  return `Connect Claude, Claude Code, Cursor, Codex, or Antigravity to ${count} free MIT landing page templates over Streamable HTTP MCP (/api/mcp). No API key or sign-in required.`;
+  return `Connect Claude, Claude Code, Cursor, Codex, or Antigravity to ${count} free MIT landing page templates for Next.js, Webflow, WordPress Block Themes, and Elementor over Streamable HTTP MCP (/api/mcp). No API key required.`;
 }
+
+function toolPlatformBadge(toolName: string): string {
+  if (toolName.includes("webflow")) return "Webflow";
+  if (toolName.includes("elementor")) return "Elementor";
+  if (toolName.includes("wordpress")) return "WordPress";
+  if (toolName === "get_template_prompt") return "Next.js / HTML";
+  return "Catalog";
+}
+
+const DIRECT_ENDPOINTS = [
+  {
+    route: "GET /api/wordpress/<slug>/theme",
+    badge: "WordPress 6.6+ · .zip",
+    description:
+      "On-demand upload-ready WordPress Block Theme .zip (style.css, theme.json v3, hooked functions.php, Gutenberg patterns, normalized CSS/JS, bundled Elementor JSON, and screenshot.webp).",
+    sampleLabel: "Download calder .zip",
+    sampleHref: "/api/wordpress/calder/theme",
+    download: "openlanding-calder-wp-theme.zip",
+  },
+  {
+    route: "GET /api/wordpress/<slug>/elementor",
+    badge: "Elementor v0.4 · .json",
+    description:
+      "Deterministic Elementor v0.4 Flexbox Container page template built exclusively from free core widgets. Append ?download=1 for an attachment header.",
+    sampleLabel: "Download calder .json",
+    sampleHref: "/api/wordpress/calder/elementor?download=1",
+    download: "calder-elementor.json",
+  },
+  {
+    route: "GET /api/wordpress/<slug>/prompt",
+    badge: "Markdown playbook",
+    description:
+      "Complete import playbook for local AI agents or the official WordPress MCP Adapter. Defaults to ?format=block-theme; pass ?format=elementor for Elementor.",
+    sampleLabel: "Inspect calder playbook",
+    sampleHref: "/api/wordpress/calder/prompt",
+  },
+] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const description = buildDescription(PUBLIC_TEMPLATES.length);
@@ -69,13 +106,14 @@ export default async function McpPage() {
         <p className="catalog-intro">
           Connect Claude, Claude Code, Cursor, Codex, or Antigravity directly to all {templateCount}{" "}
           free, MIT-licensed OpenLandingPage templates over stateless Streamable HTTP JSON-RPC 2.0.
-          Discover templates, read structured Webflow design tokens, and pull section specs on demand
-          with zero API keys and zero paywalls.
+          Pull Next.js code prompts, structured Webflow tokens, WordPress Block Themes, and Elementor
+          templates on demand with zero API keys and zero paywalls.
         </p>
         <ul className="catalog-stats" aria-label="MCP server facts">
           <li>Endpoint: /api/mcp</li>
           <li>Protocol {MCP_PROTOCOL_VERSION}</li>
           <li>{MCP_TOOLS.length} tools</li>
+          <li>Next.js · Webflow · WordPress · Elementor</li>
           <li>No API key or login</li>
         </ul>
         <div className="tool-hero-actions">
@@ -113,7 +151,7 @@ export default async function McpPage() {
               <article key={tool.name} className="tool-card">
                 <div className="tool-card-head">
                   <h3 className="tool-card-mono">{tool.name}</h3>
-                  <span className="tool-card-badge">read-only</span>
+                  <span className="tool-card-badge">{toolPlatformBadge(tool.name)} · read-only</span>
                 </div>
                 <p>{tool.description}</p>
                 <ul className="tool-param-list" aria-label={`${tool.name} parameters`}>
@@ -127,6 +165,40 @@ export default async function McpPage() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="catalog-section" aria-labelledby="mcp-wordpress-http-heading">
+        <div className="catalog-section-head">
+          <h2 id="mcp-wordpress-http-heading">Direct WordPress &amp; Elementor exports</h2>
+          <p className="catalog-section-note">On-demand HTTP routes · no MCP client required</p>
+        </div>
+        <div className="tool-grid">
+          {DIRECT_ENDPOINTS.map((endpoint) => (
+            <article key={endpoint.route} className="tool-card">
+              <div className="tool-card-head">
+                <h3 className="tool-card-mono">{endpoint.route}</h3>
+                <span className="tool-card-badge">{endpoint.badge}</span>
+              </div>
+              <p>{endpoint.description}</p>
+              <div className="tool-cross-links" style={{ marginTop: "var(--space-xs)" }}>
+                <a
+                  href={endpoint.sampleHref}
+                  download={"download" in endpoint ? endpoint.download : undefined}
+                  target={"download" in endpoint ? undefined : "_blank"}
+                  rel={"download" in endpoint ? undefined : "noopener noreferrer"}
+                  className="category-link-pill"
+                >
+                  {"download" in endpoint ? (
+                    <DownloadSimple size={14} aria-hidden="true" />
+                  ) : (
+                    <ArrowSquareOut size={14} aria-hidden="true" />
+                  )}
+                  <span>{endpoint.sampleLabel}</span>
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

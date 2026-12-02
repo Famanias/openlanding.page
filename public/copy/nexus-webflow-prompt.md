@@ -51,7 +51,7 @@ Create or select a Variable Collection named **`nexus Tokens`**, then create the
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Newsreader` | `--font-newsreader` | `Newsreader` | Google Font: `Newsreader` |
+| `Font / Newsreader` | `--font-nexus-serif` | `Newsreader` | Google Font: `Newsreader` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

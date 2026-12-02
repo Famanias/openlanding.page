@@ -32,6 +32,8 @@ Create or select a Variable Collection named **`DITHER//CITY Tokens`**, then cre
 |---|---|---|---|
 | `Font / Display` | `--font-display` | `Doto` | Google Font: `Doto` |
 | `Font / Mono` | `--font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Doto` | `--font-doto` | `Doto` | Google Font: `Doto` |
+| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

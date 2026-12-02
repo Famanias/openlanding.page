@@ -69,6 +69,27 @@
         "family": "Roboto Mono",
         "fallback": "ui-monospace, monospace",
         "googleFont": "Roboto Mono"
+      },
+      {
+        "name": "Font / Oswald",
+        "cssVar": "--font-oswald",
+        "family": "Oswald",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Oswald"
+      },
+      {
+        "name": "Font / Outfit",
+        "cssVar": "--font-outfit",
+        "family": "Outfit",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Outfit"
+      },
+      {
+        "name": "Font / Roboto Mono",
+        "cssVar": "--font-roboto-mono",
+        "family": "Roboto Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Roboto Mono"
       }
     ],
     "sizes": [
