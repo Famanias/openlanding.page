@@ -7,6 +7,7 @@ import { SubmissionDialog } from "./community/SubmissionDialog";
 import { GalleryTabs } from "./GalleryTabs";
 import { TemplateGallery } from "./TemplateGallery";
 import { updateGalleryFilters, useGalleryFilters, useGalleryView } from "./useGalleryFilters";
+import { useGalleryVotes } from "./useGalleryVotes";
 
 export const COMMUNITY_SUBMISSION_OPEN_EVENT = "community-submission-open";
 
@@ -19,6 +20,7 @@ export function requestOpenCommunitySubmission(): void {
 export function GalleryShell() {
   const filters = useGalleryFilters();
   const view = useGalleryView();
+  const votes = useGalleryVotes();
   const [keyboardInput, setKeyboardInput] = useState(false);
 
   useEffect(() => {
@@ -61,7 +63,7 @@ export function GalleryShell() {
             onOpenSubmit={requestOpenCommunitySubmission}
           />
         ) : (
-          <TemplateGallery filters={filters} keyboardInput={keyboardInput} />
+          <TemplateGallery filters={filters} keyboardInput={keyboardInput} votes={votes} />
         )}
       </div>
       <SubmissionDialog openEventName={COMMUNITY_SUBMISSION_OPEN_EVENT} />

@@ -30,6 +30,8 @@ return {tonumber(redis.call('HGET', KEYS[2], 'up') or '0'),
         tonumber(redis.call('HGET', KEYS[2], 'down') or '0'), current, accepted}
 `;
 
+const VOTER_INIT_FIELD = "_init";
+
 export class UpstashVoteStore implements VoteStore {
   private minute: Ratelimit;
   private daily: Ratelimit;
@@ -45,14 +47,29 @@ export class UpstashVoteStore implements VoteStore {
     return Object.fromEntries(slugs.map((slug, i) => [slug, { up: Number(values[i]?.up ?? 0), down: Number(values[i]?.down ?? 0) }]));
   }
   async mine(slugs: string[], voter: string): Promise<VotesBySlug> {
+    const key = `voter:${voter}`;
+    const cached = await this.redis.hgetall<Record<string, string>>(key);
+    if (cached?.[VOTER_INIT_FIELD] === "1") {
+      return Object.fromEntries(
+        slugs.flatMap((slug) => {
+          const dir = cached[slug];
+          return dir === "up" || dir === "down" ? [[slug, dir]] : [];
+        }),
+      );
+    }
     const pipeline = this.redis.pipeline();
     for (const slug of slugs) pipeline.hget(`votes:{${slug}}`, voter);
     const values = await pipeline.exec<(VoteDirection | null)[]>();
-    return Object.fromEntries(slugs.flatMap((slug, i) => values[i] === "up" || values[i] === "down" ? [[slug, values[i]]] : []));
+    const found = Object.fromEntries(
+      slugs.flatMap((slug, i) => (values[i] === "up" || values[i] === "down" ? [[slug, values[i]]] : [])),
+    );
+    await this.redis.hset(key, { [VOTER_INIT_FIELD]: "1", ...found });
+    return found;
   }
   async vote(slug: string, voter: string, dir: VoteDirection): Promise<VoteResult> {
     const [up, down, myVote, accepted] = await this.redis.eval<[string, VoteDirection], [number, number, VoteDirection, number]>(
       VOTE_SCRIPT, [`votes:{${slug}}`, `counts:{${slug}}`], [voter, dir]);
+    if (accepted === 1) await this.redis.hset(`voter:${voter}`, { [slug]: myVote });
     return { up, down, myVote, accepted: accepted === 1 };
   }
   async hasVoted(slug: string, voter: string) {
@@ -61,6 +78,7 @@ export class UpstashVoteStore implements VoteStore {
   async revoke(slug: string, voter: string, dir: VoteDirection): Promise<VoteResult> {
     const [up, down, current, accepted] = await this.redis.eval<[string, VoteDirection], [number, number, VoteDirection | "", number]>(
       REVOKE_SCRIPT, [`votes:{${slug}}`, `counts:{${slug}}`], [voter, dir]);
+    if (accepted === 1) await this.redis.hdel(`voter:${voter}`, slug);
     return { up, down, myVote: current || null, accepted: accepted === 1 };
   }
   async limit(key: string, kind: "minute" | "daily") {

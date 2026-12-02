@@ -13,15 +13,15 @@ import { filterTemplates, sortTemplates, type GalleryFilters } from "../data/fil
 import { FilterBar } from "./FilterBar";
 import { TemplateCard } from "./TemplateCard";
 import { updateGalleryFilters } from "./useGalleryFilters";
-import { useGalleryVotes } from "./useGalleryVotes";
+import type { useGalleryVotes } from "./useGalleryVotes";
 
 export interface TemplateGalleryProps {
   filters: GalleryFilters;
   keyboardInput: boolean;
+  votes: ReturnType<typeof useGalleryVotes>;
 }
 
-export function TemplateGallery({ filters, keyboardInput }: TemplateGalleryProps) {
-  const votes = useGalleryVotes();
+export function TemplateGallery({ filters, keyboardInput, votes }: TemplateGalleryProps) {
   const query = useDeferredValue(filters.query);
   const activeCategory = filters.category;
 

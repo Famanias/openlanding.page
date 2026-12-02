@@ -34,8 +34,10 @@ describe("one active vote per visitor", () => {
     const redis = new Redis({ url: "https://example.test", token: "test", enableAutoPipelining: false });
     const store = new UpstashVoteStore(redis);
     const evaluate = vi.spyOn(redis, "eval").mockResolvedValue([0, 0, "", 1]);
+    const hdel = vi.spyOn(redis, "hdel").mockResolvedValue(1);
     expect(await store.revoke("orrery", "hashed-visitor", "down")).toEqual({ up: 0, down: 0, myVote: null, accepted: true });
     expect(evaluate).toHaveBeenCalledExactlyOnceWith(REVOKE_SCRIPT, ["votes:{orrery}", "counts:{orrery}"], ["hashed-visitor", "down"]);
+    expect(hdel).toHaveBeenCalledExactlyOnceWith("voter:hashed-visitor", "orrery");
   });
   it("requires the visitor cookie and the same-origin checks for revocation", async () => {
     vi.stubEnv("VERCEL", "");
@@ -76,8 +78,34 @@ describe("one active vote per visitor", () => {
     const redis = new Redis({ url: "https://example.test", token: "test", enableAutoPipelining: false });
     const store = new UpstashVoteStore(redis);
     const evaluate = vi.spyOn(redis, "eval").mockResolvedValue([1, 0, "up", 0]);
+    const hset = vi.spyOn(redis, "hset").mockResolvedValue(1);
     expect(await store.vote("orrery", "hashed-visitor", "down")).toEqual({ up: 1, down: 0, myVote: "up", accepted: false });
     expect(evaluate).toHaveBeenCalledExactlyOnceWith(VOTE_SCRIPT, ["votes:{orrery}", "counts:{orrery}"], ["hashed-visitor", "down"]);
+    expect(hset).not.toHaveBeenCalled();
+
+    evaluate.mockResolvedValueOnce([1, 0, "up", 1]);
+    expect(await store.vote("orrery", "hashed-visitor", "up")).toEqual({ up: 1, down: 0, myVote: "up", accepted: true });
+    expect(hset).toHaveBeenCalledExactlyOnceWith("voter:hashed-visitor", { orrery: "up" });
+  });
+  it("reads voter history from a single Redis hash once initialized and backfills once for legacy voters", async () => {
+    const redis = new Redis({ url: "https://example.test", token: "test", enableAutoPipelining: false });
+    const store = new UpstashVoteStore(redis);
+    const pipelineSpy = vi.spyOn(redis, "pipeline");
+    const hgetall = vi.spyOn(redis, "hgetall").mockResolvedValueOnce({ _init: "1", orrery: "up", stale: "down", koji: "none" });
+    expect(await store.mine(slugs, "hashed-visitor")).toEqual({ orrery: "up" });
+    expect(hgetall).toHaveBeenCalledExactlyOnceWith("voter:hashed-visitor");
+    expect(pipelineSpy).not.toHaveBeenCalled();
+
+    hgetall.mockResolvedValueOnce(null);
+    const hgetCalls: Array<[string, string]> = [];
+    pipelineSpy.mockReturnValueOnce({
+      hget: (k: string, f: string) => { hgetCalls.push([k, f]); },
+      exec: async () => ["down", null],
+    } as never);
+    const hset = vi.spyOn(redis, "hset").mockResolvedValue(1);
+    expect(await store.mine(slugs, "legacy-visitor")).toEqual({ orrery: "down" });
+    expect(hgetCalls).toEqual([["votes:{orrery}", "legacy-visitor"], ["votes:{koji}", "legacy-visitor"]]);
+    expect(hset).toHaveBeenCalledExactlyOnceWith("voter:legacy-visitor", { _init: "1", orrery: "down" });
   });
   it("sets a secure opaque cookie, restores it and refuses to switch", async () => {
     vi.stubEnv("VERCEL", "");
