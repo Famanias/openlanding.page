@@ -1,0 +1,160 @@
+{
+  "slug": "solway",
+  "title": "solway",
+  "industry": "Digital Experience & Technology",
+  "description": "A curated collection of off-grid architectural sanctuaries and seasonal creative residencies across the Scottish Highlands, Faroe Islands, Outer Hebrides, and Western Norway.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/solway",
+  "downloadUrl": "https://www.openlanding.page/downloads/solway.html",
+  "manifestUrl": "https://www.openlanding.page/copy/solway-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/solway-webflow-prompt.md",
+  "variables": {
+    "collectionName": "solway Tokens",
+    "colors": [
+      {
+        "name": "Color / Palette 1",
+        "cssVar": "--color-palette-1",
+        "value": "#0A0B0A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 2",
+        "cssVar": "--color-palette-2",
+        "value": "#F4F2EC",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 3",
+        "cssVar": "--color-palette-3",
+        "value": "#5C6350",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Serif",
+        "cssVar": "--font-serif",
+        "family": "var(--font-cormorant)",
+        "fallback": "Georgia, Times New Roman, serif"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "Manrope",
+        "fallback": "system-ui, -apple-system, sans-serif",
+        "googleFont": "Manrope"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "ui-monospace, SFMono-Regular, monospace",
+        "googleFont": "IBM Plex Mono"
+      },
+      {
+        "name": "Font / Cormorant Garamond",
+        "cssVar": "--font-cormorant-garamond",
+        "family": "Cormorant Garamond",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Cormorant Garamond"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "solway.webp",
+      "publicPath": "https://www.openlanding.page/gallery/solway.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "hero-highland-twilight.jpg",
+      "publicPath": "https://www.openlanding.page/templates/solway/hero-highland-twilight.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "horizon-prefooter-dusk.jpg",
+      "publicPath": "https://www.openlanding.page/templates/solway/horizon-prefooter-dusk.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/solway/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sanctuary-aurland-ridge.jpg",
+      "publicPath": "https://www.openlanding.page/templates/solway/sanctuary-aurland-ridge.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sanctuary-harris-machair.jpg",
+      "publicPath": "https://www.openlanding.page/templates/solway/sanctuary-harris-machair.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sanctuary-kalsoy-cliff.jpg",
+      "publicPath": "https://www.openlanding.page/templates/solway/sanctuary-kalsoy-cliff.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sanctuary-torridon-bothy.jpg",
+      "publicPath": "https://www.openlanding.page/templates/solway/sanctuary-torridon-bothy.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "solway-emblem.svg",
+      "publicPath": "https://www.openlanding.page/templates/solway/solway-emblem.svg",
+      "contentType": "image/svg+xml",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "image_a1cbad15.png",
+      "publicPath": "https://www.openlanding.page/templates/solway/aistudio/image_a1cbad15.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Main Landing Page",
+      "summary": "A curated collection of off-grid architectural sanctuaries and seasonal creative residencies across the Scottish Highlands, Faroe Islands, Outer Hebrides, and Western Norway.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "solway-styles-1",
+      "location": "head",
+      "title": "solway Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 471,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme inline {\r\n  --font-serif: var(--font-cormorant), Georgia, \"Times New Roman\", serif;\r\n  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    background-color: #0A0B0A;\r\n    color: #F4F2EC;\r\n    scroll-behavior: smooth;\r\n  }\r\n\r\n  @media (prefers-reduced-motion: reduce) {\r\n    html {\r\n      scroll-behavior: auto;\r\n    }\r\n  }\r\n}"
+    },
+    {
+      "id": "solway-runtime-1",
+      "location": "footer",
+      "title": "solway Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 270,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// solway — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}

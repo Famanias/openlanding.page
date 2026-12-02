@@ -1,0 +1,137 @@
+{
+  "slug": "corbel",
+  "title": "corbel",
+  "industry": "Digital Experience & Technology",
+  "description": "Sovereign AI compute and direct-to-chip liquid-cooled infrastructure for finance, healthcare, and national research labs.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/corbel",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/corbel-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/corbel-webflow-prompt.md",
+  "variables": {
+    "collectionName": "corbel Tokens",
+    "colors": [
+      {
+        "name": "Color / Palette 1",
+        "cssVar": "--color-palette-1",
+        "value": "#FFFFFF",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 2",
+        "cssVar": "--color-palette-2",
+        "value": "#111315",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "Manrope",
+        "fallback": "ui-sans-serif, system-ui, sans-serif",
+        "googleFont": "Manrope"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "ui-monospace, SFMono-Regular, monospace",
+        "googleFont": "IBM Plex Mono"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "corbel.webp",
+      "publicPath": "https://www.openlanding.page/gallery/corbel.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "campus-fjord-rjukan.jpg",
+      "publicPath": "https://www.openlanding.page/templates/corbel/campus-fjord-rjukan.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "campus-helvetia-zug.jpg",
+      "publicPath": "https://www.openlanding.page/templates/corbel/campus-helvetia-zug.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "campus-kansai-kyoto.jpg",
+      "publicPath": "https://www.openlanding.page/templates/corbel/campus-kansai-kyoto.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-nordic-vault.jpg",
+      "publicPath": "https://www.openlanding.page/templates/corbel/hero-nordic-vault.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "optical-server-hall.jpg",
+      "publicPath": "https://www.openlanding.page/templates/corbel/optical-server-hall.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/corbel/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "thermal-cdu-manifold.jpg",
+      "publicPath": "https://www.openlanding.page/templates/corbel/thermal-cdu-manifold.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "image_d30fdbaa.png",
+      "publicPath": "https://www.openlanding.page/templates/corbel/aistudio/image_d30fdbaa.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Main Landing Page",
+      "summary": "Sovereign AI compute and direct-to-chip liquid-cooled infrastructure for finance, healthcare, and national research labs.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".01ms"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "corbel-styles-1",
+      "location": "head",
+      "title": "corbel Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 464,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "/* corbel theme */\r\n\r\n@theme inline {\r\n  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  html {\r\n    scroll-behavior: auto;\r\n  }\r\n  *,\r\n  *::before,\r\n  *::after {\r\n    animation-duration: 0.01ms !important;\r\n    animation-iteration-count: 1 !important;\r\n    transition-duration: 0.01ms !important;\r\n  }\r\n}"
+    },
+    {
+      "id": "corbel-runtime-1",
+      "location": "footer",
+      "title": "corbel Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 270,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// corbel — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}

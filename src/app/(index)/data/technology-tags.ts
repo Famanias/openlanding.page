@@ -1,7 +1,7 @@
 // Verified against template runtime sources; keep these tags in sync when templates change.
 // Tags describe implemented features, independently of the primary gallery category.
 export const TECHNOLOGY_TAGS = {
-  "interactive-backgrounds": ["surface08", "vector", "lumen"],
+  "interactive-backgrounds": ["surface08", "vector", "lumen", "sonde"],
   "threejs": [
     "snoot",
     "amaoto",
@@ -81,6 +81,7 @@ export const TECHNOLOGY_TAGS = {
     "lumen",
     "parallel",
     "mercer",
-    "surface08"
+    "surface08",
+    "sonde"
   ]
 } as const;

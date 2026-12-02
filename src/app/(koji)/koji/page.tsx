@@ -23,6 +23,21 @@ export default function KojiPage() {
       </header>
       <main id="top">
         <Hero
+          background={
+            <Picture
+              assetKey="hero-bg"
+              alt="The fourteenth-floor board-marked concrete counter at dusk, a steaming stoneware bowl catching raking light beneath a round Metabolist porthole window"
+              className="kj-hero__bg-pic"
+              sizes="100vw"
+              priority
+            />
+          }
+        />
+        <Kitchen />
+        <Omakase flight={<FoodFlight />} />
+        <Building />
+        <Chef />
+        <Reservation
           dish={
             <HeroDish
               poster={
@@ -31,17 +46,11 @@ export default function KojiPage() {
                   alt="A single piece of miso-glazed nigiri on dark speckled stoneware"
                   className="kj-dish-poster"
                   sizes="(min-width: 900px) 40vw, 90vw"
-                  priority
                 />
               }
             />
           }
         />
-        <Kitchen />
-        <Omakase flight={<FoodFlight />} />
-        <Building />
-        <Chef />
-        <Reservation />
       </main>
       <Footer />
     </>

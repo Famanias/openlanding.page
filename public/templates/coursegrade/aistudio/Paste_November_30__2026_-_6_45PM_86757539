@@ -1,0 +1,199 @@
+# Course & Grade — Google AI Studio Master Prompt
+
+> **Category:** Blue-Collar Trade & Design-Build Flagship (Webflow-Style Local Hardscape, Dry-Stone Masonry & Storm-Grading Contractor + Credited Stone Sample Box)  
+> **Design North Star:** Transit laser precision over dry-laid Appalachian bluestone and washed #57 granite — warm quarry limestone paper and wet mountain basalt separated by `1px` elevation datum hairlines, anchored by an interactive subgrade permeability and slope-grade mechanic.  
+> **Skills Combined:** `create-landing-template` (central subgrade-to-terrace metaphor + scroll-linked grade telemetry + non-repeating brand/palette/typography/motion system) × `oil-ui` (full-width stacked hero masthead over full-bleed stonework photography with pinned viewport dock, space-first grouping, localized watershed zip-code trust signals, and non-round field metrics).  
+> **Imagery Rule:** Zero SVG illustrations — 100% real high-resolution photography / AI-generated photorealistic imagery with exact prompts & stock search cues included below (inline SVG restricted strictly to the `28px` geometric `<Logo />` mark, `16px–18px` UI icons, and `1px` hairline dividers).  
+> **Target Environment:** Google AI Studio (React + TypeScript + Tailwind CSS, zero backend required).
+
+---
+
+## Copy-Paste Master Prompt for Google AI Studio
+
+```markdown
+You are an elite web art director, motion designer, and senior frontend engineer. Build a complete, production-grade, single-page React + TypeScript + Tailwind CSS landing page for a fictional architectural hardscaping, dry-stone masonry, and storm-drainage grading contractor called **Course & Grade** (`COURSE & GRADE` — Asheville, NC · Charlottesville, VA · Licenses `NC LGC #84192 · VA Class A #2705-194032`).
+
+Do NOT produce a generic SaaS template, do NOT stop at the hero section, and do NOT use plain fade-in/fade-out animations. Build the entire page from fixed reactive header down to a rich, fully coded multi-layer footer (NO image footer—everything in the footer must be live HTML/CSS/SVG).
+
+**CRITICAL IMAGERY RULE:** Do NOT draw SVG illustrations of boulders, terraces, excavators, houses, trees, or drainage pipes. Use ONLY real high-resolution photography (`<img>` with `object-cover`, `aspect-*`, and graceful photographic/gradient `onError` fallbacks) and the interactive HTML5 `<canvas>` subgrade runoff simulator where specified. Reserve inline `<svg>` strictly for the crisp `28×28` geometric `<Logo />` mark, small `16px–18px` UI icons (`→`, `↗`, `×`, `+`, transit crosshairs, check), and `1px` hairline dividers.
+
+---
+
+### 1. CENTRAL BRAND CONCEPT & SIGNATURE MECHANIC
+- **Brand:** **Course & Grade** (`COURSE & GRADE`) — Design-Build Dry-Stone Retaining Walls, Thermal Bluestone Terraces, and Permeable Subgrade Storm Grading (*Asheville, NC · Charlottesville, VA*).
+- **Central Metaphor:** *"Every enduring terrace is won two feet below the grass—laser-planed to a 2.4% foundation-away pitch, compacted over washed #57 open-graded stone, and locked under hand-fitted dry-laid courses that drain 100-year cloudbursts without pooling—so scrolling planes from raw slope pitch through subsurface permeability to settled stone."*
+- **Signature Mechanic (Interactive + Scroll-Linked):**
+  1. A persistent **Topographic Grade & Runoff Telemetry Pill** pinned in the header (`ELEV +4.2 FT · 2.4% GRADE` → `#57 OPEN BASE · 14.8 IN/HR` → `0.0 IN STANDING WATER`) updates smoothly via a single `requestAnimationFrame` scroll listener writing CSS custom properties (`--scroll-p`, `--scroll-vel`) on `:root` (zero `setState` per scroll pixel) plus throttled numeric phase readout.
+  2. A global **`[X] Grade Laser`** toggle in the header (also bound to key `X`, ignored when typing in inputs/textareas) projects crisp rotary transit-laser datum lines, `2.4% SLOPE →` directional vector ticks, and subsurface #57 gravel depth readouts across the hero, service cards, and project photography.
+  3. In Section 2, an interactive **Subgrade Permeability & HTML5 `<canvas>` Storm-Runoff Lab** lets visitors switch base assemblies (`Compacted Clay & Sod`, `Bluestone on #57 Open-Graded Base`, `Permeable Pavers + French Drain`), scrub Rainfall Intensity (`0.5 in/hr` → `4.5 in/hr Cloudburst`), and adjust Grade Pitch (`0.5% Flat` → `3.5% Crowned`), watching live animated rainfall droplets percolate through stone voids, water-table rise, foundation hydrostatic pressure (`PSI`), and surface runoff (`gal/min`) calculate live on `<canvas>`.
+
+---
+
+### 2. VISUAL DIRECTION & DESIGN TOKENS (`oil-ui` + `create-landing-template`)
+- **Visual North Star:** Architectural monograph meets rotary transit laser. High-contrast mineral daylight limestone (`#F5F3EE`) and washed granite (`#E6E4DC`) alternating against wet Appalachian basalt (`#131714`)—grouped through generous negative space and `1px` datum rules rather than nested borders-inside-borders.
+- **Color Palette (strictly limited to these roles):**
+  - `--bg-limestone`: `#F5F3EE` (crushed quarry limestone — primary light band)
+  - `--bg-gravel`: `#E6E4DC` (#57 washed granite aggregate — secondary light band)
+  - `--bg-basalt`: `#131714` (wet Appalachian basalt & pine shadow — primary dark band)
+  - `--bg-loam`: `#1E2420` (elevated dark moss-slate card surface)
+  - `--ink-basalt`: `#131714` (primary ink on light surfaces)
+  - `--ink-limestone`: `#F5F3EE` (primary ink on dark surfaces)
+  - `--muted-lichen`: `#626961` (secondary captions, elevation benchmarks & ASTM specs)
+  - `--accent-terracotta`: `#B8532A` (Piedmont red-clay brick & transit laser orange — primary CTA & active slope vector)
+  - `--accent-moss`: `#2B6E4F` (highland moss emerald — verified percolation & zero-ponding confirmation)
+  - `--accent-frost`: `#3B6E8C` (stormwater slate blue — used in the interactive `<canvas>` rainfall/water-table simulator)
+  - `--rule-hairline`: `rgba(19, 23, 20, 0.14)` on light / `rgba(245, 243, 238, 0.14)` on dark
+- **Typography (Load via Google Fonts in `index.html`):**
+  - **Display (`--font-serif`):** `Source Serif 4` (600, 700, 600 italic for key grade callouts) — fluid sizing `clamp(2.75rem, 6.2vw, 5.85rem)`, tight tracking `-0.028em`, line-height `0.96`.
+  - **Body / UI (`--font-sans`):** `Inter Tight` (400, 500, 600, 700) — body `15px–17px`, line-height `1.62`.
+  - **Elevation / Telemetry (`--font-mono`):** `Geist Mono` (400, 500, 700) — `tabular-nums`, used for `+4.2 FT`, `2.4% GRADE`, `14.8 IN/HR`, `#57 ASTM`, and section indices (`01 // SUBGRADE`).
+- **Logo Mark (SVG icon only, `28×28`):** Three staggered horizontal dry-stone ashlar courses cleanly bisected by an angled `2.4%` transit-laser datum rule, paired with uppercase tracked `COURSE & GRADE`.
+
+---
+
+### 3. PHOTOGRAPHY & AI IMAGE ASSET SPEC (ZERO SVG ILLUSTRATIONS)
+Use high-resolution, aspect-locked photography (`<img>` with `object-cover` and smooth `clip-path` wipe reveals). Include working Unsplash landscape-masonry/architecture photography URLs AND attach clean `data-prompt` attributes + graceful photographic/gradient `onError` fallbacks so nothing ever renders broken. If generating assets via Imagen / Midjourney / Flux in parallel, use these exact art-directed prompts:
+
+1. **Hero Full-Scale Background (`hero-bluestone-terrace.jpg`, 16:9 / 100svh):**
+   - *AI Image Prompt:* `Wide architectural photograph at golden blue-hour dusk of a hand-laid Pennsylvania thermal bluestone terrace stepped into a hillside with a low dry-stacked Appalachian fieldstone retaining wall, native sedge grasses and dwarf hemlock framing crisp stone joints, warm low-voltage path glow grazing the split-face stone texture, rich dark shadows in the upper left and lower edge for editorial text legibility, Hasselblad 35mm architectural photography, no people.`
+   - *Stock Search Query:* `architectural stone patio retaining wall landscape dusk wide`
+2. **Section 2 Subgrade Cross-Section Inset (`subgrade-stone-base.jpg`, 4:3):**
+   - *AI Image Prompt:* `Crisp documentary close-up photograph of a laser-graded outdoor patio excavation showing clean compacted geotextile separation fabric topped with angular washed #57 crushed blue granite aggregate and a screeded leveling pipe, tactile mineral texture, natural overcast daylight.`
+   - *Stock Search Query:* `crushed granite gravel construction foundation drainage macro`
+3. **Section 3 Service Cards (`service-retaining-wall.jpg`, `service-bluestone-patio.jpg`, `service-french-drain.jpg`, 4:5):**
+   - *Dry-Stone Retaining Wall:* `Architectural dry-laid Appalachian sandstone retaining wall with tight running-bond joints, battered 1-in-6 slope face, and crisp bluestone coping capping a terraced residential hillside.`
+   - *Permeable Bluestone Terrace:* `Precision-set thermal cleft bluestone courtyard patio with tight polymeric-free #89 granite chip joints meeting dark steel landscape edging and ornamental grasses.`
+   - *French Drain & Storm Grading:* `Neatly excavated residential foundation perimeter trench lined with non-woven filter fabric, washed river stone, and heavy-duty cast-iron atrium drain grates pitched cleanly away from a brick foundation.`
+4. **Section 4 Pinned Masonry Macro Tour (`macro-laser-grade.jpg`, `macro-57-granite.jpg`, `macro-dry-joint.jpg`, `macro-catch-basin.jpg`, 4:5):**
+   - Four tactile material photographs: glowing red rotary transit laser rod against dark soil; angular #57 washed granite voids; hand-chiseled bluestone heart-stone interlocking joints; heavy cast-iron storm catch basin flush with stone coping.
+5. **Section 5 Field Survey Case Studies (`survey-kenilworth-wall.jpg`, `survey-monticello-court.jpg`, `survey-brentwood-drain.jpg`, 16:10):**
+   - Real-world hillside wall stabilization, historic Virginia courtyard drainage conversion, and steep-drive permeable paver apron.
+
+---
+
+### 4. MOTION DESIGN SYSTEM (NO PLAIN FADE-INS OR FADE-OUTS)
+
+- **Motion Personality:** *Settled / Monumental* — primary verbs: **plane** (to strike cleanly across a laser line) and **settle** (heavy quarried stone locking solidly into its compacted gravel bed without bouncy SaaS fluff).
+- **Strictly Forbidden:** Bare `opacity: 0 → 1` fades, generic `transition-all` slop, or default `ease` curves. `opacity` may ONLY accompany a geometric transform, clip-path wipe, or line mask.
+
+- **Global Motion Tokens (define in CSS `@theme` / `:root`):**
+  ```css
+  --ease-plane:  cubic-bezier(0.19, 1, 0.22, 1);          /* transit-laser line sweeps, masked serif titles */
+  --ease-settle: cubic-bezier(0.25, 1, 0.35, 1);          /* weighted stone card settle, drawer glide */
+  --ease-wipe:   cubic-bezier(0.77, 0, 0.175, 1);         /* directional photo clip-path reveals */
+  --ease-spring: linear(0, 0.42 10%, 0.88 24%, 1.03 36%, 1.00 56%, 1); /* detent click & press release */
+
+  --dur-instant: 90ms;
+  --dur-fast:    190ms;
+  --dur-base:    460ms;
+  --dur-slow:    880ms;
+  --dur-hero:    1250ms;
+  --stagger:     65ms;
+  ```
+
+- **A. Choreographed Hero Load Sequence (`0 ms – 1250 ms`, pure CSS `@keyframes`, CLS = 0):**
+  1. `0 ms`: Full-bleed terrace photograph executes a horizontal transit-curtain unclip + settle (`clip-path: inset(0 0 6% 0)` → `inset(0%)`, `transform: scale(1.07)` → `scale(1)` over `1250ms --ease-plane`).
+  2. `150 ms`: Fixed navbar drops `-14px → 0` with nav links staggering (`--i * 55ms`) and the 3-course `<Logo />` laser rule drawing via `stroke-dashoffset`.
+  3. `260 ms`: Full-width editorial `<h1>` lines rise cleanly from `overflow: clip` masks (`translateY(112%)` → `0`, staggered `85ms` per line).
+  4. `580 ms`: Lower viewport dock rises (`translateY(18px)` → `0`), primary CTA executes a crisp left-to-right terracotta fill wipe (`clip-path: inset(0 100% 0 0)` → `inset(0)`), and the elevation readout counts up from `+0.0 FT` to `+4.2 FT` (`tabular-nums`).
+  5. `920 ms+`: Subtle ambient life starts (restrained slow laser-datum pulse on the header grade pill + live rainfall particles when Section 2 `<canvas>` is in view, capped at 2 ambient loops and paused off-screen).
+
+- **B. Five Distinct Scroll Reveal Vocabularies (`[data-reveal]` + `[data-in="true"]`):**
+  1. **Display Headlines (`mask-rise`):** Line spans inside `overflow: clip` rising from `translateY(112%)` with slight tracking tighten.
+  2. **All Photographs (`photo-wipe`):** `clip-path: inset(0 0 100% 0)` → `inset(0)` paired with inner `<img>` settling `scale(1.09)` → `1` over `--dur-slow`.
+  3. **Datum Hairlines (`rule-draw`):** `scaleX(0)` → `scaleX(1)` from `transform-origin: left` like a laser screed pass.
+  4. **Service & Estimator Cards (`cascade-snap`):** Staggered weighted settle (`translateY(30px) scale(0.97)` → `0`) via `calc(var(--i) * var(--stagger))`.
+  5. **Hydrology & Grade Stats (`count-up`):** `tabular-nums` tween (`2.4%`, `14.8 IN/HR`, `2,840 GAL/HR`) with final value preserved in `.sr-only`.
+
+- **C. Scroll Choreography & Section Handoffs:**
+  - **Hero Exit Handoff:** `--scroll-p` drives subtle parallax (`translate3d(0, calc(var(--hero-p) * -6%), 0)`) while the hero scales (`1 → 0.965`) and dims behind the rising `#F5F3EE` Limestone edge of Section 2.
+  - **Grade Progress Rail:** A `2px` hairline along the top edge shifting from `#B8532A` (Transit Laser Slope) to `#2B6E4F` (Settled & Draining) as page scroll completes.
+  - **Reactive Header:** Uses `data-state="top | scrolled | hidden"`—compresses + gains translucent basalt glass (`backdrop-blur-md bg-[#131714]/88`) after `48px`, hides on downward scroll, returns on upward scroll; active nav pill slides smoothly via `transform: translateX(...)`.
+
+- **D. Interaction Physics (Every Interactive Element):**
+  - **Primary CTAs:** Magnetic pull (`±10px` via rAF `--mx`/`--my` on fine pointers), directional terracotta fill wipe (`::before` `scaleX(0 → 1)`) with rolling dual-label swap, and `scale(0.97)` press with `--ease-spring` release.
+  - **Text Links:** Underline draws in from left (`transform-origin: left`) and exits right.
+  - **Service Cards (Section 3):** Pointer-tracked radial terracotta/warm spotlight (`--mx`, `--my`), `-6px` lift, inner photograph `scale(1.05)` zoom, and sibling dimming (`:has(.card:hover)` dims non-hovered cards to `0.62`).
+  - **Base Assembly Toggles & Spec Accordions:** Assembly pills slide an active indicator; `"Subgrade Layers & Warranty Spec"` drawers expand via `grid-template-rows: 0fr` → `1fr` (never `height` animation).
+  - **Slide-Over Drawers (Scope & Sample Bag + Field Survey Dossier):** Slide + clip from right (`translateX(100%)` → `0`, `--ease-wipe`) with focus trap and `Esc`-key dismissal.
+  - **Mobile Menu:** Full-screen panel expanding via `clip-path: circle(0% at calc(100% - 32px) 28px)` → `circle(150% ...)` with staggered link rises.
+
+- **E. Section-by-Section Motion Map (Implement Every Cell):**
+
+| Element / Section | Enter (Load / Scroll) | Scroll-Linked | Hover / Focus | Press / State Change | Exit / Handoff |
+|---|---|---|---|---|---|
+| **Header & Nav** | Drops `-14px → 0` at `150ms`, staggered links + SVG laser draw | Blurs/compresses at `48px`; hides down-scroll, reveals up-scroll | Active pill slides (`transform`); link underline draws L→R | `[X]` Grade Laser toggle snaps contour overlays; mobile menu `clip-path` circle | Slides cleanly up on downward scroll |
+| **Sec 1: Full-Scale Hero** | 5-step CSS sequence (`0–1250ms`): shutter unclip, masthead `h1`, wipe CTA, `+4.2 FT` tick | Photo parallax (`-6%`) + `scale(1 → 0.965)` dim | CTA magnetic pull + fill wipe + label roll | CTA `scale(0.97)` spring release | Scales/dims behind rising Sec 2 Limestone edge |
+| **Sec 2: Runoff Lab** | `mask-rise` title + `photo-wipe` base inset + `rule-draw` datum | Subtle storm-grid tension shift across pass | Assembly buttons lift `-2px` with terracotta rim | Assembly toggle/sliders re-simulate `<canvas>` percolation & PSI | Crisp horizontal datum handoff to Basalt Black |
+| **Sec 3: Trade Scopes** | `cascade-snap` 3-col stagger + `photo-wipe` stone photos | Gentle vertical cadence offset across 3 columns | Pointer warm spotlight, `-6px` lift, photo `scale(1.05)`, sibling dim | `"View Subgrade Spec"` opens `grid-template-rows: 0fr → 1fr`; `"Add to Scope"` opens bag | Zip watershed checker settles before Sec 4 |
+| **Sec 4: Pinned Masonry** | `mask-rise` header + `photo-wipe` macro frame | Sticky left photo frame cross-clips across 4 stone stages | Stage rows shift `translateX(6px)` & terracotta rule expands | Clicking/scrolling swaps macro `<img>` with directional clip wipe | Releases sticky pin cleanly into Sec 5 |
+| **Sec 5: Field Surveys** | Horizontal `photo-wipe` project photos + `count-up` metrics | Subtle horizontal drift on drainage benchmark strip | Row tint wipe + arrow shift (`→` to `↗`) | Opens **Field Survey Dossier** slide-over drawer | Clean step down to Limestone estimator |
+| **Sec 6: Yard Estimator** | `rule-draw` dividers + staggered option tiles | ·· | Option cards lift `-3px` with terracotta border; focus rings settle | Selecting scope/slope/drainage animates live range (`tabular-nums`); submit morphs | Form collapses cleanly as stamped Survey Ticket clips in |
+| **Sec 7: Coded Footer** | Column links cascade; oversized `COURSE & GRADE` mask-rises | Runoff readout locks at `0.0 IN PONDING · VERIFIED` | Links underline L→R; oversized wordmark shifts tracking/rule | Emergency washout callback morphs to `"SURVEY LOGGED"` pill | `Back to Top ↑` smooth scrolls to top |
+
+- **F. Performance & Reduced-Motion Guardrails:**
+  - Animate ONLY `transform`, `opacity`, `clip-path`, `stroke-dashoffset` (on UI icons/logo), and `grid-template-rows`.
+  - Apply hidden pre-reveal styles ONLY inside `@media (prefers-reduced-motion: no-preference)`. Under `prefers-reduced-motion: reduce`, all content is visible immediately with zero parallax or `<canvas>` loops.
+  - Disable magnetic pull and hover-only highlights on `@media (hover: none)` touch viewports; preserve crisp `:active` press feedback and include a sticky bottom mobile `"Call Crew · Book Walk"` bar on `<768px`.
+
+---
+
+### 5. COMPLETE PAGE STRUCTURE (HEADER TO CODED FOOTER)
+
+1. **Header (Fixed Reactive Architectural Bar)**
+   - Left: `28×28` geometric `<Logo />` + `COURSE & GRADE` (`NC · VA`).
+   - Center: `Runoff Lab`, `Scopes`, `Masonry`, `Surveys` (with sliding active pill indicator).
+   - Right: Live scroll-linked telemetry pill (`2.4% GRADE · 14.8 IN/HR`), `[X] Grade Laser` toggle, Scope & Sample Bag button with count badge, and primary `Book Site Walk` CTA.
+
+2. **Section 1 — Full-Scale Hero (`min-h-[100svh]`, Full-Bleed Photo Background)**
+   - **Skeleton (`oil-ui` Full-Width Stacked Masthead over Full-Bleed Stage):** Edge-to-edge full-screen stonework terrace photograph occupying 100% of the viewport (`<img>` + multi-stop top-and-bottom directional dark scrim for WCAG AA contrast).
+   - **Top Masthead Safe-Zone:**
+     - Eyebrow (`Geist Mono`): `01 // ASHEVILLE, NC · CHARLOTTESVILLE, VA — LICENSED HARDSCAPE & STORM GRADING · NC LGC #84192`
+     - Full-width Display `<h1>` (`Source Serif 4` 700, italicized emphasis on *"from the stone down"*): *"Yards graded to outlast the hundred-year rain, built from the stone down."*
+   - **Bottom Viewport Dock (2-column anchored inside `100svh`):**
+     - Left: Concise 2-line value prop (*"Dry-laid Appalachian retaining walls, thermal bluestone terraces, and #57 open-graded French drains—laser-pitched away from your foundation with zero standing water."*) + primary CTA (`Book Laser Site Walk →` with `#B8532A` fill, magnetic + wipe hover) + ghost button (`Simulate Your Yard Runoff`).
+     - Right: Live **Subgrade Datum Telemetry Card** (`ELEV: +4.2 FT · PITCH: 2.4% AWAY · BASE: 8" #57 GRANITE · SCROLL ↓`).
+
+3. **Section 2 — Interactive Subgrade Permeability & `<canvas>` Storm-Runoff Lab (`#F5F3EE` Limestone)**
+   - Left: Editorial thesis (*"Most patios fail because contractors pour stone over trapped red clay."*) paired with the `#57` crushed granite subgrade inset photo (`subgrade-stone-base.jpg`) and asymmetric engineering benchmarks (`14.8 in/hr Percolation`, `2.4% Foundation-Away Pitch`, `0.0% Clay Fines in Base`, `15-Yr Structural Settling Bond`).
+   - Right: Interactive **Storm-Runoff & Hydrology `<canvas>` Bench** with 3 assembly tabs (`Compacted Clay & Sod`, `Bluestone on #57 Open Base`, `Permeable Pavers + French Drain`) and two live range sliders (`Rainfall Intensity: 0.5–4.5 in/hr` and `Yard Grade Pitch: 0.5%–3.5%`) driving animated rainwater percolation particles, subsurface water-table depth, foundation hydrostatic pressure (`PSI`), and surface runoff (`gal/min`).
+
+4. **Section 3 — Flat-Rate Scopes, Zip Clay Checker & Credited Stone Sample Box (`#131714` Basalt)**
+   - Top localized trust strip (`oil-ui` trade standard): **Live Zip-Code Soil & Watershed Checker** where entering/clicking Blue Ridge or Piedmont zips (`28801`, `28804`, `22901`, `22903`, `28711`) confirms local red-clay percolation index, municipal stormwater permit rules, and next available laser-survey slot.
+   - 3 architectural photographic scope cards (`object-cover` aspect-4/5):
+     1. **Dry-Laid Retaining Wall** — `$86 / face sq ft base · 1-in-6 gravity batter · Geogrid + 12" washed #57 backfill`
+     2. **Thermal Bluestone Terrace** — `$48 / sq ft base · 1.5" cleft Pennsylvania bluestone · 8" open-graded base`
+     3. **Foundation French Drain & Grading** — `$42 / linear ft base · 4" perforated SDR-35 pipe · Cast-iron catch basins`
+   - Plus a dedicated horizontal **Credited Architectural Stone Sample Box (`$65` — 100% credited to any build)** bar where visitors can add raw Pennsylvania Thermal Bluestone, Piedmont Fieldstone, and #57/#89 Aggregate vials straight to the **Scope & Sample Bag Drawer** (quantity, region, excavation access width `36" Gate` vs `Open Yard`, live subtotal).
+   - Each card includes an expandable `grid-template-rows` `"Subgrade Layers & Warranty Spec"` accordion and an `"Add Scope to Bag"` action.
+
+5. **Section 4 — Pinned 4-Stage Masonry & Subgrade Macro Tour (`#E6E4DC` Washed #57 Granite)**
+   - Sticky left `4:5` photograph frame that cross-clips smoothly between 4 macro material photos as the visitor scrolls or clicks:
+     - `01 / Rotary Transit Laser Plane` (every terrace pitched a verified `2.0%–2.4%` away from sill plates before a single stone arrives)
+     - `02 / Non-Woven Geotextile & #57 Stone` (40% void space locks angular granite together while letting storm surges drain straight down)
+     - `03 / Running-Bond Heart Stones` (one-over-two dry-stone joints pinned internally with through-stones so walls flex with freeze-thaw without cracking)
+     - `04 / Cast-Iron Perimeter Catch Basins` (flush perimeter grates routing roof downspouts underground past the root zone to daylight)
+
+6. **Section 5 — Completed Field Surveys & Commercial Dossiers (`#1E2420` Dark Loam Slate)**
+   - 3 photographed real-world projects (*Kenilworth 14% Slope Stabilization — 118 lf Dry-Laid Sandstone Wall, Asheville NC*, *Monticello Ave Limestone Courtyard — 940 sq ft Permeable Bluestone Conversion, Charlottesville VA*, *Brentwood Steep-Drive Runoff Capture — Dual Catch Basins & 210 lf French Drain, NC*) showing non-round field metrics (`2,840 gal/hr peak capture`, `118 lf × 4.6 ft wall`, `0.34 in max slab tolerance`) and a clickable `"Open Survey Dossier →"` slide-over drawer with topographic elevation notes and inspection sign-off.
+
+7. **Section 6 — Instant Hardscape & Drainage Estimator (`#F5F3EE` Limestone)**
+   - Interactive configurator letting owners select Primary Scope (`Retaining Wall`, `Bluestone Terrace`, `French Drain & Grading`), Area / Length slider (`250–1,400 sq ft` or `40–220 lf`), Slope Access (`Flat Yard`, `10%+ Terraced Slope`, `Narrow 36" Gate`), and Add-ons (`Low-Voltage Brass Step Lights +$1,450`, `Downspout Buried Tie-In +$680`) with live `tabular-nums` estimate range, crew mobilization window (`11 business days`), and a validated client-side walk-booking form transitioning cleanly into a stamped **Laser Survey Ticket (`CG-2026-419`)**.
+
+8. **Section 7 — Coded Footer (`#131714` Basalt — 100% HTML/CSS/SVG, ZERO Images)**
+   - Top 4-column architectural doormat:
+     - Col 1: Brand summary + coded **`NC LGC #84192 · VA CLASS A #2705-194032 · ICPI PERMEABLE`** micro-badge
+     - Col 2: `Design-Build Scopes` (Dry-Stone Retaining Walls, Thermal Bluestone Patios, French Drains & Swales, Permeable Drive Aprons)
+     - Col 3: `Subgrade Specs` (`#57 Open-Base Standard`, `2.4% Grade Guide`, `15-Yr Settling Bond`)
+     - Col 4: `Storm Washout Priority` (working callback email/phone input with choreographed `"SURVEY LOGGED"` pill transition)
+   - Middle telemetry rule: Live client-computed local clocks (`ASHEVILLE EST` & `CHARLOTTESVILLE EST` in `Geist Mono tabular-nums`) + infiltration verification readout (`PERCOLATION · 14.8 IN/HR VERIFIED`).
+   - Bottom oversized coded typographic centerpiece reading **`COURSE & GRADE`** spanning the full container width with subtle hover tracking + legal & `Back to Top ↑` bar.
+
+---
+
+### 6. TECHNICAL & RESPONSIVE QUALITY GUARDRAILS
+- Pure React + TypeScript + Tailwind CSS; zero dead links (`#` links smooth-scroll or open drawers).
+- Zero horizontal overflow on `390px` mobile and `1440px` desktop viewports; sticky bottom thumb-friendly mobile CTA bar (`Call Crew` / `Book Site Walk`) on `<768px`.
+- One `<h1>` in the hero; proper landmarks (`<header>`, `<main>`, `<section>`, `<footer>`), accessible `aria-label`s, and visible `:focus-visible` outlines in `#B8532A`.
+- Output complete, runnable code with all components, photo URLs + `onError` fallbacks, `<canvas>` runoff simulator, motion CSS/hooks, and coded footer included—no `// TODO` placeholders.
+```

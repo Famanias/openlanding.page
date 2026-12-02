@@ -233,6 +233,8 @@ export async function verifyGraphics(page: Page, slug: string): Promise<void> {
     await scrollTo(page, '[aria-label="Interactive 3D Prism Light Dispersion Model"]');
   } else if (slug === "datum") {
     await scrollTo(page, "#dissection");
+  } else if (slug === "koji") {
+    await scrollTo(page, "#dish");
   }
   const markers: Record<string, [string, string, string]> = {
     assemblage: [".as-studio--hero", "data-as-scene-ready", "true"],

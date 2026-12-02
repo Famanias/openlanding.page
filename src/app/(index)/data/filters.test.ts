@@ -63,7 +63,7 @@ describe("gallery discovery", () => {
     expect(studioSlugs).not.toContain("kinetic");
 
     const foodSlugs = filterTemplates(TEMPLATES, { category: "food", model: "all", query: "" }).map((t) => t.slug);
-    expect(foodSlugs).toEqual(["mesamarket", "poppypatch", "pipkin", "koji"]);
+    expect(foodSlugs).toEqual(["cinder", "mesamarket", "poppypatch", "pipkin", "koji"]);
   });
   it("removes the specified templates from the commerce category without deleting them", () => {
     const removedSlugs = ["loophouse", "iridia", "satsuma", "volume-zero", "openhouse", "nomi", "aftercart", "fixture", "valence", "halodesk", "avel", "pello", "cullet", "chinagraph"] as const;

@@ -91,6 +91,10 @@ Create or select a Variable Collection named **`KŌJI Tokens`**, then create the
 - `flight-yakimono-1600.webp` (image/webp) — https://www.openlanding.page/templates/koji/flight-yakimono-1600.webp (Template media asset)
 - `flight-yakimono-800.avif` (image/avif) — https://www.openlanding.page/templates/koji/flight-yakimono-800.avif (Template media asset)
 - `flight-yakimono-800.webp` (image/webp) — https://www.openlanding.page/templates/koji/flight-yakimono-800.webp (Template media asset)
+- `hero-bg-1600.avif` (image/avif) — https://www.openlanding.page/templates/koji/hero-bg-1600.avif (Template media asset)
+- `hero-bg-1600.webp` (image/webp) — https://www.openlanding.page/templates/koji/hero-bg-1600.webp (Template media asset)
+- `hero-bg-800.avif` (image/avif) — https://www.openlanding.page/templates/koji/hero-bg-800.avif (Template media asset)
+- `hero-bg-800.webp` (image/webp) — https://www.openlanding.page/templates/koji/hero-bg-800.webp (Template media asset)
 - `hero-dish-poster-1600.avif` (image/avif) — https://www.openlanding.page/templates/koji/hero-dish-poster-1600.avif (Template media asset)
 - `hero-dish-poster-1600.webp` (image/webp) — https://www.openlanding.page/templates/koji/hero-dish-poster-1600.webp (Template media asset)
 - `hero-dish-poster-800.avif` (image/avif) — https://www.openlanding.page/templates/koji/hero-dish-poster-800.avif (Template media asset)
@@ -130,7 +134,8 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 4. **Omakase** (`section-4`, mode: `native-whtml`): (sumi): "Eleven courses. One counter." The **food flight** (below), then a menu card with the hanko, "Autumn menu · ¥38,000", and 11 courses in 5 groups in mono:
 5. **Building** (`section-5`, mode: `native-whtml`): (washi): a tower photo, "A tower built to be rebuilt.", the Metabolist idea (a core with plug-in capsules), a facts list.
 6. **Chef** (`section-6`, mode: `native-whtml`): (sumi): "Ren Ishikawa.", a pull quote with a 6px shu left rule, photo.
-7. **Reserve** (`section-7`, mode: `native-whtml`): (béton): "Twelve seats. Two seatings." A washi form card with these fields:
+7. **Reserve** (`section-7`, mode: `hybrid-embed`): (béton): "Twelve seats. Two seatings." Two-column body pairing a washi form card on the left with the interactive **3D dish** (`#dish`) on the right. Form fields:
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
 8. **Footer** (`section-8`, mode: `native-whtml`): (sumi, shu top rule): the hanko plus wordmark, address, hours, contact.
 
 ---
@@ -147,5 +152,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **KŌJI Scoped Styles** (`koji-styles-1`, placement: `head`, 18498 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **KŌJI Scoped Styles** (`koji-styles-1`, placement: `head`, 19695 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **KŌJI Interactive Runtime Bridge** (`koji-runtime-1`, placement: `footer`, 341 / 45000 chars): Loads three in page footer custom code with prefers-reduced-motion guard.
