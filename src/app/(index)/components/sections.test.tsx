@@ -20,6 +20,7 @@ describe("landing page sections", () => {
     expect(html).toContain('href="#gallery"');
     expect(html).toContain('href="/landing-page-templates"');
     expect(html).toContain("All templates");
+    expect(html).toContain('href="/mcp"');
     expect(html).toContain('href="#faq"');
     expect(html).toContain('href="/about"');
     expect(html).toContain("Add your website");
@@ -72,6 +73,9 @@ describe("landing page sections", () => {
     expect(html).not.toContain('href="#how-it-works"');
     expect(html).not.toContain("<span>openlandingpage</span>");
     expect(html).toContain("/landing-page-templates");
+    expect(html).toContain("/mcp");
+    expect(html).toContain("/skill");
+    expect(html).toContain("/figma-plugin");
     expect(html).toContain("/community-terms");
     expect(html).toContain("/community-privacy");
     expect(html).toContain("External community websites keep their own terms.");
