@@ -40,25 +40,27 @@
       {
         "name": "Font / Trace Display",
         "cssVar": "--font-trace-display",
-        "family": "var(--font-trace-sans)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Space Grotesk",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Space Grotesk"
       },
       {
         "name": "Font / Trace Mono",
         "cssVar": "--font-trace-mono",
-        "family": "var(--font-trace-mono-source)",
-        "fallback": "ui-monospace, monospace"
+        "family": "DM Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "DM Mono"
       },
       {
         "name": "Font / DM Mono",
-        "cssVar": "--font-dm-mono",
+        "cssVar": "--font-trace-mono-source",
         "family": "DM Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "DM Mono"
       },
       {
         "name": "Font / Space Grotesk",
-        "cssVar": "--font-space-grotesk",
+        "cssVar": "--font-trace-sans",
         "family": "Space Grotesk",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Space Grotesk"

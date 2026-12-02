@@ -37,10 +37,11 @@ Create or select a Variable Collection named **`Noctiluca Tokens`**, then create
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
 | `Font / Nl Display` | `--font-nl-display` | `Syne` | Google Font: `Syne` |
-| `Font / Nl Body` | `--font-nl-body` | `var(--font-schibsted)` | Fallback: `Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif` |
-| `Font / Nl Mono` | `--font-nl-mono` | `var(--font-fragment)` | Fallback: `Fragment Mono, ui-monospace, Menlo, monospace` |
-| `Font / Fragment Mono` | `--font-fragment-mono` | `Fragment Mono` | Google Font: `Fragment Mono` |
-| `Font / Schibsted Grotesk` | `--font-schibsted-grotesk` | `Schibsted Grotesk` | Google Font: `Schibsted Grotesk` |
+| `Font / Nl Body` | `--font-nl-body` | `Schibsted Grotesk` | Google Font: `Schibsted Grotesk` |
+| `Font / Nl Mono` | `--font-nl-mono` | `Fragment Mono` | Google Font: `Fragment Mono` |
+| `Font / Fragment Mono` | `--font-fragment` | `Fragment Mono` | Google Font: `Fragment Mono` |
+| `Font / Schibsted Grotesk` | `--font-schibsted` | `Schibsted Grotesk` | Google Font: `Schibsted Grotesk` |
+| `Font / Syne` | `--font-syne` | `Syne` | Google Font: `Syne` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -116,4 +117,4 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Noctiluca Scoped Styles** (`noctiluca-styles-1`, placement: `head`, 34653 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Noctiluca Scoped Styles** (`noctiluca-styles-1`, placement: `head`, 34334 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.

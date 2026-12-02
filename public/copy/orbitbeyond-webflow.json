@@ -80,6 +80,20 @@
         "cssVar": "--font-mono",
         "family": "IBM Plex Mono",
         "fallback": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+      },
+      {
+        "name": "Font / Instrument Serif",
+        "cssVar": "--font-instrument-serif",
+        "family": "Instrument Serif",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Instrument Serif"
+      },
+      {
+        "name": "Font / Plus Jakarta Sans",
+        "cssVar": "--font-plus-jakarta-sans",
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
       }
     ],
     "sizes": []

@@ -45,10 +45,10 @@ Create or select a Variable Collection named **`Waypoint Tokens`**, then create 
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-jakarta)` | Fallback: `system-ui, sans-serif` |
-| `Font / Body` | `--font-body` | `var(--font-jakarta)` | Fallback: `system-ui, sans-serif` |
-| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Display` | `--font-display` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Body` | `--font-body` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / JetBrains Mono` | `--font-jetbrains` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Plus Jakarta Sans` | `--font-jakarta` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

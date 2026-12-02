@@ -43,8 +43,8 @@ Create or select a Variable Collection named **`Jules Mercer Tokens`**, then cre
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Geist` | `--font-geist` | `Geist` | Google Font: `Geist` |
-| `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Geist` | `--font-jm-geist` | `Geist` | Google Font: `Geist` |
+| `Font / Geist Mono` | `--font-jm-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

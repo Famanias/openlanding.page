@@ -105,14 +105,14 @@
     "fonts": [
       {
         "name": "Font / Geist",
-        "cssVar": "--font-geist",
+        "cssVar": "--font-jm-geist",
         "family": "Geist",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Geist"
       },
       {
         "name": "Font / Geist Mono",
-        "cssVar": "--font-geist-mono",
+        "cssVar": "--font-jm-geist-mono",
         "family": "Geist Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Geist Mono"

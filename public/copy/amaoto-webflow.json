@@ -100,14 +100,16 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-shippori)",
-        "fallback": "serif"
+        "family": "Shippori Mincho",
+        "fallback": "serif",
+        "googleFont": "Shippori Mincho"
       },
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-zen)",
-        "fallback": "sans-serif"
+        "family": "Zen Kaku Gothic New",
+        "fallback": "sans-serif",
+        "googleFont": "Zen Kaku Gothic New"
       },
       {
         "name": "Font / Mono",
@@ -117,15 +119,22 @@
         "googleFont": "DM Mono"
       },
       {
+        "name": "Font / DM Mono",
+        "cssVar": "--font-dm-mono",
+        "family": "DM Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "DM Mono"
+      },
+      {
         "name": "Font / Shippori Mincho",
-        "cssVar": "--font-shippori-mincho",
+        "cssVar": "--font-shippori",
         "family": "Shippori Mincho",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Shippori Mincho"
       },
       {
         "name": "Font / Zen Kaku Gothic New",
-        "cssVar": "--font-zen-kaku-gothic-new",
+        "cssVar": "--font-zen",
         "family": "Zen Kaku Gothic New",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Zen Kaku Gothic New"

@@ -37,6 +37,9 @@ Create or select a Variable Collection named **`CHINAGRAPH Tokens`**, then creat
 | `Font / Display` | `--font-display` | `Big Shoulders` | Google Font: `Big Shoulders` |
 | `Font / Body` | `--font-body` | `Public Sans` | Google Font: `Public Sans` |
 | `Font / Mono` | `--font-mono` | `Overpass Mono` | Google Font: `Overpass Mono` |
+| `Font / Big Shoulders` | `--font-big-shoulders` | `Big Shoulders` | Google Font: `Big Shoulders` |
+| `Font / Overpass Mono` | `--font-overpass-mono` | `Overpass Mono` | Google Font: `Overpass Mono` |
+| `Font / Public Sans` | `--font-public-sans` | `Public Sans` | Google Font: `Public Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -198,6 +201,6 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **CHINAGRAPH Scoped Styles (Part 1/2)** (`chinagraph-styles-1`, placement: `head`, 44998 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **CHINAGRAPH Scoped Styles (Part 2/2)** (`chinagraph-styles-2`, placement: `head`, 4142 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **CHINAGRAPH Scoped Styles (Part 1/2)** (`chinagraph-styles-1`, placement: `head`, 44945 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **CHINAGRAPH Scoped Styles (Part 2/2)** (`chinagraph-styles-2`, placement: `head`, 3900 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **CHINAGRAPH Interactive Runtime Bridge** (`chinagraph-runtime-1`, placement: `footer`, 347 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard.

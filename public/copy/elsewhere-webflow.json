@@ -75,6 +75,27 @@
         "family": "Reddit Mono",
         "fallback": "ui-monospace, SFMono-Regular, monospace",
         "googleFont": "Reddit Mono"
+      },
+      {
+        "name": "Font / National Park",
+        "cssVar": "--font-national-park",
+        "family": "National Park",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "National Park"
+      },
+      {
+        "name": "Font / Reddit Mono",
+        "cssVar": "--font-reddit-mono",
+        "family": "Reddit Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Reddit Mono"
+      },
+      {
+        "name": "Font / Spectral",
+        "cssVar": "--font-spectral",
+        "family": "Spectral",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Spectral"
       }
     ],
     "sizes": [

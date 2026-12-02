@@ -83,8 +83,9 @@
       {
         "name": "Font / Nulo Body",
         "cssVar": "--font-nulo-body",
-        "family": "var(--font-jakarta)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
       },
       {
         "name": "Font / Nulo Mono",
@@ -94,11 +95,25 @@
         "googleFont": "Space Mono"
       },
       {
+        "name": "Font / DM Mono",
+        "cssVar": "--font-dm-mono",
+        "family": "DM Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "DM Mono"
+      },
+      {
         "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
+        "cssVar": "--font-jakarta",
         "family": "Plus Jakarta Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / Space Mono",
+        "cssVar": "--font-space-mono",
+        "family": "Space Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Space Mono"
       }
     ],
     "sizes": [

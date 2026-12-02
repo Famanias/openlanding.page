@@ -86,6 +86,20 @@
         "cssVar": "--font-mono",
         "family": "IBM Plex Mono",
         "fallback": "monospace"
+      },
+      {
+        "name": "Font / Cormorant Garamond",
+        "cssVar": "--font-cormorant-garamond",
+        "family": "Cormorant Garamond",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Cormorant Garamond"
+      },
+      {
+        "name": "Font / Manrope",
+        "cssVar": "--font-manrope",
+        "family": "Manrope",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Manrope"
       }
     ],
     "sizes": [

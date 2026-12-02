@@ -37,12 +37,12 @@ Create or select a Variable Collection named **`LENUS Tokens`**, then create the
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Ln Heading` | `--font-ln-heading` | `var(--font-ln-display)` | Fallback: `sans-serif` |
-| `Font / Ln Body` | `--font-ln-body` | `var(--font-ln-sans)` | Fallback: `system-ui, sans-serif` |
-| `Font / Ln Data` | `--font-ln-data` | `var(--font-ln-mono)` | Fallback: `monospace` |
-| `Font / Archivo` | `--font-archivo` | `Archivo` | Google Font: `Archivo` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
-| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Ln Heading` | `--font-ln-heading` | `Archivo` | Google Font: `Archivo` |
+| `Font / Ln Body` | `--font-ln-body` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Ln Data` | `--font-ln-data` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Archivo` | `--font-ln-display` | `Archivo` | Google Font: `Archivo` |
+| `Font / Plus Jakarta Sans` | `--font-ln-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / JetBrains Mono` | `--font-ln-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -149,14 +149,29 @@
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-dm-sans)",
-        "fallback": "DM Sans, -apple-system, BlinkMacSystemFont, sans-serif"
+        "family": "DM Sans",
+        "fallback": "DM Sans, -apple-system, BlinkMacSystemFont, sans-serif",
+        "googleFont": "DM Sans"
       },
       {
         "name": "Font / Mono Tabular",
         "cssVar": "--font-mono-tabular",
         "family": "JetBrains Mono",
         "fallback": "JetBrains Mono, monospace",
+        "googleFont": "JetBrains Mono"
+      },
+      {
+        "name": "Font / DM Sans",
+        "cssVar": "--font-dm-sans",
+        "family": "DM Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "DM Sans"
+      },
+      {
+        "name": "Font / JetBrains Mono",
+        "cssVar": "--font-jetbrains-mono",
+        "family": "JetBrains Mono",
+        "fallback": "system-ui, sans-serif",
         "googleFont": "JetBrains Mono"
       }
     ],

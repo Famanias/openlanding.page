@@ -63,14 +63,14 @@
     "fonts": [
       {
         "name": "Font / Manrope",
-        "cssVar": "--font-manrope",
+        "cssVar": "--font-pel-manrope",
         "family": "Manrope",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Manrope"
       },
       {
         "name": "Font / Geist Mono",
-        "cssVar": "--font-geist-mono",
+        "cssVar": "--font-pel-mono",
         "family": "Geist Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Geist Mono"

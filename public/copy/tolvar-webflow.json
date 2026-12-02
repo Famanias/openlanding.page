@@ -64,8 +64,9 @@
       {
         "name": "Font / Plate",
         "cssVar": "--font-plate",
-        "family": "var(--font-sofia-condensed)",
-        "fallback": "Arial Narrow, Impact, sans-serif"
+        "family": "Sofia Sans Extra Condensed",
+        "fallback": "Arial Narrow, Impact, sans-serif",
+        "googleFont": "Sofia Sans Extra Condensed"
       },
       {
         "name": "Font / Work",
@@ -82,11 +83,25 @@
         "googleFont": "B612 Mono"
       },
       {
+        "name": "Font / B612 Mono",
+        "cssVar": "--font-b612-mono",
+        "family": "B612 Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "B612 Mono"
+      },
+      {
         "name": "Font / Sofia Sans Extra Condensed",
-        "cssVar": "--font-sofia-sans-extra-condensed",
+        "cssVar": "--font-sofia-condensed",
         "family": "Sofia Sans Extra Condensed",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Sofia Sans Extra Condensed"
+      },
+      {
+        "name": "Font / Work Sans",
+        "cssVar": "--font-work-sans",
+        "family": "Work Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Work Sans"
       }
     ],
     "sizes": [

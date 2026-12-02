@@ -57,14 +57,14 @@
     "fonts": [
       {
         "name": "Font / Geist",
-        "cssVar": "--font-geist",
+        "cssVar": "--font-aerune-geist",
         "family": "Geist",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Geist"
       },
       {
         "name": "Font / Geist Mono",
-        "cssVar": "--font-geist-mono",
+        "cssVar": "--font-aerune-mono",
         "family": "Geist Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Geist Mono"

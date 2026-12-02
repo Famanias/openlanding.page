@@ -37,12 +37,12 @@ Create or select a Variable Collection named **`AFTERCART Tokens`**, then create
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Ac Display` | `--font-ac-display` | `var(--font-aftercart-display)` | Fallback: `ui-sans-serif, system-ui, sans-serif` |
-| `Font / Ac Body` | `--font-ac-body` | `var(--font-aftercart-body)` | Fallback: `ui-sans-serif, system-ui, sans-serif` |
-| `Font / Ac Mono` | `--font-ac-mono` | `var(--font-aftercart-mono)` | Fallback: `ui-monospace, SFMono-Regular, monospace` |
-| `Font / Inter Tight` | `--font-inter-tight` | `Inter Tight` | Google Font: `Inter Tight` |
-| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
-| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
+| `Font / Ac Display` | `--font-ac-display` | `Manrope` | Google Font: `Manrope` |
+| `Font / Ac Body` | `--font-ac-body` | `Inter Tight` | Google Font: `Inter Tight` |
+| `Font / Ac Mono` | `--font-ac-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Inter Tight` | `--font-aftercart-body` | `Inter Tight` | Google Font: `Inter Tight` |
+| `Font / JetBrains Mono` | `--font-aftercart-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Manrope` | `--font-aftercart-display` | `Manrope` | Google Font: `Manrope` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

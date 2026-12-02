@@ -52,38 +52,41 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-familjen)",
-        "fallback": "Helvetica Neue, Arial, sans-serif"
+        "family": "Familjen Grotesk",
+        "fallback": "Helvetica Neue, Arial, sans-serif",
+        "googleFont": "Familjen Grotesk"
       },
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-hanken)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Hanken Grotesk",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Hanken Grotesk"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-plex-mono)",
-        "fallback": "ui-monospace, monospace"
+        "family": "IBM Plex Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "IBM Plex Mono"
       },
       {
         "name": "Font / Familjen Grotesk",
-        "cssVar": "--font-familjen-grotesk",
+        "cssVar": "--font-familjen",
         "family": "Familjen Grotesk",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Familjen Grotesk"
       },
       {
         "name": "Font / Hanken Grotesk",
-        "cssVar": "--font-hanken-grotesk",
+        "cssVar": "--font-hanken",
         "family": "Hanken Grotesk",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Hanken Grotesk"
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--font-plex-mono",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"

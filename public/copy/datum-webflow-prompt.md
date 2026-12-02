@@ -39,6 +39,9 @@ Create or select a Variable Collection named **`DATUM Tokens`**, then create the
 | `Font / Display` | `--font-display` | `Syne` | Google Font: `Syne` |
 | `Font / Body` | `--font-body` | `Instrument Sans` | Google Font: `Instrument Sans` |
 | `Font / Mono` | `--font-mono` | `Space Mono` | Google Font: `Space Mono` |
+| `Font / Instrument Sans` | `--font-instrument-sans` | `Instrument Sans` | Google Font: `Instrument Sans` |
+| `Font / Space Mono` | `--font-space-mono` | `Space Mono` | Google Font: `Space Mono` |
+| `Font / Syne` | `--font-syne` | `Syne` | Google Font: `Syne` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -91,6 +94,6 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **DATUM Scoped Styles (Part 1/2)** (`datum-styles-1`, placement: `head`, 44998 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **DATUM Scoped Styles (Part 2/2)** (`datum-styles-2`, placement: `head`, 1001 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **DATUM Scoped Styles (Part 1/2)** (`datum-styles-1`, placement: `head`, 44985 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **DATUM Scoped Styles (Part 2/2)** (`datum-styles-2`, placement: `head`, 802 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **DATUM Interactive Runtime Bridge** (`datum-runtime-1`, placement: `footer`, 423 / 45000 chars): Loads three, lenis in page footer custom code with prefers-reduced-motion guard.

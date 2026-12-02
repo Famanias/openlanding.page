@@ -27,21 +27,21 @@
     "fonts": [
       {
         "name": "Font / Cormorant Garamond",
-        "cssVar": "--font-cormorant-garamond",
+        "cssVar": "--font-serif",
         "family": "Cormorant Garamond",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Cormorant Garamond"
       },
       {
         "name": "Font / DM Sans",
-        "cssVar": "--font-dm-sans",
+        "cssVar": "--font-sans",
         "family": "DM Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "DM Sans"
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--font-mono",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"

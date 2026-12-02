@@ -54,6 +54,9 @@ Create or select a Variable Collection named **`STAR RIOT Tokens`**, then create
 | `Font / Display` | `--font-display` | `Impact` | Fallback: `Haettenschweiler, Anton, Franklin Gothic Heavy, Arial Narrow, Arial Black, sans-serif` |
 | `Font / Sans` | `--font-sans` | `-apple-system` | Fallback: `BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif` |
 | `Font / Mono` | `--font-mono` | `SFMono-Regular` | Fallback: `Consolas, Liberation Mono, Menlo, monospace` |
+| `Font / Anton` | `--font-anton` | `Anton` | Google Font: `Anton` |
+| `Font / Public Sans` | `--font-public-sans` | `Public Sans` | Google Font: `Public Sans` |
+| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

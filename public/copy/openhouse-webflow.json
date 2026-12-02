@@ -130,31 +130,34 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-openhouse-sans)",
-        "fallback": "ui-sans-serif, system-ui, sans-serif"
+        "family": "DM Sans",
+        "fallback": "ui-sans-serif, system-ui, sans-serif",
+        "googleFont": "DM Sans"
       },
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-openhouse-sans)",
-        "fallback": "ui-sans-serif, system-ui, sans-serif"
+        "family": "DM Sans",
+        "fallback": "ui-sans-serif, system-ui, sans-serif",
+        "googleFont": "DM Sans"
       },
       {
         "name": "Font / Outlier",
         "cssVar": "--font-outlier",
-        "family": "var(--font-openhouse-mono)",
-        "fallback": "ui-monospace, monospace"
+        "family": "Geist Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "Geist Mono"
       },
       {
         "name": "Font / DM Sans",
-        "cssVar": "--font-dm-sans",
+        "cssVar": "--font-openhouse-sans",
         "family": "DM Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "DM Sans"
       },
       {
         "name": "Font / Geist Mono",
-        "cssVar": "--font-geist-mono",
+        "cssVar": "--font-openhouse-mono",
         "family": "Geist Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Geist Mono"

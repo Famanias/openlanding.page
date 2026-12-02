@@ -44,6 +44,20 @@
         "family": "IBM Plex Mono",
         "fallback": "ui-monospace, SFMono-Regular, monospace",
         "googleFont": "IBM Plex Mono"
+      },
+      {
+        "name": "Font / Manrope",
+        "cssVar": "--font-manrope",
+        "family": "Manrope",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Manrope"
+      },
+      {
+        "name": "Font / IBM Plex Mono",
+        "cssVar": "--font-ibm-plex-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "IBM Plex Mono"
       }
     ],
     "sizes": []
