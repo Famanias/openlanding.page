@@ -135,4 +135,29 @@ describe("one active vote per visitor", () => {
     expect(dailyIpHash(secret, "1.2.3.4", date)).not.toBe(dailyIpHash(secret, "1.2.3.4", new Date("2026-10-29T00:00:00Z")));
     expect(voterHash(secret, "1.2.3.4")).not.toBe(dailyIpHash(secret, "1.2.3.4", date));
   });
+  it("extracts the first IP from comma-separated x-vercel-forwarded-for on Vercel", async () => {
+    vi.stubEnv("VERCEL", "1");
+    const store = new MemoryVoteStore();
+    const okReq = new NextRequest("https://gallery.test/api/votes/orrery", {
+      method: "POST",
+      headers: {
+        origin: "https://gallery.test",
+        "Content-Type": "application/json",
+        "x-vercel-forwarded-for": "203.0.113.1, 198.51.100.2",
+      },
+      body: '{"dir":"up"}',
+    });
+    expect((await handleVote(okReq, "orrery", slugs, store, secret)).status).toBe(200);
+
+    const badReq = new NextRequest("https://gallery.test/api/votes/orrery", {
+      method: "POST",
+      headers: {
+        origin: "https://gallery.test",
+        "Content-Type": "application/json",
+        "x-vercel-forwarded-for": "not-an-ip, 198.51.100.2",
+      },
+      body: '{"dir":"up"}',
+    });
+    expect((await handleVote(badReq, "orrery", slugs, store, secret)).status).toBe(503);
+  });
 });

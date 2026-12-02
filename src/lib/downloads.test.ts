@@ -79,4 +79,27 @@ describe("download tracking", () => {
     expect(limited.headers.get("Retry-After")).toBeTruthy();
     expect((await store.counts(["koji"])).koji).toBe(3);
   });
+
+  it("extracts the first IP from comma-separated x-vercel-forwarded-for on Vercel", async () => {
+    vi.stubEnv("VERCEL", "1");
+    const store = new MemoryDownloadStore();
+    const valid = new Set(["koji"]);
+    const okReq = new NextRequest("https://gallery.test/api/downloads/koji", {
+      method: "POST",
+      headers: {
+        origin: "https://gallery.test",
+        "x-vercel-forwarded-for": "203.0.113.1, 198.51.100.2",
+      },
+    });
+    expect((await handleDownloadTrack(okReq, "koji", valid, store, state.secret)).status).toBe(200);
+
+    const badReq = new NextRequest("https://gallery.test/api/downloads/koji", {
+      method: "POST",
+      headers: {
+        origin: "https://gallery.test",
+        "x-vercel-forwarded-for": "not-an-ip, 198.51.100.2",
+      },
+    });
+    expect((await handleDownloadTrack(badReq, "koji", valid, store, state.secret)).status).toBe(503);
+  });
 });
