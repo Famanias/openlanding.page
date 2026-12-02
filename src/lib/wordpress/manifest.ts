@@ -104,7 +104,7 @@ const GENERIC_FONT_KEYWORDS = new Set([
   "inherit",
 ]);
 
-const BG_TOKEN_HINT_RE = /bg|background|paper|base|surface|canvas/i;
+export const BG_TOKEN_HINT_RE = /bg|background|paper|base|surface|canvas/i;
 
 export function toWpSlug(input: string): string {
   const slug = input
@@ -133,7 +133,10 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function parseHexRgb(color: string): [number, number, number] | null {
+/**
+ * Parse a 3-, 4-, 6-, or 8-digit hex color into an RGB tuple, rejecting translucent alpha values.
+ */
+export function parseHexColor(color: string): [number, number, number] | null {
   const trimmed = color.trim();
   const shortMatch = /^#([0-9a-f]{3})([0-9a-f])?$/i.exec(trimmed);
   if (shortMatch) {
@@ -176,6 +179,16 @@ function contrastRatio(a: [number, number, number], b: [number, number, number])
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+/**
+ * Compute the WCAG 2.1 contrast ratio between two opaque #hex colors, or null if either is non-hex.
+ */
+export function contrastRatioHex(colorA: string, colorB: string): number | null {
+  const rgbA = parseHexColor(colorA);
+  const rgbB = parseHexColor(colorB);
+  if (!rgbA || !rgbB) return null;
+  return contrastRatio(rgbA, rgbB);
+}
+
 function sameRgb(
   a: [number, number, number] | null,
   b: [number, number, number]
@@ -183,13 +196,24 @@ function sameRgb(
   return a !== null && a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
 }
 
+/**
+ * Strip unresolved CSS var(...) tokens from a font-family fallback list.
+ */
+export function sanitizeFontFallback(fallback: string): string {
+  const tokens = fallback
+    .split(",")
+    .map((token) => token.trim())
+    .filter((token) => token.length > 0 && !/var\(/i.test(token));
+  return tokens.length > 0 ? tokens.join(", ") : "system-ui, sans-serif";
+}
+
 function formatFontFamilyValue(family: string, fallback: string): string {
   const cleanedFamily = family.trim().replace(/^['"]|['"]$/g, "");
   const primary = GENERIC_FONT_KEYWORDS.has(cleanedFamily.toLowerCase())
     ? cleanedFamily
     : `"${cleanedFamily}"`;
-  const cleanedFallback = fallback.trim();
-  if (!cleanedFallback || cleanedFallback.toLowerCase() === cleanedFamily.toLowerCase()) {
+  const cleanedFallback = sanitizeFontFallback(fallback);
+  if (cleanedFallback.toLowerCase() === cleanedFamily.toLowerCase()) {
     return primary;
   }
   return `${primary}, ${cleanedFallback}`;
@@ -242,7 +266,7 @@ export function normalizeWordPressCss(
     if (!varRefRe.test(normalized)) continue;
 
     seenVars.add(font.cssVar);
-    const fallback = font.fallback.trim() || "system-ui, sans-serif";
+    const fallback = sanitizeFontFallback(font.fallback);
     fontDeclarations.push(`  ${font.cssVar}: "${googleFont}", ${fallback};`);
   }
 
@@ -276,7 +300,7 @@ export function buildWordPressThemeJson(
     paletteRecords.push({
       item: { slug, color: value, name },
       cssVar: colorVar.cssVar,
-      rgb: parseHexRgb(value),
+      rgb: parseHexColor(value),
     });
   }
 
@@ -485,7 +509,7 @@ export function buildWordPressManifest(
 
   const assets: WebflowAssetEntry[] = manifest.assets.map((asset) => ({
     ...asset,
-    publicPath: asset.publicPath.startsWith("data:") ? "about:blank" : asset.publicPath,
+    publicPath: /^data:/i.test(asset.publicPath.trim()) ? "about:blank" : asset.publicPath,
   }));
 
   return {
@@ -497,7 +521,7 @@ export function buildWordPressManifest(
     description: manifest.description,
     stack: manifest.stack,
     liveUrl: manifest.liveUrl,
-    wordpressPromptUrl: `${SITE_URL}/copy/${manifest.slug}-wordpress-prompt.md`,
+    wordpressPromptUrl: `${SITE_URL}/api/wordpress/${manifest.slug}/prompt`,
     themeZipUrl: `${SITE_URL}/api/wordpress/${manifest.slug}/theme`,
     elementorJsonUrl: `${SITE_URL}/api/wordpress/${manifest.slug}/elementor`,
     googleFontsUrl,

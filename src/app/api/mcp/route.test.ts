@@ -127,6 +127,7 @@ describe("/api/mcp route", () => {
     const wpManifestOut = await callTool("get_wordpress_manifest", { slug: "calder" });
     const wpManifest = JSON.parse(wpManifestOut.result.content[0].text);
     expect(wpManifest.themeJson.version).toBe(3);
+    expect(wpManifest.wordpressPromptUrl).toBe("https://www.openlanding.page/api/wordpress/calder/prompt");
 
     const wpSectionOut = await callTool("get_wordpress_section", {
       slug: "calder",

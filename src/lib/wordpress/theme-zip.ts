@@ -185,8 +185,8 @@ function buildBlockTemplateHtml(wpManifest: WordPressTemplateManifest): string {
 
   return `<!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
-<main class="wp-block-group">
+<!-- wp:group {"anchor":"content","tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group" id="content">
 ${patternRefs}
 </main>
 <!-- /wp:group -->
@@ -220,7 +220,7 @@ function buildPatternPhp(
   ];
 
   if (section.index === 1) {
-    const ctaTarget = wpManifest.sections.length > 1 ? "#section-2" : "#content";
+    const ctaTarget = `#${escapeHtmlText(wpManifest.sections[1]?.id ?? "content")}`;
     innerBlocks.push(
       "",
       `<!-- wp:buttons -->`,

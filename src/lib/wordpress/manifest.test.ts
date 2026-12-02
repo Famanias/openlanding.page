@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { loadOrBuildWebflowManifest } from "../webflow/loader";
 import { buildWebflowManifest } from "../webflow/manifest";
 import {
   WP_THEME_JSON_SCHEMA,
@@ -7,7 +8,10 @@ import {
   buildWordPressManifest,
   buildWordPressPromptMarkdown,
   buildWordPressThemeJson,
+  contrastRatioHex,
   normalizeWordPressCss,
+  parseHexColor,
+  sanitizeFontFallback,
   toWpSlug,
 } from "./manifest";
 
@@ -131,6 +135,7 @@ describe("WordPress manifest & theme.json v3", () => {
     const wp = buildWordPressManifest(baseManifest());
     expect(wp.themeSlug).toBe("openlanding-calder");
     expect(wp.textDomain).toBe("openlanding-calder");
+    expect(wp.wordpressPromptUrl).toBe("https://www.openlanding.page/api/wordpress/calder/prompt");
     expect(wp.themeZipUrl).toBe("https://www.openlanding.page/api/wordpress/calder/theme");
     expect(wp.elementorJsonUrl).toBe("https://www.openlanding.page/api/wordpress/calder/elementor");
     expect(wp.googleFontsUrl).toContain("https://fonts.googleapis.com/css2?");
@@ -182,5 +187,56 @@ describe("WordPress manifest & theme.json v3", () => {
       { name: "Font / Body", cssVar: "--font-body", family: "Inter", fallback: "", googleFont: "Inter" },
     ]);
     expect(cssOut).toContain('--font-body: "Inter", system-ui, sans-serif;');
+  });
+
+  it("strips unresolved var(...) tokens from font.fallback in theme.json and :root CSS, and sanitizes uppercase/padded data: asset paths", () => {
+    const forumWebflow = loadOrBuildWebflowManifest("forum")!;
+    const forumWp = buildWordPressManifest(forumWebflow);
+
+    for (const font of forumWp.themeJson.settings.typography.fontFamilies) {
+      expect(font.fontFamily, font.slug).not.toMatch(/var\(/i);
+    }
+
+    const headCss = forumWp.customCodeBlocks
+      .filter((block) => block.location === "head")
+      .map((block) => block.code)
+      .join("\n");
+    const lastRootIndex = headCss.lastIndexOf(":root {");
+    expect(lastRootIndex).toBeGreaterThan(-1);
+    const emittedRoot = headCss.slice(lastRootIndex);
+    const fontVarLines = emittedRoot
+      .split("\n")
+      .filter((line) => /^\s*--font-[a-z0-9-]+\s*:/i.test(line));
+    expect(fontVarLines.length).toBeGreaterThan(0);
+    for (const line of fontVarLines) {
+      expect(line, line).not.toMatch(/var\(/i);
+    }
+
+    const varOnlyFallbackCss = normalizeWordPressCss(`.b { font-family: var(--font-only); }`, [
+      { name: "Font / Only", cssVar: "--font-only", family: "Inter", fallback: "var(--font-inter)", googleFont: "Inter" },
+    ]);
+    expect(varOnlyFallbackCss).toContain('--font-only: "Inter", system-ui, sans-serif;');
+
+    const withMixedDataAsset = buildWordPressManifest({
+      ...baseManifest(),
+      assets: [
+        {
+          fileName: "inline.png",
+          publicPath: "  DATA:image/png;base64,BBBB",
+          contentType: "image/png",
+          role: "Inline test",
+        },
+      ],
+    });
+    expect(withMixedDataAsset.assets[0].publicPath).toBe("about:blank");
+
+    expect(sanitizeFontFallback("var(--font-x), Plus Jakarta Sans, sans-serif")).toBe(
+      "Plus Jakarta Sans, sans-serif",
+    );
+    expect(sanitizeFontFallback("var(--font-only)")).toBe("system-ui, sans-serif");
+    expect(parseHexColor("#fff")).toEqual([255, 255, 255]);
+    expect(parseHexColor("rgba(0,0,0,0.5)")).toBeNull();
+    expect(contrastRatioHex("#ffffff", "#000000")).toBeCloseTo(21, 5);
+    expect(contrastRatioHex("#ffffff", "oklch(50% 0.1 20)")).toBeNull();
   });
 });
