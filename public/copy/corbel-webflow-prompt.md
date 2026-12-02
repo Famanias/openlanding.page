@@ -4,6 +4,7 @@ Import the **corbel** (Digital Experience & Technology) landing page template fr
 
 - **Live Reference:** https://www.openlanding.page/templates/corbel
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/corbel-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/corbel.html
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
