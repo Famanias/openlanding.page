@@ -1,5 +1,5 @@
-import { Redis } from "@upstash/redis";
-import { Ratelimit } from "@upstash/ratelimit";
+import type { Redis } from "@upstash/redis";
+import { createMemoryRateLimiter, createUpstashRateLimiter, type RateLimiterFn } from "../upstash-runtime";
 import type { CountsBySlug, VoteCounts, VoteDirection, VoteResult, VotesBySlug, VoteStore } from "./types";
 
 export const VOTE_SCRIPT = `
@@ -33,12 +33,14 @@ return {tonumber(redis.call('HGET', KEYS[2], 'up') or '0'),
 const VOTER_INIT_FIELD = "_init";
 
 export class UpstashVoteStore implements VoteStore {
-  private minute: Ratelimit;
-  private daily: Ratelimit;
+  private limiter: RateLimiterFn;
   constructor(private redis: Redis) {
-    const options = { redis, analytics: false, ephemeralCache: false as const, timeout: 0 };
-    this.minute = new Ratelimit({ ...options, prefix: "olp:limit:minute", limiter: Ratelimit.slidingWindow(20, "1 m") });
-    this.daily = new Ratelimit({ ...options, prefix: "olp:limit:daily", limiter: Ratelimit.fixedWindow(5, "1 d") });
+    this.limiter = createUpstashRateLimiter(redis, {
+      prefix: "olp:limit",
+      minuteLimit: 20,
+      dailyLimit: 5,
+      unavailableMessage: "Vote limiter unavailable",
+    });
   }
   async counts(slugs: string[]) {
     const pipeline = this.redis.pipeline();
@@ -82,10 +84,7 @@ export class UpstashVoteStore implements VoteStore {
     return { up, down, myVote: current || null, accepted: accepted === 1 };
   }
   async limit(key: string, kind: "minute" | "daily") {
-    const result = await this[kind].limit(key);
-    await result.pending;
-    if (result.reason === "timeout") throw new Error("Vote limiter unavailable");
-    return { success: result.success, reset: result.reset };
+    return this.limiter(key, kind);
   }
 }
 
@@ -93,7 +92,7 @@ export class UpstashVoteStore implements VoteStore {
 export class MemoryVoteStore implements VoteStore {
   private votes = new Map<string, Map<string, VoteDirection | null>>();
   private totals = new Map<string, VoteCounts>();
-  private limits = new Map<string, { count: number; reset: number }>();
+  private limiter = createMemoryRateLimiter({ minuteLimit: 20, dailyLimit: 5 });
   async counts(slugs: string[]): Promise<CountsBySlug> {
     return Object.fromEntries(slugs.map((slug) => [slug, { ...(this.totals.get(slug) ?? { up: 0, down: 0 }) }]));
   }
@@ -128,13 +127,6 @@ export class MemoryVoteStore implements VoteStore {
     return { ...counts, myVote: existing === dir ? null : existing, accepted: existing === dir };
   }
   async limit(key: string, kind: "minute" | "daily") {
-    const now = Date.now();
-    // Expired buckets are removed so the development fake stays bounded.
-    for (const [id, value] of this.limits) if (value.reset <= now) this.limits.delete(id);
-    const id = `${kind}:${key}`;
-    const value = this.limits.get(id) ?? { count: 0, reset: now + (kind === "minute" ? 60_000 : 86_400_000) };
-    value.count++;
-    this.limits.set(id, value);
-    return { success: value.count <= (kind === "minute" ? 20 : 5), reset: value.reset };
+    return this.limiter(key, kind);
   }
 }
