@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { enableTemplateDownload, extractMetadata, updateGalleryRegistrations, type ParsedMeta } from "../import-aistudio-template";
+import { buildGitCloneUrl, enableTemplateDownload, extractMetadata, updateGalleryRegistrations, type ParsedMeta } from "../import-aistudio-template";
 
 describe("import-template gallery registration", () => {
   const sampleMeta: ParsedMeta = {
@@ -186,5 +186,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
+  });
+
+  it("builds valid git clone URLs for both owner/repo shorthands and full URLs", () => {
+    expect(buildGitCloneUrl("Famanias/demo")).toBe("https://github.com/Famanias/demo.git");
+    expect(buildGitCloneUrl("Famanias/demo.git")).toBe("https://github.com/Famanias/demo.git");
+    expect(buildGitCloneUrl("https://github.com/Famanias/demo")).toBe("https://github.com/Famanias/demo");
+    expect(buildGitCloneUrl("https://github.com/Famanias/demo.git")).toBe("https://github.com/Famanias/demo.git");
+    expect(buildGitCloneUrl("git@github.com:Famanias/demo.git")).toBe("git@github.com:Famanias/demo.git");
   });
 });
