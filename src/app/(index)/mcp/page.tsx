@@ -69,8 +69,8 @@ export default async function McpPage() {
         <p className="catalog-intro">
           Connect Claude, Claude Code, Cursor, Codex, or Antigravity directly to all {templateCount}{" "}
           free, MIT-licensed OpenLandingPage templates over stateless Streamable HTTP JSON-RPC 2.0.
-          Discover templates, read structured Webflow design tokens, and pull section specs on demand
-          with zero API keys and zero paywalls.
+          Pull Next.js code prompts, structured Webflow tokens, WordPress Block Themes, and Elementor
+          templates on demand with zero API keys and zero paywalls.
         </p>
         <ul className="catalog-stats" aria-label="MCP server facts">
           <li>Endpoint: /api/mcp</li>
