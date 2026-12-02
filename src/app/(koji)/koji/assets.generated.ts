@@ -9,6 +9,7 @@ export const ASSETS: Record<string, { w: number; h: number }> = {
   "flight-sakizuke": { "w": 2752, "h": 1536 },
   "flight-shokuji": { "w": 1376, "h": 768 },
   "flight-yakimono": { "w": 1376, "h": 768 },
+  "hero-bg": { "w": 1376, "h": 768 },
   "hero-dish-poster": { "w": 2048, "h": 2048 },
   "stoneware": { "w": 1024, "h": 1024 },
 };

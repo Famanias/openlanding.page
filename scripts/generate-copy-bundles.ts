@@ -14,6 +14,14 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[]; includeDownload?: boolean }
 > = {
+  weft: { name: "weft", dependencies: ["lucide-react", "motion"] },
+  solway: { name: "solway", dependencies: ["lucide-react", "motion"] },
+  cinder: { name: "Cinder", dependencies: ["lenis"] },
+  coursegrade: { name: "Course & Grade", dependencies: ["lucide-react", "motion"] },
+  albedo: { name: "albedo", dependencies: ["lucide-react", "motion"] },
+  corbel: { name: "corbel", dependencies: ["lucide-react", "motion"] },
+  talus: { name: "talus", dependencies: ["lucide-react", "motion"] },
+  sonde: { name: "Sonde", dependencies: ["lenis"], includeDownload: true },
   "dither-city": { name: "DITHER//CITY", dependencies: ["lucide-react", "motion"], includeDownload: true },
   asagiri: { name: "Asagiri", dependencies: ["lucide-react", "motion"], includeDownload: true },
   kirigami: { name: "KIRIGAMI", dependencies: ["lucide-react", "motion"], includeDownload: true },

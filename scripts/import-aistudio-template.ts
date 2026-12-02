@@ -52,6 +52,8 @@ const KNOWN_GOOGLE_FONTS: Record<
   "Merriweather": { importName: "Merriweather", variable: "--font-merriweather", weight: ["400", "700"] },
   "Crimson Pro": { importName: "Crimson_Pro", variable: "--font-crimson-pro" },
   "Italiana": { importName: "Italiana", variable: "--font-italiana", weight: "400" },
+  "Source Serif 4": { importName: "Source_Serif_4", variable: "--font-source-serif-4", weight: ["400", "600", "700"], style: ["normal", "italic"] },
+  "Inter Tight": { importName: "Inter_Tight", variable: "--font-inter-tight", weight: ["400", "500", "600", "700"] },
 };
 
 export interface ParsedMeta {
@@ -146,7 +148,58 @@ function resolveSourceDir(target: string, repoRoot: string): { sourceDir: string
   return { sourceDir: cloneTarget, repoName };
 }
 
-function extractMetadata(sourceDir: string, fallbackTitle: string): ParsedMeta {
+function findFirstExisting(baseDir: string, candidates: string[]): string | undefined {
+  for (const rel of candidates) {
+    const full = path.join(baseDir, rel);
+    if (fs.existsSync(full) && fs.statSync(full).isFile()) {
+      return full;
+    }
+  }
+  return undefined;
+}
+
+function getInstalledPackages(repoRoot: string): Set<string> {
+  const pkgPath = path.join(repoRoot, "package.json");
+  const pkgs = new Set<string>();
+  if (!fs.existsSync(pkgPath)) return pkgs;
+  try {
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
+    for (const name of Object.keys(pkg.dependencies ?? {})) pkgs.add(name);
+    for (const name of Object.keys(pkg.devDependencies ?? {})) pkgs.add(name);
+  } catch {
+    // Ignore
+  }
+  return pkgs;
+}
+
+function findNextLayoutProvider(sourceDir: string): { name: string; importPath: string } | null {
+  const layoutPath = findFirstExisting(sourceDir, [
+    path.join("app", "layout.tsx"),
+    path.join("app", "layout.jsx"),
+    path.join("src", "app", "layout.tsx"),
+    path.join("src", "app", "layout.jsx"),
+  ]);
+  if (!layoutPath) return null;
+
+  const content = fs.readFileSync(layoutPath, "utf-8");
+  const wrapperMatch = content.match(/<([A-Z][A-Za-z0-9_]*)\s*>\s*\{children\}\s*<\/\1>/);
+  if (!wrapperMatch) return null;
+
+  const providerName = wrapperMatch[1];
+  const importRegex = new RegExp(
+    `import\\s+\\{[^}]*\\b${providerName}\\b[^}]*\\}\\s+from\\s+['"]([^'"]+)['"]`
+  );
+  const importMatch = content.match(importRegex);
+  if (!importMatch) return null;
+
+  const rawImport = importMatch[1];
+  if (rawImport.startsWith("@/")) {
+    return { name: providerName, importPath: `./${rawImport.slice(2)}` };
+  }
+  return null;
+}
+
+export function extractMetadata(sourceDir: string, fallbackTitle: string): ParsedMeta {
   let title = fallbackTitle;
   let description = "A modern, responsive landing page template.";
   let brandName = fallbackTitle;
@@ -173,7 +226,7 @@ function extractMetadata(sourceDir: string, fallbackTitle: string): ParsedMeta {
     }
   }
 
-  // 2. Read index.html
+  // 2. Read index.html (Vite templates) or app/layout.tsx (Next.js App Router templates)
   const indexPath = path.join(sourceDir, "index.html");
   if (fs.existsSync(indexPath)) {
     const html = fs.readFileSync(indexPath, "utf-8");
@@ -211,12 +264,69 @@ function extractMetadata(sourceDir: string, fallbackTitle: string): ParsedMeta {
         fonts.push({ name: familyName, originalFamily: fam });
       }
     }
+  } else {
+    const nextLayoutPath = findFirstExisting(sourceDir, [
+      path.join("app", "layout.tsx"),
+      path.join("app", "layout.jsx"),
+      path.join("src", "app", "layout.tsx"),
+      path.join("src", "app", "layout.jsx"),
+    ]);
+    if (nextLayoutPath) {
+      const layoutSrc = fs.readFileSync(nextLayoutPath, "utf-8");
+
+      const layoutTitleMatch = layoutSrc.match(/export\s+const\s+metadata[\s\S]*?title:\s*['"]([^'"]+)['"]/);
+      if (layoutTitleMatch && layoutTitleMatch[1].trim().length > title.length) {
+        title = layoutTitleMatch[1].trim();
+        brandName = title.split(/[—–:-]/)[0].trim();
+      }
+
+      const nextFontImport = layoutSrc.match(/import\s*\{([^}]+)\}\s*from\s*['"]next\/font\/google['"]/);
+      if (nextFontImport) {
+        const importedNames = nextFontImport[1]
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        for (const importName of importedNames) {
+          const entry = Object.entries(KNOWN_GOOGLE_FONTS).find(([, cfg]) => cfg.importName === importName);
+          if (entry) {
+            fonts.push({ name: entry[0], originalFamily: entry[0] });
+          }
+        }
+      }
+
+      const htmlTagMatch = layoutSrc.match(/<html[\s\S]*?className=(?:\{`([^`]*)`\}|["']([^"']+)["'])/);
+      if (htmlTagMatch) {
+        const rawHtmlClass = (htmlTagMatch[1] ?? htmlTagMatch[2] ?? "")
+          .replace(/\$\{[^}]+\}/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (rawHtmlClass) {
+          htmlClasses = rawHtmlClass;
+        }
+      }
+
+      const bodyTagMatch = layoutSrc.match(/<body[\s\S]*?className=(?:\{`([^`]*)`\}|["']([^"']+)["'])/);
+      if (bodyTagMatch) {
+        const rawBodyClass = (bodyTagMatch[1] ?? bodyTagMatch[2] ?? "")
+          .replace(/\$\{[^}]+\}/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (rawBodyClass) {
+          bodyClasses = rawBodyClass;
+        }
+      }
+    }
   }
 
   // 3. Extract palette colors
-  const cssPath = path.join(sourceDir, "src", "index.css");
+  const cssPath = findFirstExisting(sourceDir, [
+    path.join("src", "index.css"),
+    path.join("app", "globals.css"),
+    path.join("src", "app", "globals.css"),
+    path.join("styles", "globals.css"),
+  ]);
   let cssText = "";
-  if (fs.existsSync(cssPath)) {
+  if (cssPath) {
     cssText = fs.readFileSync(cssPath, "utf-8");
   }
 
@@ -782,29 +892,71 @@ export function importTemplate() {
   const pageContent = generatePageTsx(pascalSlug);
   fs.writeFileSync(path.join(destTemplateDir, "page.tsx"), pageContent, "utf-8");
 
-  // 4. Copy & adapt App.tsx / App.jsx -> <PascalSlug>App.tsx
-  const srcAppCandidate = ["App.tsx", "App.jsx"].map((f) => path.join(sourceDir, "src", f)).find((f) => fs.existsSync(f));
-  if (srcAppCandidate) {
-    let appContent = fs.readFileSync(srcAppCandidate, "utf-8");
-    if (!appContent.includes("'use client'") && !appContent.includes('"use client"')) {
-      appContent = `'use client';\n\n${appContent}`;
-    }
-    appContent = appContent.replace(/import\s+['"][^'"]*(?:index|App)\.css['"];?\r?\n?/g, "");
-    appContent = appContent.replace(/\bfunction\s+App\b/, `function ${pascalSlug}App`);
-    appContent = appContent.replace(/\bconst\s+App\b/, `const ${pascalSlug}App`);
-    appContent = appContent.replace(/\/assets\//g, `/templates/${slug}/`);
-    appContent = appContent.replace(/(["\'(])(?:\.{1,2}\/)?assets\//g, `$1/templates/${slug}/`);
-    appContent = appContent.replace(/from\s+['"]@\/([^'"]+)['"]/g, `from './$1'`);
-    appContent = appContent.replace(/import\s+['"]@\/([^'"]+)['"]/g, `import './$1'`);
-    fs.writeFileSync(path.join(destTemplateDir, `${pascalSlug}App.tsx`), appContent, "utf-8");
+  const installedPackages = getInstalledPackages(repoRoot);
+
+  // 4. Copy & adapt App.tsx / App.jsx (Vite) or app/page.tsx (Next.js App Router) -> <PascalSlug>App.tsx
+  const srcAppCandidate = findFirstExisting(sourceDir, [
+    path.join("src", "App.tsx"),
+    path.join("src", "App.jsx"),
+    path.join("app", "page.tsx"),
+    path.join("app", "page.jsx"),
+    path.join("src", "app", "page.tsx"),
+    path.join("src", "app", "page.jsx"),
+  ]);
+  if (!srcAppCandidate) {
+    throw new Error(
+      `[import] Could not find template entrypoint (checked src/App.{tsx,jsx}, app/page.{tsx,jsx}, src/app/page.{tsx,jsx}) in ${sourceDir}`
+    );
   }
 
-  // 5. Copy all subdirectories and helper files in src/ (components, hooks, lib, data, utils, motion, types, etc.)
+  let appContent = fs.readFileSync(srcAppCandidate, "utf-8");
+  if (!appContent.includes("'use client'") && !appContent.includes('"use client"')) {
+    appContent = `'use client';\n\n${appContent}`;
+  }
+  appContent = appContent.replace(/import\s+['"][^'"]*(?:index|App|globals)\.css['"];?\r?\n?/g, "");
+  appContent = appContent.replace(/\/assets\//g, `/templates/${slug}/`);
+  appContent = appContent.replace(/(["\'(])(?:\.{1,2}\/)?assets\//g, `$1/templates/${slug}/`);
+  appContent = appContent.replace(/from\s+['"]@\/([^'"]+)['"]/g, `from './$1'`);
+  appContent = appContent.replace(/import\s+['"]@\/([^'"]+)['"]/g, `import './$1'`);
+
+  const layoutProvider = findNextLayoutProvider(sourceDir);
+  if (layoutProvider && /export\s+default\s+function\s+\w+/.test(appContent)) {
+    const innerName = `${pascalSlug}PageContent`;
+    appContent = appContent.replace(
+      /export\s+default\s+function\s+\w+/,
+      `function ${innerName}`
+    );
+    appContent = appContent.replace(
+      /(['"]use client['"];?\r?\n)/,
+      `$1import { ${layoutProvider.name} } from '${layoutProvider.importPath}';\n`
+    );
+    appContent = `${appContent.trimEnd()}\n\nexport default function ${pascalSlug}App() {\n  return (\n    <${layoutProvider.name}>\n      <${innerName} />\n    </${layoutProvider.name}>\n  );\n}\n`;
+  } else if (/\b(?:function|const)\s+App\b/.test(appContent)) {
+    appContent = appContent.replace(/\bfunction\s+App\b/, `function ${pascalSlug}App`);
+    appContent = appContent.replace(/\bconst\s+App\b/, `const ${pascalSlug}App`);
+    appContent = appContent.replace(/\bexport\s+default\s+App\b/, `export default ${pascalSlug}App`);
+  } else if (/export\s+default\s+function\s+\w+/.test(appContent)) {
+    appContent = appContent.replace(
+      /export\s+default\s+function\s+\w+/,
+      `export default function ${pascalSlug}App`
+    );
+  }
+  fs.writeFileSync(path.join(destTemplateDir, `${pascalSlug}App.tsx`), appContent, "utf-8");
+
+  // 5. Copy all subdirectories and helper files in src/ and root-level Next.js directories
+  const isRootNextApp =
+    fs.existsSync(path.join(sourceDir, "app", "page.tsx")) ||
+    fs.existsSync(path.join(sourceDir, "app", "page.jsx"));
   const srcDir = path.join(sourceDir, "src");
   if (fs.existsSync(srcDir)) {
     const srcEntries = fs.readdirSync(srcDir, { withFileTypes: true });
     for (const entry of srcEntries) {
-      if (entry.isDirectory() && entry.name !== "node_modules") {
+      if (
+        entry.isDirectory() &&
+        entry.name !== "node_modules" &&
+        entry.name !== "app" &&
+        !(isRootNextApp && entry.name === "assets")
+      ) {
         const srcSub = path.join(srcDir, entry.name);
         const destSub = path.join(destTemplateDir, entry.name);
         copyDirectoryRecursive(srcSub, destSub, slug, destTemplateDir);
@@ -818,7 +970,7 @@ export function importTemplate() {
           content = `'use client';\n\n${content}`;
         }
         content = content.replace(/\/assets\//g, `/templates/${slug}/`);
-      content = content.replace(/(["\'(])(?:\.{1,2}\/)?assets\//g, `$1/templates/${slug}/`);
+        content = content.replace(/(["\'(])(?:\.{1,2}\/)?assets\//g, `$1/templates/${slug}/`);
         content = content.replace(/from\s+['"]@\/([^'"]+)['"]/g, `from './$1'`);
         content = content.replace(/import\s+['"]@\/([^'"]+)['"]/g, `import './$1'`);
         fs.writeFileSync(path.join(destTemplateDir, entry.name), content, "utf-8");
@@ -826,13 +978,57 @@ export function importTemplate() {
     }
   }
 
+  const rootSourceDirs = ["components", "hooks", "lib", "data", "utils", "motion", "types", "styles"];
+  for (const dirName of rootSourceDirs) {
+    const srcSub = path.join(sourceDir, dirName);
+    if (fs.existsSync(srcSub) && fs.statSync(srcSub).isDirectory()) {
+      copyDirectoryRecursive(srcSub, path.join(destTemplateDir, dirName), slug, destTemplateDir);
+    }
+  }
+
+  // Drop unreferenced boilerplate utils.ts if it imports packages not installed in this repo (e.g., clsx / tailwind-merge)
+  for (const relUtil of [path.join("lib", "utils.ts"), "utils.ts"]) {
+    const utilPath = path.join(destTemplateDir, relUtil);
+    if (!fs.existsSync(utilPath)) continue;
+    const utilSrc = fs.readFileSync(utilPath, "utf-8");
+    const importedPkgs = Array.from(utilSrc.matchAll(/from\s+['"]([^.'"/][^'"]*)['"]/g)).map((m) => m[1]);
+    const hasMissingPkg = importedPkgs.some((pkg) => !installedPackages.has(pkg));
+    if (!hasMissingPkg) continue;
+
+    const allFiles: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(tsx?|jsx?)$/.test(entry.name) && full !== utilPath) allFiles.push(full);
+      }
+    };
+    walk(destTemplateDir);
+    const isReferenced = allFiles.some((f) =>
+      /['"][^'"]*\/utils(?:\.ts)?['"]/.test(fs.readFileSync(f, "utf-8"))
+    );
+    if (!isReferenced) {
+      fs.rmSync(utilPath);
+    }
+  }
+
   // 6. Copy CSS & map Google font variables
-  const srcCssPath = path.join(sourceDir, "src", "index.css");
+  const srcCssPath = findFirstExisting(sourceDir, [
+    path.join("src", "index.css"),
+    path.join("app", "globals.css"),
+    path.join("src", "app", "globals.css"),
+    path.join("styles", "globals.css"),
+  ]);
   let cssContent = `@import "tailwindcss";\n\n`;
-  if (fs.existsSync(srcCssPath)) {
+  if (srcCssPath) {
     const rawCss = fs.readFileSync(srcCssPath, "utf-8");
     cssContent = rawCss.includes('@import "tailwindcss"') ? rawCss : `${cssContent}${rawCss}`;
   }
+  // Remove @import directives for CSS packages not installed in the host repo (e.g., tw-animate-css)
+  cssContent = cssContent.replace(
+    /^@import\s+["']([^."'/\s][^"']*)["'];?\r?\n?/gm,
+    (line, pkg: string) => (pkg === "tailwindcss" || installedPackages.has(pkg) ? line : "")
+  );
   cssContent = cssContent.replace(/\/assets\//g, `/templates/${slug}/`);
   cssContent = cssContent.replace(/(["\'(])(?:\.{1,2}\/)?assets\//g, `$1/templates/${slug}/`);
 
