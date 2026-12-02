@@ -81,42 +81,6 @@
   color: var(--color-ink);
 }
 
-.catalog-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: color-mix(in srgb, var(--color-paper) 92%, var(--color-clear));
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--color-rule);
-}
-
-.catalog-header-inner {
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-lg);
-}
-
-.catalog-nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-md) var(--space-lg);
-  font-size: 13px;
-  color: var(--color-muted);
-}
-
-.catalog-nav a {
-  color: var(--color-ink-2);
-  transition: color 180ms var(--ease-out);
-}
-
-.catalog-nav a:hover,
-.catalog-nav a[aria-current="page"] {
-  color: var(--color-accent);
-}
-
 .catalog-main {
   flex: 1;
   padding-block: var(--space-36) var(--space-80);
@@ -460,39 +424,6 @@
   color: var(--color-accent);
 }
 
-.catalog-footer {
-  border-top: 1px solid var(--color-rule);
-  background: var(--color-paper);
-  color: var(--color-muted);
-  font-size: 12.5px;
-}
-
-.catalog-footer-inner {
-  padding-block: var(--space-lg);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm) var(--space-lg);
-}
-
-.catalog-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs) var(--space-md);
-}
-
-.catalog-footer-links a {
-  color: var(--color-ink-2);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.catalog-footer-links a:hover {
-  color: var(--color-accent);
-}
-
 @media (max-width: 1023px) {
   .catalog-category-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -513,17 +444,6 @@
 }
 
 @media (max-width: 639px) {
-  .catalog-header-inner {
-    min-height: auto;
-    padding-block: var(--space-sm);
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-md);
-  }
-
-  .catalog-nav {
-    gap: var(--space-sm) var(--space-md);
-  }
-
   .catalog-main {
     padding-block: var(--space-lg) var(--space-52);
   }

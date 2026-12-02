@@ -22,6 +22,14 @@ import {
 } from "./submission-state";
 import { TurnstileWidget, type TurnstileWidgetHandle } from "./TurnstileWidget";
 
+export const COMMUNITY_SUBMISSION_OPEN_EVENT = "community-submission-open";
+
+export function requestOpenCommunitySubmission(): void {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(COMMUNITY_SUBMISSION_OPEN_EVENT));
+  }
+}
+
 export interface SubmissionDialogProps {
   openEventName?: string;
   baseUrl?: string;

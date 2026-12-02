@@ -58,14 +58,16 @@ describe("template detail page", () => {
 
   it("server-renders breadcrumb, answer-first copy, facts, actions, how-to, FAQ and related links", async () => {
     const shellHtml = renderToStaticMarkup(TemplateDetailPage(params("calder")));
-    expect(shellHtml).toContain('class="catalog-header"');
+    expect(shellHtml).toContain('class="site-header"');
+    expect(shellHtml).toContain('class="site-footer"');
     expect(shellHtml).toContain('aria-label="Breadcrumb"');
     expect(shellHtml).toContain('class="detail-body"');
 
     const html = await render("calder");
     expect(html).toContain('<nav aria-label="Breadcrumb"');
     expect(html).toContain('href="/landing-page-templates">Landing page templates</a>');
-    expect(html).toContain('class="catalog-header"');
+    expect(html).toContain('class="site-header"');
+    expect(html).toContain('class="site-footer"');
     expect(html).toContain('<span aria-current="page">CALDER &amp; ROWE</span>');
     expect(html).toContain('<h1 class="detail-title">CALDER &amp; ROWE landing page template</h1>');
     expect(html).toContain("CALDER &amp; ROWE is a free, MIT-licensed Law &amp; Advisory landing page template built with Next.js 16, Tailwind v4, React 19, SVG and Lenis.");

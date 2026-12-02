@@ -18,9 +18,20 @@ describe("landing page sections", () => {
     const html = renderToStaticMarkup(<Header />);
     expect(html).toContain("openlandingpage");
     expect(html).toContain('href="#gallery"');
+    expect(html).toContain('href="/landing-page-templates"');
+    expect(html).toContain("All templates");
+    expect(html).toContain('href="#faq"');
+    expect(html).toContain('href="/about"');
+    expect(html).toContain("Add your website");
     expect(html).toContain('href="#contact"');
     expect(html).toContain("GitHub");
     expect(html).toContain('href="https://github.com/Famanias/openlanding.page"');
+
+    const subpageHtml = renderToStaticMarkup(<Header isHome={false} currentNav="index" />);
+    expect(subpageHtml).toContain('href="/#gallery"');
+    expect(subpageHtml).toContain('href="/#faq"');
+    expect(subpageHtml).toContain('href="#contact"');
+    expect(subpageHtml).toContain('aria-current="page"');
   });
 
   it("Hero renders centered title, subtitle with MIT License, and GitHub star CTA", () => {
