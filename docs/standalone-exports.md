@@ -22,7 +22,7 @@ npm run verify:exports -- --remaining
 
 `--all` (also the default without arguments) selects all discovered component pages. `--3d` uses current gallery categories; `--remaining` selects component pages not yet marked `hasDownload: true`; `--missing` selects discovered component pages marked `hasDownload: true` whose `public/downloads/<slug>.html` output does not yet exist on disk. `npm run build` automatically runs `postbuild` (`export:templates -- --missing`) so published component templates generate missing standalone HTML on build without creating orphan files for unpublished templates. `--list` prints the selection without building or writing HTML and can be combined with those selectors. In Windows PowerShell use `npm.cmd` when forwarding flags if the `npm.ps1` shim consumes them, for example `npm.cmd run export:templates -- --list --remaining`.
 
-The exporter rejects unregistered/invalid slugs, missing component pages, escaping source symlinks, stale production builds, missing media and assets outside `public/` or `.next/`. Outputs go to `public/downloads/<slug>.html`. The Waypoint-specific exporter remains available as `npm run export:waypoint`.
+The exporter rejects unregistered/invalid slugs, missing component pages, escaping source symlinks, stale production builds, missing media and assets outside `public/` or `.next/`. Outputs go to `public/downloads/<slug>.html`.
 
 To verify a new generation before replacing public downloads:
 
