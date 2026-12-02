@@ -52,8 +52,9 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-cormorant)",
-        "fallback": "Georgia, serif"
+        "family": "Cormorant Garamond",
+        "fallback": "Georgia, serif",
+        "googleFont": "Cormorant Garamond"
       },
       {
         "name": "Font / Body",
@@ -71,10 +72,24 @@
       },
       {
         "name": "Font / Cormorant Garamond",
-        "cssVar": "--font-cormorant-garamond",
+        "cssVar": "--font-cormorant",
         "family": "Cormorant Garamond",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Cormorant Garamond"
+      },
+      {
+        "name": "Font / Fira Mono",
+        "cssVar": "--font-fira-mono",
+        "family": "Fira Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Fira Mono"
+      },
+      {
+        "name": "Font / Fira Sans",
+        "cssVar": "--font-fira-sans",
+        "family": "Fira Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Fira Sans"
       }
     ],
     "sizes": [

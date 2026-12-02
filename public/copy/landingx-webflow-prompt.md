@@ -35,9 +35,9 @@ Create or select a Variable Collection named **`Landing X Tokens`**, then create
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Barlow Condensed` | `--font-barlow-condensed` | `Barlow Condensed` | Google Font: `Barlow Condensed` |
-| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Barlow Condensed` | `--lx-font-display` | `Barlow Condensed` | Google Font: `Barlow Condensed` |
+| `Font / Manrope` | `--lx-font-body` | `Manrope` | Google Font: `Manrope` |
+| `Font / IBM Plex Mono` | `--lx-font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

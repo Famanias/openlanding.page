@@ -160,8 +160,9 @@
       {
         "name": "Font / Ww Display",
         "cssVar": "--font-ww-display",
-        "family": "var(--font-pixelify",
-        "fallback": "Pixelify Sans, monospace)"
+        "family": "Pixelify Sans",
+        "fallback": "Pixelify Sans, monospace)",
+        "googleFont": "Pixelify Sans"
       },
       {
         "name": "Font / Ww Body",
@@ -180,24 +181,41 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-pixelify",
-        "fallback": "Pixelify Sans, monospace)"
+        "family": "Pixelify Sans",
+        "fallback": "Pixelify Sans, monospace)",
+        "googleFont": "Pixelify Sans"
       },
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-dm-sans",
-        "fallback": "DM Sans, -apple-system, BlinkMacSystemFont, sans-serif)"
+        "family": "DM Sans",
+        "fallback": "DM Sans, -apple-system, BlinkMacSystemFont, sans-serif)",
+        "googleFont": "DM Sans"
       },
       {
         "name": "Font / Hud",
         "cssVar": "--font-hud",
-        "family": "var(--font-jetbrains-mono",
-        "fallback": "JetBrains Mono, monospace)"
+        "family": "JetBrains Mono",
+        "fallback": "JetBrains Mono, monospace)",
+        "googleFont": "JetBrains Mono"
+      },
+      {
+        "name": "Font / DM Sans",
+        "cssVar": "--font-dm-sans",
+        "family": "DM Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "DM Sans"
+      },
+      {
+        "name": "Font / JetBrains Mono",
+        "cssVar": "--font-jetbrains-mono",
+        "family": "JetBrains Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "JetBrains Mono"
       },
       {
         "name": "Font / Pixelify Sans",
-        "cssVar": "--font-pixelify-sans",
+        "cssVar": "--font-pixelify",
         "family": "Pixelify Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Pixelify Sans"

@@ -38,10 +38,11 @@ Create or select a Variable Collection named **`FORUM Tokens`**, then create the
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
 | `Font / Doto` | `--font-doto` | `Doto` | Google Font: `Doto` |
-| `Font / Mono` | `--font-mono` | `var(--font-forum-mono)` | Fallback: `IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` |
-| `Font / Sans` | `--font-sans` | `var(--font-forum-sans)` | Fallback: `var(--font-plus-jakarta-sans), Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Mono` | `--font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Sans` | `--font-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Doto` | `--font-forum-doto` | `Doto` | Google Font: `Doto` |
+| `Font / IBM Plex Mono` | `--font-forum-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Plus Jakarta Sans` | `--font-forum-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

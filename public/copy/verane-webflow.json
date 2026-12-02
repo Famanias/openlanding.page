@@ -72,12 +72,27 @@
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-spline-mono)",
-        "fallback": "ui-monospace, Menlo, monospace"
+        "family": "Spline Sans Mono",
+        "fallback": "ui-monospace, Menlo, monospace",
+        "googleFont": "Spline Sans Mono"
+      },
+      {
+        "name": "Font / Bodoni Moda",
+        "cssVar": "--font-bodoni-moda",
+        "family": "Bodoni Moda",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Bodoni Moda"
+      },
+      {
+        "name": "Font / Hanken Grotesk",
+        "cssVar": "--font-hanken-grotesk",
+        "family": "Hanken Grotesk",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Hanken Grotesk"
       },
       {
         "name": "Font / Spline Sans Mono",
-        "cssVar": "--font-spline-sans-mono",
+        "cssVar": "--font-spline-mono",
         "family": "Spline Sans Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Spline Sans Mono"

@@ -376,40 +376,22 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-display",
-        "fallback": "Outfit, -apple-system, BlinkMacSystemFont, sans-serif)"
+        "family": "Outfit",
+        "fallback": "Outfit, -apple-system, BlinkMacSystemFont, sans-serif)",
+        "googleFont": "Outfit"
       },
       {
         "name": "Font / Sans",
         "cssVar": "--font-sans",
-        "family": "var(--font-sans",
-        "fallback": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif)"
+        "family": "Plus Jakarta Sans",
+        "fallback": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif)",
+        "googleFont": "Plus Jakarta Sans"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-mono",
-        "fallback": "IBM Plex Mono, monospace)"
-      },
-      {
-        "name": "Font / Outfit",
-        "cssVar": "--font-outfit",
-        "family": "Outfit",
-        "fallback": "system-ui, sans-serif",
-        "googleFont": "Outfit"
-      },
-      {
-        "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
-        "family": "Plus Jakarta Sans",
-        "fallback": "system-ui, sans-serif",
-        "googleFont": "Plus Jakarta Sans"
-      },
-      {
-        "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
         "family": "IBM Plex Mono",
-        "fallback": "system-ui, sans-serif",
+        "fallback": "IBM Plex Mono, monospace)",
         "googleFont": "IBM Plex Mono"
       }
     ],

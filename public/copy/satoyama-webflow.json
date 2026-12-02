@@ -394,31 +394,34 @@
       {
         "name": "Font / St Display",
         "cssVar": "--font-st-display",
-        "family": "var(--font-sato-mincho)",
-        "fallback": "Georgia, serif"
+        "family": "Shippori Mincho",
+        "fallback": "Georgia, serif",
+        "googleFont": "Shippori Mincho"
       },
       {
         "name": "Font / St Body",
         "cssVar": "--font-st-body",
-        "family": "var(--font-sato-sans)",
-        "fallback": "var(--font-sato-japanese), sans-serif"
+        "family": "DM Sans",
+        "fallback": "var(--font-sato-japanese), sans-serif",
+        "googleFont": "DM Sans"
       },
       {
         "name": "Font / Sato Japanese",
         "cssVar": "--font-sato-japanese",
-        "family": "var(--font-sato-mincho)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Shippori Mincho",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Shippori Mincho"
       },
       {
         "name": "Font / DM Sans",
-        "cssVar": "--font-dm-sans",
+        "cssVar": "--font-sato-sans",
         "family": "DM Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "DM Sans"
       },
       {
         "name": "Font / Shippori Mincho",
-        "cssVar": "--font-shippori-mincho",
+        "cssVar": "--font-sato-mincho",
         "family": "Shippori Mincho",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Shippori Mincho"

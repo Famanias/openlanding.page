@@ -51,21 +51,21 @@
     "fonts": [
       {
         "name": "Font / Newsreader",
-        "cssVar": "--font-newsreader",
+        "cssVar": "--avl-newsreader",
         "family": "Newsreader",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Newsreader"
       },
       {
         "name": "Font / Manrope",
-        "cssVar": "--font-manrope",
+        "cssVar": "--avl-manrope",
         "family": "Manrope",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Manrope"
       },
       {
         "name": "Font / DM Mono",
-        "cssVar": "--font-dm-mono",
+        "cssVar": "--avl-mono",
         "family": "DM Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "DM Mono"

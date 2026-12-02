@@ -75,21 +75,21 @@
     "fonts": [
       {
         "name": "Font / DM Serif Display",
-        "cssVar": "--font-dm-serif-display",
+        "cssVar": "--font-handoff-display",
         "family": "DM Serif Display",
         "fallback": "system-ui, sans-serif",
         "googleFont": "DM Serif Display"
       },
       {
         "name": "Font / Geist",
-        "cssVar": "--font-geist",
+        "cssVar": "--font-handoff-body",
         "family": "Geist",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Geist"
       },
       {
         "name": "Font / Geist Mono",
-        "cssVar": "--font-geist-mono",
+        "cssVar": "--font-handoff-mono",
         "family": "Geist Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Geist Mono"

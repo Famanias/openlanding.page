@@ -88,38 +88,41 @@
       {
         "name": "Font / Tc Display",
         "cssVar": "--font-tc-display",
-        "family": "var(--font-truecut-display)",
-        "fallback": "Impact, sans-serif"
+        "family": "Archivo Black",
+        "fallback": "Impact, sans-serif",
+        "googleFont": "Archivo Black"
       },
       {
         "name": "Font / Tc Body",
         "cssVar": "--font-tc-body",
-        "family": "var(--font-truecut-body)",
-        "fallback": "ui-sans-serif, sans-serif"
+        "family": "Manrope",
+        "fallback": "ui-sans-serif, sans-serif",
+        "googleFont": "Manrope"
       },
       {
         "name": "Font / Tc Mono",
         "cssVar": "--font-tc-mono",
-        "family": "var(--font-truecut-mono)",
-        "fallback": "ui-monospace, monospace"
+        "family": "IBM Plex Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "IBM Plex Mono"
       },
       {
         "name": "Font / Archivo Black",
-        "cssVar": "--font-archivo-black",
+        "cssVar": "--font-truecut-display",
         "family": "Archivo Black",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Archivo Black"
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--font-truecut-mono",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"
       },
       {
         "name": "Font / Manrope",
-        "cssVar": "--font-manrope",
+        "cssVar": "--font-truecut-body",
         "family": "Manrope",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Manrope"

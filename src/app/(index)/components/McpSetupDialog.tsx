@@ -3,14 +3,20 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
-import { Check, Copy, X } from "@phosphor-icons/react/dist/ssr";
+import { Check, Copy, DownloadSimple, X } from "@phosphor-icons/react/dist/ssr";
 import { SITE_URL } from "../../../lib/site";
 import type { GalleryTemplate } from "../data/categories";
 import { fetchPromptText } from "./detail/CopyPromptButton";
 import { fetchWebflowPrompt } from "./detail/CopyWebflowPromptButton";
-import { promptPath } from "./detail/detail-content";
+import {
+  elementorTemplatePath,
+  promptPath,
+  wordpressPromptPath,
+  wordpressThemeZipPath,
+} from "./detail/detail-content";
 
 export type McpDialogTemplate = Pick<GalleryTemplate, "slug" | "title">;
+export type PromptCopyKind = "prompt" | "webflow" | "wordpress" | "elementor" | "mcp";
 
 export const OPENLANDING_MCP_CONFIG_JSON = JSON.stringify(
   {
@@ -27,16 +33,69 @@ export const OPENLANDING_MCP_CONFIG_JSON = JSON.stringify(
   2
 );
 
+interface PromptOptionConfig {
+  kind: Exclude<PromptCopyKind, "mcp">;
+  label: string;
+  copiedLabel: string;
+  badge: string;
+  errorMessage: string;
+  describe: (title: string) => string;
+  loadPrompt: (slug: string) => Promise<string>;
+}
+
+const PROMPT_OPTIONS: readonly PromptOptionConfig[] = [
+  {
+    kind: "prompt",
+    label: "Copy code prompt",
+    copiedLabel: "Copied code prompt",
+    badge: "Next.js",
+    errorMessage: "Couldn't copy code prompt. Please try again.",
+    describe: (title) =>
+      `Full implementation brief for rebuilding ${title} in Next.js 16, React 19, and Tailwind CSS.`,
+    loadPrompt: (slug) => fetchPromptText(promptPath(slug)),
+  },
+  {
+    kind: "webflow",
+    label: "Copy Webflow prompt",
+    copiedLabel: "Copied Webflow prompt",
+    badge: "Webflow MCP",
+    errorMessage: "Couldn't copy Webflow prompt. Please try again.",
+    describe: (title) =>
+      `Step-by-step Webflow MCP playbook mapping ${title}'s variables, fonts, assets, and sections.`,
+    loadPrompt: (slug) => fetchWebflowPrompt(slug),
+  },
+  {
+    kind: "wordpress",
+    label: "Copy WordPress prompt",
+    copiedLabel: "Copied WordPress prompt",
+    badge: "Block Theme · MCP",
+    errorMessage: "Couldn't copy WordPress prompt. Please try again.",
+    describe: (title) =>
+      `WordPress 6.6+ Block Theme (theme.json v3) & WordPress MCP Adapter playbook for ${title}.`,
+    loadPrompt: (slug) => fetchPromptText(wordpressPromptPath(slug)),
+  },
+  {
+    kind: "elementor",
+    label: "Copy Elementor prompt",
+    copiedLabel: "Copied Elementor prompt",
+    badge: "Elementor JSON",
+    errorMessage: "Couldn't copy Elementor prompt. Please try again.",
+    describe: (title) =>
+      `Elementor Free/Pro Flexbox Container v0.4 import playbook and design tokens for ${title}.`,
+    loadPrompt: (slug) => fetchPromptText(wordpressPromptPath(slug, "elementor")),
+  },
+];
+
 export interface McpSetupDialogProps {
   open: boolean;
   onClose: () => void;
   template?: McpDialogTemplate;
-  onCopied?: (kind: "prompt" | "webflow" | "mcp") => void;
+  onCopied?: (kind: PromptCopyKind) => void;
 }
 
 export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDialogProps) {
   const [mounted, setMounted] = useState(false);
-  const [copiedKind, setCopiedKind] = useState<"prompt" | "webflow" | "mcp" | null>(null);
+  const [copiedKind, setCopiedKind] = useState<PromptCopyKind | null>(null);
   const [copyError, setCopyError] = useState("");
 
   useEffect(() => {
@@ -60,7 +119,7 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
 
   if (!open) return null;
 
-  const copyText = async (text: string, kind: "prompt" | "webflow" | "mcp") => {
+  const copyText = async (text: string, kind: PromptCopyKind) => {
     setCopyError("");
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
@@ -72,25 +131,14 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
     }
   };
 
-  const handleCopyCodePrompt = async () => {
+  const handleCopyPrompt = async (option: PromptOptionConfig) => {
     if (!template) return;
     setCopyError("");
     try {
-      const prompt = await fetchPromptText(promptPath(template.slug));
-      await copyText(prompt, "prompt");
+      const prompt = await option.loadPrompt(template.slug);
+      await copyText(prompt, option.kind);
     } catch {
-      setCopyError("Couldn't copy code prompt. Please try again.");
-    }
-  };
-
-  const handleCopyWebflowPrompt = async () => {
-    if (!template) return;
-    setCopyError("");
-    try {
-      const webflowPrompt = await fetchWebflowPrompt(template.slug);
-      await copyText(webflowPrompt, "webflow");
-    } catch {
-      setCopyError("Couldn't copy Webflow prompt. Please try again.");
+      setCopyError(option.errorMessage);
     }
   };
 
@@ -115,12 +163,12 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
         <div className="community-dialog-header">
           <div>
             <h2 id="mcp-setup-title" className="community-dialog-title">
-              {template ? `Copy ${template.title} prompt` : "Import templates to Webflow via MCP"}
+              {template ? `Copy ${template.title} prompt` : "Import templates to Webflow & WordPress via MCP"}
             </h2>
             <p className="community-dialog-subtitle">
               {template
-                ? "Choose a prompt for your AI coding agent, or connect the OpenLanding + Webflow MCP servers below."
-                : "Connect the OpenLanding MCP alongside the official Webflow MCP in Claude Desktop, Cursor, Claude Code, or Antigravity."}
+                ? "Choose a prompt for your AI coding agent, download WordPress/Elementor exports, or connect the OpenLanding MCP below."
+                : "Connect the OpenLanding MCP alongside Webflow MCP or the WordPress MCP Adapter in Claude Desktop, Cursor, Claude Code, or Antigravity."}
             </p>
           </div>
           <button
@@ -134,79 +182,98 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
         </div>
 
         {template && (
-          <div className="request-options-grid prompt-modal-options">
-            <button
-              type="button"
-              className="community-consent-item prompt-modal-option"
+          <>
+            <div className="request-options-grid prompt-modal-options">
+              {PROMPT_OPTIONS.map((option) => {
+                const isCopied = copiedKind === option.kind;
+                return (
+                  <button
+                    key={option.kind}
+                    type="button"
+                    className="community-consent-item prompt-modal-option"
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-start",
+                      gap: "8px",
+                      padding: "14px",
+                      textAlign: "left",
+                      borderColor: isCopied ? "var(--color-success)" : undefined,
+                    }}
+                    onClick={() => handleCopyPrompt(option)}
+                    data-copied={isCopied}
+                  >
+                    <div
+                      className="prompt-modal-option-head"
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        width: "100%",
+                        gap: "8px",
+                      }}
+                    >
+                      <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px", whiteSpace: "nowrap" }}>
+                        {isCopied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                        <span>{isCopied ? option.copiedLabel : option.label}</span>
+                      </strong>
+                      <span className="nav-github-stars prompt-modal-badge">{option.badge}</span>
+                    </div>
+                    <p className="community-field-hint prompt-modal-option-desc">
+                      {option.describe(template.title)}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              className="prompt-modal-downloads"
               style={{
                 display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
+                flexWrap: "wrap",
+                alignItems: "center",
                 gap: "8px",
-                padding: "14px",
-                textAlign: "left",
-                borderColor: copiedKind === "prompt" ? "var(--color-success)" : undefined,
               }}
-              onClick={handleCopyCodePrompt}
-              data-copied={copiedKind === "prompt"}
             >
-              <div
-                className="prompt-modal-option-head"
+              <span className="community-field-hint" style={{ marginRight: "auto" }}>
+                Direct WordPress exports:
+              </span>
+              <a
+                href={wordpressThemeZipPath(template.slug)}
+                download={`openlanding-${template.slug}-wp-theme.zip`}
+                className="community-secondary-btn"
                 style={{
-                  display: "flex",
-                  justifyContent: "space-between",
+                  display: "inline-flex",
                   alignItems: "center",
-                  width: "100%",
-                  gap: "8px",
+                  gap: "6px",
+                  minHeight: "34px",
+                  padding: "6px 12px",
+                  fontSize: "12px",
+                  textDecoration: "none",
                 }}
               >
-                <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px", whiteSpace: "nowrap" }}>
-                  {copiedKind === "prompt" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                  <span>{copiedKind === "prompt" ? "Copied code prompt" : "Copy code prompt"}</span>
-                </strong>
-                <span className="nav-github-stars prompt-modal-badge">Next.js</span>
-              </div>
-              <p className="community-field-hint prompt-modal-option-desc">
-                Full implementation brief for rebuilding {template.title} in Next.js 16, React 19, and Tailwind CSS.
-              </p>
-            </button>
-
-            <button
-              type="button"
-              className="community-consent-item prompt-modal-option"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: "8px",
-                padding: "14px",
-                textAlign: "left",
-                borderColor: copiedKind === "webflow" ? "var(--color-success)" : undefined,
-              }}
-              onClick={handleCopyWebflowPrompt}
-              data-copied={copiedKind === "webflow"}
-            >
-              <div
-                className="prompt-modal-option-head"
+                <DownloadSimple size={15} aria-hidden="true" />
+                <span>WordPress Theme (.zip)</span>
+              </a>
+              <a
+                href={elementorTemplatePath(template.slug, true)}
+                download={`${template.slug}-elementor.json`}
+                className="community-secondary-btn"
                 style={{
-                  display: "flex",
-                  justifyContent: "space-between",
+                  display: "inline-flex",
                   alignItems: "center",
-                  width: "100%",
-                  gap: "8px",
+                  gap: "6px",
+                  minHeight: "34px",
+                  padding: "6px 12px",
+                  fontSize: "12px",
+                  textDecoration: "none",
                 }}
               >
-                <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px", whiteSpace: "nowrap" }}>
-                  {copiedKind === "webflow" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                  <span>{copiedKind === "webflow" ? "Copied Webflow prompt" : "Copy Webflow prompt"}</span>
-                </strong>
-                <span className="nav-github-stars prompt-modal-badge">Webflow MCP</span>
-              </div>
-              <p className="community-field-hint prompt-modal-option-desc">
-                Step-by-step Webflow MCP playbook mapping {template.title}&apos;s variables, fonts, assets, and sections.
-              </p>
-            </button>
-          </div>
+                <DownloadSimple size={15} aria-hidden="true" />
+                <span>Elementor (.json)</span>
+              </a>
+            </div>
+          </>
         )}
 
         <div className="community-field-group prompt-modal-mcp-section">

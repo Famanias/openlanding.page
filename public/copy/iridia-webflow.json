@@ -119,8 +119,9 @@
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-plus-jakarta)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
       },
       {
         "name": "Font / Mono",
@@ -130,11 +131,25 @@
         "googleFont": "JetBrains Mono"
       },
       {
+        "name": "Font / JetBrains Mono",
+        "cssVar": "--font-jetbrains-mono",
+        "family": "JetBrains Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "JetBrains Mono"
+      },
+      {
         "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
+        "cssVar": "--font-plus-jakarta",
         "family": "Plus Jakarta Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / Space Grotesk",
+        "cssVar": "--font-space-grotesk",
+        "family": "Space Grotesk",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Space Grotesk"
       }
     ],
     "sizes": []

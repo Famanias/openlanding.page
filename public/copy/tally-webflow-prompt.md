@@ -48,6 +48,9 @@ Create or select a Variable Collection named **`TALLY Tokens`**, then create the
 | `Font / Display` | `--font-display` | `Besley` | Google Font: `Besley` |
 | `Font / Body` | `--font-body` | `Public Sans` | Google Font: `Public Sans` |
 | `Font / Mono` | `--font-mono` | `Overpass Mono` | Google Font: `Overpass Mono` |
+| `Font / Besley` | `--font-besley` | `Besley` | Google Font: `Besley` |
+| `Font / Overpass Mono` | `--font-overpass-mono` | `Overpass Mono` | Google Font: `Overpass Mono` |
+| `Font / Public Sans` | `--font-public-sans` | `Public Sans` | Google Font: `Public Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -64,8 +64,9 @@
       {
         "name": "Font / Arl Display",
         "cssVar": "--font-arl-display",
-        "family": "var(--font-playfair)",
-        "fallback": "Georgia, serif"
+        "family": "Playfair Display",
+        "fallback": "Georgia, serif",
+        "googleFont": "Playfair Display"
       },
       {
         "name": "Font / Arl Body",
@@ -77,19 +78,34 @@
       {
         "name": "Font / Arl Mono",
         "cssVar": "--font-arl-mono",
-        "family": "Geist Mono",
+        "family": "Geist",
         "fallback": "ui-monospace, monospace",
-        "googleFont": "Geist Mono"
+        "googleFont": "Geist"
       },
       {
         "name": "Font / Outlier",
         "cssVar": "--font-outlier",
-        "family": "var(--font-geist-mono)",
-        "fallback": "ui-monospace, monospace"
+        "family": "Geist",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "Geist"
+      },
+      {
+        "name": "Font / Geist",
+        "cssVar": "--font-geist-sans",
+        "family": "Geist",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Geist"
+      },
+      {
+        "name": "Font / Geist Mono",
+        "cssVar": "--font-geist-mono",
+        "family": "Geist Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Geist Mono"
       },
       {
         "name": "Font / Playfair Display",
-        "cssVar": "--font-playfair-display",
+        "cssVar": "--font-playfair",
         "family": "Playfair Display",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Playfair Display"

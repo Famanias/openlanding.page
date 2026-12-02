@@ -52,9 +52,9 @@ Create or select a Variable Collection named **`Understudy Tokens`**, then creat
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Google Sans Code` | `--font-google-sans-code` | `Google Sans Code` | Google Font: `Google Sans Code` |
-| `Font / Google Sans Flex` | `--font-google-sans-flex` | `Google Sans Flex` | Google Font: `Google Sans Flex` |
-| `Font / Literata` | `--font-literata` | `Literata` | Google Font: `Literata` |
+| `Font / Google Sans Code` | `--font-us-code` | `Google Sans Code` | Google Font: `Google Sans Code` |
+| `Font / Google Sans Flex` | `--font-us-flex` | `Google Sans Flex` | Google Font: `Google Sans Flex` |
+| `Font / Literata` | `--font-us-literata` | `Literata` | Google Font: `Literata` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -119,6 +119,6 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
 - **Understudy Scoped Styles (Part 1/3)** (`understudy-styles-1`, placement: `head`, 44961 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **Understudy Scoped Styles (Part 2/3)** (`understudy-styles-2`, placement: `head`, 44992 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **Understudy Scoped Styles (Part 3/3)** (`understudy-styles-3`, placement: `head`, 33192 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Understudy Scoped Styles (Part 2/3)** (`understudy-styles-2`, placement: `head`, 44931 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Understudy Scoped Styles (Part 3/3)** (`understudy-styles-3`, placement: `head`, 32673 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **Understudy Interactive Runtime Bridge** (`understudy-runtime-1`, placement: `footer`, 347 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard.

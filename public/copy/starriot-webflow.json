@@ -171,6 +171,27 @@
         "cssVar": "--font-mono",
         "family": "SFMono-Regular",
         "fallback": "Consolas, Liberation Mono, Menlo, monospace"
+      },
+      {
+        "name": "Font / Anton",
+        "cssVar": "--font-anton",
+        "family": "Anton",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Anton"
+      },
+      {
+        "name": "Font / Public Sans",
+        "cssVar": "--font-public-sans",
+        "family": "Public Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Public Sans"
+      },
+      {
+        "name": "Font / JetBrains Mono",
+        "cssVar": "--font-jetbrains-mono",
+        "family": "JetBrains Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "JetBrains Mono"
       }
     ],
     "sizes": [

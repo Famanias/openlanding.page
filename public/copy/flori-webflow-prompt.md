@@ -44,9 +44,9 @@ Create or select a Variable Collection named **`Flori Tokens`**, then create the
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Lora` | `--font-lora` | `Lora` | Google Font: `Lora` |
-| `Font / Outfit` | `--font-outfit` | `Outfit` | Google Font: `Outfit` |
-| `Font / Caveat` | `--font-caveat` | `Caveat` | Google Font: `Caveat` |
+| `Font / Lora` | `--font-flori-lora` | `Lora` | Google Font: `Lora` |
+| `Font / Outfit` | `--font-flori-outfit` | `Outfit` | Google Font: `Outfit` |
+| `Font / Caveat` | `--font-flori-caveat` | `Caveat` | Google Font: `Caveat` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

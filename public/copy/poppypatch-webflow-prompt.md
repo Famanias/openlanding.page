@@ -42,7 +42,7 @@ Create or select a Variable Collection named **`Poppy Patch Tokens`**, then crea
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
 | `Font / Fraunces` | `--font-fraunces` | `Fraunces` | Google Font: `Fraunces` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Plus Jakarta Sans` | `--font-jakarta` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
 | `Font / Caveat` | `--font-caveat` | `Caveat` | Google Font: `Caveat` |
 
 ### Size Variables (`create_size_variable`)

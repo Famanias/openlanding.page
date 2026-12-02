@@ -63,21 +63,21 @@
     "fonts": [
       {
         "name": "Font / DM Sans",
-        "cssVar": "--font-dm-sans",
+        "cssVar": "--aw-font-dm",
         "family": "DM Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "DM Sans"
       },
       {
         "name": "Font / Fraunces",
-        "cssVar": "--font-fraunces",
+        "cssVar": "--aw-font-fraunces",
         "family": "Fraunces",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Fraunces"
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--aw-font-mono",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"

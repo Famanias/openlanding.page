@@ -32,10 +32,10 @@ Create or select a Variable Collection named **`TRACE Tokens`**, then create the
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Trace Display` | `--font-trace-display` | `var(--font-trace-sans)` | Fallback: `system-ui, sans-serif` |
-| `Font / Trace Mono` | `--font-trace-mono` | `var(--font-trace-mono-source)` | Fallback: `ui-monospace, monospace` |
-| `Font / DM Mono` | `--font-dm-mono` | `DM Mono` | Google Font: `DM Mono` |
-| `Font / Space Grotesk` | `--font-space-grotesk` | `Space Grotesk` | Google Font: `Space Grotesk` |
+| `Font / Trace Display` | `--font-trace-display` | `Space Grotesk` | Google Font: `Space Grotesk` |
+| `Font / Trace Mono` | `--font-trace-mono` | `DM Mono` | Google Font: `DM Mono` |
+| `Font / DM Mono` | `--font-trace-mono-source` | `DM Mono` | Google Font: `DM Mono` |
+| `Font / Space Grotesk` | `--font-trace-sans` | `Space Grotesk` | Google Font: `Space Grotesk` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

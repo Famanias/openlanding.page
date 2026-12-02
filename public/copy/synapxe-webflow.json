@@ -168,12 +168,27 @@
       {
         "name": "Font / Mono Tech",
         "cssVar": "--font-mono-tech",
-        "family": "var(--font-jetbrains)",
-        "fallback": "monospace"
+        "family": "JetBrains Mono",
+        "fallback": "monospace",
+        "googleFont": "JetBrains Mono"
+      },
+      {
+        "name": "Font / Oswald",
+        "cssVar": "--font-oswald",
+        "family": "Oswald",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Oswald"
+      },
+      {
+        "name": "Font / Manrope",
+        "cssVar": "--font-manrope",
+        "family": "Manrope",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Manrope"
       },
       {
         "name": "Font / JetBrains Mono",
-        "cssVar": "--font-jetbrains-mono",
+        "cssVar": "--font-jetbrains",
         "family": "JetBrains Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "JetBrains Mono"

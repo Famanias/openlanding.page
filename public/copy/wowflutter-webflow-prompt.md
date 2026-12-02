@@ -37,6 +37,9 @@ Create or select a Variable Collection named **`WOWFLUTTER Tokens`**, then creat
 | `Font / Display` | `--font-display` | `Young Serif` | Google Font: `Young Serif` |
 | `Font / Body` | `--font-body` | `Newsreader` | Google Font: `Newsreader` |
 | `Font / Mono` | `--font-mono` | `Courier Prime` | Google Font: `Courier Prime` |
+| `Font / Courier Prime` | `--font-courier-prime` | `Courier Prime` | Google Font: `Courier Prime` |
+| `Font / Newsreader` | `--font-newsreader` | `Newsreader` | Google Font: `Newsreader` |
+| `Font / Young Serif` | `--font-young-serif` | `Young Serif` | Google Font: `Young Serif` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
