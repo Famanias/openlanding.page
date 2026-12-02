@@ -1,8 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { BracketsAngle } from "@phosphor-icons/react/dist/ssr";
-import { catalogIndexPath } from "../../../lib/catalog-routes";
 import type { HubBreadcrumbItem } from "../../../lib/hub-json-ld";
+import { Header } from "../components/Header";
+import { Footer } from "../components/Footer";
 
 export function CatalogBreadcrumb({
   breadcrumbs,
@@ -46,58 +46,17 @@ export function CatalogChrome({
   children: React.ReactNode;
 }) {
   return (
-    <div className="catalog-shell">
-      <header className="catalog-header">
-        <div className="page-container catalog-container catalog-header-inner">
-          <Link href="/" className="wordmark" aria-label="openlandingpage home">
-            <BracketsAngle size={22} weight="bold" aria-hidden="true" />
-            <span>openlandingpage</span>
-          </Link>
-          <nav className="catalog-nav" aria-label="Catalog Navigation">
-            <Link href="/#gallery">Gallery</Link>
-            <Link
-              href={catalogIndexPath()}
-              aria-current={currentNav === "index" ? "page" : undefined}
-            >
-              All templates
-            </Link>
-            <Link href="/#faq">FAQ</Link>
-            <Link href="/about" aria-current={currentNav === "about" ? "page" : undefined}>
-              About
-            </Link>
-            <a
-              href="https://github.com/Famanias/openlanding.page"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-          </nav>
-        </div>
-      </header>
+    <div className="site-shell catalog-shell">
+      <Header isHome={false} currentNav={currentNav} />
 
-      <main className="catalog-main">
+      <main id="main-content" className="catalog-main">
         <div className="page-container catalog-container">
           {breadcrumbs && <CatalogBreadcrumb breadcrumbs={breadcrumbs} />}
           {children}
         </div>
       </main>
 
-      <footer className="catalog-footer">
-        <div className="page-container catalog-container catalog-footer-inner">
-          <p className="m-0">
-            OpenLandingPage (Open Landing Page): free, MIT-licensed landing page templates with full source and AI
-            rebuild prompts.
-          </p>
-          <div className="catalog-footer-links">
-            <Link href="/">Gallery</Link>
-            <Link href={catalogIndexPath()}>All templates</Link>
-            <Link href="/about">About</Link>
-            <Link href="/community-terms">Community terms</Link>
-            <Link href="/community-privacy">Privacy</Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

@@ -132,6 +132,7 @@ expect(html).toContain('href="/templates/tally"');
   it("strips promptMarkdown from client props and keeps templates.ts out of homepage client imports", () => {
     expect("promptMarkdown" in galleryTemplates[0]).toBe(false);
     const clientFiles = [
+      "Header.tsx",
       "GalleryShell.tsx",
       "TemplateGallery.tsx",
       "TemplateCard.tsx",
