@@ -11,10 +11,12 @@ import {
 } from "./community/SubmissionDialog";
 import { updateGalleryFilters, useGalleryFilters } from "./useGalleryFilters";
 
+export type SiteNavSection = "index" | "category" | "about" | "mcp" | "skill" | "figma-plugin";
+
 export interface HeaderProps {
   /** On "/" the search box controls live gallery filters; on subpages it navigates to "/?q=...#gallery". */
   isHome?: boolean;
-  currentNav?: "index" | "category" | "about";
+  currentNav?: SiteNavSection;
 }
 
 export function Header({ isHome = true, currentNav }: HeaderProps = {}) {
@@ -139,6 +141,13 @@ export function Header({ isHome = true, currentNav }: HeaderProps = {}) {
               className="nav-link"
             >
               All templates
+            </Link>
+            <Link
+              href="/mcp"
+              aria-current={currentNav === "mcp" ? "page" : undefined}
+              className="nav-link"
+            >
+              MCP
             </Link>
             <a href={isHome ? "#faq" : "/#faq"} className="nav-link">
               FAQ
