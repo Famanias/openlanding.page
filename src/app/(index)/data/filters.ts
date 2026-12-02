@@ -1,4 +1,4 @@
-import { CATEGORIES, type CategoryId, type TemplateItem, getTemplateCategories } from "./templates";
+import { CATEGORIES, type CategoryId, type GalleryTemplate, getTemplateCategories } from "./categories";
 
 export const MODEL_FILTERS = [
   { id: "all", label: "All models" },
@@ -30,7 +30,7 @@ export function readFilters(search: string): GalleryFilters {
   };
 }
 
-export function filterTemplates(templates: TemplateItem[], filters: Pick<GalleryFilters, "category" | "model" | "query">) {
+export function filterTemplates<T extends GalleryTemplate>(templates: readonly T[], filters: Pick<GalleryFilters, "category" | "model" | "query">): T[] {
   const terms = filters.query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return templates.filter((template) => {
     const templateCategories = getTemplateCategories(template);
@@ -45,9 +45,9 @@ export function filterTemplates(templates: TemplateItem[], filters: Pick<Gallery
   });
 }
 
-export function sortTemplates(templates: TemplateItem[], sort: SortKey, dir: SortDirection,
-  counts?: Record<string, { up: number; down: number }>) {
-  const newest = (a: TemplateItem, b: TemplateItem) =>
+export function sortTemplates<T extends GalleryTemplate>(templates: readonly T[], sort: SortKey, dir: SortDirection,
+  counts?: Record<string, { up: number; down: number }>): T[] {
+  const newest = (a: T, b: T) =>
     b.createdAt.localeCompare(a.createdAt) || b.registrationOrder - a.registrationOrder;
   return templates.slice().sort((a, b) => {
     if (sort === "likes" && counts) {

@@ -3,7 +3,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { CATEGORIES, type CategoryId } from "../data/templates";
+import { CATEGORIES, type CategoryId } from "../data/categories";
 import { MODEL_FILTERS, type ModelFilter, type SortKey, type SortDirection } from "../data/filters";
 
 export interface FilterBarProps {

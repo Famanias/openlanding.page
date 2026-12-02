@@ -1,18 +1,22 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it, expect } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { GalleryShell } from "./GalleryShell";
-import { TEMPLATES } from "../data/templates";
+import { TEMPLATES, toGalleryTemplate } from "../data/templates";
+
+const galleryTemplates = TEMPLATES.map(toGalleryTemplate);
 
 describe("GalleryShell", () => {
   it("renders gallery section with id='gallery' and accessibility label", () => {
-    const html = renderToStaticMarkup(<GalleryShell />);
+    const html = renderToStaticMarkup(<GalleryShell templates={galleryTemplates} />);
     expect(html).toContain('id="gallery"');
     expect(html).toContain('aria-label="Template gallery"');
   });
 
   it("renders FilterBar with category tabs and initial counts", () => {
-    const html = renderToStaticMarkup(<GalleryShell />);
+    const html = renderToStaticMarkup(<GalleryShell templates={galleryTemplates} />);
     expect(html).toContain('role="tablist"');
     expect(html).toContain("All");
     expect(html).toContain("Studio");
@@ -24,7 +28,7 @@ describe("GalleryShell", () => {
   });
 
   it("renders active template cards and excludes archived templates", () => {
-    const html = renderToStaticMarkup(<GalleryShell />);
+    const html = renderToStaticMarkup(<GalleryShell templates={galleryTemplates} />);
     expect(html).toContain('href="/templates/ctrlroom"');
     expect(html).toContain('href="/templates/noiseclub"');
     expect(html).toContain('href="/templates/warpwander"');
@@ -113,7 +117,7 @@ expect(html).toContain('href="/templates/tally"');
   });
 
   it("renders the first template card eagerly and others lazily", () => {
-    const html = renderToStaticMarkup(<GalleryShell />);
+    const html = renderToStaticMarkup(<GalleryShell templates={galleryTemplates} />);
     const eagerCount = (html.match(/loading="eager"/g) || []).length;
     const lazyCount = (html.match(/loading="lazy"/g) || []).length;
     expect(eagerCount).toBe(1);
@@ -121,7 +125,26 @@ expect(html).toContain('href="/templates/tally"');
   });
 
   it("renders responsive grid container with 5 columns on desktop", () => {
-    const html = renderToStaticMarkup(<GalleryShell />);
+    const html = renderToStaticMarkup(<GalleryShell templates={galleryTemplates} />);
     expect(html).toContain("grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5");
+  });
+
+  it("strips promptMarkdown from client props and keeps templates.ts out of homepage client imports", () => {
+    expect("promptMarkdown" in galleryTemplates[0]).toBe(false);
+    const clientFiles = [
+      "GalleryShell.tsx",
+      "TemplateGallery.tsx",
+      "TemplateCard.tsx",
+      "FilterBar.tsx",
+      "McpSetupDialog.tsx",
+      "useGalleryVotes.ts",
+      "../data/filters.ts",
+      "detail/detail-content.ts",
+    ];
+    for (const rel of clientFiles) {
+      const src = fs.readFileSync(path.resolve(import.meta.dirname, rel), "utf8");
+      // Type-only imports are erased at build time; runtime imports of data/templates would bundle 468KB of promptMarkdown.
+      expect(src).not.toMatch(/import\s+(?!type\b)[^;\n]*from\s+["'][^"']*\/data\/templates["']/);
+    }
   });
 });

@@ -6,6 +6,11 @@ import { Check, Copy, X } from "@phosphor-icons/react/dist/ssr";
 import { SITE_URL } from "../../../lib/site";
 import type { ManifestTemplateInput } from "../../../lib/webflow/manifest";
 import { fetchOrBuildWebflowPrompt } from "./detail/CopyWebflowPromptButton";
+import { promptPath } from "./detail/detail-content";
+
+export type McpDialogTemplate = Omit<ManifestTemplateInput, "promptMarkdown"> & {
+  promptMarkdown?: string;
+};
 
 export const OPENLANDING_MCP_CONFIG_JSON = JSON.stringify(
   {
@@ -25,7 +30,7 @@ export const OPENLANDING_MCP_CONFIG_JSON = JSON.stringify(
 export interface McpSetupDialogProps {
   open: boolean;
   onClose: () => void;
-  template?: ManifestTemplateInput;
+  template?: McpDialogTemplate;
   onCopied?: (kind: "prompt" | "webflow" | "mcp") => void;
 }
 
@@ -69,14 +74,30 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
 
   const handleCopyCodePrompt = async () => {
     if (!template) return;
-    await copyText(template.promptMarkdown, "prompt");
+    setCopyError("");
+    try {
+      const res = await fetch(promptPath(template.slug));
+      const text = res.ok ? await res.text() : "";
+      const prompt = text.trim().length > 0 ? text : (template.promptMarkdown ?? "");
+      if (!prompt) throw new Error("Prompt unavailable");
+      await copyText(prompt, "prompt");
+    } catch {
+      if (template.promptMarkdown) {
+        await copyText(template.promptMarkdown, "prompt");
+      } else {
+        setCopyError("Couldn't copy code prompt. Please try again.");
+      }
+    }
   };
 
   const handleCopyWebflowPrompt = async () => {
     if (!template) return;
     setCopyError("");
     try {
-      const webflowPrompt = await fetchOrBuildWebflowPrompt(template);
+      const webflowPrompt = await fetchOrBuildWebflowPrompt({
+        ...template,
+        promptMarkdown: template.promptMarkdown ?? "",
+      });
       await copyText(webflowPrompt, "webflow");
     } catch {
       setCopyError("Couldn't copy Webflow prompt. Please try again.");
