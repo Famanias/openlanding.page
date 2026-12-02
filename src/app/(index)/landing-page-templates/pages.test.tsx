@@ -60,7 +60,8 @@ describe("category hub pages", () => {
     const shellHtml = renderToStaticMarkup(
       CategoryHubPage({ params: Promise.resolve({ id: "3d" }) }),
     );
-    expect(shellHtml).toContain('class="catalog-header"');
+    expect(shellHtml).toContain('class="site-header"');
+    expect(shellHtml).toContain('class="site-footer"');
     expect(shellHtml).toContain('aria-label="Breadcrumb"');
     expect(shellHtml).toContain("More template categories");
 

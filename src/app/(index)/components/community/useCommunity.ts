@@ -21,6 +21,14 @@ export interface UseCommunityResult {
   retry: () => void;
 }
 
+export const COMMUNITY_SEARCH_DEBOUNCE_MS = 250;
+
+export function getCommunitySearchDelay(previousQuery: string, nextQuery: string): number {
+  return previousQuery !== nextQuery && nextQuery.trim().length > 0
+    ? COMMUNITY_SEARCH_DEBOUNCE_MS
+    : 0;
+}
+
 export function useCommunity({
   query,
   downloadsOnly,
@@ -37,8 +45,12 @@ export function useCommunity({
   const generationRef = useRef<number>(0);
   const activeControllerRef = useRef<AbortController | null>(null);
   const loadingMoreCursorRef = useRef<string | null>(null);
+  const previousQueryRef = useRef<string>(query);
 
   useEffect(() => {
+    const delay = getCommunitySearchDelay(previousQueryRef.current, query);
+    previousQueryRef.current = query;
+
     if (!enabled) {
       activeControllerRef.current?.abort();
       activeControllerRef.current = null;
@@ -54,44 +66,52 @@ export function useCommunity({
     activeControllerRef.current = controller;
     loadingMoreCursorRef.current = null;
 
-    setLoading(true);
-    setError(null);
-    setErrorCode(null);
+    const runFetch = () => {
+      setLoading(true);
+      setError(null);
+      setErrorCode(null);
 
-    void (async () => {
-      try {
-        const page = await getCommunityPage(
-          baseUrl,
-          { query, downloadsOnly },
-          controller.signal,
-        );
-        if (controller.signal.aborted || generationRef.current !== currentGen) {
-          return;
+      void (async () => {
+        try {
+          const page = await getCommunityPage(
+            baseUrl,
+            { query, downloadsOnly },
+            controller.signal,
+          );
+          if (controller.signal.aborted || generationRef.current !== currentGen) {
+            return;
+          }
+          setItems(page.items);
+          setNextCursor(page.nextCursor);
+          setLoading(false);
+        } catch (err) {
+          if (
+            controller.signal.aborted ||
+            generationRef.current !== currentGen ||
+            (err as { name?: string })?.name === "AbortError"
+          ) {
+            return;
+          }
+          setItems([]);
+          setNextCursor(null);
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Community gallery is temporarily unavailable.",
+          );
+          setErrorCode(err instanceof CommunityClientError ? err.code : "service_error");
+          setLoading(false);
         }
-        setItems(page.items);
-        setNextCursor(page.nextCursor);
-        setLoading(false);
-      } catch (err) {
-        if (
-          controller.signal.aborted ||
-          generationRef.current !== currentGen ||
-          (err as { name?: string })?.name === "AbortError"
-        ) {
-          return;
-        }
-        setItems([]);
-        setNextCursor(null);
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Community gallery is temporarily unavailable.",
-        );
-        setErrorCode(err instanceof CommunityClientError ? err.code : "service_error");
-        setLoading(false);
-      }
-    })();
+      })();
+    };
+
+    const timer = delay > 0 ? setTimeout(runFetch, delay) : null;
+    if (!timer) {
+      runFetch();
+    }
 
     return () => {
+      if (timer) clearTimeout(timer);
       controller.abort();
     };
   }, [baseUrl, query, downloadsOnly, enabled, reloadNonce]);

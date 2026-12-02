@@ -253,5 +253,37 @@ export default function Page() {
       expect(loaded[0]).toEqual({ slug: "orrery", title: "Orrery Optics", archived: false });
       expect(loaded[1]).toEqual({ slug: "starlight", title: "Starlight Lab", archived: true });
     });
+
+    it("loads and updates reordered and single-line RAW_TEMPLATES.push entries", () => {
+      const mockContent = `export const RAW_TEMPLATES: TemplateItem[] = [
+  {
+    slug: "talus",
+    createdAt: "2026-11-30",
+    hasDownload: true,
+    title: "talus",
+  },
+];
+RAW_TEMPLATES.push({ slug: "cinder", createdAt: "2026-12-01", title: "Cinder" });
+`;
+      const filePath = path.join(tempDir, "templates.ts");
+      fs.writeFileSync(filePath, mockContent, "utf8");
+
+      expect(loadTemplatesData(filePath)).toEqual([
+        { slug: "talus", title: "talus", archived: false },
+        { slug: "cinder", title: "Cinder", archived: false },
+      ]);
+
+      expect(updateTemplatesDataFile(filePath, "cinder", true).changed).toBe(true);
+      expect(loadTemplatesData(filePath)[1].archived).toBe(true);
+      expect(updateTemplatesDataFile(filePath, "cinder", false).changed).toBe(true);
+      expect(loadTemplatesData(filePath)[1].archived).toBe(false);
+    });
+
+    it("parses every entry in the real templates.ts registry", async () => {
+      const { RAW_TEMPLATES } = await import("../../src/app/(index)/data/templates");
+      const realPath = path.resolve(import.meta.dirname, "../../src/app/(index)/data/templates.ts");
+      const loaded = loadTemplatesData(realPath);
+      expect(loaded.map((t) => t.slug)).toEqual(RAW_TEMPLATES.map((t) => t.slug));
+    });
   });
 });

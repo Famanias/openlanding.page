@@ -602,8 +602,3 @@ Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked
 ${codeBlockLines}
 `;
 }
-
-export function buildFallbackWebflowPrompt(template: ManifestTemplateInput): string {
-  const manifest = buildWebflowManifest({ template });
-  return buildWebflowPromptMarkdown(manifest);
-}

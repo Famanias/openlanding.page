@@ -20,6 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/community-terms"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/community-privacy"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/about"), lastModified: latest, changeFrequency: "monthly", priority: 0.5 },
+    { url: absoluteUrl("/mcp"), lastModified: latest, changeFrequency: "monthly", priority: 0.7 },
+    { url: absoluteUrl("/skill"), lastModified: latest, changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/figma-plugin"), lastModified: latest, changeFrequency: "monthly", priority: 0.6 },
     ...hubEntries(latest),
   ];
 }

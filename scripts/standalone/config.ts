@@ -70,7 +70,7 @@ export function selectSlugs(args: string[], options: { root?: string; outputDire
       .filter(template => {
         if (selector === "--3d") return template.categories.includes("3d");
         if (selector === "--remaining") return !template.hasDownload;
-        if (selector === "--missing") return !fs.existsSync(path.join(outputDirectory, `${template.slug}.html`));
+        if (selector === "--missing") return template.hasDownload && !fs.existsSync(path.join(outputDirectory, `${template.slug}.html`));
         return true;
       })
       .map(template => template.slug);

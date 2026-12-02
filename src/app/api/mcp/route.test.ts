@@ -118,4 +118,57 @@ describe("/api/mcp route", () => {
     expect(badSlugJson.result.isError).toBe(true);
     expect(badSlugJson.result.content[0].text).toContain("Unknown template slug");
   });
+
+  it("rejects null payloads, oversized batches, and oversized bodies without crashing", async () => {
+    const nullRes = await POST(
+      new Request("http://localhost/api/mcp", {
+        method: "POST",
+        body: "null",
+      })
+    );
+    expect(nullRes.status).toBe(200);
+    expect(await nullRes.json()).toEqual({
+      jsonrpc: "2.0",
+      id: null,
+      error: { code: -32600, message: "Invalid Request" },
+    });
+
+    const nullBatchRes = await POST(
+      new Request("http://localhost/api/mcp", {
+        method: "POST",
+        body: "[null]",
+      })
+    );
+    expect(nullBatchRes.status).toBe(200);
+    expect(await nullBatchRes.json()).toEqual([
+      {
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32600, message: "Invalid Request" },
+      },
+    ]);
+
+    const hugeBatch = Array.from({ length: 21 }, (_, i) => ({
+      jsonrpc: "2.0",
+      id: i,
+      method: "ping",
+    }));
+    const batchRes = await POST(
+      new Request("http://localhost/api/mcp", {
+        method: "POST",
+        body: JSON.stringify(hugeBatch),
+      })
+    );
+    expect(batchRes.status).toBe(400);
+    expect((await batchRes.json()).error.code).toBe(-32600);
+
+    const hugeBodyRes = await POST(
+      new Request("http://localhost/api/mcp", {
+        method: "POST",
+        body: "x".repeat(65 * 1024),
+      })
+    );
+    expect(hugeBodyRes.status).toBe(413);
+    expect((await hugeBodyRes.json()).error.code).toBe(-32600);
+  });
 });

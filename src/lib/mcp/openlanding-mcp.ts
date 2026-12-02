@@ -248,11 +248,22 @@ function executeToolCall(name: string, args: Record<string, unknown> = {}): McpT
   }
 }
 
-function handleSingleJsonRpc(req: JsonRpcRequest): Record<string, unknown> | null {
-  const isNotification = req.id === undefined;
-  const id = req.id ?? null;
+const MAX_JSON_RPC_BATCH = 20;
 
-  if (!req || typeof req !== "object" || req.jsonrpc !== "2.0" || typeof req.method !== "string") {
+function handleSingleJsonRpc(req: unknown): Record<string, unknown> | null {
+  if (!req || typeof req !== "object" || Array.isArray(req)) {
+    return {
+      jsonrpc: "2.0",
+      id: null,
+      error: { code: -32600, message: "Invalid Request" },
+    };
+  }
+
+  const rpc = req as JsonRpcRequest;
+  const isNotification = rpc.id === undefined;
+  const id = rpc.id ?? null;
+
+  if (rpc.jsonrpc !== "2.0" || typeof rpc.method !== "string") {
     return {
       jsonrpc: "2.0",
       id,
@@ -260,7 +271,7 @@ function handleSingleJsonRpc(req: JsonRpcRequest): Record<string, unknown> | nul
     };
   }
 
-  switch (req.method) {
+  switch (rpc.method) {
     case "notifications/initialized":
     case "notifications/cancelled":
       return null;
@@ -295,7 +306,10 @@ function handleSingleJsonRpc(req: JsonRpcRequest): Record<string, unknown> | nul
       };
 
     case "tools/call": {
-      const params = req.params ?? {};
+      const params =
+        rpc.params && typeof rpc.params === "object" && !Array.isArray(rpc.params)
+          ? rpc.params
+          : {};
       const toolName = typeof params.name === "string" ? params.name : "";
       const toolArgs =
         params.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments)
@@ -314,7 +328,7 @@ function handleSingleJsonRpc(req: JsonRpcRequest): Record<string, unknown> | nul
       return {
         jsonrpc: "2.0",
         id,
-        error: { code: -32601, message: `Method not found: ${req.method}` },
+        error: { code: -32601, message: `Method not found: ${rpc.method}` },
       };
   }
 }
@@ -337,18 +351,24 @@ export async function handleJsonRpcPayload(
   }
 
   if (Array.isArray(parsed)) {
-    if (parsed.length === 0) {
+    if (parsed.length === 0 || parsed.length > MAX_JSON_RPC_BATCH) {
       return {
         status: 400,
         body: {
           jsonrpc: "2.0",
           id: null,
-          error: { code: -32600, message: "Invalid Request" },
+          error: {
+            code: -32600,
+            message:
+              parsed.length === 0
+                ? "Invalid Request"
+                : `Batch size exceeds maximum of ${MAX_JSON_RPC_BATCH}`,
+          },
         },
       };
     }
     const responses = parsed
-      .map((item) => handleSingleJsonRpc(item as JsonRpcRequest))
+      .map((item) => handleSingleJsonRpc(item))
       .filter((item): item is Record<string, unknown> => item !== null);
     if (responses.length === 0) {
       return { status: 202, body: null };
@@ -356,7 +376,7 @@ export async function handleJsonRpcPayload(
     return { status: 200, body: responses };
   }
 
-  const response = handleSingleJsonRpc(parsed as JsonRpcRequest);
+  const response = handleSingleJsonRpc(parsed);
   if (response === null) {
     return { status: 202, body: null };
   }

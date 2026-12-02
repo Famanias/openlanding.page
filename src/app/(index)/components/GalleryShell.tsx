@@ -1,24 +1,29 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import type { GalleryTemplate } from "../data/categories";
 import { setGalleryView } from "../data/gallery-view";
 import { CommunityGallery } from "./community/CommunityGallery";
-import { SubmissionDialog } from "./community/SubmissionDialog";
+import {
+  COMMUNITY_SUBMISSION_OPEN_EVENT,
+  requestOpenCommunitySubmission,
+} from "./community/SubmissionDialog";
 import { GalleryTabs } from "./GalleryTabs";
 import { TemplateGallery } from "./TemplateGallery";
 import { updateGalleryFilters, useGalleryFilters, useGalleryView } from "./useGalleryFilters";
+import { useGalleryVotes } from "./useGalleryVotes";
 
-export const COMMUNITY_SUBMISSION_OPEN_EVENT = "community-submission-open";
+export { COMMUNITY_SUBMISSION_OPEN_EVENT, requestOpenCommunitySubmission };
 
-export function requestOpenCommunitySubmission(): void {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(COMMUNITY_SUBMISSION_OPEN_EVENT));
-  }
+export interface GalleryShellProps {
+  templates: readonly GalleryTemplate[];
 }
 
-export function GalleryShell() {
+export function GalleryShell({ templates }: GalleryShellProps) {
   const filters = useGalleryFilters();
   const view = useGalleryView();
+  const slugs = useMemo(() => templates.map((template) => template.slug), [templates]);
+  const votes = useGalleryVotes(slugs);
   const [keyboardInput, setKeyboardInput] = useState(false);
 
   useEffect(() => {
@@ -61,10 +66,9 @@ export function GalleryShell() {
             onOpenSubmit={requestOpenCommunitySubmission}
           />
         ) : (
-          <TemplateGallery filters={filters} keyboardInput={keyboardInput} />
+          <TemplateGallery templates={templates} filters={filters} keyboardInput={keyboardInput} votes={votes} />
         )}
       </div>
-      <SubmissionDialog openEventName={COMMUNITY_SUBMISSION_OPEN_EVENT} />
     </section>
   );
 }

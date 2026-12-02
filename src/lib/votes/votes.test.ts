@@ -34,8 +34,10 @@ describe("one active vote per visitor", () => {
     const redis = new Redis({ url: "https://example.test", token: "test", enableAutoPipelining: false });
     const store = new UpstashVoteStore(redis);
     const evaluate = vi.spyOn(redis, "eval").mockResolvedValue([0, 0, "", 1]);
+    const hdel = vi.spyOn(redis, "hdel").mockResolvedValue(1);
     expect(await store.revoke("orrery", "hashed-visitor", "down")).toEqual({ up: 0, down: 0, myVote: null, accepted: true });
     expect(evaluate).toHaveBeenCalledExactlyOnceWith(REVOKE_SCRIPT, ["votes:{orrery}", "counts:{orrery}"], ["hashed-visitor", "down"]);
+    expect(hdel).toHaveBeenCalledExactlyOnceWith("voter:hashed-visitor", "orrery");
   });
   it("requires the visitor cookie and the same-origin checks for revocation", async () => {
     vi.stubEnv("VERCEL", "");
@@ -76,8 +78,34 @@ describe("one active vote per visitor", () => {
     const redis = new Redis({ url: "https://example.test", token: "test", enableAutoPipelining: false });
     const store = new UpstashVoteStore(redis);
     const evaluate = vi.spyOn(redis, "eval").mockResolvedValue([1, 0, "up", 0]);
+    const hset = vi.spyOn(redis, "hset").mockResolvedValue(1);
     expect(await store.vote("orrery", "hashed-visitor", "down")).toEqual({ up: 1, down: 0, myVote: "up", accepted: false });
     expect(evaluate).toHaveBeenCalledExactlyOnceWith(VOTE_SCRIPT, ["votes:{orrery}", "counts:{orrery}"], ["hashed-visitor", "down"]);
+    expect(hset).not.toHaveBeenCalled();
+
+    evaluate.mockResolvedValueOnce([1, 0, "up", 1]);
+    expect(await store.vote("orrery", "hashed-visitor", "up")).toEqual({ up: 1, down: 0, myVote: "up", accepted: true });
+    expect(hset).toHaveBeenCalledExactlyOnceWith("voter:hashed-visitor", { orrery: "up" });
+  });
+  it("reads voter history from a single Redis hash once initialized and backfills once for legacy voters", async () => {
+    const redis = new Redis({ url: "https://example.test", token: "test", enableAutoPipelining: false });
+    const store = new UpstashVoteStore(redis);
+    const pipelineSpy = vi.spyOn(redis, "pipeline");
+    const hgetall = vi.spyOn(redis, "hgetall").mockResolvedValueOnce({ _init: "1", orrery: "up", stale: "down", koji: "none" });
+    expect(await store.mine(slugs, "hashed-visitor")).toEqual({ orrery: "up" });
+    expect(hgetall).toHaveBeenCalledExactlyOnceWith("voter:hashed-visitor");
+    expect(pipelineSpy).not.toHaveBeenCalled();
+
+    hgetall.mockResolvedValueOnce(null);
+    const hgetCalls: Array<[string, string]> = [];
+    pipelineSpy.mockReturnValueOnce({
+      hget: (k: string, f: string) => { hgetCalls.push([k, f]); },
+      exec: async () => ["down", null],
+    } as never);
+    const hset = vi.spyOn(redis, "hset").mockResolvedValue(1);
+    expect(await store.mine(slugs, "legacy-visitor")).toEqual({ orrery: "down" });
+    expect(hgetCalls).toEqual([["votes:{orrery}", "legacy-visitor"], ["votes:{koji}", "legacy-visitor"]]);
+    expect(hset).toHaveBeenCalledExactlyOnceWith("voter:legacy-visitor", { _init: "1", orrery: "down" });
   });
   it("sets a secure opaque cookie, restores it and refuses to switch", async () => {
     vi.stubEnv("VERCEL", "");
@@ -134,5 +162,30 @@ describe("one active vote per visitor", () => {
     expect(dailyIpHash(secret, "1.2.3.4", date)).toHaveLength(64);
     expect(dailyIpHash(secret, "1.2.3.4", date)).not.toBe(dailyIpHash(secret, "1.2.3.4", new Date("2026-10-29T00:00:00Z")));
     expect(voterHash(secret, "1.2.3.4")).not.toBe(dailyIpHash(secret, "1.2.3.4", date));
+  });
+  it("extracts the first IP from comma-separated x-vercel-forwarded-for on Vercel", async () => {
+    vi.stubEnv("VERCEL", "1");
+    const store = new MemoryVoteStore();
+    const okReq = new NextRequest("https://gallery.test/api/votes/orrery", {
+      method: "POST",
+      headers: {
+        origin: "https://gallery.test",
+        "Content-Type": "application/json",
+        "x-vercel-forwarded-for": "203.0.113.1, 198.51.100.2",
+      },
+      body: '{"dir":"up"}',
+    });
+    expect((await handleVote(okReq, "orrery", slugs, store, secret)).status).toBe(200);
+
+    const badReq = new NextRequest("https://gallery.test/api/votes/orrery", {
+      method: "POST",
+      headers: {
+        origin: "https://gallery.test",
+        "Content-Type": "application/json",
+        "x-vercel-forwarded-for": "not-an-ip, 198.51.100.2",
+      },
+      body: '{"dir":"up"}',
+    });
+    expect((await handleVote(badReq, "orrery", slugs, store, secret)).status).toBe(503);
   });
 });

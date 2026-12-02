@@ -39,7 +39,7 @@ export interface TurnstileWidgetProps {
 
 let scriptPromise: Promise<TurnstileApi | null> | null = null;
 
-function loadTurnstileScript(): Promise<TurnstileApi | null> {
+export function loadTurnstileScript(): Promise<TurnstileApi | null> {
   if (typeof window === "undefined") {
     return Promise.resolve(null);
   }
@@ -51,18 +51,26 @@ function loadTurnstileScript(): Promise<TurnstileApi | null> {
   }
 
   scriptPromise = new Promise<TurnstileApi | null>((resolve) => {
+    const finish = (api: TurnstileApi | null, scriptEl?: HTMLScriptElement) => {
+      if (!api) {
+        scriptPromise = null;
+        scriptEl?.remove();
+      }
+      resolve(api);
+    };
+
     const existing = document.querySelector<HTMLScriptElement>(
       `script[src="${TURNSTILE_SCRIPT_SRC}"]`,
     );
     if (existing) {
       if (window.turnstile) {
-        resolve(window.turnstile);
+        finish(window.turnstile);
         return;
       }
-      existing.addEventListener("load", () => resolve(window.turnstile ?? null), {
+      existing.addEventListener("load", () => finish(window.turnstile ?? null, existing), {
         once: true,
       });
-      existing.addEventListener("error", () => resolve(null), { once: true });
+      existing.addEventListener("error", () => finish(null, existing), { once: true });
       return;
     }
 
@@ -70,10 +78,10 @@ function loadTurnstileScript(): Promise<TurnstileApi | null> {
     script.src = TURNSTILE_SCRIPT_SRC;
     script.async = true;
     script.defer = true;
-    script.addEventListener("load", () => resolve(window.turnstile ?? null), {
+    script.addEventListener("load", () => finish(window.turnstile ?? null, script), {
       once: true,
     });
-    script.addEventListener("error", () => resolve(null), { once: true });
+    script.addEventListener("error", () => finish(null, script), { once: true });
     document.head.appendChild(script);
   });
 
