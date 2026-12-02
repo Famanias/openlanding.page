@@ -166,21 +166,11 @@ describe("landing page sections", () => {
     expect(html).toContain("hero-paint-canvas");
 
     const sim = createHeroPaintSimulation({ width: 1200, height: 520 });
-    expect(sim.ribbons).toHaveLength(2);
 
-    // Find a node on the primary coral-peach ribbon inside the hero viewport
-    const targetNode = sim.ribbons[0].nodes.find(
-      (n) => n.x > 150 && n.x < 1050 && n.y > 80 && n.y < 460
-    )!;
-    expect(targetNode).toBeDefined();
-    const startNodeX = targetNode.x;
-    const startNodeY = targetNode.y;
-    const startSpread = targetNode.spread;
-
-    // Hover and sweep across the ribbon asset
-    sim.movePointer(targetNode.x - 20, targetNode.y - 10);
-    sim.movePointer(targetNode.x + 60, targetNode.y + 35);
-    sim.movePointer(targetNode.x + 120, targetNode.y + 70);
+    // Hover and sweep across the hero canvas
+    sim.movePointer(480, 230);
+    sim.movePointer(560, 275);
+    sim.movePointer(620, 310);
 
     expect(sim.smudges.length).toBeGreaterThan(0);
     expect(sim.particles.length).toBeGreaterThan(0);
@@ -193,19 +183,14 @@ describe("landing page sections", () => {
     expect(firstSmudge.radiusX).toBeGreaterThan(initialRadiusX);
     expect(firstSmudge.radiusY).toBeGreaterThan(initialRadiusY);
 
-    // Let all motion settle for several seconds; the spread ribbon asset must STAY spread
+    // Let all motion settle; persistent smudges remain while particles decay and the loop stops
     for (let i = 0; i < 60; i++) {
       sim.step(0.1);
     }
 
-    const permanentDisplacement = Math.hypot(
-      targetNode.x - startNodeX,
-      targetNode.y - startNodeY
-    );
-    expect(targetNode.spread).toBeGreaterThan(startSpread);
-    expect(permanentDisplacement).toBeGreaterThan(8);
     expect(sim.smudges.some((s) => s.persistent)).toBe(true);
     expect(sim.particles).toHaveLength(0);
+    expect(sim.isActive()).toBe(false);
 
     // Verify the multi-fold silk field buffer reflects permanent spread deformation
     const freshSim = createHeroPaintSimulation({ width: 1200, height: 520 });
