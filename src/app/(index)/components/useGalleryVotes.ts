@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import type { CountsBySlug, VoteCounts, VoteDirection, VoteResult, VotesBySlug } from "../../../lib/votes/types";
 
 const storageKey = "olp-votes-v1";
+export function isVotesStorageEvent(event: Pick<StorageEvent, "key">): boolean {
+  return event.key === storageKey || event.key === null;
+}
 function validVotes(value: unknown, knownSlugs: ReadonlySet<string>): VotesBySlug {
   if (!value || typeof value !== "object") return {};
   return Object.fromEntries(Object.entries(value).filter(([slug, dir]) => knownSlugs.has(slug) && (dir === "up" || dir === "down")));
@@ -58,7 +61,9 @@ export function useGalleryVotes(slugs: readonly string[]) {
   useEffect(() => {
     const controller = new AbortController();
     dispatch({ type: "local", mine: readLocalVotes(knownSlugs) });
-    const syncStorage = () => { if (!inFlight.current) retry(); };
+    const syncStorage = (event: StorageEvent) => {
+      if (!inFlight.current && isVotesStorageEvent(event)) retry();
+    };
     window.addEventListener("storage", syncStorage);
     const get = async (url: string) => {
       const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
