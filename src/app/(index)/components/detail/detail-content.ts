@@ -4,7 +4,7 @@
  * (FAQPage, HowTo) are built from the same strings and can never drift apart.
  * Relative imports only: src/lib and Vitest import this file.
  */
-import { CATEGORIES, type TemplateCategory, type TemplateItem } from "../../data/templates";
+import { CATEGORIES, type TemplateCategory, type TemplateItem } from "../../data/categories";
 import type { FaqEntry } from "../../data/faq";
 import { SITE_NAME } from "../../../../lib/site";
 
