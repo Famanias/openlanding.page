@@ -109,6 +109,11 @@ export const EXAMPLE_PROMPTS: readonly { label: string; prompt: string }[] = [
     prompt:
       "Use openlanding get_webflow_manifest('snoot') and get_webflow_section to recreate Snoot in my Webflow site using the Webflow MCP tools, section by section.",
   },
+  {
+    label: "Build in WordPress or Elementor",
+    prompt:
+      "Use openlanding get_wordpress_manifest('calder') and get_wordpress_section (or get_elementor_template) to build Calder & Rowe in WordPress via the WordPress MCP Adapter, or download /api/wordpress/calder/theme.",
+  },
 ];
 
 export function McpToolPicker() {
@@ -163,11 +168,13 @@ export function McpToolPicker() {
       <li className="tool-step-card">
         <span className="tool-step-num" aria-hidden="true">03</span>
         <div className="tool-step-body">
-          <h3>Optional: pair with the official Webflow MCP</h3>
+          <h3>Optional: pair with Webflow MCP or WordPress MCP Adapter</h3>
           <p>
-            OpenLanding MCP is read-only and stateless (no sign-in or API key). Pair it with the
-            official Webflow MCP server to push design tokens, assets, and sections straight into a
-            Webflow project:
+            OpenLanding MCP is read-only and stateless (no sign-in or API key). Pair it with either
+            the official Webflow MCP server to push design tokens, assets, and sections into a
+            Webflow project, or the official WordPress MCP Adapter (
+            <code>WordPress/mcp-adapter</code> + Abilities API) to assemble WordPress Block Themes
+            and Elementor layouts on a live site:
           </p>
           <CopySnippet
             value={UNIVERSAL_PAIR_JSON}
@@ -182,8 +189,8 @@ export function McpToolPicker() {
         <div className="tool-step-body">
           <h3>Ask your agent to build</h3>
           <p>
-            Once connected, your agent can search all public templates, inspect Webflow token
-            manifests, and pull section specs or playbooks on demand:
+            Once connected, your agent can search all public templates, inspect Webflow or WordPress
+            token manifests, and pull section specs, Elementor JSON, or playbooks on demand:
           </p>
           <div className="tool-prompt-list">
             {EXAMPLE_PROMPTS.map((item) => (
