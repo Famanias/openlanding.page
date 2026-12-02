@@ -133,6 +133,24 @@ describe("import-template gallery registration", () => {
     }
   });
 
+  it("does not cross into a following template when target already has hasDownload: true", () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "import-test-dl-guard-"));
+    try {
+      const dataDir = path.join(tempDir, "src", "app", "(index)", "data");
+      fs.mkdirSync(dataDir, { recursive: true });
+      const file = path.join(dataDir, "templates.ts");
+      fs.writeFileSync(
+        file,
+        `export const RAW_TEMPLATES = [\n  {\n    slug: "alpha",\n    hasDownload: true,\n  },\n  {\n    slug: "beta",\n    hasDownload: false,\n  },\n];\n`
+      );
+      expect(enableTemplateDownload("alpha", tempDir)).toBe(false);
+      const unchanged = fs.readFileSync(file, "utf8");
+      expect(unchanged).toContain('slug: "beta",\n    hasDownload: false,');
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
   it("extracts fonts, classes, and palette from Next.js App Router templates", () => {
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "import-test-next-"));
     try {

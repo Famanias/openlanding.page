@@ -825,7 +825,8 @@ export function enableTemplateDownload(slug: string, repoRoot: string): boolean 
   const templatesDataPath = path.join(repoRoot, "src", "app", "(index)", "data", "templates.ts");
   if (!fs.existsSync(templatesDataPath)) return false;
   const content = fs.readFileSync(templatesDataPath, "utf8");
-  const entryPattern = new RegExp(`(slug:\\s*"${slug}",[\\s\\S]*?hasDownload:\\s*)false`);
+  const escapedSlug = slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const entryPattern = new RegExp(`(slug:\\s*"${escapedSlug}",[^}]*?hasDownload:\\s*)false`);
   const updated = content.replace(entryPattern, "$1true");
   if (updated === content) return false;
   fs.writeFileSync(templatesDataPath, updated, "utf8");
