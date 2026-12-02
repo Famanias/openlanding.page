@@ -64,8 +64,9 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-chakra)",
-        "fallback": "-apple-system, BlinkMacSystemFont, sans-serif"
+        "family": "Chakra Petch",
+        "fallback": "-apple-system, BlinkMacSystemFont, sans-serif",
+        "googleFont": "Chakra Petch"
       },
       {
         "name": "Font / Body",
@@ -77,19 +78,27 @@
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-share-mono)",
-        "fallback": "ui-monospace, Menlo, monospace"
+        "family": "Share Tech Mono",
+        "fallback": "ui-monospace, Menlo, monospace",
+        "googleFont": "Share Tech Mono"
       },
       {
         "name": "Font / Chakra Petch",
-        "cssVar": "--font-chakra-petch",
+        "cssVar": "--font-chakra",
         "family": "Chakra Petch",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Chakra Petch"
       },
       {
+        "name": "Font / Sora",
+        "cssVar": "--font-sora",
+        "family": "Sora",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Sora"
+      },
+      {
         "name": "Font / Share Tech Mono",
-        "cssVar": "--font-share-tech-mono",
+        "cssVar": "--font-share-mono",
         "family": "Share Tech Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Share Tech Mono"

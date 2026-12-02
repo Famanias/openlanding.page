@@ -38,6 +38,9 @@ Create or select a Variable Collection named **`TOURNE Tokens`**, then create th
 | `Font / Display` | `--font-display` | `Fraunces` | Google Font: `Fraunces` |
 | `Font / Body` | `--font-body` | `DM Sans` | Google Font: `DM Sans` |
 | `Font / Mono` | `--font-mono` | `DM Mono` | Google Font: `DM Mono` |
+| `Font / DM Mono` | `--font-dm-mono` | `DM Mono` | Google Font: `DM Mono` |
+| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / Fraunces` | `--font-fraunces` | `Fraunces` | Google Font: `Fraunces` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -88,5 +91,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **TOURNE Scoped Styles** (`tourne-styles-1`, placement: `head`, 36699 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **TOURNE Scoped Styles** (`tourne-styles-1`, placement: `head`, 36487 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **TOURNE Interactive Runtime Bridge** (`tourne-runtime-1`, placement: `footer`, 424 / 45000 chars): Loads three, lenis in page footer custom code with prefers-reduced-motion guard.

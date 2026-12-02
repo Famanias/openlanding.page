@@ -36,12 +36,12 @@ Create or select a Variable Collection named **`Sonde Tokens`**, then create the
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-snd-display)` | Fallback: `system-ui, -apple-system, sans-serif` |
-| `Font / Body` | `--font-body` | `var(--font-snd-body)` | Fallback: `system-ui, -apple-system, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-snd-mono)` | Fallback: `ui-monospace, SFMono-Regular, monospace` |
-| `Font / Golos Text` | `--font-golos-text` | `Golos Text` | Google Font: `Golos Text` |
-| `Font / Roboto Mono` | `--font-roboto-mono` | `Roboto Mono` | Google Font: `Roboto Mono` |
-| `Font / Wix Madefor Display` | `--font-wix-madefor-display` | `Wix Madefor Display` | Google Font: `Wix Madefor Display` |
+| `Font / Display` | `--font-display` | `Wix Madefor Display` | Google Font: `Wix Madefor Display` |
+| `Font / Body` | `--font-body` | `Golos Text` | Google Font: `Golos Text` |
+| `Font / Mono` | `--font-mono` | `Roboto Mono` | Google Font: `Roboto Mono` |
+| `Font / Golos Text` | `--font-snd-body` | `Golos Text` | Google Font: `Golos Text` |
+| `Font / Roboto Mono` | `--font-snd-mono` | `Roboto Mono` | Google Font: `Roboto Mono` |
+| `Font / Wix Madefor Display` | `--font-snd-display` | `Wix Madefor Display` | Google Font: `Wix Madefor Display` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

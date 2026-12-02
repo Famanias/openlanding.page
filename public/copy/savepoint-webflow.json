@@ -75,21 +75,21 @@
     "fonts": [
       {
         "name": "Font / Space Grotesk",
-        "cssVar": "--font-space-grotesk",
+        "cssVar": "--font-display",
         "family": "Space Grotesk",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Space Grotesk"
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--font-mono",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"
       },
       {
         "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
+        "cssVar": "--font-sans",
         "family": "Plus Jakarta Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Plus Jakarta Sans"

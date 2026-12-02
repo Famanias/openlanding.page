@@ -38,9 +38,9 @@ Create or select a Variable Collection named **`MIZUNOWA Tokens`**, then create 
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
-| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
-| `Font / Newsreader` | `--font-newsreader` | `Newsreader` | Google Font: `Newsreader` |
+| `Font / IBM Plex Mono` | `--font-mnw-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Manrope` | `--font-mnw-sans` | `Manrope` | Google Font: `Manrope` |
+| `Font / Newsreader` | `--font-mnw-serif` | `Newsreader` | Google Font: `Newsreader` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

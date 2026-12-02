@@ -34,10 +34,12 @@ Create or select a Variable Collection named **`RILL Tokens`**, then create thes
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-cormorant)` | Fallback: `Georgia, serif` |
+| `Font / Display` | `--font-display` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
 | `Font / Body` | `--font-body` | `Fira Sans` | Google Font: `Fira Sans` |
 | `Font / Mono` | `--font-mono` | `Fira Mono` | Google Font: `Fira Mono` |
-| `Font / Cormorant Garamond` | `--font-cormorant-garamond` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
+| `Font / Cormorant Garamond` | `--font-cormorant` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
+| `Font / Fira Mono` | `--font-fira-mono` | `Fira Mono` | Google Font: `Fira Mono` |
+| `Font / Fira Sans` | `--font-fira-sans` | `Fira Sans` | Google Font: `Fira Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

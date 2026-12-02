@@ -35,8 +35,8 @@ Create or select a Variable Collection named **`AERUNE Tokens`**, then create th
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Geist` | `--font-geist` | `Geist` | Google Font: `Geist` |
-| `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Geist` | `--font-aerune-geist` | `Geist` | Google Font: `Geist` |
+| `Font / Geist Mono` | `--font-aerune-mono` | `Geist Mono` | Google Font: `Geist Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

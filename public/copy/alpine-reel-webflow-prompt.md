@@ -36,11 +36,13 @@ Create or select a Variable Collection named **`ALPINE REEL Tokens`**, then crea
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Arl Display` | `--font-arl-display` | `var(--font-playfair)` | Fallback: `Georgia, serif` |
+| `Font / Arl Display` | `--font-arl-display` | `Playfair Display` | Google Font: `Playfair Display` |
 | `Font / Arl Body` | `--font-arl-body` | `Geist` | Google Font: `Geist` |
-| `Font / Arl Mono` | `--font-arl-mono` | `Geist Mono` | Google Font: `Geist Mono` |
-| `Font / Outlier` | `--font-outlier` | `var(--font-geist-mono)` | Fallback: `ui-monospace, monospace` |
-| `Font / Playfair Display` | `--font-playfair-display` | `Playfair Display` | Google Font: `Playfair Display` |
+| `Font / Arl Mono` | `--font-arl-mono` | `Geist` | Google Font: `Geist` |
+| `Font / Outlier` | `--font-outlier` | `Geist` | Google Font: `Geist` |
+| `Font / Geist` | `--font-geist-sans` | `Geist` | Google Font: `Geist` |
+| `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Playfair Display` | `--font-playfair` | `Playfair Display` | Google Font: `Playfair Display` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

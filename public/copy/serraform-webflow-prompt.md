@@ -84,6 +84,9 @@ Create or select a Variable Collection named **`SERRAFORM Tokens`**, then create
 | `Font / Display` | `--font-display` | `Anybody` | Google Font: `Anybody` |
 | `Font / Body` | `--font-body` | `Commissioner` | Google Font: `Commissioner` |
 | `Font / Mono` | `--font-mono` | `Victor Mono` | Google Font: `Victor Mono` |
+| `Font / Anybody` | `--font-anybody` | `Anybody` | Google Font: `Anybody` |
+| `Font / Commissioner` | `--font-commissioner` | `Commissioner` | Google Font: `Commissioner` |
+| `Font / Victor Mono` | `--font-victor-mono` | `Victor Mono` | Google Font: `Victor Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -122,5 +125,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **SERRAFORM Scoped Styles** (`serraform-styles-1`, placement: `head`, 37346 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **SERRAFORM Scoped Styles** (`serraform-styles-1`, placement: `head`, 37061 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **SERRAFORM Interactive Runtime Bridge** (`serraform-runtime-1`, placement: `footer`, 273 / 45000 chars): Loads motion in page footer custom code with prefers-reduced-motion guard.

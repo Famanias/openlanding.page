@@ -44,10 +44,13 @@ Create or select a Variable Collection named **`MESA MARKET Tokens`**, then crea
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
 | `Font / Display` | `--font-display` | `Fraunces` | Google Font: `Fraunces` |
-| `Font / Serif` | `--font-serif` | `var(--font-fraunces)` | Fallback: `Georgia, serif` |
+| `Font / Serif` | `--font-serif` | `Fraunces` | Google Font: `Fraunces` |
 | `Font / Body` | `--font-body` | `Outfit` | Google Font: `Outfit` |
-| `Font / Sans` | `--font-sans` | `var(--font-outfit)` | Fallback: `system-ui, sans-serif` |
+| `Font / Sans` | `--font-sans` | `Outfit` | Google Font: `Outfit` |
 | `Font / Mono` | `--font-mono` | `Space Mono` | Google Font: `Space Mono` |
+| `Font / Fraunces` | `--font-fraunces` | `Fraunces` | Google Font: `Fraunces` |
+| `Font / Outfit` | `--font-outfit` | `Outfit` | Google Font: `Outfit` |
+| `Font / Space Mono` | `--font-space-mono` | `Space Mono` | Google Font: `Space Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

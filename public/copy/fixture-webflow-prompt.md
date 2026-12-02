@@ -38,12 +38,12 @@ Create or select a Variable Collection named **`FIXTURE Tokens`**, then create t
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-familjen)` | Fallback: `Helvetica Neue, Arial, sans-serif` |
-| `Font / Body` | `--font-body` | `var(--font-rethink)` | Fallback: `system-ui, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-martian)` | Fallback: `ui-monospace, monospace` |
-| `Font / Familjen Grotesk` | `--font-familjen-grotesk` | `Familjen Grotesk` | Google Font: `Familjen Grotesk` |
-| `Font / Martian Mono` | `--font-martian-mono` | `Martian Mono` | Google Font: `Martian Mono` |
-| `Font / Rethink Sans` | `--font-rethink-sans` | `Rethink Sans` | Google Font: `Rethink Sans` |
+| `Font / Display` | `--font-display` | `Familjen Grotesk` | Google Font: `Familjen Grotesk` |
+| `Font / Body` | `--font-body` | `Rethink Sans` | Google Font: `Rethink Sans` |
+| `Font / Mono` | `--font-mono` | `Martian Mono` | Google Font: `Martian Mono` |
+| `Font / Familjen Grotesk` | `--font-familjen` | `Familjen Grotesk` | Google Font: `Familjen Grotesk` |
+| `Font / Martian Mono` | `--font-martian` | `Martian Mono` | Google Font: `Martian Mono` |
+| `Font / Rethink Sans` | `--font-rethink` | `Rethink Sans` | Google Font: `Rethink Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

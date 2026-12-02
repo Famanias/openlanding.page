@@ -37,10 +37,11 @@ Create or select a Variable Collection named **`KEYTU Tokens`**, then create the
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
 | `Font / Display` | `--font-display` | `Barlow` | Google Font: `Barlow` |
-| `Font / Body` | `--font-body` | `var(--font-barlow)` | Fallback: `system-ui, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-plex-mono)` | Fallback: `ui-monospace, monospace` |
+| `Font / Body` | `--font-body` | `Barlow` | Google Font: `Barlow` |
+| `Font / Mono` | `--font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Barlow` | `--font-barlow` | `Barlow` | Google Font: `Barlow` |
 | `Font / Barlow Condensed` | `--font-barlow-condensed` | `Barlow Condensed` | Google Font: `Barlow Condensed` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / IBM Plex Mono` | `--font-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

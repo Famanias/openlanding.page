@@ -36,8 +36,8 @@ Create or select a Variable Collection named **`Pello Tokens`**, then create the
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
-| `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Manrope` | `--font-pel-manrope` | `Manrope` | Google Font: `Manrope` |
+| `Font / Geist Mono` | `--font-pel-mono` | `Geist Mono` | Google Font: `Geist Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

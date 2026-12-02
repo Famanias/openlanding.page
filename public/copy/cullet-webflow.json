@@ -135,21 +135,21 @@
     "fonts": [
       {
         "name": "Font / Geist Mono",
-        "cssVar": "--font-geist-mono",
+        "cssVar": "--font-fc-mono",
         "family": "Geist Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Geist Mono"
       },
       {
         "name": "Font / Inter",
-        "cssVar": "--font-inter",
+        "cssVar": "--font-fc-inter",
         "family": "Inter",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Inter"
       },
       {
         "name": "Font / Inter Tight",
-        "cssVar": "--font-inter-tight",
+        "cssVar": "--font-fc-tight",
         "family": "Inter Tight",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Inter Tight"

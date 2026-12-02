@@ -43,6 +43,9 @@ Create or select a Variable Collection named **`AUBADE Tokens`**, then create th
 | `Font / Au Display` | `--font-au-display` | `Gloock` | Google Font: `Gloock` |
 | `Font / Au Body` | `--font-au-body` | `Albert Sans` | Google Font: `Albert Sans` |
 | `Font / Au Mono` | `--font-au-mono` | `Red Hat Mono` | Google Font: `Red Hat Mono` |
+| `Font / Albert Sans` | `--font-albert-sans` | `Albert Sans` | Google Font: `Albert Sans` |
+| `Font / Gloock` | `--font-gloock` | `Gloock` | Google Font: `Gloock` |
+| `Font / Red Hat Mono` | `--font-red-hat-mono` | `Red Hat Mono` | Google Font: `Red Hat Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

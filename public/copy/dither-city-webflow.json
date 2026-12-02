@@ -38,6 +38,20 @@
         "family": "IBM Plex Mono",
         "fallback": "ui-monospace, SFMono-Regular, Menlo, monospace",
         "googleFont": "IBM Plex Mono"
+      },
+      {
+        "name": "Font / Doto",
+        "cssVar": "--font-doto",
+        "family": "Doto",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Doto"
+      },
+      {
+        "name": "Font / IBM Plex Mono",
+        "cssVar": "--font-ibm-plex-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "IBM Plex Mono"
       }
     ],
     "sizes": []

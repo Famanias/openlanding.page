@@ -36,9 +36,9 @@ Create or select a Variable Collection named **`AFTERWALK Tokens`**, then create
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
-| `Font / Fraunces` | `--font-fraunces` | `Fraunces` | Google Font: `Fraunces` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / DM Sans` | `--aw-font-dm` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / Fraunces` | `--aw-font-fraunces` | `Fraunces` | Google Font: `Fraunces` |
+| `Font / IBM Plex Mono` | `--aw-font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -87,6 +87,27 @@
         "family": "Geist Mono",
         "fallback": "ui-monospace, monospace",
         "googleFont": "Geist Mono"
+      },
+      {
+        "name": "Font / Geist Mono",
+        "cssVar": "--font-geist-mono",
+        "family": "Geist Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Geist Mono"
+      },
+      {
+        "name": "Font / Instrument Serif",
+        "cssVar": "--font-instrument-serif",
+        "family": "Instrument Serif",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Instrument Serif"
+      },
+      {
+        "name": "Font / Inter Tight",
+        "cssVar": "--font-inter-tight",
+        "family": "Inter Tight",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Inter Tight"
       }
     ],
     "sizes": [
