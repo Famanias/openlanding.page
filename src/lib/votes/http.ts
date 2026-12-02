@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { isIP } from "node:net";
 import { NextRequest, NextResponse } from "next/server";
+import { extractClientIp, isSameOrigin, retryAfterHeader } from "../upstash-runtime";
 import { dailyIpHash, voterHash } from "./runtime";
 import type { VoteStore } from "./types";
 
@@ -36,17 +36,15 @@ async function readDirection(request: Request) {
 
 export async function handleVote(request: NextRequest, slug: string, slugs: string[], store: VoteStore, secret: string) {
   if (!slugs.includes(slug)) return voteError("Template not found.", 404);
-  if (request.headers.get("origin") !== new URL(request.url).origin) return voteError("Vote from the gallery page.", 403);
+  if (!isSameOrigin(request)) return voteError("Vote from the gallery page.", 403);
   const dir = await readDirection(request);
   if (!dir) return voteError("Choose a like or dislike.", 400);
 
-  // Vercel overwrites this header. Never accept arbitrary forwarded IPs off-platform.
-  const ip = process.env.VERCEL ? request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() : "127.0.0.1";
-  if (!ip || !isIP(ip)) return voteError("Voting is temporarily unavailable.", 503);
+  const ip = extractClientIp(request);
+  if (!ip) return voteError("Voting is temporarily unavailable.", 503);
   const ipHash = dailyIpHash(secret, ip);
   const minute = await store.limit(ipHash, "minute");
-  if (!minute.success) return voteError("Too many votes. Please try again later.", 429,
-    { "Retry-After": String(Math.max(1, Math.ceil((minute.reset - Date.now()) / 1000))) });
+  if (!minute.success) return voteError("Too many votes. Please try again later.", 429, retryAfterHeader(minute.reset));
 
   const revoking = request.method === "DELETE";
   const visitor = readVisitor(request);
@@ -56,7 +54,7 @@ export async function handleVote(request: NextRequest, slug: string, slugs: stri
   if (!revoking && !await store.hasVoted(slug, voter)) {
     const daily = await store.limit(`${ipHash}:${slug}`, "daily");
     if (!daily.success) return voteError("This network has reached its daily limit for this template. Try again tomorrow.", 429,
-      { "Retry-After": String(Math.max(1, Math.ceil((daily.reset - Date.now()) / 1000))) });
+      retryAfterHeader(daily.reset));
   }
   const result = revoking ? await store.revoke(slug, voter, dir) : await store.vote(slug, voter, dir);
   const response = NextResponse.json(result, { headers: privateHeaders });
