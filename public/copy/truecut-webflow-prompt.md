@@ -40,12 +40,12 @@ Create or select a Variable Collection named **`TRUECUT Works Tokens`**, then cr
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Tc Display` | `--font-tc-display` | `var(--font-truecut-display)` | Fallback: `Impact, sans-serif` |
-| `Font / Tc Body` | `--font-tc-body` | `var(--font-truecut-body)` | Fallback: `ui-sans-serif, sans-serif` |
-| `Font / Tc Mono` | `--font-tc-mono` | `var(--font-truecut-mono)` | Fallback: `ui-monospace, monospace` |
-| `Font / Archivo Black` | `--font-archivo-black` | `Archivo Black` | Google Font: `Archivo Black` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
-| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
+| `Font / Tc Display` | `--font-tc-display` | `Archivo Black` | Google Font: `Archivo Black` |
+| `Font / Tc Body` | `--font-tc-body` | `Manrope` | Google Font: `Manrope` |
+| `Font / Tc Mono` | `--font-tc-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Archivo Black` | `--font-truecut-display` | `Archivo Black` | Google Font: `Archivo Black` |
+| `Font / IBM Plex Mono` | `--font-truecut-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Manrope` | `--font-truecut-body` | `Manrope` | Google Font: `Manrope` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

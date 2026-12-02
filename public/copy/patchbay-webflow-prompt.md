@@ -34,12 +34,12 @@ Create or select a Variable Collection named **`PATCHBAY Tokens`**, then create 
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-familjen)` | Fallback: `Helvetica Neue, Arial, sans-serif` |
-| `Font / Body` | `--font-body` | `var(--font-hanken)` | Fallback: `system-ui, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-plex-mono)` | Fallback: `ui-monospace, monospace` |
-| `Font / Familjen Grotesk` | `--font-familjen-grotesk` | `Familjen Grotesk` | Google Font: `Familjen Grotesk` |
-| `Font / Hanken Grotesk` | `--font-hanken-grotesk` | `Hanken Grotesk` | Google Font: `Hanken Grotesk` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Display` | `--font-display` | `Familjen Grotesk` | Google Font: `Familjen Grotesk` |
+| `Font / Body` | `--font-body` | `Hanken Grotesk` | Google Font: `Hanken Grotesk` |
+| `Font / Mono` | `--font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Familjen Grotesk` | `--font-familjen` | `Familjen Grotesk` | Google Font: `Familjen Grotesk` |
+| `Font / Hanken Grotesk` | `--font-hanken` | `Hanken Grotesk` | Google Font: `Hanken Grotesk` |
+| `Font / IBM Plex Mono` | `--font-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

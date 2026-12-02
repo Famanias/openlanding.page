@@ -40,6 +40,8 @@ Create or select a Variable Collection named **`ZENO. Tokens`**, then create the
 | `Font / Display` | `--font-display` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
 | `Font / Sans` | `--font-sans` | `DM Sans` | Google Font: `DM Sans` |
 | `Font / Bodoni Moda` | `--font-bodoni-moda` | `Bodoni Moda` | Google Font: `Bodoni Moda` |
+| `Font / Cormorant Garamond` | `--font-cormorant-garamond` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
+| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
 | `Font / Playfair Display` | `--font-playfair-display` | `Playfair Display` | Google Font: `Playfair Display` |
 
 ### Size Variables (`create_size_variable`)
@@ -181,5 +183,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **ZENO. Scoped Styles** (`zeno-styles-1`, placement: `head`, 3715 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **ZENO. Scoped Styles** (`zeno-styles-1`, placement: `head`, 3422 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **ZENO. Interactive Runtime Bridge** (`zeno-runtime-1`, placement: `footer`, 269 / 45000 chars): Loads motion in page footer custom code with prefers-reduced-motion guard.

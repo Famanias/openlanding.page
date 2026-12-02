@@ -75,21 +75,21 @@
     "fonts": [
       {
         "name": "Font / Exo 2",
-        "cssVar": "--font-exo-2",
+        "cssVar": "--font-rd-exo",
         "family": "Exo 2",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Exo 2"
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--font-rd-plex",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"
       },
       {
         "name": "Font / Space Grotesk",
-        "cssVar": "--font-space-grotesk",
+        "cssVar": "--font-rd-space",
         "family": "Space Grotesk",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Space Grotesk"

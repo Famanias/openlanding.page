@@ -40,6 +40,8 @@ Create or select a Variable Collection named **`AUREL Tokens`**, then create the
 | `Font / Display` | `--font-display` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
 | `Font / Sans` | `--font-sans` | `Manrope` | Google Font: `Manrope` |
 | `Font / Mono` | `--font-mono` | `IBM Plex Mono` | Fallback: `monospace` |
+| `Font / Cormorant Garamond` | `--font-cormorant-garamond` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
+| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

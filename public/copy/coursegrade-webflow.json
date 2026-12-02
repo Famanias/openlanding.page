@@ -142,40 +142,22 @@
       {
         "name": "Font / Serif",
         "cssVar": "--font-serif",
-        "family": "var(--font-serif)",
-        "fallback": "Source Serif 4, Georgia, serif"
+        "family": "Source Serif 4",
+        "fallback": "Source Serif 4, Georgia, serif",
+        "googleFont": "Source Serif 4"
       },
       {
         "name": "Font / Sans",
         "cssVar": "--font-sans",
-        "family": "var(--font-sans)",
-        "fallback": "Inter Tight, system-ui, sans-serif"
+        "family": "Inter Tight",
+        "fallback": "Inter Tight, system-ui, sans-serif",
+        "googleFont": "Inter Tight"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-mono)",
-        "fallback": "Geist Mono, ui-monospace, monospace"
-      },
-      {
-        "name": "Font / Source Serif 4",
-        "cssVar": "--font-source-serif-4",
-        "family": "Source Serif 4",
-        "fallback": "system-ui, sans-serif",
-        "googleFont": "Source Serif 4"
-      },
-      {
-        "name": "Font / Inter Tight",
-        "cssVar": "--font-inter-tight",
-        "family": "Inter Tight",
-        "fallback": "system-ui, sans-serif",
-        "googleFont": "Inter Tight"
-      },
-      {
-        "name": "Font / Geist Mono",
-        "cssVar": "--font-geist-mono",
         "family": "Geist Mono",
-        "fallback": "system-ui, sans-serif",
+        "fallback": "Geist Mono, ui-monospace, monospace",
         "googleFont": "Geist Mono"
       }
     ],

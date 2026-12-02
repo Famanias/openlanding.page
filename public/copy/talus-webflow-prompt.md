@@ -35,6 +35,9 @@ Create or select a Variable Collection named **`talus Tokens`**, then create the
 | `Font / Sans` | `--font-sans` | `Manrope` | Google Font: `Manrope` |
 | `Font / Serif` | `--font-serif` | `Instrument Serif` | Google Font: `Instrument Serif` |
 | `Font / Mono` | `--font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
+| `Font / Instrument Serif` | `--font-instrument-serif` | `Instrument Serif` | Google Font: `Instrument Serif` |
+| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

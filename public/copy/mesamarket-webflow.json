@@ -113,8 +113,9 @@
       {
         "name": "Font / Serif",
         "cssVar": "--font-serif",
-        "family": "var(--font-fraunces)",
-        "fallback": "Georgia, serif"
+        "family": "Fraunces",
+        "fallback": "Georgia, serif",
+        "googleFont": "Fraunces"
       },
       {
         "name": "Font / Body",
@@ -126,14 +127,36 @@
       {
         "name": "Font / Sans",
         "cssVar": "--font-sans",
-        "family": "var(--font-outfit)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Outfit",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Outfit"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
         "family": "Space Mono",
         "fallback": "ui-monospace, monospace",
+        "googleFont": "Space Mono"
+      },
+      {
+        "name": "Font / Fraunces",
+        "cssVar": "--font-fraunces",
+        "family": "Fraunces",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Fraunces"
+      },
+      {
+        "name": "Font / Outfit",
+        "cssVar": "--font-outfit",
+        "family": "Outfit",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Outfit"
+      },
+      {
+        "name": "Font / Space Mono",
+        "cssVar": "--font-space-mono",
+        "family": "Space Mono",
+        "fallback": "system-ui, sans-serif",
         "googleFont": "Space Mono"
       }
     ],

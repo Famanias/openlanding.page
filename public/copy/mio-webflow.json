@@ -64,8 +64,9 @@
       {
         "name": "Font / Mh Display",
         "cssVar": "--font-mh-display",
-        "family": "var(--font-mh-kaisei)",
-        "fallback": "Georgia, serif"
+        "family": "Kaisei Decol",
+        "fallback": "Georgia, serif",
+        "googleFont": "Kaisei Decol"
       },
       {
         "name": "Font / Mh Body",
@@ -83,10 +84,24 @@
       },
       {
         "name": "Font / Kaisei Decol",
-        "cssVar": "--font-kaisei-decol",
+        "cssVar": "--font-mh-kaisei",
         "family": "Kaisei Decol",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Kaisei Decol"
+      },
+      {
+        "name": "Font / Karla",
+        "cssVar": "--font-mh-karla",
+        "family": "Karla",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Karla"
+      },
+      {
+        "name": "Font / Inconsolata",
+        "cssVar": "--font-mh-inconsolata",
+        "family": "Inconsolata",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Inconsolata"
       }
     ],
     "sizes": [

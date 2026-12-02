@@ -69,6 +69,27 @@
         "family": "Courier Prime",
         "fallback": "Courier New, monospace",
         "googleFont": "Courier Prime"
+      },
+      {
+        "name": "Font / Courier Prime",
+        "cssVar": "--font-courier-prime",
+        "family": "Courier Prime",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Courier Prime"
+      },
+      {
+        "name": "Font / Newsreader",
+        "cssVar": "--font-newsreader",
+        "family": "Newsreader",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Newsreader"
+      },
+      {
+        "name": "Font / Young Serif",
+        "cssVar": "--font-young-serif",
+        "family": "Young Serif",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Young Serif"
       }
     ],
     "sizes": [

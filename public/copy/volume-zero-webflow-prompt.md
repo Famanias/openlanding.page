@@ -38,6 +38,9 @@ Create or select a Variable Collection named **`VOLUME ZERO Tokens`**, then crea
 | `Font / Display` | `--font-display` | `Oxanium` | Google Font: `Oxanium` |
 | `Font / Body` | `--font-body` | `Manrope` | Google Font: `Manrope` |
 | `Font / Mono` | `--font-mono` | `Azeret Mono` | Google Font: `Azeret Mono` |
+| `Font / Azeret Mono` | `--font-azeret-mono` | `Azeret Mono` | Google Font: `Azeret Mono` |
+| `Font / Manrope` | `--font-manrope` | `Manrope` | Google Font: `Manrope` |
+| `Font / Oxanium` | `--font-oxanium` | `Oxanium` | Google Font: `Oxanium` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

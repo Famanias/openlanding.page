@@ -35,8 +35,8 @@ Create or select a Variable Collection named **`Ines Vale Tokens`**, then create
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Cormorant Garamond` | `--font-cormorant-garamond` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Cormorant Garamond` | `--font-cormorant` | `Cormorant Garamond` | Google Font: `Cormorant Garamond` |
+| `Font / Plus Jakarta Sans` | `--font-jakarta` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

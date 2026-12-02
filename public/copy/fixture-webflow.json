@@ -76,38 +76,41 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-familjen)",
-        "fallback": "Helvetica Neue, Arial, sans-serif"
+        "family": "Familjen Grotesk",
+        "fallback": "Helvetica Neue, Arial, sans-serif",
+        "googleFont": "Familjen Grotesk"
       },
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-rethink)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Rethink Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Rethink Sans"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-martian)",
-        "fallback": "ui-monospace, monospace"
+        "family": "Martian Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "Martian Mono"
       },
       {
         "name": "Font / Familjen Grotesk",
-        "cssVar": "--font-familjen-grotesk",
+        "cssVar": "--font-familjen",
         "family": "Familjen Grotesk",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Familjen Grotesk"
       },
       {
         "name": "Font / Martian Mono",
-        "cssVar": "--font-martian-mono",
+        "cssVar": "--font-martian",
         "family": "Martian Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Martian Mono"
       },
       {
         "name": "Font / Rethink Sans",
-        "cssVar": "--font-rethink-sans",
+        "cssVar": "--font-rethink",
         "family": "Rethink Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Rethink Sans"

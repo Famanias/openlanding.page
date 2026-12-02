@@ -95,6 +95,9 @@ Create or select a Variable Collection named **`NOISE CLUB Tokens`**, then creat
 | `Font / Display` | `--font-display` | `Anton` | Google Font: `Anton` |
 | `Font / Sans` | `--font-sans` | `Public Sans` | Google Font: `Public Sans` |
 | `Font / Mono` | `--font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Anton` | `--font-anton` | `Anton` | Google Font: `Anton` |
+| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Public Sans` | `--font-public-sans` | `Public Sans` | Google Font: `Public Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

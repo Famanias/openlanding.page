@@ -37,11 +37,12 @@ Create or select a Variable Collection named **`Pipkin Tokens`**, then create th
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-bagel)` | Fallback: `Arial Rounded MT Bold, system-ui, sans-serif` |
+| `Font / Display` | `--font-display` | `Bagel Fat One` | Google Font: `Bagel Fat One` |
 | `Font / Body` | `--font-body` | `Nunito` | Google Font: `Nunito` |
-| `Font / Mono` | `--font-mono` | `var(--font-sometype)` | Fallback: `ui-monospace, monospace` |
-| `Font / Bagel Fat One` | `--font-bagel-fat-one` | `Bagel Fat One` | Google Font: `Bagel Fat One` |
-| `Font / Sometype Mono` | `--font-sometype-mono` | `Sometype Mono` | Google Font: `Sometype Mono` |
+| `Font / Mono` | `--font-mono` | `Sometype Mono` | Google Font: `Sometype Mono` |
+| `Font / Bagel Fat One` | `--font-bagel` | `Bagel Fat One` | Google Font: `Bagel Fat One` |
+| `Font / Nunito` | `--font-nunito` | `Nunito` | Google Font: `Nunito` |
+| `Font / Sometype Mono` | `--font-sometype` | `Sometype Mono` | Google Font: `Sometype Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

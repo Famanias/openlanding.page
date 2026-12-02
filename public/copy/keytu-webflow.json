@@ -71,14 +71,23 @@
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-barlow)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Barlow",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Barlow"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-plex-mono)",
-        "fallback": "ui-monospace, monospace"
+        "family": "IBM Plex Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "IBM Plex Mono"
+      },
+      {
+        "name": "Font / Barlow",
+        "cssVar": "--font-barlow",
+        "family": "Barlow",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Barlow"
       },
       {
         "name": "Font / Barlow Condensed",
@@ -89,7 +98,7 @@
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--font-plex-mono",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"

@@ -135,6 +135,27 @@
         "family": "Overpass Mono",
         "fallback": "ui-monospace, monospace",
         "googleFont": "Overpass Mono"
+      },
+      {
+        "name": "Font / Besley",
+        "cssVar": "--font-besley",
+        "family": "Besley",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Besley"
+      },
+      {
+        "name": "Font / Overpass Mono",
+        "cssVar": "--font-overpass-mono",
+        "family": "Overpass Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Overpass Mono"
+      },
+      {
+        "name": "Font / Public Sans",
+        "cssVar": "--font-public-sans",
+        "family": "Public Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Public Sans"
       }
     ],
     "sizes": [

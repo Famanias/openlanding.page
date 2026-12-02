@@ -105,6 +105,27 @@
         "family": "Red Hat Mono",
         "fallback": "ui-monospace, Menlo, monospace",
         "googleFont": "Red Hat Mono"
+      },
+      {
+        "name": "Font / Albert Sans",
+        "cssVar": "--font-albert-sans",
+        "family": "Albert Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Albert Sans"
+      },
+      {
+        "name": "Font / Gloock",
+        "cssVar": "--font-gloock",
+        "family": "Gloock",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Gloock"
+      },
+      {
+        "name": "Font / Red Hat Mono",
+        "cssVar": "--font-red-hat-mono",
+        "family": "Red Hat Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Red Hat Mono"
       }
     ],
     "sizes": [

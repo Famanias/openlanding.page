@@ -73,12 +73,9 @@ Create or select a Variable Collection named **`LOAM Tokens`**, then create thes
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Serif` | `--font-serif` | `var(--font-serif` | Fallback: `EB Garamond, Georgia, serif)` |
-| `Font / Sans` | `--font-sans` | `var(--font-sans` | Fallback: `Host Grotesk, -apple-system, BlinkMacSystemFont, sans-serif)` |
-| `Font / Mono` | `--font-mono` | `var(--font-mono` | Fallback: `Sono, ui-monospace, SFMono-Regular, monospace)` |
-| `Font / EB Garamond` | `--font-eb-garamond` | `EB Garamond` | Google Font: `EB Garamond` |
-| `Font / Host Grotesk` | `--font-host-grotesk` | `Host Grotesk` | Google Font: `Host Grotesk` |
-| `Font / Sono` | `--font-sono` | `Sono` | Google Font: `Sono` |
+| `Font / Serif` | `--font-serif` | `EB Garamond` | Google Font: `EB Garamond` |
+| `Font / Sans` | `--font-sans` | `Host Grotesk` | Google Font: `Host Grotesk` |
+| `Font / Mono` | `--font-mono` | `Sono` | Google Font: `Sono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

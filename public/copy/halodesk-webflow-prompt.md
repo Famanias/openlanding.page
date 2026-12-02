@@ -50,8 +50,10 @@ Create or select a Variable Collection named **`Halo Desk Tokens`**, then create
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
 | `Font / Display` | `--font-display` | `DM Sans` | Google Font: `DM Sans` |
-| `Font / Body` | `--font-body` | `var(--font-dm-sans)` | Fallback: `DM Sans, -apple-system, BlinkMacSystemFont, sans-serif` |
+| `Font / Body` | `--font-body` | `DM Sans` | Google Font: `DM Sans` |
 | `Font / Mono Tabular` | `--font-mono-tabular` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

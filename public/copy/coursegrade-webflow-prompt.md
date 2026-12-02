@@ -49,12 +49,9 @@ Create or select a Variable Collection named **`Course & Grade Tokens`**, then c
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Serif` | `--font-serif` | `var(--font-serif)` | Fallback: `Source Serif 4, Georgia, serif` |
-| `Font / Sans` | `--font-sans` | `var(--font-sans)` | Fallback: `Inter Tight, system-ui, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-mono)` | Fallback: `Geist Mono, ui-monospace, monospace` |
-| `Font / Source Serif 4` | `--font-source-serif-4` | `Source Serif 4` | Google Font: `Source Serif 4` |
-| `Font / Inter Tight` | `--font-inter-tight` | `Inter Tight` | Google Font: `Inter Tight` |
-| `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Serif` | `--font-serif` | `Source Serif 4` | Google Font: `Source Serif 4` |
+| `Font / Sans` | `--font-sans` | `Inter Tight` | Google Font: `Inter Tight` |
+| `Font / Mono` | `--font-mono` | `Geist Mono` | Google Font: `Geist Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

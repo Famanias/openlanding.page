@@ -36,10 +36,12 @@ Create or select a Variable Collection named **`TOLVAR EARTHWORKS Tokens`**, the
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Plate` | `--font-plate` | `var(--font-sofia-condensed)` | Fallback: `Arial Narrow, Impact, sans-serif` |
+| `Font / Plate` | `--font-plate` | `Sofia Sans Extra Condensed` | Google Font: `Sofia Sans Extra Condensed` |
 | `Font / Work` | `--font-work` | `Work Sans` | Google Font: `Work Sans` |
 | `Font / Gauge` | `--font-gauge` | `B612 Mono` | Google Font: `B612 Mono` |
-| `Font / Sofia Sans Extra Condensed` | `--font-sofia-sans-extra-condensed` | `Sofia Sans Extra Condensed` | Google Font: `Sofia Sans Extra Condensed` |
+| `Font / B612 Mono` | `--font-b612-mono` | `B612 Mono` | Google Font: `B612 Mono` |
+| `Font / Sofia Sans Extra Condensed` | `--font-sofia-condensed` | `Sofia Sans Extra Condensed` | Google Font: `Sofia Sans Extra Condensed` |
+| `Font / Work Sans` | `--font-work-sans` | `Work Sans` | Google Font: `Work Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

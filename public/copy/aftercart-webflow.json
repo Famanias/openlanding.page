@@ -70,38 +70,41 @@
       {
         "name": "Font / Ac Display",
         "cssVar": "--font-ac-display",
-        "family": "var(--font-aftercart-display)",
-        "fallback": "ui-sans-serif, system-ui, sans-serif"
+        "family": "Manrope",
+        "fallback": "ui-sans-serif, system-ui, sans-serif",
+        "googleFont": "Manrope"
       },
       {
         "name": "Font / Ac Body",
         "cssVar": "--font-ac-body",
-        "family": "var(--font-aftercart-body)",
-        "fallback": "ui-sans-serif, system-ui, sans-serif"
+        "family": "Inter Tight",
+        "fallback": "ui-sans-serif, system-ui, sans-serif",
+        "googleFont": "Inter Tight"
       },
       {
         "name": "Font / Ac Mono",
         "cssVar": "--font-ac-mono",
-        "family": "var(--font-aftercart-mono)",
-        "fallback": "ui-monospace, SFMono-Regular, monospace"
+        "family": "JetBrains Mono",
+        "fallback": "ui-monospace, SFMono-Regular, monospace",
+        "googleFont": "JetBrains Mono"
       },
       {
         "name": "Font / Inter Tight",
-        "cssVar": "--font-inter-tight",
+        "cssVar": "--font-aftercart-body",
         "family": "Inter Tight",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Inter Tight"
       },
       {
         "name": "Font / JetBrains Mono",
-        "cssVar": "--font-jetbrains-mono",
+        "cssVar": "--font-aftercart-mono",
         "family": "JetBrains Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "JetBrains Mono"
       },
       {
         "name": "Font / Manrope",
-        "cssVar": "--font-manrope",
+        "cssVar": "--font-aftercart-display",
         "family": "Manrope",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Manrope"

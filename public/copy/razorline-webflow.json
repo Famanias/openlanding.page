@@ -58,40 +58,22 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-display",
-        "fallback": "Barlow Condensed, Impact, Arial Narrow, sans-serif)"
+        "family": "Barlow Condensed",
+        "fallback": "Barlow Condensed, Impact, Arial Narrow, sans-serif)",
+        "googleFont": "Barlow Condensed"
       },
       {
         "name": "Font / Sans",
         "cssVar": "--font-sans",
-        "family": "var(--font-sans",
-        "fallback": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif)"
+        "family": "Plus Jakarta Sans",
+        "fallback": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif)",
+        "googleFont": "Plus Jakarta Sans"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-mono",
-        "fallback": "JetBrains Mono, monospace)"
-      },
-      {
-        "name": "Font / Barlow Condensed",
-        "cssVar": "--font-barlow-condensed",
-        "family": "Barlow Condensed",
-        "fallback": "system-ui, sans-serif",
-        "googleFont": "Barlow Condensed"
-      },
-      {
-        "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
-        "family": "Plus Jakarta Sans",
-        "fallback": "system-ui, sans-serif",
-        "googleFont": "Plus Jakarta Sans"
-      },
-      {
-        "name": "Font / JetBrains Mono",
-        "cssVar": "--font-jetbrains-mono",
         "family": "JetBrains Mono",
-        "fallback": "system-ui, sans-serif",
+        "fallback": "JetBrains Mono, monospace)",
         "googleFont": "JetBrains Mono"
       }
     ],

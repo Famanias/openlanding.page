@@ -111,21 +111,21 @@
     "fonts": [
       {
         "name": "Font / Lora",
-        "cssVar": "--font-lora",
+        "cssVar": "--font-flori-lora",
         "family": "Lora",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Lora"
       },
       {
         "name": "Font / Outfit",
-        "cssVar": "--font-outfit",
+        "cssVar": "--font-flori-outfit",
         "family": "Outfit",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Outfit"
       },
       {
         "name": "Font / Caveat",
-        "cssVar": "--font-caveat",
+        "cssVar": "--font-flori-caveat",
         "family": "Caveat",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Caveat"

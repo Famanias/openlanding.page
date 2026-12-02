@@ -70,38 +70,41 @@
       {
         "name": "Font / Ln Heading",
         "cssVar": "--font-ln-heading",
-        "family": "var(--font-ln-display)",
-        "fallback": "sans-serif"
+        "family": "Archivo",
+        "fallback": "sans-serif",
+        "googleFont": "Archivo"
       },
       {
         "name": "Font / Ln Body",
         "cssVar": "--font-ln-body",
-        "family": "var(--font-ln-sans)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
       },
       {
         "name": "Font / Ln Data",
         "cssVar": "--font-ln-data",
-        "family": "var(--font-ln-mono)",
-        "fallback": "monospace"
+        "family": "JetBrains Mono",
+        "fallback": "monospace",
+        "googleFont": "JetBrains Mono"
       },
       {
         "name": "Font / Archivo",
-        "cssVar": "--font-archivo",
+        "cssVar": "--font-ln-display",
         "family": "Archivo",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Archivo"
       },
       {
         "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
+        "cssVar": "--font-ln-sans",
         "family": "Plus Jakarta Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Plus Jakarta Sans"
       },
       {
         "name": "Font / JetBrains Mono",
-        "cssVar": "--font-jetbrains-mono",
+        "cssVar": "--font-ln-mono",
         "family": "JetBrains Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "JetBrains Mono"

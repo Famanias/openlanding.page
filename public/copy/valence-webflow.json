@@ -71,14 +71,16 @@
       {
         "name": "Font / Body",
         "cssVar": "--font-body",
-        "family": "var(--font-jakarta)",
-        "fallback": "system-ui, sans-serif"
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
       },
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-jetbrains)",
-        "fallback": "ui-monospace, monospace"
+        "family": "JetBrains Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "JetBrains Mono"
       },
       {
         "name": "Font / Weight Medium",
@@ -106,17 +108,24 @@
       },
       {
         "name": "Font / JetBrains Mono",
-        "cssVar": "--font-jetbrains-mono",
+        "cssVar": "--font-jetbrains",
         "family": "JetBrains Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "JetBrains Mono"
       },
       {
         "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
+        "cssVar": "--font-jakarta",
         "family": "Plus Jakarta Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / Urbanist",
+        "cssVar": "--font-urbanist",
+        "family": "Urbanist",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Urbanist"
       }
     ],
     "sizes": [

@@ -77,25 +77,34 @@
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-forum-mono)",
-        "fallback": "IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+        "family": "IBM Plex Mono",
+        "fallback": "IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+        "googleFont": "IBM Plex Mono"
       },
       {
         "name": "Font / Sans",
         "cssVar": "--font-sans",
-        "family": "var(--font-forum-sans)",
-        "fallback": "var(--font-plus-jakarta-sans), Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif"
+        "family": "Plus Jakarta Sans",
+        "fallback": "var(--font-plus-jakarta-sans), Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / Doto",
+        "cssVar": "--font-forum-doto",
+        "family": "Doto",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Doto"
       },
       {
         "name": "Font / IBM Plex Mono",
-        "cssVar": "--font-ibm-plex-mono",
+        "cssVar": "--font-forum-mono",
         "family": "IBM Plex Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "IBM Plex Mono"
       },
       {
         "name": "Font / Plus Jakarta Sans",
-        "cssVar": "--font-plus-jakarta-sans",
+        "cssVar": "--font-forum-sans",
         "family": "Plus Jakarta Sans",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Plus Jakarta Sans"

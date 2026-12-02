@@ -47,11 +47,11 @@ Create or select a Variable Collection named **`OPENHOUSE Tokens`**, then create
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-openhouse-sans)` | Fallback: `ui-sans-serif, system-ui, sans-serif` |
-| `Font / Body` | `--font-body` | `var(--font-openhouse-sans)` | Fallback: `ui-sans-serif, system-ui, sans-serif` |
-| `Font / Outlier` | `--font-outlier` | `var(--font-openhouse-mono)` | Fallback: `ui-monospace, monospace` |
-| `Font / DM Sans` | `--font-dm-sans` | `DM Sans` | Google Font: `DM Sans` |
-| `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Display` | `--font-display` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / Body` | `--font-body` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / Outlier` | `--font-outlier` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / DM Sans` | `--font-openhouse-sans` | `DM Sans` | Google Font: `DM Sans` |
+| `Font / Geist Mono` | `--font-openhouse-mono` | `Geist Mono` | Google Font: `Geist Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

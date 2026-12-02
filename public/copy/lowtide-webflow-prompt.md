@@ -36,8 +36,10 @@ Create or select a Variable Collection named **`LOWTIDE Tokens`**, then create t
 |---|---|---|---|
 | `Font / Lt Display` | `--font-lt-display` | `Imbue` | Google Font: `Imbue` |
 | `Font / Lt Body` | `--font-lt-body` | `Onest` | Google Font: `Onest` |
-| `Font / Lt Mono` | `--font-lt-mono` | `var(--font-lt-xanh)` | Fallback: `ui-monospace, monospace` |
-| `Font / Xanh Mono` | `--font-xanh-mono` | `Xanh Mono` | Google Font: `Xanh Mono` |
+| `Font / Lt Mono` | `--font-lt-mono` | `Xanh Mono` | Google Font: `Xanh Mono` |
+| `Font / Imbue` | `--font-lt-imbue` | `Imbue` | Google Font: `Imbue` |
+| `Font / Onest` | `--font-lt-onest` | `Onest` | Google Font: `Onest` |
+| `Font / Xanh Mono` | `--font-lt-xanh` | `Xanh Mono` | Google Font: `Xanh Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

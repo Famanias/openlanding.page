@@ -73,13 +73,14 @@ Create or select a Variable Collection named **`KINETIC Tokens`**, then create t
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-bricolage)` | Fallback: `system-ui, -apple-system, sans-serif` |
+| `Font / Display` | `--font-display` | `Bricolage Grotesque` | Google Font: `Bricolage Grotesque` |
 | `Font / Body` | `--font-body` | `Inter` | Google Font: `Inter` |
-| `Font / Mono` | `--font-mono` | `var(--font-jetbrains)` | Fallback: `ui-monospace, monospace` |
-| `Font / Roboto Mono` | `--font-roboto-mono` | `var(--font-jetbrains)` | Fallback: `ui-monospace, monospace` |
-| `Font / Ui` | `--font-ui` | `var(--font-inter)` | Fallback: `system-ui, -apple-system, sans-serif` |
-| `Font / Bricolage Grotesque` | `--font-bricolage-grotesque` | `Bricolage Grotesque` | Google Font: `Bricolage Grotesque` |
-| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Mono` | `--font-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Roboto Mono` | `--font-roboto-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Ui` | `--font-ui` | `Inter` | Google Font: `Inter` |
+| `Font / Bricolage Grotesque` | `--font-bricolage` | `Bricolage Grotesque` | Google Font: `Bricolage Grotesque` |
+| `Font / Inter` | `--font-inter` | `Inter` | Google Font: `Inter` |
+| `Font / JetBrains Mono` | `--font-jetbrains` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

@@ -48,9 +48,9 @@ Create or select a Variable Collection named **`Cullet Tokens`**, then create th
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Geist Mono` | `--font-geist-mono` | `Geist Mono` | Google Font: `Geist Mono` |
-| `Font / Inter` | `--font-inter` | `Inter` | Google Font: `Inter` |
-| `Font / Inter Tight` | `--font-inter-tight` | `Inter Tight` | Google Font: `Inter Tight` |
+| `Font / Geist Mono` | `--font-fc-mono` | `Geist Mono` | Google Font: `Geist Mono` |
+| `Font / Inter` | `--font-fc-inter` | `Inter` | Google Font: `Inter` |
+| `Font / Inter Tight` | `--font-fc-tight` | `Inter Tight` | Google Font: `Inter Tight` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

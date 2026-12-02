@@ -77,9 +77,9 @@ Create or select a Variable Collection named **`CTRL/ROOM Tokens`**, then create
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Chakra Petch` | `--font-chakra-petch` | `Chakra Petch` | Google Font: `Chakra Petch` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
-| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Chakra Petch` | `--font-display` | `Chakra Petch` | Google Font: `Chakra Petch` |
+| `Font / Plus Jakarta Sans` | `--font-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / JetBrains Mono` | `--font-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

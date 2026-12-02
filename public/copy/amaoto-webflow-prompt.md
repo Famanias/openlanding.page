@@ -46,11 +46,12 @@ Create or select a Variable Collection named **`AMAOTO Tokens`**, then create th
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-shippori)` | Fallback: `serif` |
-| `Font / Body` | `--font-body` | `var(--font-zen)` | Fallback: `sans-serif` |
+| `Font / Display` | `--font-display` | `Shippori Mincho` | Google Font: `Shippori Mincho` |
+| `Font / Body` | `--font-body` | `Zen Kaku Gothic New` | Google Font: `Zen Kaku Gothic New` |
 | `Font / Mono` | `--font-mono` | `DM Mono` | Google Font: `DM Mono` |
-| `Font / Shippori Mincho` | `--font-shippori-mincho` | `Shippori Mincho` | Google Font: `Shippori Mincho` |
-| `Font / Zen Kaku Gothic New` | `--font-zen-kaku-gothic-new` | `Zen Kaku Gothic New` | Google Font: `Zen Kaku Gothic New` |
+| `Font / DM Mono` | `--font-dm-mono` | `DM Mono` | Google Font: `DM Mono` |
+| `Font / Shippori Mincho` | `--font-shippori` | `Shippori Mincho` | Google Font: `Shippori Mincho` |
+| `Font / Zen Kaku Gothic New` | `--font-zen` | `Zen Kaku Gothic New` | Google Font: `Zen Kaku Gothic New` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

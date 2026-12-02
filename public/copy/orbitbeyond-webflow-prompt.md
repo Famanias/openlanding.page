@@ -39,6 +39,8 @@ Create or select a Variable Collection named **`ORBIT & BEYOND Tokens`**, then c
 | `Font / Sans` | `--font-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
 | `Font / Serif` | `--font-serif` | `Instrument Serif` | Google Font: `Instrument Serif` |
 | `Font / Mono` | `--font-mono` | `IBM Plex Mono` | Fallback: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` |
+| `Font / Instrument Serif` | `--font-instrument-serif` | `Instrument Serif` | Google Font: `Instrument Serif` |
+| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

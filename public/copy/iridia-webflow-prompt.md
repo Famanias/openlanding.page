@@ -45,9 +45,11 @@ Create or select a Variable Collection named **`IRIDIA Tokens`**, then create th
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
 | `Font / Display` | `--font-display` | `Space Grotesk` | Google Font: `Space Grotesk` |
-| `Font / Body` | `--font-body` | `var(--font-plus-jakarta)` | Fallback: `system-ui, sans-serif` |
+| `Font / Body` | `--font-body` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
 | `Font / Mono` | `--font-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / JetBrains Mono` | `--font-jetbrains-mono` | `JetBrains Mono` | Google Font: `JetBrains Mono` |
+| `Font / Plus Jakarta Sans` | `--font-plus-jakarta` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Space Grotesk` | `--font-space-grotesk` | `Space Grotesk` | Google Font: `Space Grotesk` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

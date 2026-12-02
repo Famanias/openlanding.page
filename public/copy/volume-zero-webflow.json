@@ -75,6 +75,27 @@
         "family": "Azeret Mono",
         "fallback": "ui-monospace, monospace",
         "googleFont": "Azeret Mono"
+      },
+      {
+        "name": "Font / Azeret Mono",
+        "cssVar": "--font-azeret-mono",
+        "family": "Azeret Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Azeret Mono"
+      },
+      {
+        "name": "Font / Manrope",
+        "cssVar": "--font-manrope",
+        "family": "Manrope",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Manrope"
+      },
+      {
+        "name": "Font / Oxanium",
+        "cssVar": "--font-oxanium",
+        "family": "Oxanium",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Oxanium"
       }
     ],
     "sizes": [

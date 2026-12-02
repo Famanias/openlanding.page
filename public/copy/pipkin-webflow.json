@@ -70,8 +70,9 @@
       {
         "name": "Font / Display",
         "cssVar": "--font-display",
-        "family": "var(--font-bagel)",
-        "fallback": "Arial Rounded MT Bold, system-ui, sans-serif"
+        "family": "Bagel Fat One",
+        "fallback": "Arial Rounded MT Bold, system-ui, sans-serif",
+        "googleFont": "Bagel Fat One"
       },
       {
         "name": "Font / Body",
@@ -83,19 +84,27 @@
       {
         "name": "Font / Mono",
         "cssVar": "--font-mono",
-        "family": "var(--font-sometype)",
-        "fallback": "ui-monospace, monospace"
+        "family": "Sometype Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "Sometype Mono"
       },
       {
         "name": "Font / Bagel Fat One",
-        "cssVar": "--font-bagel-fat-one",
+        "cssVar": "--font-bagel",
         "family": "Bagel Fat One",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Bagel Fat One"
       },
       {
+        "name": "Font / Nunito",
+        "cssVar": "--font-nunito",
+        "family": "Nunito",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Nunito"
+      },
+      {
         "name": "Font / Sometype Mono",
-        "cssVar": "--font-sometype-mono",
+        "cssVar": "--font-sometype",
         "family": "Sometype Mono",
         "fallback": "system-ui, sans-serif",
         "googleFont": "Sometype Mono"

@@ -88,12 +88,9 @@ Create or select a Variable Collection named **`PARALLEL Tokens`**, then create 
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-display` | Fallback: `Outfit, -apple-system, BlinkMacSystemFont, sans-serif)` |
-| `Font / Sans` | `--font-sans` | `var(--font-sans` | Fallback: `Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif)` |
-| `Font / Mono` | `--font-mono` | `var(--font-mono` | Fallback: `IBM Plex Mono, monospace)` |
-| `Font / Outfit` | `--font-outfit` | `Outfit` | Google Font: `Outfit` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
-| `Font / IBM Plex Mono` | `--font-ibm-plex-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
+| `Font / Display` | `--font-display` | `Outfit` | Google Font: `Outfit` |
+| `Font / Sans` | `--font-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Mono` | `--font-mono` | `IBM Plex Mono` | Google Font: `IBM Plex Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |

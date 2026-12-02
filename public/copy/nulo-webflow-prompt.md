@@ -39,9 +39,11 @@ Create or select a Variable Collection named **`NULO Tokens`**, then create thes
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
 | `Font / Nulo Display` | `--font-nulo-display` | `DM Mono` | Google Font: `DM Mono` |
-| `Font / Nulo Body` | `--font-nulo-body` | `var(--font-jakarta)` | Fallback: `system-ui, sans-serif` |
+| `Font / Nulo Body` | `--font-nulo-body` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
 | `Font / Nulo Mono` | `--font-nulo-mono` | `Space Mono` | Google Font: `Space Mono` |
-| `Font / Plus Jakarta Sans` | `--font-plus-jakarta-sans` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / DM Mono` | `--font-dm-mono` | `DM Mono` | Google Font: `DM Mono` |
+| `Font / Plus Jakarta Sans` | `--font-jakarta` | `Plus Jakarta Sans` | Google Font: `Plus Jakarta Sans` |
+| `Font / Space Mono` | `--font-space-mono` | `Space Mono` | Google Font: `Space Mono` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
