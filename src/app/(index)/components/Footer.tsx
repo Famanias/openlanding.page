@@ -26,6 +26,18 @@ export function Footer() {
             All templates
           </Link>{" "}
           ·{" "}
+          <Link href="/mcp" className="community-credit-link">
+            MCP
+          </Link>{" "}
+          ·{" "}
+          <Link href="/skill" className="community-credit-link">
+            Skill
+          </Link>{" "}
+          ·{" "}
+          <Link href="/figma-plugin" className="community-credit-link">
+            Figma plugin
+          </Link>{" "}
+          ·{" "}
           <Link href="/about" className="community-credit-link">
             About
           </Link>{" "}
