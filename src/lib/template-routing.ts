@@ -12,12 +12,17 @@ export function createTemplateRouting(slugs: readonly string[]): {
   rewrites: TemplateRewrite[];
 } {
   const uniqueSlugs = [...new Set(slugs)];
-  const redirects: TemplateRedirect[] = uniqueSlugs.map(slug => ({
-    source: `/${slug}/:path*`, destination: `${templatePath(slug)}/:path*`, permanent: true,
-  }));
+  // Emit exact root redirects before /:path* wildcards so empty :path* never adds a trailing slash hop.
+  const redirects: TemplateRedirect[] = uniqueSlugs.flatMap(slug => [
+    { source: `/${slug}`, destination: templatePath(slug), permanent: true },
+    { source: `/${slug}/:path*`, destination: `${templatePath(slug)}/:path*`, permanent: true },
+  ]);
   for (const [alias, slug] of [["kinetix", "synapxe"], ["cyberpunk", "synapxe"], ["cairn", "keytu"]]) {
     for (const prefix of ["", "/templates"]) {
-      redirects.push({ source: `${prefix}/${alias}/:path*`, destination: `${templatePath(slug)}/:path*`, permanent: true });
+      redirects.push(
+        { source: `${prefix}/${alias}`, destination: templatePath(slug), permanent: true },
+        { source: `${prefix}/${alias}/:path*`, destination: `${templatePath(slug)}/:path*`, permanent: true },
+      );
     }
   }
   return {

@@ -47,7 +47,10 @@ export const metadata: Metadata = {
       HOME_DESCRIPTION,
   },
   icons: {
-    icon: "/icon.svg",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "32x32" },
+    ],
   },
   ...(siteVerification ? { verification: siteVerification } : {}),
 };
