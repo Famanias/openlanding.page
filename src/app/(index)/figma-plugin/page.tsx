@@ -18,8 +18,9 @@ const DESCRIPTION =
   "Convert OpenLandingPage standalone HTML downloads or pasted HTML into editable Figma frames with Auto Layout, Local Styles, and multi-viewport capture. Free, local-first, MIT-licensed.";
 const PLUGIN_REPO_URL = `${REPO_URL}/tree/master/figma-plugin`;
 
-const BUILD_COMMANDS = `git clone ${REPO_URL}.git
+const BUILD_COMMANDS = `git clone --depth 1 --filter=blob:none --sparse ${REPO_URL}.git
 cd openlanding.page
+git sparse-checkout set figma-plugin package.json bun.lock
 bun install
 node figma-plugin/build.mjs`;
 
@@ -56,7 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: TITLE,
     description: DESCRIPTION,
-    alternates: { canonical: PATH },
+    alternates: { canonical: PATH, types: { "text/markdown": `${PATH}.md` } },
     openGraph: {
       title: TITLE,
       description: DESCRIPTION,
@@ -117,6 +118,9 @@ export default async function FigmaPluginPage() {
             <span>View source on GitHub</span>
             <ArrowSquareOut size={16} aria-hidden="true" />
           </a>
+          <a href="/figma-plugin.md" className="detail-action">
+            <span>Read as Markdown (.md)</span>
+          </a>
         </div>
       </header>
 
@@ -129,10 +133,13 @@ export default async function FigmaPluginPage() {
           <li className="tool-step-card">
             <span className="tool-step-num" aria-hidden="true">01</span>
             <div className="tool-step-body">
-              <h3>Clone the repo &amp; build the plugin bundle</h3>
+              <h3>Sparse-clone the plugin &amp; build the bundle</h3>
               <p>
-                <code>figma-plugin/build.mjs</code> compiles the sandboxed capture bridge, plugin UI
-                (<code>dist/ui.html</code>), and Figma worker (<code>dist/code.js</code>):
+                A partial sparse checkout pulls only <code>figma-plugin/</code>,{" "}
+                <code>package.json</code>, and <code>bun.lock</code> (skipping the ~2.88 GiB
+                template media pack). Then <code>figma-plugin/build.mjs</code> compiles the
+                sandboxed capture bridge, plugin UI (<code>dist/ui.html</code>), and Figma worker (
+                <code>dist/code.js</code>):
               </p>
               <CopySnippet value={BUILD_COMMANDS} label="Terminal" />
             </div>

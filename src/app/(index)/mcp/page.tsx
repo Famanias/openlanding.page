@@ -62,7 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: TITLE,
     description,
-    alternates: { canonical: PATH },
+    alternates: { canonical: PATH, types: { "text/markdown": `${PATH}.md` } },
     openGraph: {
       title: TITLE,
       description,
@@ -124,6 +124,9 @@ export default async function McpPage() {
           <a href="/api/mcp" className="detail-action" target="_blank" rel="noopener noreferrer">
             <span>Inspect /api/mcp JSON</span>
             <ArrowSquareOut size={16} aria-hidden="true" />
+          </a>
+          <a href="/mcp.md" className="detail-action">
+            <span>Read as Markdown (.md)</span>
           </a>
         </div>
       </header>

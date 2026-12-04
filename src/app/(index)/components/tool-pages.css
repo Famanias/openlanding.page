@@ -296,6 +296,51 @@
   gap: var(--space-xs);
 }
 
+.tool-details {
+  margin-top: var(--space-xs);
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  background: var(--color-paper);
+  padding: var(--space-xs) var(--space-md);
+}
+
+.tool-details > summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.tool-details > summary:hover {
+  color: var(--color-ink);
+}
+
+.tool-details-list {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0 var(--space-xs);
+}
+
+.tool-details-item {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.tool-details-item h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--color-ink);
+}
+
+.tool-details-item .tool-code-pre {
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  background: var(--color-paper-2);
+}
+
 @media (max-width: 767px) {
   .tool-grid {
     grid-template-columns: minmax(0, 1fr);

@@ -6,6 +6,7 @@ describe("/figma-plugin page", () => {
   it("generates canonical metadata", async () => {
     const meta = await generateMetadata();
     expect(meta.alternates?.canonical).toBe("/figma-plugin");
+    expect(meta.alternates?.types).toEqual({ "text/markdown": "/figma-plugin.md" });
     expect(meta.title).toContain("HTML to Figma Plugin");
   });
 
@@ -15,6 +16,9 @@ describe("/figma-plugin page", () => {
     expect(html).toContain('class="site-footer"');
     expect(html).toContain('<h1 class="catalog-title">HTML to Figma Plugin</h1>');
     expect(html).toContain("node figma-plugin/build.mjs");
+    expect(html).toContain("--filter=blob:none --sparse");
+    expect(html).toContain("git sparse-checkout set figma-plugin package.json bun.lock");
+    expect(html).toContain('href="/figma-plugin.md"');
     expect(html).toContain("figma-plugin/manifest.json");
     expect(html).toContain("Auto Layout");
     expect(html).toContain("1920px");

@@ -97,6 +97,7 @@ describe("brand and about discovery", () => {
     expect(txt).toContain("- MCP server: https://www.openlanding.page/api/mcp (setup: https://www.openlanding.page/mcp)");
     expect(txt).toContain("- Agent skill: https://www.openlanding.page/skill");
     expect(txt).toContain("- Figma plugin: https://www.openlanding.page/figma-plugin");
+    expect(txt).toContain("- Markdown docs: /about.md, /mcp.md, /skill.md, /figma-plugin.md");
     expect(txt).toContain("/api/wordpress/<slug>/theme");
     expect(txt).toContain("/api/wordpress/<slug>/elementor");
   });
