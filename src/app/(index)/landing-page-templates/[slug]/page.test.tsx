@@ -3,10 +3,13 @@ import path from "node:path";
 import React from "react";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import NotFound, { metadata as notFoundMetadata } from "../../not-found";
 import TemplateDetailPage, {
   TemplateDetailContent,
+  ensureStatic,
   generateMetadata,
   generateStaticParams,
+  instant,
 } from "./page";
 import { CatalogChrome } from "../CatalogChrome";
 import { ARCHIVED_TEMPLATES } from "../../data/templates";
@@ -35,8 +38,9 @@ describe("template detail page", () => {
   it("404s for unknown, archived and reserved slugs", async () => {
     const rejected = ["does-not-exist", "category", ...ARCHIVED_TEMPLATES.map(t => t.slug)];
     for (const slug of rejected) {
+      await expect(TemplateDetailPage(params(slug)), slug).rejects.toMatchObject({ digest: expect.stringContaining("404") });
       await expect(TemplateDetailContent(params(slug)), slug).rejects.toMatchObject({ digest: expect.stringContaining("404") });
-      expect(await generateMetadata(params(slug))).toEqual({});
+      await expect(generateMetadata(params(slug)), slug).rejects.toMatchObject({ digest: expect.stringContaining("404") });
     }
   });
 
@@ -57,11 +61,22 @@ describe("template detail page", () => {
   });
 
   it("server-renders breadcrumb, answer-first copy, facts, actions, how-to, FAQ and related links", async () => {
-    const shellHtml = renderToStaticMarkup(TemplateDetailPage(params("calder")));
-    expect(shellHtml).toContain('class="site-header"');
-    expect(shellHtml).toContain('class="site-footer"');
-    expect(shellHtml).toContain('aria-label="Breadcrumb"');
-    expect(shellHtml).toContain('class="detail-body"');
+    expect(ensureStatic).toBe("navigation");
+    expect(instant).toBe(false);
+    const fullHtml = renderToStaticMarkup(await TemplateDetailPage(params("calder")));
+    expect(fullHtml).toContain('class="site-header"');
+    expect(fullHtml).toContain('class="site-footer"');
+    expect(fullHtml).toContain('aria-label="Breadcrumb"');
+    expect(fullHtml).toContain('class="detail-body"');
+    expect(fullHtml).toContain("CALDER &amp; ROWE landing page template");
+    expect(fullHtml).toContain('type="application/ld+json"');
+    expect(fullHtml).not.toMatch(/<main[^>]*aria-busy="true"/);
+    expect(fullHtml).not.toContain('<h1 class="detail-title">Landing page template</h1>');
+
+    expect(notFoundMetadata.title).toContain("Page not found");
+    const notFoundHtml = renderToStaticMarkup(<NotFound />);
+    expect(notFoundHtml).toContain('href="/landing-page-templates"');
+    expect(notFoundHtml).toContain('href="/"');
 
     const html = await render("calder");
     expect(html).toContain('<nav aria-label="Breadcrumb"');
