@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Check, Copy } from "@phosphor-icons/react/dist/ssr";
+import { copyTextAndTrack } from "../../../../lib/analytics/ai-attribution";
 import { promptPath } from "./detail-content";
 
 export async function fetchPromptText(path: string): Promise<string> {
@@ -12,12 +13,18 @@ export async function fetchPromptText(path: string): Promise<string> {
   return text;
 }
 
+export type PromptButtonEventName =
+  | "prompt_copy"
+  | "wordpress_prompt_copy"
+  | "elementor_prompt_copy";
+
 export interface CopyPromptButtonProps {
   slug: string;
   href?: string;
   label?: string;
   copiedLabel?: string;
   errorMessage?: string;
+  eventName?: PromptButtonEventName;
   className?: string;
 }
 
@@ -28,6 +35,7 @@ export function CopyPromptButton({
   label = "Copy prompt",
   copiedLabel = "Copied prompt",
   errorMessage = "Couldn't copy. Open the Markdown prompt instead.",
+  eventName = "prompt_copy",
   className = "",
 }: CopyPromptButtonProps) {
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
@@ -40,9 +48,11 @@ export function CopyPromptButton({
 
   const copy = async () => {
     try {
-      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-      const text = await fetchPromptText(href ?? promptPath(slug));
-      await navigator.clipboard.writeText(text);
+      await copyTextAndTrack(
+        () => fetchPromptText(href ?? promptPath(slug)),
+        eventName,
+        { slug },
+      );
       setState("copied");
     } catch {
       setState("error");

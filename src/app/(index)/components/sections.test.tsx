@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Contribute } from "./Contribute";
+import { resolveRequestAttribution } from "./ContributeForm";
 import { Footer } from "./Footer";
 import { pointInFooterScene, stepFooterPointer, createFooterPointerState } from "./FooterScene";
 import { createFooterSculpture } from "./footer/sculpture";
@@ -59,8 +60,34 @@ describe("landing page sections", () => {
     expect(html).toContain('name="project_type"');
     expect(html).toContain('action="https://formsubmit.co/famianas.dev@gmail.com"');
     expect(html).toContain('name="email"');
+    expect(html).toContain('name="heard_from"');
+    expect(html).toContain("ChatGPT");
+    expect(html).toContain("Claude");
+    expect(html).toContain("Perplexity");
+    expect(html).toContain("Gemini");
+    expect(html).toContain("Cursor / Codex / Coding agent");
+    expect(html).toContain('name="heard_from_detail"');
+    expect(html).not.toMatch(/<select[^>]*name="heard_from"[^>]*required/);
+    expect(html).not.toMatch(/<input[^>]*name="heard_from_detail"[^>]*required/);
     expect(html).toContain('href="mailto:famianas.dev@gmail.com"');
     expect(html).toContain("Send request");
+
+    expect(resolveRequestAttribution("", "Free gallery template", "chatgpt")).toEqual({
+      project_type: "free",
+      ai_source: "chatgpt",
+    });
+    expect(resolveRequestAttribution("perplexity", "Paid private commission", "chatgpt")).toEqual({
+      project_type: "private",
+      ai_source: "perplexity",
+    });
+    expect(resolveRequestAttribution("github", "Free gallery template", "chatgpt")).toEqual({
+      project_type: "free",
+      ai_source: undefined,
+    });
+    expect(resolveRequestAttribution("search", "Paid private commission", "claude")).toEqual({
+      project_type: "private",
+      ai_source: undefined,
+    });
   });
 
   it("Footer renders minimal copyright notice with MIT license and craft attribution", () => {

@@ -1,3 +1,4 @@
+import { persistSessionAiSource } from "./lib/analytics/ai-attribution";
 import { isTemplatePagePath, TEMPLATE_BAR_SCRIPT_PATH } from "./lib/template-bar";
 
 // Runs on every App Router page before hydration. On live template pages (/templates/<slug>) it loads the
@@ -16,6 +17,12 @@ function loadTemplateBar(): void {
   } catch {
     // Never let the bar affect the template.
   }
+}
+
+try {
+  persistSessionAiSource(document.referrer, window.location.search);
+} catch {
+  // Attribution must never interfere with page startup.
 }
 
 if (isTemplatePagePath(window.location.pathname)) {

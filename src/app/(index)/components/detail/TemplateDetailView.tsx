@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowSquareOut, DownloadSimple, FileText } from "@phosphor-icons/react/dist/ssr";
+import { ArrowSquareOut, FileText } from "@phosphor-icons/react/dist/ssr";
 import type { TemplateItem } from "../../data/templates";
 import { catalogIndexPath, categoryHubPath, templateDetailPath } from "../../../../lib/catalog-routes";
 import { hubBreadcrumbJsonLd, type HubBreadcrumbItem } from "../../../../lib/hub-json-ld";
@@ -8,6 +8,7 @@ import { templatePath } from "../../../../lib/template-routing";
 import { CopyPromptButton } from "./CopyPromptButton";
 import { CopyWebflowPromptButton } from "./CopyWebflowPromptButton";
 import { DownloadHtmlLink } from "./DownloadHtmlLink";
+import { TrackedExportLink } from "./TrackedExportLink";
 import {
   buildHowToSteps, buildTemplateFaq, categoryLabel, detailHeading, detailSummary, downloadPath, elementorTemplatePath,
   formatCreatedDate, formatStack, galleryCapturePath, howToSummary, promptPath, relatedTemplates, webflowPromptPath,
@@ -61,6 +62,7 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
               label="Copy WordPress prompt"
               copiedLabel="Copied WordPress prompt"
               errorMessage="Couldn't copy WordPress prompt. Please try again."
+              eventName="wordpress_prompt_copy"
               className="detail-action"
             />
             <CopyPromptButton
@@ -69,6 +71,7 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
               label="Copy Elementor prompt"
               copiedLabel="Copied Elementor prompt"
               errorMessage="Couldn't copy Elementor prompt. Please try again."
+              eventName="elementor_prompt_copy"
               className="detail-action"
             />
             <a href={promptPath(t.slug)} className="detail-action">
@@ -82,22 +85,22 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
             {t.hasDownload && (
               <DownloadHtmlLink slug={t.slug} href={downloadPath(t.slug)} className="detail-action" />
             )}
-            <a
+            <TrackedExportLink
+              slug={t.slug}
               href={wordpressThemeZipPath(t.slug)}
               download={`openlanding-${t.slug}-wp-theme.zip`}
+              label="Download WordPress Theme (.zip)"
+              eventName="wordpress_theme_download"
               className="detail-action"
-            >
-              <DownloadSimple size={18} aria-hidden="true" />
-              <span>Download WordPress Theme (.zip)</span>
-            </a>
-            <a
+            />
+            <TrackedExportLink
+              slug={t.slug}
               href={elementorTemplatePath(t.slug, true)}
               download={`${t.slug}-elementor.json`}
+              label="Download Elementor (.json)"
+              eventName="elementor_json_download"
               className="detail-action"
-            >
-              <DownloadSimple size={18} aria-hidden="true" />
-              <span>Download Elementor (.json)</span>
-            </a>
+            />
           </div>
         </div>
         <figure className="detail-preview">

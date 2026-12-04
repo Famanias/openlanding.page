@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME, SITE_NAME_SPACED, SITE_URL } from "@/lib/site";
 import "./index.css";
 
@@ -60,6 +62,9 @@ export default function IndexLayout({ children }: { children: React.ReactNode })
     <html lang="en" className={`scroll-smooth dark ${geistSans.variable} ${geistMono.variable}`}>
       <body className="antialiased">
         {children}
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );
