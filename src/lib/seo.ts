@@ -46,6 +46,7 @@ const HEADER = [
   `- MCP server: ${absoluteUrl("/api/mcp")} (setup: ${absoluteUrl("/mcp")})`,
   `- Agent skill: ${absoluteUrl("/skill")}`,
   `- Figma plugin: ${absoluteUrl("/figma-plugin")}`,
+  "- Markdown docs: /about.md, /mcp.md, /skill.md, /figma-plugin.md",
   "- License: MIT for templates and contributed HTML; linked community websites keep their own terms.",
   "- Template pages live at /templates/<slug>; each rebuild prompt is plain Markdown at /copy/<slug>-prompt.md.",
   "- Each template is described (stack, license, how to use it with an AI coding agent, FAQ) at /landing-page-templates/<slug>.",
