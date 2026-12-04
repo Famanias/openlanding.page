@@ -284,6 +284,12 @@ export default async function SkillPage() {
           <Link href="/figma-plugin" className="category-link-pill">
             <span>HTML to Figma Plugin</span>
           </Link>
+          <Link href="/guides/claude-code-landing-page-prompts" className="category-link-pill">
+            <span>Claude Code &amp; Cursor Prompts Guide</span>
+          </Link>
+          <Link href="/pricing" className="category-link-pill">
+            <span>Pricing ($0 MIT)</span>
+          </Link>
           <Link href="/about" className="category-link-pill">
             <span>About OpenLandingPage</span>
           </Link>

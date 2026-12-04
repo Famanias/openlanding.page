@@ -1,9 +1,11 @@
+import type { FaqEntry } from "../app/(index)/data/faq";
 import type { TemplateItem } from "../app/(index)/data/templates";
 import { templateDetailPath } from "./catalog-routes";
-import { serializeJsonLd } from "./json-ld";
+import { faqJsonLd, organizationJsonLd, serializeJsonLd } from "./json-ld";
 import { absoluteUrl, SITE_URL } from "./site";
 
 const MIT_LICENSE = "https://opensource.org/licenses/MIT";
+const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 
 export interface HubBreadcrumbItem {
@@ -73,4 +75,66 @@ export function buildHubJsonLd(options: {
     }),
     hubBreadcrumbJsonLd(options.breadcrumbs, options.path),
   ]);
+}
+
+export function commercialPageJsonLd(options: {
+  path: string;
+  type: "WebPage" | "Article";
+  name: string;
+  description: string;
+  datePublished?: string;
+  dateModified?: string;
+  authorName?: string;
+  breadcrumbs: readonly HubBreadcrumbItem[];
+  faq: readonly FaqEntry[];
+}): string {
+  const pageUrl = absoluteUrl(options.path);
+  const pageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const articleId = `${pageUrl}#article`;
+
+  const webPage: Record<string, unknown> = {
+    "@type": "WebPage",
+    "@id": pageId,
+    url: pageUrl,
+    name: options.name,
+    description: options.description,
+    isPartOf: { "@id": SITE_ID },
+    breadcrumb: { "@id": breadcrumbId },
+    inLanguage: "en",
+  };
+
+  if (options.type === "WebPage") {
+    if (options.datePublished) webPage.datePublished = options.datePublished;
+    if (options.dateModified) webPage.dateModified = options.dateModified;
+  } else {
+    webPage.mainEntity = { "@id": articleId };
+  }
+
+  const nodes: Record<string, unknown>[] = [webPage];
+
+  if (options.type === "Article") {
+    const article: Record<string, unknown> = {
+      "@type": "Article",
+      "@id": articleId,
+      headline: options.name,
+      description: options.description,
+      mainEntityOfPage: { "@id": pageId },
+      author: options.authorName
+        ? { "@type": "Person", name: options.authorName }
+        : { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      inLanguage: "en",
+    };
+    if (options.datePublished) article.datePublished = options.datePublished;
+    if (options.dateModified) article.dateModified = options.dateModified;
+    nodes.push(article, organizationJsonLd());
+  }
+
+  nodes.push(
+    hubBreadcrumbJsonLd(options.breadcrumbs, options.path),
+    faqJsonLd(options.faq, `${pageUrl}#faq`),
+  );
+
+  return serializeJsonLd(nodes);
 }

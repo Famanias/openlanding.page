@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCategoryHubSummaries } from "../app/(index)/data/category-copy";
+import { COMPARISON_PAGES, GUIDE_PAGES } from "../app/(index)/data/commercial-pages";
 import { catalogIndexPath, categoryHubPath } from "../lib/catalog-routes";
 import { PUBLIC_TEMPLATES, templateDetailUrl, templateUrl } from "../lib/seo";
 import { absoluteUrl } from "../lib/site";
@@ -20,9 +21,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/community-terms"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/community-privacy"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/about"), lastModified: latest, changeFrequency: "monthly", priority: 0.5 },
+    { url: absoluteUrl("/pricing"), lastModified: latest, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/mcp"), lastModified: latest, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/skill"), lastModified: latest, changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/figma-plugin"), lastModified: latest, changeFrequency: "monthly", priority: 0.6 },
+    ...COMPARISON_PAGES.map(page => ({
+      url: absoluteUrl(`/vs/${page.slug}`),
+      lastModified: page.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...GUIDE_PAGES.map(guide => ({
+      url: absoluteUrl(`/guides/${guide.slug}`),
+      lastModified: guide.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...hubEntries(latest),
   ];
 }

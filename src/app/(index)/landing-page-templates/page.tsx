@@ -108,6 +108,37 @@ export default async function CatalogIndexPage() {
           ))}
         </ul>
       </section>
+
+      <section className="catalog-section" aria-labelledby="catalog-guides-heading">
+        <div className="catalog-section-head">
+          <h2 id="catalog-guides-heading">Guides &amp; comparisons</h2>
+          <Link href="/pricing" className="category-links-all">
+            See $0 MIT pricing
+          </Link>
+        </div>
+        <ul className="category-links-list">
+          <li>
+            <Link href="/guides/threejs-gsap-nextjs-landing-pages" className="category-link-pill">
+              <span>Three.js &amp; GSAP Next.js templates guide</span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/guides/claude-code-landing-page-prompts" className="category-link-pill">
+              <span>Claude Code &amp; Cursor prompts guide</span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/guides/free-html-to-figma" className="category-link-pill">
+              <span>Free HTML to Figma workflow</span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/vs/cruip" className="category-link-pill">
+              <span>OpenLandingPage vs Cruip</span>
+            </Link>
+          </li>
+        </ul>
+      </section>
     </CatalogChrome>
   );
 }

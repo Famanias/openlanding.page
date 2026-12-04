@@ -1,4 +1,5 @@
 import { getCategoryHubSummaries } from "../app/(index)/data/category-copy";
+import { COMPARISON_PAGES, GUIDE_PAGES } from "../app/(index)/data/commercial-pages";
 import { TEMPLATES, type TemplateItem } from "../app/(index)/data/templates";
 import { categoryHubPath, templateDetailPath } from "./catalog-routes";
 import { absoluteUrl, SITE_ALTERNATE_NAMES, SITE_NAME, SITE_NAME_SPACED, SITE_URL } from "./site";
@@ -43,10 +44,11 @@ const HEADER = [
   `- Site: ${SITE_URL}`,
   `- Also written as: ${SITE_ALTERNATE_NAMES.join(", ")}`,
   `- About: ${absoluteUrl("/about")}`,
+  `- Pricing: ${absoluteUrl("/pricing")} (Markdown: ${absoluteUrl("/pricing.md")})`,
   `- MCP server: ${absoluteUrl("/api/mcp")} (setup: ${absoluteUrl("/mcp")})`,
   `- Agent skill: ${absoluteUrl("/skill")}`,
   `- Figma plugin: ${absoluteUrl("/figma-plugin")}`,
-  "- Markdown docs: /about.md, /mcp.md, /skill.md, /figma-plugin.md",
+  "- Markdown docs: /about.md, /pricing.md, /mcp.md, /skill.md, /figma-plugin.md",
   "- License: MIT for templates and contributed HTML; linked community websites keep their own terms.",
   "- Template pages live at /templates/<slug>; each rebuild prompt is plain Markdown at /copy/<slug>-prompt.md.",
   "- Each template is described (stack, license, how to use it with an AI coding agent, FAQ) at /landing-page-templates/<slug>.",
@@ -59,8 +61,20 @@ export function buildLlmsTxt(templates: readonly TemplateItem[] = PUBLIC_TEMPLAT
   const categoryLines = getCategoryHubSummaries(templates).map(
     ({ id, label, count, copy }) => `- [${label} (${count})](${absoluteUrl(categoryHubPath(id))}): ${copy.blurb}`,
   );
+  const comparisonLines = COMPARISON_PAGES.map(
+    (page) => `- [${page.h1}](${absoluteUrl(`/vs/${page.slug}`)}): ${page.description}`,
+  );
+  const guideLines = GUIDE_PAGES.map(
+    (guide) => `- [${guide.title}](${absoluteUrl(`/guides/${guide.slug}`)}): ${guide.description}`,
+  );
   return [
     ...HEADER,
+    "## Comparisons & Guides",
+    "",
+    `- [Pricing ($0 MIT & commissions)](${absoluteUrl("/pricing")})`,
+    ...comparisonLines,
+    ...guideLines,
+    "",
     "## Categories",
     "",
     ...categoryLines,

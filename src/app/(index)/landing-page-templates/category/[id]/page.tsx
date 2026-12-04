@@ -141,6 +141,13 @@ function CategoryHubView({ hub }: { hub: CategoryHubSummary }) {
           </Link>
         </div>
         <ul className="category-links-list">
+          {(hub.id === "threejs" || hub.id === "gsap") && (
+            <li>
+              <Link href="/guides/threejs-gsap-nextjs-landing-pages" className="category-link-pill">
+                <span>Three.js &amp; GSAP Next.js guide</span>
+              </Link>
+            </li>
+          )}
           {otherHubs.map((other) => (
             <li key={other.id}>
               <Link href={categoryHubPath(other.id)} className="category-link-pill">
