@@ -8,6 +8,7 @@ describe("/mcp page", () => {
   it("generates canonical metadata covering Next.js, Webflow, WordPress, and Elementor", async () => {
     const meta = await generateMetadata();
     expect(meta.alternates?.canonical).toBe("/mcp");
+    expect(meta.alternates?.types).toEqual({ "text/markdown": "/mcp.md" });
     expect(meta.title).toContain("OpenLanding MCP");
     expect(meta.description).toContain("WordPress");
     expect(meta.description).toContain("Elementor");
@@ -31,6 +32,15 @@ describe("/mcp page", () => {
     expect(html).toContain('href="/api/wordpress/calder/theme"');
     expect(html).toContain('href="/api/wordpress/calder/elementor?download=1"');
     expect(html).toContain('href="/api/wordpress/calder/prompt"');
+    expect(html).toContain('href="/mcp.md"');
+    expect(html).toContain("claude mcp add --transport http openlanding");
+    expect(html).toContain(".cursor/mcp.json");
+    expect(html).toContain("codex mcp add openlanding --url");
+    expect(html).toContain("mcp-adapter");
+    expect(html).toContain("@automattic/mcp-wordpress-remote@latest");
+    expect(html).toContain("tools/list");
+    expect(html).toContain('<details class="tool-details">');
+    expect(html).not.toContain("<details open");
     for (const tool of MCP_TOOLS) {
       expect(html).toContain(tool.name);
     }
