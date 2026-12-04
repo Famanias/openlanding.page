@@ -217,6 +217,12 @@ export default async function FigmaPluginPage() {
           <Link href="/skill" className="category-link-pill">
             <span>create-landing-template Agent Skill</span>
           </Link>
+          <Link href="/guides/free-html-to-figma" className="category-link-pill">
+            <span>Free HTML to Figma Guide</span>
+          </Link>
+          <Link href="/pricing" className="category-link-pill">
+            <span>Pricing ($0 MIT)</span>
+          </Link>
           <Link href="/about" className="category-link-pill">
             <span>About OpenLandingPage</span>
           </Link>

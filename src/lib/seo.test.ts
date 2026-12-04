@@ -85,19 +85,31 @@ describe("manifest", () => {
 });
 
 describe("brand and about discovery", () => {
-  it("lists the About, MCP, Skill, and Figma plugin pages in the sitemap and llms.txt", () => {
+  it("lists the About, Pricing, MCP, Skill, Figma plugin, comparison, and guide pages in the sitemap and llms.txt", () => {
     const urls = sitemap().map(entry => entry.url);
     expect(urls).toContain("https://www.openlanding.page/about");
+    expect(urls).toContain("https://www.openlanding.page/pricing");
     expect(urls).toContain("https://www.openlanding.page/mcp");
     expect(urls).toContain("https://www.openlanding.page/skill");
     expect(urls).toContain("https://www.openlanding.page/figma-plugin");
+    expect(urls).toContain("https://www.openlanding.page/vs/cruip");
+    expect(urls).toContain("https://www.openlanding.page/vs/magic-ui");
+    expect(urls).toContain("https://www.openlanding.page/vs/tailark");
+    expect(urls).toContain("https://www.openlanding.page/vs/shadcnblocks");
+    expect(urls).toContain("https://www.openlanding.page/guides/claude-code-landing-page-prompts");
+    expect(urls).toContain("https://www.openlanding.page/guides/free-html-to-figma");
+    expect(urls).toContain("https://www.openlanding.page/guides/threejs-gsap-nextjs-landing-pages");
+    expect(urls.some(url => url.endsWith(".md"))).toBe(false);
     const txt = buildLlmsTxt();
     expect(txt).toContain("- Also written as: Open Landing Page, openlandingpage, OpenLanding.page, openlanding page");
     expect(txt).toContain("- About: https://www.openlanding.page/about");
+    expect(txt).toContain("- Pricing: https://www.openlanding.page/pricing (Markdown: https://www.openlanding.page/pricing.md)");
     expect(txt).toContain("- MCP server: https://www.openlanding.page/api/mcp (setup: https://www.openlanding.page/mcp)");
     expect(txt).toContain("- Agent skill: https://www.openlanding.page/skill");
     expect(txt).toContain("- Figma plugin: https://www.openlanding.page/figma-plugin");
-    expect(txt).toContain("- Markdown docs: /about.md, /mcp.md, /skill.md, /figma-plugin.md");
+    expect(txt).toContain("- Markdown docs: /about.md, /pricing.md, /mcp.md, /skill.md, /figma-plugin.md");
+    expect(txt).toContain("https://www.openlanding.page/vs/cruip");
+    expect(txt).toContain("https://www.openlanding.page/guides/free-html-to-figma");
     expect(txt).toContain("/api/wordpress/<slug>/theme");
     expect(txt).toContain("/api/wordpress/<slug>/elementor");
   });

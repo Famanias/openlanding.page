@@ -219,6 +219,12 @@ export default async function McpPage() {
           <Link href="/figma-plugin" className="category-link-pill">
             <span>HTML to Figma Plugin</span>
           </Link>
+          <Link href="/guides/claude-code-landing-page-prompts" className="category-link-pill">
+            <span>Claude Code &amp; Cursor Prompts Guide</span>
+          </Link>
+          <Link href="/pricing" className="category-link-pill">
+            <span>Pricing ($0 MIT)</span>
+          </Link>
           <a href="/llms.txt" className="category-link-pill">
             <span>llms.txt index</span>
           </a>

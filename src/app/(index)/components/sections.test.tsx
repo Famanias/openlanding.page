@@ -76,6 +76,8 @@ describe("landing page sections", () => {
     expect(html).toContain("/mcp");
     expect(html).toContain("/skill");
     expect(html).toContain("/figma-plugin");
+    expect(html).toContain('href="/pricing"');
+    expect(html).toContain('href="/vs/cruip"');
     expect(html).toContain("/community-terms");
     expect(html).toContain("/community-privacy");
     expect(html).toContain("External community websites keep their own terms.");
