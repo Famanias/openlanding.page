@@ -42,6 +42,14 @@ export function Footer() {
             About
           </Link>{" "}
           ·{" "}
+          <Link href="/pricing" className="community-credit-link">
+            Pricing
+          </Link>{" "}
+          ·{" "}
+          <Link href="/vs/cruip" className="community-credit-link">
+            Compare
+          </Link>{" "}
+          ·{" "}
           <Link href="/community-terms" className="community-credit-link">
             Community terms
           </Link>{" "}

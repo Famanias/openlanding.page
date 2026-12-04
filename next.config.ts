@@ -31,7 +31,10 @@ const nextConfig: NextConfig = {
     return templateCanonicalHeaders(RAW_TEMPLATES.filter(template => !template.archived).map(template => template.slug));
   },
   async redirects() {
-    return templateRouting.redirects;
+    return [
+      { source: "/templates", destination: "/landing-page-templates", permanent: true },
+      ...templateRouting.redirects,
+    ];
   },
   async rewrites() {
     // Existing public/templates media must resolve before the page mounts.

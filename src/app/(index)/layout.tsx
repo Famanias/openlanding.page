@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME, SITE_NAME_SPACED, SITE_URL } from "@/lib/site";
 import "./index.css";
 
@@ -47,7 +49,10 @@ export const metadata: Metadata = {
       HOME_DESCRIPTION,
   },
   icons: {
-    icon: "/icon.svg",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "32x32" },
+    ],
   },
   ...(siteVerification ? { verification: siteVerification } : {}),
 };
@@ -57,6 +62,9 @@ export default function IndexLayout({ children }: { children: React.ReactNode })
     <html lang="en" className={`scroll-smooth dark ${geistSans.variable} ${geistMono.variable}`}>
       <body className="antialiased">
         {children}
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );

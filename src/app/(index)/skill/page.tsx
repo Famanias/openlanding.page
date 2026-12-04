@@ -18,10 +18,14 @@ const DESCRIPTION =
   "Install the MIT-licensed create-landing-template agent skill to design, brand-board, animate, and verify complete landing pages from header to footer with Claude Code, Cursor, Codex, or Antigravity.";
 const SKILL_REPO_URL = `${REPO_URL}/tree/master/skills/create-landing-template`;
 
-const INSTALL_COMMANDS = `git clone ${REPO_URL}.git
-cp -R openlanding.page/skills/create-landing-template .claude/skills/create-landing-template`;
+const SPARSE_INSTALL_COMMANDS = `git clone --depth 1 --filter=blob:none --sparse ${REPO_URL}.git openlanding-skill
+cd openlanding-skill
+git sparse-checkout set skills/create-landing-template
+cp -R skills/create-landing-template /path/to/your-project/.claude/skills/create-landing-template
+# Or for Codex / Antigravity / Cursor:
+cp -R skills/create-landing-template /path/to/your-project/.agents/skills/create-landing-template`;
 
-const AGENTS_INSTALL_COMMANDS = `npx skills add Famanias/openlanding.page --skill create-landing-template`;
+const AGENTS_INSTALL_COMMANDS = `npx skills add Famanias/openlanding.page --skill create-landing-template -y`;
 
 const WORKFLOW_PHASES = [
   {
@@ -111,7 +115,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: TITLE,
     description: DESCRIPTION,
-    alternates: { canonical: PATH },
+    alternates: { canonical: PATH, types: { "text/markdown": `${PATH}.md` } },
     openGraph: {
       title: TITLE,
       description: DESCRIPTION,
@@ -171,6 +175,9 @@ export default async function SkillPage() {
             <span>Browse source on GitHub</span>
             <ArrowSquareOut size={16} aria-hidden="true" />
           </a>
+          <a href="/skill.md" className="detail-action">
+            <span>Read as Markdown (.md)</span>
+          </a>
         </div>
       </header>
 
@@ -183,25 +190,27 @@ export default async function SkillPage() {
           <li className="tool-step-card">
             <span className="tool-step-num" aria-hidden="true">01</span>
             <div className="tool-step-body">
-              <h3>Install via the skills CLI</h3>
+              <h3>Sparse-clone just the skill (~3.7 seconds)</h3>
               <p>
-                Install <code>create-landing-template</code> directly from GitHub into your agent&apos;s
-                skills directory:
+                Pull only <code>skills/create-landing-template/</code> without downloading the
+                gallery&apos;s ~2.88 GiB template media pack, then copy it into{" "}
+                <code>.claude/skills/</code> or <code>.agents/skills/</code>:
               </p>
-              <CopySnippet value={AGENTS_INSTALL_COMMANDS} label="Skills CLI" />
+              <CopySnippet value={SPARSE_INSTALL_COMMANDS} label="Sparse checkout (recommended)" />
             </div>
           </li>
 
           <li className="tool-step-card">
             <span className="tool-step-num" aria-hidden="true">02</span>
             <div className="tool-step-body">
-              <h3>Or copy directly from the repository</h3>
+              <h3>Or install via the skills CLI</h3>
               <p>
-                The skill lives at <code>skills/create-landing-template/</code> inside{" "}
-                <code>Famanias/openlanding.page</code>. Copy it into <code>.claude/skills/</code> or{" "}
-                <code>.agents/skills/</code> (or run directly inside a clone of the repo):
+                Install <code>create-landing-template</code> via <code>npx skills add</code>.{" "}
+                <strong>Note:</strong> the skills CLI currently clones the full{" "}
+                <code>Famanias/openlanding.page</code> repository (~2.88 GiB of template videos and
+                images), so prefer Step 01 for fast installs in external projects:
               </p>
-              <CopySnippet value={INSTALL_COMMANDS} label="Manual copy" />
+              <CopySnippet value={AGENTS_INSTALL_COMMANDS} label="Skills CLI" />
             </div>
           </li>
 
@@ -274,6 +283,12 @@ export default async function SkillPage() {
           </Link>
           <Link href="/figma-plugin" className="category-link-pill">
             <span>HTML to Figma Plugin</span>
+          </Link>
+          <Link href="/guides/claude-code-landing-page-prompts" className="category-link-pill">
+            <span>Claude Code &amp; Cursor Prompts Guide</span>
+          </Link>
+          <Link href="/pricing" className="category-link-pill">
+            <span>Pricing ($0 MIT)</span>
           </Link>
           <Link href="/about" className="category-link-pill">
             <span>About OpenLandingPage</span>

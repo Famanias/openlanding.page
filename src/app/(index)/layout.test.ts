@@ -7,6 +7,10 @@ vi.mock("next/font/google", () => ({
 
 vi.mock("./index.css", () => ({}));
 
+vi.mock("@vercel/analytics/next", () => ({
+  Analytics: () => null,
+}));
+
 vi.mock("@/lib/site", () => ({
   SITE_URL: "https://www.openlanding.page",
   SITE_NAME: "OpenLandingPage",

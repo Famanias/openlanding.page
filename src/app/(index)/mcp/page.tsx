@@ -62,7 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: TITLE,
     description,
-    alternates: { canonical: PATH },
+    alternates: { canonical: PATH, types: { "text/markdown": `${PATH}.md` } },
     openGraph: {
       title: TITLE,
       description,
@@ -124,6 +124,9 @@ export default async function McpPage() {
           <a href="/api/mcp" className="detail-action" target="_blank" rel="noopener noreferrer">
             <span>Inspect /api/mcp JSON</span>
             <ArrowSquareOut size={16} aria-hidden="true" />
+          </a>
+          <a href="/mcp.md" className="detail-action">
+            <span>Read as Markdown (.md)</span>
           </a>
         </div>
       </header>
@@ -215,6 +218,12 @@ export default async function McpPage() {
           </Link>
           <Link href="/figma-plugin" className="category-link-pill">
             <span>HTML to Figma Plugin</span>
+          </Link>
+          <Link href="/guides/claude-code-landing-page-prompts" className="category-link-pill">
+            <span>Claude Code &amp; Cursor Prompts Guide</span>
+          </Link>
+          <Link href="/pricing" className="category-link-pill">
+            <span>Pricing ($0 MIT)</span>
           </Link>
           <a href="/llms.txt" className="category-link-pill">
             <span>llms.txt index</span>

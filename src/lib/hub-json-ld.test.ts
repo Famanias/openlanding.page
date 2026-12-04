@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { catalogIndexPath, categoryHubPath, templateDetailPath } from "./catalog-routes";
-import { buildHubJsonLd, hubBreadcrumbJsonLd, hubCollectionPageJsonLd } from "./hub-json-ld";
+import {
+  buildHubJsonLd,
+  commercialPageJsonLd,
+  hubBreadcrumbJsonLd,
+  hubCollectionPageJsonLd,
+} from "./hub-json-ld";
 import { PUBLIC_TEMPLATES } from "./seo";
 import { absoluteUrl } from "./site";
 
@@ -79,5 +84,49 @@ describe("hub-json-ld", () => {
     const parsed = JSON.parse(json) as { "@context": string; "@graph": { "@type": string }[] };
     expect(parsed["@context"]).toBe("https://schema.org");
     expect(parsed["@graph"].map((n) => n["@type"])).toEqual(["CollectionPage", "BreadcrumbList"]);
+  });
+
+  it("builds commercialPageJsonLd with WebPage (breadcrumb), Article (no breadcrumb), Organization, BreadcrumbList, FAQPage, and escaped '<'", () => {
+    const raw = commercialPageJsonLd({
+      path: "/vs/cruip",
+      type: "Article",
+      name: "OpenLandingPage vs Cruip <2026>",
+      description: "Comparison of OpenLandingPage and Cruip.",
+      datePublished: "2026-12-03",
+      dateModified: "2026-12-03",
+      authorName: "Famanias",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "OpenLandingPage vs Cruip", path: "/vs/cruip" },
+      ],
+      faq: [{ question: "Is OpenLandingPage free?", answer: "Yes, $0 MIT." }],
+    });
+    expect(raw).not.toContain("<");
+    const parsed = JSON.parse(raw);
+    expect(parsed["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual([
+      "WebPage",
+      "Article",
+      "Organization",
+      "BreadcrumbList",
+      "FAQPage",
+    ]);
+    expect(parsed["@graph"][0]).toMatchObject({
+      "@id": "https://www.openlanding.page/vs/cruip#webpage",
+      breadcrumb: { "@id": "https://www.openlanding.page/vs/cruip#breadcrumb" },
+      mainEntity: { "@id": "https://www.openlanding.page/vs/cruip#article" },
+    });
+    expect(parsed["@graph"][1]).toMatchObject({
+      "@id": "https://www.openlanding.page/vs/cruip#article",
+      headline: "OpenLandingPage vs Cruip <2026>",
+      datePublished: "2026-12-03",
+      dateModified: "2026-12-03",
+      author: { "@type": "Person", name: "Famanias" },
+      publisher: { "@id": "https://www.openlanding.page/#organization" },
+      mainEntityOfPage: { "@id": "https://www.openlanding.page/vs/cruip#webpage" },
+    });
+    expect(parsed["@graph"][1]).not.toHaveProperty("breadcrumb");
+    expect(parsed["@graph"][2]).toMatchObject({
+      "@id": "https://www.openlanding.page/#organization",
+    });
   });
 });

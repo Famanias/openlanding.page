@@ -236,7 +236,8 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .request-form .request-option span { display: grid; gap: var(--space-2xs); color: var(--color-ink); }
 .request-option strong { font-weight: 550; }
 .request-option small { color: var(--color-muted); font-size: 12px; line-height: 1.5; }
-.request-form input[type="email"], .request-form textarea { width: 100%; padding: var(--space-md); border: 1px solid var(--color-rule); border-radius: 8px; background: var(--color-paper-2); color: var(--color-ink); font: inherit; font-size: 14px; }
+.request-form input[type="email"], .request-form input[type="text"], .request-form select, .request-form textarea { width: 100%; padding: var(--space-md); border: 1px solid var(--color-rule); border-radius: 8px; background: var(--color-paper-2); color: var(--color-ink); font: inherit; font-size: 14px; }
+.request-form select { color-scheme: dark; }
 .request-form textarea { resize: vertical; min-height: 110px; }
 .request-form input::placeholder, .request-form textarea::placeholder { color: var(--color-muted); }
 .request-form .primary-action { justify-self: start; border: 0; margin-top: var(--space-xs); }
