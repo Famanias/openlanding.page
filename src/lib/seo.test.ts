@@ -17,27 +17,37 @@ describe("discovery surfaces", () => {
       expect(urls).toContain(`https://www.openlanding.page/landing-page-templates/${t.slug}`);
     }
     const indexEntry = entries.find(e => e.url === `https://www.openlanding.page${catalogIndexPath()}`);
-    expect(indexEntry?.priority).toBe(0.7);
+    expect(indexEntry?.priority).toBe(0.8);
     for (const hub of getCategoryHubSummaries(PUBLIC_TEMPLATES)) {
       const hubEntry = entries.find(e => e.url === `https://www.openlanding.page${categoryHubPath(hub.id)}`);
-      expect(hubEntry?.priority).toBe(0.6);
+      expect(hubEntry?.priority).toBe(0.7);
     }
     expect(urls.every(url => url.startsWith("https://www.openlanding.page/"))).toBe(true);
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it("sitemap gives each detail page priority 0.7, its creation date and its images", () => {
+  it("sitemap prioritizes detail pages (0.8) above live template demos (0.6)", () => {
     const t = PUBLIC_TEMPLATES.find(x => x.slug === "calder")!;
-    const entry = sitemap().find(e => e.url === "https://www.openlanding.page/landing-page-templates/calder");
-    expect(entry).toMatchObject({ priority: 0.7, lastModified: t.createdAt });
+    const entries = sitemap();
+    const entry = entries.find(e => e.url === "https://www.openlanding.page/landing-page-templates/calder");
+    const liveEntry = entries.find(e => e.url === "https://www.openlanding.page/templates/calder");
+    expect(entry).toMatchObject({ priority: 0.8, lastModified: t.createdAt });
+    expect(liveEntry?.priority).toBe(0.6);
     expect(entry?.images).toEqual(["https://www.openlanding.page/gallery/calder.webp", "https://www.openlanding.page/templates/calder/preview-1600.webp"]);
   });
 
-  it("robots allows AI crawlers and points at the sitemap", () => {
+  it("robots allows AI crawlers and /api/mcp while disallowing private /api/ routes", () => {
     const result = robots();
     expect(result.sitemap).toBe("https://www.openlanding.page/sitemap.xml");
-    const agents = [result.rules].flat().flatMap(rule => [rule.userAgent].flat());
-    for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) expect(agents).toContain(bot);
+    const rules = [result.rules].flat();
+    const agents = rules.flatMap(rule => [rule.userAgent].flat());
+    for (const bot of ["GPTBot", "ClaudeBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "meta-webindexer"]) {
+      expect(agents).toContain(bot);
+    }
+    for (const rule of rules) {
+      expect([rule.allow].flat()).toContain("/api/mcp");
+      expect([rule.disallow].flat()).toContain("/api/");
+    }
   });
 
   it("llms.txt links every category hub, template, and existing prompt file", () => {
