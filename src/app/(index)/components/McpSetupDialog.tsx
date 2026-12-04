@@ -4,6 +4,11 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { Check, Copy, DownloadSimple, X } from "@phosphor-icons/react/dist/ssr";
+import {
+  copyTextAndTrack,
+  trackAiEvent,
+  type AiConversionEvent,
+} from "../../../lib/analytics/ai-attribution";
 import { SITE_URL } from "../../../lib/site";
 import type { GalleryTemplate } from "../data/categories";
 import { fetchPromptText } from "./detail/CopyPromptButton";
@@ -17,6 +22,14 @@ import {
 
 export type McpDialogTemplate = Pick<GalleryTemplate, "slug" | "title">;
 export type PromptCopyKind = "prompt" | "webflow" | "wordpress" | "elementor" | "mcp";
+
+export const PROMPT_COPY_EVENT: Readonly<Record<PromptCopyKind, AiConversionEvent>> = {
+  prompt: "prompt_copy",
+  webflow: "webflow_prompt_copy",
+  wordpress: "wordpress_prompt_copy",
+  elementor: "elementor_prompt_copy",
+  mcp: "mcp_config_copy",
+};
 
 export const OPENLANDING_MCP_CONFIG_JSON = JSON.stringify(
   {
@@ -119,31 +132,35 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
 
   if (!open) return null;
 
-  const copyText = async (text: string, kind: PromptCopyKind) => {
-    setCopyError("");
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(text);
-      setCopiedKind(kind);
-      onCopied?.(kind);
-    } catch {
-      setCopyError("Couldn't copy to clipboard. Please try again.");
-    }
-  };
-
   const handleCopyPrompt = async (option: PromptOptionConfig) => {
     if (!template) return;
     setCopyError("");
     try {
-      const prompt = await option.loadPrompt(template.slug);
-      await copyText(prompt, option.kind);
+      await copyTextAndTrack(
+        () => option.loadPrompt(template.slug),
+        PROMPT_COPY_EVENT[option.kind],
+        { slug: template.slug },
+      );
+      setCopiedKind(option.kind);
+      onCopied?.(option.kind);
     } catch {
       setCopyError(option.errorMessage);
     }
   };
 
   const handleCopyConfig = async () => {
-    await copyText(OPENLANDING_MCP_CONFIG_JSON, "mcp");
+    setCopyError("");
+    try {
+      await copyTextAndTrack(
+        () => OPENLANDING_MCP_CONFIG_JSON,
+        PROMPT_COPY_EVENT.mcp,
+        template ? { slug: template.slug } : undefined,
+      );
+      setCopiedKind("mcp");
+      onCopied?.("mcp");
+    } catch {
+      setCopyError("Couldn't copy to clipboard. Please try again.");
+    }
   };
 
   const dialogNode = (
@@ -241,6 +258,7 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
               <a
                 href={wordpressThemeZipPath(template.slug)}
                 download={`openlanding-${template.slug}-wp-theme.zip`}
+                onClick={() => trackAiEvent("wordpress_theme_download", { slug: template.slug })}
                 className="community-secondary-btn"
                 style={{
                   display: "inline-flex",
@@ -258,6 +276,7 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
               <a
                 href={elementorTemplatePath(template.slug, true)}
                 download={`${template.slug}-elementor.json`}
+                onClick={() => trackAiEvent("elementor_json_download", { slug: template.slug })}
                 className="community-secondary-btn"
                 style={{
                   display: "inline-flex",

@@ -1,13 +1,25 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { Redis } from "@upstash/redis";
+import { MemoryAnalyticsStore } from "./analytics/store";
 import { DOWNLOADS_KEY, MemoryDownloadStore, UpstashDownloadStore, handleDownloadTrack } from "./downloads";
 import { TEMPLATES } from "../app/(index)/data/templates";
 
-const state = vi.hoisted(() => ({ store: undefined as unknown, secret: "test-download-secret-thirty-two-bytes" }));
+const state = vi.hoisted(() => ({
+  store: undefined as unknown,
+  analyticsStore: undefined as unknown,
+  secret: "test-download-secret-thirty-two-bytes",
+}));
 vi.mock("./downloads", async (load) => {
   const actual = await load<typeof import("./downloads")>();
   return { ...actual, getDownloadRuntime: () => ({ store: state.store, secret: state.secret }) };
+});
+vi.mock("./analytics/store", async (load) => {
+  const actual = await load<typeof import("./analytics/store")>();
+  return {
+    ...actual,
+    getAnalyticsRuntime: () => ({ store: state.analyticsStore, secret: state.secret }),
+  };
 });
 vi.mock("next/server", async (load) => ({ ...await load<typeof import("next/server")>(), connection: vi.fn(async () => {}) }));
 import { GET as publicDownloads } from "../app/api/downloads/route";
@@ -78,6 +90,34 @@ describe("download tracking", () => {
     expect(limited.status).toBe(429);
     expect(limited.headers.get("Retry-After")).toBeTruthy();
     expect((await store.counts(["koji"])).koji).toBe(3);
+  });
+
+  it("records html_download AI attribution in one request while ignoring invalid ai_source params", async () => {
+    vi.stubEnv("VERCEL", "");
+    const store = new MemoryDownloadStore();
+    const analyticsStore = new MemoryAnalyticsStore();
+    state.store = store;
+    state.analyticsStore = analyticsStore;
+
+    const reqAi = new NextRequest("https://gallery.test/api/downloads/koji?ai_source=chatgpt", {
+      method: "POST",
+      headers: { origin: "https://gallery.test" },
+    });
+    const resAi = await trackDownloadRoute(reqAi, { params: Promise.resolve({ slug: "koji" }) });
+    expect(resAi.status).toBe(200);
+    expect(analyticsStore.getEventCount("html_download:chatgpt")).toBe(1);
+    expect(analyticsStore.getSlugCount("koji:html_download")).toBe(1);
+
+    const reqInvalid = new NextRequest("https://gallery.test/api/downloads/koji?ai_source=evil", {
+      method: "POST",
+      headers: { origin: "https://gallery.test" },
+    });
+    const resInvalid = await trackDownloadRoute(reqInvalid, {
+      params: Promise.resolve({ slug: "koji" }),
+    });
+    expect(resInvalid.status).toBe(200);
+    expect(analyticsStore.getEventCount("html_download:direct")).toBe(1);
+    expect((await store.counts(["koji"])).koji).toBe(2);
   });
 
   it("extracts the first IP from comma-separated x-vercel-forwarded-for on Vercel", async () => {
