@@ -37,7 +37,10 @@ describe("template URL routing", () => {
 
   it("derives config routes from raw registrations after public files", async () => {
     const rules = createTemplateRouting(RAW_TEMPLATES.map(template => template.slug));
-    expect(await nextConfig.redirects!()).toEqual(rules.redirects);
+    expect(await nextConfig.redirects!()).toEqual([
+      { source: "/templates", destination: "/landing-page-templates", permanent: true },
+      ...rules.redirects,
+    ]);
     expect(await nextConfig.rewrites!()).toEqual({ beforeFiles: [], afterFiles: rules.rewrites, fallback: [] });
     expect(rules.redirects.some(rule => ["/:slug", "/:path*"].includes(rule.source))).toBe(false);
   });
