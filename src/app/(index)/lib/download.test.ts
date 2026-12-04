@@ -38,4 +38,12 @@ describe("native standalone downloads",()=>{
     trackDownload("koji");
     expect(fetcher).toHaveBeenCalledExactlyOnceWith("/api/downloads/koji",{method:"POST",keepalive:true});
   });
+  it("appends ?ai_source= to the single download beacon when an unexpired AI source is stored",()=>{
+    const sendBeacon=vi.fn(()=>true);
+    const stored=JSON.stringify({source:"chatgpt",expiresAt:Date.now()+60_000});
+    vi.stubGlobal("navigator",{sendBeacon});
+    vi.stubGlobal("localStorage",{getItem:(key:string)=>key==="olp:ai-source"?stored:null,setItem:vi.fn(),removeItem:vi.fn()});
+    trackDownload("koji");
+    expect(sendBeacon).toHaveBeenCalledExactlyOnceWith("/api/downloads/koji?ai_source=chatgpt");
+  });
 });

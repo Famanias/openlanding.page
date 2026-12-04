@@ -1,7 +1,7 @@
+import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import {
   catalogIndexPath,
   categoryHubPath,
@@ -11,12 +11,16 @@ import { buildHubJsonLd } from "../../../../../lib/hub-json-ld";
 import { PUBLIC_TEMPLATES } from "../../../../../lib/seo";
 import { SITE_NAME } from "../../../../../lib/site";
 import { templatePath } from "../../../../../lib/template-routing";
-import { getCategoryHubById, getCategoryHubSummaries } from "../../../data/category-copy";
+import { getCategoryHubById, getCategoryHubSummaries, type CategoryHubSummary } from "../../../data/category-copy";
 import { sortTemplates } from "../../../data/filters";
 import { CatalogBreadcrumb, CatalogChrome } from "../../CatalogChrome";
 import "../../catalog.css";
 
 type CategoryHubParams = Promise<{ id: string }>;
+
+// Pair ensureStatic="navigation" with instant=false to prerender every hub inline without a Suspense shell.
+export const ensureStatic = "navigation" as const;
+export const instant = false;
 
 export async function generateStaticParams() {
   return getCategoryHubSummaries(PUBLIC_TEMPLATES).map((hub) => ({ id: hub.id }));
@@ -49,66 +53,7 @@ export async function generateMetadata({
   };
 }
 
-function CategoryHubFallback() {
-  const allHubs = getCategoryHubSummaries(PUBLIC_TEMPLATES);
-  const breadcrumbs = [
-    { name: "Home", path: "/" },
-    { name: "Landing page templates", path: catalogIndexPath() },
-    { name: "Category", path: "#" },
-  ];
-
-  return (
-    <>
-      <CatalogBreadcrumb breadcrumbs={breadcrumbs} />
-      <header className="catalog-hero" aria-busy="true">
-        <p className="catalog-kicker">CATEGORY HUB</p>
-        <h1 className="catalog-title">Landing page templates</h1>
-        <p className="catalog-intro">
-          Free, MIT-licensed landing page templates with full source and AI rebuild prompts.
-        </p>
-        <ul className="catalog-stats">
-          <li>{PUBLIC_TEMPLATES.length} templates</li>
-          <li>MIT License · Full source &amp; AI prompts</li>
-        </ul>
-      </header>
-
-      <section className="catalog-section" aria-labelledby="hub-templates-heading">
-        <div className="catalog-section-head">
-          <h2 id="hub-templates-heading">Templates</h2>
-          <p className="catalog-section-note">
-            Inspect each template&apos;s source and prompt, or launch its live demo
-          </p>
-        </div>
-        <div className="hub-card-grid" aria-hidden="true" />
-      </section>
-
-      <section className="catalog-section" aria-labelledby="hub-other-categories-heading">
-        <div className="catalog-section-head">
-          <h2 id="hub-other-categories-heading">More template categories</h2>
-          <Link href={catalogIndexPath()} className="category-links-all">
-            View full catalog ({PUBLIC_TEMPLATES.length})
-          </Link>
-        </div>
-        <ul className="category-links-list">
-          {allHubs.map((other) => (
-            <li key={other.id}>
-              <Link href={categoryHubPath(other.id)} className="category-link-pill">
-                <span>{other.label}</span>
-                <span className="category-link-count">{other.count}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
-  );
-}
-
-export async function CategoryHubContent({ params }: { params: CategoryHubParams }) {
-  const { id } = await params;
-  const hub = getCategoryHubById(id, PUBLIC_TEMPLATES);
-  if (!hub) notFound();
-
+function CategoryHubView({ hub }: { hub: CategoryHubSummary }) {
   const allHubs = getCategoryHubSummaries(PUBLIC_TEMPLATES);
   const otherHubs = allHubs.filter((other) => other.id !== hub.id);
   const templates = sortTemplates([...hub.templates], "date", "desc");
@@ -196,6 +141,13 @@ export async function CategoryHubContent({ params }: { params: CategoryHubParams
           </Link>
         </div>
         <ul className="category-links-list">
+          {(hub.id === "threejs" || hub.id === "gsap") && (
+            <li>
+              <Link href="/guides/threejs-gsap-nextjs-landing-pages" className="category-link-pill">
+                <span>Three.js &amp; GSAP Next.js guide</span>
+              </Link>
+            </li>
+          )}
           {otherHubs.map((other) => (
             <li key={other.id}>
               <Link href={categoryHubPath(other.id)} className="category-link-pill">
@@ -210,12 +162,20 @@ export async function CategoryHubContent({ params }: { params: CategoryHubParams
   );
 }
 
-export default function CategoryHubPage({ params }: { params: CategoryHubParams }) {
+export async function CategoryHubContent({ params }: { params: CategoryHubParams }) {
+  const { id } = await params;
+  const hub = getCategoryHubById(id, PUBLIC_TEMPLATES);
+  if (!hub) notFound();
+  return <CategoryHubView hub={hub} />;
+}
+
+export default async function CategoryHubPage({ params }: { params: CategoryHubParams }) {
+  const { id } = await params;
+  const hub = getCategoryHubById(id, PUBLIC_TEMPLATES);
+  if (!hub) notFound();
   return (
     <CatalogChrome currentNav="category">
-      <Suspense fallback={<CategoryHubFallback />}>
-        <CategoryHubContent params={params} />
-      </Suspense>
+      <CategoryHubView hub={hub} />
     </CatalogChrome>
   );
 }

@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: TITLE,
     description: text,
-    alternates: { canonical: PATH },
+    alternates: { canonical: PATH, types: { "text/markdown": `${PATH}.md` } },
     openGraph: { title: TITLE, description: text, type: "website", siteName: SITE_NAME, url: PATH },
   };
 }
@@ -114,8 +114,14 @@ export default async function AboutPage() {
             <Link href={categoryHubPath("portfolio")}>portfolio</Link> templates.
           </li>
           <li>
-            For AI assistants and crawlers: <a href="/llms.txt">llms.txt</a> indexes every template, and
-            {" "}<a href="/llms-full.txt">llms-full.txt</a> includes every prompt.
+            Review <Link href="/pricing">$0 MIT pricing &amp; commissions</Link>, or read our guides on{" "}
+            <Link href="/guides/claude-code-landing-page-prompts">Claude Code &amp; Cursor prompts</Link> and{" "}
+            <Link href="/guides/free-html-to-figma">free HTML to Figma</Link>.
+          </li>
+          <li>
+            For AI assistants and crawlers: <a href="/about.md">Read as Markdown (.md)</a>,{" "}
+            <a href="/llms.txt">llms.txt</a> indexes every template, and{" "}
+            <a href="/llms-full.txt">llms-full.txt</a> includes every prompt.
           </li>
         </ul>
       </section>

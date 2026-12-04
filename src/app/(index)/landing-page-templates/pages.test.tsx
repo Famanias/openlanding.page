@@ -10,8 +10,10 @@ import { CatalogChrome } from "./CatalogChrome";
 import CatalogIndexPage, { generateMetadata as generateIndexMetadata } from "./page";
 import CategoryHubPage, {
   CategoryHubContent,
+  ensureStatic,
   generateMetadata as generateCategoryMetadata,
   generateStaticParams,
+  instant,
 } from "./category/[id]/page";
 
 describe("catalog index page", () => {
@@ -57,12 +59,18 @@ describe("category hub pages", () => {
     expect(meta.alternates?.canonical).toBe(categoryHubPath("3d"));
     expect(meta.openGraph?.url).toBe(categoryHubPath("3d"));
 
+    expect(ensureStatic).toBe("navigation");
+    expect(instant).toBe(false);
     const shellHtml = renderToStaticMarkup(
-      CategoryHubPage({ params: Promise.resolve({ id: "3d" }) }),
+      await CategoryHubPage({ params: Promise.resolve({ id: "3d" }) }),
     );
     expect(shellHtml).toContain('class="site-header"');
     expect(shellHtml).toContain('class="site-footer"');
     expect(shellHtml).toContain('aria-label="Breadcrumb"');
+    expect(shellHtml).toContain("3D landing page templates");
+    expect(shellHtml).toContain('"ItemList"');
+    expect(shellHtml).not.toMatch(/<main[^>]*aria-busy="true"/);
+    expect(shellHtml).not.toContain('<h1 class="catalog-title">Landing page templates</h1>');
     expect(shellHtml).toContain("More template categories");
 
     const html = renderToStaticMarkup(
@@ -89,6 +97,12 @@ describe("category hub pages", () => {
   it("calls notFound for unknown or all category ids", async () => {
     await expect(
       generateCategoryMetadata({ params: Promise.resolve({ id: "unknown-cat" }) }),
+    ).rejects.toThrow();
+    await expect(
+      CategoryHubPage({ params: Promise.resolve({ id: "unknown-cat" }) }),
+    ).rejects.toThrow();
+    await expect(
+      CategoryHubPage({ params: Promise.resolve({ id: "all" }) }),
     ).rejects.toThrow();
     await expect(
       CategoryHubContent({ params: Promise.resolve({ id: "unknown-cat" }) }),

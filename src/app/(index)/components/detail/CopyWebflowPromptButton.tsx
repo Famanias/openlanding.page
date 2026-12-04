@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Check, Copy } from "@phosphor-icons/react/dist/ssr";
+import { copyTextAndTrack } from "../../../../lib/analytics/ai-attribution";
 import { fetchPromptText } from "./CopyPromptButton";
 import { webflowPromptPath } from "./detail-content";
 
@@ -27,9 +28,11 @@ export function CopyWebflowPromptButton({
 
   const copy = async () => {
     try {
-      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-      const text = await fetchWebflowPrompt(slug);
-      await navigator.clipboard.writeText(text);
+      await copyTextAndTrack(
+        () => fetchWebflowPrompt(slug),
+        "webflow_prompt_copy",
+        { slug },
+      );
       setState("copied");
     } catch {
       setState("error");

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Check, Copy } from "@phosphor-icons/react/dist/ssr";
+import { copyTextAndTrack } from "../../../lib/analytics/ai-attribution";
 
 export interface CopySnippetProps {
   value: string;
@@ -28,8 +29,7 @@ export function CopySnippet({
 
   const handleCopy = async () => {
     try {
-      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(value);
+      await copyTextAndTrack(() => value, "snippet_copy");
       setState("copied");
     } catch {
       setState("error");

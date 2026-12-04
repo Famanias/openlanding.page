@@ -11,6 +11,7 @@ describe("about page", () => {
     expect(meta.title).toBe("About Open Landing Page (OpenLandingPage): free landing page templates");
     expect(meta.description).toContain(`${PUBLIC_TEMPLATES.length} complete, MIT-licensed landing page templates`);
     expect(meta.alternates?.canonical).toBe("/about");
+    expect(meta.alternates?.types).toEqual({ "text/markdown": "/about.md" });
   });
 
   it("server-renders an answer-first definition, every name variant and AboutPage JSON-LD", async () => {
@@ -19,6 +20,7 @@ describe("about page", () => {
     expect(html).toContain("Open Landing Page (OpenLandingPage) is a free, open-source gallery");
     for (const name of SITE_ALTERNATE_NAMES) expect(html).toContain(name);
     expect(html).toContain('href="https://github.com/Famanias/openlanding.page"');
+    expect(html).toContain('href="/about.md"');
     expect(html).toContain('"@type":"AboutPage"');
     expect(html).toContain('"@type":"BreadcrumbList"');
     expect(html).toContain('aria-current="page"');
