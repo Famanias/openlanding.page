@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
   extractTemplateFacts,
@@ -170,4 +173,31 @@ describe("extractTemplateFacts", () => {
       expect(facts.allowedHexes.size).toBeGreaterThan(0);
     }
   });
+});
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+const BATCH_1_SLUGS = [
+  "asagiri",
+  "celestial-horizon",
+  "solstice",
+  "bloom-decay",
+  "kirigami",
+  "thelastlight",
+  "dither-city",
+  "surface08",
+] as const;
+
+describe("Batch 1 prompt completeness", () => {
+  it.each(BATCH_1_SLUGS)(
+    "validates enriched PROMPT.md for %s",
+    (slug) => {
+      const promptPath = path.join(REPO_ROOT, "src", "app", `(${slug})`, slug, "PROMPT.md");
+      const markdown = fs.readFileSync(promptPath, "utf8");
+      const allowedHexes = loadAllowedHexes(slug);
+      const res = validatePromptCompleteness({ slug, markdown, allowedHexes });
+      expect(res.errors).toEqual([]);
+      expect(res.ok).toBe(true);
+    },
+  );
 });
