@@ -183,7 +183,7 @@ export function createProceduralTextures(renderer: THREE.WebGLRenderer): Procedu
   capColorTex.wrapS = THREE.ClampToEdgeWrapping;
   capColorTex.wrapT = THREE.ClampToEdgeWrapping;
 
-  // Project `/assets/aistudio/mushroom-from-above_90ef6842.png` onto the cap top albedo when available
+  // Project `/templates/loam/references/mushroom-from-above.webp` onto the cap top albedo when available
   if (typeof Image !== 'undefined') {
     const capImg = new Image();
     capImg.crossOrigin = 'anonymous';

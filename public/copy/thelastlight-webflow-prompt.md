@@ -46,7 +46,6 @@ Create or select a Variable Collection named **`The Last Light Tokens`**, then c
 2. **Images & SVGs:** Create an asset folder named `The Last Light` with `data_assets_tool` > `create_asset_folder`, upload the template's media assets via `create_asset`, and attach them to native Webflow `Image` elements so the user can double-click any image on the canvas to swap it:
 - `thelastlight.webp` (image/webp) — https://www.openlanding.page/gallery/thelastlight.webp (Gallery preview capture)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/thelastlight/preview-1600.webp (Template media asset)
-- `image_f955479e.png` (image/png) — https://www.openlanding.page/templates/thelastlight/aistudio/image_f955479e.png (Template media asset)
 
 ---
 

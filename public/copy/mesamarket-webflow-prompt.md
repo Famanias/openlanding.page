@@ -132,9 +132,6 @@ Create or select a Variable Collection named **`MESA MARKET Tokens`**, then crea
 - `12-printed-paper-texture-800.webp` (image/webp) — https://www.openlanding.page/templates/mesamarket/12-printed-paper-texture-800.webp (Template media asset)
 - `12-printed-paper-texture.webp` (image/webp) — https://www.openlanding.page/templates/mesamarket/12-printed-paper-texture.webp (Template media asset)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/mesamarket/preview-1600.webp (Template media asset)
-- `empty-basket_203c86a9.jpg` (image/jpeg) — https://www.openlanding.page/templates/mesamarket/aistudio/empty-basket_203c86a9.jpg (Template media asset)
-- `full-basket_652003f9.jpg` (image/jpeg) — https://www.openlanding.page/templates/mesamarket/aistudio/full-basket_652003f9.jpg (Template media asset)
-- `Mesa_Market_interactive_website___d7f72adb_b9737de3.mp4` (video/mp4) — https://www.openlanding.page/templates/mesamarket/aistudio/Mesa_Market_interactive_website___d7f72adb_b9737de3.mp4 (Template media asset)
 
 ---
 

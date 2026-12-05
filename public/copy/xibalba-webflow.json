@@ -205,66 +205,6 @@
       "publicPath": "https://www.openlanding.page/templates/xibalba/seam4.png",
       "contentType": "image/png",
       "role": "Template media asset"
-    },
-    {
-      "fileName": "scene-sprites_7a44e2a0.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/assets/aistudio/scene-sprites_7a44e2a0.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "scene1_e2655e65.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/assets/aistudio/scene1_e2655e65.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "scene2_82fd9e0a.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/assets/aistudio/scene2_82fd9e0a.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "scene3_afea158f.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/assets/aistudio/scene3_afea158f.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "scene4_76e2e55f.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/assets/aistudio/scene4_76e2e55f.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "scene5_bdedce0b.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/assets/aistudio/scene5_bdedce0b.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "seam1_e4123f92.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/assets/aistudio/seam1_e4123f92.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "seam2_8be26b4e.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/assets/aistudio/seam2_8be26b4e.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "seam3_67b3e1e1.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/assets/aistudio/seam3_67b3e1e1.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "seam4_2b82c001.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/assets/aistudio/seam4_2b82c001.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
     }
   ],
   "sections": [

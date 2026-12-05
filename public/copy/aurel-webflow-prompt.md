@@ -77,14 +77,6 @@ Create or select a Variable Collection named **`AUREL Tokens`**, then create the
 - `r2-desktop-hero.png` (image/png) — https://www.openlanding.page/templates/aurel/r2-desktop-hero.png (Template media asset)
 - `r2-desktop-modal.png` (image/png) — https://www.openlanding.page/templates/aurel/r2-desktop-modal.png (Template media asset)
 - `r2-mobile-hero.png` (image/png) — https://www.openlanding.page/templates/aurel/r2-mobile-hero.png (Template media asset)
-- `aurel-atelier_117be258.webp` (image/webp) — https://www.openlanding.page/templates/aurel/aistudio/aurel-atelier_117be258.webp (Template media asset)
-- `aurel-case-side_5722c033.webp` (image/webp) — https://www.openlanding.page/templates/aurel/aistudio/aurel-case-side_5722c033.webp (Template media asset)
-- `aurel-caseback_8d5c58c4.webp` (image/webp) — https://www.openlanding.page/templates/aurel/aistudio/aurel-caseback_8d5c58c4.webp (Template media asset)
-- `aurel-dial-macro_861890a8.webp` (image/webp) — https://www.openlanding.page/templates/aurel/aistudio/aurel-dial-macro_861890a8.webp (Template media asset)
-- `aurel-hero-section_7a818242.png` (image/png) — https://www.openlanding.page/templates/aurel/aistudio/aurel-hero-section_7a818242.png (Template media asset)
-- `aurel-hero-watch_8043a270.png` (image/png) — https://www.openlanding.page/templates/aurel/aistudio/aurel-hero-watch_8043a270.png (Template media asset)
-- `aurel-movement-exploded_05e1b0e9.webp` (image/webp) — https://www.openlanding.page/templates/aurel/aistudio/aurel-movement-exploded_05e1b0e9.webp (Template media asset)
-- `aurel-still-life_c3a911be.webp` (image/webp) — https://www.openlanding.page/templates/aurel/aistudio/aurel-still-life_c3a911be.webp (Template media asset)
 
 ---
 

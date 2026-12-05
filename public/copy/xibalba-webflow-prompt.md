@@ -70,16 +70,6 @@ Create or select a Variable Collection named **`XIBALBA Tokens`**, then create t
 - `seam4-keyed.webp` (image/webp) — https://www.openlanding.page/templates/xibalba/seam4-keyed.webp (Template media asset)
 - `seam4.jpg` (image/jpeg) — https://www.openlanding.page/templates/xibalba/seam4.jpg (Template media asset)
 - `seam4.png` (image/png) — https://www.openlanding.page/templates/xibalba/seam4.png (Template media asset)
-- `scene-sprites_7a44e2a0.png` (image/png) — https://www.openlanding.page/templates/xibalba/assets/aistudio/scene-sprites_7a44e2a0.png (Template media asset)
-- `scene1_e2655e65.png` (image/png) — https://www.openlanding.page/templates/xibalba/assets/aistudio/scene1_e2655e65.png (Template media asset)
-- `scene2_82fd9e0a.png` (image/png) — https://www.openlanding.page/templates/xibalba/assets/aistudio/scene2_82fd9e0a.png (Template media asset)
-- `scene3_afea158f.png` (image/png) — https://www.openlanding.page/templates/xibalba/assets/aistudio/scene3_afea158f.png (Template media asset)
-- `scene4_76e2e55f.png` (image/png) — https://www.openlanding.page/templates/xibalba/assets/aistudio/scene4_76e2e55f.png (Template media asset)
-- `scene5_bdedce0b.png` (image/png) — https://www.openlanding.page/templates/xibalba/assets/aistudio/scene5_bdedce0b.png (Template media asset)
-- `seam1_e4123f92.png` (image/png) — https://www.openlanding.page/templates/xibalba/assets/aistudio/seam1_e4123f92.png (Template media asset)
-- `seam2_8be26b4e.png` (image/png) — https://www.openlanding.page/templates/xibalba/assets/aistudio/seam2_8be26b4e.png (Template media asset)
-- `seam3_67b3e1e1.png` (image/png) — https://www.openlanding.page/templates/xibalba/assets/aistudio/seam3_67b3e1e1.png (Template media asset)
-- `seam4_2b82c001.png` (image/png) — https://www.openlanding.page/templates/xibalba/assets/aistudio/seam4_2b82c001.png (Template media asset)
 
 ---
 

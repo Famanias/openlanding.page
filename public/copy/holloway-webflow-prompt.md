@@ -74,8 +74,6 @@ Create or select a Variable Collection named **`HOLLOWAY Tokens`**, then create 
 - `r2-footer.png` (image/png) — https://www.openlanding.page/templates/holloway/r2-footer.png (Template media asset)
 - `r2-hero.png` (image/png) — https://www.openlanding.page/templates/holloway/r2-hero.png (Template media asset)
 - `r2-studio-interacted.png` (image/png) — https://www.openlanding.page/templates/holloway/r2-studio-interacted.png (Template media asset)
-- `footer-reference_c2aa0371.webp` (image/webp) — https://www.openlanding.page/templates/holloway/aistudio/footer-reference_c2aa0371.webp (Template media asset)
-- `hero-reference_2483a815.webp` (image/webp) — https://www.openlanding.page/templates/holloway/aistudio/hero-reference_2483a815.webp (Template media asset)
 - `00-hero-room-scene.jpg` (image/jpeg) — https://www.openlanding.page/templates/holloway/holloway/00-hero-room-scene.jpg (Template media asset)
 - `01-empty-room-base.webp` (image/webp) — https://www.openlanding.page/templates/holloway/holloway/01-empty-room-base.webp (Template media asset)
 - `02-sofa-alpha.webp` (image/webp) — https://www.openlanding.page/templates/holloway/holloway/02-sofa-alpha.webp (Template media asset)

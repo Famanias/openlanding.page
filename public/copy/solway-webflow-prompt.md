@@ -58,7 +58,6 @@ Create or select a Variable Collection named **`solway Tokens`**, then create th
 - `sanctuary-kalsoy-cliff.jpg` (image/jpeg) — https://www.openlanding.page/templates/solway/sanctuary-kalsoy-cliff.jpg (Template media asset)
 - `sanctuary-torridon-bothy.jpg` (image/jpeg) — https://www.openlanding.page/templates/solway/sanctuary-torridon-bothy.jpg (Template media asset)
 - `solway-emblem.svg` (image/svg+xml) — https://www.openlanding.page/templates/solway/solway-emblem.svg (Template media asset)
-- `image_a1cbad15.png` (image/png) — https://www.openlanding.page/templates/solway/aistudio/image_a1cbad15.png (Template media asset)
 
 ---
 

@@ -129,12 +129,6 @@
       "publicPath": "https://www.openlanding.page/templates/solway/solway-emblem.svg",
       "contentType": "image/svg+xml",
       "role": "Template media asset"
-    },
-    {
-      "fileName": "image_a1cbad15.png",
-      "publicPath": "https://www.openlanding.page/templates/solway/aistudio/image_a1cbad15.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
     }
   ],
   "sections": [

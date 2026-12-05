@@ -69,7 +69,6 @@ Create or select a Variable Collection named **`Nico Park Tokens`**, then create
 - `process-sketch-02.svg` (image/svg+xml) — https://www.openlanding.page/templates/nicopark/process-sketch-02.svg (Template media asset)
 - `process-sketch-03.svg` (image/svg+xml) — https://www.openlanding.page/templates/nicopark/process-sketch-03.svg (Template media asset)
 - `studio-workspace.svg` (image/svg+xml) — https://www.openlanding.page/templates/nicopark/studio-workspace.svg (Template media asset)
-- `Design_portfolio_website_hero_se__cb8a8524_2K_28c33838.jpg` (image/jpeg) — https://www.openlanding.page/templates/nicopark/aistudio/Design_portfolio_website_hero_se__cb8a8524_2K_28c33838.jpg (Template media asset)
 
 ---
 

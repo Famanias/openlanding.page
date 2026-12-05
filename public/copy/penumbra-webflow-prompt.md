@@ -67,8 +67,6 @@ Create or select a Variable Collection named **`PENUMBRA Tokens`**, then create 
 - `media_1793713001160_45215e56.jpg` (image/jpeg) — https://www.openlanding.page/templates/penumbra/media_1793713001160_45215e56.jpg (Template media asset)
 - `media_1793713005948_825ebe4b.jpg` (image/jpeg) — https://www.openlanding.page/templates/penumbra/media_1793713005948_825ebe4b.jpg (Template media asset)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/penumbra/preview-1600.webp (Template media asset)
-- `architecture-base_a79a3e0f.webp` (image/webp) — https://www.openlanding.page/templates/penumbra/aistudio/architecture-base_a79a3e0f.webp (Template media asset)
-- `architecture-illuminated_3b7655d4.webp` (image/webp) — https://www.openlanding.page/templates/penumbra/aistudio/architecture-illuminated_3b7655d4.webp (Template media asset)
 
 ---
 
