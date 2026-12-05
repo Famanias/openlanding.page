@@ -418,22 +418,83 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Build a landing page in Next.js App Router + React + TypeScript for the fictional conversion studio OPENHOUSE. The page has one job: book a 20-minute growth call for an owner-led small business.",
+      "title": "Hero Banner & Threshold Desk (`sections/Hero.tsx`, `forms/BookingForm.tsx`)",
+      "summary": "— Section `#top` (`min-height: calc(100svh - 72px)`, `--color-desk` with radial cotton glow) pairing left `.oh-hero-copy` (`\"A focused page for owner-led businesses\"`, `<h1>` `\"Turn more first clicks into good conversations.\"`, lead `\"A clear offer and one next step that feels easy.\"`, ruled note `\"Book a 20-minute call. Leave with page direction.\"`) against right `.oh-threshold#booking`: cotton `#FFF9F0` stationery card with `.oh-threshold-light` 2px terracotta edge strip, `\"The front desk\"` + `.oh-door-status` (`\"Ready when you are\"` with 7px dot), `\"Open the right invitation.\"` heading, and `<BookingForm />`, anchored by `.oh-hero-foot` (`One action`, `Short form`, `Clear handoff`).",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".16em",
-        ".lead",
-        ".container",
-        ".num",
-        ".figure",
-        ".visually-hidden",
-        ".keep-motion",
-        ".01ms",
-        ".css",
-        ".openhouse-body",
-        ".oh-site",
-        ".oh-container"
+        ".oh-hero",
+        ".oh-hero-grid",
+        ".oh-hero-copy",
+        ".oh-threshold-label",
+        ".oh-hero-note",
+        ".oh-threshold",
+        ".oh-threshold-light",
+        ".oh-threshold-head",
+        ".oh-threshold-copy",
+        ".oh-hero-foot",
+        ".oh-section--desk"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Outcomes Ruled List (`sections/Outcomes.tsx`)",
+      "summary": "— Section `#outcomes` on `--color-paper` (`#F7F2E9`) pairing `\"Make the next step feel obvious.\"` with a 3-row `.oh-outcome-list` (`01 One offer`, `02 One path`, `03 One handoff`), each row animating via `data-oh-reveal=\"draw\"` and indexed stagger (`--oh-index`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".oh-outcome-list",
+        ".oh-fit-list",
+        ".oh-process-list"
+      ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Fit Board (`sections/Fit.tsx`)",
+      "summary": "— Section `#fit` on `--color-board` (`#344A3E`) pairing `\"Warm enough to welcome. Clear enough to act.\"` (`data-oh-reveal=\"mask\"`) and team-fit rules with 3 non-interactive `.oh-fit-item` blocks (`01 Service business`, `02 Local shop`, `03 Specialist practice`, `data-oh-reveal=\"settle\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".oh-fit-marker",
+        ".oh-section--board",
+        ".oh-fit-item",
+        ".oh-fit-grid",
+        ".oh-fit-side",
+        ".oh-fit-rule",
+        ".oh-fit-list"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Desk Process Strip (`sections/Process.tsx`)",
+      "summary": "— Section `#process` on `--color-desk` (`#EDE5DA`) presenting `\"The welcome, the question, the next step.\"` above a 3-column ruled `.oh-process-list` (`01 Welcome`, `02 Listen`, `03 Invite`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".oh-process-number",
+        ".oh-section--desk",
+        ".oh-process-item",
+        ".oh-process-head",
+        ".oh-process-list"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Dark Close, Compact Form & Sticky Bar (`sections/BookingClose.tsx`)",
+      "summary": "— Section `#close` on `--color-ink` (`#171414`) pairing `\"Bring the work. We will bring the questions.\"` with `.oh-close-card` hosting `<BookingForm compact />` (using inverted paper primary button), followed by `.oh-sticky-cta` (`\"One clear action starts here.\"`, `\"Book my 20-minute call ↗\"` anchor to `#booking`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".oh-logo--compact",
+        ".oh-sticky-inner",
+        ".oh-booking-form",
+        ".oh-form-status",
+        ".oh-form-status--error",
+        ".oh-form-status--success",
+        ".oh-close",
+        ".oh-close-grid",
+        ".oh-close-copy",
+        ".oh-close-card",
+        ".oh-sticky-cta"
       ]
     }
   ],

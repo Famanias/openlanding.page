@@ -254,18 +254,68 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Standalone cinematic concept experience for ORBIT &amp; BEYOND, a speculative 2045 lunar weekend expedition company in the OpenLanding collection.",
+      "title": "Fixed HUD Header & Mobile Menu (`OrbitHeader.tsx`)",
+      "summary": "— Fixed header transitioning past `36px` scroll (`bg-[#030812]/72 backdrop-blur-md`). Displays an animated SVG orbiting-ring emblem + `\"ORBIT & BEYOND\"` (`#lunar-arrival`), 4 desktop links (`THE JOURNEY` -> `#the-journey`, `THE STAY` -> `#the-habitat`, `EXPERIENCE` -> `#lunar-experiences`, `MISSION PREVIEW` -> `#mission-configurator`), `\"RESERVE\"` primary pill, and a mobile menu toggle (`Escape` & click-outside close).",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".dark",
-        ".liquid-glass",
-        ".035",
-        ".4px",
-        ".font-display-sans",
-        ".font-editorial-serif",
         ".font-hud-mono"
       ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Lunar Arrival Video Hero (`LunarHero.tsx`, `CinematicMedia.tsx`)",
+      "summary": "— Section `#lunar-arrival` (`min-h-[100svh]`) layering clean poster `/templates/orbitbeyond/orbit-beyond/01-hero-lunar-clean.webp` underneath a muted looping `<video>` (`02-hero-lunar-loop.mp4`) auto-paused by `IntersectionObserver`, `visibilitychange`, reduced motion, or an open teaser modal. Displays `\"EST. 2045\"` and `\"MISSION PREVIEW / CONCEPT\"` HUD pills, `\"BOOK YOUR WEEKEND / ON THE MOON.\"`, `\"RESERVE YOUR SEAT\"` + `\"WATCH TEASER\"` (opening an accessible `role=\"dialog\"` video modal with fallback to `#the-journey` if video fails), and `\"SCROLL ↓\"`. Scroll scrubs foreground copy down (`yPercent: 18`, `scale: 0.94`, `opacity: 0.12`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Cislunar Departure Ledger (`DepartureJourney.tsx`)",
+      "summary": "— Section `#the-journey` (`01 · THE DEPARTURE`, `\"A LITTLE FURTHER FROM ORDINARY.\"`) pairs a 4-column `role=\"tablist\"` (`DEPARTURE_STAGES`: `01 / LAUNCH` `410 KM LEO` `7.67 KM/S` `T+00:42`, `02 / TRANSFER` `192,400 KM` `1.42 KM/S` `T+09:15`, `03 / ARRIVAL` `0.0 KM` `0.166 G` `T+14:00`) with an 8-column `/templates/orbitbeyond/orbit-beyond/03-orbital-transit.webp` viewport and SVG trajectory markers synced to `ScrollTrigger` progress until manual tab selection.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Panoramic Habitat Explorer (`HabitatExplorer.tsx`)",
+      "summary": "— Section `#the-habitat` (`02 · THE HABITAT`, `\"YOUR WINDOW TO EVERYTHING.\"`, `\"Home, but somewhere entirely new.\"`) provides pill tabs and coordinate pins over `/templates/orbitbeyond/orbit-beyond/04-habitat-interior.webp` for 3 `HABITAT_HOTSPOTS` (`01 / EARTHRISE LOUNGE` `25%, 68%` `2700K Amber Coves`, `02 / SLEEP POD` `48%, 49%` `Dual-tier acoustic berths`, `03 / OBSERVATION DECK` `83%, 46%` `160° Field of View`), scaling the rounded frame from `0.93` (`40px` radius) to `1` (`28px` radius) on scroll.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "72-Hour Lunar Weekend Itinerary (`SeventyTwoHours.tsx`)",
+      "summary": "— Section `#seventy-two-hours` (`03 · 72 HOURS`, `\"72 HOURS. AN ENTIRELY NEW PERSPECTIVE.\"`) pairs a 4-column vertical timeline tablist (`ITINERARY_DAYS`: `DAY 01 / LANDING` `Arrival Under a Blue Moon`, `DAY 02 / EXPLORE` `Across the Silent Crater Rim`, `DAY 03 / RETURN` `Earthward Horizon & Ascent`) with an animated `#178CFA` progress rail and an 8-column `AnimatePresence` clip-path stage showing photography, elevation, and 3 timed highlights per day.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Beyond the Dome Excursions (`LunarExperiences.tsx`)",
+      "summary": "— Section `#lunar-experiences` (`04 · BEYOND THE DOME`, `\"THE SURFACE IS JUST THE BEGINNING.\"`) showcases two alternating 12-column plates (`LUNAR_EXPERIENCES`: `01 · SURFACE EXCURSION` `LOW-GRAVITY WALK` with dashed `#8DE9FF` crater-ridge SVG overlay and `05-lunar-rover-excursion.webp`, and `02 · HABITAT SANCTUARY` `THE EARTHRISE LOUNGE` with `#F6C98C` reticle and `04-habitat-interior.webp`), each opening a detail modal or pre-configuring `MissionConfigurator` via `onSelectForMission`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Interactive Mission Configurator & Dossier Modal (`MissionConfigurator.tsx`, `MissionPreviewDialog.tsx`)",
+      "summary": "— Section `#mission-configurator` (`05 · YOUR MISSION`, `\"MAKE THE WEEKEND YOURS.\"`) displays `\"ILLUSTRATIVE MISSION PLANNER — NO REAL FLIGHTS OR BOOKINGS.\"` and a tilt-scrubbed (`rotateX: 4deg -> 0deg`) `.liquid-glass` console. Visitors toggle `style` (`EARTHRISE RETREAT` vs `CRATER EXPLORER`), `party` (`1`, `2`, `4`), `nights` (`2` / `48 HRS` vs `3` / `72 HRS`), and `roverWalk` (`4.2 KM`), updating the live preview photo, SVG orbital profile, `scheduleOutline`, clipboard copy (`formatMissionBriefText`), reset (`DEFAULT_MISSION_PLAN`), and `MissionPreviewDialog` (which supports copying or `.txt` download of `orbit-beyond-2045-<code >.txt`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "The Final Horizon Footer (`FinalHorizon.tsx`)",
+      "summary": "— Footer `#final-horizon` (`06 · THE FINAL HORIZON`, `\"SEE YOU ON THE other side.\"`) frames `/templates/orbitbeyond/orbit-beyond/06-final-earthrise.webp` with scroll parallax (`scale: 1.07` -> `1`, `yPercent: 6` -> `0`), dashed orbital arc SVG, `\"PREVIEW YOUR MISSION\"` CTA, and bottom navigation grid.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

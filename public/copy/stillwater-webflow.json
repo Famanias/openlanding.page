@@ -87,8 +87,72 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Create a complete, responsive, self-contained HTML landing page for Stillwater, a fictional collection of private coastal retreats. Use a full-bleed photograph of a limestone cliffside villa at dusk, an oversized ivory serif headline readin",
+      "title": "Hero & Quick Booking Strip (`section.hero#top`)",
+      "summary": "— Full-viewport (`100svh`, `min-height: 720px`, `max-height: 1200px`) cliffside villa `<picture>` with directional `.hero-shade`, sticky-free `.site-header` (`STILLWATER` wordmark, 4 nav links `#retreats`, `#experiences`, `#philosophy`, `#journal`, `\"Reserve your stay\"` button, mobile drawer `#mobile-menu`), kicker `\"Private coastal sanctuaries\"`, 3-line masked display `<h1>` (`\"Another / pace of / living.\"`), serif lead copy, `\"Explore our retreats ↗\"` + `\"The Stillwater philosophy\"` actions, vertical `.collection-mark` (`\"01 / Coastal collection\"`), bottom `.booking-strip` (`#quick-booking` with `#quick-destination`, `#quick-arrival`, `#quick-departure`, `#quick-guests`, `\"Find your stay\"` pill button, `#booking-message`), and pill `.scroll-cue` (`↓`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Philosophy (`section.section.intro#philosophy`)",
+      "summary": "— Warm oyster (`#EEE9E0`) two-column asymmetric grid pairing `\"The Stillwater philosophy\"` / `\"Space to feel everything by doing less.\"` on the left with body copy, `\"Discover the Stillwater way ↗\"` link, sunlit lounge photograph (`1122×1402`, `loading=\"lazy\"`), and uppercase caption (`\"Room to breathe\"` / `\"At the water’s edge\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Our Sanctuaries (`section.section.retreats#retreats`)",
+      "summary": "— Paper (`#F4F0E8`) band with heading `\"A place to be elsewhere.\"` and a 3-column `.retreat-grid` of fictional coastal houses (`Casa Mare` `\"Cliffside sanctuary · 2 to 4 guests\"`, `Casa Oliva` `\"Olive grove house · 2 to 6 guests\"`, `Casa Sera` `\"Secluded hideaway · 2 to 4 guests\"`), each with a `4/5` zoom-on-hover `.image-frame` and `\"Explore retreat ↗\"` button (`data-retreat=\"mare|oliva|sera\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Selectable Villa Gallery (`section.section.feature#the-house`)",
+      "summary": "— Deep slate forest (`#253733`) band (`\"A closer look\"` / `\"A house in conversation with the coast.\"`) featuring `#feature-image` on the left and `.feature-side` on the right with three ruled tab buttons (`data-feature=\"privacy|architecture|nature\"`, numbered `01`–`03`, `aria-pressed`) updating `#feature-image`, `#feature-title`, and `#feature-copy` inside an `aria-live=\"polite\"` region.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "The Art of Slowing Down (`section.section.experiences#experiences`)",
+      "summary": "— Warm stone (`#DED7CA`) split grid pairing a ruled 4-row `.experience-list` (`01 Walk the coastline`, `02 Dine in, linger longer`, `03 Take to the water`, `04 Return to yourself`) with a `4/5` coastal linen bedroom photograph.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Coastal Journal (`section.section.journal#journal`)",
+      "summary": "— Paper (`#F4F0E8`) split layout with `#journal-image`, `\"Notes from the coast\"` eyebrow, `#journal-title`, `#journal-copy`, `\"Begin your own story ↗\"` anchor to `#inquiry`, and numbered story selector controls (`data-story=\"0|1|2\"` labeled `01`, `02`, `03`) swapping the photograph and story text.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Editorial Statement (`section.statement`)",
+      "summary": "— Centered oyster (`#EEE9E0`) typographic interlude (`\"Leave room for the unplanned. / That’s where the days become yours.\"`, `<small>\"A slower way of being\"</small>`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Local Inquiry Preview (`section.section.inquiry#inquiry`)",
+      "summary": "— Paper (`#F4F0E8`) split layout (`\"Your time away\"` / `\"Let the quiet begin.\"`) explicitly noting no availability check or network send occurs, paired with `#inquiry-form` (`#destination`, `#arrival`, `#departure`, `#guests`, `#name`, `#email`, `#message`, `\"Preview your inquiry ↗\"`, `aria-live=\"polite\"` `#form-status`, and hidden `#inquiry-preview` card).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-9",
+      "index": 9,
+      "title": "Closing Coastline & Quiet Footer (`section.final-cta` & `footer.footer` & `dialog#retreat-dialog`)",
+      "summary": "— Full-bleed sunset coastline CTA (`\"Return to what matters.\"`, `\"Explore the sanctuaries ↗\"`), deep-forest (`#182521`) footer (`STILLWATER`, `\"Somewhere between the sea and stillness.\"`, 6 links, fictional-concept colophon), optional `[data-olp-credit]` attribution line, and native modal `<dialog id=\"retreat-dialog\">` displaying the selected sanctuary image, metadata, and `\"Plan an inquiry ↗\"` button (`#dialog-inquire`).",
       "deliveryMode": "native-whtml",
       "cssSelectors": []
     }

@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { TEMPLATES, ARCHIVED_TEMPLATES, CATEGORIES } from "./templates";
 import fs from "node:fs";
 import path from "node:path";
+import { SHORT_PROMPT_SLUGS } from "../../../lib/prompt-completeness";
 
 describe("gallery template data", () => {
   it("has real ISO creation dates for active and archived templates", () => {
@@ -50,6 +51,16 @@ describe("gallery template data", () => {
     expect(frameone?.promptMarkdown.trim()).toBe(
       fs.readFileSync(path.join(process.cwd(), "src/app/(frameone)/frameone/PROMPT.md"), "utf8").replace(/\r\n/g, "\n").trim(),
     );
+  });
+
+  it("keeps all 39 enriched rebuild prompts in sync between templates.ts and PROMPT.md", () => {
+    for (const slug of SHORT_PROMPT_SLUGS) {
+      const template = TEMPLATES.find((t) => t.slug === slug);
+      const diskPrompt = fs
+        .readFileSync(path.join(process.cwd(), `src/app/(${slug})/${slug}/PROMPT.md`), "utf8")
+        .replace(/\r\n/g, "\n");
+      expect(template?.promptMarkdown.replace(/\r\n/g, "\n"), slug).toBe(diskPrompt);
+    }
   });
 
   it("references preview images that exist in public folder", () => {

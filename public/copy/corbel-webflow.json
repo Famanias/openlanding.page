@@ -110,12 +110,66 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Sovereign AI compute and direct-to-chip liquid-cooled infrastructure for finance, healthcare, and national research labs.",
+      "title": "Floating Architectural Nav & Mobile Drawer (`FloatingNav.tsx`)",
+      "summary": "— `fixed inset-x-0 top-0 z-40` header transitioning at `scrollY > 60` to `bg-[#0B0D0F]/88 backdrop-blur-xl`, centering 6 links (`Home`, `Systems`, `Clusters`, `Cooling`, `Pricing`, `Specs`) inside a sharp rectangular pill bar with scroll-spy highlighting (`bg-white text-[#111315]`), `\"Get Started\"` CTA, and an `Escape`-dismissible `#mobile-nav-drawer`.",
       "deliveryMode": "native-whtml",
-      "cssSelectors": [
-        ".01ms"
-      ]
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Nordic Vault Hero & Telemetry Strip (`HeroSection.tsx`)",
+      "summary": "— Section `#hero` (`min-h-[90vh] lg:min-h-[94vh] bg-[#0B0D0F]`) displaying `/templates/corbel/hero-nordic-vault.jpg` with `useScroll`/`useTransform` parallax (`y: 0..80`, `scale: 1..1.06`), `01 SOVEREIGN COMPUTE` index, masked headline `\"corbel engineers dedicated / liquid-cooled & region-locked / ai infrastructure\"`, `\"Request Capacity\"` + `\"Inspect Regional Clusters\"` CTAs, and a flush bottom 4-column `hero-telemetry-bar` (`99.98%` Uptime, `120 kW/Rack` Thermal Density, `1.09 PUE` Annualized Efficiency, `0B Egress` Cross-Border Bleed).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Ecosystem Partner Strip (`CorbelMarks.tsx` `PartnerLogoStrip`)",
+      "summary": "— 5-column geometric SVG partner strip (`NORDFJORD GRID`, `KINETIC CDU`, `VALENCE OPTICS`, `BOREAL HYDRO`, `HELIOS SILICON`) bounded by an animated `HairlineRule`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Core Architecture Feature Switcher (`ShowcaseCarousel.tsx`)",
+      "summary": "— Section `#systems` (`02 ARCHITECTURE`, `\"compute reimagined, engineered / for sovereign direct-to-chip scale\"`) pairing a 4-tab vertical selector (`01 Direct-to-Chip Thermal`, `02 Zero-Egress Fabric`, `03 Warm-Water CDU Loops`, `04 Hardware Attestation` with `layoutId=\"active-system-rail\"`) and `01 / 04` counter against a cross-fading `next/image` showcase stage (`thermal-cdu-manifold.jpg`, `optical-server-hall.jpg`, `campus-fjord-rjukan.jpg`, `campus-helvetia-zug.jpg`) that passes the slide's `allocationModel` into `AllocationModal`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Infrastructure Spec Ledger (`AboutBentoSection.tsx`)",
+      "summary": "— Section `#specs` (`03 INFRASTRUCTURE LEDGER`, `\"Built for sovereignty, cooled by physics —\"`) rendering 4 `CountUpMetric` columns (`120 kW` sustained density, `1.09` annualized PUE, `480 MW` behind-the-meter hydro capacity, `0 Bytes` cross-border egress) with animated progress bars and captions.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Regional Deployments & Cluster Dossiers (`DeploymentsSection.tsx`, `ClusterSpecModal.tsx`)",
+      "summary": "— Section `#clusters` (`04 DEPLOYMENTS`, `\"Built for Density, / Locked to Your Jurisdiction\"`) with `DEPLOYMENT_FILTERS` (`All`, `Hydro-Cooled Clusters`, `Air-Gapped On-Prem`) animated via `layoutId=\"cluster-filter-pill\"`. `partitionDeployments` promotes the first match (`Fjord-01 Sovereign Vault`, `48 MW`, `1.08 PUE`, Rjukan) to a 12-column flagship card above the remaining cards (`Helvetia Core Enclave` `16 MW` Zug, `Kansai Thermal Campus` `32 MW` Kyoto, `Nordic Sovereign Node 04` `64 MW` Luleå). Clicking any card opens `ClusterSpecModal` with coolant supply, `800G` fabric, rack density, grid source, compliance badges (`ISO 27001`, `EU AI Act Ready`, `HIPAA/FINMA`), and a `\"Reserve\"` handoff into `AllocationModal`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Thermal & Sovereignty Methodology (`MethodologySection.tsx`)",
+      "summary": "— Section `#cooling` (`05 METHODOLOGY`, `\"We are committed to operating / transparent, and physics-first compute.\"`) pairing a `4:5` sticky image frame (`methodology-badge`) with a 4-item accordion (`01 Direct-to-Chip Hydraulics`, `02 Jurisdictional Weight Isolation`, `03 Behind-the-Meter Grid Coupling`, `04 Deterministic Bare-Metal Orchestration`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Pre-Footer Allocation Banner, Footer & Newsletter (`PreFooterAndFooter.tsx`, `AllocationModal.tsx`)",
+      "summary": "— Section `#pricing` (`06 RESERVE CAPACITY`, `\"Ready to deploy dedicated sovereign compute?\"`) over `optical-server-hall.jpg`, leading into the `#0B0D0F` footer with `infra@corbel.compute`, navigation & campus shortcut buttons, a locally validated `Technical Dispatch` email form (`dispatch-confirmed` status banner), compliance line, and oversized `16vw` lowercase `\"corbel\"` wordmark.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

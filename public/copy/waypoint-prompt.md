@@ -1,20 +1,54 @@
-# Waypoint Rebuild Prompt
+# Prompt: rebuild "Waypoint" (direct career outreach & pipeline deck with parallax, 4 bento widgets & rolling odometer)
 
-Build a high-craft career outreach and pipeline tracking landing page for "Waypoint" based on an editorial aesthetic with warm pastel brown surfaces, crisp obsidian typography, and interactive client-side sandboxes.
+Paste everything below the line into your AI coding agent.
 
-## Key Features & Structure
-1. **Brand Identity:** Waypoint ("Pitch with intention. Land the offer."). The calm, systematic direct-outreach pipeline for senior engineers and product designers.
-2. **Color Palette:**
-   - Background Canvas: Light Pastel Brown (`#EDE6DF` / `#F5EFEB`).
-   - Cards & Elevated Surfaces: Crisp White (`#FFFFFF`).
-   - Typography: Obsidian (`#121417`) and Dark Charcoal (`#2B2F38`). Strictly NO brown text for high contrast.
-   - Pastel Accents: Soft Sage (`#D8EADF`), Pastel Sky (`#DBE8FA`), Pastel Apricot (`#FCE8DC`), Pastel Lavender (`#ECE6F6`).
-   - Colophon Footer: Deep Obsidian Navy (`#16181D`).
-3. **Sections:**
-   - Floating glass header with brand lockup, section navigation, and sign-in controls.
-   - Full-bleed atmospheric hero with half-shown pipeline board peeking at the fold, elevating smoothly on continuous scroll parallax.
-   - 4-card feature bento grid with playable micro-widgets: interview round calendar, Kanban stage advancer, zero-knowledge encryption switch, and live simulated recruiter response toast.
-   - Three-tier pricing grid with Monthly/Annual billing cadence switch animating prices with rolling vertical odometer numbers.
-   - 4-question accessible accordion FAQ section.
-   - Early access waitlist card with email validation and floating tech company logo cluster.
-   - Deep contrast colophon footer with 4 link columns and an embossed lowercase watermark "waypoint".
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** career outreach and pipeline landing page for **Waypoint** (`"Pitch with intention. Land the offer."`) at `/waypoint` inside `src/app/(waypoint)/`, using **GSAP (`gsap` + `@gsap/react` + `ScrollTrigger`)** and **Phosphor Icons (`@phosphor-icons/react`)**. Install `npm i next react react-dom gsap @gsap/react @phosphor-icons/react`. Keep the unit self-contained inside `src/app/(waypoint)/` with supplied WebP artwork in `public/templates/waypoint/` and zero external network dependencies.
+
+**Central visual concept:** A calm, high-trust editorial flight deck for senior software engineers and product designers set on a light pastel-brown canvas (`#EDE6DF` / `#F5EFEB`) with crisp white cards (`#FFFFFF`), obsidian/charcoal ink (`#121417` / `#2B2F38`), warm bronze hero/featured accents (`#836953`), and four pastel status tints (sage `#D8EADF`, sky `#DBE8FA`, apricot `#FCE8DC`, lavender `#ECE6F6`). The experience pairs GSAP ScrollTrigger scrub/pinning chapters (`Hero`, `ProductPanorama`, `ProductStory`, `InterludeSection`, `PaperTrail`) with a tabbed 4-widget interactive bento lab + live pipeline (`BentoGrid` + `HeroDashboard`), a Monthly/Annual rolling odometer pricing section (`PricingSection`), FAQ accordion, early-access waitlist card, deep colophon footer (`#16181D`), and an accessible `<dialog>` workspace preview (`WorkspaceDialog`).
+
+## Brand & Tokens
+
+- **Positioning & Metadata (`layout.tsx`):** Title `"Waypoint — Direct Career Outreach & Pipeline Deck"`, description `"Waypoint turns unstructured job hunting into an intentional, visual career pipeline for senior software engineers and product designers."`, viewport `themeColor: "#EDE6DF"`, `html` `lang="en"` with `scroll-smooth`, `body` `.wyp-body bg-[#EDE6DF] text-[#121417] antialiased overflow-x-hidden selection:bg-[#DBE8FA] selection:text-[#121417]`, plus `<noscript>` rule forcing `[data-reveal]` visible.
+- **Palette (`waypoint.css` `@theme` & component accents):**
+  - Grounds & surfaces: `--color-wyp-canvas: #ede6df`, `--color-wyp-hero: #f5efeb`, `--color-wyp-surface-tint: #e5ddd4`, `--color-wyp-card: #ffffff`, `--color-wyp-card-subtle: #faf8f5`, border `--wyp-line: #d8d0c5`, plus warm topographic/paper stops (`#F3EDE5`, `#F2D9B5`, `#F1CFAE`, `#E8BA8C`, `#E7C39D`, `#D9B591`, `#D5B591`, `#D1B08C`, `#D0AC84`, `#CFBAA6`, `#C6A989`, `#C6A17E`, `#C3B5AA`, `#BDA48B`, `#BCAA98`, `#B99A7C`, `#A88D75`).
+  - Obsidian/slate inks & bronze emphasis: `--color-wyp-obsidian: #121417`, `--color-wyp-charcoal: #2b2f38`, `--color-wyp-slate: #666e7d`, `#535964`, `#302B28`, `#23201E`, `#171919`, `#171C1C`, `#000000`, hero accent `"Land the offer."` & featured `Professional` pricing card `#836953` (hover CTA `#6A5240`).
+  - Pastel status pairs: `--color-wyp-sage: #d8eadf` / `#216143`, `--color-wyp-sky: #dbe8fa` / `#1E4F94` (also `:focus-visible` outline), `--color-wyp-apricot: #fce8dc` / `#8A3E1B`, `--color-wyp-lavender: #ece6f6` / `#4B3878`, and colophon footer `--color-wyp-colophon: #16181d`.
+- **Typography & Easing (`layout.tsx` & `waypoint.css`):** Load `Plus_Jakarta_Sans` (`--font-jakarta` → `--font-display`, `--font-body`) and `JetBrains_Mono` (`--font-jetbrains`) via `next/font/google` (`latin`, `display: "swap"`). Easing tokens: `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-smooth: cubic-bezier(0.16, 1, 0.3, 1)`, `--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)`.
+
+## Layout & Architecture
+
+- **Root Orchestrator (`WaypointApp.tsx`):** Wraps `<div className="wyp-page">` inside `<Motion>` (global GSAP ScrollTrigger choreography), rendering a skip link (`.wyp-skip-link` to `#main-content`), fixed `SiteHeader` (with `MobileNav` focus-trapped mobile dialog), `<main id="main-content">` sequencing 9 sections (`Hero`, `ProductPanorama`, `ProductStory`, `InterludeSection`, `BentoGrid`, `PaperTrail`, `PricingSection`, `FaqSection`, `ConversionCard`), `Footer`, and `WorkspaceDialog` (listening globally for `a[href='#get-started']`, `a[href='#signin']`, and `[data-dialog-title]`).
+- **Responsive Breakpoints:** Desktop `1200px` `.wyp-container` (`calc(100% - 96px)`), `1024px` height/width threshold for pinned `ProductStory`, `860px`/`640px` stacking for `InterludeSection`, and `320px–1920px` overflow-free flow.
+
+## Sections
+
+1. **Fixed Glass Header & Mobile Dialog (`SiteHeader.tsx`, `MobileNav.tsx`)** — `fixed top-0 z-40 h-16` blurred bar (`bg-[#F5EFEB]/85`) with `Logo`, 4 nav links (`Features` `#features`, `Pipeline` `#pipeline`, `Pricing` `#pricing`, `FAQ` `#faq`), `"Sign in"` (`#signin`) + `"Start free"` (`#get-started`) dialog triggers, and `MobileNav` (`role="dialog"`, `aria-label="Mobile navigation"`, focus wrap on `Tab` + close on link click).
+2. **Pastel Horizon Hero & Concept Deck (`Hero.tsx`)** — Section `#top` with `.wyp-hero-landscape` parallax layer, two-line `[data-hero-line]` headline (`"Pitch with intention."` in `#121417`, `"Land the offer."` in `#836953`), `"Start your pipeline"` & `"Explore the flight deck"` CTAs, and `#pipeline` `.wyp-hero-deck` displaying `SuppliedArtwork` `id={1}` (`waypoint-01-hero-dashboard`).
+3. **Concept Artwork Panorama (`ProductPanorama.tsx`)** — Section `#overview` (`"Find your bearings"`, `"Your search, in one place."`) with 4 interactive tabs (`The bigger picture` `id: 9`, `The details, together` `id: 3`, `Small things, considered` `id: 6`, `A change of scenery` `id: 7`), `01 / 04` counter, and Previous/Next concept artwork buttons.
+4. **Pinned 4-Beat Workflow Story (`ProductStory.tsx`)** — Section `#story` (`"From first pitch to real momentum."`) pinning `.wyp-story-canvas` on `(min-width: 1024px) and (min-height: 720px)` across 4 beats (`01 Prepare` `id: 5`, `02 Navigate` `id: 2`, `03 Connect` `id: 4`, `04 Own it` `id: 6`) with progress selector buttons and `.wyp-mobile-story-visual` inline cards on mobile/reduced motion.
+5. **Topographic Route Interlude (`InterludeSection.tsx`)** — Section `#wpv-interlude` with `WAYPOINT` outline watermark, `"40° 43′ 55.3″ N / THE WAY FORWARD"` marker, chapter HUD, and scroll-scrubbed SVG `strokeDashoffset` + moving `dotRef` along `getPointAtLength(totalLength * progress)`.
+6. **Tabbed Feature Bento Lab & Live Pipeline (`BentoGrid.tsx`, `HeroDashboard.tsx`)** — Section `#features` with an accessible 4-tab switcher (`Interview radar`, `Pipeline`, `Privacy`, `Replies` supporting `ArrowLeft`/`ArrowRight`/`Home`/`End` + `"All tools"` reset) over 4 interactive micro-widgets (`CalendarWidget`, `KanbanWidget`, `EncryptionWidget`, `ReplyFeedWidget`) plus the full interactive `HeroDashboard` (`[data-parallax]`, clickable company cards advancing stages + `"Reset"` button).
+7. **Scroll-Scrubbed Paper Trail (`PaperTrail.tsx`)** — Section `#paper-trail` with word-opacity scrub (`"Every conversation has a next step."`), `[data-route-line]` scaleY timeline across 3 stages (`First pitch` Oct 22, `A real conversation` Oct 28, `The next chapter` Nov 05), stacked notes (`SuppliedArtwork` `id={10}`), and Next/Previous note buttons.
+8. **Pricing Grid & Rolling Odometer (`PricingSection.tsx`, `PricingCard.tsx`, `OdometerCounter.tsx`)** — Section `#pricing` (`"Transparent while you search."`) with sliding `Monthly Billing` / `Annual Billing` (`Annual savings`) switch driving `OdometerCounter` (`$0` `Starter`, `$28` ↔ `$22` `Professional` in `#836953`, `$58` ↔ `$48` `Studio & Coaching`).
+9. **FAQ Accordion, Early Access & Colophon Footer (`FaqSection.tsx`, `ConversionCard.tsx`, `Footer.tsx`, `WorkspaceDialog.tsx`)** — Section `#faq` (4 questions, first open), `#early-access` email validation card (`placeholder="Enter your personal work email"`, `Join early access`, local confirmation + 6 selectable employer pills `Linear`, `Stripe`, `Figma`, `Anthropic`, `Vercel`, `Airbnb`), `#16181D` colophon footer (`Product`/`Company`/`Resources`/`Legal` opening `WorkspaceDialog` info mode + oversized `"waypoint"` watermark), and native `<dialog className="wyp-dialog">` with `containDialogFocus` and `Escape`/backdrop close.
+
+## Interactive Mechanics & Logic
+
+- **Pure Modules (`lib/parallaxMath.ts`, `lib/pipelineState.ts`, `lib/pricingMath.ts`, `lib/dialogFocus.ts`):**
+  - `calculateParallaxOffset(scrollY, maxOffset = 110, factor = 0.22)`: returns `0` for `scrollY <= 0`, otherwise `Math.min(scrollY * factor, maxOffset)`.
+  - `INITIAL_PIPELINE` (`linear`, `stripe` in `pitched`; `figma` in `in_review`; `vercel` in `panel_round`; `anthropic` `$420k Total Comp` in `offer_stage`), `advanceCardStage(pipeline, cardId)` (immutably cycles `pitched → in_review → panel_round → offer_stage → pitched`), and `countByStage(pipeline)`.
+  - `calculatePlanPrice(plan, cadence)`: `starter` (`$0` `/ permanent free`), `pro` (`$28` monthly / `$22` annual), `studio` (`$58` monthly / `$48` annual); `formatOdometerDigits(amount)` splits digits for `OdometerCounter` (`translateY(-numIndex * 10%)`).
+- **4 Bento Sandboxes:** `CalendarWidget` (November Week 45 grid; days `5` Anthropic, `8` Linear, `12` Figma with per-day completion checkboxes), `KanbanWidget` (click + HTML5 drag-and-drop across 4 `[data-kanban-stage]` columns), `EncryptionWidget` (`E2EE Active` / `Client-Only Decrypt` ↔ `Unsealed` / `Plaintext Cached` toggle), and `ReplyFeedWidget` (`+ Simulate Inbound` cycling `Elena Rostova` / `Karri Saarinen` / `Dylan Field` with expandable thread previews).
+
+## Motion & Fallbacks
+
+- **GSAP ScrollTrigger & Parallax (`Motion.tsx`, `ProductStory.tsx`, `useParallax.ts`):** `Motion` wraps animations in `gsap.matchMedia()` for `(prefers-reduced-motion: no-preference)`, animating `[data-hero-line]`, `.wyp-hero-deck` clip-path, `.wyp-hero-landscape` `y: 65`, `[data-panorama]` clip-path scrub, `[data-word]` opacity scrub, `[data-route-line]` `scaleY`, `[data-stack-note]` `y: 55`, and refreshing on `document.fonts.ready` + `ResizeObserver`.
+- **Reduced Motion & No-JS:** Under `prefers-reduced-motion: reduce`, `useParallax` returns `0`, `InterludeSection` locks route to `100%`, `ProductStory` skips pinning and exposes all 4 `.wyp-mobile-story-visual` blocks, and `OdometerCounter` disables vertical roll while all 4 bento widgets remain interactive.
+
+## Assets, Structure & Verification
+
+- **Files (`src/app/(waypoint)/`):** `layout.tsx`, `waypoint/{page.tsx,WaypointApp.tsx,waypoint.css,icon.svg,opengraph-image.tsx}`, `waypoint/hooks/useParallax.ts`, `waypoint/lib/{dialogFocus,parallaxMath,parallaxMath.test,pipelineState,pipelineState.test,pricingMath,pricingMath.test}.ts`, and `waypoint/components/{AccordionItem,BentoGrid,ConversionCard,FaqSection,Footer,Hero,HeroDashboard,InterludeSection,Logo,MobileNav,Motion,OdometerCounter,PaperTrail,PricingCard,PricingSection,ProductPanorama,ProductStory,SiteHeader,SuppliedArtwork,WorkspaceDialog}.tsx` + `components/bento/{CalendarWidget,EncryptionWidget,KanbanWidget,ReplyFeedWidget}.tsx`.
+- **Public Assets (`public/templates/waypoint/`):** `waypoint-01-hero-dashboard` through `waypoint-10-journal-workspace` (`800` & `1600` `.webp`), `topographic-800/1600.webp`, `hero-bg.webp/.jpg`, `hero-bg-1920.webp`, and `preview-1600.webp`.
+- **Unit & E2E Tests:** `parallaxMath.test.ts`, `pipelineState.test.ts`, and `pricingMath.test.ts` verify offset clamping, immutable stage cycling, and monthly/annual pricing math; `tests/e2e/waypoint.spec.ts` exercises hero artwork & live board advance/reset, artwork gallery switching, all 4 bento widgets + keyboard lab tabs + calendar checkbox persistence, story beats, paper trail + employer pills, odometer pricing flip, FAQ accordion, early-access & `WorkspaceDialog` `Escape`/focus restoration, mobile nav focus trap, `320px–1920px` overflow checks, and `reducedMotion: "reduce"`.

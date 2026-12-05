@@ -67,8 +67,41 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "An interactive 2D mixed-media botanical timelapse artwork combining procedural aged paper, ink diffusion, copperplate engravings, and layered organic floral blooming.",
+      "title": "Phases 01–02 — Empty Paper & First Ink Marks (`0s–4s`, `ANIMATION_PHASES[0..1]`)",
+      "summary": "— `01. The Empty Canvas` (`0–2s`) renders procedural aged ivory fibers, archival stains, and faint paper creases (`paperTexture` toggle); `02. First Ink Marks` (`2–4s`) draws primary cubic-Bezier `STEMS` (`stem`, `woodyBranch`, `root`, `twig`, `umbelRay`) and synchronized SVG hairline contours across the paper.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Phases 03–04 — Pigment Bleed & Bud Formation (`4s–9s`, `ANIMATION_PHASES[2..3]`)",
+      "summary": "— `03. Pigment Bleed` (`4–7s`) expands deterministic `generateDiffusionField` ink washes (`burgundy`, `roseWash`, `charcoal`, `archivalGray`) outward from center without ever clipping rectangular borders (`arrival > 1.15` at edges); `04. Flower Bud Formation` (`6–9s`) swells calyxes and tight buds at exact `FlowerSpec.anchor` stem tips.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Phase 05 — The Blooming Sequence (`8s–13s`, `ANIMATION_PHASES[4]`)",
+      "summary": "— `05. The Blooming Sequence` unfolds multi-species botanical blooms (`ruffledPeony`, `openRose`, `spiralRose`, `cuppedRose`, `wildThistle`, `wildAnemone`, `tinyWildflower`) across 10 curated palettes (`charcoalRose`, `dustyPeony`, `burgundyRose`, `sepiaRose`, `cuppedDustyRose`, `obsidianRose`, `wildBurgundy`, `driedAnemone`, `darkSilhouetteFlower`, `sepiaTinyBlossom`) via `petalPainter.ts`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Phases 06–08 — Botanical Collage, Final Marks & Completed Artwork (`12s–18s`, `ANIMATION_PHASES[5..7]`)",
+      "summary": "— `06. Botanical Collage Development` (`12–15s`) prints torn archival paper scraps and copperplate engravings (`engravingPainter.ts`); `07. Grunge & Final Pigment Marks` (`14–17s`) adds dry-brush wine streaks, dark splatters, and root filigree; `08. Completed Artwork` (`17–18s`) settles into subtle ambient breathing (`ambientMotion` toggle).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Archival Timeline Controls (`DeveloperControls.tsx`)",
+      "summary": "— Fixed top-left floating archival card (`w-[336px]`, `#E9E1D3/95`, hideable to a `40×40` corner eye button) displaying `phase.number` + `phase.name` (`data-testid=\"phase-readout\"`), `timeSec / 18s` (`data-testid=\"time-readout\"`), live FPS (`data-testid=\"fps-readout\"`), custom `.archival-range` scrubber (`cubic-bezier(0.16, 1, 0.3, 1)` thumb hover), Play/Pause/Resume, Restart, Complete, and expandable Speed (`0.5×`, `1×`, `2×`, `4×`), Playback Mode (`Auto`, `Scroll`, `Loop`), Stage Quick-Jump (`P01`–`P08`), and 5 layer toggles (`Ambient Motion`, `Pointer Parallax`, `Ink Diffusion`, `Flower Growth`, `Paper Texture`).",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
         ".archival-range"

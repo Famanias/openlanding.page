@@ -314,27 +314,155 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Brand Identity",
-      "summary": "Waypoint (\"Pitch with intention. Land the offer.\"). The calm, systematic direct-outreach pipeline for senior engineers and product designers.",
+      "title": "Fixed Glass Header & Mobile Dialog (`SiteHeader.tsx`, `MobileNav.tsx`)",
+      "summary": "— `fixed top-0 z-40 h-16` blurred bar (`bg-[#F5EFEB]/85`) with `Logo`, 4 nav links (`Features` `#features`, `Pipeline` `#pipeline`, `Pricing` `#pricing`, `FAQ` `#faq`), `\"Sign in\"` (`#signin`) + `\"Start free\"` (`#get-started`) dialog triggers, and `MobileNav` (`role=\"dialog\"`, `aria-label=\"Mobile navigation\"`, focus wrap on `Tab` + close on link click).",
       "deliveryMode": "native-whtml",
-      "cssSelectors": []
+      "cssSelectors": [
+        ".wyp-mobile-story-visual",
+        ".wyp-dialog",
+        ".wyp-dialog-close",
+        ".wyp-mobile-nav",
+        ".wyp-mobile-nav-header",
+        ".wyp-mobile-nav-actions"
+      ]
     },
     {
       "id": "section-2",
       "index": 2,
-      "title": "Color Palette",
-      "summary": "- Background Canvas: Light Pastel Brown (`#EDE6DF` / `#F5EFEB`).",
-      "deliveryMode": "hybrid-embed",
-      "cssSelectors": [],
-      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+      "title": "Pastel Horizon Hero & Concept Deck (`Hero.tsx`)",
+      "summary": "— Section `#top` with `.wyp-hero-landscape` parallax layer, two-line `[data-hero-line]` headline (`\"Pitch with intention.\"` in `#121417`, `\"Land the offer.\"` in `#836953`), `\"Start your pipeline\"` & `\"Explore the flight deck\"` CTAs, and `#pipeline` `.wyp-hero-deck` displaying `SuppliedArtwork` `id={1}` (`waypoint-01-hero-dashboard`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".wyp-hero",
+        ".wyp-hero-landscape",
+        ".wyp-hero-copy",
+        ".wyp-hero-intro",
+        ".wyp-hero-description",
+        ".wyp-hero-actions",
+        ".wyp-hero-deck",
+        ".wyp-deck-caption",
+        ".wyp-horizon",
+        ".wyp-hero-artwork",
+        ".wyp-hero-accent"
+      ]
     },
     {
       "id": "section-3",
       "index": 3,
-      "title": "Sections",
-      "summary": "- Floating glass header with brand lockup, section navigation, and sign-in controls.",
+      "title": "Concept Artwork Panorama (`ProductPanorama.tsx`)",
+      "summary": "— Section `#overview` (`\"Find your bearings\"`, `\"Your search, in one place.\"`) with 4 interactive tabs (`The bigger picture` `id: 9`, `The details, together` `id: 3`, `Small things, considered` `id: 6`, `A change of scenery` `id: 7`), `01 / 04` counter, and Previous/Next concept artwork buttons.",
       "deliveryMode": "native-whtml",
-      "cssSelectors": []
+      "cssSelectors": [
+        ".wyp-panorama",
+        ".wyp-panorama-heading",
+        ".wyp-panorama-artboard",
+        ".wyp-panorama-caption",
+        ".wyp-supplied-artwork",
+        ".wyp-hero-artwork",
+        ".wyp-artwork-gallery-tabs",
+        ".wyp-artwork-note",
+        ".wyp-journal-artwork"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Pinned 4-Beat Workflow Story (`ProductStory.tsx`)",
+      "summary": "— Section `#story` (`\"From first pitch to real momentum.\"`) pinning `.wyp-story-canvas` on `(min-width: 1024px) and (min-height: 720px)` across 4 beats (`01 Prepare` `id: 5`, `02 Navigate` `id: 2`, `03 Connect` `id: 4`, `04 Own it` `id: 6`) with progress selector buttons and `.wyp-mobile-story-visual` inline cards on mobile/reduced motion.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".wyp-story",
+        ".wyp-story-body",
+        ".wyp-story-step",
+        ".wyp-story-step-button",
+        ".wyp-mobile-story-visual",
+        ".wyp-story-canvas",
+        ".wyp-story-visual-frame",
+        ".wyp-story-visual",
+        ".wyp-story-progress",
+        ".wyp-story-steps"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Topographic Route Interlude (`InterludeSection.tsx`)",
+      "summary": "— Section `#wpv-interlude` with `WAYPOINT` outline watermark, `\"40° 43′ 55.3″ N / THE WAY FORWARD\"` marker, chapter HUD, and scroll-scrubbed SVG `strokeDashoffset` + moving `dotRef` along `getPointAtLength(totalLength * progress)`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".wyp-route-marker",
+        ".wpv-interlude-wrap",
+        ".wpv-interlude-overline",
+        ".wpv-interlude-title",
+        ".wpv-interlude-sub",
+        ".wpv-interlude-link",
+        ".wpv-interlude-map",
+        ".wpv-route-base",
+        ".wpv-route-active",
+        ".wpv-route-mapring",
+        ".wpv-route-label",
+        ".wpv-interlude-corner"
+      ]
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Tabbed Feature Bento Lab & Live Pipeline (`BentoGrid.tsx`, `HeroDashboard.tsx`)",
+      "summary": "— Section `#features` with an accessible 4-tab switcher (`Interview radar`, `Pipeline`, `Privacy`, `Replies` supporting `ArrowLeft`/`ArrowRight`/`Home`/`End` + `\"All tools\"` reset) over 4 interactive micro-widgets (`CalendarWidget`, `KanbanWidget`, `EncryptionWidget`, `ReplyFeedWidget`) plus the full interactive `HeroDashboard` (`[data-parallax]`, clickable company cards advancing stages + `\"Reset\"` button).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".wyp-lab-heading",
+        ".wyp-canvas-label",
+        ".wyp-progress-label",
+        ".wyp-lab",
+        ".wyp-lab-toolbar",
+        ".wyp-lab-tabs",
+        ".wyp-lab-grid",
+        ".wyp-lab-card",
+        ".wyp-lab-card-copy",
+        ".wyp-lab-disclaimer",
+        ".wyp-lab-full-pipeline",
+        ".wpv-route-label"
+      ]
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Scroll-Scrubbed Paper Trail (`PaperTrail.tsx`)",
+      "summary": "— Section `#paper-trail` with word-opacity scrub (`\"Every conversation has a next step.\"`), `[data-route-line]` scaleY timeline across 3 stages (`First pitch` Oct 22, `A real conversation` Oct 28, `The next chapter` Nov 05), stacked notes (`SuppliedArtwork` `id={10}`), and Next/Previous note buttons.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".wyp-paper-trail",
+        ".wyp-paper-layout",
+        ".wyp-paper-intro"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Pricing Grid & Rolling Odometer (`PricingSection.tsx`, `PricingCard.tsx`, `OdometerCounter.tsx`)",
+      "summary": "— Section `#pricing` (`\"Transparent while you search.\"`) with sliding `Monthly Billing` / `Annual Billing` (`Annual savings`) switch driving `OdometerCounter` (`$0` `Starter`, `$28` ↔ `$22` `Professional` in `#836953`, `$58` ↔ `$48` `Studio & Coaching`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".wyp-lab-grid",
+        ".wyp-conversion-grid",
+        ".wyp-employer-grid",
+        ".wyp-odometer-wheel",
+        ".wyp-odometer-strip",
+        ".grid"
+      ]
+    },
+    {
+      "id": "section-9",
+      "index": 9,
+      "title": "FAQ Accordion, Early Access & Colophon Footer (`FaqSection.tsx`, `ConversionCard.tsx`, `Footer.tsx`, `WorkspaceDialog.tsx`)",
+      "summary": "— Section `#faq` (4 questions, first open), `#early-access` email validation card (`placeholder=\"Enter your personal work email\"`, `Join early access`, local confirmation + 6 selectable employer pills `Linear`, `Stripe`, `Figma`, `Anthropic`, `Vercel`, `Airbnb`), `#16181D` colophon footer (`Product`/`Company`/`Resources`/`Legal` opening `WorkspaceDialog` info mode + oversized `\"waypoint\"` watermark), and native `<dialog className=\"wyp-dialog\">` with `containDialogFocus` and `Escape`/backdrop close.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".wyp-board-footer"
+      ]
     }
   ],
   "customCodeBlocks": [

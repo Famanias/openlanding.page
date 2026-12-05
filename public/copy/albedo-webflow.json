@@ -80,11 +80,66 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Generate physically accurate 3D training environments for autonomous vehicles, robotic manipulation, and industrial digital twins at 120 Hz.",
-      "deliveryMode": "hybrid-embed",
-      "cssSelectors": [],
-      "customCodeReason": "Uses custom motion or 3D runtime dependencies alongside native Webflow layout elements."
+      "title": "Sticky Glass Navbar (`Navbar.tsx`)",
+      "summary": "— Sticky `h-16` bar (`bg-[#F4F6F9]/85 backdrop-blur-md`) with geometric diamond-grid `<svg>` mark + `\"albedo\"` wordmark + `\"v4.2 Physics Core\"` status chip, 4 anchor links (`World Engine` -> `#engine`, `Environments` -> `#environments`, `SDK` -> `#sdk`, `Licensing` -> `#licensing`), `\"Paper\"` modal trigger, and mobile drawer.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "120 Hz Spatial Simulation Hero (`HeroSection.tsx`, `AsciiTerrainField.tsx`)",
+      "summary": "— Left 5 columns display `\"SPATIAL WORLD MODELS · 120 HZ\"`, `\"Simulate reality before it ships.\"`, `\"Launch Sandbox\"` + `\"Read Technical Paper\"` buttons, and `\"Trained on 14B physical frames · Deterministic seed replay\"`. Right 7 columns render `data-testid=\"hero-spatial-viewport\"` (`data-active-layer`, `data-active-preset`, `data-seed`) backed by `<AsciiTerrainField />` (`64×26` animated ASCII terrain), frosted 4-tab `role=\"tablist\"` (`LiDAR Returns`, `Collision Mesh`, `Rain Occlusion`, `Thermal` with `layoutId=\"hero-layer-pill\"`), `<LayerSchematicSvg />`, 3 `SCENARIO_PRESETS` (`Wet Asphalt Intersection`, `Bimanual Warehouse Pick`, `Foggy Coastal Ridge`), seed reroll button (`rerollSeed`), and live `simToRealGap`, `physicsStepMs`, `activeBodies`, and `checksumShort` telemetry.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Count-Up Benchmark Ribbon (`BenchmarkRibbon.tsx`)",
+      "summary": "— Full-width 4-column white divider grid displaying `94.2%` (`Zero-Shot Sim-to-Real Transfer`), `120 Hz` (`Closed-Loop Physics Step Rate`), `0.8 ms` (`Deterministic Collision Solver`), and `10,000x` (`Parallel Rollout Throughput`), animated via cubic ease-out `requestAnimationFrame` when scrolled into view (`useInView`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "3-Stage World Engine Pipeline (`PipelineSection.tsx`)",
+      "summary": "— Section `#engine` stepping through `PIPELINE_STAGES` (`01 Conditioned Scene Synthesis` `±2.4 mm`, `02 Differentiable Rigid & Soft-Body Dynamics` `Implicit XPBD / 120 Hz`, `03 Calibrated Multi-Sensor Emulation` `< 12 μs` / `420M rays / sec`), pairing each stage with an `<AsciiTerrainField />` and custom `<StageVisualOverlay />` SVG (`synthesis`, `dynamics`, `sensors`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Interactive Environments Explorer (`EnvironmentsSection.tsx`)",
+      "summary": "— Section `#environments` covering 4 `ENVIRONMENTS` (`Autonomous Mobility`, `Robotic Manipulation`, `Aerial & Offshore`, `Off-Road & Mining`). Selecting a domain switches the `<AsciiTerrainField />` (`corridor`, `articulated`, `elevation`, `canyon`), `<EnvironmentContourSchematic />` SVG, metric chips, sensor/export specifications, and `\"Load Spec in Sandbox\"` button that pre-fills `SandboxModal`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Multi-Language SDK & Replay Workbench (`SdkSection.tsx`)",
+      "summary": "— Section `#sdk` with syntax-highlighted code viewer across `SDK_SNIPPETS` (`python`, `ros2`, `cpp`, `cli`), line numbers, copy-to-clipboard toggle, simulated `\"Run Determinism Check\"` stdout replay counter, and 3 `SDK_HIGHLIGHTS` (`Zero-copy PyTorch & JAX tensors`, `Bit-exact deterministic seed replay`, `Native ROS2 & Isaac Lab bridges`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Compute Licensing & Fleet Estimator (`LicensingSection.tsx`)",
+      "summary": "— Section `#licensing` toggling `Cloud Cluster` (`cloud`) vs `On-Premise License` (`onprem`) (`layoutId=\"licensing-mode-thumb\"`), discrete GPU node selector (`1, 2, 4, 8, 16`), live `calculateComputeEstimate` output (`monthlyPriceLabel`, `framesPerMonthLabel`, `parallelEnvs`, `throughputLabel`), and 3 `PRICING_TIERS` (`Research`, `Fleet Pro`, `Enterprise`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Footer & Modals (`Footer.tsx`, `SandboxModal.tsx`, `PaperModal.tsx`)",
+      "summary": "— Footer (`#F4F6F9`, `research@albedo.sim`) includes a locally validated research dispatch email signup; `SandboxModal` (`role=\"dialog\"`, `Escape` close) validates work email with `validateEmail` and generates a deterministic `ALB-{AUT|ROB|DTW}-XXXX` receipt via `generateAccessReceiptCode`; `PaperModal` presents `arXiv:2604.09420` abstract, copyable BibTeX, and sandbox launch button.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

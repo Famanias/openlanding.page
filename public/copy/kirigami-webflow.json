@@ -45,23 +45,37 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "An interactive 2.5D handcrafted Japanese paper-cut landscape with layered cardstock depth, scroll-controlled pop-up unfolding, living wind animation, and pointer parallax.",
+      "title": "Layers 0–2 — Sky, Sun, Far Mountains & Ornamental Clouds (`PaperSun.tsx`, `PaperFarMountains`, `PaperClouds.tsx`)",
+      "summary": "— `Layer 0` renders the sunlit paper sky gradient (`grad-sky-paper`); `Layer 1` places the glowing solar disc (`grad-sun-disc`, `grad-sun-halo`); `Layer 2` pairs pale sage/dusty-blue far ridges (`grad-mt-pale-sage`, `grad-mt-dusty-blue`) with interactive layered cardstock clouds that part when hovered (`interactive` mode).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Layers 3–4 — Mid Mountains, Turquoise River, Terraced Hills, Village & Torii (`PaperMidMountains`, `PaperRiver.tsx`, `PaperVillage.tsx`, `PaperTorii.tsx`)",
+      "summary": "— `Layer 3` frames olive/forest/pine mountain slopes; `Layer 4` renders the 5-band S-curve river (`riverFlowDash` shimmer over `16s` / `24s`), concentric sage rice terraces, traditional Japanese houses whose folded roofs lift on click to reveal warm `#F8D49A` interior glow, swaying bamboo, and the cinnabar torii gate.",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".kirigami-stage",
-        ".kirigami-viewport",
-        ".kirigami-svg-root",
-        ".paper-layer-group",
-        ".kirigami-outlines-on",
-        ".2px",
-        ".kirigami-depth-on",
-        ".kirigami-paper-grain",
-        ".025",
-        ".6px",
-        ".kirigami-interactive-house",
-        ".kirigami-interactive-cloud"
+        ".river-current-flow",
+        ".river-current-flow-slow"
       ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Layers 5–7 — Pines, Foreground Cliffs, Cherry Blossoms & Petals (`PaperTrees.tsx`, `PaperForeground.tsx`, `CherryBlossoms.tsx`)",
+      "summary": "— `Layer 5` adds valley cypresses and bonsai pines; `Layer 6` frames terracotta/cream cliffs, grasses, reeds, and ferns (`buildGrassBladePath`, `buildFernRosettePath`); `Layer 7` anchors framing pines (`buildPineFanPaths`) and 3 articulated sakura boughs (`BLOSSOM_SPAWN_ANCHORS`: `upper-right`, `mid-left`, `lower-right`) spawning pooled falling 5-petal sakura blossoms (`buildSakuraBlossomPaths`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Top-Right Collapsible Scene Controls (`SceneControls.tsx`)",
+      "summary": "— Compact `\"Controls\"` pill (`bg-[#FCF6EC]/75`, `opacity-45 hover:opacity-100`) expanding into a `w-72` backdrop-blurred drawer (`fps · cameraCategory`) with `Unfold progress` slider (`0–100%`), `Play Unfold` / `Pause Unfold` (`4.2s` sequence), `Reset`, 8 toggles (`Ambient motion`, `Pointer parallax`, `Falling petals`, `Paper shadows`, `Paper texture`, `Interactive objects`, `Layer outlines`, `Depth visualization`), 3 sliders (`Wind intensity`, `Parallax strength`, `Shadow intensity`), and a hide-all button (`'H'` key to toggle/restore).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [
