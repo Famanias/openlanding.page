@@ -209,18 +209,6 @@
       "publicPath": "https://www.openlanding.page/templates/nexus/preview-source.png",
       "contentType": "image/png",
       "role": "Template media asset"
-    },
-    {
-      "fileName": "image_75b2d474.png",
-      "publicPath": "https://www.openlanding.page/templates/nexus/assets/aistudio/image_75b2d474.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "image_a2e09f4a.png",
-      "publicPath": "https://www.openlanding.page/templates/nexus/assets/aistudio/image_a2e09f4a.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
     }
   ],
   "sections": [

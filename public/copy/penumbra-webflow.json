@@ -192,18 +192,6 @@
       "publicPath": "https://www.openlanding.page/templates/penumbra/preview-1600.webp",
       "contentType": "image/webp",
       "role": "Template media asset"
-    },
-    {
-      "fileName": "architecture-base_a79a3e0f.webp",
-      "publicPath": "https://www.openlanding.page/templates/penumbra/aistudio/architecture-base_a79a3e0f.webp",
-      "contentType": "image/webp",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "architecture-illuminated_3b7655d4.webp",
-      "publicPath": "https://www.openlanding.page/templates/penumbra/aistudio/architecture-illuminated_3b7655d4.webp",
-      "contentType": "image/webp",
-      "role": "Template media asset"
     }
   ],
   "sections": [

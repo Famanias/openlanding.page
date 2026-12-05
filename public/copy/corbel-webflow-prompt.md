@@ -54,7 +54,6 @@ Create or select a Variable Collection named **`corbel Tokens`**, then create th
 - `optical-server-hall.jpg` (image/jpeg) — https://www.openlanding.page/templates/corbel/optical-server-hall.jpg (Template media asset)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/corbel/preview-1600.webp (Template media asset)
 - `thermal-cdu-manifold.jpg` (image/jpeg) — https://www.openlanding.page/templates/corbel/thermal-cdu-manifold.jpg (Template media asset)
-- `image_d30fdbaa.png` (image/png) — https://www.openlanding.page/templates/corbel/aistudio/image_d30fdbaa.png (Template media asset)
 
 ---
 

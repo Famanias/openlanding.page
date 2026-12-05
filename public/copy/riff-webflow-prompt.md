@@ -65,7 +65,6 @@ Create or select a Variable Collection named **`Riff Tokens`**, then create thes
 - `shared-track-3.jpg` (image/jpeg) — https://www.openlanding.page/templates/riff/shared-track-3.jpg (Template media asset)
 - `zine-band-photo.jpg` (image/jpeg) — https://www.openlanding.page/templates/riff/zine-band-photo.jpg (Template media asset)
 - `zine-strip-photo.jpg` (image/jpeg) — https://www.openlanding.page/templates/riff/zine-strip-photo.jpg (Template media asset)
-- `riff-reference_926573aa.png` (image/png) — https://www.openlanding.page/templates/riff/aistudio/riff-reference_926573aa.png (Template media asset)
 - `riff-mc-01-favorite-records.webp` (image/webp) — https://www.openlanding.page/templates/riff/chemistry/riff-mc-01-favorite-records.webp (Template media asset)
 - `riff-mc-02-concert-energy.webp` (image/webp) — https://www.openlanding.page/templates/riff/chemistry/riff-mc-02-concert-energy.webp (Template media asset)
 - `riff-mc-03-late-night-playlist.webp` (image/webp) — https://www.openlanding.page/templates/riff/chemistry/riff-mc-03-late-night-playlist.webp (Template media asset)

@@ -47,7 +47,6 @@ Create or select a Variable Collection named **`BLOOM//DECAY Tokens`**, then cre
 2. **Images & SVGs:** Create an asset folder named `BLOOM//DECAY` with `data_assets_tool` > `create_asset_folder`, upload the template's media assets via `create_asset`, and attach them to native Webflow `Image` elements so the user can double-click any image on the canvas to swap it:
 - `bloom-decay.webp` (image/webp) — https://www.openlanding.page/gallery/bloom-decay.webp (Gallery preview capture)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/bloom-decay/preview-1600.webp (Template media asset)
-- `image_ab37466c.png` (image/png) — https://www.openlanding.page/templates/bloom-decay/aistudio/image_ab37466c.png (Template media asset)
 
 ---
 

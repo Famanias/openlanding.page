@@ -68,12 +68,6 @@
       "publicPath": "https://www.openlanding.page/templates/dither-city/preview-1600.webp",
       "contentType": "image/webp",
       "role": "Template media asset"
-    },
-    {
-      "fileName": "image_530b559c.png",
-      "publicPath": "https://www.openlanding.page/templates/dither-city/aistudio/image_530b559c.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
     }
   ],
   "sections": [

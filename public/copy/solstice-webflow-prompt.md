@@ -45,7 +45,6 @@ Create or select a Variable Collection named **`Solstice Tokens`**, then create 
 2. **Images & SVGs:** Create an asset folder named `Solstice` with `data_assets_tool` > `create_asset_folder`, upload the template's media assets via `create_asset`, and attach them to native Webflow `Image` elements so the user can double-click any image on the canvas to swap it:
 - `solstice.webp` (image/webp) — https://www.openlanding.page/gallery/solstice.webp (Gallery preview capture)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/solstice/preview-1600.webp (Template media asset)
-- `image_da5e9a59.png` (image/png) — https://www.openlanding.page/templates/solstice/aistudio/image_da5e9a59.png (Template media asset)
 
 ---
 

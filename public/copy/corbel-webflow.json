@@ -104,12 +104,6 @@
       "publicPath": "https://www.openlanding.page/templates/corbel/thermal-cdu-manifold.jpg",
       "contentType": "image/jpeg",
       "role": "Template media asset"
-    },
-    {
-      "fileName": "image_d30fdbaa.png",
-      "publicPath": "https://www.openlanding.page/templates/corbel/aistudio/image_d30fdbaa.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
     }
   ],
   "sections": [

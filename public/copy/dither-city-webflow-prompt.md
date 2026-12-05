@@ -48,7 +48,6 @@ Create or select a Variable Collection named **`DITHER//CITY Tokens`**, then cre
 2. **Images & SVGs:** Create an asset folder named `DITHER//CITY` with `data_assets_tool` > `create_asset_folder`, upload the template's media assets via `create_asset`, and attach them to native Webflow `Image` elements so the user can double-click any image on the canvas to swap it:
 - `dither-city.webp` (image/webp) — https://www.openlanding.page/gallery/dither-city.webp (Gallery preview capture)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/dither-city/preview-1600.webp (Template media asset)
-- `image_530b559c.png` (image/png) — https://www.openlanding.page/templates/dither-city/aistudio/image_530b559c.png (Template media asset)
 
 ---
 

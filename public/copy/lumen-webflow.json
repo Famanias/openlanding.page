@@ -219,6 +219,18 @@
       "role": "Gallery preview capture"
     },
     {
+      "fileName": "ai-workflow-playbook-cover_2149baf2.png",
+      "publicPath": "https://www.openlanding.page/templates/lumen/ai-workflow-playbook-cover_2149baf2.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "ai-workflow-playbook-cover_dcc4c416.svg",
+      "publicPath": "https://www.openlanding.page/templates/lumen/ai-workflow-playbook-cover_dcc4c416.svg",
+      "contentType": "image/svg+xml",
+      "role": "Template media asset"
+    },
+    {
       "fileName": "footer-glass-cutout.webp",
       "publicPath": "https://www.openlanding.page/templates/lumen/footer-glass-cutout.webp",
       "contentType": "image/webp",
@@ -246,30 +258,6 @@
       "fileName": "preview-1600.webp",
       "publicPath": "https://www.openlanding.page/templates/lumen/preview-1600.webp",
       "contentType": "image/webp",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "ai-workflow-playbook-cover_2149baf2.png",
-      "publicPath": "https://www.openlanding.page/templates/lumen/aistudio/ai-workflow-playbook-cover_2149baf2.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "ai-workflow-playbook-cover_dcc4c416.svg",
-      "publicPath": "https://www.openlanding.page/templates/lumen/aistudio/ai-workflow-playbook-cover_dcc4c416.svg",
-      "contentType": "image/svg+xml",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "glass-workspace-art_25aec004.svg",
-      "publicPath": "https://www.openlanding.page/templates/lumen/aistudio/glass-workspace-art_25aec004.svg",
-      "contentType": "image/svg+xml",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "glass-workspace-art_d86f62af.png",
-      "publicPath": "https://www.openlanding.page/templates/lumen/aistudio/glass-workspace-art_d86f62af.png",
-      "contentType": "image/png",
       "role": "Template media asset"
     },
     {

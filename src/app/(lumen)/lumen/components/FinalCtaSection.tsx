@@ -78,8 +78,8 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({
                     <img
                       src={
                         coverFallback
-                          ? '/assets/aistudio/ai-workflow-playbook-cover_2149baf2.png'
-                          : '/assets/aistudio/ai-workflow-playbook-cover_dcc4c416.svg'
+                          ? '/templates/lumen/ai-workflow-playbook-cover_2149baf2.png'
+                          : '/templates/lumen/ai-workflow-playbook-cover_dcc4c416.svg'
                       }
                       alt="LUMEN AI Workflow Playbook Cover"
                       referrerPolicy="no-referrer"
