@@ -1,3 +1,51 @@
-# Rebuild Prompt: Arc & Signal
+# Prompt: rebuild "Arc & Signal" (an enterprise AI orchestration platform with procedural 2.5D Three.js core & continuous scroll signal)
 
-Connect models, agents, tools, and data in one orchestration layer built for clarity, control, and scale.
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** enterprise AI orchestration landing page at `/arcsignal` inside `src/app/(arcsignal)/`, using **Three.js (`three`)**, **GSAP (`gsap` + `ScrollTrigger`)**, and **Lucide icons (`lucide-react`)**. Install `npm i next react react-dom three gsap lucide-react`. Keep the unit self-contained inside `src/app/(arcsignal)/` with static SVG/raster assets in `public/templates/arcsignal/` and zero external network dependencies.
+
+**Central visual concept:** A dark-obsidian infrastructure flagship for **Arc & Signal** (`arc&signal`, `"THE INTELLIGENCE ORCHESTRATION LAYER"`, `"INTELLIGENCE, IN SYNC."`) built over a single fixed 7-layer atmospheric backdrop (`#ambient-system` in `AmbientBackgroundSystem`) and a document-spanning continuous multi-strand cubic-Bezier optical conduit (`GlobalSignalSystem`) that enters and exits a procedural **Three.js 2.5D Orchestration Core** (`HeroCoreCanvas`), branches into a `2x2` **Control Plane** topology (`CapabilitiesSection`), threads through a 3-column interactive **Customer Resolution Pipeline** workspace (`PlatformSection`), and converges across 5 intake streams into a 6-blade optical reactor (`FinalCTASection`).
+
+## Brand & Tokens
+
+- **Positioning & Metadata (`layout.tsx`):** Title `"Arc & Signal — Intelligence, in Sync."`, description `"Connect models, agents, tools, and data in one orchestration layer built for clarity, control, and scale."`, viewport `themeColor: "#0C0F1B"`, `html` `dark scroll-smooth`, `body` `bg-[#0C0F1B] text-[#F3F4FA] antialiased selection:bg-[#A58AFF]/30 selection:text-[#F3F4FA] overflow-x-hidden`.
+- **Palette (`arcsignal.css`):**
+  - `--bg: #0C0F1B`, `--bg-abyss: #080b16`, `--bg-deep: #0c1020`, `--bg-elevated: #10172a` (primary dark obsidian surfaces and ambient backdrop gradients; vignette edge `#060811` / `#090c18`)
+  - `--panel: #11172A` and `--panel-raised: #171D32` (control-plane cards, workspace panes, and modals)
+  - `--white: #F3F4FA`, `--steel: #9DA7C7`, `--muted: #9299B4` (primary/secondary inks and hairline rules `rgba(157, 167, 199, 0.18)`)
+  - `--violet: #A58AFF`, `--cobalt: #5367F9`, `--bg-violet: #8c72ff`, `--bg-periwinkle: #5d6bff`, `--bg-cyan-subtle: #7fb5d4`
+  - Signal ramp & text gradients: `--signal-core: #D4C9FF`, `--signal-mid: #977FFF`, `--signal-edge: #5367F9`; `.text-signal-gradient` (`#C4B0FF` → `#977FFF` → `#5367F9`); `.btn-signal-primary` (`#9B82FF` → `#6D73FC` → `#5367F9`); `.text-as-one-glow` (`-webkit-text-stroke: 1.5px #A58AFF`); Three.js core accents `#D9CEFF`, `#E2D9FF`, `#EEF0FA`, `#FFFFFF`, `#465380`, `#1D2542`, `#0D1224`.
+- **Typography (`layout.tsx` & `arcsignal.css`):** Load `JetBrains_Mono` (`--font-jetbrains-mono`), `Outfit` (`--font-outfit`, `.font-display` with `-0.02em` tracking), and `Plus_Jakarta_Sans` (`--font-plus-jakarta-sans`) via `next/font/google`. Use `.font-mono-tech` (`tabular-nums`) for port codes, telemetry, and stage indices.
+
+## Layout & Architecture
+
+- **Root Orchestrator (`ArcsignalApp.tsx`):** Coordinates `selectedHotspot` (`'models' | 'agents' | 'tools' | 'data'`), `selectedCapability` (`'orchestrate' | 'route' | 'observe' | 'govern'`), `selectedRouteModel` (`'model-1' | 'model-2' | 'model-3'`), `simState` (`PipelineSimulationState`), `routingPreference` (`'latency' | 'balance' | 'reasoning'`), `experienceMode` (`deriveExperienceMode`), a `1.8s` initial boot timer + `11s` periodic synchronization pulse, a deterministic `1050ms` simulation tick interval when `simState.status === 'running'`, and a `GSAP` `ScrollTrigger` + `scroll` listener computing global and per-section scroll progress (`heroScrollProgress`, `capabilitiesScrollProgress`, `platformScrollProgress`, `ctaScrollProgress`).
+- **Continuous World Layers:** Mounts `AmbientBackgroundSystem` (`z-0`, `#ambient-system` with 7 layers: deep color foundation, subsurface dispersion volumes, SVG structural field + ghost conduits, masked `72px` technical grid, SVG fractalNoise film grain, and left-column reading-protection vignette) and `GlobalSignalSystem` (`z-[5]`, document-wide SVG measuring `[data-signal-anchor]` DOM markers + projected Three.js hero core anchors to draw `masterPathD`, `leftStrandD`, and `rightStrandD`).
+
+## Sections
+
+1. **Sticky Header & Mobile Drawer (`Header.tsx`)** — `sticky top-0 z-40` navigation bar with `arc&signal` `Outfit` lockup + `/templates/arcsignal/signal-wave.svg`, 4 desktop links (`Platform`, `Solutions`, `Architecture`, `Resources`) with a measured traveling underline indicator, `"Book a Demo"` trigger, `"Skip to main content"` link, and `Escape`-dismissible mobile menu drawer.
+2. **Hero & Procedural 2.5D Orchestration Core (`HeroSection.tsx`, `HeroCoreCanvas.tsx`)** — Section `#top` pairing left-column editorial copy (`"THE INTELLIGENCE ORCHESTRATION LAYER"`, `"INTELLIGENCE, IN SYNC."` with `.line-mask` reveal and `SYNC.` letter-spacing compression, `"EXPLORE PLATFORM"` and `"BOOK A DEMO"` magnetic CTAs, `"ONE CONTROL PLANE. EVERY INTELLIGENT WORKFLOW."` microline, and 4 interactive core-layer dots) with a right-column bare **Three.js** WebGL scene (`HeroCoreCanvas`) featuring procedural brushed gunmetal `RoomEnvironment` PBR rings (`createArcRingShape` + `ExtrudeGeometry`), traveling manifold light packets, interactive `models`/`agents`/`tools`/`data` HUD callouts syncing bi-directionally with Capabilities, and automatic fallback to `/templates/arcsignal/hero-core-fallback.svg` when WebGL is unavailable.
+3. **The Control Plane 2x2 Connected Topology (`CapabilitiesSection.tsx`)** — Section `#capabilities` (`"01 / THE CONTROL PLANE"`, `"ONE SYSTEM. EVERY POSSIBILITY."`) with a sticky left column housing `"EXPLORE CAPABILITIES"` stepper, 4-step `"SIGNAL SEQUENCE // 01 OF 04"` progress bar, and right-column `2x2` interactive topology grid (`orchestrate` with `parallel`/`sequential` fan-out toggle, `route` with clickable `Model A — Fast`/`Model B — Balanced`/`Model C — Reasoning` endpoints syncing `routingPreference`, `observe` with 4 selectable `OBSERVE_EVENTS` timeline rows, and `govern` with approval policy toggle), pointer tilt, and a traveling shared active outline.
+4. **Inside the Platform Walkthrough (`PlatformSection.tsx`)** — Section `#platform` (`"02 / INSIDE THE PLATFORM"`, `"FROM INPUT TO INTELLIGENCE."`) featuring an accessible 3-tab switcher (`WORKFLOW BUILDER`, `EXECUTION TRACE`, `MODEL ROUTING` with ArrowLeft/ArrowRight keyboard navigation), `"RUN INTERACTIVE PIPELINE"` CTA, and a 3-column workspace window (`6` sidebar items, 6-stage SVG/node pipeline canvas `01 / TRIGGER` through `06 / RESULT`, `Run`/`Pause`/`Reset` + `Approve`/`Reject` controls at the `05 / REVIEW` checkpoint, and right-hand Node Inspector with expandable `inputs`/`tools`/`policies`/`trace` accordions).
+5. **Final CTA, Convergence Reactor & Footer (`FinalCTASection.tsx`, `Modals.tsx`)** — Section `#contact` (`"03 / WHAT'S NEXT"`, `"MAKE EVERY MODEL MOVE AS ONE."` with `.text-as-one-glow`) paired with a 5-channel optical convergence reactor (`CH_01`–`CH_05` converging into a rotating 6-blade aperture with interactive branch selector `01`–`04` and `OUTGOING_UNIFIED_PATH`), followed by a `#080b16` footer with `/templates/arcsignal/arc-signal-mark.svg`, `PLATFORM`/`EXPLORE`/`COMPANY` columns opening `InfoModal` (`resources`, `documentation`, `about`, `privacy`, `social`), copyable `hello@arcandsignal.example` contact box, `"BACK TO TOP"` button, and `DemoRequestDialog` (`validateDemoRequest`).
+
+## Interactive Mechanics & Logic
+
+- **Pure Engine (`utils/signalLogic.ts`):**
+  - `buildContinuousSignalPath` and `buildParallelStrandPath` compute $C^0$/$C^1$-continuous cubic Bezier SVG paths through document anchors and laterally offset fiber strands.
+  - `deriveExperienceMode` resolves priority order: `'booting'` > `'executing'` (`running` | `paused` | `awaiting_approval`) > `'routing'` > `'converging'` (`cta` visible) > `'idle'`.
+  - `transitionPipelineState` enforces the human-in-the-loop gate: `STEP_TICK` at index `3` (`04 / EXECUTE`) pauses at index `4` (`05 / REVIEW`, `status: 'awaiting_approval'`); extra ticks do not auto-advance; `APPROVE` transitions to `completed` (index `5`) and `REJECT` transitions to `rejected` (index `4`).
+  - `getModelForPreference`, `validateDemoRequest`, `getScrollCapabilityForProgress`, `getScrollStageForProgress`, `getConvergedStreamCount`, and `computeAmbientFieldState` drive deterministic routing, form checks, scroll mapping, and `#ambient-system` CSS variables.
+
+## Motion & Fallbacks
+
+- **CSS & RAF Choreography (`arcsignal.css`, `HeroSection.tsx`, `HeroCoreCanvas.tsx`, `AmbientBackgroundSystem.tsx`):** Keyframe `gridLightSweep` runs a `2.1s` opening sweep (`--ease-editorial`). Smooth scroll progress updates `--bg-focus-x`, `--bg-focus-y`, `--bg-field-intensity`, and `--bg-grid-opacity` while keeping left editorial columns dark (`focusXPercent >= 52`).
+- **Reduced Motion & Software WebGL Guards:** `@media (prefers-reduced-motion: reduce)` collapses animations/transitions and disables `.hero-grid-sweep`; React components disable transforms/RAF packet loops when `reducedMotion` is true; `HeroCoreCanvas` throttles software GL (`SwiftShader`/`llvmpipe`/`softpipe`) or swaps cleanly to `hero-core-fallback.svg` on missing/lost WebGL context.
+
+## Assets, Structure & Verification
+
+- **Files (`src/app/(arcsignal)/`):** `layout.tsx`, `arcsignal/{page.tsx,ArcsignalApp.tsx,arcsignal.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx}`, `arcsignal/components/{AmbientBackgroundSystem,CapabilitiesSection,FinalCTASection,GlobalSignalSystem,Header,HeroCoreCanvas,HeroSection,Modals,PlatformSection}.tsx`, `arcsignal/utils/{signalLogic,signalLogic.test}.ts`, plus SVGs `/templates/arcsignal/signal-wave.svg`, `/templates/arcsignal/arc-signal-mark.svg`, and `/templates/arcsignal/hero-core-fallback.svg`.
+- **Unit & E2E Tests:** `src/app/(arcsignal)/arcsignal/utils/signalLogic.test.ts` (Vitest + `node:assert/strict`) verifies continuous Bezier path math, `deriveExperienceMode`, the `REVIEW` approval/reject state machine, model routing, `validateDemoRequest`, scroll helpers, and `computeAmbientFieldState`; `tests/e2e/arcsignal.spec.ts` checks `/arcsignal` render, `390x844` mobile `scrollWidth <= 390`, and `reducedMotion: "reduce"` visibility.
