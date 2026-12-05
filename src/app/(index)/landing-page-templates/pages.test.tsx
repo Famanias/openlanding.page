@@ -9,12 +9,12 @@ import { CATEGORIES } from "../data/templates";
 import { CatalogChrome } from "./CatalogChrome";
 import CatalogIndexPage, { generateMetadata as generateIndexMetadata } from "./page";
 import CategoryHubPage, {
-  CategoryHubContent,
   ensureStatic,
   generateMetadata as generateCategoryMetadata,
   generateStaticParams,
   instant,
 } from "./category/[id]/page";
+import { CategoryHubContent } from "./category/[id]/hub-content";
 
 describe("catalog index page", () => {
   it("generates metadata with canonical and openGraph", async () => {
