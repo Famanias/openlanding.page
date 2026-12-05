@@ -1,3 +1,54 @@
-# Rebuild Prompt: ORBIT & BEYOND
+# Prompt: rebuild "ORBIT & BEYOND" (a speculative 2045 lunar weekend expedition concept showcase)
 
-Standalone cinematic concept experience for ORBIT &amp; BEYOND, a speculative 2045 lunar weekend expedition company in the OpenLanding collection.
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** cinematic speculative lunar hospitality landing page at `/orbitbeyond` inside `src/app/(orbitbeyond)/`, using **GSAP (`gsap` + `gsap/ScrollTrigger`)**, **Motion (`motion/react`)**, and **Lucide icons (`lucide-react`)**. Install `npm i next react react-dom gsap motion lucide-react`. Keep the entire unit self-contained inside `src/app/(orbitbeyond)/` with orbital photography and MP4 loop assets in `public/templates/orbitbeyond/orbit-beyond/` and zero real booking submissions.
+
+**Central visual concept:** A deep-space orbital expedition showcase for **ORBIT & BEYOND (`EST. 2045`)** set on obsidian void (`#030812`) and midnight navy (`#091525`), illuminated by Earthlight Cyan (`#8DE9FF`), Mission Blue (`#178CFA`), and Habitat Warmth (`#F6C98C`) behind frosted `.liquid-glass` HUD capsules. Combines a full-viewport muted looping lunar arrival video (`CinematicMedia`) with teaser modal, a 3-stage scroll-linked cislunar departure ledger, a 3-zone panoramic Habitat Explorer, a 72-hour three-day itinerary tablist, two lunar excursions with detail modals, an interactive Mission Configurator generating exportable/copyable concept briefs (`CONCEPT DEMO / NO BOOKING CREATED`), and an Earthrise footer.
+
+## Brand & Tokens
+
+- **Positioning & Metadata (`layout.tsx`):** Title `"ORBIT & BEYOND — 2045 Lunar Weekend Concept"`, description `"Standalone cinematic concept experience for ORBIT & BEYOND, a speculative 2045 lunar weekend expedition company in the OpenLanding collection."`, viewport `themeColor: "#030812"`, `<html lang="en" className="dark ... scroll-smooth">`, `body` `bg-[#030812] text-[#EDF6FD] antialiased selection:bg-[#178CFA]/30 selection:text-[#EDF6FD]`.
+- **Palette (`orbitbeyond.css`):**
+  - `--bg-deep-space: #030812` (primary void canvas & modal backdrop)
+  - `--bg-midnight-navy: #091525` (card/viewport fallback & subtle glass button base)
+  - `--bg-lunar-shadow: #1E2A36` (dark basalt secondary surface)
+  - `--text-frost-white: #EDF6FD` (primary crisp HUD & headline ink)
+  - `--text-regolith-silver: #AAB7C4` (secondary body & metadata ink)
+  - `--accent-earth-cyan: #8DE9FF` (HUD eyebrows, SVG orbital arcs, focus rings, italic horizon accents)
+  - `--accent-mission-blue: #178CFA` (primary pill CTA fill & active tab indicators; `#2298FF` hover lift)
+  - `--accent-habitat-warmth: #F6C98C` (2700K interior callouts, habitat section tags, and concept planner qualifier)
+- **Typography (`layout.tsx` & `orbitbeyond.css`):** Load `Plus_Jakarta_Sans` (`--font-plus-jakarta-sans`) and `Instrument_Serif` (`weight: "400"`, `style: ["normal", "italic"]`, `--font-instrument-serif`) via `next/font/google`. Map `--font-sans` (`.font-display-sans`), `--font-serif` (`.font-editorial-serif`), and `--font-mono: 'IBM Plex Mono', ...` (`.font-hud-mono` with `tabular-nums`).
+- **Liquid Glass Surface (`orbitbeyond.css`):** `.liquid-glass` applies `backdrop-filter: blur(10px) saturate(1.12)` over `rgba(255, 255, 255, 0.035)` with `rgba(9, 21, 37, 0.88)` fallback when backdrop blur is unsupported, plus a `::before` `1.4px` gradient rim mask.
+
+## Layout & Architecture
+
+- **Root Shell (`OrbitBeyondPage.tsx` via `OrbitbeyondApp.tsx` & `page.tsx`):** Holds `missionPlan: MissionPlan` (`DEFAULT_MISSION_PLAN`), `prefersReducedMotion` (`usePrefersReducedMotion`), and `configuratorHeadingRef` (`tabIndex={-1}` focus target on CTA scroll). Renders `<OrbitHeader />`, `<main>` (`<LunarHero />`, `<DepartureJourney />`, `<HabitatExplorer />`, `<SeventyTwoHours />`, `<LunarExperiences />`, `<MissionConfigurator />`), and `<FinalHorizon />` inside `max-w-[1440px]` containers.
+- **Glass Button (`GlassButton.tsx`):** Supports `variant="primary" | "glass" | "subtle"` and `size="sm" | "md" | "lg"`, adding a pointer-tracked cyan radial glint (`120px circle`) and `motion.button` scale feedback (`1.025` / `0.985`) when reduced motion is off.
+
+## Sections
+
+1. **Fixed HUD Header & Mobile Menu (`OrbitHeader.tsx`)** — Fixed header transitioning past `36px` scroll (`bg-[#030812]/72 backdrop-blur-md`). Displays an animated SVG orbiting-ring emblem + `"ORBIT & BEYOND"` (`#lunar-arrival`), 4 desktop links (`THE JOURNEY` -> `#the-journey`, `THE STAY` -> `#the-habitat`, `EXPERIENCE` -> `#lunar-experiences`, `MISSION PREVIEW` -> `#mission-configurator`), `"RESERVE"` primary pill, and a mobile menu toggle (`Escape` & click-outside close).
+2. **Lunar Arrival Video Hero (`LunarHero.tsx`, `CinematicMedia.tsx`)** — Section `#lunar-arrival` (`min-h-[100svh]`) layering clean poster `/templates/orbitbeyond/orbit-beyond/01-hero-lunar-clean.webp` underneath a muted looping `<video>` (`02-hero-lunar-loop.mp4`) auto-paused by `IntersectionObserver`, `visibilitychange`, reduced motion, or an open teaser modal. Displays `"EST. 2045"` and `"MISSION PREVIEW / CONCEPT"` HUD pills, `"BOOK YOUR WEEKEND / ON THE MOON."`, `"RESERVE YOUR SEAT"` + `"WATCH TEASER"` (opening an accessible `role="dialog"` video modal with fallback to `#the-journey` if video fails), and `"SCROLL ↓"`. Scroll scrubs foreground copy down (`yPercent: 18`, `scale: 0.94`, `opacity: 0.12`).
+3. **Cislunar Departure Ledger (`DepartureJourney.tsx`)** — Section `#the-journey` (`01 · THE DEPARTURE`, `"A LITTLE FURTHER FROM ORDINARY."`) pairs a 4-column `role="tablist"` (`DEPARTURE_STAGES`: `01 / LAUNCH` `410 KM LEO` `7.67 KM/S` `T+00:42`, `02 / TRANSFER` `192,400 KM` `1.42 KM/S` `T+09:15`, `03 / ARRIVAL` `0.0 KM` `0.166 G` `T+14:00`) with an 8-column `/templates/orbitbeyond/orbit-beyond/03-orbital-transit.webp` viewport and SVG trajectory markers synced to `ScrollTrigger` progress until manual tab selection.
+4. **Panoramic Habitat Explorer (`HabitatExplorer.tsx`)** — Section `#the-habitat` (`02 · THE HABITAT`, `"YOUR WINDOW TO EVERYTHING."`, `"Home, but somewhere entirely new."`) provides pill tabs and coordinate pins over `/templates/orbitbeyond/orbit-beyond/04-habitat-interior.webp` for 3 `HABITAT_HOTSPOTS` (`01 / EARTHRISE LOUNGE` `25%, 68%` `2700K Amber Coves`, `02 / SLEEP POD` `48%, 49%` `Dual-tier acoustic berths`, `03 / OBSERVATION DECK` `83%, 46%` `160° Field of View`), scaling the rounded frame from `0.93` (`40px` radius) to `1` (`28px` radius) on scroll.
+5. **72-Hour Lunar Weekend Itinerary (`SeventyTwoHours.tsx`)** — Section `#seventy-two-hours` (`03 · 72 HOURS`, `"72 HOURS. AN ENTIRELY NEW PERSPECTIVE."`) pairs a 4-column vertical timeline tablist (`ITINERARY_DAYS`: `DAY 01 / LANDING` `Arrival Under a Blue Moon`, `DAY 02 / EXPLORE` `Across the Silent Crater Rim`, `DAY 03 / RETURN` `Earthward Horizon & Ascent`) with an animated `#178CFA` progress rail and an 8-column `AnimatePresence` clip-path stage showing photography, elevation, and 3 timed highlights per day.
+6. **Beyond the Dome Excursions (`LunarExperiences.tsx`)** — Section `#lunar-experiences` (`04 · BEYOND THE DOME`, `"THE SURFACE IS JUST THE BEGINNING."`) showcases two alternating 12-column plates (`LUNAR_EXPERIENCES`: `01 · SURFACE EXCURSION` `LOW-GRAVITY WALK` with dashed `#8DE9FF` crater-ridge SVG overlay and `05-lunar-rover-excursion.webp`, and `02 · HABITAT SANCTUARY` `THE EARTHRISE LOUNGE` with `#F6C98C` reticle and `04-habitat-interior.webp`), each opening a detail modal or pre-configuring `MissionConfigurator` via `onSelectForMission`.
+7. **Interactive Mission Configurator & Dossier Modal (`MissionConfigurator.tsx`, `MissionPreviewDialog.tsx`)** — Section `#mission-configurator` (`05 · YOUR MISSION`, `"MAKE THE WEEKEND YOURS."`) displays `"ILLUSTRATIVE MISSION PLANNER — NO REAL FLIGHTS OR BOOKINGS."` and a tilt-scrubbed (`rotateX: 4deg -> 0deg`) `.liquid-glass` console. Visitors toggle `style` (`EARTHRISE RETREAT` vs `CRATER EXPLORER`), `party` (`1`, `2`, `4`), `nights` (`2` / `48 HRS` vs `3` / `72 HRS`), and `roverWalk` (`4.2 KM`), updating the live preview photo, SVG orbital profile, `scheduleOutline`, clipboard copy (`formatMissionBriefText`), reset (`DEFAULT_MISSION_PLAN`), and `MissionPreviewDialog` (which supports copying or `.txt` download of `orbit-beyond-2045-<code >.txt`).
+8. **The Final Horizon Footer (`FinalHorizon.tsx`)** — Footer `#final-horizon` (`06 · THE FINAL HORIZON`, `"SEE YOU ON THE other side."`) frames `/templates/orbitbeyond/orbit-beyond/06-final-earthrise.webp` with scroll parallax (`scale: 1.07` -> `1`, `yPercent: 6` -> `0`), dashed orbital arc SVG, `"PREVIEW YOUR MISSION"` CTA, and bottom navigation grid.
+
+## Interactive Mechanics & Logic
+
+- **Pure Mission Planner Module (`lib/orbit-beyond/mission.ts`):** Exports `DEFAULT_MISSION_PLAN`, `deriveMissionDetails(plan)` (computing `styleCode` `OB-2045-RET` / `OB-2045-EXP`, `cabinAllocation`, `durationLabel` `48`/`72` hours, `orbitalApogee` `96 KM` / `118 KM`, `surfaceSector`, and 3-step `scheduleOutline`), and `formatMissionBriefText(plan)` embedding `"STATUS: CONCEPT DEMO / NO BOOKING CREATED"` and `"ILLUSTRATIVE MISSION PLANNER — NO REAL FLIGHTS OR BOOKINGS."`.
+
+## Motion & Fallbacks
+
+- **Reduced Motion (`lib/orbit-beyond/motion.ts`):** `usePrefersReducedMotion` subscribes to `(prefers-reduced-motion: reduce)` and passes `MOTION_TIMINGS` (`microHover: 0.22`, `disclosure: 0.48`, `editorialMask: 0.82`, `heroSequenceTotal: 1.45`) and `MOTION_EASINGS` (`cinematicOut: [0.16, 1, 0.3, 1]`). When active, background hero video stays paused on `01-hero-lunar-clean.webp`, GSAP `ScrollTrigger` transforms are skipped, and `Motion` transitions snap cleanly.
+- **Media Fallbacks:** `LunarHero`, `CinematicMedia`, `DepartureJourney`, `HabitatExplorer`, and `FinalHorizon` support primary and alternate asset paths (`ORBIT_ASSETS`) plus clean architectural SVG/label fallbacks if media fails to load.
+
+## Assets, Structure & Verification
+
+- **Files (`src/app/(orbitbeyond)/`):** `layout.tsx`, `orbitbeyond/{page.tsx,OrbitbeyondApp.tsx,orbitbeyond.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx}`, `orbitbeyond/components/orbit-beyond/{CinematicMedia,DepartureJourney,FinalHorizon,GlassButton,HabitatExplorer,LunarExperiences,LunarHero,MissionConfigurator,MissionPreviewDialog,OrbitBeyondPage,OrbitHeader,SeventyTwoHours}.tsx`, `orbitbeyond/lib/orbit-beyond/{assets,data,mission,mission.test,motion}.ts`, and media under `public/templates/orbitbeyond/orbit-beyond/` (`01-hero-lunar-clean.webp`, `02-hero-lunar-loop.mp4`, `03-orbital-transit.webp`, `04-habitat-interior.webp`, `05-lunar-rover-excursion.webp`, `06-final-earthrise.webp`) plus `public/templates/orbitbeyond/preview-1600.webp`.
+- **Unit & E2E Tests:** `src/app/(orbitbeyond)/orbitbeyond/lib/orbit-beyond/mission.test.ts` checks `DEFAULT_MISSION_PLAN`, `deriveMissionDetails`, `formatMissionBriefText` disclaimer/fields, and `ORBIT_ASSETS` / data array counts; `tests/e2e/orbitbeyond.spec.ts` checks `/templates/orbitbeyond` load, `390×844` mobile `scrollWidth <= 390`, and `reducedMotion: "reduce"` visibility.
