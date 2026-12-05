@@ -225,3 +225,26 @@ describe("Batch 2 prompt completeness", () => {
     },
   );
 });
+
+const BATCH_3_SLUGS = [
+  "glyphwork",
+  "zeno",
+  "penumbra",
+  "coursegrade",
+  "orbitbeyond",
+  "solway",
+] as const;
+
+describe("Batch 3 prompt completeness", () => {
+  it.each(BATCH_3_SLUGS)(
+    "validates enriched PROMPT.md for %s",
+    (slug) => {
+      const promptPath = path.join(REPO_ROOT, "src", "app", `(${slug})`, slug, "PROMPT.md");
+      const markdown = fs.readFileSync(promptPath, "utf8");
+      const allowedHexes = loadAllowedHexes(slug);
+      const res = validatePromptCompleteness({ slug, markdown, allowedHexes });
+      expect(res.errors).toEqual([]);
+      expect(res.ok).toBe(true);
+    },
+  );
+});
