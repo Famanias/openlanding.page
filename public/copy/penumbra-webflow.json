@@ -198,23 +198,61 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Architecture, after dark. An independent architectural lighting design practice shaping how spaces are seen, felt, and remembered through light.",
+      "title": "Fixed Header & Mobile Drawer (`Header.tsx`, `MobileNav.tsx`)",
+      "summary": "— Fixed `72px` header transitioning past `32px` scroll (`bg-[#111318]/92 backdrop-blur-md`). Displays `\"PENUMBRA\"` wordmark (`#home`), 5 desktop links (`Projects` -> `#projects`, `Practice` -> `#practice`, `Approach` -> `#process`, `Light Lab` -> `#light-lab`, `Journal` -> `#journal`), `\"Start a project\"` CTA (`#contact`), and a mobile toggle opening `#mobile-navigation-drawer`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Spotlight Reveal Hero (`Hero.tsx`, `SpotlightReveal.tsx`, `useSpotlight.ts`)",
+      "summary": "— Full-viewport (`h-[100dvh] min-h-[640px]`) interactive stage `#home`. Layers `HERO_BASE` (`/templates/penumbra/architecture-base.webp`) underneath `HERO_REVEAL` (`/templates/penumbra/architecture-illuminated.webp`) masked by `useSpotlight`. Top studio line `\"Independent lighting practice · Est. 2026\"`, `\"Architecture, after dark\"` (`after dark` in italic `#E9BB86`), `\"Explore work\"` / `\"Our approach\"` CTAs, and bottom bar with `\"Move to reveal lighting\"`, mobile `\"Touch sweep\"` toggle, and `\"Reveal lighting\"` / `\"Restore blue hour\"` button (`onToggleIllumination`). Desktop (`>= 1024px`) pins the hero for `+=55%` scroll (`ScrollTrigger`) while expanding the spotlight radius to full reveal and drifting editorial copy upward (`-36px`).",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".dark",
-        ".font-display",
-        ".font-sans-editorial",
-        ".font-mono-tech",
         ".hero-image-stage",
-        ".shared-stage-image",
-        ".illuminated-layer",
-        ".is-full-reveal",
-        ".ambient-scatter-layer",
-        ".penumbra-slider",
-        ".5px",
-        ".01ms"
+        ".is-full-reveal"
       ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Selected Projects & Architectural Diagrams (`SelectedProjects.tsx`, `projectData.ts`)",
+      "summary": "— Section `#projects` (`01 / Projects`, `\"Light changes everything\"`) presents 3 alternating 12-column studies (`CONCEPT_PROJECTS`: `01 Solace Pavilion` Cultural Pavilion `2650K Linear Cove` `14:1 Graze Ratio`, `02 Nocturne House` Private Residence `2400K Warm Dimming` `8:1 Threshold Balance`, `03 Meridian Walk` Public Waterfront `2200K Shielded Amber` `5:1 Horizon Comfort`). Each features focal-cropped base/lit plates with an independent illumination toggle, custom `ArchitecturalDiagram` SVG (`cantilever-graze`, `interior-reflection`, `pathway-bollard`), and an `\"Inspect study\"` button opening an accessible `role=\"dialog\"` modal (`Escape` closes & restores focus) with side-by-side Blue hour / lit comparisons, deliverables, and `\"Discuss this typology\"` pre-filling the inquiry form.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Practice Principles & Studio Journal (`Practice.tsx`)",
+      "summary": "— Section `#practice` (`02 / Practice`, `\"Light is never just light\"`) pairs 3 interactive principles (`PRACTICE_PRINCIPLES`: `01 / Observe`, `02 / Sculpt`, `03 / Reveal`) in the left 7 columns with a live 5-column `\"Material study · Concrete formwork\"` viewport that crossfades focal crops and reveal opacity across `Phase I · Blue Hour` (`4200K`), `Phase II · Graze & Relief` (`2650K`), and `Phase III · Warm Core` (`2400K`). Below sits `#journal` (`Studio journal · Note 01`, `\"In Praise of the Unlit Surface\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Interactive Light Lab (`LightLab.tsx`)",
+      "summary": "— Section `#light-lab` (`03 / Light lab`, `\"See what light can do\"`) pairs an 8-column `aspect-video` photometric preview (`data-testid=\"light-lab-stage\"`) with a 4-column control console. Users adjust **Intensity** (`0%`–`100%` range `.penumbra-slider`), **Temperature** (`Cool` `4200K`, `Neutral` `3200K`, `Warm` `2700K`), and **Direction** (`-60°` to `+60°` slider + `-42°` / `0°` / `+42°` presets), updating the directional linear mask, CSS color filter, tint overlay, vertical beam vector marker, and live `lx` / `fc` readout, plus `\"Reset scene\"`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Four-Phase Commissioning Process (`Process.tsx`)",
+      "summary": "— Section `#process` (`04 / Approach`, `\"From first shadow to final glow\"`) renders a horizontal `#D7A779` scroll-scrubbed progress bar above a 4-column ordered list (`PROCESS_STAGES`: `01 Listen`, `02 Explore`, `03 Compose`, `04 Commission`), each clickable (`Active`/`View`) and displaying `deliverable` and `luxTarget`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Commission Footer & Inquiry Composer (`ContactFooter.tsx`)",
+      "summary": "— Footer `#contact` (`05 / Commission`, `\"Let's shape the night\"`) provides `\"Start a conversation\"` toggle (`aria-controls=\"inquiry-composer-panel\"`), direct `hello@penumbra.example` link with `\"Copy address\"` clipboard state, and an accessible `Project brief` composer validated locally via `validateContactInquiry` that generates an explicit `mailto:` link via `buildContactMailtoUri` without external submissions.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

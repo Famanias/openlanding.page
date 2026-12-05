@@ -45,10 +45,60 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "A full-bleed 2.5D interactive painted desert background environment with dry-brush canyon strata, atmospheric haze, pointer parallax, and scroll-reactive depth.",
+      "title": "Archival Sky & Golden Sun (`DesertSky.tsx`, `DesertSun.tsx`)",
+      "summary": "— Layer 0 (`sky`: `parallaxX: 3, parallaxY: 2`) renders the chalk-cream sky and paper substrate; Layer 1 (`sun`: `parallaxX: 11, parallaxY: 7, scrollShiftY: -18`) blooms the muted golden solar disc and sun wash (`sunProgress` in Stage 1, `0.02–0.185`).",
       "deliveryMode": "native-whtml",
       "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Distant Ridges & Atmospheric Washes (`DistantRidges.tsx`)",
+      "summary": "— Layer 2 (`distantRidges`: `parallaxX: 20, parallaxY: 10`) paints diagonal gouache haze bands and far mesas (`distantWashProgress` `0.06–0.26`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Midground Canyon Strata (`CanyonLayers.tsx`, `LivingBrushOverlay` `\"canyonMid\"`)",
+      "summary": "— Layer 3 (`canyonMid`: `parallaxX: 34, parallaxY: 15, scrollScaleDelta: 0.036`) layers stepped sandstone benches (`canyonMidProgress` `0.175–0.45`) overlaid by SVG geological strokes (`x: -40, y: 380, w: 1490, h: 660`) animated via `strokeDashoffset`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Monumental Right Cliff Wall (`CliffWall.tsx`, `LivingBrushOverlay` `\"cliffWall\"`)",
+      "summary": "— Layer 4 (`cliffWall`: `parallaxX: 48, parallaxY: 20, scrollScaleDelta: 0.052`) builds the terraced right cliff monolith and fissure (`cliffWallProgress` `0.22–0.52`) plus SVG cliff contours (`x: 1200, y: 0, w: 800, h: 760`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Live Atmosphere Canvas (`AtmosphereLayer.tsx`, `DustWashSystem.ts`)",
+      "summary": "— Renders sweeping dust washes, canyon gusts, sun-dust motes, cliff light shifts, heat shimmer, and paper grain (`atmosphere`: `parallaxX: 26, parallaxY: 12`), driven by `DesertWindField` and `CinematicScrollController`.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Foreground Promontory, Traveler & Flora (`ForegroundLedge.tsx`, `TravelerFigure.tsx`, `DesertVegetation.tsx`)",
+      "summary": "— Layer 5 (`foreground`: `parallaxX: 64, parallaxY: 26, scrollScaleDelta: 0.072`) anchors the foreground ledge (`x: 540, y: 820, w: 1460, h: 320`), wind-animated desert grasses/shrubs (`VegetationAnimator.ts`), and the articulated solitary traveler (`TravelerAnimator.ts`, responding to wind gusts and scroll acts).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Solstice Developer Controls (`DebugControls.tsx`)",
+      "summary": "— Fixed bottom-right drawer toggled by keyboard `'D'` or trigger button, displaying live FPS (`data-testid=\"fps-readout\"`), `revealStageLabel` (`data-testid=\"reveal-stage-label\"`), `\"Pause Ambient\"` / `\"Play Ambient\"`, `\"Reset\"`, `\"Replay Opening\"`, `\"Skip to Complete\"`, `Scrub Creation` slider (`0–8.0s`), 8 system toggles (`Brushstroke Animation`, `Dust & Atmosphere`, `Traveler Animation`, `Vegetation Wind`, `Heat Shimmer`, `Pointer Interaction`, `Paper & Textures`, `Show FPS`), motion/wind/brush intensity sliders, and `Scroll Progress` override.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
     }
   ],
   "customCodeBlocks": [

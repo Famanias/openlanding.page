@@ -80,8 +80,65 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "AI workflow agent platform for building, governing, and running deterministic multi-step AI agents with scoped tool calls, idempotent retries, and human-in-the-loop approval gates.",
+      "title": "Sticky Backdrop Navbar & Mobile Drawer (`Navbar.tsx`, `WeftLogo.tsx`)",
+      "summary": "— `sticky top-0 z-40` `64px` bar over `bg-white/85 backdrop-blur-md` with `WeftLogo`, 4 animated-underline links (`Control Plane`, `Playbooks`, `Reliability`, `Pricing`), `\"Sign in\"` button, beveled `MagneticButton` `\"Start Building\"` CTA, and `Escape`-dismissible mobile menu.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero & Live Multi-Step Agent Canvas (`HeroCanvas.tsx`)",
+      "summary": "— Ambient drifting iris/apricot glow backdrop framing `BlurRevealWords` H1 (`\"AI Agents Built for / Production [GitBranch badge] Work.\"`), `\"Typed tool calls, deterministic retries, and human sign-off before every write.\"`, `\"Start Building\"` + `\"90s Walkthrough\"` buttons, and a live 3-stage pipeline simulator cycling or manually switching 3 `WORKFLOW_PRESETS` (`Invoices` `stripe.invoice.overdue` `tr_94a8c1`, `PR Security` `github.pr.opened` `tr_71d3e9`, `Support` `zendesk.ticket.p1` `tr_52f0b4`) with `Run`/`Auto-Play` controls, animated `liveMs` counter, and `\"Approve & Dispatch\"` gate transitioning from `awaiting_approval` to `completed` (`#WF-8841`–`#WF-8843`).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Native Stack Connectors (`StackStrip.tsx`)",
+      "summary": "— 8-cell hairline grid (`PostgreSQL`, `Stripe`, `Linear`, `GitHub`, `Slack`, `Supabase`, `Notion`, `Webhook`) on `#F9FAFD`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Typed Control Plane Workbench (`ControlPlaneSection.tsx`)",
+      "summary": "— Section `#control-plane` (`\"Every step typed, gated, and observable.\"`) with `layoutId=\"control-tab\"` segmented control switching `Model Routing` (`standard` vs `ambiguous` confidence paths), `Guardrails` (`strictSchema` toggle), and `Human Approvals` (`pending` / `approved` / `revision` interactive sign-off states).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Prompt Chains vs Weft Runtime Matrix (`ComparisonSection.tsx`)",
+      "summary": "— 4-row table (`Retries`, `Tool calls`, `Debugging`, `Permissions`) contrasting ad-hoc prompt chains against Weft Runtime (`#F5F7FF` / `#F8F9FF` highlighted column).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Production Playbooks Library (`PlaybooksSection.tsx`)",
+      "summary": "— Section `#playbooks` filtering 6 `PLAYBOOKS` across `All`, `Engineering`, `Finance`, and `Operations` (`AR Split-Term Collector`, `Vendor Invoice Matching`, `PR Security Auditor`, `Incident Rollback`, `VIP Ticket Escalation`, `CRM Account Dedup`) with bespoke mini-UI stage headers, guardrails, SLA targets, detail inspection, and `\"Clone\"` handoff to `WorkspaceModal`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Reliability Metrics & Governance Spine (`ReliabilitySection.tsx`)",
+      "summary": "— Section `#reliability` (`\"Engineered like backend infrastructure.\"`) pairing a sticky left column with a `2x2` `AnimatedNumber` KPI block (`99.95%` Workflow SLA, `100%` Typed Tool Calls, `< 120ms` Routing Overhead, `SOC2` Audit Ready) against a scroll-driven `useSpring(scrollYProgress)` vertical spine linking `01 Idempotent Keys`, `02 Time-Travel Replay`, `03 Ephemeral Credentials`, and `04 Append-Only Ledger`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Pricing, Action Modals & Parallax Footer (`PricingSection.tsx`, `ActionModals.tsx`, `FooterSection.tsx`)",
+      "summary": "— Section `#pricing` (`\"Predictable pricing at any scale.\"`) toggling `Monthly` vs `Annual (-20%)` via `layoutId=\"pricing-billing-thumb\"` across `Builder` (`$0`), `Team` (`$149/mo` or `$119/mo` `\"Save $360/yr\"`), and `Enterprise` (`Custom`), followed by `\"Ship agents your ops team can trust.\"` CTA band, locally validated footer email subscription, and scroll-parallax oversized `\"weft\"` wordmark (`useTransform` `'30%'` → `'16%'`).",
       "deliveryMode": "native-whtml",
       "cssSelectors": []
     }

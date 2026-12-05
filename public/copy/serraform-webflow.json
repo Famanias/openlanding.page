@@ -407,22 +407,101 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Design Fold 16 in your browser: shape sixteen connected felt panels, mix custom colors with an interactive wheel, choose original prints or local artwork, and prepare a room brief.",
+      "title": "Sticky Header & Focus-Trapped Drawer (`sections/Header.tsx`, `brand/Logo.tsx`)",
+      "summary": "— Full-width editorial bar (`80px` desktop, `64px` mobile) with custom `32×32` zigzag `<Logo />`, `NAV_ITEMS` (`The fold` -> `#fold`, `Questions` -> `#questions`), `\"Design your divider\"` CTA, and focus-trapped mobile drawer (`Escape` + `Tab` loop, body scroll lock).",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".srf-dark-surface",
-        ".srf-skip-link",
-        ".srf-container",
-        ".srf-h1",
-        ".6vw",
-        ".035em",
+        ".srf-logo-word",
+        ".srf-logo-link"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Atelier Hero, 2.5D Room & 5-Column Studio Dock (`sections/Hero.tsx`, `fold/HeroStudioDock.tsx`, `fold/FoldStage.tsx`, `fold/room/RoomScene2D5.tsx`)",
+      "summary": "— Section `#top` (`data-testid=\"hero-section\"`) rendering `<RoomScene2D5 />` across 6 `ROOM_FAMILIES` mapped from `PrintId` (`botanicalAtelier` ROOM 01 for `bloom`, `editorialLoft` ROOM 02 for `stripes`, `panoramaSalon` ROOM 03 for `landscape`, `sculptedCoastalRoom` ROOM 04 for `waves`, `architecturalShowroom` ROOM 05 for `solid`, `curatedStudio` ROOM 06 for `upload`), overlaid by `<FoldStage />` (`hero-fullbleed-scene-layer`, drag-to-orbit `360°` yaw & `5°–30°` elevation, `Front`/`Three quarter`/`Side`/`Back` presets + `15°` rotate buttons) and `<HeroStudioDock />` (`data-testid=\"hero-studio-dock\"`). Dock provides: `Base color` swatches + `<NativeColorInput />`, `Print` thumbnails (`Bloom`, `Stripes`, `Landscape`, `Waves`, `Solid`, plus local upload), `Print color` (disabled with `opacity-55` for `Solid` while preserving hex, plus `evaluatePrintContrast` warning `\"Low print contrast — try a lighter or darker color.\"` and `\"Suggest contrast\"` fix), `Reset design and shape defaults`, and `Shape` range (`0–100%`, `hero-shape-range`) updating `hero-atelier-readout` (`Bloom · #D8C4A7 / #4B202A`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
         ".srf-h1-studio",
-        ".4vw",
         ".srf-studio-stage-wrap",
-        ".srf-h2",
-        ".025em",
-        ".srf-h3"
+        ".srf-studio-glow",
+        ".srf-hero-section",
+        ".srf-hero-active-view",
+        ".srf-hero-active-outline",
+        ".srf-hero-link",
+        ".srf-room-stage",
+        ".srf-room-plaster-grain",
+        ".srf-room-horizon-floor",
+        ".srf-room-horizon-props",
+        ".srf-room-depth-far"
+      ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Scroll-Driven Pleat Ticker (`sections/PleatTicker.tsx`)",
+      "summary": "— Infinite marquee band (`\"Sixteen pleats\"`, `\"One continuous surface\"`, `\"2,880 mm unfolded\"`, `\"Any colour, any print\"`, `\"Gather it or give it room\"`) separated by SVG zigzag marks whose speed and skew respond to scroll.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".srf-ticker",
+        ".srf-ticker-track",
+        ".srf-ticker-set",
+        ".srf-ticker-word",
+        ".srf-ticker-outline",
+        ".srf-ticker-zig",
+        ".srf-room-pleats"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Folding Story & 16-Panel Ruler (`sections/FoldingExperience.tsx`)",
+      "summary": "— Section `#fold` featuring `\"One continuous surface. Sixteen pleats.\"`, a 16-tick panel ruler (`01`–`16`), and 3 `STORY_CHAPTERS` (`01 Gather it close.` at `0%`, `02 Give it room.` at `100%`, `03 Make it yours.` at `50%`), each rendering a live `<FoldStillCanvas />` synced to the user's current `design` and `uploadedArt`. Scrolling `#fold` drives `pushStoryFrame(storyOpening(p), storyChapter(p))` until manual input takes ownership.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".srf-faq-panel",
+        ".srf-curtain-panels",
+        ".srf-curtain-panel",
+        ".srf-ruler",
+        ".srf-ruler-tick"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Construction Diagrams & Concept Specs (`sections/Construction.tsx`)",
+      "summary": "— Oxblood (`#4B202A`, `.srf-dark-surface`) section `#construction` (`\"The detail is in the fold.\"`) with three illustrated SVG rows (`TopDownDiagram` with `deriveFold(50)` mitered zigzag polygon, `MacroPleatDetail` `12 mm` felt weave, and floor support stance `#3D1821` / `#7D362F` / `#AF594F` / `#C97368`), plus spec strip (`Height 1,600 mm`, `Panel pitch 180 mm`, `Developed length 2,880 mm`, `Model thickness 12 mm`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Practical Notes Accordion (`sections/Questions.tsx`)",
+      "summary": "— Section `#questions` rendering 6 native `<details className=\"srf-faq-item\">` items (`FAQ_ITEMS`) covering span (`0.71 m` to `2.74 m`), panel invariance, custom colors/prints, non-acoustic disclaimer, 3D/still parity, and local brief download.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Local Room Brief & Interactive Footer (`sections/BriefSection.tsx`, `forms/BriefForm.tsx`, `sections/Footer.tsx`)",
+      "summary": "— Section `#brief` (`\"Start with the room you have.\"`) capturing a live snapshot of `opening`, derived span/depth, `baseHex`, `designHex`, `print`, `view`, `uploadedImageName` (session-only), `projectName` (`2–80` chars), `room` (`Living space | Workspace | Hospitality | Other`), and `notes` (`<= 500` chars) via `validateBrief` and `buildBriefText` to render an on-page receipt and `.txt` download; followed by `<Footer />` with interactive cursor-reactive `\"SERRAFORM\"` letter spacing and disclosure.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".srf-room-stage",
+        ".srf-room-plaster-grain",
+        ".srf-room-horizon-floor",
+        ".srf-room-horizon-props",
+        ".srf-room-depth-far",
+        ".srf-room-depth-mid",
+        ".srf-room-depth-near",
+        ".srf-room-rug-spread",
+        ".srf-room-pano-layer-1",
+        ".srf-room-pano-layer-2",
+        ".srf-room-pano-layer-3",
+        ".srf-room-pano-layer-4"
       ]
     }
   ],

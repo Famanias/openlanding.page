@@ -517,23 +517,46 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Connect models, agents, tools, and data in one orchestration layer built for clarity, control, and scale.",
+      "title": "Sticky Header & Mobile Drawer (`Header.tsx`)",
+      "summary": "— `sticky top-0 z-40` navigation bar with `arc&signal` `Outfit` lockup + `/templates/arcsignal/signal-wave.svg`, 4 desktop links (`Platform`, `Solutions`, `Architecture`, `Resources`) with a measured traveling underline indicator, `\"Book a Demo\"` trigger, `\"Skip to main content\"` link, and `Escape`-dismissible mobile menu drawer.",
       "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero & Procedural 2.5D Orchestration Core (`HeroSection.tsx`, `HeroCoreCanvas.tsx`)",
+      "summary": "— Section `#top` pairing left-column editorial copy (`\"THE INTELLIGENCE ORCHESTRATION LAYER\"`, `\"INTELLIGENCE, IN SYNC.\"` with `.line-mask` reveal and `SYNC.` letter-spacing compression, `\"EXPLORE PLATFORM\"` and `\"BOOK A DEMO\"` magnetic CTAs, `\"ONE CONTROL PLANE. EVERY INTELLIGENT WORKFLOW.\"` microline, and 4 interactive core-layer dots) with a right-column bare **Three.js** WebGL scene (`HeroCoreCanvas`) featuring procedural brushed gunmetal `RoomEnvironment` PBR rings (`createArcRingShape` + `ExtrudeGeometry`), traveling manifold light packets, interactive `models`/`agents`/`tools`/`data` HUD callouts syncing bi-directionally with Capabilities, and automatic fallback to `/templates/arcsignal/hero-core-fallback.svg` when WebGL is unavailable.",
+      "deliveryMode": "hybrid-embed",
       "cssSelectors": [
-        ".font-display",
-        ".02em",
-        ".font-mono-tech",
-        ".text-signal-gradient",
-        ".text-as-one-glow",
-        ".5px",
-        ".btn-signal-primary",
-        ".btn-signal-outline",
-        ".btn-arrow-icon",
-        ".line-mask",
-        ".04em",
-        ".line-mask-inner"
-      ]
+        ".hero-grid-sweep"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "The Control Plane 2x2 Connected Topology (`CapabilitiesSection.tsx`)",
+      "summary": "— Section `#capabilities` (`\"01 / THE CONTROL PLANE\"`, `\"ONE SYSTEM. EVERY POSSIBILITY.\"`) with a sticky left column housing `\"EXPLORE CAPABILITIES\"` stepper, 4-step `\"SIGNAL SEQUENCE // 01 OF 04\"` progress bar, and right-column `2x2` interactive topology grid (`orchestrate` with `parallel`/`sequential` fan-out toggle, `route` with clickable `Model A — Fast`/`Model B — Balanced`/`Model C — Reasoning` endpoints syncing `routingPreference`, `observe` with 4 selectable `OBSERVE_EVENTS` timeline rows, and `govern` with approval policy toggle), pointer tilt, and a traveling shared active outline.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Inside the Platform Walkthrough (`PlatformSection.tsx`)",
+      "summary": "— Section `#platform` (`\"02 / INSIDE THE PLATFORM\"`, `\"FROM INPUT TO INTELLIGENCE.\"`) featuring an accessible 3-tab switcher (`WORKFLOW BUILDER`, `EXECUTION TRACE`, `MODEL ROUTING` with ArrowLeft/ArrowRight keyboard navigation), `\"RUN INTERACTIVE PIPELINE\"` CTA, and a 3-column workspace window (`6` sidebar items, 6-stage SVG/node pipeline canvas `01 / TRIGGER` through `06 / RESULT`, `Run`/`Pause`/`Reset` + `Approve`/`Reject` controls at the `05 / REVIEW` checkpoint, and right-hand Node Inspector with expandable `inputs`/`tools`/`policies`/`trace` accordions).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Final CTA, Convergence Reactor & Footer (`FinalCTASection.tsx`, `Modals.tsx`)",
+      "summary": "— Section `#contact` (`\"03 / WHAT'S NEXT\"`, `\"MAKE EVERY MODEL MOVE AS ONE.\"` with `.text-as-one-glow`) paired with a 5-channel optical convergence reactor (`CH_01`–`CH_05` converging into a rotating 6-blade aperture with interactive branch selector `01`–`04` and `OUTGOING_UNIFIED_PATH`), followed by a `#080b16` footer with `/templates/arcsignal/arc-signal-mark.svg`, `PLATFORM`/`EXPLORE`/`COMPANY` columns opening `InfoModal` (`resources`, `documentation`, `about`, `privacy`, `social`), copyable `hello@arcandsignal.example` contact box, `\"BACK TO TOP\"` button, and `DemoRequestDialog` (`validateDemoRequest`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

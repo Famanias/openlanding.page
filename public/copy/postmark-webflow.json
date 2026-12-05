@@ -290,23 +290,78 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "A tactile travel-memory journal for saving photos, locations, handwritten memories, and creating collectible digital postcards.",
+      "title": "Opening Envelope Sequence & Header (`EnvelopeEntry.tsx`, `PostmarkHeader.tsx`)",
+      "summary": "— 3D perspective `EnvelopeEntry` stamps a `PostalCancellationSeal`, draws SVG cancellation arcs, rotates `.pm-envelope-flap-hinge` (`rotateX: 168`), hands off to `HeroDesk`, and peels upward (`Escape`-dismissible). `PostmarkHeader` locks `POSTMARK` + seal, 4 desktop links (`Features`, `Destinations`, `Journal`, `Download`), `\"Start Your Journal\"` `PaperButton`, and accessible mobile drawer.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".pm-envelope-perspective",
+        ".pm-envelope-flap-hinge"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Correspondence Hero Desk (`HeroDesk.tsx`)",
+      "summary": "— Section `#top` pairing `\"TRAVEL MEMORIES, BEAUTIFULLY KEPT\"` eyebrow, two-line `\"COLLECT PLACES. / KEEP STORIES.\"` `Fraunces` lockup, `\"Start Your Journal\"` / `\"See How It Works\"` CTAs, and an animated bottom SVG travel route + glider over `02-hero-postmark-clean.webp` masked via `.pm-hero-art-blend` with pointer-reactive `PAR AVION` cancellation mark.",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".font-editorial",
-        ".font-ui",
-        ".font-hand",
-        ".pm-paper-grain",
-        ".pm-ruled-paper",
-        ".pm-grid-scrap",
-        ".pm-airmail-band",
-        ".pm-washi-stripe",
-        ".pm-washi-sage",
-        ".pm-photo-print",
-        ".pm-postcard-sheet",
-        ".pm-elevated-sheet"
+        ".pm-hero-art-blend"
       ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "The Keepsake Manifesto (`KeepsakeManifesto.tsx`)",
+      "summary": "— Section `#manifesto` topped with a torn-paper SVG edge, scroll-scrubbed clip-path wipes (`\"THE TRIP ENDS. / THE STORY DOESN’T.\"`), hand-drawn `#D85743` underline beneath `\"moments between destinations\"`, continuous SVG route + paper airplane, and 3 tilted `MANIFESTO_NOTES` cards (`01 · THE PLACE`, `02 · THE FEELING`, `03 · THE LITTLE DETAIL`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Interactive Postcard Builder (`PostcardBuilderStory.tsx`, `PostcardPreviewDialog.tsx`)",
+      "summary": "— Section `#features` pinning on desktop (`min-width: 901px`, `end: '+=255%'`) across 3 stages (`STEP 01 Choose`, `STEP 02 Write`, `STEP 03 Stamp`) with clickable stage tabs (`1/3`, `2/3`, `3/3`). Lets visitors switch 3 `DESTINATION_LIST` cities (`Lisbon` `PM-LIS-014`, `Kyoto` `PM-KYO-089`, `Copenhagen` `PM-CPH-042`), 3 `PHOTO_STYLES` (`Harbor Overlook`, `Quiet Timber Street`, `Corner Café Terrace`), 3 `STAMP_DEFINITIONS` (`Atlantic Harbor` `24c`, `Cedar & Ridge` `38c`, `Northern Crossing` `50c`), edit a `180`-character `Caveat` handwritten note (`getRemainingNoteChars`), copy/reset, or open `PostcardPreviewDialog`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".pm-postcard-sheet"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Illustrated Memory Atlas (`MemoryMap.tsx`)",
+      "summary": "— Section `#destinations` (`\"03 · Illustrated Memory Atlas · Illustrative Demo Map\"`, `\"A line on a map. / A thousand stories around it.\"`) displaying a 2D tiltable SVG map linking `Lisbon`, `Copenhagen`, and `Kyoto` via `computeCurvedRouteGeometry` flight arcs + animated paper plane and synchronized story excerpt card.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Tactile Stamp Desk Workshop (`StampDesk.tsx`, `SVGStamp.tsx`)",
+      "summary": "— Section `#stamp-desk` (`\"04 · The Stamp Desk · Tactile SVG Workshop\"`, `\"GIVE EVERY MEMORY ITS MARK.\"`) where 3 `DESK_STAMPS` (`LISBOA · 14 OCT`, `KYOTO · 03 NOV`, `KØBENHAVN · 22 JUN`) can be dragged via pointer events (`isPointInPostageZone` with `32px` magnet margin) or stamped via button onto the postcard corner with `.pm-stamp-ripple-ring` cancellation feedback and `\"Reset Desk\"`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".pm-film-crop-stamps",
+        ".pm-stamp-ripple-ring"
+      ]
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Archival Travel Filmstrip (`TravelFilmstrip.tsx`)",
+      "summary": "— Section `#journal` (`\"05 · Archival Travel Filmstrip · A Collection of Somewhere\"`, `\"Every postcard is a way back.\"`) scrolling horizontally under a desktop pin (`min-width: 960px`) across 4 `FILMSTRIP_VIGNETTES` (`01 / THE HARBOR`, `02 / THE QUIET STREET`, `03 / THE LONG WAY HOME`, `04 / A PLACE TO RETURN TO`) with 3D `is-flipped` front/back card rotation and `01`–`04` + Prev/Next controls.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Final Letter CTA, Perforated Trail & Footer (`FinalLetterFooter.tsx`)",
+      "summary": "— Section `#download` featuring fanned `memoryMap` + `postcardBuilder` prints over an airmail envelope (`TICKET · 8F77199`), `\"Your memories belong in a beautiful place.\"`, illustrative store/guide/story/privacy disclosures, perforated torn-paper SVG transition, locally validated `validateDemoEmail` postal preview form, and `\"Back to top\"` button.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

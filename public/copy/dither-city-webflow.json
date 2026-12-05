@@ -74,13 +74,40 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Interactive 2.5D sci-fi megacity background rendered with procedural Three.js brutalist architecture, a 3D ringed planet, and real-time GLSL Bayer dithering and halftone screening.",
+      "title": "Header & Left-Zone Hero Overlay (`HeroOverlay.tsx`)",
+      "summary": "— Top gradient bar (`from-[#0A0B09]/85`) displaying `\"OpenLanding / Sector 09\"` and a `\"Hide Overlay\"` / `\"Show Overlay\"` toggle (`aria-pressed`), paired with an AnimatePresence left-anchored `<motion.main>` (`max-w-[38rem]`) featuring eyebrow `\"Procedural WebGL Megastructure Canvas\"`, Doto `<h1>` `\"DITHER//CITY\"` (`text-[clamp(2.75rem,6.2vw,5.25rem)]`), body copy `\"Monolithic brutalist towers, orbital ring horizons, and real-time Bayer screen-tone shading built for atmospheric web surfaces.\"`, and CTA `\"Inspect Shader Controls\"` that opens the bottom-right inspector.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Procedural Megacity & Ringed Planet (`CityScene.tsx`, `BuildingGenerator.ts`, `BuildingCluster.tsx`, `RingedPlanet.tsx`, `Atmosphere.tsx`)",
+      "summary": "— Deterministic `generateCityGeometry(204907)` builds 6 architectural classes (`industrial_monolith`, `brutalist_monolith`, `scaffolding_tower`, `antenna_spire`, `sculptural_dome_tower`, `distant_silhouette`) merged into 5 buffers (`mainGeometry`, `darkDetailGeometry`, `scaffoldGeometry`, `accentGeometry`, `distantGeometry`). Strictly enforces left negative space (`x >= -2.5` for foreground/midground; tall `tower-d-hero-megastructure` framing the right), backed by a tilted 3D ringed planet (`planetOffset`, `planetScale` adapted on portrait) and atmospheric haze.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Bayer Dither & Dual-Polarity Halftone Pass (`DitherShader.ts`, `HalftoneShader.ts`)",
+      "summary": "— Single-pass fullscreen orthographic shader reading `tDiffuse` with `~0.75px` screen-print green registration shift, `leftShadow` vignette across the left 35% text zone, `paperGrain`, `bayer8` 5-level ordered dithering, `computeHalftoneScreen` (`45°`, `3.25px` base cell), `computeAccentHalftone` (`30°`, `2.9px` cell) for selective `#A8F23A` glows, and a radial dark vignette.",
       "deliveryMode": "hybrid-embed",
       "cssSelectors": [
         ".dither-slider"
       ],
-      "customCodeReason": "Uses custom motion or 3D runtime dependencies alongside native Webflow layout elements."
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Collapsible Shader Inspector Dock (`SceneDebugPanel.tsx`)",
+      "summary": "— Bottom-right trigger `\"Inspector / {fps} fps · {drawCalls} calls\"` expanding into a sharp-cornered drawer (`bg-[#0A0B09]/95`, `border-[#50524A]`) showing FPS / Draw Calls / Triangles, `Reset Camera`, 6 toggles (`Ambient Motion`, `Mouse Parallax`, `Dither Shader`, `Halftone Screen`, `Wireframe`, `Hero Overlay`), 8 `.dither-slider` controls (`Green Accent Intensity`, `Dither Resolution`, `Dither Strength`, `Halftone Dot Scale`, `Contrast`, `Paper Grain`, `Fog Density`, `Scroll Camera Preview`), and `Render Quality` (`auto`, `high`, `medium`, `low`).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
     }
   ],
   "customCodeBlocks": [

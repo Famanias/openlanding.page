@@ -100,14 +100,59 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Turnkey, air-gapped hardware nodes running fine-tuned small models and local RAG pipelines inside your own network with zero cloud API leakage and sub-40ms latency.",
+      "title": "Scroll-Reactive Sticky Navbar (`Navbar.tsx`, `TalusLogo.tsx`)",
+      "summary": "— `sticky top-0 z-40` header using `useScroll` + `useTransform` + `useMotionTemplate` over `[0, 64]` px to fade in `rgba(5, 7, 10, 0.86)` and `14px` backdrop blur. Contains `TalusLogo`, 4 desktop links (`Architecture`, `Benefits`, `Benchmarks`, `Pricing`), `\"Console\"` focus button, `\"Request Node\"` modal trigger, and `AnimatePresence` mobile drawer (`Escape`-dismissible).",
       "deliveryMode": "native-whtml",
-      "cssSelectors": [
-        ".talus-surface",
-        ".055",
-        ".talus-surface-featured"
-      ]
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero, Volumetric Wave Canvas & Local RAG Console (`HeroSection.tsx`, `HeroWaveBackdrop.tsx`)",
+      "summary": "— Section `#top` pairing `\"Air-gapped local inference — zero cloud leakage\"` pill, two-line headline (`\"Private AI Models at\"` in `Manrope` + `\"Sub-40ms Speed\"` in italic `Instrument Serif`), 3-stat strip (`38ms` Median Local Latency, `100%` Air-Gapped Residency, `12x` Lower API TCO), and the interactive `talus-node-01 // local:11434` console floating over `HeroWaveBackdrop` (`data-testid=\"hero-wave-canvas\"`). Visitors can type custom queries or click 3 `HERO_PRESETS` (`Clinical RAG`, `Legal Discovery`, `FinOps Audit`), cycle 3 `LOCAL_MODELS` (`talus-14b-q4 · Local Qdrant`, `talus-8b-fp8 · Local Qdrant`, `talus-32b-q4 · Local Qdrant`), stream simulated tokens at `28ms` intervals, inspect inline bracketed citation chips, and verify `0 Bytes` egress.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Local Runtime Ecosystem Strip (`EcosystemStrip.tsx`)",
+      "summary": "— Centered horizontal strip with custom `16x16` vector glyphs for `OLLAMA`, `QDRANT`, `vLLM`, `POSTGRESQL`, `WIREGUARD`, `RUST`, and `LINUX`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Hardware Architecture Bento (`ArchitectureBento.tsx`)",
+      "summary": "— Section `#architecture` (`\"Deploy Anything. Keep Everything.\"`) featuring a 3-column bento row (`01 · Latency` `Sub-40ms Engine` with animated `LatencyDiagram` bars `p50 34ms`/`p99 39ms`, `02 · Isolation` `Physical Air-Gap` with `AirGapDiagram` scanline over `LAN ENCLAVE 10.40.0.14`, `03 · Retrieval` `Native Qdrant RAG` with `VectorRagDiagram`) above a full-width card (`04 · Model Foundry` `Automated LoRA Distillation` with `DistillationPipelineDiagram`: `Rank-16 Adapters` / `AWQ & FP8 Export` / `SHA-256 Attested`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Latency & Economics Workbench (`BenefitsBento.tsx`)",
+      "summary": "— Section `#benefits` (`\"Local Speed. Sovereign Economics.\"`) comparing `talus` against `cloud` across 3 selectable `WORKLOAD_BENCHMARKS` (`Clinical RAG` `38ms` vs `620ms` `$142k / yr saved`, `Codebase Index` `29ms` vs `540ms` `$188k / yr saved`, `Legal Discovery` `34ms` vs `690ms` `$116k / yr saved`) with `AnimatedMsValue`, animated bars, `\"Run in Sandbox\"` button, and 3 compliance callouts (`HIPAA / SOC2 Ready`, `Zero Token Tax`, `Append-Only Audit Log`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Verified Production KPIs (`BenchmarksSection.tsx`)",
+      "summary": "— Section `#benchmarks` displaying a 4-column `talus-surface-featured` count-up strip (`99.4%` Grounding, `38ms` Median TTFT, `0 Bytes` Egress, `12x` Lower 3-Yr TCO).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Appliance Pricing, Request Modal & Footer (`PricingSection.tsx`, `RequestNodeModal.tsx`, `FooterSection.tsx`)",
+      "summary": "— Section `#pricing` (`\"Choose the node that fits your perimeter.\"`) with a spring-animated `Lease Monthly` vs `Buy Outright` (`Save 20%`) switch across 3 `PRICING_TIERS` (`Talus S1 Desk Node` `$1,450/mo` or `$24,000 outright`, `Talus R2 Rack Appliance` `\"Most Deployed\"` `$3,800/mo` or `$62,000 outright`, `Talus Foundry Cluster` `Custom`), opening `RequestNodeModal` (tier + `Air-Gapped On-Prem` / `Private VPC` + email validation returning `TLS-2026-<TIER>-<4digits>`), followed by the `\"Bring frontier performance inside your firewall.\"` CTA banner and `#05070A` footer (`hardware@talus.local`, compliance links, and release dispatch email validation).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

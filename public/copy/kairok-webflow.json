@@ -1061,23 +1061,59 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "See beyond the expected. An interactive cinematic product experience and optical exploration for the fictional KAIRO K-01 mirrorless camera concept.",
+      "title": "Fixed Adaptive Header (`SiteHeader.tsx`)",
+      "summary": "— Fixed header transitioning past `36px` scroll (`bg-[#121315]/92 backdrop-blur-md`) with `\"KAIRO\"` wordmark, 5 nav links (`Experience`, `Optics`, `Engineering`, `Field Notes`, `K-01`), waitlist trigger, and Escape-dismissible mobile menu with body scroll lock.",
       "deliveryMode": "native-whtml",
-      "cssSelectors": [
-        ".css",
-        ".kairo-story-track",
-        ".kairo-story-sticky",
-        ".kairo-cover-stage",
-        ".78svh",
-        ".25vw",
-        ".kairo-lens-glint",
-        ".25s",
-        ".kairo-reticle-corner",
-        ".font-display-kairo",
-        ".font-sans-kairo",
-        ".font-mono-kairo"
-      ]
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "6-Beat Pinned Optical Flythrough (`CinematicStory.tsx`, `CameraHero.tsx`, `LensTunnel.tsx`, `CityFocusExplorer.tsx`)",
+      "summary": "— Section `#experience` scrubbing across `STORY_BEATS`: `01 / THE OBJECT` (`See beyond the expected.`), `02 / THE APPROACH` (`Look closer.`), `03 / THE APERTURE` (`Every detail changes the story.`, rotating reticle & copper glint), `04 / THROUGH THE FRAME` (`Make the ordinary impossible to overlook.`), `05 / FIELD NOTES` (`A world worth noticing.`), and `06 / THE HANDOFF` (`Form meets focus.`). Beat 5 unlocks `CityFocusExplorer` with 4 pinned street hotspots (`CITY_HOTSPOTS`: `FN-01 LIGHT`, `FN-02 MOTION`, `FN-03 DEPTH`, `FN-04 DETAIL`) and 3 `FOCUS_EMPHASIS_MODES` (`balanced`, `shopfront`, `distant`) shifting vignette origin and edge blur.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "01 / Optical Architecture Lab (`OpticalLab.tsx`)",
+      "summary": "— Section `#optics` on `#f2efe9` porcelain pairing `/templates/kairok/kairo-03-lens-macro.webp` with an animated 9-blade SVG iris (`#optics svg line`) controlled by 3 `APERTURE_PRESETS`: `Open` (`irisRadiusPercent: 78`, `bladeRotationDeg: 0`, `sampleBlurPx: 4.5`), `Balanced` (`52`, `18°`, `1.5px`), and `Narrow` (`28`, `36°`, `0px`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "02 / Precision Engineering Studio (`SensorDetail.tsx`)",
+      "summary": "— Section `#engineering` on `#121315` carbon showcasing `/templates/kairok/kairo-06-exploded-camera.webp` (`kairo-pan-surface` zoom/pan) plus sensor detail toggle (`full` vs `core`) across 3 `ENGINEERING_CALLOUTS` (`01 OPTICAL ASSEMBLY`, `02 IMAGE SENSOR`, `03 BODY & CONTROL`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "03 / Photographic Field Notes (`PhotoFieldNotes.tsx`)",
+      "summary": "— Section `#gallery` transitioning via vertical gradient from `#121315` through `#18191c` to `#f2efe9`, toggling `City / After dark` (`kairo-08-sample-photo.webp`) vs `Field notes` (`kairo-04-city-environment.webp`) with an interactive `exposureCurtain` slider (`54%` default).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "04 / The K-01 Collection (`CollectionExplorer.tsx`)",
+      "summary": "— Section `#collection` on `#f2efe9` panning across `/templates/kairok/kairo-07-camera-collection.webp` between `Focus Selected` and `Full Lineup` framing modes for `Carbon`, `Silver`, and `Titanium`, linked to `\"Join the KAIRO list\"` with pre-selected finish.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Closing Invitation Footer & Waitlist Dialog (`SiteFooter.tsx`, `WaitlistDialog.tsx`)",
+      "summary": "— Footer (`#0e0f11` bar) offers `\"Join the KAIRO list\"`, `\"Replay optical journey\"`, and a manual Reduced Motion toggle; `WaitlistDialog` (`role=\"dialog\"`, `Escape` close) validates email via `validateWaitlistInput`, stores local preview entry under `localStorage` key `kairo_k01_demo_waitlist`, and never sends network requests.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

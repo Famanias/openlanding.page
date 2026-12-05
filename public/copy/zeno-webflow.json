@@ -719,23 +719,59 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "ZENO is an independent creative practice building identities, campaigns, and digital experiences for brands ready to challenge convention.",
+      "title": "Sticky Editorial Header & Mobile Drawer (`SiteHeader.tsx`, `Wordmark.tsx`, `ParadoxMark.tsx`, `MobileMenu.tsx`)",
+      "summary": "— Sticky header transitioning past `36px` scroll (`bg-[#111117]/92 backdrop-blur-md`) with an extending `1px` bottom keyline. Displays `Wordmark` (`ZENO.` + `ParadoxMark` interrupted circle & diagonal slash SVG), bullet-separated `navItems` (`Work`, `Expertise`, `Studio` opening `StudioDialog`, `Contact`), a `\"START A PROJECT ↗\"` pill button opening `ContactDialog`, and a mobile `\"MENU +\"` button opening `MobileMenu`.",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".dark",
-        ".032",
-        ".font-editorial",
-        ".font-grotesk",
-        ".zeno-display-hero",
-        ".3rem",
-        ".1vw",
-        ".2rem",
-        ".022em",
-        ".zeno-display-section",
-        ".1rem",
-        ".6vw"
+        ".font-editorial"
       ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Editorial Collage Hero (`HeroSection.tsx`)",
+      "summary": "— Section `#home` (`lg:aspect-[1920/980]`) with eyebrow `\"INDEPENDENT CREATIVE PRACTICE / 2026\"`, clipped 3-line display heading `\"WE MAKE / THE EXPECTED / IRRELEVANT.\"` (`EXPECTED` in `.zeno-accent-italic`), lead copy, `\"EXPLORE OUR WORK\"` (`#work`) + `\"GET TO KNOW US\"` (`StudioDialog`) CTAs, and right-column cutout collage (`/templates/zeno/hero-collage.webp`) driven by scroll parallax (`yPercent: -5`) and fine-pointer 3D tilt (`gsap.quickTo` for `x`, `y`, `rotation`, `rotationX`, `rotationY`).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".font-editorial",
+        ".zeno-display-hero",
+        ".cutout-shadow-hero"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Interactive Expertise Anatomy (`ExpertiseSection.tsx`)",
+      "summary": "— Section `#expertise` (`lg:aspect-[1920/1143]`, `01 / WHAT WE DO`, `\"GOOD IDEAS AREN'T ACCIDENTS.\"`) pairs a left editorial column—featuring `\"OUR APPROACH\"` button (`ApproachDialog`) and a live inspected-discipline readout—with a 7-column `\"THE ANATOMY OF AN IDEA\"` coordinate box. Inside, a scroll-scrubbed cobalt ribbon and lilac S-bridge connect 4 interactive nodes (`01 — STRATEGY`, `02 — IDENTITY`, `03 — CAMPAIGNS`, `04 — DIGITAL` with transparent cutout WebPs `strategy-print.webp`, `identity-print.webp`, `campaign-print.webp`, `digital-print.webp`) framed by vertical `\"SERVICES\"`, `\"S 26° 18'\"`, and `\"STUDIO ARCHIVE\"` labels.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Selected Work Archive (`WorkSection.tsx`)",
+      "summary": "— Section `#work` (`02 / SELECTED WORK`, `\"WORK THAT CHANGES PERSPECTIVE.\"`) overlays a scroll-scrubbed cobalt/violet gradient ribbon (`#workCobaltGrad`) behind an asymmetric 12-column showcase of two fictional archive worlds (`01 — AUREN HOUSE` with `/templates/zeno/auren-world.webp` on 7 cols, and `02 — MORROW FIELD` with `/templates/zeno/morrow-world.webp` on 5 cols). Clicking either collage, title, or `\"EXPLORE PROJECT ↗\"` opens `ProjectDetailDialog`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".zeno-display-work"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Next Chapter CTA & Studio Footer (`ContactSection.tsx`)",
+      "summary": "— Section `#contact` (`03 / THE NEXT CHAPTER`, `\"LET'S MAKE SOMETHING MATTER.\"`) centers `/templates/zeno/cta-ring.webp` inside an archive coordinate frame (`STUDIO ARCHIVE / 2026`, `111 11:30`, `250 X0135`, `258 X0238`), pairs a magnetic-hover `\"START A CONVERSATION ↗\"` pill (`ContactDialog`) with `\"EXPLORE OUR WORK\"` (`#work`), and finishes with a 3-zone footer (large `Wordmark`, nav links, `hello@zeno.studio` click-to-copy email, and sample `INSTAGRAM` / `BEHANCE` / `LINKEDIN` notice toggles).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Interactive Modal Suite (`StudioDialog.tsx`, `ApproachDialog.tsx`, `ProjectDetailDialog.tsx`, `ContactDialog.tsx`)",
+      "summary": "— Accessible `role=\"dialog\" aria-modal=\"true\"` overlays locking body scroll, focusing the close button, and closing on `Escape` or backdrop click. `StudioDialog` presents the 2026 manifesto, 3 studio principles, and 4 disciplines; `ApproachDialog` maps the 4-stage `DISCOVER -> DEFINE -> DESIGN -> DELIVER` workflow; `ProjectDetailDialog` shows `THE BRIEF`, `CREATIVE DIRECTION`, numbered `DELIVERABLES`, palette swatches, and sibling-project switcher; `ContactDialog` validates inputs locally (`validateContactForm`) and generates a copyable brief (`formatProjectBrief`) plus `mailto:` URI (`buildMailtoHref`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [
