@@ -41,9 +41,13 @@ test.describe("openlandingpage gallery index", () => {
     await expect(copyPromptBtn).toBeVisible();
 
     await copyPromptBtn.click();
+    const promptDialog = page.getByRole("dialog", { name: /copy orrery prompt/i });
+    await expect(promptDialog).toBeVisible();
+    const copyCodePromptBtn = promptDialog.getByRole("button", { name: /copy code prompt/i });
+    await copyCodePromptBtn.click();
 
-    // Assert button feedback updates to "Copied prompt"
-    const copiedPromptBtn = orreryCard.getByRole("button", { name: /copied prompt/i });
+    // Assert dialog feedback updates after the selected prompt is copied.
+    const copiedPromptBtn = promptDialog.getByRole("button", { name: /copied code prompt/i });
     await expect(copiedPromptBtn).toBeVisible();
     await expect(copiedPromptBtn).toHaveAttribute("data-copied", "true");
 

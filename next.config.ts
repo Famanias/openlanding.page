@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import path from "node:path";
 import { RAW_TEMPLATES } from "./src/app/(index)/data/templates";
 import { createTemplateRouting } from "./src/lib/template-routing";
 import { templateCanonicalHeaders } from "./src/lib/seo";
@@ -13,19 +12,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   turbopack: {
     // Allow resolving dependencies when run from a worktree.
-    root: path.resolve(__dirname, ".."),
-    rules: {
-      "*.css": {
-        // Utilities come from application components, not generated copy bundles or QA artifacts.
-        loaders: [
-          {
-            loader: "@tailwindcss/turbopack",
-            options: { base: `${process.cwd()}/src` },
-          },
-        ],
-        as: "*.css",
-      },
-    },
+    root: __dirname,
   },
   async headers() {
     return templateCanonicalHeaders(RAW_TEMPLATES.filter(template => !template.archived).map(template => template.slug));
