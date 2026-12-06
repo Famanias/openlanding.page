@@ -15,6 +15,9 @@ export function trackDownload(slug: TemplateSlug): void {
     ? `/api/downloads/${slug}?ai_source=${encodeURIComponent(aiSource)}`
     : `/api/downloads/${slug}`;
   try {
+    if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+      window.dispatchEvent(new Event("olp:hire-trigger"));
+    }
     if (
       typeof navigator !== "undefined" &&
       typeof navigator.sendBeacon === "function" &&
