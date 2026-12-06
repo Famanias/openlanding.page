@@ -28,6 +28,16 @@ describe("TemplateCard", () => {
     expect(html).toContain('aria-label="Download HTML"');
     expect(html).toContain('title="HTML coming soon"');
     expect(html).toMatch(/<button[^>]*aria-label="Download HTML"[^>]*disabled=""/);
+    expect(html).not.toContain("download-count-badge");
+  });
+  it("renders the download count circle inside the Download HTML button", () => {
+    const template = TEMPLATES.find(t => t.slug === "orrery")!;
+    const zeroHtml = renderToStaticMarkup(<TemplateCard template={template} />);
+    expect(zeroHtml).toContain('class="download-count-badge" data-has-downloads="false" aria-hidden="true">0</span>');
+
+    const countHtml = renderToStaticMarkup(<TemplateCard template={template} downloadCount={7} />);
+    expect(countHtml).toContain('class="download-count-badge" data-has-downloads="true" aria-hidden="true">7</span>');
+    expect(countHtml).toContain('title="Download HTML (7)"');
   });
   it("keeps the selected thumb available for revocation and disables the opposite thumb", () => {
     const template = TEMPLATES.find(t => t.slug === "orrery")!;
@@ -127,6 +137,10 @@ describe("TemplateCard", () => {
     expect(openDialogHtml).toContain("Copy Webflow prompt");
     expect(openDialogHtml).toContain("Copy WordPress prompt");
     expect(openDialogHtml).toContain("Copy Elementor prompt");
+    expect(openDialogHtml).not.toContain("prompt-modal-badge");
+    expect(openDialogHtml).not.toContain("nav-github-stars");
+    expect(openDialogHtml).not.toContain("Block Theme · MCP");
+    expect(openDialogHtml).not.toContain("Elementor JSON");
     expect(openDialogHtml).toContain('href="/api/wordpress/snoot/theme"');
     expect(openDialogHtml).toContain('href="/api/wordpress/snoot/elementor?download=1"');
     expect(openDialogHtml).toContain("WordPress Theme (.zip)");

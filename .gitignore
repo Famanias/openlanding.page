@@ -63,3 +63,5 @@ figma-plugin/dist/
 figma-plugin/node_modules/
 
 aeo/
+
+openlanding.page/*
