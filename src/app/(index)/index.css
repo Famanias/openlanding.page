@@ -12,7 +12,7 @@
 /* Hallmark · dismissed 77 · four existing sections preserved in this openlandingpage redesign, keeping attention on the template catalog */
 /* Hallmark · answered F8 · one scroll-linked gradient field; gallery layout transitions respond to filters, preview motion responds to hover */
 /* Hallmark · dismissed 58 · original hero sentence retained as requested by redesign content preservation */
-@import "tailwindcss";
+@import "tailwindcss" source(".");
 @import "./tokens.css";
 @import "./base.css";
 @import "./motion.css";

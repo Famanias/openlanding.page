@@ -3,7 +3,7 @@
  * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V5 · weakest: S, the form is the visual anchor and stays compact so the hero can hold one action without turning into a dashboard */
 /* Hallmark · answered F3 · display heads use pretty wrapping so the seven-word hero stays stable on narrow screens */
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @import "./tokens.css";
 @import "./base.css";
 

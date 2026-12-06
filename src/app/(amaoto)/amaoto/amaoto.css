@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @theme {
   --color-sumi: #1a1613;
   --color-paper: #f4ecdd;

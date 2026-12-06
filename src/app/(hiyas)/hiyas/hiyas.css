@@ -3,7 +3,7 @@
 /* answered: media will be user-generated; placeholders preserve final boxes; planner values are visitor-selected planning inputs */
 /* Hallmark · waive 7b · pure white palette · user explicitly requested black dark-blue white */
 /* Hallmark · waive 24b · route-room spacing · dense planner controls align to profile geometry */
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 @theme {
   --color-hy-black: #05070A;

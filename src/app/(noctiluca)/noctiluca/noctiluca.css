@@ -3,7 +3,7 @@
  * paper #07060B (dark) · accent #C9B8FF (cool) · display Syne + body Schibsted Grotesk + Fragment Mono
  * nav: N5 floating pill + N3 side-rail (depth rail) · footer: Ft5 statement (the exit wall)
  */
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 /* ─────────────── NOCTILUCA tokens ─────────────── */
 @theme {

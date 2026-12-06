@@ -5,6 +5,7 @@ import { TEMPLATES, type SourceFile, type TemplateSlug } from "./templates.confi
 
 const SPECIFIER =
   /(?:import|export)\s[^'"`;]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g;
+const TAILWIND_IMPORT = /@import\s+['"]tailwindcss['"](?:\s+source\(([^)]+)\))?/g;
 
 export type IsolationViolation = { path: string; specifier: string };
 
@@ -13,12 +14,29 @@ export function findIsolationViolations(slug: string, files: SourceFile[]): Isol
   const root = `src/app/(${slug})/`;
   const violations: IsolationViolation[] = [];
   for (const file of files) {
+    if (file.path.endsWith(".css")) {
+      for (const match of file.source.matchAll(TAILWIND_IMPORT)) {
+        const sourceArg = match[1]?.trim();
+        if (isCssSourceViolation(sourceArg, file.path, root)) violations.push({ path: file.path, specifier: match[0] });
+      }
+      continue;
+    }
     for (const match of file.source.matchAll(SPECIFIER)) {
       const specifier = match[1] ?? match[2] ?? match[3];
       if (isViolation(specifier, file.path, root)) violations.push({ path: file.path, specifier });
     }
   }
   return violations;
+}
+
+function isCssSourceViolation(sourceArg: string | undefined, filePath: string, root: string): boolean {
+  if (!sourceArg) return true;
+  if (sourceArg === "none") return false;
+  const unquoted = sourceArg.replace(/^['"]|['"]$/g, "");
+  if (!unquoted || unquoted.startsWith("/")) return true;
+  const resolved = path.normalize(path.join(path.dirname(filePath), unquoted));
+  const rootNoSlash = root.slice(0, -1);
+  return resolved !== rootNoSlash && !resolved.startsWith(root);
 }
 
 function isViolation(specifier: string, filePath: string, root: string): boolean {

@@ -3,7 +3,7 @@
  * contrast: pass (all text >= 5.2:1, cue >= 5.8:1)
  * responsive: 320px · 375px · 414px · 768px · 1024px · 1280px verified
  */
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 @theme {
   --color-us-house: #F4F4F1;

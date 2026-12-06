@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 @theme {
   /* Sonde 8-colour palette (registered in scripts/templates.config.ts) */

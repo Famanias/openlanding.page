@@ -38,4 +38,18 @@ describe("findIsolationViolations", () => {
       { path: "src/app/(koji)/koji/page.tsx", specifier: "@/y" },
     ]);
   });
+
+  test("flags unscoped or escaping Tailwind CSS imports while allowing local source() scopes", () => {
+    expect(
+      findIsolationViolations("aerune", [
+        { path: "src/app/(aerune)/aerune/bad.css", source: `@import "tailwindcss";` },
+        { path: "src/app/(aerune)/aerune/escape.css", source: `@import "tailwindcss" source("../..");` },
+        { path: "src/app/(aerune)/aerune/good.css", source: `@import "tailwindcss" source("..");` },
+        { path: "src/app/(aerune)/aerune/none.css", source: `@import "tailwindcss" source(none);` },
+      ]),
+    ).toEqual([
+      { path: "src/app/(aerune)/aerune/bad.css", specifier: `@import "tailwindcss"` },
+      { path: "src/app/(aerune)/aerune/escape.css", specifier: `@import "tailwindcss" source("../..")` },
+    ]);
+  });
 });
