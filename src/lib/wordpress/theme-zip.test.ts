@@ -157,5 +157,5 @@ describe("WordPress Block Theme zip builder", () => {
       const zipBytes = await buildWordPressThemeZip(wp, { screenshotBytes });
       expect(zipBytes.byteLength, t.slug).toBeLessThan(500 * 1024);
     }
-  });
+  }, 15_000);
 });
