@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { NextConfig } from "next";
 import { RAW_TEMPLATES } from "./src/app/(index)/data/templates";
 import { createTemplateRouting } from "./src/lib/template-routing";
@@ -11,8 +13,20 @@ const nextConfig: NextConfig = {
   experimental: { cpus: 1, agentUpgrade: "security" },
   partialPrefetching: true,
   turbopack: {
-    // Allow resolving dependencies when run from a worktree.
-    root: __dirname,
+    // Allow resolving dependencies when run from a worktree without scanning parent checkouts.
+    root: existsSync(path.join(__dirname, "node_modules")) ? __dirname : path.resolve(__dirname, ".."),
+    rules: {
+      "*.css": {
+        // Utilities come from application components, not generated copy bundles or QA artifacts.
+        loaders: [
+          {
+            loader: "@tailwindcss/turbopack",
+            options: { base: `${process.cwd()}/src` },
+          },
+        ],
+        as: "*.css",
+      },
+    },
   },
   async headers() {
     return templateCanonicalHeaders(RAW_TEMPLATES.filter(template => !template.archived).map(template => template.slug));

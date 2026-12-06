@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
+import { existsSync } from "node:fs";
 import path from "node:path";
 
-const offlineFontMock = path.resolve(process.cwd(), "tests/fixtures/font-mocks.cjs");
+const offlineFontMock = path.resolve(process.cwd(), ".openlanding-page/volume-zero/scratch/font-mocks.cjs");
 const port = Number(process.env.PLAYWRIGHT_PORT ?? "3100");
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PLAYWRIGHT_PORT must be a valid port number");
 const baseURL = `http://localhost:${port}`;
@@ -19,15 +20,16 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL } }],
   webServer: {
-    // Reuse the package build command so browser and release builds share compiler settings.
-    command: `npm run build && node node_modules/next/dist/bin/next start --port ${port}`,
+    // Tailwind is wired through turbopack.rules in next.config.ts, so build with Turbopack: `--webpack` skips
+    // it and drops every utility class (overflow-hidden, overflow-x-auto, ...) from templates that use them.
+    command: `bun run build && node node_modules/next/dist/bin/next start --port ${port}`,
     url: baseURL,
     reuseExistingServer: true,
     env: {
       VOTES_ALLOW_MEMORY: "1",
-      NODE_OPTIONS: "--max-old-space-size=8192",
-      NEXT_FONT_GOOGLE_MOCKED_RESPONSES: offlineFontMock,
+      NODE_OPTIONS: "--max-old-space-size=4096",
+      ...(existsSync(offlineFontMock) ? { NEXT_FONT_GOOGLE_MOCKED_RESPONSES: offlineFontMock } : {}),
     },
-    timeout: 900_000,
+    timeout: 300_000,
   },
 });
