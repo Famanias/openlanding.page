@@ -114,6 +114,7 @@ export function FilterBar({ activeCategory, onSelectCategory, totalCount, filter
               <option value="date-asc">Oldest</option>
               <option value="likes-desc">Most liked</option>
               <option value="likes-asc">Least liked</option>
+              <option value="downloads-desc">Most downloads</option>
             </select>
           </label>
           <span aria-live="polite" aria-atomic="true" className="font-mono tabular-nums">Showing {filteredCount} of {totalCount} templates</span>

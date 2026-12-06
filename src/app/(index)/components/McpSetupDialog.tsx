@@ -50,7 +50,6 @@ interface PromptOptionConfig {
   kind: Exclude<PromptCopyKind, "mcp">;
   label: string;
   copiedLabel: string;
-  badge: string;
   errorMessage: string;
   describe: (title: string) => string;
   loadPrompt: (slug: string) => Promise<string>;
@@ -61,7 +60,6 @@ const PROMPT_OPTIONS: readonly PromptOptionConfig[] = [
     kind: "prompt",
     label: "Copy code prompt",
     copiedLabel: "Copied code prompt",
-    badge: "Next.js",
     errorMessage: "Couldn't copy code prompt. Please try again.",
     describe: (title) =>
       `Full implementation brief for rebuilding ${title} in Next.js 16, React 19, and Tailwind CSS.`,
@@ -71,7 +69,6 @@ const PROMPT_OPTIONS: readonly PromptOptionConfig[] = [
     kind: "webflow",
     label: "Copy Webflow prompt",
     copiedLabel: "Copied Webflow prompt",
-    badge: "Webflow MCP",
     errorMessage: "Couldn't copy Webflow prompt. Please try again.",
     describe: (title) =>
       `Step-by-step Webflow MCP playbook mapping ${title}'s variables, fonts, assets, and sections.`,
@@ -81,7 +78,6 @@ const PROMPT_OPTIONS: readonly PromptOptionConfig[] = [
     kind: "wordpress",
     label: "Copy WordPress prompt",
     copiedLabel: "Copied WordPress prompt",
-    badge: "Block Theme · MCP",
     errorMessage: "Couldn't copy WordPress prompt. Please try again.",
     describe: (title) =>
       `WordPress 6.6+ Block Theme (theme.json v3) & WordPress MCP Adapter playbook for ${title}.`,
@@ -91,7 +87,6 @@ const PROMPT_OPTIONS: readonly PromptOptionConfig[] = [
     kind: "elementor",
     label: "Copy Elementor prompt",
     copiedLabel: "Copied Elementor prompt",
-    badge: "Elementor JSON",
     errorMessage: "Couldn't copy Elementor prompt. Please try again.",
     describe: (title) =>
       `Elementor Free/Pro Flexbox Container v0.4 import playbook and design tokens for ${title}.`,
@@ -224,17 +219,15 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
                       className="prompt-modal-option-head"
                       style={{
                         display: "flex",
-                        justifyContent: "space-between",
                         alignItems: "center",
                         width: "100%",
                         gap: "8px",
                       }}
                     >
-                      <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px", whiteSpace: "nowrap" }}>
+                      <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px" }}>
                         {isCopied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
                         <span>{isCopied ? option.copiedLabel : option.label}</span>
                       </strong>
-                      <span className="nav-github-stars prompt-modal-badge">{option.badge}</span>
                     </div>
                     <p className="community-field-hint prompt-modal-option-desc">
                       {option.describe(template.title)}

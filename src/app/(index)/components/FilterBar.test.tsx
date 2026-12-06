@@ -113,4 +113,19 @@ describe("FilterBar", () => {
     expect(html).toContain("(3)");
     expect(html).toContain("(1)");
   });
+
+  it("renders the Most downloads sort option", () => {
+    const html = renderToStaticMarkup(
+      <FilterBar
+        activeCategory="all"
+        onSelectCategory={() => {}}
+        totalCount={3}
+        filteredCount={3}
+        onReset={() => {}}
+        sort="downloads"
+        dir="desc"
+      />
+    );
+    expect(html).toContain('<option value="downloads-desc" selected="">Most downloads</option>');
+  });
 });

@@ -8,7 +8,7 @@ export const MODEL_FILTERS = [
   { id: "other", label: "Other" },
 ] as const;
 export type ModelFilter = (typeof MODEL_FILTERS)[number]["id"];
-export type SortKey = "date" | "likes";
+export type SortKey = "date" | "likes" | "downloads";
 export type SortDirection = "desc" | "asc";
 export interface GalleryFilters { category: CategoryId; model: ModelFilter; query: string; sort: SortKey; dir: SortDirection }
 
@@ -21,11 +21,13 @@ export function modelFamily(model: string): Exclude<ModelFilter, "all"> {
 
 export function readFilters(search: string): GalleryFilters {
   const params = new URLSearchParams(search);
+  const rawSort = params.get("sort");
+  const sort: SortKey = rawSort === "likes" || rawSort === "downloads" ? rawSort : "date";
   return {
     category: CATEGORIES.find((item) => item.id === params.get("category"))?.id ?? "all",
     model: MODEL_FILTERS.find((item) => item.id === params.get("model"))?.id ?? "all",
     query: (params.get("q") ?? "").slice(0, 160),
-    sort: params.get("sort") === "likes" ? "likes" : "date",
+    sort,
     dir: params.get("dir") === "asc" ? "asc" : "desc",
   };
 }
@@ -46,12 +48,17 @@ export function filterTemplates<T extends GalleryTemplate>(templates: readonly T
 }
 
 export function sortTemplates<T extends GalleryTemplate>(templates: readonly T[], sort: SortKey, dir: SortDirection,
-  counts?: Record<string, { up: number; down: number }>): T[] {
+  counts?: Record<string, { up: number; down: number }>,
+  downloadCounts?: Record<string, number>): T[] {
   const newest = (a: T, b: T) =>
     b.createdAt.localeCompare(a.createdAt) || b.registrationOrder - a.registrationOrder;
   return templates.slice().sort((a, b) => {
     if (sort === "likes" && counts) {
       const delta = (counts[a.slug]?.up ?? 0) - (counts[b.slug]?.up ?? 0);
+      return (dir === "asc" ? delta : -delta) || newest(a, b);
+    }
+    if (sort === "downloads" && downloadCounts) {
+      const delta = (downloadCounts[a.slug] ?? 0) - (downloadCounts[b.slug] ?? 0);
       return (dir === "asc" ? delta : -delta) || newest(a, b);
     }
     return newest(a, b) * (sort === "date" && dir === "asc" ? -1 : 1);

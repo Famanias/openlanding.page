@@ -39,6 +39,11 @@ afterEach(() => {
 });
 
 describe("download tracking", () => {
+  it("supports seeded initial counts in MemoryDownloadStore and increments from them", async () => {
+    const store = new MemoryDownloadStore({ cullet: 2 });
+    expect(await store.counts(["cullet", "koji"])).toEqual({ cullet: 2, koji: 0 });
+    expect(await store.increment("cullet")).toBe(3);
+  });
   it("increments and reads download counts in a single Redis hash", async () => {
     const redis = new Redis({ url: "https://example.test", token: "test", enableAutoPipelining: false });
     const store = new UpstashDownloadStore(redis);
@@ -141,5 +146,23 @@ describe("download tracking", () => {
       },
     });
     expect((await handleDownloadTrack(badReq, "koji", valid, store, state.secret)).status).toBe(503);
+  });
+
+  it("does not increment counts or analytics for local/dev download requests", async () => {
+    vi.stubEnv("VERCEL", "");
+    const store = new MemoryDownloadStore({ cinder: 0 });
+    const analyticsStore = new MemoryAnalyticsStore();
+    state.store = store;
+    state.analyticsStore = analyticsStore;
+
+    const req = new NextRequest("http://localhost:3000/api/downloads/cinder", {
+      method: "POST",
+      headers: { origin: "http://localhost:3000" },
+    });
+    const res = await trackDownloadRoute(req, { params: Promise.resolve({ slug: "cinder" }) });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ slug: "cinder", count: 0, tracked: false });
+    expect((await store.counts(["cinder"])).cinder).toBe(0);
+    expect(analyticsStore.getSlugCount("cinder:html_download")).toBe(0);
   });
 });

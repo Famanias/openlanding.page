@@ -47,8 +47,12 @@ export class UpstashDownloadStore implements DownloadStore {
 }
 
 export class MemoryDownloadStore implements DownloadStore {
-  private totals = new Map<string, number>();
+  private totals: Map<string, number>;
   private limiter = createMemoryRateLimiter({ minuteLimit: 30, dailyLimit: 3 });
+
+  constructor(seed?: Record<string, number>) {
+    this.totals = new Map(Object.entries(seed ?? {}));
+  }
 
   async counts(slugs: string[]) {
     return Object.fromEntries(slugs.map((slug) => [slug, this.totals.get(slug) ?? 0]));
@@ -65,13 +69,31 @@ export class MemoryDownloadStore implements DownloadStore {
   }
 }
 
+// shortcut: static dev seed when Redis env vars are absent; remove or set UPSTASH_REDIS_REST_* to use live counts.
+const DEV_DOWNLOAD_SEED: Record<string, number> = {
+  cullet: 2, solway: 1, corbel: 1, talus: 1, asagiri: 1, thelastlight: 1, serraform: 1,
+  rooted: 1, echolog: 1, velora: 1, vyra: 1, strata: 1, nicopark: 1, mercer: 1,
+  xibalba: 1, perigee: 1, serein: 1, truecut: 1, satsuma: 1,
+};
+
 let runtime: { store: DownloadStore; secret: string } | undefined;
 
 export function getDownloadRuntime() {
   if (runtime) return runtime;
   const { redis, secret } = getSharedRedisRuntime("Download tracking");
-  runtime = { store: redis ? new UpstashDownloadStore(redis) : new MemoryDownloadStore(), secret };
+  const seed = process.env.NODE_ENV === "development" ? DEV_DOWNLOAD_SEED : undefined;
+  runtime = { store: redis ? new UpstashDownloadStore(redis) : new MemoryDownloadStore(seed), secret };
   return runtime;
+}
+
+export function isLocalDownloadRequest(request: NextRequest): boolean {
+  if (process.env.NODE_ENV === "development") return true;
+  if (process.env.VERCEL) return false;
+  try {
+    return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(new URL(request.url).hostname);
+  } catch {
+    return false;
+  }
 }
 
 export async function handleDownloadTrack(
@@ -83,6 +105,12 @@ export async function handleDownloadTrack(
 ) {
   if (!validSlugs.has(slug)) return voteError("Template download not found.", 404);
   if (!isSameOrigin(request)) return voteError("Download from openlanding.page.", 403);
+
+  // Skip counting on localhost/dev so local testing never alters download totals.
+  if (isLocalDownloadRequest(request)) {
+    const counts = await store.counts([slug]);
+    return NextResponse.json({ slug, count: counts[slug] ?? 0, tracked: false }, { headers: privateHeaders });
+  }
 
   const ip = extractClientIp(request);
   if (!ip) return voteError("Download tracking is temporarily unavailable.", 503);

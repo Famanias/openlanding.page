@@ -1,8 +1,15 @@
 import { getSessionAiSource } from "../../../lib/analytics/ai-attribution";
 import type { TemplateSlug } from "../data/templates";
 
+export function isLocalDownloadClient(): boolean {
+  if (process.env.NODE_ENV === "development") return true;
+  if (typeof window === "undefined") return false;
+  return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location?.hostname ?? "");
+}
+
 // shortcut: client-side beacon only counts clicks from gallery/detail pages; direct URL fetches to /downloads/<slug>.html aren't counted unless routed through a redirect endpoint.
 export function trackDownload(slug: TemplateSlug): void {
+  if (isLocalDownloadClient()) return;
   const aiSource = getSessionAiSource();
   const url = aiSource
     ? `/api/downloads/${slug}?ai_source=${encodeURIComponent(aiSource)}`

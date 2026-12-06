@@ -91,8 +91,11 @@ export class UpstashVoteStore implements VoteStore {
 /** Development/test fake. All writes are synchronous before the Promise resolves. */
 export class MemoryVoteStore implements VoteStore {
   private votes = new Map<string, Map<string, VoteDirection | null>>();
-  private totals = new Map<string, VoteCounts>();
+  private totals: Map<string, VoteCounts>;
   private limiter = createMemoryRateLimiter({ minuteLimit: 20, dailyLimit: 5 });
+  constructor(seed?: Record<string, VoteCounts>) {
+    this.totals = new Map(Object.entries(seed ?? {}).map(([slug, counts]) => [slug, { ...counts }]));
+  }
   async counts(slugs: string[]): Promise<CountsBySlug> {
     return Object.fromEntries(slugs.map((slug) => [slug, { ...(this.totals.get(slug) ?? { up: 0, down: 0 }) }]));
   }
