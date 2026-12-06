@@ -40,7 +40,7 @@ export function resolveRequestAttribution(
   return { project_type, ai_source: undefined };
 }
 
-export function ContributeForm() {
+export function ContributeForm({ defaultProjectType = "free" }: { defaultProjectType?: "free" | "private" } = {}) {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     try {
       const formData = new FormData(event.currentTarget);
@@ -67,7 +67,7 @@ export function ContributeForm() {
         <legend>Choose your project</legend>
         <div className="request-options-grid">
           <label className="request-option">
-            <input type="radio" name="project_type" value="Free gallery template" defaultChecked />
+            <input type="radio" name="project_type" value="Free gallery template" defaultChecked={defaultProjectType === "free"} />
             <span>
               <strong>Free gallery template</strong>
               <small>
@@ -77,7 +77,7 @@ export function ContributeForm() {
             </span>
           </label>
           <label className="request-option">
-            <input type="radio" name="project_type" value="Paid private commission" />
+            <input type="radio" name="project_type" value="Paid private commission" defaultChecked={defaultProjectType === "private"} />
             <span>
               <strong>Paid private commission</strong>
               <small>You own the code, and your design stays out of the gallery.</small>

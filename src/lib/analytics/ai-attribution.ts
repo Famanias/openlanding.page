@@ -233,5 +233,8 @@ export async function copyTextAndTrack(
 
   const text = await loadText();
   await writeText(text);
+  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+    window.dispatchEvent(new Event("olp:hire-trigger"));
+  }
   (deps?.track ?? trackAiEvent)(event, props);
 }

@@ -8,12 +8,12 @@ import "./footer/footer-scene.css";
 // Static year keeps Footer compatible with Next 16 cacheComponents prerendering outside "use cache".
 const COPYRIGHT_YEAR = 2026;
 
-export function Footer() {
+export function Footer({ defaultProjectType = "free" }: { defaultProjectType?: "free" | "private" } = {}) {
   return (
     <footer id="contact" className="site-footer" aria-labelledby="contact-title">
       <FooterScene />
       <div className="contact-shell">
-        <Contribute />
+        <Contribute defaultProjectType={defaultProjectType} />
       </div>
       <div className="page-container footer-inner">
         <p>
@@ -44,6 +44,10 @@ export function Footer() {
           ·{" "}
           <Link href="/pricing" className="community-credit-link">
             Pricing
+          </Link>{" "}
+          ·{" "}
+          <Link href="/hire-me" className="community-credit-link">
+            Hire me
           </Link>{" "}
           ·{" "}
           <Link href="/vs/cruip" className="community-credit-link">
