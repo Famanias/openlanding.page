@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 /* ─────────────── KEYTU design tokens: black, dark blue and white only ─────────────── */
 @theme {

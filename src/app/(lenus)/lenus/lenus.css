@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @theme {
   --color-ln-midnight:#08090D;
   --color-ln-cosmos:#10131C;

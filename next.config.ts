@@ -1,5 +1,6 @@
-import type { NextConfig } from "next";
+import { existsSync } from "node:fs";
 import path from "node:path";
+import type { NextConfig } from "next";
 import { RAW_TEMPLATES } from "./src/app/(index)/data/templates";
 import { createTemplateRouting } from "./src/lib/template-routing";
 import { templateCanonicalHeaders } from "./src/lib/seo";
@@ -8,12 +9,20 @@ const templateRouting = createTemplateRouting(RAW_TEMPLATES.map(template => temp
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  enablePrerenderSourceMaps: false,
+  productionBrowserSourceMaps: false,
   // Cap static-generation workers: the default (one per core) ran out of memory on shared dev machines.
-  experimental: { cpus: 1, agentUpgrade: "security" },
+  // Skip persistent Turbopack build cache on Vercel (~2m cold build avoids legacy cache compaction hangs on shutdown).
+  experimental: {
+    cpus: 1,
+    serverSourceMaps: false,
+    turbopackFileSystemCacheForBuild: !process.env.VERCEL,
+    agentUpgrade: "security",
+  },
   partialPrefetching: true,
   turbopack: {
-    // Allow resolving dependencies when run from a worktree.
-    root: path.resolve(__dirname, ".."),
+    // Allow resolving dependencies when run from a worktree without scanning parent checkouts.
+    root: existsSync(path.join(__dirname, "node_modules")) ? __dirname : path.resolve(__dirname, ".."),
     rules: {
       "*.css": {
         // Utilities come from application components, not generated copy bundles or QA artifacts.

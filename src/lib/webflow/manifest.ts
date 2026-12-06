@@ -357,7 +357,7 @@ export function extractCustomCodeBlocks(params: {
   const cleanedCss = (params.cssSources ?? [])
     .map((css) =>
       stripDataUrls(css)
-        .replace(/^@import\s+["'][^"']+["'];?\s*$/gm, "")
+        .replace(/^@import\s+["'][^"']+["'][^;\r\n]*;?\s*$/gm, "")
         .trim()
     )
     .filter(Boolean)

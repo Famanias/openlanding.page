@@ -12,7 +12,7 @@ src/app/(<slug>)/
   layout.tsx                   root layout: <html lang>, next/font variables, metadata, imports ./<slug>/<slug>.css
   <slug>/
     page.tsx                   composes the sections; server component; "use client" only in leaves that need it
-    <slug>.css                 @import "tailwindcss"; @theme tokens (palette, fonts, easings), then prefixed classes
+    <slug>.css                 @import "tailwindcss" source(".."); @theme tokens (palette, fonts, easings), then prefixed classes
     DESIGN.md  PROMPT.md
     icon.svg                   favicon (file convention), palette colours only
     opengraph-image.tsx        next/og, 1200×630
@@ -56,7 +56,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 **`<slug>.css` tokens:**
 
 ```css
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @theme {
   --color-ink: #……;  /* role: text, dark slabs */
   --color-paper: #……;  /* role: background */

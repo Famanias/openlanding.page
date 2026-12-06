@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { MemoryAnalyticsStore } from "../../../../lib/analytics/store";
-import { handleAnalyticsEvent } from "./route";
+import { handleAnalyticsEvent } from "./handler";
 
 const SECRET = "test-analytics-secret-thirty-two-bytes";
 

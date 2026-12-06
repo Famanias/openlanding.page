@@ -222,6 +222,6 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **TOLVAR EARTHWORKS Scoped Styles (Part 1/2)** (`tolvar-styles-1`, placement: `head`, 44947 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **TOLVAR EARTHWORKS Scoped Styles (Part 1/2)** (`tolvar-styles-1`, placement: `head`, 44910 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **TOLVAR EARTHWORKS Scoped Styles (Part 2/2)** (`tolvar-styles-2`, placement: `head`, 1816 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **TOLVAR EARTHWORKS Interactive Runtime Bridge** (`tolvar-runtime-1`, placement: `footer`, 354 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard.
