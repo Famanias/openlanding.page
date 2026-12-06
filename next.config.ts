@@ -12,7 +12,13 @@ const nextConfig: NextConfig = {
   enablePrerenderSourceMaps: false,
   productionBrowserSourceMaps: false,
   // Cap static-generation workers: the default (one per core) ran out of memory on shared dev machines.
-  experimental: { cpus: 1, serverSourceMaps: false, agentUpgrade: "security" },
+  // Skip persistent Turbopack build cache on Vercel (~2m cold build avoids legacy cache compaction hangs on shutdown).
+  experimental: {
+    cpus: 1,
+    serverSourceMaps: false,
+    turbopackFileSystemCacheForBuild: !process.env.VERCEL,
+    agentUpgrade: "security",
+  },
   partialPrefetching: true,
   turbopack: {
     // Allow resolving dependencies when run from a worktree without scanning parent checkouts.
