@@ -99,9 +99,9 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Build a one-page landing site in Next.js App Router + React + TypeScript + Tailwind CSS v4 for TRACE, a spatial-intelligence studio that helps teams read what a city is becoming.",
-      "deliveryMode": "hybrid-embed",
+      "title": "Hero (`section.trace-hero`, `<main id=\"top\">`)",
+      "summary": "— `min-height: 138svh` grid (`minmax(0, 1.1fr) minmax(230px, .9fr)`): `\"Spatial intelligence / Issue 01\"` kicker (`data-trace-depth=\"-0.02\"`), `.trace-hero-copy` (`data-trace-depth=\"-0.06\"`) with `\"/ 00 — orientation\"`, `<h1>` `\"Read what the city is becoming.\"` (`becoming.` in `#C9F458`), lead copy, `\"Enter the field ↓\"` solid `#C9F458` CTA to `#signal`, right `.trace-hero-note` (`\"Scroll to change the lens\"`, `data-trace-depth=\"-0.12\"`), bottom-left coordinates `\"35°41′22″N / 139°41′30″E\"` (`data-trace-depth=\"-0.15\"`), and vertical right stamp `\"SIGNAL / SHAPE / SYSTEM\"` (`data-trace-depth=\"-0.03\"`).",
+      "deliveryMode": "native-whtml",
       "cssSelectors": [
         ".trace-body",
         ".trace-experience",
@@ -109,14 +109,97 @@
         ".trace-scene-shell",
         ".trace-scene",
         ".trace-scene-hud",
-        ".13em",
         ".trace-topbar",
         ".trace-wordmark",
-        ".16em",
         ".trace-wordmark-dot",
-        ".trace-mark"
-      ],
-      "customCodeReason": "Uses custom motion or 3D runtime dependencies alongside native Webflow layout elements."
+        ".trace-mark",
+        ".trace-nav",
+        ".trace-nav-cta"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Signal (`section#signal.trace-section-dark`)",
+      "summary": "— `01 — Signal` dark band (`rgba(8,17,21,.9)`): left `\"The invisible becomes legible.\"` (`legible.` in `#C9F458`) paired with right `.trace-section-body` showing `4.8m` `.trace-large-number`, body copy on movement/heat/dwell/drift, and a 3-column `.trace-readout` (`OBSERVED 12,406`, `RESOLVED 08.3%`, `LATENCY 00:42`), anchored by an oversized slash `.trace-band` (`data-trace-depth=\"-0.08\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".trace-body",
+        ".trace-experience",
+        ".trace-wrap",
+        ".trace-scene-shell",
+        ".trace-scene",
+        ".trace-scene-hud",
+        ".trace-topbar",
+        ".trace-wordmark",
+        ".trace-wordmark-dot",
+        ".trace-mark",
+        ".trace-nav",
+        ".trace-nav-cta"
+      ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Shape (`section#shape.trace-section-paper`)",
+      "summary": "— `02 — Shape` high-contrast `#E7ECE7` paper chapter pairing sticky left `.trace-shape-heading` (`\"A map is a choice about attention.\"`, `attention.` in `#849694`) with a ruled `.trace-method-list` of three rows (`01 Find the pulse`, `02 Model the friction`, `03 Make the next move`) and rotated background `.trace-contour` labels (`CONTOUR / 240`, `180`, `120` at `data-trace-depth=\"-0.18\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".trace-body",
+        ".trace-experience",
+        ".trace-wrap",
+        ".trace-scene-shell",
+        ".trace-scene",
+        ".trace-scene-hud",
+        ".trace-topbar",
+        ".trace-wordmark",
+        ".trace-wordmark-dot",
+        ".trace-mark",
+        ".trace-nav",
+        ".trace-nav-cta"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "System (`section#system.trace-section-system`)",
+      "summary": "— `03 — System` dark band (`min-height: 122svh`) pairing `\"The future is a field.\"` + `\"See the field guide ↗\"` outline button (`#contact`) with `.trace-system-stats` (`01 Observe / Signals, joined`, `02 Simulate / Moves, before they land`, `03 Align / People, in sequence`) and vertical `\"TRACE / FIELD 01\"` `.trace-system-stamp` (`data-trace-depth=\"-0.22\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".trace-body",
+        ".trace-experience",
+        ".trace-wrap",
+        ".trace-scene-shell",
+        ".trace-scene",
+        ".trace-scene-hud",
+        ".trace-topbar",
+        ".trace-wordmark",
+        ".trace-wordmark-dot",
+        ".trace-mark",
+        ".trace-nav",
+        ".trace-nav-cta"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Contact & Footer (`section#contact.trace-section-cta`)",
+      "summary": "— `04 — Contact` full-signal `#C9F458` closing chapter (`min-height: 86svh`, `#081115` ink): `\"Make the next move visible.\"` (underlined `visible.`), `\"Bring us the messy version. We’ll bring a clearer field of view.\"`, solid ink `\"hello@trace.field ↗\"` mailto button, and `.trace-footer` (`© 2026 TRACE FIELDWORKS`, `Tokyo / Rotterdam / Everywhere`, `\"Back to top ↑\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".trace-body",
+        ".trace-experience",
+        ".trace-wrap",
+        ".trace-scene-shell",
+        ".trace-scene",
+        ".trace-scene-hud",
+        ".trace-topbar",
+        ".trace-wordmark",
+        ".trace-wordmark-dot",
+        ".trace-mark",
+        ".trace-nav",
+        ".trace-nav-cta"
+      ]
     }
   ],
   "customCodeBlocks": [

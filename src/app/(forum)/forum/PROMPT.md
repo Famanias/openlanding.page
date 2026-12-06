@@ -1,3 +1,51 @@
-# Rebuild Prompt: FORUM
+# Prompt: rebuild "FORUM" (a celestial dithered revenue-intelligence system with 2.5D Three.js monolith & signal board)
 
-One intelligent system for your contacts, conversations, pipeline, and next move. An OpenLanding interactive product concept.
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** revenue-intelligence product showcase at `/forum` inside `src/app/(forum)/`, using **Three.js (`three`)**, **GSAP (`gsap` + `@gsap/react` + `ScrollTrigger`)**, **Motion (`motion/react`)**, and **Lucide icons (`lucide-react`)**. Install `npm i next react react-dom three gsap @gsap/react motion lucide-react`. Keep all routes, components, and state self-contained inside `src/app/(forum)/` with WebP/image plates in `public/templates/forum/` and zero external CRM/API connections.
+
+**Central visual concept:** A celestial, precision-ruled observatory aesthetic for **FORUM** pairing deep obsidian `#0E100C` and dark slate `#171814` chambers with warm archival khaki `#B9B28A`, darkened olive `#8C876B`, pale bone `#D7D1B8`, and high-contrast ivory `#F6F3EA` (`#000000`/`#FFFFFF` pure shader limits). Features a sticky ruled top bar (`ForumHeader`), a real-time **2.5D Three.js Monolith & Solar Eclipse** rendered through a 5-tone `8x8` Bayer ordered-dither shader layered over `02-hero-monolith-clean.webp` (`HeroMonolith` inside `ForumHero`), a scroll-scrubbed 72-node noise-to-constellation SVG (`SignalManifesto`), a 3-plate `FeatureGallery` with detail modals, a `235vh` scroll-scrubbed `IntelligenceEngine`, an interactive client-side CRM/inbox `SignalBoardDemo` simulator with `ResizeObserver` SVG connectors, a panoramic `WideFieldInterlude`, and a rotating-aperture `ForumFinale` + 4-column ruled `ForumFooter`.
+
+## Brand & Tokens
+
+- **Positioning & Metadata (`layout.tsx` & `DESIGN.md`):** Title `"FORUM — Revenue Intelligence System"`, description `"One intelligent system for your contacts, conversations, pipeline, and next move. An OpenLanding interactive product concept."`, viewport `themeColor: "#171814"`, `html` `dark scroll-smooth`, `body` `bg-[#0E100C] text-[#F6F3EA] antialiased selection:bg-[#B9B28A] selection:text-[#0E100C]`.
+- **Palette (`forum.css` & `DESIGN.md`):**
+  - `--forum-black: #0E100C` (primary dark obsidian canvas, header/footer backdrop, lowest Bayer dither tone)
+  - `--forum-ink: #171814` (charcoal panel surface, manifesto ink on ivory, control bar surface)
+  - `--forum-khaki: #B9B28A` (celestial khaki accent, active underlines, secondary headlines, `.reg-cross` crosshair marks, hairline borders `rgba(185, 178, 138, 0.38)`)
+  - `--forum-khaki-dark: #8C876B` (index labels, muted technical metadata, mid-low Bayer dither tone)
+  - `--forum-ivory: #F6F3EA` (primary light ink on dark surfaces, Chapter 02 editorial background)
+  - `--forum-pale: #D7D1B8` (inactive nav links & subtle technical labels)
+- **Typography (`layout.tsx` & `forum.css`):** Load `Doto` (variable `--font-forum-doto`, `axes: ["ROND"]`), `IBM_Plex_Mono` (`400`, `500`, `--font-forum-mono`), and `Plus_Jakarta_Sans` (`400`, `500`, `600`, `--font-forum-sans`) via `next/font/google` (`display: "swap"`). Define `.font-doto-hero` (`font-weight: 850`, `ROND 10`), `.font-doto-display` (`800`, `ROND 5`), `.font-doto-ui` (`700`, `ROND 0`), `.font-doto-body` (`500`, `ROND 15`), `.font-mono-tech` (`tabular-nums`), `.font-prose-support`, `.reg-cross` (`11x11` crosshair CSS marks), `.dither-grid-dark`, and `.dither-grid-ivory`.
+
+## Layout & Architecture
+
+- **Root Shell (`ForumPage.tsx` inside `ForumApp.tsx`):** Tracks `activeSection` across `['top', 'about', 'platform', 'intelligence', 'demo', 'vision', 'final']` via `useSectionSpy`, shares `demoCategory` (`SignalFilterCategory`) from `FeatureGallery` into `SignalBoardDemo`, and increments `resetTriggerCount` from `ForumFooter`.
+- **Resilient Media & Accessible Dialogs (`ResilientImage.tsx`, `AccessibleDialog.tsx`, `MagneticButton.tsx`, `PointerTiltPlate.tsx`):** `FORUM_ASSETS` (`lib/forum/assets.ts`) maps production plates under `/templates/forum/forum/` (`02-hero-monolith-clean.webp`, `03-card-signal-observatory.webp`, `04-card-network-field.webp`, `05-card-command-interface.webp`, `06-card-orbital-archive.webp`, `07-card-alignment-engine.webp`, `08-divider-wide.webp`) with root `/templates/forum/` fallbacks.
+
+## Sections
+
+1. **Ruled Sticky Header & Mobile Drawer (`ForumHeader.tsx`, `ForumLogo.tsx`)** — `sticky top-0 z-40` `72px/80px` bar divided by vertical `#B9B28A/38` rules with stepped-pixel `ForumLogo`, 4 `Doto` uppercase links (`PLATFORM`, `INTELLIGENCE`, `WORKFLOWS`, `ABOUT`) with `scaleX` active underline, `"EXPLORE PLATFORM"` and `"VIEW DEMO"` `MagneticButton` CTAs, and `Escape`-dismissible mobile menu (`#forum-mobile-nav`).
+2. **Hero & Real-Time 2.5D Three.js Monolith (`ForumHero.tsx`, `HeroMonolith.tsx`)** — Section `#top` pairing `02-hero-monolith-clean.webp` (LCP image & fallback) with `HeroMonolith` (idle-loaded on fine-pointer desktops `>= 768px`), split-line `"TURN EVERY / SIGNAL INTO / MOMENTUM."` `font-doto-hero` headline, `"One intelligent system for your contacts, conversations, pipeline, and next move."`, `"EXPLORE FORUM"` / `"SEE THE SYSTEM"` buttons, `.reg-cross` registration marks, and `001 / SIGNAL SYSTEM` bottom bar.
+3. **Noise-to-Signal Editorial Manifesto (`SignalManifesto.tsx`)** — Section `#about` on `#F6F3EA` (`#171814` ink) animating `generateManifestoDots(72)` inside a `720x320` SVG from prime-harmonic dispersed noise (`noiseX`/`noiseY`) into a `12x6` constellation grid (`gridX`/`gridY`) via `GSAP` `ScrollTrigger` scrub or a manual toggle button.
+4. **Three Signal Functions Gallery (`FeatureGallery.tsx`, `FeaturePlate.tsx`)** — Section `#platform` displaying 3 `4:5` interactive `PointerTiltPlate` cards (`01 SIGNAL CAPTURE` / `CONTACT`, `02 PATTERN MAPPING` / `PIPELINE`, `03 DECISION SUPPORT` / `FOLLOW-UP`) with `GSAP` entrance reveals, `AccessibleDialog` detail modal, and direct category jump into `#demo`.
+5. **The Intelligence Engine Scroll Narrative (`IntelligenceEngine.tsx`)** — Section `#intelligence` using a `235vh` desktop sticky scroll (`ScrollTrigger` `scrub: 0.25` + manual phase tabs) stepping through `01 / COLLECT` (`COLLECT THE RIGHT SIGNALS`), `02 / CONNECT` (`GIVE EVERY SIGNAL CONTEXT`), and `03 / ALIGN` (`MOVE WITH ONE CLEAR DIRECTION`).
+6. **Interactive Live Signal Board Simulator (`SignalBoardDemo.tsx`)** — Section `#demo` (`#workflows` alias) displaying `"INTERACTIVE CONCEPT DEMO · SAMPLE DATA · NO LIVE CRM CONNECTION"`, `"FROM DETECTION TO DIRECTION."`, `"WHAT AM I SEEING?"` dialog trigger, `LayoutGroup` category chips (`ALL`, `CONTACT`, `PIPELINE`, `FOLLOW-UP`, `FORECAST`), `RECENT` vs `PRIORITY` sort toggle, 4 selectable `INITIAL_SIGNALS` rows (`SIG // 01-C` through `SIG // 04-R`), `ResizeObserver`-measured SVG connector curve linking the selected row to the right-hand signal brief ledger, `"REVIEWED"`/`"ACTIVE"` status toggle, `"Copy Brief"` with `execCommand` fallback, and `"Reset"` control.
+7. **Wide Field Interlude, Final Orbit & Ruled Footer (`WideFieldInterlude.tsx`, `ForumFinale.tsx`, `ForumFooter.tsx`)** — Section `#vision` (`005 / THE WIDE FIELD`, `"THE BIGGER PICTURE / WAS ALWAYS THERE."`) over panoramic `08-divider-wide.webp`; `#final` (`006 / FINAL ORBIT`, `"READY TO TURN / EVERY SIGNAL / INTO MOMENTUM?"`) beside a scroll-scrubbed rotating SVG aperture ring; and the 4-column `ForumFooter` (`004 / END OF PAGE`, `EXPLORE`, `DISCOVER`, and demo reset trigger).
+
+## Interactive Mechanics & Logic
+
+- **2.5D Monolith & Ordered Dither (`lib/forum/monolithMath.ts`, `monolithScene.ts`):** Builds stars (`z -18` to `-24`), an opaque black disc + additive corona shader eclipse (`z -8`) re-parked each frame onto the camera ray via `coronaAnchor(camera, target, planeZ)`, and a `1 : 1.15 : 4.6` (`MONOLITH`) `BoxGeometry` slab with procedural circuit-engraving bump/emissive maps (`frameOffsetX` framing). Renders to a half-float target and quantizes brightness with an `8x8` Bayer ordered-dither shader (`ditherLevel`) across 5 palette stops (`#0E100C`, ink/khaki mix, `#8C876B`, `#B9B28A`, `#F6F3EA`) on a `2px` cell grid.
+- **CRM Signal Board Engine (`lib/forum/demoData.ts`):** `filterAndSortSignals` filters by category and sorts by `recencyRank` or `priorityRank`; `resolveSelectedSignalId` preserves selection or selects the first visible record; `toggleSignalReviewStatus` toggles `'ACTIVE' | 'REVIEWED'` immutably; `formatSignalBriefForClipboard` builds the clipboard summary with concept disclaimer; `generateManifestoDots(72)` deterministically computes scattered and grid coordinates.
+
+## Motion & Fallbacks
+
+- **Motion & GSAP (`forum.css`, `lib/forum/motion.ts`):** `ForumHero`, `SignalManifesto`, `FeatureGallery`, `IntelligenceEngine`, `WideFieldInterlude`, and `ForumFinale` register `ScrollTrigger` inside `gsap.matchMedia()` for cleanup on unmount.
+- **Reduced Motion & Touch Fallbacks:** `useReducedMotion` + `@media (prefers-reduced-motion: reduce)` disable CSS/GSAP/Motion animations, force `SignalManifesto` into its ordered grid state, and skip `HeroMonolith` WebGL initialization (leaving `02-hero-monolith-clean.webp` crisp for LCP, touch devices, `< 768px` viewports, and WebGL-less environments).
+
+## Assets, Structure & Verification
+
+- **Files (`src/app/(forum)/`):** `layout.tsx`, `forum/{page.tsx,ForumApp.tsx,forum.css,DESIGN.md,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx}`, `forum/components/forum/{AccessibleDialog,FeatureGallery,FeaturePlate,ForumFinale,ForumFooter,ForumHeader,ForumHero,ForumLogo,ForumPage,HeroMonolith,IntelligenceEngine,MagneticButton,PointerTiltPlate,ResilientImage,SignalBoardDemo,SignalManifesto,WideFieldInterlude}.tsx`, `forum/hooks/{useReducedMotion,useSectionSpy}.ts`, `forum/lib/forum/{assets,demoData,demoData.test,monolithMath,monolithMath.test,monolithScene,motion}.ts`.
+- **Unit & E2E Tests:** `demoData.test.ts` verifies `filterAndSortSignals`, `resolveSelectedSignalId`, `toggleSignalReviewStatus`, `formatSignalBriefForClipboard`, and `generateManifestoDots`; `monolithMath.test.ts` verifies `frameOffsetX`, `coronaAnchor`, `ditherLevel`, and `MONOLITH` proportions; `tests/e2e/forum.spec.ts` checks `/templates/forum`, `390x844` mobile `scrollWidth <= 390`, and `reducedMotion: "reduce"`.

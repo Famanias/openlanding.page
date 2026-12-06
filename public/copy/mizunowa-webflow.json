@@ -158,23 +158,109 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Explore an imagined Japanese garden through a living koi pond, a sakura grove, and a quiet shrine courtyard.",
+      "title": "Sticky Header & Accessible Drawer (`Header.tsx`, `BrandMark.tsx`, `pond/audio.ts`)",
+      "summary": "— Fixed/sticky bar (`is-scrolled` after `24px` scroll) with custom incomplete-concentric-ring `<BrandMark />`, `\"MIZUNOWA\"` + `\"水の輪\"` lockup, 3 `NAV_LINKS` (`PHILOSOPHY` -> `#koi`, `VIRTUAL TOUR` -> `#walk`, `ABOUT` -> `#seasons`), Web Audio `\"SOUND OFF\"` / `\"SOUND ON\"` toggle (`PondGardenAudio`), `\"ENTER\"` pill, no-JS fallback links (`.mnw-nojs-nav`), and focus-trapped mobile dialog drawer (`#mnw-mobile-menu`, `Escape` + `Tab` wrap, body scroll lock).",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".mnw-body",
-        ".mnw-sr-only",
-        ".mnw-skip-link",
-        ".mnw-surface-dark",
-        ".mnw-surface-light",
-        ".mnw-container",
-        ".mnw-eyebrow",
-        ".14em",
-        ".mnw-mono",
-        ".06em",
-        ".mnw-h1",
-        ".25vw"
+        ".mnw-header",
+        ".mnw-header-inner",
+        ".mnw-header-right",
+        ".mnw-header-actions",
+        ".mnw-header-enter-pill",
+        ".mnw-mobile-header-actions",
+        ".mnw-mobile-drawer",
+        ".mnw-mobile-drawer-top",
+        ".mnw-mobile-drawer-links",
+        ".mnw-mobile-drawer-link",
+        ".mnw-shore-to-pond"
       ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Interactive Koi Wake Gallery (`KoiGallery.tsx`, `field/koiField.ts`)",
+      "summary": "— Chapter `01 / 錦鯉 / NISHIKIGOI` (`#koi`), entered via a scroll-scrubbed 4-ellipse `.mnw-seam` ripple (`--seam`). Hosts an interactive 2D `<canvas>` (`createKoiField`) with 12-joint articulated koi (`kohaku`, `yamabuki`, `shiro`, `sanke`), dashed/solid persistent wake trails, lily pads, click-to-feed pellets (`MAX_PELLETS = 5`), `\"Feed the koi\"` button, and 4 expandable `.mnw-koi-note` field-note buttons (single-open accordion via `aria-pressed`, showing `<KoiSilhouette />` SVG and wake `<LineSample />`).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".is-interactive",
+        ".mnw-koi",
+        ".mnw-koi-head",
+        ".mnw-koi-stage",
+        ".mnw-koi-water",
+        ".mnw-koi-canvas",
+        ".mnw-koi-hint",
+        ".mnw-koi-hint-ring",
+        ".mnw-koi-notes-wrap",
+        ".mnw-koi-notes",
+        ".mnw-koi-note",
+        ".mnw-koi-note-top"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Scroll-Driven Garden Walk (`GardenWalk.tsx`)",
+      "summary": "— Chapter `02 / THE WALK` (`#walk`, paper ground `#F4EFE2`). Pairs a sticky `1200×900` SVG route map (`WalkMapArt` with pond contour, bank stones, sakura canopy `#C7A6A2`, stepping stones, vermilion torii, timber hall, dashed preview route, and `#9E3F32` `pathLength={1}` drawn route) with 3 `GARDEN_STOPS` (`01 Pond edge` / `池 Ike`, `02 Sakura grove` / `桜 Sakura`, `03 Shrine courtyard` / `参道 Sandō`). Scroll progress drives `useSpring` camera pan/zoom (`1 + 0.36 * sin(πq)^0.7`), walker dot, progress rail, stop reel counter, and `.is-reached` / `.is-active` markers (`data-live=\"true\"` when active).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".is-scrolled",
+        ".mnw-scroll-cue",
+        ".mnw-walk",
+        ".mnw-walk-grid",
+        ".mnw-walk-map-col",
+        ".mnw-walk-map-frame",
+        ".mnw-walk-camera",
+        ".mnw-walk-map-art",
+        ".mnw-walk-route-drawn",
+        ".mnw-walk-pulse",
+        ".mnw-walk-walker",
+        ".mnw-walk-marker"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Four Seasons Theater (`Seasons.tsx`, `SeasonScene.tsx`, `field/seasonParticles.ts`)",
+      "summary": "— Chapter `03 / 四季 / THE SEASONS` (`#seasons`, moss ground `#203D33`). Scroll-progressive word-highlight statement (`\"The garden keeps its shape. The light keeps changing.\"`) above a pointer-parallax 4-layer SVG `<SeasonScene />` (`--d` depths `4, 10, 18, 34`) with season-specific palettes (`spring` `#0F2927`–`#3D5650` / `#F4E3D7` disc, `summer` `#0C2A25`–`#2C5C47` / `#F7F1DC` disc, `autumn` `#1B2B26`–`#6A5238` / `#EBB57D` disc, `winter` `#132D2D`–`#5B706A` / `#FDFBF5` disc + snow caps), circular `clipPath` wipe transitions (`circle(0% at 70% 86%)` to `112%`), procedural `createSeasonParticles` canvas (petals, fireflies, autumn leaves, snow), and an arrow-key-navigable `role=\"radiogroup\"` (`\"Choose a season\"`) plus `.mnw-nojs-only` static `<dl>` fallback.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".mnw-seasons",
+        ".mnw-seasons-head"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Questions Accordion (`Questions.tsx`)",
+      "summary": "— Section `#questions` on paper ground presenting 6 `FAQ_ITEMS` using native `<details className=\"mnw-faq-item\" name=\"mnw-faq\">` disclosures so only one opens at a time.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".mnw-questions"
+      ]
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Magnetic Ripple Finale & Submerged Footer (`PlanYourWalk.tsx`, `Footer.tsx`, `field/rippleField.ts`)",
+      "summary": "— Section `#plan` on pond ground with a background `createRippleField` canvas (`rgb: \"214, 199, 169\"`, `origin: [0.5, 0.44]`, pointer hover ripples on the 3 `PLAN_STEPS`), spring-magnetic `\"Explore the garden\"` CTA, and `\"Back to the pond\"` link, followed by `<Footer />` with a half-submerged SVG `\"MIZUNOWA\"` wordmark whose fill rises to `.mnw-footer-mark-waterline` via `Reveal variant=\"water\"`.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".mnw-stage-static-ripple",
+        ".mnw-finale",
+        ".mnw-finale-rings",
+        ".mnw-finale-inner",
+        ".mnw-finale-title",
+        ".mnw-finale-lead",
+        ".mnw-finale-steps",
+        ".mnw-finale-step",
+        ".mnw-finale-step-ring",
+        ".mnw-finale-step-label",
+        ".mnw-finale-actions",
+        ".mnw-magnetic"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
     }
   ],
   "customCodeBlocks": [

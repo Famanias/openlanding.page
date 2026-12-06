@@ -60,11 +60,61 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "A serene, layered 2.5D Japanese-inspired scenic landing-page background built with React, TypeScript, Three.js, React Three Fiber, and Drei.",
+      "title": "Sky & Celestial Backdrop (`SkyAndSunLayer.tsx`)",
+      "summary": "— Custom GLSL bokashi gradient shader driven by `uZenithColor`, `uMidSkyColor`, `uMistBandColor`, `uHorizonColor`, `uWarmGlowColor`, `uWarmStrength`, `uStarOpacity`, `uSunUv`, and `uTime`. Includes asymmetric right-third celestial bloom, high-altitude FBM cloud wisps, twinkling night stars (`step(0.992, starSeed)`), and subtle washi paper grain to prevent banding.",
       "deliveryMode": "hybrid-embed",
       "cssSelectors": [],
-      "customCodeReason": "Uses custom motion or 3D runtime dependencies alongside native Webflow layout elements."
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Layered Mountain Ranges (`MountainRangesLayer.tsx`)",
+      "summary": "— Multi-depth ridge silhouettes computed via `evaluateRidgeHeight` / `generateRidgeProfile` using Gaussian peaks plus `craterFlatness` volcanic plateau math for the Fuji-inspired sacred peak, plus `leftCalmDip` keeping the left hero text-safe field low and open, and `PINE_HEADLAND_RIDGE` (`PINE_HEADLAND_PARALLAX = 0.24`) anchoring the pagoda headland.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Sculpted Shoreline, Lake & Reflections (`ShorelineTerrainLayer.tsx`, `WaterReflectionLayer.tsx`)",
+      "summary": "— Single source-of-truth terrain (`WATER_LEVEL = -2.18`, `evaluateShorelineX(z)`, `sampleTerrainHeight`) with a 88×56 non-uniform grid concentrated along the eastern bank (`u` focus around `x in [-1, 10]`), plus a custom GLSL water shader (`uTime`, `uWindDir`, `uWindGust`, `uRipples[8]`, `uShoreRocks[6]`, `GLSL_WATER_DEPTH_FN`) rendering low-amplitude lake swell and reflections of the sun, torii, lantern, mountains, and horizon mist.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Sacred Architecture & Botanical Hero Anchors (`ArchitectureLayer.tsx`, `BotanicalLayer.tsx`)",
+      "summary": "— Procedural Myōjin torii gate at `TORII_ANCHOR` (`x: 2.52, z: -5.18, platformTopY: -1.80, rotationY: -0.15`) with curved `ExtrudeGeometry` kasagi/shimaki lintels and flagstone walkway (`generateToriiWalkwaySlabs`), dressed-stone lantern at `LANTERN_ANCHOR` (`x: 4.58, z: -2.42`) lit by a breathing point light, distant pagoda at `PAGODA_ANCHOR` (`x: 5.75, z: -8.78`), and a `CatmullRomCurve3`-tapered sakura tree at `SAKURA_TRUNK_ANCHOR` (`x: 7.45, z: -1.62`) emitting wind-swayed blossom clusters (`blossomEmittersRef`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Atmospheric Mist, Petals & Sparkles (`AtmosphereLayer.tsx`, `ScenicStage.tsx`)",
+      "summary": "— FBM mist shader planes (`uTime`, `uSpeed`, `uSeed`, `uOpacity`, `uColor`), deterministic falling/floating/grounded sakura petal simulation (`petal-sim.ts`) that spawns expanding lake ripples (`water-ripples.ts`, `MAX_WATER_RIPPLES = 8`, `MAX_CONCURRENT_ACTIVE_RIPPLES = 2`, `RIPPLE_MIN_COOLDOWN_SECONDS = 2.9`, `RIPPLE_MIN_SPACING = 1.65`) inside `RIPPLE_VISIBLE_BOUNDS`, and 14 golden `Sparkles` motes in the sunlit right air (`#F7E4C8`, hidden in wireframe mode).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Hero Text-Safe Area Overlay (`TextSafeAreaOverlay.tsx`)",
+      "summary": "— Optional `data-testid=\"text-safe-area-overlay\"` dashed guide box (`lg:w-[46%]`, `max-w-xl`) on the left-center field (`Safe margin: 6% – 52% X`) with corner registration ticks, `\"Hero Text-Safe Area · Quiet Left-Center Field\"`, sample headline `\"Calm horizons crafted for focused stories\"`, `\"Primary CTA Slot\"`, and `\"Secondary Link Slot\"`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Collapsible Debug Controls Dock (`DebugControlsDock.tsx`)",
+      "summary": "— Fixed bottom-center `<aside aria-label=\"Scene debug controls\">` with `\"Hide Controls\"` / `\"Scene Controls\"` toggle (and keyboard `'H'` shortcut) plus `role=\"toolbar\"` buttons for `Motion`, `Parallax`, `Wireframe`, `Safe Area`, `Audio`, and `Reset Camera`, using `aria-pressed` and solid translucent fills (`#16202C/90`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

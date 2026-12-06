@@ -1,3 +1,53 @@
-# Rebuild Prompt: PENUMBRA
+# Prompt: rebuild "PENUMBRA" (an independent architectural lighting design practice showcase)
 
-Architecture, after dark. An independent architectural lighting design practice shaping how spaces are seen, felt, and remembered through light.
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** architectural lighting studio landing page at `/penumbra` inside `src/app/(penumbra)/`, using **GSAP (`gsap` + `gsap/ScrollTrigger`)** and **Lucide icons (`lucide-react`)**. Install `npm i next react react-dom gsap lucide-react`. Keep the entire unit self-contained inside `src/app/(penumbra)/` with twilight/illuminated architectural imagery in `public/templates/penumbra/` and zero network submissions.
+
+**Central visual concept:** A nocturnal architectural monograph ("Architecture, after dark") on midnight graphite (`#111318`) and slate (`#1C2027`) stages, accented with warm architectural amber (`#D7A779`), specular highlight (`#E9BB86`), and blue-hour steel (`#7E91A8`). Two identically registered architectural plates—`architecture-base.webp` (blue hour) and `architecture-illuminated.webp` (warm illuminated interior)—enable a smooth radial CSS spotlight reveal in the hero, focal-cropped luminaire comparisons across three case studies, a three-phase material study, and a real-time photometric Light Lab (`Intensity`, `Temperature`, `Direction`).
+
+## Brand & Tokens
+
+- **Positioning & Metadata (`layout.tsx`):** Title `"PENUMBRA — Architectural Lighting Practice"`, description `"Architecture, after dark. An independent architectural lighting design practice shaping how spaces are seen, felt, and remembered through light."`, viewport `themeColor: "#111318"`, `<html lang="en" className="dark ... scroll-smooth">`, `body` `bg-[#111318] text-[#F2EBE2] antialiased selection:bg-[#D7A779]/30 selection:text-[#F2EBE2]`.
+- **Palette (`penumbra.css`):**
+  - `--ink: #111318` (midnight graphite stage & primary background)
+  - `--slate: #1C2027` (secondary surface for cards, Light Lab console, and inquiry drawer)
+  - `--slate-raised: #232832` (raised surface step)
+  - `--ivory: #F2EBE2` (primary warm-ivory editorial ink & primary hero CTA fill)
+  - `--amber: #D7A779` (section indices, accents, active buttons, diagram strokes)
+  - `--amber-bright: #E9BB86` (italic hero accent, Kelvin readouts, slider thumbs, focus outlines)
+  - `--steel: #7E91A8` (blue-hour twilight accent & cool 4200K tint)
+  - `--stone: #A6A29F` (secondary neutral body & metadata ink)
+- **Typography (`layout.tsx` & `penumbra.css`):** Load `Instrument_Serif` (`weight: "400"`, `style: ["normal", "italic"]`, `--font-instrument-serif`), `Cormorant_Garamond` (`--font-cormorant-garamond`), `Manrope` (`--font-manrope`), and `JetBrains_Mono` (`--font-jetbrains-mono`) via `next/font/google`. Map `--font-serif` (`.font-display`), `--font-sans` (`.font-sans-editorial`), and `--font-mono` (`.font-mono-tech` with `tabular-nums`).
+- **Spotlight Mask Tokens (`penumbra.css`):** `.hero-image-stage` locks `.shared-stage-image` to `object-cover object-[54%_center]` (`58%` on `<768px`), `.illuminated-layer` applies a radial CSS `mask-image` (`--spot-x: 52%`, `--spot-y: 56%`, `--spot-r: 260px`) with `#000` core (`0%`–`38%`) feathering to `transparent 100%` (removed by `.is-full-reveal`), and `.ambient-scatter-layer` adds synchronized warm scattering.
+
+## Layout & Architecture
+
+- **Root Shell (`PenumbraApp.tsx`):** Coordinates `reducedMotion` (`useReducedMotion`), `spotlightMode: SpotlightMode` (`'intro' | 'pointer' | 'scroll' | 'complete' | 'toggle'`), `illuminationVisible: boolean`, `isMobileNavOpen: boolean`, `activeProject: ConceptProject | null`, `lightLab: LightLabState` (`DEFAULT_LIGHT_LAB_STATE`: `intensity: 78`, `temperature: 'warm'`, `direction: -18`), and `contactTopic?: string`. Renders `<Header />`, `<MobileNav />`, `<main>` (`<Hero />`, `<SelectedProjects />`, `<Practice />`, `<LightLab />`, `<Process />`), and `<ContactFooter />` inside `max-w-[1440px]` containers.
+
+## Sections
+
+1. **Fixed Header & Mobile Drawer (`Header.tsx`, `MobileNav.tsx`)** — Fixed `72px` header transitioning past `32px` scroll (`bg-[#111318]/92 backdrop-blur-md`). Displays `"PENUMBRA"` wordmark (`#home`), 5 desktop links (`Projects` -> `#projects`, `Practice` -> `#practice`, `Approach` -> `#process`, `Light Lab` -> `#light-lab`, `Journal` -> `#journal`), `"Start a project"` CTA (`#contact`), and a mobile toggle opening `#mobile-navigation-drawer`.
+2. **Spotlight Reveal Hero (`Hero.tsx`, `SpotlightReveal.tsx`, `useSpotlight.ts`)** — Full-viewport (`h-[100dvh] min-h-[640px]`) interactive stage `#home`. Layers `HERO_BASE` (`/templates/penumbra/architecture-base.webp`) underneath `HERO_REVEAL` (`/templates/penumbra/architecture-illuminated.webp`) masked by `useSpotlight`. Top studio line `"Independent lighting practice · Est. 2026"`, `"Architecture, after dark"` (`after dark` in italic `#E9BB86`), `"Explore work"` / `"Our approach"` CTAs, and bottom bar with `"Move to reveal lighting"`, mobile `"Touch sweep"` toggle, and `"Reveal lighting"` / `"Restore blue hour"` button (`onToggleIllumination`). Desktop (`>= 1024px`) pins the hero for `+=55%` scroll (`ScrollTrigger`) while expanding the spotlight radius to full reveal and drifting editorial copy upward (`-36px`).
+3. **Selected Projects & Architectural Diagrams (`SelectedProjects.tsx`, `projectData.ts`)** — Section `#projects` (`01 / Projects`, `"Light changes everything"`) presents 3 alternating 12-column studies (`CONCEPT_PROJECTS`: `01 Solace Pavilion` Cultural Pavilion `2650K Linear Cove` `14:1 Graze Ratio`, `02 Nocturne House` Private Residence `2400K Warm Dimming` `8:1 Threshold Balance`, `03 Meridian Walk` Public Waterfront `2200K Shielded Amber` `5:1 Horizon Comfort`). Each features focal-cropped base/lit plates with an independent illumination toggle, custom `ArchitecturalDiagram` SVG (`cantilever-graze`, `interior-reflection`, `pathway-bollard`), and an `"Inspect study"` button opening an accessible `role="dialog"` modal (`Escape` closes & restores focus) with side-by-side Blue hour / lit comparisons, deliverables, and `"Discuss this typology"` pre-filling the inquiry form.
+4. **Practice Principles & Studio Journal (`Practice.tsx`)** — Section `#practice` (`02 / Practice`, `"Light is never just light"`) pairs 3 interactive principles (`PRACTICE_PRINCIPLES`: `01 / Observe`, `02 / Sculpt`, `03 / Reveal`) in the left 7 columns with a live 5-column `"Material study · Concrete formwork"` viewport that crossfades focal crops and reveal opacity across `Phase I · Blue Hour` (`4200K`), `Phase II · Graze & Relief` (`2650K`), and `Phase III · Warm Core` (`2400K`). Below sits `#journal` (`Studio journal · Note 01`, `"In Praise of the Unlit Surface"`).
+5. **Interactive Light Lab (`LightLab.tsx`)** — Section `#light-lab` (`03 / Light lab`, `"See what light can do"`) pairs an 8-column `aspect-video` photometric preview (`data-testid="light-lab-stage"`) with a 4-column control console. Users adjust **Intensity** (`0%`–`100%` range `.penumbra-slider`), **Temperature** (`Cool` `4200K`, `Neutral` `3200K`, `Warm` `2700K`), and **Direction** (`-60°` to `+60°` slider + `-42°` / `0°` / `+42°` presets), updating the directional linear mask, CSS color filter, tint overlay, vertical beam vector marker, and live `lx` / `fc` readout, plus `"Reset scene"`.
+6. **Four-Phase Commissioning Process (`Process.tsx`)** — Section `#process` (`04 / Approach`, `"From first shadow to final glow"`) renders a horizontal `#D7A779` scroll-scrubbed progress bar above a 4-column ordered list (`PROCESS_STAGES`: `01 Listen`, `02 Explore`, `03 Compose`, `04 Commission`), each clickable (`Active`/`View`) and displaying `deliverable` and `luxTarget`.
+7. **Commission Footer & Inquiry Composer (`ContactFooter.tsx`)** — Footer `#contact` (`05 / Commission`, `"Let's shape the night"`) provides `"Start a conversation"` toggle (`aria-controls="inquiry-composer-panel"`), direct `hello@penumbra.example` link with `"Copy address"` clipboard state, and an accessible `Project brief` composer validated locally via `validateContactInquiry` that generates an explicit `mailto:` link via `buildContactMailtoUri` without external submissions.
+
+## Interactive Mechanics & Logic
+
+- **Pure Photometric & Validation Module (`lib/motion.ts`):** Implements `stepSpotlightInertia` (time-step-independent exponential smoothing `1 - exp(-speed * dt)`), `computeRelativePointerPosition`, `computeMaxCornerRadius` (`ceil(hypot(dx, dy) * 2.4)`), `getResponsiveSpotlightRadius` (`155px` `<640`, `205px` `<1024`, `260px` desktop), `resolveSpotlightRadius` (arbitrating `toggle`/`complete`, `scroll`, `intro`, and `pointer`), `buildRadialMaskGradient`, `computeLightLabVisuals` (`revealOpacity`, `cctValue`, `filterCss`, `tintOverlayColor`, `directionalMaskCss`, `beamSweepXPercent`, and `footcandleEstimate` at `145 * intensity / 100` lx and `0.0929` fc/lx), `validateContactInquiry` (`name >= 2`, email regex, `message >= 12`), and `buildContactMailtoUri`.
+- **Spotlight Hook (`hooks/useSpotlight.ts`):** Drives a `requestAnimationFrame` loop writing `--spot-x`, `--spot-y`, and `--spot-r` (plus inline `maskImage`/`-webkit-mask-image`) directly on DOM refs for 60fps cursor tracking without React re-renders.
+
+## Motion & Fallbacks
+
+- **Reduced Motion (`hooks/useReducedMotion.ts` & `penumbra.css`):** When `(prefers-reduced-motion: reduce)` matches, `Hero` skips entrance timelines and `ScrollTrigger` pinning/scrubbing, `Process` illuminates all 4 stages with `scaleX(1)`, and `penumbra.css` disables transitions and smooth scrolling.
+- **Responsive Touch Support:** Fine pointers sweep the spotlight smoothly on hover; touch devices gain an explicit `"Touch sweep"` toggle and `"Reveal lighting"` full-plate override.
+
+## Assets, Structure & Verification
+
+- **Files (`src/app/(penumbra)/`):** `layout.tsx`, `penumbra/{page.tsx,PenumbraApp.tsx,penumbra.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx}`, `penumbra/components/{ContactFooter,Header,Hero,LightLab,MobileNav,Practice,Process,SectionHeading,SelectedProjects,SpotlightReveal}.tsx`, `penumbra/hooks/{useReducedMotion,useSpotlight}.ts`, `penumbra/lib/{motion,motion.test,projectData}.ts`, and imagery under `public/templates/penumbra/` (`architecture-base.webp`, `architecture-illuminated.webp`, `preview-1600.webp`).
+- **Unit & E2E Tests:** `src/app/(penumbra)/penumbra/lib/motion.test.ts` covers `stepSpotlightInertia`, `computeRelativePointerPosition`, `computeMaxCornerRadius`, `resolveSpotlightRadius`, `computeLightLabVisuals`, `validateContactInquiry`, and `buildContactMailtoUri`; `tests/e2e/penumbra.spec.ts` checks `/penumbra` load, `390×844` mobile `scrollWidth <= 390`, and `reducedMotion: "reduce"` visibility.

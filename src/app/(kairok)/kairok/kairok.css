@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @import "./styles/globals.css";
 @import "./styles/cinematic-story.css";
 @import "./styles/product-sections.css";

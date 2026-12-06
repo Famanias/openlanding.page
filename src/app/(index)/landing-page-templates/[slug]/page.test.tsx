@@ -5,12 +5,12 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import NotFound, { metadata as notFoundMetadata } from "../../not-found";
 import TemplateDetailPage, {
-  TemplateDetailContent,
   ensureStatic,
   generateMetadata,
   generateStaticParams,
   instant,
 } from "./page";
+import { TemplateDetailContent } from "./detail-content";
 import { CatalogChrome } from "../CatalogChrome";
 import { ARCHIVED_TEMPLATES } from "../../data/templates";
 import { PUBLIC_TEMPLATES } from "../../../../lib/seo";

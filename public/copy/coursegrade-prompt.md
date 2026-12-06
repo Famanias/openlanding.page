@@ -1,3 +1,54 @@
-# Rebuild Prompt: Course & Grade
+# Prompt: rebuild "Course & Grade" (a dry-stone masonry, thermal bluestone terrace & permeable storm-grading showcase)
 
-Design-build dry-stone retaining walls, thermal bluestone terraces, and permeable subgrade storm grading in Asheville, NC and Charlottesville, VA.
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** architectural hardscaping and civil site-grading studio page at `/coursegrade` inside `src/app/(coursegrade)/`, using **Lucide icons (`lucide-react`)**. Install `npm i next react react-dom lucide-react`. Keep the entire unit self-contained inside `src/app/(coursegrade)/` with photography stored in `public/templates/coursegrade/` and zero external network submissions.
+
+**Central visual concept:** A civil-engineering and architectural masonry flagship for **Course & Grade** (serving Asheville, NC and Charlottesville, VA) alternating between deep basalt (`#131714`), dark loam (`#1E2420`), warm limestone (`#F5F3EE`), and washed gravel (`#E6E4DC`) surfaces, anchored by Terracotta laser datum lines (`#B8532A`), Permeable Moss (`#2B6E4F`), and Frost Storm (`#3B6E8C`). Features a global `[X]` rotary-laser datum overlay (`data-grade-laser`), a real-time 2D HTML5 Canvas storm-runoff cross-section simulator (`RunoffLabSection`), watershed ZIP lookup + Scope Bag drawer (`ScopesSection` + `ScopeBagDrawer`), a sticky 4-layer masonry cross-section tour (`MasonryTourSection`), 3 field-survey ledgers with dossiers (`FieldSurveysSection` + `SurveyDossierDrawer`), and a live hardscape range estimator + site-walk scheduler (`EstimatorSection`).
+
+## Brand & Tokens
+
+- **Positioning & Metadata (`layout.tsx`):** Title `"Course & Grade — Dry-Stone Masonry, Bluestone Terraces & Storm Grading"`, description `"Design-build dry-stone retaining walls, thermal bluestone terraces, and permeable subgrade storm grading in Asheville, NC and Charlottesville, VA."`, viewport `themeColor: "#F5F3EE"`, `body` `bg-[#131714] text-[#131714] font-sans antialiased overflow-x-clip selection:bg-[#B8532A] selection:text-[#F5F3EE]`.
+- **Palette (`coursegrade.css`):**
+  - `--color-limestone` / `--bg-limestone: #F5F3EE` (light estimator stage & high-contrast ink)
+  - `--color-gravel` / `--bg-gravel: #E6E4DC` (masonry craft surface & italic hero secondary ink)
+  - `--color-basalt` / `--bg-basalt: #131714` (primary dark stage & footer)
+  - `--color-loam` / `--bg-loam: #1E2420` (dark input fields & field-surveys surface)
+  - `--color-lichen` / `--muted-lichen: #626961` (secondary labels & scrollbar thumb)
+  - `--color-terracotta` / `--accent-terracotta: #B8532A` (rotary laser lines, primary CTA fill, slider thumbs, active rings; `#9A411E` hover wipe; `#E06D44` / `#E8835B` warning readout)
+  - `--color-moss` / `--accent-moss: #2B6E4F` (verified drainage indicator; `#4BA67A` positive readout)
+  - `--color-frost` / `--accent-frost: #3B6E8C` (storm water telemetry; `#5CA4C9` / `#6BBCE0` canvas water tones)
+- **Typography (`layout.tsx` & `coursegrade.css`):** Load `Source_Serif_4` (`600`, `700`, normal/italic, `--font-serif`), `Inter_Tight` (`400`, `500`, `600`, `700`, `--font-sans`), and `Geist_Mono` (`400`, `500`, `700`, `--font-mono`) via `next/font/google` (`display: "swap"`). Use `.tabular-nums` (`font-variant-numeric: tabular-nums`) on all metrics, ZIP codes, and estimates.
+- **Motion & Scroll CSS Vars (`coursegrade.css`):** `--ease-plane: cubic-bezier(0.19, 1, 0.22, 1)`, `--ease-settle: cubic-bezier(0.25, 1, 0.35, 1)`, `--ease-wipe: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-spring: linear(0, 0.42 10%, 0.88 24%, 1.03 36%, 1.00 56%, 1)`, and `requestAnimationFrame`-updated `--scroll-p`, `--hero-p`, and `--scroll-vel`.
+
+## Layout & Architecture
+
+- **Root Shell (`CourseAndGradePage.tsx` via `CoursegradeApp.tsx` & `page.tsx`):** Runs a single `requestAnimationFrame` scroll engine updating `--scroll-p`, `--hero-p`, `--scroll-vel`, `headerState` (`'top' | 'scrolled' | 'hidden'`), and `activeSection`, plus an `IntersectionObserver` assigning `data-in="true"` to `[data-reveal]` elements. Binds global `[X]` keydown (outside form fields) to toggle `gradeLaserActive` (`data-grade-laser`), manages `bagItems`/`bagRegion`/`bagAccessWidth` for `ScopeBagDrawer` and `activeDossier` for `SurveyDossierDrawer`, and mounts a compact `48px` mobile bottom quick-action bar (`Call Crew` + `Book Site Walk`).
+
+## Sections
+
+1. **Reactive Header & Grade Progress Rail (`Header.tsx`, `Logo.tsx`)** — Fixed header with top `2px` `.grade-progress-rail` (`linear-gradient(90deg, #B8532A 0%, #B8532A 48%, #2B6E4F 100%)` scaled by `--scroll-p`), animated SVG laser `Logo`, 4 desktop links (`Runoff`, `Scopes`, `Craft`, `Surveys`) with sliding terracotta indicator, `[X]` Laser Datum toggle button, Scope Bag drawer trigger with badge count, and full-screen `.mobile-menu-panel` (`clip-path: circle(...)` reveal).
+2. **Bluestone Terrace Hero (`HeroSection.tsx`)** — Full-viewport (`min-h-[100svh]`) `#top` stage showcasing `/templates/coursegrade/hero-bluestone-terrace.jpg` with `.hero-shutter` unclip entrance, dual directional dark gradients, global `.grade-laser-overlay` (`2.4% PITCH AWAY →`, `-10.5" CUT · 8" #57 GRANITE`), display headline `"Graded to outlast / the hundred-year rain."`, magnetic `.btn-terracotta` `"Book Site Walk"` CTA (with `.btn-roll-wrap` dual-label roll), and `"Test Runoff"` jump to `#runoff-lab`.
+3. **Interactive Storm Runoff Lab (`RunoffLabSection.tsx`)** — Section `#runoff-lab` on `#131714` with a `600×320` 2D `<canvas>` cross-section simulator paused off-screen via `IntersectionObserver`. Compares 3 `BASE_ASSEMBLIES` (`clay-sod`, `open-57-bluestone`, `permeable-french-drain`) across `0.5–4.5 in/hr` rainfall and `0.5–3.5%` pitch sliders, rendering animated raindrops, `#57` granite aggregate particles (`165` stones), subsurface water table fill, SDR-35 pipe flow, and live `standingWaterIn`, `surfaceRunoffGpm`, `hydrostaticPsi`, `waterTablePct`, and `effectivePercolationInHr` telemetry.
+4. **Trade Scopes & Watershed ZIP Strip (`ScopesSection.tsx`)** — Section `#scopes` on `#131714` with a single-row ZIP & watershed lookup (`28801`, `28804`, `22901`, `22903`, `28711` quick pills + 5-digit input via `lookupWatershedZip`), 3 pointer-spotlight `.scope-card` columns (`TRADE_SCOPES`: `01 Retaining Walls` `$86 / sq ft`, `02 Bluestone Terraces` `$48 / sq ft`, `03 French Drains` `$42 / lf`) with `.accordion-grid` expandable subgrade specs (`ASTM` & warranty) and `"Add to Bag"` actions, plus a `$65` `Stone Sample Box` trigger (`100%` credited toward build scopes).
+5. **Sticky Four-Layer Masonry Tour (`MasonryTourSection.tsx`)** — Section `#masonry` on `#E6E4DC` pairing a sticky left `4:5` `.macro-stage-frame` cross-clip photo viewport with 4 right-column clickable/scroll-synced layers (`MASONRY_STAGES`: `01 Rotary Laser Plane` `±0.08 in` with `macro-laser-grade.jpg`, `02 Geotextile & #57 Stone` `40% voids` with `subgrade-stone-base.jpg`, `03 Dry-Stone Hearting` `1:6 batter` with `service-retaining-wall.jpg`, `04 Cast-Iron Outfalls` `2,840 gal/hr` with `service-french-drain.jpg`).
+6. **Field Surveys Ledger & Dossier Drawer (`FieldSurveysSection.tsx`, `SlideOverDrawers.tsx`)** — Section `#surveys` on `#1E2420` listing 3 completed projects (`FIELD_SURVEYS`: `AVL-118 Kenilworth Slope Wall`, `CHO-940 Monticello Courtyard`, `AVL-210 Brentwood Perimeter Drain`) with `photo-wipe-x` thumbnails, imperial/hydraulic metrics, and `"Dossier"` buttons opening `SurveyDossierDrawer` (soil encountered, elevation delta, subgrade assembly, peak storm test, elevation notes, inspector sign-off, license stamp).
+7. **Hardscape Range Estimator & Site-Walk Scheduler (`EstimatorSection.tsx`)** — Section `#estimator` on `#F5F3EE` (`#131714` ink) letting visitors pick a scope (`Retaining Wall`, `Bluestone Terrace`, `French Drain`), adjust quantity slider, choose access (`Flat Yard`, `10%+ Slope`, `36" Gate`), toggle add-ons (step lights `+$1,450`, downspout tie-in `+$680`), review computed `lowEstimate`–`highEstimate` and `mobilizationDays`, and submit a locally validated site-walk form (`validateBookingForm`) generating ticket `CG-2026-419`.
+8. **Footer & Urgent Washout Callback (`FooterSection.tsx`)** — Deep basalt `#131714` footer displaying `NC LGC #84192 · VA Class A #2705-194032`, consolidated section links + `$65` Sample Box trigger, an urgent storm-washout callback input validated via `validateWashoutContact`, a monumental full-width `"COURSE & GRADE"` serif centerpiece, and `"Top"` button.
+
+## Interactive Mechanics & Logic
+
+- **Hydrology Engine (`lib/hydrology.ts`):** Exports `BASE_ASSEMBLIES`, `calculateRunoffMetrics` (computing catchment inflow `(600 * rain * 0.6233) / 60` gpm, clay surface ponding vs `#57` open-base percolation vs `0.0 in` standing water on `permeable-french-drain`), and `getScrollTelemetryPhase`.
+- **Estimator, ZIP & Bag Engine (`lib/estimator.ts`):** Exports `WATERSHED_ZIPS`, `lookupWatershedZip` (exact match + `287`/`288` NC and `229`/`228` VA corridor fallbacks), `calculateBagSummary` (`1.03` VA quarry multiplier, `12%` narrow `36"` gate factor, `100%` `$65` sample-box credit when scopes exist), `calculateEstimateRange` (`0.94x`/`1.09x` rounded to `$50`, `14` vs `11` mobilization days), `validateBookingForm`, and `validateWashoutContact`.
+
+## Motion & Fallbacks
+
+- **CSS Keyframes (`coursegrade.css`):** Under `@media (prefers-reduced-motion: no-preference)`, defines `heroShutterUnclip`, `headerDrop`, `heroLineRise`, `heroDockRise`, `heroCtaWipe`, and `logoLaserDraw`, plus 5 `[data-reveal]` vocabularies (`mask-rise`, `photo-wipe`, `photo-wipe-x`, `rule-draw`, `cascade-snap`).
+- **Reduced Motion & Touch Fallbacks:** When `(prefers-reduced-motion: reduce)` matches, all `[data-reveal]` nodes immediately receive `data-in="true"`, `RunoffLabSection` renders a crisp static cross-section frame, `.macro-stage-frame`/`.accordion-grid` disable transitions, and `@media (hover: none)` disables magnetic transforms.
+
+## Assets, Structure & Verification
+
+- **Files (`src/app/(coursegrade)/`):** `layout.tsx`, `coursegrade/{page.tsx,CoursegradeApp.tsx,coursegrade.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx}`, `coursegrade/components/{ArchitecturalImage,CourseAndGradePage,EstimatorSection,FieldSurveysSection,FooterSection,Header,HeroSection,Logo,MasonryTourSection,RunoffLabSection,ScopesSection,SlideOverDrawers}.tsx`, `coursegrade/hooks/{use-magnetic,use-mobile}.ts`, `coursegrade/lib/{data,estimator,hydrology,engineering.test}.ts`, and photos under `public/templates/coursegrade/` (`hero-bluestone-terrace.jpg`, `macro-laser-grade.jpg`, `service-bluestone-patio.jpg`, `service-french-drain.jpg`, `service-retaining-wall.jpg`, `subgrade-stone-base.jpg`, `preview-1600.webp`).
+- **Unit & E2E Tests:** `src/app/(coursegrade)/coursegrade/lib/engineering.test.ts` tests `calculateRunoffMetrics`, `getScrollTelemetryPhase`, `lookupWatershedZip`, `calculateBagSummary`, `calculateEstimateRange`, `validateBookingForm`, and `validateWashoutContact`; `tests/e2e/coursegrade.spec.ts` checks `/templates/coursegrade` load, `390×844` mobile `scrollWidth <= 390`, and `reducedMotion: "reduce"` visibility.

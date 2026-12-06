@@ -3,7 +3,7 @@
 /* Hallmark · waive 24b · clamp-based spacing is the responsive rhythm · the 12-column workbench keeps its proportions across viewport widths */
 /* Hallmark · waive 39b · multi-line care track rows need their reading measure · each row keeps a full 44px hit target while preserving the detail copy */
 /* Hallmark · waive 44c · the stage uses a tall console and a short copy column · the console is centered against the full copy block rather than the headline baseline */
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 @theme {
   --color-ac-ink: #4C4668;

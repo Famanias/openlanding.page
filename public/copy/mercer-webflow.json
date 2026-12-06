@@ -145,24 +145,87 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Build an isolated Next.js portfolio hero at `/mercer`: a slate `#0A0D10` blueprint grid, Geist headline reading “I BUILD / WHAT YOU / IMAGINE.”, chartreuse `#CCFF00` final line and CTA, off-white `#E8ECEF` copy, Geist Mono navigation and te",
+      "title": "Blueprint Header & Hero (`MercerHeader.tsx`, `MercerHeroCopy.tsx`)",
+      "summary": "— Sticky-free header (`JM.` + `JULES MERCER // CREATIVE DEVELOPER`) and left-column hero featuring `\"INDEPENDENT CREATIVE DEVELOPER / PORTFOLIO 2026\"`, three-line masked headline (`\"I BUILD / WHAT YOU / IMAGINE.\"`), intro paragraph, `\"EXPLORE PROJECTS ↗\"` primary `#CCFF00` button, and `\"ABOUT ME\"` secondary button.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".jm-header",
+        ".jm-hero",
+        ".jm-hero-copy",
+        ".jm-hero-actions"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Interactive (2,3) Torus Knot Stage & HUD (`MercerTorusKnotCanvas.tsx`, `HudCards.tsx`, `TorusKnotFallback.tsx`)",
+      "summary": "— Right-hand `.jm-stage` (`#experiment`, overlapping left by `-10%`, `110%` width, `min-height: 580px`) hosting the focusable WebGL `role=\"group\"` (`aria-label=\"Interactive torus knot\"`), `<TorusKnotFallback />` SVG, two crosshair reticles, `<FpsBadge />` (`\"{fps} FPS\"` or `\"— FPS\"`), clickable `<TerminalCodeCard />` (`applet.ts` with `\"OPEN NOTES ↗\"` opening the experiment dialog), `<ExperimentStatusCard />` (`INTERACTIVE EXPERIMENT / 001` — `SYSTEM ONLINE // STAT: ACTIVE`, `SYSTEM PAUSED // STAT: IDLE`, or `STATIC PREVIEW // STAT: IDLE`), and playback/reset control bar (`DRAG TO ROTATE / SHIFT+DRAG TO MOVE`, `Reset view`, `Play/Pause animation`).",
       "deliveryMode": "hybrid-embed",
       "cssSelectors": [
-        ".jm-body",
-        ".jm-page",
-        ".jm-mono",
-        ".jm-sr-only",
-        ".jm-skip",
-        ".jm-header",
-        ".jm-brand",
-        ".jm-brand-mark",
-        ".085em",
-        ".jm-brand-name",
-        ".04em",
-        ".jm-desktop-nav"
+        ".jm-stage-reticle",
+        ".jm-stage",
+        ".jm-knot-fallback",
+        ".jm-stage-controls",
+        ".jmc-lab-hud",
+        ".jmc-preview-hud"
       ],
-      "customCodeReason": "Uses custom motion or 3D runtime dependencies alongside native Webflow layout elements."
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Project Ticker & Native Accessible Dialogs (`ProjectTicker.tsx`, `ExperimentDetails.tsx`, `MercerApp.tsx`)",
+      "summary": "— Horizontal bottom strip (`#projects`) with 3 procedural SVG waveform preview cards (`01 / MONOCHROME`, `02 / SHIFT SYSTEM`, `03 / FORM STUDY`) and `\"SCROLL TO EXPLORE ↓\"`. The shared `<dialog id=\"jm-detail-dialog\">` renders four modes: `projects` selector list, individual project detail with `<ProjectPreview />`, `about` bio (`\"Design in mind. Code at heart.\"`), and `experiment` two-column study (`\"A knot of possibilities.\"`, `<TorusKnotFallback />`, `FORM / SURFACE / INTERACTION` specs, `applet.ts` sketch, `\"RETURN TO EXPERIMENT ↗\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".jm-project",
+        ".jm-projects",
+        ".jm-project-list",
+        ".jm-project-copy",
+        ".jm-project-number",
+        ".jm-project-name",
+        ".jm-project-thumb",
+        ".jm-project-preview",
+        ".jm-dialog-projects"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Selected Work Canvas Studies (`#jm-work` in `continuationMarkup.ts` & `continuationRuntime.js`)",
+      "summary": "— Section `02 / SELECTED WORK` with sticky/linked `#jm-page-progress` bar, jump nav (`01`, `02`, `03`), and three expandable study articles (`#jm-project-one` `Monochrome.`, `#jm-project-two` `Shift system.`, `#jm-project-three` `Form study.`), each pairing `\"Explore this study +\"` inline accordion (`.jmc-case-details`, never a modal) with an interactive, cursor-reactive Canvas 2D artwork (`#jm-art-mono`, `#jm-art-shift`, `#jm-art-form`) and per-canvas `Ⅱ PAUSE` / `▶ RESUME` toggle.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".jm-canvas-host",
+        ".jmc-work",
+        ".jmc-work-head",
+        ".jmc-work-head-right",
+        ".jmc-work-markers",
+        ".jmc-work-marker",
+        ".jmc-work-outro"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Collaborate CTA & Portfolio Footer (`#jm-contact`, `#jm-footer`)",
+      "summary": "— Section `03 / NEXT UP` (`\"Have an idea? Let's build it ↗\"`) featuring pointer-reactive `--jm-ctax`/`--jm-ctay` glow, magnetic `[data-magnet]` `\"START A CONVERSATION ↗\"` mailto link, `\"COPY EMAIL ↗\"` button copying `jules@example.com` with `\"✓ COPIED\"` feedback, and `04 / FOOTER NAV` (`JM.` signature, navigation back to `#index` / `#jm-work` / `#jm-project-two` / `#jm-contact`, and `\"Top of continuation ↑\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".jm-contact",
+        ".jm-terminal-footer",
+        ".jmc-contact",
+        ".jmc-cta-top",
+        ".jmc-contact-bottom",
+        ".jmc-cta-actions",
+        ".jmc-cta-primary",
+        ".jmc-cta-copy",
+        ".jmc-footer",
+        ".jmc-footer-main",
+        ".jmc-footer-intro",
+        ".jmc-footer-col"
+      ]
     }
   ],
   "customCodeBlocks": [

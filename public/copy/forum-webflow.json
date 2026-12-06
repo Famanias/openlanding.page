@@ -340,24 +340,66 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "One intelligent system for your contacts, conversations, pipeline, and next move. An OpenLanding interactive product concept.",
+      "title": "Ruled Sticky Header & Mobile Drawer (`ForumHeader.tsx`, `ForumLogo.tsx`)",
+      "summary": "— `sticky top-0 z-40` `72px/80px` bar divided by vertical `#B9B28A/38` rules with stepped-pixel `ForumLogo`, 4 `Doto` uppercase links (`PLATFORM`, `INTELLIGENCE`, `WORKFLOWS`, `ABOUT`) with `scaleX` active underline, `\"EXPLORE PLATFORM\"` and `\"VIEW DEMO\"` `MagneticButton` CTAs, and `Escape`-dismissible mobile menu (`#forum-mobile-nav`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero & Real-Time 2.5D Three.js Monolith (`ForumHero.tsx`, `HeroMonolith.tsx`)",
+      "summary": "— Section `#top` pairing `02-hero-monolith-clean.webp` (LCP image & fallback) with `HeroMonolith` (idle-loaded on fine-pointer desktops `>= 768px`), split-line `\"TURN EVERY / SIGNAL INTO / MOMENTUM.\"` `font-doto-hero` headline, `\"One intelligent system for your contacts, conversations, pipeline, and next move.\"`, `\"EXPLORE FORUM\"` / `\"SEE THE SYSTEM\"` buttons, `.reg-cross` registration marks, and `001 / SIGNAL SYSTEM` bottom bar.",
       "deliveryMode": "hybrid-embed",
       "cssSelectors": [
-        ".dark",
-        ".01ms",
-        ".font-doto",
-        ".font-doto-hero",
-        ".02em",
-        ".font-doto-display",
-        ".015em",
-        ".font-doto-ui",
-        ".04em",
-        ".font-doto-body",
-        ".font-mono-tech",
-        ".font-prose-support"
+        ".font-doto-hero"
       ],
-      "customCodeReason": "Uses custom motion or 3D runtime dependencies alongside native Webflow layout elements."
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Noise-to-Signal Editorial Manifesto (`SignalManifesto.tsx`)",
+      "summary": "— Section `#about` on `#F6F3EA` (`#171814` ink) animating `generateManifestoDots(72)` inside a `720x320` SVG from prime-harmonic dispersed noise (`noiseX`/`noiseY`) into a `12x6` constellation grid (`gridX`/`gridY`) via `GSAP` `ScrollTrigger` scrub or a manual toggle button.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Three Signal Functions Gallery (`FeatureGallery.tsx`, `FeaturePlate.tsx`)",
+      "summary": "— Section `#platform` displaying 3 `4:5` interactive `PointerTiltPlate` cards (`01 SIGNAL CAPTURE` / `CONTACT`, `02 PATTERN MAPPING` / `PIPELINE`, `03 DECISION SUPPORT` / `FOLLOW-UP`) with `GSAP` entrance reveals, `AccessibleDialog` detail modal, and direct category jump into `#demo`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "The Intelligence Engine Scroll Narrative (`IntelligenceEngine.tsx`)",
+      "summary": "— Section `#intelligence` using a `235vh` desktop sticky scroll (`ScrollTrigger` `scrub: 0.25` + manual phase tabs) stepping through `01 / COLLECT` (`COLLECT THE RIGHT SIGNALS`), `02 / CONNECT` (`GIVE EVERY SIGNAL CONTEXT`), and `03 / ALIGN` (`MOVE WITH ONE CLEAR DIRECTION`).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".dither-grid-dark",
+        ".dither-grid-ivory"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Interactive Live Signal Board Simulator (`SignalBoardDemo.tsx`)",
+      "summary": "— Section `#demo` (`#workflows` alias) displaying `\"INTERACTIVE CONCEPT DEMO · SAMPLE DATA · NO LIVE CRM CONNECTION\"`, `\"FROM DETECTION TO DIRECTION.\"`, `\"WHAT AM I SEEING?\"` dialog trigger, `LayoutGroup` category chips (`ALL`, `CONTACT`, `PIPELINE`, `FOLLOW-UP`, `FORECAST`), `RECENT` vs `PRIORITY` sort toggle, 4 selectable `INITIAL_SIGNALS` rows (`SIG // 01-C` through `SIG // 04-R`), `ResizeObserver`-measured SVG connector curve linking the selected row to the right-hand signal brief ledger, `\"REVIEWED\"`/`\"ACTIVE\"` status toggle, `\"Copy Brief\"` with `execCommand` fallback, and `\"Reset\"` control.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Wide Field Interlude, Final Orbit & Ruled Footer (`WideFieldInterlude.tsx`, `ForumFinale.tsx`, `ForumFooter.tsx`)",
+      "summary": "— Section `#vision` (`005 / THE WIDE FIELD`, `\"THE BIGGER PICTURE / WAS ALWAYS THERE.\"`) over panoramic `08-divider-wide.webp`; `#final` (`006 / FINAL ORBIT`, `\"READY TO TURN / EVERY SIGNAL / INTO MOMENTUM?\"`) beside a scroll-scrubbed rotating SVG aperture ring; and the 4-column `ForumFooter` (`004 / END OF PAGE`, `EXPLORE`, `DISCOVER`, and demo reset trigger).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

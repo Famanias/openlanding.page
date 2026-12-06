@@ -255,19 +255,76 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "An exploration of precision, permanence, and the art of making time. Discover AUREL Collection 01 — The Origin.",
+      "title": "Fixed Header & Chapter Drawer (`Header.tsx`)",
+      "summary": "— Fixed `72px` (`82px` `md`) header transitioning from transparent to `bg-[#0A0B0D]/85 backdrop-blur-md` past `24px` scroll. Displays `\"AUREL\"` wordmark (`#top`), 4 desktop `NAV_ITEMS` (`COLLECTIONS` -> `#collections`, `SAVOIR-FAIRE` -> `#savoir-faire`, `MANIFESTO` -> `#manifesto`, `ATELIER` -> `#atelier`), and a `\"MENU\"` button opening `#aurel-index-drawer` (`role=\"dialog\"`, `Escape` closes & restores focus) listing numbered chapters `01`–`06`, specification summary, and `\"REQUEST A PRIVATE VIEWING\"` CTA.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Calibration Hero (`Hero.tsx`, `WatchStage.tsx`, `CalibrationField.tsx`)",
+      "summary": "— `min-h-[100svh]` `.hero-radial-stage` backed by `CalibrationField variant=\"hero\"` (`1440×960` SVG with `r=650`/`532`/`398` rings, 180 radial ticks, and horizontal/vertical graduations). Top headline (`HERO_METADATA`: `\"INDEPENDENT HOROLOGY / COLLECTION 01\"`, `\"TIME, REIMAGINED.\"`, `\"An exploration of precision, permanence, and the art of making time.\"`), center `<WatchStage />` (`/templates/aurel/aurel-hero-watch.png` `1140×1046` with `perspective: 1200px` pointer tilt capped at `rx: ±2.4deg`, `ry: ±2.6deg` + `.animate-watch-float`), and lower hairline-intersecting `\"EXPLORE THE COLLECTION\"` pill flanked by `\"CALIBRE AU-01 / 42MM BRUSHED TITANIUM / 50-HOUR RESERVE\"` and `\"LIMITED EDITION / COLLECTION 01 / NO. 01–50\"`.",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".6vw",
-        ".font-display",
-        ".font-sans-ui",
-        ".font-mono-tech",
-        ".aurel-container",
-        ".hero-radial-stage",
-        ".animate-watch-float",
-        ".animate-ring-crawl"
+        ".hero-radial-stage"
       ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Collection Introduction (`CollectionIntroduction.tsx`)",
+      "summary": "— Section `#collections` (`01 / THE COLLECTION`) on `#0A0B0D` with `CalibrationField variant=\"origin\"`. Asymmetric `lg:grid-cols-12`: left 5 columns render `\"THE ORIGIN.\"`, `\"EXPLORE THE DETAILS\"` anchor (`#anatomy`), and 2-column `ORIGIN_SPECS` `<dl>` (`CALIBRE`, `CASE MATERIAL`, `DIMENSIONS`, `POWER RESERVE`, `STRAP`, `EDITION CONCEPT`); right 7 columns show `/templates/aurel/aurel-still-life.webp` (`aspect-[16/10]`, `FIG. 00 / SCULPTURAL STILL LIFE · REF. AU-01`) revealed by a scroll-scrubbed `circle(42%)` to `circle(75%)` `clipPath`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Exploded Calibre Anatomy (`AnatomySection.tsx`)",
+      "summary": "— Section `#anatomy` (`02 / INSIDE THE CALIBRE`, `\"PRECISION, EXPOSED.\"`) on `#111317`. Left 8 columns present `/templates/aurel/aurel-movement-exploded.webp` (`16:9`) overlaid with an SVG metrology reticle (`1000×562.5`), elbowed `<polyline>` connectors, and 4 interactive numbered pins (`ANATOMY_HOTSPOTS`: `01 / THE ESCAPEMENT`, `02 / THE BALANCE`, `03 / THE GEAR TRAIN`, `04 / THE BRIDGES`). Right 4 columns provide an accessible `role=\"tablist\"` (`ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown` cycling via `getAdjacentHotspotId`) and `role=\"tabpanel\"` displaying `frequencyOrMetric`, `description`, and `specNote`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Material & Study Gallery (`GallerySection.tsx`)",
+      "summary": "— Section `#gallery` (`OBJECT / MATERIAL / MOVEMENT`, `\"STUDIES IN MATTER.\"`) on `#0A0B0D`. Three tabs (`GALLERY_SLIDES`: `01 / DIAL`, `02 / CASE`, `03 / MOVEMENT`) sync with an `aspect-[4/3]` cross-fading stage (`/templates/aurel/aurel-dial-macro.webp`, `aurel-case-side.webp`, `aurel-caseback.webp`), corner progress readout (`formatGalleryProgress`), segmented progress bar, prev/next buttons (`getAdjacentGalleryIndex`), keyboard arrows, touch-swipe (`> 42px` delta), and a 4-column typographic specification rail.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Full-Bleed Atelier (`AtelierSection.tsx`)",
+      "summary": "— Section `#savoir-faire` (plus `#atelier` offset anchor) featuring `/templates/aurel/aurel-atelier.webp` with GSAP scroll parallax (`yPercent: -3.5` to `3.5`, `scale: 1.06`), directional `#0A0B0D/95` scrim, `\"MADE WITH INTENTION.\"`, and `\"OUR PHILOSOPHY\"` CTA (`#manifesto`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Manifesto Statement (`ManifestoSection.tsx`)",
+      "summary": "— Section `#manifesto` (`04 / THE MANIFESTO`) with an off-center vertical rule (`left-[22%] lg:left-[28%]`), rotating `CalibrationField variant=\"manifesto\"` (`-14deg` to `14deg`), staggered word reveal for `MANIFESTO_WORDS` (`NOT MORE TIME. BETTER TIME.` with italic `#9DB8C9` `\"BETTER\"`), and `\"HOROLOGICAL CONCEPT 01 · MEASURED PERMANENCE\"`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Private Viewing & Inquiry Modal (`PrivateViewing.tsx`)",
+      "summary": "— Section `#private-viewing` (`05 / PRIVATE ENQUIRIES`, `\"SOME THINGS DESERVE TIME.\"`) framed by `CalibrationField variant=\"cta\"`, watch close-up, `\"REQUEST A PRIVATE VIEWING\"` modal trigger, and `\"RETURN TO THE ORIGIN\"`. The modal (`role=\"dialog\"`) validates `name` (`>= 2` chars), `email` (regex), and `message` (`>= 10` chars) via `validatePrivateViewingInquiry` locally with zero network transmission, rendering a `\"LOCAL DEMO VALIDATION COMPLETE\"` summary with `\"EDIT DEMO INPUTS\"` reset.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-9",
+      "index": 9,
+      "title": "Editorial Footer (`Footer.tsx`)",
+      "summary": "— Large `\"AUREL\"` wordmark, `\"BACK TO TOP\"` button, anchor nav (`NAV_ITEMS`, `#anatomy`, `#gallery`, `#private-viewing`), and fictional horology concept disclosure.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

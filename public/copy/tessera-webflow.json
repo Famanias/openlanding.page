@@ -148,19 +148,68 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Modular sculptural acoustic wall installations engineered for architectural interiors. Sound, shaped by design.",
+      "title": "Fixed Architectural Navbar (`Navbar.tsx`)",
+      "summary": "— Fixed `h-14 md:h-16` bar with `\"TESSERA\"` wordmark (`#hero`), 5 active-tracked links (`Philosophy` -> `#philosophy`, `System` -> `#system`, `Materials` -> `#materials`, `Projects` -> `#projects`, `Configurator` -> `#configurator`), `\"Plan your space\"` CTA (`#inquire`), and Escape-dismissible mobile menu.",
       "deliveryMode": "native-whtml",
-      "cssSelectors": [
-        ".dark",
-        ".01em",
-        ".font-display",
-        ".font-mono-tabular",
-        ".radial-spotlight",
-        ".arch-slider",
-        ".line-mask",
-        ".01ms"
-      ]
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Interactive 3D Resonance Wall Hero (`HeroSection.tsx`, `HeroCanvas3D.tsx`, `domain/resonanceWall.ts`)",
+      "summary": "— Section `#hero` rendering a `11 × 6` (`RESONANCE_COLS = 11`, `RESONANCE_ROWS = 6`, `RESONANCE_TILE_PITCH = 0.92`, `RESONANCE_TILE_SIZE = 0.908`) Three.js relief wall across 9 module families (`s-ribbon`, `convex`, `concave`, `fluted-v`, `fluted-h`, `folded`, `crescent`, `recess`, `slit`) sculpted along `evaluateSCurveCenterline` and `sampleGlobalSCurveRelief`. Includes 4 `HERO_COMPOSITIONS` (`Harmonic Wave`, `Cathedral Vault`, `Radial Aperture`, `Tectonic Grid`), 3 `HERO_MATERIAL_MODES` (`01 IVORY PLASTER`, `02 CHARCOAL FELT`, `03 PALE OAK`) synced to the configurator, exploded-view toggle, clickable/draggable per-tile `90°` quarter-turn overrides (`PresetRotationMap` preserved per preset), `H`-key HUD visibility toggle, and a `ResilientImage` fallback (`/templates/tessera/atrium_installation_hero_1794380180899.jpg`) if WebGL is unavailable.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Acoustic Waveform Manifesto (`ManifestoSection.tsx`)",
+      "summary": "— Section `#philosophy` featuring a scroll-scrubbed SVG standing-wave path (`buildWaveformPath(waveDamping)`) that calms from chaotic reflection to damped harmonic wave, masked `.manifesto-line-inner` typography, and `/templates/tessera/atrium_installation_hero_1794380180899.jpg` framed in `<TiltSurface>`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Pinned System Chapters (`PinnedChaptersSection.tsx`)",
+      "summary": "— Section `#system` pinned on desktop (`>= 1024px` when motion is allowed; stacked fallback otherwise) across 3 chapters: `01. Form` (`Sculpted to quiet a room.`, `±0.15 mm`, `58 – 82 mm`, `EN 13501 A2-s1`), `02. Function` (`Less echo. Clearer conversation.`, `0.95 NRC`, `0.98 αw`, `-68% RT60`), and `03. Freedom` (`A wall you can change.`, `4 × 90° Axes`, `< 8 Seconds`, `4.2M+ / Wall`) with interactive `FREEDOM_PRESETS` (`Cantilever Sweep`, `Tessellated Vault`, `Monolithic Horizon`).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Material Atelier & Acoustic Audition (`MaterialsSection.tsx`, `utils/acousticAudio.ts`)",
+      "summary": "— Section `#materials` displaying `/templates/tessera/material_atelier_craft_1794380184347.jpg`, interactive finish rows for all 5 `MATERIAL_FINISHES` (`nrcModifier`, `massPerTileKg`, `roughness`, `metalness`), Web Audio comparison trigger (`playAcousticComparison` for untreated vs. treated room decay), and `\"Load into Configurator\"` sync.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Architectural Case Studies (`ProjectsSection.tsx`)",
+      "summary": "— Section `#projects` showcasing Oslo Chamber (`/templates/tessera/oslo_chamber_project_1794380181917.jpg`) and Zurich Kunsthalle (`/templates/tessera/zurich_kunsthalle_project_1794380183581.jpg`) spreads with one-click buttons that populate `{ shape, material, pattern }` presets in `<ProductConfigurator />` and scroll smoothly to `#configurator`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Parametric Acoustic Wall Configurator (`ProductConfigurator.tsx`)",
+      "summary": "— Section `#configurator` allowing selection of 4 `TILE_SHAPES` (`fluted-ridge`, `beveled-prism`, `parabolic-dish`, `slotted-louver`), 5 `MATERIAL_FINISHES`, 4 `ARRANGEMENT_PATTERNS` (`harmonic-wave`, `herringbone`, `radial-aperture`, `acoustic-gradient`), grid size (`columns: 4–10`, `rows: 3–6`), raking `lightAngleDeg` slider, and click-to-rotate individual `<SculptedTileGraphic />` SVGs (`0° -> 90° -> 180° -> 270° -> 0°`). Displays live `nrc`, `sabinsMetric`, `rt60UntreatedSec` -> `rt60TreatedSec` (`rt60ReductionPercent`), `totalMassKg`, `cleatCount`, 6-band `frequencyAbsorption` (`125–4000 Hz`), copyable CSI `09 84 33` text, and `\"Transfer Spec to Inquiry\"`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Specification Commission Desk & Footer (`CommissionFooterSection.tsx`)",
+      "summary": "— Section `#inquire` pre-loaded with `attachedSpecSummary` and `suggestedAreaSqM`, validating `architectName`, `firmOrStudio`, `workEmail`, `projectTypology`, and `targetAreaSqM` (`1..50,000 m²`) via `validateInquiryForm` locally to generate a reference dossier without network transmission.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

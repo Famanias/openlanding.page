@@ -1,19 +1,53 @@
-# Prompt: rebuild Pitchlane, AI-powered presentation platform
+# Prompt: rebuild "Pitchlane" (self-contained standalone AI presentation platform HTML template)
 
-Create a complete, responsive, self-contained HTML landing page for **Pitchlane** — an AI-powered presentation platform with the tagline *"Make ideas land. From the first idea to the final slide."*
+Paste everything below the line into your AI coding agent.
 
-## Brand & Visual System
-- Palette: Ink Indigo `#17182B`, Frost `#F7F8FF`, Brand Purple `#7654DF`, Soft Lilac `#E6DFFB`, Violet Accent `#7A66E9`, Coral Signal `#FF716C`, Sky Blue `#61BBFA`.
-- Typography: Clean neo-grotesque sans-serif (Inter / PitchInter) across display, body, and UI elements.
-- Embedded media: Inline base64 fonts and cover images to guarantee standalone offline usability.
+---
 
-## Key Sections & Interactions
-1. **Hero:** High-impact value proposition *"Present ideas that actually land"*, call-to-action buttons, and an interactive slide preview deck.
-2. **Slide Deck Showcase:** Interactive carousel of modern presentation templates (Architectural Geometry, Iridescent Forms, Clear Structure, Momentum, Fresh Perspective, Design Studio).
-3. **Workflow & Features:** Intelligent slide layout, kinetic narrative structuring, real-time styling, and team collaboration tooling.
-4. **Interactive Studio Demonstration:** Tabbed interface demonstrating prompt-to-deck transformation, slide editing, and export workflows.
-5. **Social Proof & Testimonials:** Customer stories and quantitative performance metrics.
-6. **Pricing & Sign-up:** Transparent tier comparison and newsletter/trial signup form with client-side validation.
-7. **Footer:** Comprehensive site navigation links, social handles, and copyright information.
+Build a complete, responsive, self-contained single-file HTML landing page (`public/downloads/pitchlane.html`) for **Pitchlane** (`"Pitchlane — Make ideas land."`), served in Next.js App Router at `/pitchlane` via `src/app/(pitchlane)/pitchlane/route.ts`. Keep **zero external runtime dependencies, zero network font/image requests, and zero backend API calls** so `public/downloads/pitchlane.html` opens identically offline from disk and at `/pitchlane`.
 
-Keep all navigation, carousel buttons, modal dialogs, and form controls fully interactive and accessible via keyboard. Respect `prefers-reduced-motion` and ensure CLS is 0.
+**Central visual concept:** An expressive, interactive AI presentation studio where ideas turn into decks before the visitor's eyes. A frosted-frost (`#F8F9FF`) canvas with subtle grid geometry and SVG fractal grain hosts a tilted 3D CSS editor window surrounded by four clickable floating slide cards, leading into a marquee bridge, a 4-stage pinned scroll Creation Engine (`#features`), a live 4-view Layout Studio (`#layouts`), a 4-palette Brand Intelligence switcher (`#themes`), a swipeable Template Gallery (`#templates`), a `clip-path` Presentation Mode player (`#showcase`), illustrative concept pricing (`#pricing`), and two native modal `<dialog>` workflows (`#demo-dialog` outline generator and `#template-dialog` template inspector).
+
+## Brand & Tokens
+
+- **Document & Metadata (`public/downloads/pitchlane.html`):** `<html lang="en">` with MIT license header comment, `<meta name="generator" content="openlanding.page">`, `<meta name="theme-color" content="#F7F8FF">`, `<meta name="description" content="Pitchlane — from the first idea to the final slide. Explore a richly interactive concept for AI-powered presentations.">`, and `<title>Pitchlane — Make ideas land.</title>`.
+- **Palette (`:root` & section/theme tokens):**
+  - Core `:root`: `--ink: #17182B` (primary display/body ink), `--muted: #687085`, `--paper: #F8F9FF` (body ground), `--violet: #7654DF` (brand purple), `--lav: #E6DFFB` (soft lilac), `--coral: #FF716C`, `--blue: #61BBFA`, `--line: rgba(43,45,82,.12)`, `:focus-visible` outline `#7A66E9`, `::selection` `#DDD3FF` / `#27204E`.
+  - Section & dark surfaces: `#101125` (`.brand-word`), `#111431` (pinned `.story-track` Creation Engine), `#191934` (`.themes` Brand Intelligence), `#181631` (`.player-section` Presentation Mode), `#28264F` (featured `Studio` price card), `#16172E` (`.site-footer`).
+  - Live `.theme-preview` chip & surface tokens: `prism` (`#9774DF` / `#E3DDF8`, chip `#B49AFF`), `night` (`--tp-bg: #11132D`, `--tp-accent: #9C91FF`, `--tp-soft: #373766`, chip `#484775`), `citrus` (`--tp-fg: #254137`, `--tp-accent: #D4793C`, `--tp-soft: #D7E2B0`, chip `#B0CA65`), and `editorial` (`--tp-fg: #3C3130`, `--tp-accent: #A15C73`, `--tp-soft: #E5D1D3`, chip `#D9A8B1`).
+- **Embedded Typography (`@font-face`):** Embed three WOFF2 base64 data URIs for `PitchInter` (`400`, `600`, `700`, `font-display: swap`) with fallback stack `Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`.
+- **Layout & Motion Tokens:** `--nav-h: 70px`, `--ease: cubic-bezier(.22,1,.36,1)`, `--ease-cinema: cubic-bezier(.76,0,.24,1)`, `.container` width `min(1450px, calc(100% - 88px))` (`1180px` / `62px` gutter at `<=1270px`, `calc(100% - 36px)` at `<=690px`).
+
+## Layout & Architecture
+
+- **Next.js Route Wrapper (`src/app/(pitchlane)/pitchlane/route.ts`):** Export `GET()` reading `public/downloads/pitchlane.html` synchronously, appending `<script src="/olp-template-bar.js" defer data-olp-chrome></script>` before `</body>` for `/pitchlane` only (never mutating the disk file), and returning `Content-Type: text/html; charset=utf-8`.
+- **Global Chrome (`pitchlane.html`):** Fixed 3px `.scroll-line` top progress bar, subtle `.page-grain` fractalNoise overlay, and fixed floating glassmorphic `.nav-wrap` / `.site-nav` (`height: 72px` shrinking to `61px` on `.is-scrolled` past `30px`) with 4-diamond `brand-symbol` mark, 4 anchor links (`#features`, `#templates`, `#showcase`, `#pricing`), `"Try the demo"` + `"Get started free →"` triggers (`[data-open-demo]`), and mobile `#menu-btn` / `#mobile-menu`.
+- **Asset Hydration (`#assets-json`):** Inline `<script type="application/json" id="assets-json">` stores 8 base64 WebP images (`cover-iridescent-forms`, `cover-momentum`, `cover-clear-structure`, `cover-fresh-perspective`, `cover-night-shift`, `photo-architectural-geometry`, `photo-sculptural-product`, `photo-design-studio`); startup script hydrates `[data-img]` `src` and `[data-bg]` `backgroundImage`.
+- **Responsive Breakpoints (`<=1270px`, `<=980px`, `<=690px`, `<=375px`):** `<=980px` stacks `.hero-shell`, `.story-layout`, `.themes-grid`, and `.player-header`; `<=690px` switches `.story-track` from pinned `415vh` sticky scrubbing to a stacked static step card list, converts `.layout-options` to a 2×2 grid, stacks `.pricing-grid` and `.use-case-strip` to `1fr`, and swaps desktop nav for `.mobile-menu`.
+
+## Sections
+
+1. **Hero & Layered 3D Editor Scene (`section#home.hero`)** — Two-column (`45% 55%`) hero with `"✦ Introducing a better way to present"` pill, `<h1>` `"Present ideas that actually land."` (gradient-clipped `"actually land."`), `"Start creating — it's free →"` (`[data-open-demo]`) and `"See how it works"` (`#features`) buttons, social-proof avatars (`P`, `L`, `A`), and `#hero-visual` / `#hero-scene`: a 3D perspective `.editor-window` (`"Modern Scale-Up"`, `"Make it impossible to ignore."`, `01 / 12`) flanked by 4 clickable floating mini-slides (`.hero-slide-a..d` triggering template preview or layout studio jumps) and 4 floating badges (`AI outline`, `Auto layout`, `Brand themes`, `Export ready`).
+2. **Marquee Motion Bridge (`div.marquee-band`)** — Ruled horizontal ticker repeating `"LESS FORMATTING. MORE FEELING. ✦ FROM A THOUGHT TO A DECK ✦ DESIGN WITHOUT THE DRAG ✦ BEHIND EVERY GREAT SLIDE IS A STORY"`, pausing on hover.
+3. **Pinned Creation Engine (`section#features.story-track`)** — `415vh` dark (`#111431`) sticky scroll showcase (`PITCHLANE / CREATION ENGINE / 001—004`) mapping scroll progress across 4 phases (`data-phase="0..3"`): `01 / THE SPARK` (typing prompt `"Create a launch presentation for an ambitious new idea."`), `02 / THE STORY` (4-row `.stage-outline`), `03 / THE DESIGN` (fanned 4-card `.stage-deck`), and `04 / THE MOMENT` (`.stage-final` full slide `"Make every moment count."`), paired with clickable `#story-progress` step buttons.
+4. **Interactive Layout Studio (`section#layouts.layout-section`)** — `.lab-shell` (`320px 1fr`) pairing 4 layout selector buttons (`impact` `"Big idea"`, `data` `"Data story"`, `quote` `"Statement"`, `split` `"Split story"`) and `"Surprise me with a layout ↗"` (`#cycle-layout`) with a `16:9` `.lab-live-frame` canvas and `01 / 04`..`04 / 04` counter (`#lab-count`).
+5. **Brand Intelligence Theme Switcher (`section#themes.themes`)** — Dark (`#191934`) split layout with 4 theme chips (`Prism`, `After dark`, `Citrus`, `Editorial`) updating CSS custom properties (`--tp-bg`, `--tp-fg`, `--tp-accent`, `--tp-soft`) on the tilted `#theme-preview` card (`"Ideas are better in color."`).
+6. **Template Showcase Carousel (`section#templates.gallery`)** — Horizontal card row (`#gallery-row`) displaying 5 cover templates (`01 / CREATIVE Iridescent Forms`, `02 / STRATEGY Momentum`, `03 / BUSINESS Clear Structure`, `04 / EDITORIAL Fresh Perspective`, `05 / BOLD Night Shift`) with `#gallery-prev`/`#gallery-next`, counter (`01 / 05`), pointer drag swipe, and `<dialog id="template-dialog">` modal preview.
+7. **Presentation Player & Use Cases (`section#showcase.player-section`)** — Dark (`#181631`) `16:8.1` `.presentation-stage` with 4 slides (`01`–`04`) transitioning via `clip-path: inset(...)` wipes, `#player-prev`/`#player-next`, dot indicators (`#player-dots`), `←`/`→` keyboard navigation, and 3 `.use-case` photo cards (`PITCH THE FUTURE`, `BRING THE TEAM`, `MAKE THE LAUNCH`).
+8. **Concept Pricing, Final CTA & Footer (`section#pricing`, `section.final-cta`, `footer.site-footer`)** — 3-column pricing grid (`Explore` Free, featured `#28264F` `Studio` `$18 / mo*` `MOST POPULAR`, `Together` `Let's talk`) with explicit fictional-demo disclaimer, concentric `.final-orbit` closing CTA (`"Make your next idea unmissable."`), dark `#16172E` 4-column footer, and `<dialog id="demo-dialog">` local outline generator.
+
+## Interactive Mechanics & Logic
+
+- **Scroll & Pointer Engines:** Single `requestAnimationFrame`-throttled scroll handler updates `#scroll-line` width, `.is-scrolled` navbar state, `--hero-scale` (`1` to `0.965`), and pinned `#story-stage` `data-phase` (`0..3`) + `--story-offset` + typed prompt substring. `#hero-visual` tracks `pointermove` (non-touch, desktop, motion-enabled) and exponentially damps `--hero-tilt-x` (`±2deg`) and `--hero-tilt-y` (`±2.5deg`).
+- **Studio, Theme, Gallery & Player Controls:** `setLayout(name)` animates incoming views via Web Animations API (`650ms`); `[data-theme]` chips update `aria-pressed` and `themePreview.dataset.theme`; `moveGallery(index)` translates `#gallery-row` cleanly with `35px` pointer-drag threshold and click-suppression after swipe; `goSlide(next)` runs bidirectional `850ms` `clip-path` wipe animations (`cubic-bezier(.76,0,.24,1)`) with `ArrowLeft`/`ArrowRight` keyboard support on `#presentation-stage`.
+- **Modal Outline Demo (`#demo-dialog`) & Template Inspector (`#template-dialog`):** Native `.showModal()` dialogs enforce single-open exclusivity (`safeShow`), close on backdrop click or `[data-close-dialog]`, and support `Pitch deck`, `Project update`, and `Creative brief` presets in `#demo-form` (validating required `#demo-idea` and rendering a 5-step outline locally after `720ms` or immediately under reduced motion, explicitly stating no backend or AI service is connected).
+
+## Motion & Fallbacks
+
+- **Keyframes & Reveals:** Hero runs `editorEnter`, `slideInA`–`slideInD`, perpetual `floatA`–`floatD`, `badgeIn`, and `scrollDot`; marquee runs `marquee` (`28s linear infinite`); caret blinks via `caret`; dialogs open via `dialogIn`; `.reveal` blocks use `IntersectionObserver` (`threshold: .13`, `rootMargin: '0px 0px -5% 0px'`).
+- **Reduced Motion (`prefers-reduced-motion: reduce`):** Disables smooth scroll, forces `animation-duration` and `transition-duration` to `.01ms`, makes `.reveal` immediately opaque/untransformed, skips WAAPI slide wipes/blur, skips hero pointer tilt loop, and resolves `#demo-form` generation synchronously.
+
+## Assets, Structure & Verification
+
+- **Files:** `public/downloads/pitchlane.html` (standalone HTML embedding 3 `PitchInter` WOFF2 fonts and 8 WebP images in `#assets-json`), `src/app/(pitchlane)/pitchlane/route.ts`, `src/app/(pitchlane)/pitchlane/DESIGN.md`, `src/app/(pitchlane)/pitchlane/PROMPT.md`, and `public/templates/pitchlane/{preview-1600.webp,cover-*.webp,photo-*.webp}`.
+- **Verification:** Confirm `/pitchlane` returns `text/html` matching `public/downloads/pitchlane.html` plus `/olp-template-bar.js`, verify zero console errors and zero external network requests, test pinned `#features` scroll phases, `#layouts` switcher, `#themes` chips, `#templates` carousel/dialog, `#showcase` keyboard slide navigation, and `#demo-dialog` local outline generation, and verify `prefers-reduced-motion: reduce` and `<=690px` mobile layout with zero horizontal overflow.

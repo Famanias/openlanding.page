@@ -1027,10 +1027,12 @@ export function importTemplate() {
     path.join("src", "app", "globals.css"),
     path.join("styles", "globals.css"),
   ]);
-  let cssContent = `@import "tailwindcss";\n\n`;
+  let cssContent = `@import "tailwindcss" source("..");\n\n`;
   if (srcCssPath) {
     const rawCss = fs.readFileSync(srcCssPath, "utf-8");
-    cssContent = rawCss.includes('@import "tailwindcss"') ? rawCss : `${cssContent}${rawCss}`;
+    cssContent = /@import\s+["']tailwindcss["']/.test(rawCss)
+      ? rawCss.replace(/@import\s+["']tailwindcss["']\s*;/g, '@import "tailwindcss" source("..");')
+      : `${cssContent}${rawCss}`;
   }
   // Remove @import directives for CSS packages not installed in the host repo (e.g., tw-animate-css)
   cssContent = cssContent.replace(

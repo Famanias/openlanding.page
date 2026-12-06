@@ -95,9 +95,9 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Build a one-page landing site in Next.js App Router + React + TypeScript + Tailwind CSS v4 for VECTOR/90, a developer tool that maps live runtime systems.",
-      "deliveryMode": "hybrid-embed",
+      "title": "Hero (`section.vector-hero`, `<main id=\"top\">`)",
+      "summary": "— `min-height: 138svh` two-column grid (`minmax(0, 1fr) 240px`): left `.vector-hero-copy` with `\"Runtime intelligence / Build 0.9.4\"`, uppercase `<h1>` `\"Make the invisible stack visible.\"` (`visible.` in `#B8FF57`), lead copy, `\"Initialize view ↘\"` (`.vector-button-primary` to `#system`), and `\"All systems nominal\"` live dot; right `.vector-readout` (`data-vector-depth=\"-0.05\"`) displaying `FIELD READOUT` `06.42` (`latency / ms`) and `PACKETS OBSERVED` `18,432` (`last 60 seconds`); plus bottom-left `.vector-coordinates` (`X 003.14 / Y 090.00 / Z 001.20`) and bottom-right `\"SCROLL TO MOVE THROUGH THE MODEL ↓\"`.",
+      "deliveryMode": "native-whtml",
       "cssSelectors": [
         ".vector-body",
         ".vector-site",
@@ -106,13 +106,96 @@
         ".vector-canvas",
         ".vector-scanlines",
         ".vector-hud",
-        ".12em",
         ".vector-topbar",
         ".vector-wordmark",
-        ".18em",
-        ".vector-slash"
-      ],
-      "customCodeReason": "Uses custom motion or 3D runtime dependencies alongside native Webflow layout elements."
+        ".vector-slash",
+        ".vector-mark",
+        ".vector-nav"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "System (`section#system.vector-section-terminal`)",
+      "summary": "— `01 — System` split grid (`minmax(0, .75fr) minmax(0, 1.25fr)`) on `#030706` (`rgba(3,7,6,.84)`): heading `\"Every service leaves a shape.\"` and trace description paired with `.vector-terminal` (`box-shadow: 9px 9px 0 rgba(184,255,87,.18)`) titled `vector://runtime/trace` showing `$ vector trace --service api-gateway` (`edge-router 12ms`, `auth-service 08ms`, `[warn] cache-layer 61ms`, `billing-worker 14ms`, `path resolved / 04 hops`, `anomaly isolated / cache-layer`) with `::first-line` highlighted in `#B8FF57`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".vector-body",
+        ".vector-site",
+        ".vector-wrap",
+        ".vector-background",
+        ".vector-canvas",
+        ".vector-scanlines",
+        ".vector-hud",
+        ".vector-topbar",
+        ".vector-wordmark",
+        ".vector-slash",
+        ".vector-mark",
+        ".vector-nav"
+      ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Runtime (`section#runtime.vector-section-runtime`)",
+      "summary": "— `02 — Runtime` band on `#071713` (`rgba(7,23,19,.9)`) pairing an oversized `02` `.vector-big-index` + `\"MODEL THE MOTION\"` aside with `\"Observe the system while it is still moving.\"` and a 1px-ruled 3-column `.vector-runtime-list` (`01 Map / every dependency`, `02 Replay / every incident`, `03 Resolve / before impact`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".vector-body",
+        ".vector-site",
+        ".vector-wrap",
+        ".vector-background",
+        ".vector-canvas",
+        ".vector-scanlines",
+        ".vector-hud",
+        ".vector-topbar",
+        ".vector-wordmark",
+        ".vector-slash",
+        ".vector-mark",
+        ".vector-nav"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Signal (`section#signal.vector-section-signal`)",
+      "summary": "— `03 — Signal` split band (`minmax(0, 1fr) minmax(250px, .8fr)`) featuring `\"The signal is in the edges.\"`, `\"Read the protocol ↗\"` button to `#contact`, and a 3-column `.vector-signal-stats` strip (`99.98%` `requests resolved`, `04×` `faster incident review`, `00°` `blind spots`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".vector-body",
+        ".vector-site",
+        ".vector-wrap",
+        ".vector-background",
+        ".vector-canvas",
+        ".vector-scanlines",
+        ".vector-hud",
+        ".vector-topbar",
+        ".vector-wordmark",
+        ".vector-slash",
+        ".vector-mark",
+        ".vector-nav"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Access & Footer (`section#contact.vector-contact`)",
+      "summary": "— `04 — Access` closing band (`min-height: 80svh`, `#071713`) with `\"Enter the system.\"`, `\"hello@vector90.dev ↗\"` mailto CTA, `.vector-contact-panel` (`VECTOR/90` / `READY` / `private beta / 2026` + 7-segment `.vector-progress` bar with 4th cyan cell `#51F6D3`), and `.vector-footer` (`© 1996—2026 VECTOR SYSTEMS`, `BUILD 0.9.4 / ALL SIGNALS CLEAR`, `\"Back to top ↑\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".vector-body",
+        ".vector-site",
+        ".vector-wrap",
+        ".vector-background",
+        ".vector-canvas",
+        ".vector-scanlines",
+        ".vector-hud",
+        ".vector-topbar",
+        ".vector-wordmark",
+        ".vector-slash",
+        ".vector-mark",
+        ".vector-nav"
+      ]
     }
   ],
   "customCodeBlocks": [

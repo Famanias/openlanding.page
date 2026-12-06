@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 /* Calder & Rowe — midnight + gold. Quiet luxury: settle, dissolve. Every colour below is a palette role; everything
    else is a var() or a color-mix() of these. */
