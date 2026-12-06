@@ -9,8 +9,10 @@ const templateRouting = createTemplateRouting(RAW_TEMPLATES.map(template => temp
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  enablePrerenderSourceMaps: false,
+  productionBrowserSourceMaps: false,
   // Cap static-generation workers: the default (one per core) ran out of memory on shared dev machines.
-  experimental: { cpus: 1, agentUpgrade: "security" },
+  experimental: { cpus: 1, serverSourceMaps: false, agentUpgrade: "security" },
   partialPrefetching: true,
   turbopack: {
     // Allow resolving dependencies when run from a worktree without scanning parent checkouts.

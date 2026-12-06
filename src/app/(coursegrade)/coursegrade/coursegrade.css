@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 @theme inline {
   --font-serif: var(--font-serif), "Source Serif 4", Georgia, serif;

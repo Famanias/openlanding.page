@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 /* Local animation properties do not invalidate every botanical descendant. */
 @property --fl-gather { syntax: "<number>"; inherits: false; initial-value: 1; }

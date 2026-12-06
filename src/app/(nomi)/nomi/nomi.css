@@ -7,7 +7,7 @@
 /* Hallmark · dismissed 25 · the success message is one nine-word sentence inside a form tray, not running prose */
 /* Hallmark · answered F7 · the pill radius sits on meters, chips and the nav underline, which are tags and controls, not containers */
 /* Hallmark · answered F8 · the header's hairline progress rule is chrome; the page's one choreography is the pinned stage, and the hero lift is the hand-off into it */
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @import "./tokens.css";
 @import "./base.css";
 

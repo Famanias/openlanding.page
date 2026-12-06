@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 /* ─────────────── Satsuma tokens: reels, in segments ─────────────── */
 @theme static {

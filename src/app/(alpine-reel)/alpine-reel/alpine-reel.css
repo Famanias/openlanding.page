@@ -4,7 +4,7 @@
 /* Hallmark · waive 7b · pure snow ink is the material specification · high contrast keeps facts legible on abyss */
 /* Hallmark · waive 24b · half-step offsets are intentional · the supplied art direction uses film-frame rhythm */
 /* Hallmark · waive 38iii · ice-blue second line is intentional · it identifies the active peak signature */
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 :root {
   --arl-abyss: #040B16;

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 /* ─────────────── KŌJI design tokens: concrete, plus one signal ─────────────── */
 @theme {

@@ -2,7 +2,7 @@
  * Motion identity: precise and physical. Verbs: cleave (diagonal cuts, shard flights) and settle (spring lift and land).
  * Palette: ink, paper, white, slate, mist, haze, cobalt, emerald. Tints come only from color-mix().
  */
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 @theme {
   --color-fc-ink: #0F1117;

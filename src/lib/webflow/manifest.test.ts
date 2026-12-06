@@ -187,4 +187,13 @@ describe("webflow manifest builder", () => {
       ])
     );
   });
+
+  it("strips scoped @import directives from Webflow custom CSS blocks", () => {
+    const blocks = extractCustomCodeBlocks({
+      slug: "snoot",
+      title: "Snoot",
+      cssSources: [`@import "tailwindcss" source("..");\n@import "tailwindcss/theme.css" layer(theme);\n.rule { color: red; }`],
+    });
+    expect(blocks[0]?.code).toBe(".rule { color: red; }");
+  });
 });
