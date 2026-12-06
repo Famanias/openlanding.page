@@ -14,6 +14,12 @@ function request(body: string = '{"dir":"up"}', cookie?: string, origin = "https
 afterEach(() => vi.unstubAllEnvs());
 
 describe("one active vote per visitor", () => {
+  it("supports seeded counts in MemoryVoteStore without marking visitors as having voted", async () => {
+    const store = new MemoryVoteStore({ orrery: { up: 3, down: 1 } });
+    expect(await store.counts(["orrery", "koji"])).toEqual({ orrery: { up: 3, down: 1 }, koji: { up: 0, down: 0 } });
+    expect(await store.mine(["orrery", "koji"], "visitor")).toEqual({});
+    expect(await store.vote("orrery", "visitor", "up")).toEqual({ up: 4, down: 1, myVote: "up", accepted: true });
+  });
   it("revokes each direction exactly once under concurrent requests and permits a new choice", async () => {
     for (const dir of ["up", "down"] as const) {
       const store = new MemoryVoteStore();

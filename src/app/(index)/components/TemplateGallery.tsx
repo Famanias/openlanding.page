@@ -13,6 +13,7 @@ import { filterTemplates, sortTemplates, type GalleryFilters } from "../data/fil
 import { FilterBar } from "./FilterBar";
 import { TemplateCard } from "./TemplateCard";
 import { updateGalleryFilters } from "./useGalleryFilters";
+import type { useGalleryDownloads } from "./useGalleryDownloads";
 import type { useGalleryVotes } from "./useGalleryVotes";
 
 export interface TemplateGalleryProps {
@@ -20,9 +21,10 @@ export interface TemplateGalleryProps {
   filters: GalleryFilters;
   keyboardInput: boolean;
   votes: ReturnType<typeof useGalleryVotes>;
+  downloads?: ReturnType<typeof useGalleryDownloads>;
 }
 
-export function TemplateGallery({ templates, filters, keyboardInput, votes }: TemplateGalleryProps) {
+export function TemplateGallery({ templates, filters, keyboardInput, votes, downloads }: TemplateGalleryProps) {
   const query = useDeferredValue(filters.query);
   const activeCategory = filters.category;
 
@@ -49,6 +51,7 @@ export function TemplateGallery({ templates, filters, keyboardInput, votes }: Te
     filters.sort,
     filters.dir,
     votes.counts,
+    downloads?.counts,
   );
 
   const handleSelectCategory = (category: CategoryId) => updateGalleryFilters({ category });
@@ -109,6 +112,8 @@ export function TemplateGallery({ templates, filters, keyboardInput, votes }: Te
                 votePending={Boolean(votes.pending)}
                 voteError={votes.errors[template.slug]}
                 onVote={(dir) => votes.vote(template.slug, dir)}
+                downloadCount={downloads?.counts?.[template.slug]}
+                onDownloaded={() => downloads?.increment(template.slug)}
                 instantMotion={keyboardInput || Boolean(filters.query)}
               />
             ))}

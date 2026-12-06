@@ -42,6 +42,20 @@ test("likes sort reconciles late counts with latest-date ties", async ({ page })
   await expect(page.locator("article h3").first()).toHaveText(TEMPLATES[0].title);
 });
 
+test("most downloads sort orders by download counts and shows count badges on cards", async ({ page }) => {
+  await page.route("**/api/downloads", (route) =>
+    route.fulfill({ json: { orrery: 14, koji: 3 } }),
+  );
+  await page.goto("/");
+  const orreryCard = page.locator('article:has(h3 a[href="/templates/orrery"])');
+  await expect(orreryCard.locator(".download-count-badge")).toHaveText("14");
+  const sort = page.getByRole("combobox", { name: "Sort by" });
+  await sort.selectOption("downloads-desc");
+  await expect(page).toHaveURL(/sort=downloads/);
+  await expect(page.locator("article h3").first()).toHaveText("Orrery");
+  await expect(page.locator("article h3").nth(1)).toHaveText("KŌJI");
+});
+
 test("votes can be restored, revoked with the keyboard and cast again", async ({ page, context }) => {
   await page.goto("/?q=orrery");
   const card = page.locator("article");

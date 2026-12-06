@@ -138,6 +138,7 @@ expect(html).toContain('href="/templates/tally"');
       "TemplateCard.tsx",
       "FilterBar.tsx",
       "McpSetupDialog.tsx",
+      "useGalleryDownloads.ts",
       "useGalleryVotes.ts",
       "../data/filters.ts",
       "detail/detail-content.ts",
