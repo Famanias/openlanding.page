@@ -11,6 +11,7 @@ import {
 import { GalleryTabs } from "./GalleryTabs";
 import { TemplateGallery } from "./TemplateGallery";
 import { updateGalleryFilters, useGalleryFilters, useGalleryView } from "./useGalleryFilters";
+import { useGalleryDownloads } from "./useGalleryDownloads";
 import { useGalleryVotes } from "./useGalleryVotes";
 
 export { COMMUNITY_SUBMISSION_OPEN_EVENT, requestOpenCommunitySubmission };
@@ -24,6 +25,7 @@ export function GalleryShell({ templates }: GalleryShellProps) {
   const view = useGalleryView();
   const slugs = useMemo(() => templates.map((template) => template.slug), [templates]);
   const votes = useGalleryVotes(slugs);
+  const downloads = useGalleryDownloads(slugs);
   const [keyboardInput, setKeyboardInput] = useState(false);
 
   useEffect(() => {
@@ -66,7 +68,13 @@ export function GalleryShell({ templates }: GalleryShellProps) {
             onOpenSubmit={requestOpenCommunitySubmission}
           />
         ) : (
-          <TemplateGallery templates={templates} filters={filters} keyboardInput={keyboardInput} votes={votes} />
+          <TemplateGallery
+            templates={templates}
+            filters={filters}
+            keyboardInput={keyboardInput}
+            votes={votes}
+            downloads={downloads}
+          />
         )}
       </div>
     </section>

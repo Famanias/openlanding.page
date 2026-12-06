@@ -108,6 +108,7 @@ describe("gallery sorting", () => {
   const items = [newer, older, latest];
   it("validates URL sort values and defaults to latest added", () => {
     expect(readFilters("?sort=likes&dir=asc")).toMatchObject({ sort: "likes", dir: "asc" });
+    expect(readFilters("?sort=downloads")).toMatchObject({ sort: "downloads", dir: "desc" });
     expect(readFilters("?sort=bad&dir=bad")).toMatchObject({ sort: "date", dir: "desc" });
   });
   it("sorts dates and append-order ties in both directions without mutating input", () => {
@@ -119,6 +120,12 @@ describe("gallery sorting", () => {
     const counts = { orrery: { up: 9, down: 99 }, koji: { up: 2, down: 0 }, keytu: { up: 2, down: 5 } };
     expect(sortTemplates(items, "likes", "desc", counts)).toEqual([older, latest, newer]);
     expect(sortTemplates(items, "likes", "asc", counts)).toEqual([latest, newer, older]);
+  });
+  it("sorts downloads descending, breaks ties by latest added, and falls back to latest added while loading", () => {
+    const downloadCounts = { orrery: 4, koji: 1 };
+    expect(sortTemplates(items, "downloads", "desc", undefined, downloadCounts)).toEqual([older, newer, latest]);
+    expect(sortTemplates(items, "downloads", "desc")).toEqual([latest, newer, older]);
+    expect(sortTemplates(items, "downloads", "desc", undefined, {})).toEqual([latest, newer, older]);
   });
   it("uses latest-added order while counts load, and treats missing counts as zero", () => {
     expect(sortTemplates(items, "likes", "asc")).toEqual([latest, newer, older]);

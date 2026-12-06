@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { TEMPLATES } from "../../../(index)/data/templates";
 import { isAiSourceId } from "../../../../lib/analytics/ai-attribution";
 import { getAnalyticsRuntime } from "../../../../lib/analytics/store";
-import { getDownloadRuntime, handleDownloadTrack } from "../../../../lib/downloads";
+import { getDownloadRuntime, handleDownloadTrack, isLocalDownloadRequest } from "../../../../lib/downloads";
 import { voteError } from "../../../../lib/votes/http";
 
 const downloadableSlugs = new Set<string>(
@@ -15,7 +15,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ sl
     const { store, secret } = getDownloadRuntime();
     const response = await handleDownloadTrack(request, slug, downloadableSlugs, store, secret);
 
-    if (response.status === 200) {
+    if (response.status === 200 && !isLocalDownloadRequest(request)) {
       try {
         const rawSource = request.nextUrl.searchParams.get("ai_source");
         const ai_source = isAiSourceId(rawSource) ? rawSource : undefined;

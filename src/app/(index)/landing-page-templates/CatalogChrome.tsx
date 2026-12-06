@@ -39,10 +39,12 @@ export function CatalogBreadcrumb({
 export function CatalogChrome({
   breadcrumbs,
   currentNav,
+  defaultProjectType,
   children,
 }: {
   breadcrumbs?: readonly HubBreadcrumbItem[];
   currentNav?: SiteNavSection;
+  defaultProjectType?: "free" | "private";
   children: React.ReactNode;
 }) {
   return (
@@ -56,7 +58,7 @@ export function CatalogChrome({
         </div>
       </main>
 
-      <Footer />
+      <Footer defaultProjectType={defaultProjectType} />
     </div>
   );
 }

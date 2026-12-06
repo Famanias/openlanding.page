@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Copy, DownloadSimple, Check, ThumbsUp, ThumbsDown, Info } from "@phosphor-icons/react/dist/ssr";
 import type { GalleryTemplate } from "../data/categories";
-import { downloadStandalone } from "../lib/download";
+import { downloadStandalone, isLocalDownloadClient } from "../lib/download";
 import { templatePath } from "../../../lib/template-routing";
 import { templateDetailPath } from "../../../lib/catalog-routes";
 import { McpSetupDialog, type PromptCopyKind } from "./McpSetupDialog";
@@ -22,9 +22,11 @@ export interface TemplateCardProps {
   template: GalleryTemplate; isEager?: boolean; instantMotion?: boolean;
   counts?: VoteCounts; myVote?: VoteDirection; votesReady?: boolean; votePending?: boolean;
   voteError?: string; onVote?: (dir: VoteDirection) => void;
+  downloadCount?: number; onDownloaded?: () => void;
 }
 export function TemplateCard({ template, isEager = false, instantMotion = false,
-  counts = { up: 0, down: 0 }, myVote, votesReady = false, votePending = false, voteError, onVote }: TemplateCardProps) {
+  counts = { up: 0, down: 0 }, myVote, votesReady = false, votePending = false, voteError, onVote,
+  downloadCount = 0, onDownloaded }: TemplateCardProps) {
   const [copiedAction, setCopiedAction] = useState<PromptCopyKind | "template" | null>(null);
   const [copyError, setCopyError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -50,6 +52,7 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
     try {
       await downloadStandalone(template.slug);
       setCopiedAction("template");
+      if (!isLocalDownloadClient()) onDownloaded?.();
     } catch { setCopyError("Couldn't download. Please try again."); }
     finally { setBusy(false); }
   };
@@ -95,13 +98,18 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
             </div>
             <button type="button" onClick={handleDownloadTemplate} aria-live="polite" aria-label={copiedAction === "template" ? "Downloaded HTML" : "Download HTML"}
               aria-description={template.hasDownload ? undefined : "The standalone HTML export is coming soon."}
-              title={!template.hasDownload ? "HTML coming soon" : copiedAction === "template" ? "Downloaded HTML" : "Download HTML"}
+              title={!template.hasDownload ? "HTML coming soon" : copiedAction === "template" ? "Downloaded HTML" : downloadCount > 0 ? `Download HTML (${downloadCount})` : "Download HTML"}
               disabled={busy || !template.hasDownload} aria-busy={busy} data-copied={copiedAction === "template"} className="card-action-btn">
               <span className="copy-icon-stack" aria-hidden="true">
                 <DownloadSimple className="copy-icon-default" size={16} />
                 <Check className="copy-icon-success" size={16} />
                 <span className="copy-spinner" />
               </span>
+              {template.hasDownload && (
+                <span className="download-count-badge" data-has-downloads={downloadCount > 0} aria-hidden="true">
+                  {downloadCount}
+                </span>
+              )}
             </button>
           </div>
           <div className="card-votes" role="group" aria-label={`Rate ${template.title}`} aria-busy={votePending}>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME, SITE_NAME_SPACED, SITE_URL } from "@/lib/site";
+import { HireMePopup } from "./components/HireMePopup";
 import "./index.css";
 
 const geistSans = Geist({
@@ -63,6 +64,7 @@ export default function IndexLayout({ children }: { children: React.ReactNode })
       <body className="antialiased">
         {children}
         <Suspense fallback={null}>
+          <HireMePopup />
           <Analytics />
         </Suspense>
       </body>

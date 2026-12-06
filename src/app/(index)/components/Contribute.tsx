@@ -1,7 +1,7 @@
 import React from "react";
 import { ContributeForm } from "./ContributeForm";
 
-export function Contribute() {
+export function Contribute({ defaultProjectType = "free" }: { defaultProjectType?: "free" | "private" } = {}) {
   return (
     <div className="contact-block">
       <div className="page-container contribute-inner">
@@ -11,7 +11,7 @@ export function Contribute() {
           <p>No name needed. Share your email and tell us about your idea if you like.</p>
           <p className="request-direct-email">Email me directly at <a href="mailto:famianas.dev@gmail.com">famianas.dev@gmail.com</a>.</p>
         </div>
-        <ContributeForm />
+        <ContributeForm defaultProjectType={defaultProjectType} />
       </div>
     </div>
   );

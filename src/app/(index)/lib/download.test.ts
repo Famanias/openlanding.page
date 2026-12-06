@@ -46,4 +46,11 @@ describe("native standalone downloads",()=>{
     trackDownload("koji");
     expect(sendBeacon).toHaveBeenCalledExactlyOnceWith("/api/downloads/koji?ai_source=chatgpt");
   });
+  it("skips download tracking on localhost",()=>{
+    const sendBeacon=vi.fn(()=>true);
+    vi.stubGlobal("navigator",{sendBeacon});
+    vi.stubGlobal("window",{location:{hostname:"localhost"}});
+    trackDownload("cinder");
+    expect(sendBeacon).not.toHaveBeenCalled();
+  });
 });
