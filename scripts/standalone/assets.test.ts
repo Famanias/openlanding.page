@@ -86,6 +86,31 @@ describe("standalone asset handling", () => {
     expect(store.add("/assets/art.png")).toMatch(/^data:image\/jpeg;base64,/);
   });
 
+  it("optimizes large JPEG and animated GIF artwork to WebP when enabled", async () => {
+    const { default: sharp } = await import("sharp");
+    const root = fixture();
+    const jpgW = 800, jpgH = 800;
+    const jpgRaw = Buffer.alloc(jpgW * jpgH * 3);
+    for (let i = 0; i < jpgRaw.length; i++) jpgRaw[i] = (i * 131 + (i >> 8) * 37) & 255;
+    await sharp(jpgRaw, { raw: { width: jpgW, height: jpgH, channels: 3 } }).jpeg({ quality: 100 }).toFile(path.join(root, "public/templates/example/hero.jpg"));
+
+    const gifW = 480, gifH = 270, frames = 10;
+    const gifRaw = Buffer.alloc(gifW * gifH * frames * 3);
+    for (let i = 0; i < gifRaw.length; i++) gifRaw[i] = ((i * 17) ^ (i >> 5)) & 255;
+    await sharp(gifRaw, { raw: { width: gifW, height: gifH * frames, channels: 3, pageHeight: gifH } }).gif().toFile(path.join(root, "public/templates/example/loop.gif"));
+
+    const store = new AssetStore(root);
+    const jpegUri = await store.prepare("/templates/example/hero.jpg", true);
+    const gifUri = await store.prepare("/templates/example/loop.gif", true);
+    expect(jpegUri).toMatch(/^data:image\/webp;base64,/);
+    expect(gifUri).toMatch(/^data:image\/webp;base64,/);
+    const gifMeta = await sharp(Buffer.from(gifUri.split(",")[1], "base64"), { animated: true }).metadata();
+    expect(gifMeta.pages).toBe(frames);
+
+    const untouched = await new AssetStore(root).prepare("/templates/example/art.svg", true);
+    expect(untouched).toMatch(/^data:image\/svg\+xml;base64,/);
+  });
+
   it("adapts srcsets, SVG hrefs, background images and same-page links without changing other props", () => {
     const store = new AssetStore(fixture());
     const uri = store.add("/templates/example/art.svg");

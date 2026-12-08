@@ -5,7 +5,7 @@
   "description": "A small crew of human strategists and AI agents who clean, wire, and run your HubSpot, Salesforce, or Pipedrive CRM every week.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/tidewell",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/downloads/tidewell.html",
   "manifestUrl": "https://www.openlanding.page/copy/tidewell-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/tidewell-webflow-prompt.md",
   "variables": {

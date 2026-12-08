@@ -4,6 +4,7 @@ Import the **Tidewell** (Digital Experience & Technology) landing page template 
 
 - **Live Reference:** https://www.openlanding.page/templates/tidewell
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/tidewell-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/tidewell.html
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
