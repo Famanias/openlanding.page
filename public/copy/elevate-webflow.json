@@ -1,0 +1,442 @@
+{
+  "slug": "elevate",
+  "title": "Elevate",
+  "industry": "Digital Experience & Technology",
+  "description": "Boutique web design studio building marketing websites, website redesigns, and conversion-focused landing pages with done-for-you launch and 100% client ownership.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/elevate",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/elevate-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/elevate-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Elevate Tokens",
+    "colors": [
+      {
+        "name": "Color / Canvas",
+        "cssVar": "--canvas",
+        "value": "#FFFFFF",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Surface Subtle",
+        "cssVar": "--surface-subtle",
+        "value": "#F3F6FB",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Surface Frost",
+        "cssVar": "--surface-frost",
+        "value": "#F7F9FD",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Surface Sky",
+        "cssVar": "--surface-sky",
+        "value": "#E7F1FC",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Surface Amber Soft",
+        "cssVar": "--surface-amber-soft",
+        "value": "#FDF5E4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Navy",
+        "cssVar": "--navy",
+        "value": "#111F3C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Navy Deep",
+        "cssVar": "--navy-deep",
+        "value": "#0B1426",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Navy Elevated",
+        "cssVar": "--navy-elevated",
+        "value": "#192C52",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink",
+        "cssVar": "--ink",
+        "value": "#0F1A30",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Secondary",
+        "cssVar": "--ink-secondary",
+        "value": "#3E4C66",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Muted",
+        "cssVar": "--ink-muted",
+        "value": "#5A6882",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent",
+        "cssVar": "--accent",
+        "value": "#E8A71A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Bright",
+        "cssVar": "--accent-bright",
+        "value": "#F4C14B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Deep",
+        "cssVar": "--accent-deep",
+        "value": "#9E6600",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Ink",
+        "cssVar": "--accent-ink",
+        "value": "#111F3C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Hairline",
+        "cssVar": "--border-hairline",
+        "value": "rgba(17, 31, 60, 0.09)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Control",
+        "cssVar": "--border-control",
+        "value": "rgba(17, 31, 60, 0.22)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Dark",
+        "cssVar": "--border-dark",
+        "value": "rgba(244, 247, 252, 0.16)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Error",
+        "cssVar": "--error",
+        "value": "#B42318",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Error Bg",
+        "cssVar": "--error-bg",
+        "value": "#FEF3F2",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "var(--font-plus-jakarta)",
+        "fallback": "ui-sans-serif, system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Body",
+        "cssVar": "--font-body",
+        "family": "DM Sans",
+        "fallback": "ui-sans-serif, system-ui, sans-serif",
+        "googleFont": "DM Sans"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "JetBrains Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "JetBrains Mono"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "var(--font-body)",
+        "fallback": "system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Plus Jakarta Sans",
+        "cssVar": "--font-plus-jakarta-sans",
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / DM Sans",
+        "cssVar": "--font-dm-sans",
+        "family": "DM Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "DM Sans"
+      },
+      {
+        "name": "Font / JetBrains Mono",
+        "cssVar": "--font-jetbrains-mono",
+        "family": "JetBrains Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "JetBrains Mono"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Size / Shadow Floating",
+        "cssVar": "--shadow-floating",
+        "value": "0 24px 60px -18px rgba(17, 31, 60, 0.14), 0 4px 16px -4px rgba(17, 31, 60, 0.06)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Shadow Nav",
+        "cssVar": "--shadow-nav",
+        "value": "0 12px 32px -10px rgba(17, 31, 60, 0.12), 0 2px 6px rgba(17, 31, 60, 0.04)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Shadow Card",
+        "cssVar": "--shadow-card",
+        "value": "0 14px 36px -16px rgba(17, 31, 60, 0.1), 0 1px 3px rgba(17, 31, 60, 0.04)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Shadow Pill Navy",
+        "cssVar": "--shadow-pill-navy",
+        "value": "0 10px 24px -8px rgba(17, 31, 60, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Shadow Pill Amber",
+        "cssVar": "--shadow-pill-amber",
+        "value": "0 12px 28px -8px rgba(232, 167, 26, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
+        "isCustomExpression": false
+      }
+    ]
+  },
+  "assets": [
+    {
+      "fileName": "elevate.webp",
+      "publicPath": "https://www.openlanding.page/gallery/elevate.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "01-hero-daylight-meadow_2e2cd4cd.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/01-hero-daylight-meadow_2e2cd4cd.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "02-bento-preview-horizon_aefd6907.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/02-bento-preview-horizon_aefd6907.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "03-bento-launch-wildflowers_6a4a5752.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/03-bento-launch-wildflowers_6a4a5752.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "04-services-mountain-horizon_5934d172.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/04-services-mountain-horizon_5934d172.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "05-process-rolling-hills_80526a7b.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/05-process-rolling-hills_80526a7b.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "06-audience-service-owner_709e606d.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/06-audience-service-owner_709e606d.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "07-audience-clinic-director_b42a06b8.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/07-audience-clinic-director_b42a06b8.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "08-audience-startup-founder_56a67f74.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/08-audience-startup-founder_56a67f74.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "09-advantage-sunlit-meadow_31d6ae93.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/09-advantage-sunlit-meadow_31d6ae93.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "10-footer-dusk-horizon_0f22a17c.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/10-footer-dusk-horizon_0f22a17c.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "elevate-icon.svg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/elevate-icon.svg",
+      "contentType": "image/svg+xml",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/elevate/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "01-rooted-full.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/showcase/01-rooted-full.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "01-rooted-hero.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/showcase/01-rooted-hero.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "02-tolvar-full.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/showcase/02-tolvar-full.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "02-tolvar-hero.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/showcase/02-tolvar-hero.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "03-radius-full.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/showcase/03-radius-full.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "03-radius-hero.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/showcase/03-radius-hero.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "04-understudy-full.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/showcase/04-understudy-full.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "04-understudy-hero.jpg",
+      "publicPath": "https://www.openlanding.page/templates/elevate/showcase/04-understudy-hero.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Daylight Sky & Wildflower Hero (`DaylightHero.tsx`)",
+      "summary": "— Centered hero over `hero-daylight-meadow` parallax backdrop (`fadeBottom=\"soft\"`, `objectPosition=\"50% 62%\"`). Pairs `MaskedTextReveal` H1 (`\"Websites [Emblem] Built Direct\"` with spring hover tilt on `ElevateEmblemTile`), subtitle, `\"Start a project\"` (amber pill) + `\"See how we build\"` CTAs, unboxed `HERO_TRUST_PILLARS` (`Done-for-you launch`, `100% client ownership`, `Direct with builders`), and a lower 6-item `STUDIO_FOCUS_PILLARS` capability strip (`Marketing Websites` through `Full Ownership`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".atmosphere-fallback-daylight",
+        ".hero-masked-line"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Craft Bento & Ownership Seal (`CraftBentoSection.tsx`)",
+      "summary": "— Section `#craft` (`\"Built to launch with confidence\"`) leads with a warm parchment `#FAF6EE` spotlight card (`\"We handle the technical setup. You own 100% at handoff.\"`, `\"See live examples\"` jump CTA) paired with `HandoverCertificateMockup`: a browser-framed 16-petal SVG golden rosette `\"100% OWNED\"` medallion alongside the handover ledger (`Domain & DNS: Included`, `Hosting & SSL: Included`, `Full Codebase: Transferred`). Below sit 3 uniform-height micro-UI cards (`Direct builder access`, `Early live previews` milestone curve across `BENTO_PREVIEW_MILESTONES`, and `Transparent milestones`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Selected Live Website Showcase (`WebsiteShowcaseSection.tsx`)",
+      "summary": "— Section `#work` (`\"Live websites we have built\"`) presents a browser-framed spotlight viewer with `ArrowLeft`/`ArrowRight` steppers (`01 / 04` `aria-live=\"polite\"`) and 4 clickable project tabs (`SHOWCASE_PROJECTS`: `01 ROOTED` Consumer App, `02 Tolvar Earthworks` Local Service, `03 RADIUS` Urban Mobility, `04 Understudy` Career Studio). Clicking a capture opens a scrollable full-page lightbox preview modal (pausing Lenis scroll, supporting `Escape`/`ArrowLeft`/`ArrowRight`, and linking directly to live sites or `#contact`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Live Structure Comparison Previewer (`LiveStructureSection.tsx`)",
+      "summary": "— Section `#services` (`\"See how structure changes everything\"`) over `structure-mountain-horizon` transitions via `PerspectiveScrollStage`. Features a 3-tab `SERVICE_SCOPES` selector (`Marketing websites`, `Website redesigns`, `Conversion landing pages`) updating an interactive browser mockup with pointer-draggable and keyboard-accessible (`Home`/`End`/range slider) `Before | Split | After` presets (`16%` / `50%` / `84%`, default `66%`) comparing a cluttered legacy template against a clean structured build alongside 4 live `getStructuralCriteria` cards (`Offer clarity`, `Visual hierarchy`, `Mobile scan`, `Contact path`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Orbital Delivery Hub & Process Slide Deck (`OrbitalProcessSection.tsx`, `ProcessSlideDeck.tsx`)",
+      "summary": "— Section `#process` splits into two acts:",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Audience Fit & Studio Advantage (`AudienceComparisonSection.tsx`)",
+      "summary": "— Part A (`\"Built for teams that care\"`) pairs prev/next focus controls with 3 tinted `CurtainImageReveal` cards (`Local service businesses`, `Boutique clinics & practices`, `Startups & founders` using studio photography and direct scope prefill). Part B (`\"Clear craft without agency overhead\"`) over `comparison-sunlit-meadow` floats 3 `STUDIO_ADVANTAGE_CARDS` above the 5-row `COMPARISON_ROWS` Elevate vs. alternatives ledger.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Frequently Asked Questions (`FaqSection.tsx`)",
+      "summary": "— Section `#faq` (`\"Straight answers\"`) presents a centered 6-item `FAQ_ENTRIES` accordion with rotating `+` indicators and `AnimatePresence` height transitions.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hero-masked-line"
+      ]
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Dusk Inquiry Footer & Client Intake Sheet (`DuskInquiryFooter.tsx`)",
+      "summary": "— Section `#contact` over `dusk-closing-horizon` (`\"Ready to build direct?\"`) offers `mailto:team@elevatewebstudio.design` + clipboard copy (`aria-live=\"polite\"`) above a floating white 5-field inquiry card (`name`, `email`, optional `currentUrl`, scope radios/pills synced from Showcase/Services/Audience CTAs, and `note` >= 10 chars) showing inline field validation and a local submission summary card with reset action, above a floating rounded footer card (`Back to top`, copyright).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".atmosphere-fallback-dusk"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "elevate-styles-1",
+      "location": "head",
+      "title": "Elevate Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 6400,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": ":root {\r\n  /* Luminous Daylight Canvas + Elevate Navy & Golden Amber */\r\n  --canvas: #FFFFFF;\r\n  --surface-subtle: #F3F6FB;\r\n  --surface-frost: #F7F9FD;\r\n  --surface-sky: #E7F1FC;\r\n  --surface-amber-soft: #FDF5E4;\r\n\r\n  --navy: #111F3C;\r\n  --navy-deep: #0B1426;\r\n  --navy-elevated: #192C52;\r\n  --ink: #0F1A30;\r\n  --ink-secondary: #3E4C66;\r\n  --ink-muted: #5A6882;\r\n\r\n  --accent: #E8A71A;\r\n  --accent-bright: #F4C14B;\r\n  --accent-deep: #9E6600;\r\n  --accent-ink: #111F3C;\r\n\r\n  --border-hairline: rgba(17, 31, 60, 0.09);\r\n  --border-control: rgba(17, 31, 60, 0.22);\r\n  --border-dark: rgba(244, 247, 252, 0.16);\r\n\r\n  --error: #B42318;\r\n  --error-bg: #FEF3F2;\r\n\r\n  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;\r\n  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;\r\n  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;\r\n\r\n  --shadow-floating: 0 24px 60px -18px rgba(17, 31, 60, 0.14), 0 4px 16px -4px rgba(17, 31, 60, 0.06);\r\n  --shadow-nav: 0 12px 32px -10px rgba(17, 31, 60, 0.12), 0 2px 6px rgba(17, 31, 60, 0.04);\r\n  --shadow-card: 0 14px 36px -16px rgba(17, 31, 60, 0.1), 0 1px 3px rgba(17, 31, 60, 0.04);\r\n  --shadow-pill-navy: 0 10px 24px -8px rgba(17, 31, 60, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);\r\n  --shadow-pill-amber: 0 12px 28px -8px rgba(232, 167, 26, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45);\r\n}\r\n\r\n@theme inline {\r\n  --font-sans: var(--font-body);\r\n  --font-display: var(--font-display);\r\n  --font-mono: var(--font-mono);\r\n}\r\n\r\nhtml {\r\n  overflow-x: clip;\r\n  background-color: var(--canvas);\r\n  color: var(--ink);\r\n  font-family: var(--font-body);\r\n  -webkit-font-smoothing: antialiased;\r\n  -moz-osx-font-smoothing: grayscale;\r\n}\r\n\r\nbody {\r\n  overflow-x: clip;\r\n  background-color: var(--canvas);\r\n  color: var(--ink);\r\n  margin: 0;\r\n  line-height: 1.6;\r\n  caret-color: var(--accent-deep);\r\n}\r\n\r\n::selection {\r\n  background-color: var(--accent);\r\n  color: var(--accent-ink);\r\n}\r\n\r\nh1,\r\nh2,\r\nh3,\r\nh4,\r\n.font-display {\r\n  font-family: var(--font-display);\r\n  font-style: normal;\r\n  text-wrap: balance;\r\n}\r\n\r\n.font-mono-tabular {\r\n  font-family: var(--font-mono);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* Skip link */\r\n.skip-link {\r\n  position: fixed;\r\n  top: -100px;\r\n  left: 1rem;\r\n  z-index: 600;\r\n  padding: 0.75rem 1.25rem;\r\n  border-radius: 9999px;\r\n  background-color: var(--navy);\r\n  color: #ffffff;\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-size: 0.875rem;\r\n  text-decoration: none;\r\n  box-shadow: var(--shadow-nav);\r\n}\r\n\r\n.skip-link:focus-visible {\r\n  top: 1rem;\r\n  outline: 2px solid var(--accent);\r\n  outline-offset: 3px;\r\n}\r\n\r\n/* Anchored scroll offset for floating header */\r\nsection[id] {\r\n  scroll-margin-top: 6rem;\r\n}\r\n\r\n/* Crisp focus rings */\r\n:where(a, button, input, textarea, [tabindex]):focus-visible {\r\n  outline: 2px solid var(--navy);\r\n  outline-offset: 2px;\r\n}\r\n\r\n.dark-surface :where(a, button, input, textarea, [tabindex]):focus-visible {\r\n  outline: 2px solid var(--accent-bright);\r\n  outline-offset: 3px;\r\n}\r\n\r\n/* Tactile reference-inspired pill buttons */\r\n.btn-pill-navy {\r\n  background: linear-gradient(180deg, #1b2f58 0%, #111f3c 100%);\r\n  color: #ffffff;\r\n  box-shadow: var(--shadow-pill-navy);\r\n  border: 1px solid rgba(255, 255, 255, 0.14);\r\n}\r\n\r\n.btn-pill-navy:hover {\r\n  background: linear-gradient(180deg, #22396a 0%, #16284d 100%);\r\n}\r\n\r\n.btn-pill-amber {\r\n  background: linear-gradient(180deg, #f3ba3c 0%, #e09c12 100%);\r\n  color: #111f3c;\r\n  box-shadow: var(--shadow-pill-amber);\r\n  border: 1px solid rgba(158, 102, 0, 0.35);\r\n}\r\n\r\n.btn-pill-amber:hover {\r\n  background: linear-gradient(180deg, #f6c453 0%, #e8a71a 100%);\r\n}\r\n\r\n.btn-pill-light {\r\n  background-color: rgba(255, 255, 255, 0.94);\r\n  color: var(--navy);\r\n  border: 1px solid rgba(17, 31, 60, 0.12);\r\n  box-shadow: 0 8px 20px -10px rgba(17, 31, 60, 0.16);\r\n}\r\n\r\n.btn-pill-light:hover {\r\n  background-color: #ffffff;\r\n  border-color: rgba(17, 31, 60, 0.22);\r\n}\r\n\r\n/* Metallic golden-amber centerpiece type on the midnight-navy obsidian bento card */\r\n.metallic-amber-text {\r\n  background: linear-gradient(180deg, #fbe29d 0%, #e8a71a 52%, #8e5f0d 100%);\r\n  -webkit-background-clip: text;\r\n  background-clip: text;\r\n  color: transparent;\r\n}\r\n\r\n/* Atmospheric gradient fallbacks when stock photo is loading or unavailable */\r\n.atmosphere-fallback-daylight {\r\n  background: linear-gradient(\r\n    180deg,\r\n    #88bce8 0%,\r\n    #b9daf5 45%,\r\n    #e5eff7 70%,\r\n    #6e8f48 92%,\r\n    #4c6b32 100%\r\n  );\r\n}\r\n\r\n.atmosphere-fallback-horizon {\r\n  background: linear-gradient(\r\n    180deg,\r\n    #d5e5f4 0%,\r\n    #b7cde2 48%,\r\n    #9db5c8 75%,\r\n    #6d7f63 100%\r\n  );\r\n}\r\n\r\n.atmosphere-fallback-hill {\r\n  background: linear-gradient(\r\n    180deg,\r\n    #edf2f8 0%,\r\n    #dce7f4 45%,\r\n    #629732 75%,\r\n    #315b16 100%\r\n  );\r\n}\r\n\r\n.atmosphere-fallback-dusk {\r\n  background: linear-gradient(\r\n    180deg,\r\n    #e9f1f8 0%,\r\n    #d7ddec 38%,\r\n    #c2b6c4 62%,\r\n    #524f5a 84%,\r\n    #253028 100%\r\n  );\r\n}\r\n\r\n.atmosphere-fallback-portrait {\r\n  background: linear-gradient(160deg, #273b63 0%, #111f3c 100%);\r\n}\r\n\r\n/* Range input reset for structure scrubber */\r\n.scrubber-range {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  background: transparent;\r\n  cursor: ew-resize;\r\n}\r\n\r\n.scrubber-range::-webkit-slider-thumb {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 44px;\r\n  height: 44px;\r\n  background: transparent;\r\n  border: 0;\r\n}\r\n\r\n.scrubber-range::-moz-range-thumb {\r\n  width: 44px;\r\n  height: 44px;\r\n  background: transparent;\r\n  border: 0;\r\n}\r\n\r\n/* LCP-safe immediate masked rise for hero display headline */\r\n@keyframes hero-masked-rise {\r\n  0% {\r\n    transform: translateY(104%);\r\n  }\r\n  100% {\r\n    transform: translateY(0%);\r\n  }\r\n}\r\n\r\n.hero-masked-line {\r\n  animation-name: hero-masked-rise;\r\n  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);\r\n  animation-fill-mode: both;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  html {\r\n    scroll-behavior: auto;\r\n  }\r\n\r\n  [data-reveal-item],\r\n  [data-masked-line],\r\n  [data-curtain-reveal],\r\n  [data-curtain-reveal] > div {\r\n    opacity: 1 !important;\r\n    transform: none !important;\r\n    clip-path: none !important;\r\n  }\r\n\r\n  *,\r\n  *::before,\r\n  *::after {\r\n    animation-duration: 0.01ms !important;\r\n    animation-iteration-count: 1 !important;\r\n    transition-duration: 0.01ms !important;\r\n  }\r\n}"
+    },
+    {
+      "id": "elevate-runtime-1",
+      "location": "footer",
+      "title": "Elevate Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 271,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// Elevate — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}
