@@ -2,7 +2,16 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { buildGitCloneUrl, enableTemplateDownload, extractMetadata, updateGalleryRegistrations, type ParsedMeta } from "../import-aistudio-template";
+import {
+  buildGitCloneUrl,
+  enableTemplateDownload,
+  exportHtmlDocument,
+  extractMetadata,
+  hasAnyFile,
+  resolveTemplateEntrypoint,
+  updateGalleryRegistrations,
+  type ParsedMeta,
+} from "../import-aistudio-template";
 
 describe("import-template gallery registration", () => {
   const sampleMeta: ParsedMeta = {
@@ -194,5 +203,52 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     expect(buildGitCloneUrl("https://github.com/Famanias/demo")).toBe("https://github.com/Famanias/demo");
     expect(buildGitCloneUrl("https://github.com/Famanias/demo.git")).toBe("https://github.com/Famanias/demo.git");
     expect(buildGitCloneUrl("git@github.com:Famanias/demo.git")).toBe("git@github.com:Famanias/demo.git");
+  });
+
+  it("treats empty nested directories as unoccupied and resolves HTML-backed Next.js routes", async () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "import-test-html-"));
+    try {
+      const emptyDest = path.join(tempDir, "dest", "(meridian)", "meridian");
+      fs.mkdirSync(emptyDest, { recursive: true });
+      expect(hasAnyFile(path.join(tempDir, "dest", "(meridian)"))).toBe(false);
+      fs.writeFileSync(path.join(emptyDest, "route.ts"), "// occupied");
+      expect(hasAnyFile(path.join(tempDir, "dest", "(meridian)"))).toBe(true);
+
+      const srcDir = path.join(tempDir, "src-repo");
+      fs.mkdirSync(path.join(srcDir, "app"), { recursive: true });
+      fs.mkdirSync(path.join(srcDir, "public", "assets", "aistudio"), { recursive: true });
+      fs.writeFileSync(
+        path.join(srcDir, "app", "route.ts"),
+        `import path from 'node:path';\nexport async function GET() { return new Response(path.join(process.cwd(), 'public', 'meridian.html')); }\n`
+      );
+      fs.writeFileSync(
+        path.join(srcDir, "public", "meridian.html"),
+        `<!DOCTYPE html><html><head><title>Meridian — Agents</title><meta name="description" content="Parallel agents." /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" /><style>:root{--bg:#06090f;--ink:#f1f5f9}</style></head><body><h1>Meridian</h1><img src="/assets/aistudio/mark.svg" alt="mark" /></body></html>`
+      );
+
+      const entrypoint = resolveTemplateEntrypoint(srcDir);
+      expect(entrypoint.kind).toBe("html");
+      if (entrypoint.kind !== "html") throw new Error("expected html entrypoint");
+
+      const meta = extractMetadata(srcDir, "meridian-landing", entrypoint.htmlPath);
+      expect(meta.brandName).toBe("Meridian");
+      expect(meta.description).toBe("Parallel agents.");
+      expect(meta.fonts.map((f) => f.name)).toEqual(["Inter", "JetBrains Mono"]);
+      expect(meta.palette).toEqual(["#06090F", "#F1F5F9"]);
+
+      const repoRoot = path.join(tempDir, "repo-root");
+      fs.mkdirSync(path.join(repoRoot, "public", "templates", "meridian", "aistudio"), { recursive: true });
+      fs.writeFileSync(
+        path.join(repoRoot, "public", "templates", "meridian", "aistudio", "mark.svg"),
+        '<svg xmlns="http://www.w3.org/2000/svg"/>'
+      );
+      const outHtml = await exportHtmlDocument(entrypoint.htmlPath, "meridian", meta.brandName, repoRoot);
+      const written = fs.readFileSync(outHtml, "utf8");
+      expect(written).toContain("data:image/svg+xml;base64,");
+      expect(written).toContain('meta name="generator" content="openlanding.page"');
+      expect(written).not.toContain("/assets/aistudio/");
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
   });
 });
