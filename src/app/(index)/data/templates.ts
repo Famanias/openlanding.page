@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -3007,6 +3007,61 @@ Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailw
 - **Unit & E2E Tests:** \`src/app/(tidewell)/tidewell/lib/tidewell.test.ts\` tests Chaos-to-Clarity interpolation, \`0\`–\`1204\` merged duplicate counter, monthly/quarterly pricing, ROI scaling, booking validation, 2.5D pointer normalization/layer offsets, and stagger/overscan helpers; \`tests/e2e/tidewell.spec.ts\` verifies \`/templates/tidewell\` load, \`390×844\` mobile \`scrollWidth <= 390\`, and \`reducedMotion: "reduce"\` visibility.
 `;
 
+export const LAALAMOSA_PROMPT = `# Prompt: rebuild "La Alamosa" (historic adobe hacienda, organic lavender farm, Campo dining & Dairy Barn shop)
+
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** hospitality, culinary, spa, and farm-shop landing page for **La Alamosa** (\`"La Alamosa | Adobe hacienda and lavender farm, Los Ranchos de Albuquerque"\`) at \`/laalamosa\` inside \`src/app/(laalamosa)/\`, using **Motion (\`motion/react\`)** and **Lucide icons (\`lucide-react\`)**. Install \`npm i next react react-dom motion lucide-react\`. Keep the entire unit self-contained inside \`src/app/(laalamosa)/\` with editorial photography in \`public/templates/laalamosa/\` and zero external API or payment calls.
+
+**Central visual concept:** A sun-washed New Mexican adobe monograph for **La Alamosa** (\`Est. 1932\` at \`4803 Rio Grande Blvd NW, Los Ranchos de Albuquerque, NM 87107\`, \`4,992 ft\` elevation) built around alternating warm adobe plaster (\`#F6F0E8\` / \`#EBE1D3\` / \`#DFD2C0\`), deep bosque charcoal bands (\`#191B17\` / \`#242721\`), and Grosso lavender-plum accents (\`#503E6E\` / \`#C3B1E0\`). A single shared \`<EstateProvider>\` season selector (\`Spring acequia\`, \`June lavender bloom\`, \`Autumn cottonwood\`, \`Winter kiva\`) synchronously reshapes the Grounds field notes, Campo seasonal menus, and highlighted Hacienda Spa offers, while interactive Stay Itinerary and Farm Bag drawers calculate live subtotals, spa add-ons, and complimentary \`$75\` shipping progress locally.
+
+## Brand & Tokens
+
+- **Positioning & Metadata (\`layout.tsx\`):** Title \`"La Alamosa | Adobe hacienda and lavender farm, Los Ranchos de Albuquerque"\`, description \`"Historic John Gaw Meem adobe hacienda, 25-acre organic Grosso lavender farm, Campo dining, Hacienda Spa, and 1934 Dairy Barn Farm Shop in Los Ranchos de Albuquerque."\`, OpenGraph website card + Twitter \`summary_large_image\`, viewport \`width: "device-width"\`, \`initialScale: 1\`, \`themeColor: "#F6F0E8"\`, \`<html lang="en" className="scroll-smooth">\`.
+- **Palette (\`laalamosa.css\` \`:root\` & \`@theme inline\`):**
+  - Plaster & dark bands: \`--color-paper: #F6F0E8\` (primary adobe plaster ground & dark-band foreground), \`--color-paper-2: #EBE1D3\` (Grounds & Farm Shop alternating band, form/ledger surfaces), \`--color-paper-3: #DFD2C0\` (image frames & progress bar track), \`--color-dark: #191B17\` (Campo, Spa ledger & Footer ground), \`--color-dark-2: #242721\` (dark cards, inputs & active tab fill).
+  - Inks, rules & scrims: \`--color-ink: #1D1916\`, \`--color-ink-secondary: #3D3630\`, \`--color-ink-muted: #564D45\`, \`--color-dark-ink: #F6F0E8\`, \`--color-dark-ink-secondary: #D0C9BE\`, \`--color-dark-ink-muted: #A39C91\`, \`--color-rule-light: rgba(29, 25, 22, 0.14)\`, \`--color-rule-dark: rgba(246, 240, 232, 0.16)\`, \`--color-border-control: #73685D\`, \`--color-border-control-dark: #888277\`, \`--color-scrim-hero: rgba(25, 27, 23, 0.56)\`, \`--color-scrim-dark: rgba(25, 27, 23, 0.84)\`.
+  - Lavender, plate & status tokens: \`--color-accent: #503E6E\`, \`--color-accent-hover: #3E2F57\`, \`--color-accent-ink: #F6F0E8\`, \`--color-accent-on-dark: #C3B1E0\`, \`--color-focus: #362652\`, \`--color-focus-dark: #D9CBF0\`, \`--color-plate-adobe: #D4BC9C\`, \`--color-plate-acequia: #426352\`, \`--color-plate-sandia: #B5773B\`, \`--color-plate-lavender: #6C588F\`, \`--color-error: #9E251F\`, \`--color-error-dark: #F29994\`.
+- **Typography & Layout Tokens (\`laalamosa.css\`):** Maps \`--font-display: 'EB Garamond', Georgia, serif\` (headings \`h1\` \`clamp(2.25rem, 3.8vw, 3.5rem)\`, \`h2\` \`clamp(1.85rem, 3vw, 2.85rem)\`, \`.wordmark-text\`), \`--font-sans: 'Jost', system-ui, -apple-system, sans-serif\` (\`16px\` / \`1.6\`), and \`--font-mono: 'PT Mono', ui-monospace, SFMono-Regular, monospace\` (\`tabular-nums\` for plates, coordinates, rates, dates, and totals). \`.la-container\` caps at \`85rem\` (\`padding-inline: clamp(1rem, 4vw, 4rem)\`), desktop breakpoint at \`60rem\` (\`960px\`), radii \`--radius-pill: 9999px\`, \`--radius-card: 1.5rem\`, \`--radius-inner: 1rem\`, \`--radius-control: 1rem\`, and \`--ease-out: cubic-bezier(0.22, 1, 0.36, 1)\`.
+
+## Layout & Architecture
+
+- **Root Shell (\`LaalamosaApp.tsx\` & \`EstateContext.tsx\`):** Wraps \`<EstateProvider>\` inside \`<MotionConfig reducedMotion="user">\`. \`EstateShell\` renders \`<ScrollProgressRail />\` (\`2px\` top \`#503E6E\` \`scaleX\` bar), sets \`inert\` on the main page wrapper whenever \`anyDialogOpen\` (\`bagDrawerOpen || stayDrawerOpen || dossierRoomId !== null || mobileMenuOpen\`) is true, renders a \`"Skip to main content"\` link (\`#main-content\`), \`<Header />\`, \`<main id="main-content">\` (\`<Hero />\`, \`<Grounds />\`, \`<Rooms />\`, \`<Campo />\`, \`<FarmShop />\`, \`<LaQuinta />\`), \`<Footer />\`, and global accessible overlays (\`<MobileMenu />\`, \`<StayDrawer />\`, \`<BagDrawer />\`, \`<RoomDossier />\`).
+- **Accessible Dialog & Primitives (\`Dialog.tsx\`, \`Disclosure.tsx\`, \`MotionPrimitives.tsx\`):** \`Dialog\` provides \`drawer\`, \`center\`, and \`sheet\` variants with body-scroll lock, initial focus placement, \`Tab\`/\`Shift+Tab\` focus trapping, backdrop click close, \`Escape\` dismissal, and focus restoration. \`Disclosure\` animates \`grid-template-rows: 0fr -> 1fr\`; \`MotionPrimitives.tsx\` supplies \`MaskedHeadline\`, \`CurtainPhoto\` (clip-path reveal + scroll parallax + hover zoom + graceful alt fallback), \`MagneticButton\`, \`RollingNumber\`, \`StaggerBand\`/\`StaggerItem\`, and \`ShakeOnError\`.
+
+## Sections
+
+1. **Monograph Header & Mobile Sheet (\`Header.tsx\`, \`LaAlamosaMark.tsx\`, \`MobileMenu.tsx\`)** — Desktop (\`>=60rem\`) top bar pairs 3 metadata columns (\`Los Ranchos de Albuquerque\`, \`Est. 1932\`, \`4803 Rio Grande Blvd NW\`) and centered \`<LaAlamosaMark />\` (\`svg\` adobe portal arch, acequia waterline & lavender stem) + \`"La Alamosa"\` wordmark above a \`.la-double-rule\`, 5 smooth-scrolling links (\`#grounds\` \`Grounds\`, \`#rooms\` \`Rooms\`, \`#campo\` \`Campo\`, \`#farm-shop\` \`Farm shop\`, \`#la-quinta\` \`La Quinta\`), \`"Farm bag (N)"\` button with \`RollingNumber\`, and \`"Reserve"\` pill. Below \`60rem\`, collapses to wordmark + \`"Menu"\` button opening the full-screen \`MobileMenu\` sheet.
+2. **Hacienda & Lavender Field Hero (\`Hero.tsx\`)** — Section \`.la-hero-bg-section\` (\`clamp(500px, calc(100dvh - 108px), 680px)\`) over parallaxed \`hero-hacienda-lavender\` (\`Plate 01\`, \`Rio Grande Valley, 4,992 ft\`) and \`--color-scrim-hero\`. Pairs \`"Adobe hacienda and lavender farm since 1932"\` (\`MaskedHeadline\` H1) with a quick-booking card (\`#hero-checkin\` date, \`#hero-wing\` wing select, \`"Request stay"\` opening \`StayDrawer\` prefilled, \`"Browse Farm Shop"\`, and \`"Seasonal Harvest Dispatch"\` anchor).
+3. **Grounds, Seasons & Zone Plates (\`Grounds.tsx\`)** — Section \`#grounds\` (\`"Twenty-five organic acres in the Rio Grande bosque"\`) pairs left-column shared-pill selectors for 4 \`SEASONS\` (\`Spring acequia\`, \`June lavender bloom\`, \`Autumn cottonwood\`, \`Winter kiva\`) and 5 \`ZONES\` (\`1932 Meem Hacienda\`, \`Organic Grosso Lavender Fields\`, \`Campo Kitchen and Bar\`, \`Hacienda Spa and Saltwater Pool\`, \`1934 Dairy Barn Farm Shop\`) with a right-column \`4/3\` \`CurtainPhoto\` (\`Plate 02\`–\`Plate 06\` + GPS coordinates) and a 4-cell \`GROUND_LEDGER\` (\`Est. 1932\`, \`25 organic acres\`, \`45 guest rooms\`, \`4,992 ft elevation\`).
+4. **Wing Filterable Rooms & Dossier Modal (\`Rooms.tsx\`, \`RoomCard.tsx\`, \`RoomDossier.tsx\`)** — Section \`#rooms\` (\`"Forty-five rooms across historic adobe and open fields"\`) filters \`ROOMS\` across \`All wings\`, \`1932 Meem Hacienda\` (\`Meem Historic Adobe Room\`, \`380 sq ft\`, \`$345\`), \`Farm Modern\` (\`Farm Modern King\`, \`430 sq ft\`, \`$425\`), \`Field Suites\` (\`Field Luxury Suite\`, \`680 sq ft\`, \`$580\`), and \`Foreman’s House\` (\`The Foreman’s House\`, \`1,040 sq ft\`, \`$790\` — rendered as a full-width featured card when \`All wings\` is active) with \`aria-live="polite"\` room count, expandable \`"Architecture and policies"\` disclosures, \`"Room notes"\` opening \`RoomDossier\`, and \`"Select room"\` prefilling \`StayDrawer\`.
+5. **Campo Seasonal Kitchen & Hacienda Spa Ledger (\`Campo.tsx\`, \`SpaLedger.tsx\`)** — Dark section \`#campo\` (\`la-band-dark\`) splits into Act A (\`"Campo and Bar Campo"\`, \`Plate 07\`, keyboard-accessible \`role="tablist"\` with Arrow/Home/End support for \`Breakfast\`, \`Dinner\`, and \`Botanical cocktails\` dynamically pulled from the active \`EstateContext\` season) and Act B (\`"Hacienda Spa and seasonal stays"\`, \`Plate 08\`, \`SPA_TREATMENTS\` ledger with \`"Add to stay"\` / \`"Added"\` toggles syncing \`stayDraft.selectedSpaIds\`, \`ESTATE_AMENITIES\`, and \`SEASONAL_OFFERS\` \`Winter Respite\` / \`Weeknight Farm Getaway\` highlighting whichever offer matches the active season).
+6. **1934 Dairy Barn Farm Shop & Bag Drawer (\`FarmShop.tsx\`, \`ProductTile.tsx\`, \`BagDrawer.tsx\`)** — Section \`#farm-shop\` (\`"The 1934 Dairy Barn Farm Shop"\`, \`"Open daily 8 AM to 6 PM"\`) filters 6 \`PRODUCTS\` across \`All goods\`, \`Lavender apothecary\` (\`Grosso Lavender Salve\` \`$25\`, \`Organic Lavender Lotion\` \`$24\`, \`Lavender Skin Care Oil\` \`$28\`), \`Botanical spirits\` (\`Botanical Western Dry Gin\` \`$49\`), and \`Rio Grande pantry\` (\`Blue Corn Piñon Pancake Mix\` \`$14\`, \`Estate Raw Bosque Honey\` \`$18\`). Each \`3/4\` \`ProductTile\` includes an \`"Ingredients and batch notes"\` disclosure and \`"Add to bag"\` button wired to \`BagDrawer\` (\`$75\` complimentary ground shipping progress bar, \`+/-\`/remove controls, linen gift-wrap checkbox, and local \`"Order summary ready"\` preview).
+7. **La Quinta Gatherings, Inquiry Form & Dusk Footer (\`LaQuinta.tsx\`, \`InquiryForm.tsx\`, \`Footer.tsx\`)** — Section \`#la-quinta\` pairs \`la-quinta-ballroom\` (\`Plate 09\`) and the \`LA_QUINTA_CAPACITIES\` table (\`La Quinta Ballroom\` \`Up to 180 guests\`, \`Formal Gardens\` \`Up to 220 guests\`, \`Full Estate Buyout\` \`45 guest rooms\`) with \`<InquiryForm />\` (\`Full name\`, \`Email address\`, \`Gathering type\`, \`Preferred season\`, \`Estimated guests\` \`2–220\`, \`Notes\`, and local \`"Inquiry summary prepared"\` preview). Anchored by dark \`<Footer />\` over parallaxed \`footer-lavender-dusk\`, hosting \`#dispatch\` (\`"Seasonal Harvest Dispatch"\` email form with \`"Preview recorded..."\` confirmation), estate colophon, nav links, and \`"Back to top"\`.
+
+## Interactive Mechanics & Logic
+
+- **Pure Domain Logic (\`lib/estateLogic.ts\`):**
+  - \`getDefaultStayDates()\` sets \`2027-06-15\` to \`2027-06-18\`; \`calculateStayNights\` computes UTC day difference; \`validateCheckIn\` and \`validateCheckOut\` return calm 3-part validation errors when dates are missing or \`checkOut <= checkIn\`.
+  - \`calculateStayEstimate\` multiplies \`room.rate * nights\` and adds \`selectedSpaIds\` prices + optional \`SEASONAL_OFFERS\` \`summaryNote\`.
+  - \`addBagItem\`, \`updateBagQuantity\`, \`removeBagItem\`, and \`calculateBagTotals\` manage line items and compute \`remainingForFreeShipping\`, \`shippingProgressPercent\`, and \`qualifiesForFreeShipping\` against \`ESTATE_FACTS.freeShippingThreshold\` (\`$75\`).
+  - \`validateEmailField\`, \`validateFullName\` (\`>= 2\` chars), and \`validateGuestCount\` (integer \`2..220\`) validate all forms strictly client-side with zero network requests.
+- **Stay Itinerary Drawer (\`StayDrawer.tsx\`):** Syncs check-in/out, guest count (\`1–4\`), room, seasonal offer, spa treatment checkboxes, and \`DINNER_OPTIONS\`, updating a live subtotal ledger (\`RollingNumber\`) and producing an inline \`"Stay itinerary request summary"\` on submit.
+
+## Motion & Fallbacks
+
+- **Motion Primitives (\`lib/motionMath.ts\`, \`MotionPrimitives.tsx\`):** \`GALLERY_EASE = [0.19, 1, 0.22, 1]\` and springs (\`TACTILE_SPRING\` \`460/32/0.7\`, \`PILL_SPRING\` \`420/34/0.8\`, \`DRAWER_SPRING\` \`320/34/0.9\`) drive \`layoutId\` pills (\`grounds-season-pill\`, \`grounds-zone-pill\`, \`rooms-wing-pill\`, \`campo-menu-tab\`, \`shop-category-pill\`), \`CurtainPhoto\`, \`MagneticButton\` (\`clampMagneticOffset\`), \`computeParallaxRange\` (\`subtle\` \`±5%\` / \`1.12x\`, \`medium\` \`±9%\` / \`1.2x\`, \`dramatic\` \`±13%\` / \`1.28x\`), \`splitHeadlineChunks\` (orphan-free phrase chunks), and \`ShakeOnError\`.
+- **Reduced Motion & Fallbacks:** \`<MotionConfig reducedMotion="user">\` and \`useReducedMotion()\` disable \`ScrollProgressRail\`, parallax drift (\`overscanScale = 1\`), \`MaskedHeadline\` masks, \`CurtainPhoto\` clip-path reveals, \`MagneticButton\` offsets, \`RollingNumber\` flips, and \`ShakeOnError\` shakes while \`Dialog\` falls back to a \`160ms\` opacity fade and \`laalamosa.css\` disables smooth scrolling. \`CurtainPhoto\` and \`Hero\` handle image load errors cleanly.
+
+## Assets, Structure & Verification
+
+- **Files (\`src/app/(laalamosa)/\`):** \`layout.tsx\`, \`laalamosa/{page.tsx,LaalamosaApp.tsx,laalamosa.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx,DESIGN.md,PROMPT.md}\`, \`laalamosa/context/EstateContext.tsx\`, \`laalamosa/data/{images,laAlamosaData}.ts\`, \`laalamosa/hooks/use-mobile.ts\`, \`laalamosa/lib/{estateLogic,estateLogic.test,motionMath,motionMath.test,smoothScroll}.ts\`, and \`laalamosa/components/{BagDrawer,Campo,Dialog,Disclosure,FarmShop,Footer,Grounds,Header,Hero,InquiryForm,LaAlamosaMark,LaQuinta,MobileMenu,MotionPrimitives,Photo,ProductTile,RoomCard,RoomDossier,Rooms,SpaLedger,StayDrawer}.tsx\`.
+- **Media (\`public/templates/laalamosa/\`):** \`preview-1600.webp\` and 20 JPEG photographs (\`hero-hacienda-lavender_d491799a.jpg\`, \`zone-{hacienda,lavender,campo,spa,dairybarn}_*.jpg\`, \`room-{meem,farm-modern,field-suite,foremans}_*.jpg\`, \`campo-dining_f5889430.jpg\`, \`spa-ledger-mood_453793d7.jpg\`, \`shop-{salve,lotion,oil,gin,pancake,honey}_*.jpg\`, \`la-quinta-ballroom_3d2a9c85.jpg\`, \`footer-lavender-dusk_b4a6bb56.jpg\`).
+- **Unit & E2E Tests:** \`estateLogic.test.ts\` and \`motionMath.test.ts\` verify stay-night math, date/email/name/guest validators, stay estimates, \`$75\` shipping bag totals, magnetic clamping, parallax overscan, and headline chunking; \`tests/e2e/laalamosa.spec.ts\` checks \`/templates/laalamosa\` load, \`390×844\` mobile \`scrollWidth <= 390\`, and \`reducedMotion: "reduce"\` visibility.
+`;
+
 export const RAW_TEMPLATES: Omit<TemplateItem, "registrationOrder">[] = [
   {
     slug: "amaoto",
@@ -5518,7 +5573,7 @@ RAW_TEMPLATES.push(
   {
     slug: "tidewell",
     createdAt: "2026-12-08",
-    hasDownload: false,
+    hasDownload: true,
     title: "Tidewell",
     description: "A small crew of human strategists and AI agents who clean, wire, and run your HubSpot, Salesforce, or Pipedrive CRM every week.",
     category: "studio" as TemplateCategory,
@@ -5528,7 +5583,23 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/tidewell/preview-1600.webp",
     promptMarkdown: TIDEWELL_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "laalamosa",
+    createdAt: "2026-12-08",
+    hasDownload: true,
+    title: "La Alamosa",
+    description: "Historic John Gaw Meem adobe hacienda, 25-acre organic Grosso lavender farm, Campo dining, Hacienda Spa, and 1934 Dairy Barn Farm Shop in Los Ranchos de Albuquerque.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/laalamosa/preview-1600.webp",
+    promptMarkdown: LAALAMOSA_PROMPT,
+    model: "Gemini 4 Neon xHigh",
   }
 );
 

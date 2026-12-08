@@ -28,6 +28,7 @@ const TICKER_EVENTS = [
 
 export function FooterAndStatusBar() {
   const [clockText, setClockText] = useState('--:--:--');
+  const [year, setYear] = useState(2026);
   const [managedPipeline, setManagedPipeline] = useState(4821400);
   const [lampOn, setLampOn] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -38,6 +39,7 @@ export function FooterAndStatusBar() {
   useEffect(() => {
     const updateClock = () => {
       const now = new Date();
+      setYear(now.getFullYear());
       setClockText(
         now.toLocaleTimeString('en-US', {
           hour12: false,
@@ -262,7 +264,7 @@ export function FooterAndStatusBar() {
               y={10}
               className="font-data mt-6 flex flex-col items-start justify-between gap-3 text-[12px] text-[var(--ink-soft)] sm:flex-row sm:items-center"
             >
-              <span>© {new Date().getFullYear()} Tidewell Operations LLC.</span>
+              <span>© {year} Tidewell Operations LLC.</span>
               <span>Printed digitally in Portland &amp; Lisbon · Zero buzzwords.</span>
             </KineticText>
           </div>
