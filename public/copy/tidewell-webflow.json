@@ -1,0 +1,368 @@
+{
+  "slug": "tidewell",
+  "title": "Tidewell",
+  "industry": "Digital Experience & Technology",
+  "description": "A small crew of human strategists and AI agents who clean, wire, and run your HubSpot, Salesforce, or Pipedrive CRM every week.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/tidewell",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/tidewell-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/tidewell-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Tidewell Tokens",
+    "colors": [
+      {
+        "name": "Color / Paper",
+        "cssVar": "--paper",
+        "value": "#F3EBDD",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Paper Hero",
+        "cssVar": "--paper-hero",
+        "value": "#F6EEDB",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Surface",
+        "cssVar": "--surface",
+        "value": "#EAE0CE",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Surface Tint",
+        "cssVar": "--surface-tint",
+        "value": "#DDE4D8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink",
+        "cssVar": "--ink",
+        "value": "#1F3D2B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Deep",
+        "cssVar": "--ink-deep",
+        "value": "#152B1E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Mid",
+        "cssVar": "--ink-mid",
+        "value": "#34563D",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Soft",
+        "cssVar": "--ink-soft",
+        "value": "#546A5B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent",
+        "cssVar": "--accent",
+        "value": "#E8B27A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Bright",
+        "cssVar": "--accent-bright",
+        "value": "#F0C287",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Line",
+        "cssVar": "--line",
+        "value": "rgba(31, 61, 43, 0.16)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Line Strong",
+        "cssVar": "--line-strong",
+        "value": "rgba(31, 61, 43, 0.42)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glass Bg",
+        "cssVar": "--glass-bg",
+        "value": "rgba(246, 238, 219, 0.74)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glass Dark",
+        "cssVar": "--glass-dark",
+        "value": "rgba(31, 61, 43, 0.86)",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Serif",
+        "cssVar": "--font-serif",
+        "family": "Fraunces",
+        "fallback": "Fraunces, Georgia, Times New Roman, serif",
+        "googleFont": "Fraunces"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "var(--font-jakarta)",
+        "fallback": "var(--font-plus-jakarta-sans), Plus Jakarta Sans, system-ui, -apple-system, sans-serif"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "var(--font-jetbrains)",
+        "fallback": "var(--font-jetbrains-mono), JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+      },
+      {
+        "name": "Font / Fraunces",
+        "cssVar": "--font-fraunces",
+        "family": "Fraunces",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Fraunces"
+      },
+      {
+        "name": "Font / Plus Jakarta Sans",
+        "cssVar": "--font-plus-jakarta-sans",
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / JetBrains Mono",
+        "cssVar": "--font-jetbrains-mono",
+        "family": "JetBrains Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "JetBrains Mono"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Size / Radius Sm",
+        "cssVar": "--radius-sm",
+        "value": "6px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Control",
+        "cssVar": "--radius-control",
+        "value": "10px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Row",
+        "cssVar": "--radius-row",
+        "value": "14px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Card",
+        "cssVar": "--radius-card",
+        "value": "20px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Pill",
+        "cssVar": "--radius-pill",
+        "value": "999px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Container",
+        "cssVar": "--container",
+        "value": "1440px",
+        "isCustomExpression": false
+      }
+    ]
+  },
+  "assets": [
+    {
+      "fileName": "tidewell.webp",
+      "publicPath": "https://www.openlanding.page/gallery/tidewell.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "archive-hygiene_ce63dd18.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/archive-hygiene_ce63dd18.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "case-alder_3d7462c8.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/case-alder_3d7462c8.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "case-bramble_1b624c67.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/case-bramble_1b624c67.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "case-kestrel_e1367c24.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/case-kestrel_e1367c24.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "footer-bg_1b49b61c.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/footer-bg_1b49b61c.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "handoff-loop_8de8cc13.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/handoff-loop_8de8cc13.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero_c2c418bc.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/hero_c2c418bc.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pipeline-map_763d8f8e.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/pipeline-map_763d8f8e.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "process-audit_43605562.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/process-audit_43605562.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "process-optimize_fd78cae7.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/process-optimize_fd78cae7.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "process-rebuild_f3104afb.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/process-rebuild_f3104afb.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "process-run_2f387736.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/process-run_2f387736.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "studio-strategist_097fbf97.jpg",
+      "publicPath": "https://www.openlanding.page/templates/tidewell/studio-strategist_097fbf97.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Pastoral Valley Hero & Frosted Navbar (`HeroSection.tsx`)",
+      "summary": "— Framed `min-h-[calc(100svh-56px)]` (`md:min-h-[calc(100svh-68px)]`) stage over `ParallaxBackdrop` (`/templates/tidewell/hero_c2c418bc.jpg`), interactive pointer-reactive `<canvas data-testid=\"hero-fog-canvas\">` halftone mist grid, and an SVG winding river (`RIVER_PATH_D` stroke reveal + 5 traveling gold deal dots via `getPointAtLength()`). Houses the frosted-paper navbar (`Tidewell.`, 5 links `#clarity` `Clarity`, `#services` `Services`, `#process` `Process`, `#work` `Work`, `#pricing` `Pricing`, `\"Book a call\"` pill, and mobile drawer), centered cream-sky copy (`\"HUBSPOT · SALESFORCE · PIPEDRIVE\"`, `MaskedWordHeading` `\"Your CRM, finally handled.\"`, `\"Book a call\"` + `\"See how it works\"`), and flanked hillside telemetry cards (`Clean Records` `98.4%` with 8 monthly `Jan`–`Aug` bars on left; dark-forest `Pipeline Synced` `$4.2M` sparkline + `\"412 dupes merged\"` / `\"Lead routed → Maya\"` rows on right).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".hero-display"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Trust Strip & Chaos-to-Clarity Spatial Board (`TrustAndClaritySection.tsx`)",
+      "summary": "— Monochrome SVG emblem trust strip (`NORTHWOOD LABS`, `KESTREL FREIGHT`, `BRAMBLE HEALTH`, `LINDEN PAY`, `ALDER & CO.`) leading into `#clarity` (`\"CHAOS TO CLARITY\"` / `\"Watch three years of CRM residue straighten out.\"`). Pairs a `SlidingPillGroup` (`Messy` vs `Clean`) and `[data-testid=\"duplicates-merged-counter\"]` (`0` to `1,204 duplicates merged`) with `[data-testid=\"clarity-board\"]`: 12 `CLARITY_CARDS` (`c1`–`c12`) gliding from tilted messy states into 3 clean pipeline columns (`Qualified`, `Proposal`, `Closing`) as scroll progress advances, while 3 duplicate cards (`c2`, `c5`, `c8`) dissolve and trigger `.merge-pulse-ring` halos on recipient records (with a stacked mobile board below `md`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Services Gallery & Watershed Process (`ServicesAndProcessSection.tsx`)",
+      "summary": "— Section `#services` (`\"WHAT WE ACTUALLY DO\"` / `\"Six jobs your reps shouldn't do on Friday.\"`) renders a 3×2 `.bento-card` gallery (`Setup`, `Migration`, `Automation`, `Reporting`, `Training` with 5 animated risograph GIFs plus `Data hygiene` static print, `FIG 01`–`FIG 06`). Section `#process` (`\"THE CADENCE\"` / `\"Audit, rebuild, run, optimize.\"`) pairs a 12-column watershed split (`/templates/tidewell/pipeline-map_763d8f8e.jpg`) with a scroll-illuminated 4-column horizontal river SVG and 4 stage cards (`01 Audit` `Days 1–4`, `02 Rebuild` `Weeks 2–3`, `03 Run` `Every week`, `04 Optimize` `Quarterly`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Humans + AI Handoff Loop & Field Notes (`HumansAiAndCasesSection.tsx`)",
+      "summary": "— Section `#how-it-works` (`\"HUMANS + AI AGENTS\"` / `\"Software does the grunt work. A strategist signs off.\"`) contrasts `Your Strategist` vs `Quiet Background Crew` alongside `/templates/tidewell/studio-strategist_097fbf97.jpg` (`1:1`), plus the `\"LIVE HANDOFF LOOP\"` panel pairing `/templates/tidewell/handoff-loop_8de8cc13.jpg` (`16:9`) with a 3-stage key (`01 Enrich / Dedupe / Route / Draft`, `02 Human Strategist Sign-Off`, `03 HubSpot / Salesforce / Pipedrive`). Section `#work` (`\"FIELD NOTES\"` / `\"Quiet results from teams who stopped babysitting their CRM.\"`) presents 3 `CASE_STUDIES` (`Kestrel Freight` `14 hrs/wk`, `Bramble Health` `99.1%`, `Alder & Co.` `+$380k`) with `IntersectionObserver`-triggered `CountUpStat` animations.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Retainer Tiers & CRM Leak ROI Calculator (`PricingAndBookingSection.tsx`)",
+      "summary": "— Section `#pricing` (`\"RETAINERS\"` / `\"Clear retainers. Less than one ops hire.\"`) toggles `Monthly` vs `Quarterly` (`Save ~12%`) across `PRICING_TIERS`: `Tidy` (`$2,800` / `$2,450`), featured dark-forest `Handled` (`MOST POPULAR`, `$4,900` / `$4,300`, saves `$7,200/yr`), and `Embedded` (`$8,200` / `$7,300`). Below, `[data-testid=\"roi-calculator\"]` pairs 3 range sliders (`Leads / month` `60–1500`, `Current close rate` `5%–38%`, `Average deal size` `$2,000–$60,000`) with a dark-forest output panel displaying tweened `Estimated Monthly Pipeline Recovered`, `Rep Hours Returned / Month`, `Projected Annual ROI`, and a 5-month (`M1`–`M5`) solid + mist-fade stacked trajectory chart.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "20-Minute Audit Booking Card (`PricingAndBookingSection.tsx`)",
+      "summary": "— Section `#book` centers a cream booking card over `ParallaxBackdrop` (`/templates/tidewell/footer-bg_1b49b61c.jpg`). Left column pairs `\"20-MINUTE CRM AUDIT\"` / `\"Ready to like your CRM again?\"` with a one-click `hello@tidewell.co` copy button (`aria-live=\"polite\"`); right column hosts a 4-step form (`1. Pick a day` `Tue 10 | Wed 11 | Thu 12`, `2. Pick a time (ET)` `10:00 AM | 1:30 PM | 4:00 PM`, `3. Which CRM are we rescuing?` `HubSpot | Salesforce | Pipedrive`, `4. Work email`) validating locally and swapping to `[data-testid=\"booking-confirmation\"]` (`\"SLOT HELD\"`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".bento-card",
+        ".micro-dupe-card"
+      ]
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "2.5D Studio Windowsill Footer & Sticky Live Status Bar (`FooterAndStatusBar.tsx`, `StudioWindowsillScene.tsx`)",
+      "summary": "— Editorial footer (`Services`, `Company`, `Resources`, colophon) set above `[data-testid=\"studio-windowsill-scene\"]`: a 5-plane pure-SVG/CSS diorama (`0.0x` speckled cream wall, `0.35x` halftone window strip & swaying fern shadows, `0.5x` woodgrain forest sill, `0.85x` potted Boston fern + stacked linen notebooks + steaming ceramic mug + turned-brass desk lamp, `1.0x` stippled halftone light cone) with pointer-driven 2.5D parallax and an accessible button toggling `data-lamp-state=\"on|off\"`. Anchored by a sticky `44px` dark-forest `<aside>` showing live `Team online` clock (`[data-testid=\"live-clock\"]`), hover/focus-pausing `.ticker-track` marquee, and incrementing `[data-testid=\"live-pipeline-counter\"]` (`$4,821,400`+).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".status-dot-calm",
+        ".studio-fern-sway-a",
+        ".studio-fern-sway-b",
+        ".studio-shadow-sway-left",
+        ".studio-shadow-sway-right",
+        ".studio-mug-steam",
+        ".studio-lamp-breathe"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "tidewell-styles-1",
+      "location": "head",
+      "title": "Tidewell Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 11015,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": ":root {\r\n  --paper: #F3EBDD;\r\n  --paper-hero: #F6EEDB;\r\n  --surface: #EAE0CE;\r\n  --surface-tint: #DDE4D8;\r\n  --ink: #1F3D2B;\r\n  --ink-deep: #152B1E;\r\n  --ink-mid: #34563D;\r\n  --ink-soft: #546A5B;\r\n  --accent: #E8B27A;\r\n  --accent-bright: #F0C287;\r\n  --line: rgba(31, 61, 43, 0.16);\r\n  --line-strong: rgba(31, 61, 43, 0.42);\r\n  --glass-bg: rgba(246, 238, 219, 0.74);\r\n  --glass-dark: rgba(31, 61, 43, 0.86);\r\n\r\n  --font-serif: var(--font-fraunces), \"Fraunces\", Georgia, \"Times New Roman\", serif;\r\n  --font-sans: var(--font-jakarta), var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;\r\n  --font-mono: var(--font-jetbrains), var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;\r\n\r\n  --radius-sm: 6px;\r\n  --radius-control: 10px;\r\n  --radius-row: 14px;\r\n  --radius-card: 20px;\r\n  --radius-pill: 999px;\r\n  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);\r\n  --container: 1440px;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    background-color: var(--paper);\r\n    color: var(--ink);\r\n    font-family: var(--font-sans);\r\n    overflow-x: clip;\r\n  }\r\n\r\n  body {\r\n    background-color: var(--paper);\r\n    color: var(--ink);\r\n    font-family: var(--font-sans);\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    overflow-x: clip;\r\n  }\r\n\r\n  :focus-visible {\r\n    outline: 2px solid var(--ink);\r\n    outline-offset: 2px;\r\n  }\r\n}\r\n\r\n/* Editorial typography tokens */\r\n.font-editorial {\r\n  font-family: var(--font-serif);\r\n}\r\n\r\n.font-body {\r\n  font-family: var(--font-sans);\r\n}\r\n\r\n.font-data {\r\n  font-family: var(--font-mono);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hero-display {\r\n  font-family: var(--font-serif);\r\n  font-weight: 500;\r\n  font-size: clamp(2.75rem, 5vw, 4rem);\r\n  line-height: 1.08;\r\n  letter-spacing: -0.03em;\r\n  text-shadow: 2px 2px 0 rgba(232, 178, 122, 0.55);\r\n  text-wrap: balance;\r\n}\r\n\r\n.section-heading {\r\n  font-family: var(--font-serif);\r\n  font-weight: 500;\r\n  font-size: clamp(2rem, 3.6vw, 2.75rem);\r\n  line-height: 1.15;\r\n  letter-spacing: -0.025em;\r\n  text-shadow: 1.5px 1.5px 0 rgba(232, 178, 122, 0.5);\r\n  text-wrap: balance;\r\n}\r\n\r\n.section-heading-dark {\r\n  font-family: var(--font-serif);\r\n  font-weight: 500;\r\n  font-size: clamp(2rem, 3.6vw, 2.75rem);\r\n  line-height: 1.15;\r\n  letter-spacing: -0.025em;\r\n  text-shadow: 1.5px 1.5px 0 rgba(232, 178, 122, 0.35);\r\n  text-wrap: balance;\r\n}\r\n\r\n/* Halftone dot textures */\r\n.halftone-dots {\r\n  background-image: radial-gradient(circle, rgba(31, 61, 43, 0.14) var(--dot, 1.1px), transparent 0);\r\n  background-size: 10px 10px;\r\n}\r\n\r\n.halftone-dots-fine {\r\n  background-image: radial-gradient(circle, rgba(31, 61, 43, 0.14) var(--dot, 1px), transparent 0);\r\n  background-size: 8px 8px;\r\n}\r\n\r\n.halftone-dots-wide {\r\n  background-image: radial-gradient(circle, rgba(31, 61, 43, 0.13) var(--dot, 1.2px), transparent 0);\r\n  background-size: 14px 14px;\r\n}\r\n\r\n.halftone-divider {\r\n  height: 22px;\r\n  background-image: radial-gradient(circle, rgba(31, 61, 43, 0.17) 1.15px, transparent 0);\r\n  background-size: 10px 10px;\r\n  mask-image: linear-gradient(90deg, transparent 0%, black 14%, black 86%, transparent 100%);\r\n  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 14%, black 86%, transparent 100%);\r\n}\r\n\r\n.bento-card {\r\n  position: relative;\r\n  overflow: hidden;\r\n  border-radius: var(--radius-card);\r\n  background-color: var(--surface);\r\n  border: 1px solid var(--line);\r\n  transition: border-color 200ms var(--ease), transform 200ms var(--ease);\r\n}\r\n\r\n.bento-card:hover {\r\n  border-color: var(--line-strong);\r\n}\r\n\r\n.bento-halftone-corner {\r\n  position: absolute;\r\n  top: 0;\r\n  right: 0;\r\n  width: 148px;\r\n  height: 120px;\r\n  pointer-events: none;\r\n  background-image: radial-gradient(circle, rgba(31, 61, 43, 0.16) 1.2px, transparent 0);\r\n  background-size: 9px 9px;\r\n  mask-image: radial-gradient(ellipse at top right, black 0%, transparent 72%);\r\n  -webkit-mask-image: radial-gradient(ellipse at top right, black 0%, transparent 72%);\r\n  transform-origin: top right;\r\n  transition: transform 280ms var(--ease), opacity 280ms var(--ease);\r\n  opacity: 0.85;\r\n}\r\n\r\n.bento-card:hover .bento-halftone-corner {\r\n  transform: scale(1.14);\r\n  opacity: 1;\r\n}\r\n\r\n/* Hero word reveal */\r\n@keyframes wordRise {\r\n  from {\r\n    opacity: 0;\r\n    transform: translateY(10px);\r\n  }\r\n  to {\r\n    opacity: 1;\r\n    transform: translateY(0);\r\n  }\r\n}\r\n\r\n.word-reveal {\r\n  display: inline-block;\r\n  opacity: 0;\r\n  transform: translateY(10px);\r\n  animation: wordRise 520ms var(--ease) forwards;\r\n}\r\n\r\n/* River stroke reveal */\r\n@keyframes riverDraw {\r\n  from {\r\n    stroke-dashoffset: 1600;\r\n  }\r\n  to {\r\n    stroke-dashoffset: 0;\r\n  }\r\n}\r\n\r\n.river-stroke-animate {\r\n  stroke-dasharray: 1600;\r\n  stroke-dashoffset: 1600;\r\n  animation: riverDraw 2.1s var(--ease) 0.25s forwards;\r\n}\r\n\r\n/* Bento micro-animations */\r\n@keyframes toggleSlide {\r\n  0%, 20% { transform: translateX(0); }\r\n  45%, 75% { transform: translateX(14px); }\r\n  100% { transform: translateX(0); }\r\n}\r\n\r\n.micro-toggle-dot {\r\n  animation: toggleSlide 4.2s var(--ease) infinite;\r\n}\r\n\r\n@keyframes flowDot {\r\n  0% { transform: translateX(0); opacity: 0; }\r\n  15% { opacity: 1; }\r\n  85% { opacity: 1; }\r\n  100% { transform: translateX(92px); opacity: 0; }\r\n}\r\n\r\n.micro-flow-dot {\r\n  animation: flowDot 2.8s linear infinite;\r\n}\r\n\r\n@keyframes pulseNode {\r\n  0%, 100% { transform: scale(1); opacity: 0.72; }\r\n  50% { transform: scale(1.16); opacity: 1; }\r\n}\r\n\r\n.micro-pulse-node {\r\n  animation: pulseNode 2.6s var(--ease) infinite;\r\n}\r\n\r\n@keyframes checkSequence {\r\n  0%, 18% { opacity: 0.35; transform: scale(0.92); }\r\n  28%, 85% { opacity: 1; transform: scale(1); }\r\n  100% { opacity: 0.35; transform: scale(0.92); }\r\n}\r\n\r\n.micro-check-step {\r\n  animation: checkSequence 4.5s var(--ease) infinite;\r\n}\r\n\r\n@keyframes dupeCollapse {\r\n  0%, 20% { transform: translate(0, 0); opacity: 0.85; }\r\n  55%, 75% { transform: translate(-24px, -10px); opacity: 0; }\r\n  100% { transform: translate(0, 0); opacity: 0.85; }\r\n}\r\n\r\n.micro-dupe-card {\r\n  animation: dupeCollapse 4s var(--ease) infinite;\r\n}\r\n\r\n/* Merge pulse ring */\r\n@keyframes mergeRing {\r\n  0% { transform: scale(0.85); opacity: 0.9; }\r\n  100% { transform: scale(1.38); opacity: 0; }\r\n}\r\n\r\n.merge-pulse-ring {\r\n  animation: mergeRing 950ms var(--ease) forwards;\r\n}\r\n\r\n/* AI Agent Flow packets */\r\n@keyframes packetTravelX {\r\n  0% { transform: translateX(0); opacity: 0; }\r\n  15% { opacity: 1; }\r\n  85% { opacity: 1; }\r\n  100% { transform: translateX(100%); opacity: 0; }\r\n}\r\n\r\n@keyframes dashFlow {\r\n  to {\r\n    stroke-dashoffset: -28;\r\n  }\r\n}\r\n\r\n.flow-track-dash {\r\n  stroke-dasharray: 5 5;\r\n  animation: dashFlow 1.4s linear infinite;\r\n}\r\n\r\n.flow-paused .flow-track-dash,\r\n.flow-paused .flow-packet {\r\n  animation-play-state: paused !important;\r\n}\r\n\r\n/* Sticky bar marquee ticker */\r\n@keyframes tickerScroll {\r\n  0% { transform: translateX(0); }\r\n  100% { transform: translateX(-50%); }\r\n}\r\n\r\n.ticker-track {\r\n  display: flex;\r\n  width: max-content;\r\n  animation: tickerScroll 34s linear infinite;\r\n}\r\n\r\n.ticker-shell:hover .ticker-track,\r\n.ticker-shell:focus-within .ticker-track {\r\n  animation-play-state: paused;\r\n}\r\n\r\n/* Calm status dot pulse in sticky live bar */\r\n@keyframes calmDot {\r\n  0%, 100% { opacity: 1; transform: scale(1); }\r\n  50% { opacity: 0.48; transform: scale(0.88); }\r\n}\r\n\r\n.status-dot-calm {\r\n  animation: calmDot 2.8s ease-in-out infinite;\r\n}\r\n\r\n/* Range slider styling */\r\ninput[type=\"range\"].tidewell-range {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 100%;\r\n  height: 6px;\r\n  border-radius: 999px;\r\n  background: rgba(31, 61, 43, 0.18);\r\n  outline: none;\r\n}\r\n\r\ninput[type=\"range\"].tidewell-range::-webkit-slider-thumb {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 20px;\r\n  height: 20px;\r\n  border-radius: 999px;\r\n  background: var(--ink);\r\n  border: 2px solid var(--paper-hero);\r\n  cursor: pointer;\r\n  transition: transform 150ms var(--ease), background-color 150ms var(--ease);\r\n}\r\n\r\ninput[type=\"range\"].tidewell-range::-webkit-slider-thumb:hover {\r\n  background: var(--ink-deep);\r\n  transform: scale(1.08);\r\n}\r\n\r\ninput[type=\"range\"].tidewell-range::-moz-range-thumb {\r\n  width: 20px;\r\n  height: 20px;\r\n  border-radius: 999px;\r\n  background: var(--ink);\r\n  border: 2px solid var(--paper-hero);\r\n  cursor: pointer;\r\n}\r\n\r\n/* Studio Windowsill 2.5D live footer animations */\r\n@keyframes fernSwaySlow {\r\n  0%, 100% {\r\n    transform: rotate(0deg);\r\n  }\r\n  50% {\r\n    transform: rotate(1.8deg);\r\n  }\r\n}\r\n\r\n@keyframes fernSwayCounter {\r\n  0%, 100% {\r\n    transform: rotate(0deg);\r\n  }\r\n  50% {\r\n    transform: rotate(-1.6deg);\r\n  }\r\n}\r\n\r\n@keyframes fernShadowDrift {\r\n  0%, 100% {\r\n    transform: rotate(0deg) translate3d(0, 0, 0);\r\n  }\r\n  50% {\r\n    transform: rotate(1.35deg) translate3d(3px, 1px, 0);\r\n  }\r\n}\r\n\r\n@keyframes mugSteamRise {\r\n  0% {\r\n    transform: translate3d(0, 6px, 0) scaleY(0.85);\r\n    opacity: 0;\r\n  }\r\n  25% {\r\n    opacity: 0.62;\r\n  }\r\n  70% {\r\n    opacity: 0.42;\r\n  }\r\n  100% {\r\n    transform: translate3d(4px, -22px, 0) scaleY(1.12);\r\n    opacity: 0;\r\n  }\r\n}\r\n\r\n@keyframes lampConeBreathe {\r\n  0%, 100% {\r\n    opacity: 0.92;\r\n  }\r\n  50% {\r\n    opacity: 1;\r\n  }\r\n}\r\n\r\n.studio-fern-sway-a {\r\n  transform-box: fill-box;\r\n  transform-origin: 50% 96%;\r\n  animation: fernSwaySlow 7.5s ease-in-out infinite;\r\n}\r\n\r\n.studio-fern-sway-b {\r\n  transform-box: fill-box;\r\n  transform-origin: 50% 96%;\r\n  animation: fernSwayCounter 9.2s ease-in-out infinite;\r\n}\r\n\r\n.studio-shadow-sway-left {\r\n  transform-box: fill-box;\r\n  transform-origin: 8% 88%;\r\n  animation: fernShadowDrift 10.5s ease-in-out infinite;\r\n}\r\n\r\n.studio-shadow-sway-right {\r\n  transform-box: fill-box;\r\n  transform-origin: 96% 12%;\r\n  animation: fernSwayCounter 11.2s ease-in-out infinite;\r\n}\r\n\r\n.studio-mug-steam {\r\n  animation: mugSteamRise 4.8s ease-in-out infinite;\r\n}\r\n\r\n.studio-lamp-breathe {\r\n  animation: lampConeBreathe 5.4s ease-in-out infinite;\r\n}\r\n\r\n/* Scroll reveal helper */\r\n.reveal-block {\r\n  opacity: 0;\r\n  transform: translateY(14px);\r\n  transition: opacity 520ms var(--ease), transform 520ms var(--ease);\r\n}\r\n\r\n.reveal-block.is-visible {\r\n  opacity: 1;\r\n  transform: translateY(0);\r\n}\r\n\r\n/* Respect prefers-reduced-motion */\r\n@media (prefers-reduced-motion: reduce) {\r\n  html {\r\n    scroll-behavior: auto;\r\n  }\r\n\r\n  .word-reveal {\r\n    opacity: 1 !important;\r\n    transform: none !important;\r\n    animation: none !important;\r\n  }\r\n\r\n  .river-stroke-animate {\r\n    stroke-dashoffset: 0 !important;\r\n    animation: none !important;\r\n  }\r\n\r\n  .micro-toggle-dot,\r\n  .micro-flow-dot,\r\n  .micro-pulse-node,\r\n  .micro-check-step,\r\n  .micro-dupe-card,\r\n  .merge-pulse-ring,\r\n  .flow-track-dash,\r\n  .ticker-track,\r\n  .status-dot-calm,\r\n  .studio-fern-sway-a,\r\n  .studio-fern-sway-b,\r\n  .studio-shadow-sway-left,\r\n  .studio-shadow-sway-right,\r\n  .studio-mug-steam,\r\n  .studio-lamp-breathe {\r\n    animation: none !important;\r\n  }\r\n\r\n  .reveal-block {\r\n    opacity: 1 !important;\r\n    transform: none !important;\r\n    transition: none !important;\r\n  }\r\n}"
+    },
+    {
+      "id": "tidewell-runtime-1",
+      "location": "footer",
+      "title": "Tidewell Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 272,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// Tidewell — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}
