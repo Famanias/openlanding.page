@@ -1,0 +1,275 @@
+@import "tailwindcss" source("..");
+
+:root {
+  /* Luminous Daylight Canvas + Elevate Navy & Golden Amber */
+  --canvas: #FFFFFF;
+  --surface-subtle: #F3F6FB;
+  --surface-frost: #F7F9FD;
+  --surface-sky: #E7F1FC;
+  --surface-amber-soft: #FDF5E4;
+
+  --navy: #111F3C;
+  --navy-deep: #0B1426;
+  --navy-elevated: #192C52;
+  --ink: #0F1A30;
+  --ink-secondary: #3E4C66;
+  --ink-muted: #5A6882;
+
+  --accent: #E8A71A;
+  --accent-bright: #F4C14B;
+  --accent-deep: #9E6600;
+  --accent-ink: #111F3C;
+
+  --border-hairline: rgba(17, 31, 60, 0.09);
+  --border-control: rgba(17, 31, 60, 0.22);
+  --border-dark: rgba(244, 247, 252, 0.16);
+
+  --error: #B42318;
+  --error-bg: #FEF3F2;
+
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --shadow-floating: 0 24px 60px -18px rgba(17, 31, 60, 0.14), 0 4px 16px -4px rgba(17, 31, 60, 0.06);
+  --shadow-nav: 0 12px 32px -10px rgba(17, 31, 60, 0.12), 0 2px 6px rgba(17, 31, 60, 0.04);
+  --shadow-card: 0 14px 36px -16px rgba(17, 31, 60, 0.1), 0 1px 3px rgba(17, 31, 60, 0.04);
+  --shadow-pill-navy: 0 10px 24px -8px rgba(17, 31, 60, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-pill-amber: 0 12px 28px -8px rgba(232, 167, 26, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  overflow-x: clip;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--canvas);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.6;
+  caret-color: var(--accent-deep);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  font-style: normal;
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 600;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background-color: var(--navy);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-nav);
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Anchored scroll offset for floating header */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* Crisp focus rings */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.dark-surface :where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+}
+
+/* Tactile reference-inspired pill buttons */
+.btn-pill-navy {
+  background: linear-gradient(180deg, #1b2f58 0%, #111f3c 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-pill-navy);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-pill-navy:hover {
+  background: linear-gradient(180deg, #22396a 0%, #16284d 100%);
+}
+
+.btn-pill-amber {
+  background: linear-gradient(180deg, #f3ba3c 0%, #e09c12 100%);
+  color: #111f3c;
+  box-shadow: var(--shadow-pill-amber);
+  border: 1px solid rgba(158, 102, 0, 0.35);
+}
+
+.btn-pill-amber:hover {
+  background: linear-gradient(180deg, #f6c453 0%, #e8a71a 100%);
+}
+
+.btn-pill-light {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
+  border: 1px solid rgba(17, 31, 60, 0.12);
+  box-shadow: 0 8px 20px -10px rgba(17, 31, 60, 0.16);
+}
+
+.btn-pill-light:hover {
+  background-color: #ffffff;
+  border-color: rgba(17, 31, 60, 0.22);
+}
+
+/* Metallic golden-amber centerpiece type on the midnight-navy obsidian bento card */
+.metallic-amber-text {
+  background: linear-gradient(180deg, #fbe29d 0%, #e8a71a 52%, #8e5f0d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Atmospheric gradient fallbacks when stock photo is loading or unavailable */
+.atmosphere-fallback-daylight {
+  background: linear-gradient(
+    180deg,
+    #88bce8 0%,
+    #b9daf5 45%,
+    #e5eff7 70%,
+    #6e8f48 92%,
+    #4c6b32 100%
+  );
+}
+
+.atmosphere-fallback-horizon {
+  background: linear-gradient(
+    180deg,
+    #d5e5f4 0%,
+    #b7cde2 48%,
+    #9db5c8 75%,
+    #6d7f63 100%
+  );
+}
+
+.atmosphere-fallback-hill {
+  background: linear-gradient(
+    180deg,
+    #edf2f8 0%,
+    #dce7f4 45%,
+    #629732 75%,
+    #315b16 100%
+  );
+}
+
+.atmosphere-fallback-dusk {
+  background: linear-gradient(
+    180deg,
+    #e9f1f8 0%,
+    #d7ddec 38%,
+    #c2b6c4 62%,
+    #524f5a 84%,
+    #253028 100%
+  );
+}
+
+.atmosphere-fallback-portrait {
+  background: linear-gradient(160deg, #273b63 0%, #111f3c 100%);
+}
+
+/* Range input reset for structure scrubber */
+.scrubber-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.scrubber-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+}
+
+.scrubber-range::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+}
+
+/* LCP-safe immediate masked rise for hero display headline */
+@keyframes hero-masked-rise {
+  0% {
+    transform: translateY(104%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.hero-masked-line {
+  animation-name: hero-masked-rise;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal-item],
+  [data-masked-line],
+  [data-curtain-reveal],
+  [data-curtain-reveal] > div {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
