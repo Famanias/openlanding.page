@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -3062,6 +3062,59 @@ Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailw
 - **Unit & E2E Tests:** \`estateLogic.test.ts\` and \`motionMath.test.ts\` verify stay-night math, date/email/name/guest validators, stay estimates, \`$75\` shipping bag totals, magnetic clamping, parallax overscan, and headline chunking; \`tests/e2e/laalamosa.spec.ts\` checks \`/templates/laalamosa\` load, \`390×844\` mobile \`scrollWidth <= 390\`, and \`reducedMotion: "reduce"\` visibility.
 `;
 
+export const MERIDIAN_PROMPT = `# Prompt: rebuild "Meridian" (nocturnal alpine developer landing page for parallel AI coding agents across git worktrees)
+
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** developer-tools landing page for **Meridian** (\`"Meridian — Parallel AI Coding Agents Across Git Worktrees"\`) inside \`src/app/(meridian)/\` (either as modular React 19 components or a single self-contained HTML route served from \`src/app/(meridian)/meridian/route.ts\`), with scenic photography and looped GIF/video assets under \`public/templates/meridian/\` and zero external API calls.
+
+**Central visual concept:** A calm, high-contrast nocturnal alpine engineering aesthetic for **Meridian** — a local-first orchestration environment where developers run Claude, Codex, Gemini, and local Ollama models simultaneously across isolated git worktrees without touching \`main\`. Pairs deep obsidian night-slate (\`#06090F\` / \`#0C121E\` / \`#0F1726\`) and crisp cool-slate typography (\`#F1F5F9\` / \`#94A3B8\` / \`#64748B\`) with razor-thin glacier-cyan accents (\`#22D3EE\` / \`#06B6D4\`), blue-hour alpine ridge silhouettes with layered SVG fallbacks and mouse/scroll parallax, a floating glassmorphism 3-pane workspace mockup, an interactive 6-card feature bento grid, a live HTML5 \`<canvas>\` agent-swarm fork/merge visualizer, a 5-stage scroll-linked workflow timeline, monthly/annual pricing + a 4-slide testimonial carousel, a persistent live telemetry status bar, and dual Download & Walkthrough modals.
+
+## Brand & Tokens
+
+- **Positioning & Metadata:** Title \`"Meridian — Parallel AI Coding Agents Across Git Worktrees"\`, description \`"An agentic development environment where developers orchestrate parallel AI coding agents across isolated git worktrees."\`, OpenGraph website card + Twitter \`summary_large_image\` (\`Orchestrate parallel AI coding agents across isolated git worktrees. Local-first, model-agnostic, built for shipping teams.\`).
+- **Palette (\`:root\`):**
+  - Surfaces & glass: \`--bg: #06090f\` (obsidian page canvas), \`--bg-elevated: #0c121e\` (bento, tier, & carousel cards), \`--bg-surface: #0f1726\` (nested code/terminal wells), \`--bg-glass: rgba(10, 16, 28, 0.74)\` (floating app window mockup), \`--border: rgba(148, 163, 184, 0.14)\`, \`--border-strong: rgba(148, 163, 184, 0.24)\`, \`--border-cyan: rgba(34, 211, 238, 0.38)\`.
+  - Typography, cyan accents & diff states: \`--text-primary: #f1f5f9\`, \`--text-secondary: #94a3b8\`, \`--text-muted: #64748b\`, \`--cyan: #22d3ee\`, \`--cyan-strong: #06b6d4\`, \`--cyan-soft: rgba(34, 211, 238, 0.12)\`, \`--cyan-glow: rgba(34, 211, 238, 0.24)\`, \`--diff-add: #22d3ee\`, \`--diff-add-bg: rgba(34, 211, 238, 0.08)\`, \`--diff-del: #f87171\`, \`--diff-del-bg: rgba(248, 113, 113, 0.08)\`, plus \`#041017\` ink on primary \`#22d3ee\` CTAs.
+- **Typography & Layout Tokens:** Load \`Inter\` (\`400\`, \`500\`, \`600\`, \`700\`) mapped to \`--font-sans\` (\`line-height: 1.6\`, \`letter-spacing: 0.005em\`) and \`JetBrains Mono\` (\`400\`, \`500\`, \`600\`) mapped to \`--font-mono\` (\`.mono\`, \`.tabular\` with \`font-variant-numeric: tabular-nums\` for commit hashes, clocks, diffs, latency readouts, and worktree counters). Cap containers at \`--container: 1180px\` (\`24px\` inline padding), reserve \`--sticky-footer-h: 38px\`, use radii \`--radius-sm: 8px\`, \`--radius-md: 12px\`, \`--radius-lg: 16px\`, easing \`--ease-out: cubic-bezier(0.16, 1, 0.3, 1)\`, \`--ease-spring: cubic-bezier(0.22, 1, 0.36, 1)\`, \`--ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1)\`, and enforce \`2px solid var(--cyan)\` \`:focus-visible\` rings.
+
+## Layout & Architecture
+
+- **Fixed 3-Zone Header (\`#site-header\`) & Scroll Progress Rail:** \`64px\` translucent fixed bar (\`rgba(6, 9, 15, 0.62)\`, tightening to \`0.88\` past \`18px\` scroll with \`backdrop-filter: blur(16px)\` and top \`#scroll-progress-bar\` \`scaleX\` indicator). Houses an inline mountain-ridge SVG emblem + \`"Meridian"\`, 4 smooth-scroll links (\`#features\` \`Features\`, \`#swarm\` \`Swarm\`, \`#workflow\` \`Workflow\`, \`#pricing\` \`Pricing\` with active IntersectionObserver highlight), \`"Download"\` CTA opening \`#download-modal\`, and mobile hamburger toggling \`#mobile-drawer\`.
+- **Precision Motion System:** Coordinates staggered reveal cascades (\`--stagger-delay\` \`55ms\`/\`60ms\`/\`75ms\`), \`.app-window\` scroll drift (\`--scroll-y\`), scenic backdrop parallax (\`--bg-shift\`), fine-pointer radial cursor spotlight (\`--mx\`, \`--my\`, \`--spot-o\` on \`.motion-surface\` panels), damped 3D card tilt (\`--rx\`, \`--ry\`, capped at \`1.6deg\` on the workspace mockup and \`2.6deg\` on bento/pricing cards), and magnetic button pull (\`--mag-x\`, \`--mag-y\`, capped at \`4.5px\`/\`3.5px\`).
+
+## Sections
+
+1. **Scenic Twilight Ridge Hero & Live 3-Pane Workspace (\`#hero-stage\`)** — Full-bleed dusk backdrop combining \`hero-dusk-ridges_4fca77fb.jpg\` and ambient loop \`hero-dusk-loop_3588290a.gif\` over 3 mouse/scroll-parallaxed SVG ridge strata (\`data-parallax-depth="0.14|0.30|0.52"\`), \`34\` golden-ratio distributed twinkling stars (\`#hero-stars\`), and dual drifting mist layers (\`fogDriftA\`/\`fogDriftB\`). Foregrounds staggered word-revealed \`<h1>\` (\`"Parallel agents. Isolated worktrees."\`), subtitle (\`"Run Claude, Codex, and local models in dedicated git worktrees—main stays untouched."\`), \`"Download"\` + \`"Watch demo"\` pills, and \`#hero-mockup\` (\`meridian — ~/repos/vanguard-core\`, \`"Pause live"\` toggle): 3 clickable \`.agent-pane\` worktrees (\`wt/auth-passkeys\` / \`Claude 4.5 Sonnet\`, \`wt/pg-vector-idx\` / \`Codex-o3\`, \`wt/edge-cache-fix\` / \`Qwen3-Coder (Local)\`) cycling status pills (\`Building\`, \`Testing\`, \`Ready\`, \`Merged\`), streaming terminal output with blinking cursor, inline \`+\`/\`-\` diff blocks, and \`"Merge branch"\` actions incrementing \`#mockup-merge-count\` (\`14 worktrees merged today\`+).
+2. **Teams Strip (\`logo-band\`)** — Caption \`"Trusted by teams"\` above a 6-column monochrome SVG mark strip (\`Kestrel\`, \`HeliosDB\`, \`Northstar\`, \`Strata\`, \`Aether\`, \`Vanguard\`) with hover brighten and staggered scroll entrance.
+3. **Asymmetric 6-Card Feature Bento (\`#features\`)** — Section \`"Six primitives. Zero branch collisions."\` renders a 6-column responsive grid of interactive \`[data-bento-card]\` tiles with \`+\` pin/disclosure toggles (\`data-pinned\`):
+   - \`Parallel agents\` (\`span-4\`): 3 animated \`laneSweep\` progress bars (\`wt/auth-passkeys\` \`84%\`, \`wt/pg-vector-idx\` \`62%\`, \`wt/stripe-retry\` \`95%\`) with live percentage ticks (\`900ms\`).
+   - \`Worktree isolation\` (\`span-2\`): \`.wt/*\` hierarchy (\`main · clean\` splitting into \`.wt/auth :5174\`, \`.wt/vector :5175\`, \`.wt/cache :5176\` cycling active state every \`1900ms\`) layered over \`bento-isolation-loop_5ced9e34.gif\`.
+   - \`Review queue\` (\`span-2\`): Interactive diff queue (\`feat: passkey assertions\`, \`perf: HNSW vector index\`, \`fix: edge Vary headers\`, \`refactor: queue backoff\`) with an \`"Approve"\` button cycling queued branches.
+   - \`MCP tool support\` (\`span-4\`): 6-tool latency grid (\`GitHub\` \`14ms\`, \`Linear\` \`22ms\`, \`Postgres\` \`4ms\`, \`Sentry\` \`31ms\`, \`Playwright\` \`11ms\`, \`Docker\` \`6ms\`) cycling paired pulse highlights (\`1500ms\`).
+   - \`Model-agnostic\` (\`span-3\`): Tablist router (\`Claude 4.5\`, \`Codex-o3\`, \`Gemini 2.5 Pro\`, \`Ollama Local\`) auto-cycling every \`3200ms\` (or pinned on click) with role and context/throughput specs.
+   - \`Local-first\` (\`span-3\`): Concentric \`localPulse\` radar (\`LOCAL\`) beside \`Bind address: 127.0.0.1\`, \`Repo cloud sync: Disabled\`, \`Source uploaded: 0 B\` over \`bento-local-loop_709d07b9.gif\`.
+4. **Interactive Agent Swarm Visualizer (\`#swarm\`)** — Section \`"Fork. Build. Merge."\` pairs a telemetry toolbar (\`Active worktrees\`, \`Merged into main\` \`24\`+, \`Concurrency ratio\`) and \`Spawn agent\` / \`Burst 3x\` / \`Pause\` controls with an HTML5 \`<canvas id="swarm-canvas" data-testid="swarm-canvas">\` (DPR \`<= 2\`, over \`swarm-ambient-loop_23abd026.gif\`). Renders a scrolling \`main\` commit spine, 4 parallel Bezier branch lanes (\`-2, -1, 1, 2\`), energized \`#22D3EE\` progress arcs (\`Forking\`, \`Building\`, \`Testing\`, \`Merging\`), merge ripple rings, click-to-spawn lane targeting, and \`#swarm-tooltip\` node inspection on hover.
+5. **5-Stage Scroll-Linked Workflow (\`#workflow\`)** — Section \`"Five stages to main."\` pairs a 5-step button rail (\`01. Prompt\`, \`02. Plan\`, \`03. Parallel build\`, \`04. Review\`, \`05. Merge\`) with animated \`#timeline-rail-fill\` and a sticky monospace artifact viewer (\`#timeline-preview-code\`) updated via click, pointer hover, or IntersectionObserver.
+6. **Pricing & Testimonial Carousel (\`#pricing\`)** — Section \`"Free locally. Scales with teams."\` switches between \`Monthly\` and \`Annual · Save 20%\` via a sliding pill indicator (\`positionBillingSlider\`) and \`.flipping\` numbers across \`Solo\` (\`$0\`, forever free, \`3 concurrent worktrees\`), featured \`Pro\` (\`$29\` / \`$23\`, \`14-day trial\`, \`Unlimited worktrees\`), and \`Enterprise\` (\`$79\` / \`$63\`, air-gapped policy, SAML SSO, private gateways). Below, \`#testimonial-carousel\` (\`01 / 04\` counter, prev/next buttons, dots, \`ArrowLeft\`/\`ArrowRight\` navigation, \`6500ms\` auto-advance pausing on hover) overlays \`testimonial-mist-horizon_a9d2b9a3.jpg\` with quotes from \`Kestrel\`, \`HeliosDB\`, \`Northstar\`, and \`Strata\`.
+7. **Summit Final CTA, Footer & Live Status Bar (\`#final-cta\`, \`.live-status-bar\`)** — Summit dusk stage (\`cta-summit-twilight_f0ec46d0.jpg\` + \`cta-summit-loop_227a4604.gif\` + \`22\` stars in \`#footer-stars\` + dual SVG ridges) presenting \`"Ship parallel. Stay clean."\`, \`Download\` + \`Watch demo\` CTAs, and \`© 2026 Meridian Labs, Inc.\` navigation links. Anchored by a fixed \`38px\` bottom telemetry bar with pulsing \`All systems operational\` dot, bounded \`1,180–1,860\` fluctuating \`#live-agents-count\` (\`1,428\` initial), hover-pausing commit ticker (\`#live-ticker\`, \`3500ms\`), and live \`HH:MM:SS\` clock (\`#live-clock\`).
+8. **Download & Interactive Demo Modals (\`#download-modal\`, \`#demo-modal\`)** — Dismissible via \`Escape\`, close button, or backdrop click:
+   - \`Download\`: Platform tabs (\`macOS Apple Silicon\`, \`macOS Intel\`, \`Linux AppImage\`, \`CLI Only\`) displaying package commands with clipboard \`Copy\` feedback and installer checksum notice, switching to an inline-validated Enterprise email + seat form when opened from the \`Enterprise\` tier.
+   - \`Watch Demo\`: Supports toggling between the looping HD \`Video reel\` (\`demo-walkthrough-loop_58462958.gif\`, captured to \`#demo-freeze-canvas\` when paused) and an auto-advancing 4-chapter \`CLI transcript\` (\`01. Dispatch\`, \`02. Parallel Build\`, \`03. Diff Queue\`, \`04. Fast-Forward\`).
+
+## Motion & Fallbacks
+
+- **CSS Choreography & Timing:** Keyframes \`starTwinkle\`, \`fogDriftA\`/\`fogDriftB\`, \`blinkCursor\`, \`laneSweep\`, \`localPulse\`, \`opsPulse\`, \`heroFadeRise\`, \`pillPop\`, \`statBump\`, and \`priceFlip\` drive subtle motion alongside \`requestAnimationFrame\` canvas/parallax loops.
+- **Reduced Motion & Graceful Media Fallbacks:** \`@media (prefers-reduced-motion: reduce)\` disables keyframe animations, hides GIF/ambient video overlays, clears reveal/tilt/magnetic transforms, and forces all \`.reveal\`/\`.reveal-word\` elements visible; JS listeners freeze hero parallax, mockup ticks, lane counters, MCP pulses, model auto-cycling, and demo auto-advance while keeping core interactions usable.
+
+## Assets, Structure & Verification
+
+- **Files:** Served via \`src/app/(meridian)/meridian/route.ts\` from \`public/downloads/meridian.html\` alongside design/prompt specs \`src/app/(meridian)/meridian/{DESIGN.md,PROMPT.md}\`, gallery card \`public/gallery/meridian.webp\`, preview \`public/templates/meridian/preview-1600.webp\`, and scenic/loop media under \`public/templates/meridian/\` (\`hero-dusk-ridges_4fca77fb.jpg\`, \`testimonial-mist-horizon_a9d2b9a3.jpg\`, \`cta-summit-twilight_f0ec46d0.jpg\`, \`hero-dusk-loop_3588290a.gif\`, \`bento-isolation-loop_5ced9e34.gif\`, \`bento-local-loop_709d07b9.gif\`, \`swarm-ambient-loop_23abd026.gif\`, \`cta-summit-loop_227a4604.gif\`, \`demo-walkthrough-loop_58462958.gif\`).
+- **E2E Tests:** \`tests/e2e/meridian.spec.ts\` verifies \`/templates/meridian\` initial load (\`h1, h2\` visibility), \`390×844\` mobile layout without horizontal overflow (\`scrollWidth <= 390\`), and \`reducedMotion: "reduce"\` section visibility.
+`;
+
 export const RAW_TEMPLATES: Omit<TemplateItem, "registrationOrder">[] = [
   {
     slug: "amaoto",
@@ -5600,6 +5653,22 @@ RAW_TEMPLATES.push(
     previewImage: "/templates/laalamosa/preview-1600.webp",
     promptMarkdown: LAALAMOSA_PROMPT,
     model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "meridian",
+    createdAt: "2026-12-08",
+    hasDownload: true,
+    title: "Meridian",
+    description: "An agentic development environment where developers orchestrate parallel AI coding agents across isolated git worktrees.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/meridian/preview-1600.webp",
+    promptMarkdown: MERIDIAN_PROMPT,
+    model: "Gemini 4 Argon High",
   }
 );
 
