@@ -5722,7 +5722,7 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/meridian/preview-1600.webp",
     promptMarkdown: MERIDIAN_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
