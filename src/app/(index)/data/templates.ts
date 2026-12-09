@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -3169,6 +3169,58 @@ Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailw
 - **Unit & E2E Tests:** \`elevateLogic.test.ts\` and \`scrollLogic.test.ts\` verify split clamping, structural criteria bands, index cycling, inquiry URL/field validation, studio image resolution + disk paths, process stages, and active section scroll math; \`tests/e2e/elevate.spec.ts\` checks \`/templates/elevate\` load, \`390×844\` mobile \`scrollWidth <= 390\`, and \`reducedMotion: "reduce"\` visibility.
 `;
 
+export const HEADLAND_PROMPT = `# Prompt: rebuild "Headland" (maritime waxed-canvas pack storefront with dual-layer media plates, interactive pack finishes & workshop bench logs)
+
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** coastal carry & pack storefront landing page for **Headland** (\`"Headland"\`) at \`/headland\` inside \`src/app/(headland)/\`, using **Motion (\`motion/react\`)** and **Lucide icons (\`lucide-react\`)**. Install \`npm i next react react-dom motion lucide-react\`. Keep all code self-contained inside \`src/app/(headland)/\` with looping video clips under \`public/templates/headland/*.mp4\` and poster/still photography under \`public/templates/headland/media/\`, with zero backend checkout submissions.
+
+**Central visual concept:** A rugged coastal print-catalog aesthetic pairing warm sail-paper surfaces (\`#FAF8F4\` / \`#F1EDE4\` / \`#E6E0D3\`) and crisp marine slate ink (\`#1E2936\` / \`#435160\` / \`#5E6B78\`) with deep North Sea harbour sections (\`#22303F\` / \`#2B3B4D\` / \`#FAF8F4\` ink) and oiled copper-ochre accents (\`#9A5523\` / \`#EAB37C\`). Wide \`Fraunces\` editorial headings, clean \`Plus Jakarta Sans\` UI copy, and \`Space Mono\` serial numbers unify six structured bands: a Harbor Hero with synced colorway switching, an asymmetrical 3-pack Collection with collapsible airline-fit disclosures, a sticky dark-band Craft Anatomy stack across four structural layers, an interactive Field Dispatches ledger with slide-over service dossiers, a 15% First Crossing Offer calculator with complimentary wax tin unlock, and a Closing Workshop Letter from Portland, Maine and Aberdeen, Scotland — all backed by a slide-over Pack Bag Drawer and ambient poster-plus-video \`MediaSlot\` plates.
+
+## Brand & Tokens
+
+- **Positioning & Metadata (\`layout.tsx\`):** Title \`"Headland"\`, \`viewport.themeColor: "#FAF8F4"\`, font classes mapped onto \`<html>\`.
+- **Palette (\`headland.css\` \`:root\`):**
+  - Light paper surfaces & inks: \`--color-paper: #FAF8F4\`, \`--color-paper-2: #F1EDE4\`, \`--color-paper-3: #E6E0D3\`, \`--color-ink: #1E2936\`, \`--color-ink-secondary: #435160\`, \`--color-ink-muted: #5E6B78\`.
+  - Dark maritime slate surfaces & inks: \`--color-dark: #22303F\`, \`--color-dark-2: #2B3B4D\`, \`--color-dark-ink: #FAF8F4\`, \`--color-dark-ink-secondary: #CFD8E1\`, \`--color-dark-ink-muted: #A4B2C0\`.
+  - Accents, finishes & technical tones: \`--color-accent: #9A5523\`, \`--color-accent-hover: #7E4319\`, \`--color-accent-ink: #FAF8F4\`, \`--color-accent-on-dark: #EAB37C\`, \`--color-swatch-olive: #4E6144\`, \`--color-swatch-slate: #35475C\`, \`--color-swatch-ochre: #A97736\`, \`--color-sim-water: #1D6E7E\`, \`--color-sim-water-dark: #74CAD9\`, \`--color-sim-brass: #BD9548\`, \`--color-error: #A62B27\`, \`--color-error-dark: #F59E9A\`.
+  - Geometry, header & z-layers: \`--radius-card: 1.5rem\`, \`--radius-inner: 1rem\`, \`--radius-input: 0.875rem\`, \`--radius-pill: 9999px\`, \`--nav-height: 4.25rem\`, \`--z-base: 1\` through \`--z-drawer: 500\`.
+- **Typography (\`layout.tsx\` & \`headland.css\`):** Load \`Fraunces\` (\`--font-fraunces\`), \`Plus_Jakarta_Sans\` (\`--font-plus-jakarta-sans\`), and \`Space_Mono\` (\`weight: ["400", "700"]\`, \`--font-space-mono\`) via \`next/font/google\`, aliased to \`--font-display\`, \`--font-body\`, and \`--font-mono\`, with \`.hl-tabular\` for pack prices, dimensions, serials, and offer savings.
+
+## Layout & Architecture
+
+- **Root Shell (\`HeadlandApp.tsx\` & \`HeadlandStorefront.tsx\`):** Wraps \`<MotionConfig reducedMotion="user">\` around \`<HeaderNav />\`, \`<main>\` (\`inert\` when \`bagOpen || mobileMenuOpen || Boolean(activeDossier)\`), the six storefront sections, \`<FieldDispatchDrawer />\`, and \`<PackBagDrawer />\`. Synchronizes shared \`activeFinish\` (default \`'olive'\`), bag items, \`promoApplied\` state (\`15%\` offer flag), and \`Escape\` dismissal.
+- **Sticky Navigation (\`HeaderNav.tsx\` & \`HeadlandMark.tsx\`):** Features the inline geometric \`HeadlandMark\` SVG (double-felled seam fold + sand-cast D-ring in \`--color-accent\`), hover/keyboard-accessible \`Packs\` and \`Atelier\` mega-menus (\`#packs\`, \`#craft\`, \`#dispatches\`, \`#offer\`) with live \`activeFinish\` preview via \`MediaSlot\`, bottom \`ScrollProgressRail\`, pack bag counter trigger (\`bagCount\`), and mobile accordion drawer.
+- **Dual-Layer Media Plates (\`MediaSlot.tsx\` & \`data/mediaManifest.ts\`):** Pairs fallback/poster \`.jpg\` stills (\`/templates/headland/media/*.jpg\`) with looping \`.mp4\` videos (\`/templates/headland/*.mp4\`) across all 11 keyed slots (\`hero-weekender\`, \`pack-harbor-38l\`, \`pack-rolltop-24l\`, \`pack-locker-45l\`, \`craft-duck\`, \`craft-liner\`, \`craft-brass\`, \`craft-leather\`, \`dispatch-0142\`, \`dispatch-0289\`, \`dispatch-0317\`) inside responsive aspect-ratio \`ScrollMediaFrame\` boxes with playback controls and reduced-motion static still mode.
+
+## Sections & Drawers
+
+1. **Harbor Hero (\`HeroFold.tsx\`):** Section \`#top\` pairing \`MaskedHeadline\` H1 (\`"Built for wet crossings"\`), subhead (\`"18 oz waxed canvas, RF-welded TPU, lifetime repair."\`), \`"Shop packs"\` (\`#packs\`) and \`"Craft anatomy"\` (\`#craft\`) CTAs, wide \`hero-weekender\` \`ScrollMediaFrame\`, and a live \`figcaption\` control bar for \`38L Harbor Weekender\` (\`$385\`, \`20.5 × 13.5 × 8.5 in\`) with shared-\`layoutId\` finish swatches (\`Waxed Olive\`, \`Storm Slate\`, \`Saddle Ochre\`) syncing \`activeFinish\` and a quick \`"Add to bag"\` action.
+2. **Pack Collection (\`PackCollection.tsx\`):** Section \`#packs\` presents an asymmetrical editorial catalog led by the full-width \`38L Harbor Weekender\` (\`$385\`, \`hl-pack-lead\`) above a 2-column grid of \`24L Daily Rolltop\` (\`$295\`) and \`45L Expedition Locker\` (\`$420\`). Each card displays \`MediaSlot\` imagery, \`RollingNumber\` pricing, dimension/weight/carry-class metadata, per-pack colorway pills, a smooth \`AnimatePresence\` \`"Specs and airline fit"\` disclosure (\`PACKS\`), and \`"Add to bag"\`.
+3. **Craft Anatomy (\`CraftAnatomy.tsx\`):** Section \`#craft\` on \`band-dark\` splits into a sticky structural index (\`CRAFT_LAYERS\`) alongside four full-bleed \`4:3\` \`ScrollMediaFrame\` plate cards (\`18 oz Martexin shelter duck\`, \`RF-welded 420D TPU liner\`, \`Sand-cast solid brass\`, \`11 oz English bridle leather\`), each paired with two-column material specification callouts.
+4. **Field Dispatches & Dossier Drawer (\`FieldDispatches.tsx\`):** Section \`#dispatches\` lists three workshop repair ledger rows (\`#HL-0142\` \`38L Harbor Weekender\`, \`#HL-0289\` \`24L Daily Rolltop\`, \`#HL-0317\` \`45L Expedition Locker\`) across Aberdeen, Scotland and Portland, Maine. Clicking \`"Open dossier"\` opens \`FieldDispatchDrawer\` (\`role="dialog"\`, \`data-testid="field-dossier-drawer"\`) with logged route, bench inspection notes, animated stitch-and-hardware checklist, and \`"Add matching pack"\`.
+5. **First Crossing Offer (\`PromoOfferCta.tsx\`):** Section \`#offer\` renders a warm card (\`"Take 15% off your pack, plus a free wax tin"\`) with an interactive pack + finish selector (\`computePromoPrice\` at \`PROMO_DISCOUNT_RATE = 0.15\`), automatic complimentary \`4 oz Martexin Wax Tin\` (\`$18\` value) line item, live \`RollingNumber\` offer total, and \`"Claim 15% off and add to bag"\`.
+6. **Closing Workshop Letter (\`FooterLetter.tsx\`):** Dark-band workshop sign-off referencing Portland, Maine and Aberdeen, Scotland, P.S. offer link (\`#offer\`), footer nav (\`#packs\`, \`#craft\`, \`#dispatches\`, \`#offer\`), warranty line (\`45-day rain trial and free lifetime seam repair\`), and \`"Back to top"\` smooth scroll trigger.
+7. **Pack Bag Drawer (\`PackBagDrawer.tsx\`):** Slide-over \`role="dialog"\` (\`data-endpoint=""\`, \`data-testid="pack-bag-drawer"\`) with complimentary \`$350\` wax tin progress meter (\`WAX_TIN_THRESHOLD\`), per-item quantity steppers & removal animations, automatic \`15%\` promo or \`12%\` multi-item kit discount math (\`computeBagTotals\`), and a local \`"Pack bag summary (demo preview, not sent)"\` state with reset.
+
+## Interactive Mechanics & Logic
+
+- **Catalog Data (\`data/headlandData.ts\`):** Exports \`FINISH_OPTIONS\`, \`PACKS\`, \`ADDON_POUCHES\`, \`SHELL_ASSEMBLIES\`, \`CRAFT_LAYERS\`, \`FIELD_DISPATCHES\`, \`TRIP_OPTIONS\`, \`CLIMATE_OPTIONS\`, \`AIRLINE_OPTIONS\`, \`REPAIR_SERVICES\`, \`WAX_TIN_THRESHOLD\` (\`350\`), and \`KIT_DISCOUNT_RATE\` (\`0.12\`).
+- **Pure Commerce & Workshop Helpers (\`lib/headlandLogic.ts\`):** Implements \`computeStormBenchMetrics\`, \`formatDurationMinutes\`, \`computeCrossingKit\`, \`computePromoPrice\`, \`computeBagTotals\`, \`validateRepairField\`, and \`validateRepairForm\`.
+
+## Motion & Fallbacks
+
+- **Springs, Timings & Reduced Motion (\`MotionPrimitives.tsx\` & \`headland.css\`):** Uses \`EDITORIAL_EASE\`, \`SPRING_TACTILE\`, \`VIEWPORT_ONCE\`, \`<MotionConfig reducedMotion="user">\`, \`MaskedHeadline\`, \`MaskedTextBlock\`, \`EditorialReveal\`, \`HairlineDraw\`, \`ScrollMediaFrame\`, \`RollingNumber\`, and \`ScrollProgressRail\`, paired with \`@media (prefers-reduced-motion: reduce)\` CSS transitions in \`headland.css\`.
+
+## Assets, Structure & Verification
+
+- **Files (\`src/app/(headland)/\`):** \`layout.tsx\`, \`headland/{page.tsx,HeadlandApp.tsx,headland.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx,DESIGN.md,PROMPT.md}\`, \`headland/components/headland/{CraftAnatomy,FieldDispatches,FooterLetter,HeaderNav,HeadlandMark,HeadlandStorefront,HeroFold,MediaSlot,MotionPrimitives,PackBagDrawer,PackCollection,PromoOfferCta}.tsx\`, \`headland/data/{headlandData,mediaManifest}.ts\`, \`headland/hooks/use-mobile.ts\`, and \`headland/lib/{headlandLogic,headlandLogic.test}.ts\`.
+- **Media (\`public/templates/headland/\`):** \`preview-1600.webp\` and 11 \`.mp4\` clips (\`craft-brass_5aea1e4b.mp4\`, \`craft-duck_8cef7b9e.mp4\`, \`craft-leather_593203dd.mp4\`, \`craft-liner_7c491fa6.mp4\`, \`dispatch-0142_81cf0bdb.mp4\`, \`dispatch-0289_93de9f07.mp4\`, \`dispatch-0317_ae210b7e.mp4\`, \`hero-harbor-pier_6fd68445.mp4\`, \`pack-harbor-38l_d76a00d8.mp4\`, \`pack-locker-45l_130b682b.mp4\`, \`pack-rolltop-24l_25c1cebc.mp4\`), plus poster stills in \`public/templates/headland/media/\` (\`hero-harbor-pier.jpg\`, \`pack-harbor-38l.jpg\`, \`pack-rolltop-24l.jpg\`, \`pack-locker-45l.jpg\`, \`craft-atelier-macro.jpg\`, \`dispatch-coastal-ferry.jpg\`, \`FLOW_PROMPTS.md\`).
+- **Unit & E2E Tests:** \`headlandLogic.test.ts\` covers bag wax-tin threshold/kit discounts, promo pricing (\`computePromoPrice\`), storm bench metrics, crossing kit selection, and repair form validation; \`tests/e2e/headland.spec.ts\` verifies \`/templates/headland\` render, \`390×844\` zero horizontal overflow, and \`reducedMotion: "reduce"\` visibility.
+`;
+
 export const RAW_TEMPLATES: Omit<TemplateItem, "registrationOrder">[] = [
   {
     slug: "amaoto",
@@ -5738,6 +5790,22 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/elevate/preview-1600.webp",
     promptMarkdown: ELEVATE_PROMPT,
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "headland",
+    createdAt: "2026-12-09",
+    hasDownload: true,
+    title: "Headland",
+    description: "Waterproof 18 oz waxed-canvas travel packs with RF-welded 420D TPU liners, hydrostatic storm bench, and lifetime seam repair in Portland, Maine and Aberdeen, Scotland.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/headland/preview-1600.webp",
+    promptMarkdown: HEADLAND_PROMPT,
     model: "Gemini 4 Neon xHigh",
   }
 );

@@ -14,6 +14,7 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[] }
 > = {
+  headland: { name: "Headland", dependencies: ["lucide-react","motion"] },
   elevate: { name: "Elevate", dependencies: ["lucide-react","motion"] },
   meridian: { name: "Meridian", dependencies: [] },
   laalamosa: { name: "La Alamosa", dependencies: ["lucide-react", "motion"] },
