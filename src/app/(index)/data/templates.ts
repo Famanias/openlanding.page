@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -5897,6 +5897,32 @@ RAW_TEMPLATES.push(
     previewImage: "/templates/sabinepanco/preview-1600.webp",
     promptMarkdown: SABINEPANCO_PROMPT,
     model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "axios",
+    createdAt: "2026-12-10",
+    hasDownload: true,
+    title: "Axios Photography",
+    description: "Warm, relaxed photography and video portfolio for a Central New Jersey studio featuring a rotating golden-hour scenic hero, category mosaic, unending film roll, lightbox gallery, click-to-load video reels, and booking inquiry.",
+    category: "portfolio" as TemplateCategory,
+    categories: ["portfolio" as TemplateCategory, "editorial" as TemplateCategory, "studio" as TemplateCategory],
+    industry: "Photography & Videography",
+    stack: "HTML · CSS · Vanilla JS",
+    badges: ["Standalone HTML", "Responsive", "Accessible"],
+    previewImage: "/templates/axios/preview-1600.webp",
+    promptMarkdown: `# Rebuild Axios Photography — standalone photography portfolio
+
+Recreate the **Axios Photography** experience as one complete, self-contained HTML document at \`/axios\` (\`/templates/axios\`), matching \`public/downloads/axios.html\`. Preserve its copy, responsive layouts, inline SVG icons, embedded photographs, CSS motion choreography, and vanilla JS SPA hash router (\`#home\`, \`#portfolio/<cat>\`, \`#video\`, \`#packages\`, \`#about\`, \`#contact\`).
+
+## Visual System
+- **Palette:** Warm cream paper \`#FFFCF7\`, cream band \`#F7F0E6\`, linen \`#EBDFCD\`, deep cocoa ink \`#2A221D\`, cocoa muted \`#6A5A4E\`, honey amber \`#9C6A2B\`, sunlit gold \`#EDBE7A\`, and blush skin highlight \`#EED8CB\`.
+- **Typography:** Lora (400, 500, italic 400) for editorial display headlines and quotes paired with Poppins (300, 400, 500) for navigation, labels, and body copy.
+
+## Key Sections & Interactions
+1. **Rotating Scenic Hero:** Five crossfading \`16:9\` golden-hour New Jersey landscapes behind a protective bottom/left cream paper scrim, with masked line-rise headline entrance, parallax motion, and reduced-motion/offscreen auto-pause.
+2. **Editorial Views & Unending Film Roll:** Friendly intro, 7-category mosaic (\`Maternity\`, \`Couples\`, \`Family\`, \`Baptisms\`, \`Sweet 16s\`, \`Weddings\`, \`Real Estate\`), scroll-driven dual-row film roll ending with \`∞\`, package summary, reviews carousel, Instagram marquee, filterable masonry portfolio + keyboard-accessible lightbox, click-to-load YouTube/Instagram/TikTok facades, FAQ accordion, and validated inquiry form.`,
+    model: "Gemini 4 Hydrogen xHigh",
   }
 );
 
