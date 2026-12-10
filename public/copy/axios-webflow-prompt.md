@@ -58,8 +58,12 @@ Create or select a Variable Collection named **`Axios Photography Tokens`**, the
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Rotating Scenic Hero** (`section-1`, mode: `native-whtml`): Five crossfading `16:9` golden-hour New Jersey landscapes behind a protective bottom/left cream paper scrim, with masked line-rise headline entrance, parallax motion, and reduced-motion/offscreen auto-pause.
-2. **Editorial Views & Unending Film Roll** (`section-2`, mode: `native-whtml`): Friendly intro, 7-category mosaic (`Maternity`, `Couples`, `Family`, `Baptisms`, `Sweet 16s`, `Weddings`, `Real Estate`), scroll-driven dual-row film roll ending with `∞`, package summary, reviews carousel, Instagram marquee, filterable masonry portfolio + keyboard-accessible lightbox, click-to-load YouTube/Instagram/TikTok facades, FAQ accordion, and validated inquiry form.
+1. **Rotating Scenic Hero** (`section-1`, mode: `native-whtml`): Five crossfading `16:9` golden-hour New Jersey landscapes behind a protective bottom/left cream paper scrim, with descender-safe masked line-rise headlines, parallax motion, and reduced-motion/offscreen auto-pause.
+2. **3D Z-Axis Photo Tunnel & Hover Outline Swap** (`section-2`, mode: `hybrid-embed`): Scroll-driven perspective contact-sheet tunnel with category filter pills, damped cursor parallax, and hollow-outline milestone title swap behind hovered/focused frames.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+3. **Concave-Cylinder Reel Wheel & 9:16 Modal** (`section-3`, mode: `native-whtml`): Rounded trapezoidal cylinder carousel (`clip-path: path(...)`) with 1:1 drag, velocity-sampled fling momentum, arrow nudging, and a dedicated `9:16` click-to-load Reel player `<dialog>` shared across `#home` and `#video`.
+4. **Hairline Rate Ledger & Interactive Session Builder** (`section-4`, mode: `native-whtml`): `#home` pairs a 5-row fine-print rate ledger with a synced optical-crossfade preview plate; `#packages` offers 3 category tabs, selectable hairline tier rows, interactive add-ons, and a sticky live estimate + 30% retainer card passing `#contact?session=...&addons=...` straight into the booking form.
+5. **Split Story Lightbox & Editorial Handoffs** (`section-5`, mode: `native-whtml`): Native `<dialog>` lightbox with filmstrip thumbnails and `01 / XX` paging, reviews carousel, Instagram strip, angled booking ribbon, FAQ accordion, and validated inquiry form.
 
 ---
 

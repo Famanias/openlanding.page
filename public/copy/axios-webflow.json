@@ -2,7 +2,7 @@
   "slug": "axios",
   "title": "Axios Photography",
   "industry": "Photography & Videography",
-  "description": "Warm, relaxed photography and video portfolio for a Central New Jersey studio featuring a rotating golden-hour scenic hero, category mosaic, unending film roll, lightbox gallery, click-to-load video reels, and booking inquiry.",
+  "description": "Warm, editorial photography and video portfolio for a Central New Jersey studio featuring a 5-scene rotating hero, 3D Z-axis photo tunnel, concave-cylinder reel wheel, hairline rate ledger with live photo preview, interactive session estimator, and split story lightbox.",
   "stack": "HTML · CSS · Vanilla JS",
   "liveUrl": "https://www.openlanding.page/templates/axios",
   "downloadUrl": "https://www.openlanding.page/downloads/axios.html",
@@ -82,15 +82,40 @@
       "id": "section-1",
       "index": 1,
       "title": "Rotating Scenic Hero",
-      "summary": "Five crossfading `16:9` golden-hour New Jersey landscapes behind a protective bottom/left cream paper scrim, with masked line-rise headline entrance, parallax motion, and reduced-motion/offscreen auto-pause.",
+      "summary": "Five crossfading `16:9` golden-hour New Jersey landscapes behind a protective bottom/left cream paper scrim, with descender-safe masked line-rise headlines, parallax motion, and reduced-motion/offscreen auto-pause.",
       "deliveryMode": "native-whtml",
       "cssSelectors": []
     },
     {
       "id": "section-2",
       "index": 2,
-      "title": "Editorial Views & Unending Film Roll",
-      "summary": "Friendly intro, 7-category mosaic (`Maternity`, `Couples`, `Family`, `Baptisms`, `Sweet 16s`, `Weddings`, `Real Estate`), scroll-driven dual-row film roll ending with `∞`, package summary, reviews carousel, Instagram marquee, filterable masonry portfolio + keyboard-accessible lightbox, click-to-load YouTube/Instagram/TikTok facades, FAQ accordion, and validated inquiry form.",
+      "title": "3D Z-Axis Photo Tunnel & Hover Outline Swap",
+      "summary": "Scroll-driven perspective contact-sheet tunnel with category filter pills, damped cursor parallax, and hollow-outline milestone title swap behind hovered/focused frames.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Concave-Cylinder Reel Wheel & 9:16 Modal",
+      "summary": "Rounded trapezoidal cylinder carousel (`clip-path: path(...)`) with 1:1 drag, velocity-sampled fling momentum, arrow nudging, and a dedicated `9:16` click-to-load Reel player `<dialog>` shared across `#home` and `#video`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Hairline Rate Ledger & Interactive Session Builder",
+      "summary": "`#home` pairs a 5-row fine-print rate ledger with a synced optical-crossfade preview plate; `#packages` offers 3 category tabs, selectable hairline tier rows, interactive add-ons, and a sticky live estimate + 30% retainer card passing `#contact?session=...&addons=...` straight into the booking form.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Split Story Lightbox & Editorial Handoffs",
+      "summary": "Native `<dialog>` lightbox with filmstrip thumbnails and `01 / XX` paging, reviews carousel, Instagram strip, angled booking ribbon, FAQ accordion, and validated inquiry form.",
       "deliveryMode": "native-whtml",
       "cssSelectors": []
     }
