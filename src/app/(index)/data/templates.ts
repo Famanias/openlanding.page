@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -3221,6 +3221,64 @@ Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailw
 - **Unit & E2E Tests:** \`headlandLogic.test.ts\` covers bag wax-tin threshold/kit discounts, promo pricing (\`computePromoPrice\`), storm bench metrics, crossing kit selection, and repair form validation; \`tests/e2e/headland.spec.ts\` verifies \`/templates/headland\` render, \`390×844\` zero horizontal overflow, and \`reducedMotion: "reduce"\` visibility.
 `;
 
+export const FLYLEAF_PROMPT = `# flyleaf — Lifecycle Email & Retention Automation — Landing Page
+
+Build a complete, responsive, interaction-rich landing page for **flyleaf** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+
+## Brand & Positioning
+- **Title:** flyleaf — Lifecycle Email & Retention Automation
+- **Description:** Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.
+- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
+`;
+
+export const SABINEPANCO_PROMPT = `# Prompt: rebuild "Sabine Pan Co." (East Texas 12-gauge carbon steel foundry storefront with sticky bench tour, field dossiers & magnetic bag drawer)
+
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** American cookware storefront landing page for **Sabine Pan Co.** (\`"Sabine Pan Co. — Gilmer, Texas Carbon Steel Cookware"\`) at \`/sabinepanco\` inside \`src/app/(sabinepanco)/\`, using **Lucide icons (\`lucide-react\`)** and custom CSS motion choreography (\`sabinepanco.css\`). Install \`npm i next react react-dom lucide-react\`. Keep all code self-contained inside \`src/app/(sabinepanco)/\` with foundry and product photography under \`public/templates/sabinepanco/\` and zero external checkout or form backends.
+
+**Central visual concept:** An industrial East Texas foundry editorial palette pairing raw unbleached linen (\`#F5F1E9\`) and warm tallow (\`#E9E2D4\`) surfaces with blued-steel obsidian dark bands (\`#121113\` / \`#211D1B\`), forge-ember crimson accents (\`#9E3321\`), grapeseed-oil amber (\`#C88A1E\`), and tempered cobalt (\`#234B6E\`). Stamped \`mask-rise\` display headlines, tabular monospace metallurgy readouts, \`forge-wipe\` photography reveals, magnetic crimson CTAs (\`MagneticButton\`), a 4-stage sticky Gilmer foundry walkthrough, a 4-tile asymmetric field journal opening slide-over cooking dossiers, and a slide-over shopping bag drawer with shipping progress and a 20% service discount switch anchor the storefront.
+
+## Brand & Tokens
+
+- **Positioning & Metadata (\`layout.tsx\`):** Title \`"Sabine Pan Co. — Gilmer, Texas Carbon Steel Cookware"\`, description \`"12-Gauge Domestic Carbon Steel Skillets, Hand-Set Copper Rivets & 500 °F Grapeseed Seasoning · Individually Serialized Lifetime Guarantee from Gilmer, East Texas."\`, OpenGraph website card + Twitter \`summary_large_image\`, viewport \`width: "device-width"\`, \`initialScale: 1\`, \`themeColor: "#F5F1E9"\`.
+- **Palette (\`sabinepanco.css\` \`:root\`):**
+  - Surfaces & inks: \`--bg-linen: #F5F1E9\`, \`--bg-tallow: #E9E2D4\`, \`--bg-blued: #121113\`, \`--bg-forge: #211D1B\`, \`--ink-steel: #121113\`, \`--ink-linen: #F5F1E9\`, \`--muted-ash: #665E57\`.
+  - Metallurgy accents & hairlines: \`--accent-ember: #9E3321\`, \`--accent-amber: #C88A1E\`, \`--accent-temper: #234B6E\`, \`--rule-hairline-light: rgba(18, 17, 19, 0.13)\`, \`--rule-hairline-dark: rgba(245, 241, 233, 0.14)\`.
+- **Typography (\`sabinepanco.css\`):** Maps \`--font-serif: var(--font-petrona), Georgia, serif\`, \`--font-sans: var(--font-commissioner), system-ui, -apple-system, sans-serif\`, \`--font-mono: var(--font-courier-prime), ui-monospace, monospace\`, with \`.font-serif-display\` (\`text-wrap: balance\`) and \`.font-foundry-mono\` (\`font-variant-numeric: tabular-nums\`).
+
+## Layout & Architecture
+
+- **Root Shell (\`SabinepancoApp.tsx\` & \`SabineFlagship.tsx\`):** Tracks \`headerState\` (\`'top' | 'scrolled' | 'hidden'\`), \`activeSection\`, \`cart\`, \`serviceDiscount\`, \`bagOpen\`, and \`activeStory\`. Runs a \`requestAnimationFrame\`-throttled scroll listener writing \`--hero-p\`, plus two \`IntersectionObserver\` instances animating \`[data-reveal]\` elements (\`data-in="true"\`) and highlighting \`SECTION_IDS\` (\`['shop', 'gilmer-shop', 'field-journal']\`). Renders \`<HeaderNav />\`, \`<main>\` (5 sections), \`<FooterSection />\`, a mobile \`<768px\` fixed bottom buy bar (\`Shop 11" · $225\`), \`<BagDrawer />\`, and \`<FieldDossierDrawer />\`.
+- **Header (\`HeaderNav.tsx\` & \`SabineLogo.tsx\`):** Fixed scroll-reactive navigation featuring \`SabineLogo\` (28×28 SVG skillet silhouette with triangular hang cutout and twin C110 copper rivets + optional \`.logo-draw-path\` stroke animation) + \`"SABINE PAN CO."\`, 3 desktop nav links (\`#shop\` \`Shop\`, \`#gilmer-shop\` \`Foundry\`, \`#field-journal\` \`Journal\`) with a sliding \`#C88A1E\` underline indicator, \`"Bag"\` counter button, and circle-clip full-screen mobile menu (\`.mobile-menu-panel\`, \`Escape\` dismissal).
+- **Editorial Photography & Magnetic CTAs (\`EditorialPhoto.tsx\`, \`MagneticButton.tsx\`):** Wraps images in \`forge-wipe\` containers with seeded typographic fallback panels; \`MagneticButton\` shifts \`--mx\`/\`--my\` toward fine-pointer cursor coordinates alongside directional fill wipe and vertical dual-label roll.
+
+## Sections & Drawers
+
+1. **Full-Bleed Hearth Hero (\`HeroSection.tsx\`):** Section \`#top\` over \`hero-sabine-hearth.jpg\` with directional contrast scrims and \`--hero-p\` scroll-exit scaling. Displays \`line-mask-rise\` H1 (\`"Pressed once in East Texas. Seasoned for a century."\`) and a bottom frosted configuration dock switching between \`original-11\` (\`$225\`) and \`complete-set\` (\`$320\`) with a \`<MagneticButton>\` CTA and \`#shop\` anchor.
+2. **Shoppable Cookware Catalog & Companion Gear (\`CatalogSection.tsx\`):** Section \`#shop\` (\`"One skillet. Built for life."\`) presents 3 \`FLAGSHIP_PRODUCTS\` cards (\`The Original 11" Skillet\` \`$225\`, \`The Original Complete Set\` \`$320\`, \`Carbon Steel Accessory Set\` \`$105\`) featuring radial \`--spot-x\`/\`--spot-y\` card spotlights, \`.skillet-grid\` sibling dimming on hover, \`grid-template-rows\` expandable spec accordions, and temporary \`"Added to Bag"\` feedback, followed by the 4-card \`COMPANION_ACCESSORIES\` strip (\`Saddle-Leather Handle Cover\` \`$34\`, \`Waxed Canvas Skillet Bag\` \`$48\`, \`Chainmail Scrubber\` \`$22\`, \`500 °F Seasoning Tin\` \`$18\`).
+3. **Gilmer Foundry Tour (\`FoundryTourSection.tsx\`):** Section \`#gilmer-shop\` (\`"Pressed, riveted, and baked in Gilmer."\`) pairs a sticky \`4:5\` clip-path stage gallery on desktop with 4 scroll-and-click synchronized \`FOUNDRY_STAGES\` steps (\`01 12-Gauge Steel Pressing\` \`0.105" US Steel\`, \`02 Hand-Set Copper Rivets\` \`Solid C110 Copper\`, \`03 500 °F Grapeseed Bake\` \`60-Min Oven Cure\`, \`04 Underside Serial Stamp\` \`Lifetime Guarantee\`).
+4. **Field Journal Bento & Dossier Drawer (\`FieldBentoSection.tsx\`, \`FieldDossierDrawer.tsx\`):** Section \`#field-journal\` (\`"Mesquite coals to glass-top induction."\`) leads with an intersection-triggered numeric counter row (\`DURABILITY_STATS\`: \`500 °F\` Factory Bake, \`3.88 lb\` Balanced Weight, \`100 %\` American Steel, \`12 GA\` Single Sheet) above a 4-tile \`FIELD_STORIES\` grid (\`Directly on Mesquite Coals\` \`640 °F\`, \`Dead-Flat Glass-Top Sear\` \`510 °F\`, \`Oven to Waxed Canvas\` \`900 °F\`, \`Struck & Inspected by Hand\` \`12-GA\`). Selecting a card opens \`FieldDossierDrawer\` with heat/fat telemetry, field notes, execution steps, and an original skillet add-to-bag button.
+5. **Final Conversion Band (\`FinalCtaSection.tsx\`):** Section \`#order\` (\`"Buy one skillet. Cook on it for life."\`) cross-fades \`sku-original-11.jpg\` / \`sku-complete-set.jpg\` beside radio cards (\`Original 11"\` \`$225\`, \`Complete Set\` \`$320\`) and a \`<MagneticButton>\` bag trigger.
+6. **Foundry Footer (\`FooterSection.tsx\`) & Bag Drawer (\`BagDrawer.tsx\`):** 3-column dark footer (\`418 Piney Woods Mill Road, Gilmer, TX 75644\`, \`forge@sabinepanco.com\`), full-width \`"SABINE PAN CO."\` display wordmark, copyright, and \`"Back to Top"\` trigger. \`BagDrawer\` manages quantity steppers, item removal, \`$150\` free US shipping progress meter (\`FREE_SHIPPING_THRESHOLD\`), a \`20%\` Military/First Responder discount switch (\`SERVICE_DISCOUNT_RATE = 0.2\`), and local \`#SB-41842+\` foundry receipt confirmation.
+
+## Interactive Mechanics & Pure Logic
+
+- **Catalog & Customizer Logic (\`lib/sabine-logic.ts\`):** Exports \`FREE_SHIPPING_THRESHOLD\` (\`150\`), \`SERVICE_DISCOUNT_RATE\` (\`0.2\`), \`ENGRAVING_PRICE\` (\`25\`), \`MAX_ENGRAVING_LENGTH\` (\`18\`), \`BASE_PRICES\`, \`ACCESSORY_PRICES\`, \`normalizeEngraving\`, \`calculateCustomizerPricing\` (skipping redundant accessory charges when \`complete-set\` is selected), \`addItemToCart\`, \`updateCartQuantity\`, \`removeCartItem\`, \`calculateCartTotals\`, \`computePatinaTelemetry\`, \`getScrollPhase\`, \`validateRegistryForm\` (\`#SB-\\d{4,6}\` serial & service code \`SABINE-SVC20\`), and \`formatCurrency\`.
+
+## Motion & Fallbacks
+
+- **Easing, Reveals & Reduced Motion (\`sabinepanco.css\`):** Defines \`--ease-stamp\`, \`--ease-temper\`, \`--ease-wipe\`, and \`--ease-spring\`. Entry animations (\`.hero-photo-enter\`, \`.hero-header-enter\`, \`.hero-line-enter\`, \`.hero-dock-enter\`, \`.hero-cta-wipe\`), \`--hero-p\` scroll parallax, and all four \`[data-reveal]\` presets (\`mask-rise\`, \`forge-wipe\`, \`rivet-rule\`, \`cascade-stamp\`) apply strictly inside \`@media (prefers-reduced-motion: no-preference)\`, while \`.btn-forge-cta\` magnetism and \`.skillet-card\` spotlights disable inside \`@media (hover: none)\`.
+
+## Assets, Structure & Verification
+
+- **Files (\`src/app/(sabinepanco)/\`):** \`layout.tsx\`, \`sabinepanco/{page.tsx,SabinepancoApp.tsx,sabinepanco.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx,DESIGN.md,PROMPT.md}\`, \`sabinepanco/components/{BagDrawer,CatalogSection,EditorialPhoto,FieldBentoSection,FieldDossierDrawer,FinalCtaSection,FooterSection,FoundryTourSection,HeaderNav,MagneticButton,SabineFlagship,SabineLogo}.tsx\`, \`sabinepanco/hooks/use-mobile.ts\`, and \`sabinepanco/lib/{catalog-data,sabine-logic,sabine-logic.test}.ts\`.
+- **Media (\`public/templates/sabinepanco/\`):** \`preview-1600.webp\` and 13 photographs (\`hero-sabine-hearth.jpg\`, \`sku-original-11.jpg\`, \`sku-complete-set.jpg\`, \`sku-accessory-kit.jpg\`, \`acc-leather-sleeve.jpg\`, \`acc-waxed-bag.jpg\`, \`acc-chainmail.jpg\`, \`acc-seasoning-tin.jpg\`, \`gilmer-foundry-craft.jpg\`, \`field-hearth-sear.jpg\`, \`patina-cycle-01.jpg\`, \`patina-cycle-25.jpg\`, \`patina-cycle-100.jpg\`).
+- **Unit & E2E Tests:** \`sabine-logic.test.ts\` tests engraving normalization, bundle pricing without accessory double-charging, cart totals/shipping unlock, patina telemetry interpolation, scroll phases, and registry validation; \`tests/e2e/sabinepanco.spec.ts\` checks \`/templates/sabinepanco\` load, \`390×844\` \`scrollWidth <= 390\`, and \`reducedMotion: "reduce"\` visibility.
+`;
+
 export const RAW_TEMPLATES: Omit<TemplateItem, "registrationOrder">[] = [
   {
     slug: "amaoto",
@@ -5807,6 +5865,38 @@ RAW_TEMPLATES.push(
     previewImage: "/templates/headland/preview-1600.webp",
     promptMarkdown: HEADLAND_PROMPT,
     model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "flyleaf",
+    createdAt: "2026-12-09",
+    hasDownload: false,
+    title: "flyleaf",
+    description: "Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/flyleaf/preview-1600.webp",
+    promptMarkdown: FLYLEAF_PROMPT,
+    model: "Gemini 4 Argon High",
+  }
+,
+  {
+    slug: "sabinepanco",
+    createdAt: "2026-12-09",
+    hasDownload: false,
+    title: "Sabine Pan Co.",
+    description: "12-Gauge Domestic Carbon Steel Skillets, Hand-Set Copper Rivets & 500 °F Grapeseed Seasoning · Individually Serialized Lifetime Guarantee from Gilmer, East Texas.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/sabinepanco/preview-1600.webp",
+    promptMarkdown: SABINEPANCO_PROMPT,
+    model: "Gemini 4 Argon High",
   }
 );
 

@@ -1,0 +1,41 @@
+@import "tailwindcss" source("..");
+
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fbfbf8;
+    color: #15362b;
+  }
+
+  body {
+    background-color: #fbfbf8;
+    color: #15362b;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.sage-dot-grid {
+  background-color: #e6efea;
+  background-image: radial-gradient(rgba(21, 54, 43, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.sage-dot-grid-frosted {
+  background-color: rgba(230, 239, 234, 0.82);
+  background-image: radial-gradient(rgba(21, 54, 43, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.sage-soft-grid {
+  background-color: #eef3f0;
+  background-image: radial-gradient(rgba(21, 54, 43, 0.065) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
