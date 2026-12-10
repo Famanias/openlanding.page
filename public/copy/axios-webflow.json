@@ -1,0 +1,99 @@
+{
+  "slug": "axios",
+  "title": "Axios Photography",
+  "industry": "Photography & Videography",
+  "description": "Warm, relaxed photography and video portfolio for a Central New Jersey studio featuring a rotating golden-hour scenic hero, category mosaic, unending film roll, lightbox gallery, click-to-load video reels, and booking inquiry.",
+  "stack": "HTML · CSS · Vanilla JS",
+  "liveUrl": "https://www.openlanding.page/templates/axios",
+  "downloadUrl": "https://www.openlanding.page/downloads/axios.html",
+  "manifestUrl": "https://www.openlanding.page/copy/axios-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/axios-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Axios Photography Tokens",
+    "colors": [
+      {
+        "name": "Color / Palette 1",
+        "cssVar": "--color-palette-1",
+        "value": "#FFFCF7",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 2",
+        "cssVar": "--color-palette-2",
+        "value": "#F7F0E6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 3",
+        "cssVar": "--color-palette-3",
+        "value": "#EBDFCD",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 4",
+        "cssVar": "--color-palette-4",
+        "value": "#2A221D",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 5",
+        "cssVar": "--color-palette-5",
+        "value": "#6A5A4E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 6",
+        "cssVar": "--color-palette-6",
+        "value": "#9C6A2B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 7",
+        "cssVar": "--color-palette-7",
+        "value": "#EDBE7A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 8",
+        "cssVar": "--color-palette-8",
+        "value": "#EED8CB",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "axios.webp",
+      "publicPath": "https://www.openlanding.page/gallery/axios.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/axios/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Rotating Scenic Hero",
+      "summary": "Five crossfading `16:9` golden-hour New Jersey landscapes behind a protective bottom/left cream paper scrim, with masked line-rise headline entrance, parallax motion, and reduced-motion/offscreen auto-pause.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Editorial Views & Unending Film Roll",
+      "summary": "Friendly intro, 7-category mosaic (`Maternity`, `Couples`, `Family`, `Baptisms`, `Sweet 16s`, `Weddings`, `Real Estate`), scroll-driven dual-row film roll ending with `∞`, package summary, reviews carousel, Instagram marquee, filterable masonry portfolio + keyboard-accessible lightbox, click-to-load YouTube/Instagram/TikTok facades, FAQ accordion, and validated inquiry form.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    }
+  ],
+  "customCodeBlocks": []
+}
