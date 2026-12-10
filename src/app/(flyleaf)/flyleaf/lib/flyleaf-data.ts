@@ -23,11 +23,19 @@ export interface FlowMediaAsset {
  * Drop generated Google Flow .mp4 and .jpg files into /public/templates/flyleaf/
  * and every backdrop and demo player activates automatically.
  */
-export const GOOGLE_FLOW_MEDIA = {
+export const GOOGLE_FLOW_MEDIA: {
+  heroBackdrop: FlowMediaAsset;
+  footerBackdrop: FlowMediaAsset;
+  showcaseReel: FlowMediaAsset;
+  behavioralDemo: FlowMediaAsset;
+  deliverabilityDemo: FlowMediaAsset;
+  templateCraftDemo: FlowMediaAsset;
+  prefooterStill: FlowMediaAsset & { fallbackPosterSrc?: string };
+} = {
   heroBackdrop: {
     id: 'hero-backdrop',
-    videoSrc: '/templates/flyleaf/aistudio/hero_pine_canopy_57d8844f.mp4',
-    posterSrc: '/templates/flyleaf/aistudio/showcase_quiet_inbox_reel_poster_0d98e7af.jpg',
+    videoSrc: '/templates/flyleaf/hero_pine_canopy_57d8844f.mp4',
+    posterSrc: '/templates/flyleaf/showcase_quiet_inbox_reel_poster_0d98e7af.jpg',
     alt: 'Misty pine canopy bathed in soft golden morning light',
     caption: 'Morning pine canopy',
     durationLabel: 'Ambient loop',
@@ -35,8 +43,8 @@ export const GOOGLE_FLOW_MEDIA = {
   },
   footerBackdrop: {
     id: 'footer-backdrop',
-    videoSrc: '/templates/flyleaf/aistudio/footer_pine_dusk_mist_b58b2fb5.mp4',
-    posterSrc: '/templates/flyleaf/aistudio/footer_pine_dusk_mist_poster.jpg',
+    videoSrc: '/templates/flyleaf/footer_pine_dusk_mist_b58b2fb5.mp4',
+    posterSrc: '/templates/flyleaf/showcase_quiet_inbox_reel_poster_0d98e7af.jpg',
     alt: 'Deep forest pine canopy veiled in drifting morning mist',
     caption: 'Quiet pine mist',
     durationLabel: 'Ambient loop',
@@ -44,8 +52,7 @@ export const GOOGLE_FLOW_MEDIA = {
   },
   showcaseReel: {
     id: 'showcase-reel',
-    videoSrc: '/templates/flyleaf/showcase_quiet_inbox_reel.mp4',
-    posterSrc: '/templates/flyleaf/aistudio/showcase_quiet_inbox_reel_poster_0d98e7af.jpg',
+    posterSrc: '/templates/flyleaf/showcase_quiet_inbox_reel_poster_0d98e7af.jpg',
     alt: 'Sunlit travertine studio desk overlooking a misty pine forest at golden morning light',
     caption: 'Correspondence, never campaigns',
     durationLabel: 'Studio showcase · 16:9',
@@ -53,8 +60,7 @@ export const GOOGLE_FLOW_MEDIA = {
   },
   behavioralDemo: {
     id: 'behavioral-demo',
-    videoSrc: '/templates/flyleaf/demo_behavioral_flow.mp4',
-    posterSrc: '/templates/flyleaf/aistudio/demo_behavioral_flow_poster_f62a0922.jpg',
+    posterSrc: '/templates/flyleaf/demo_behavioral_flow_poster_f62a0922.jpg',
     alt: 'Three frosted glass workflow cards linked by fine brass rods on warm linen with a pine sprig',
     caption: 'Behavioral routing in motion',
     durationLabel: 'Visual study · Event branching',
@@ -62,8 +68,7 @@ export const GOOGLE_FLOW_MEDIA = {
   },
   deliverabilityDemo: {
     id: 'deliverability-demo',
-    videoSrc: '/templates/flyleaf/demo_deliverability_pulse.mp4',
-    posterSrc: '/templates/flyleaf/aistudio/demo_deliverability_pulse_poster_09dee88b.jpg',
+    posterSrc: '/templates/flyleaf/demo_deliverability_pulse_poster_09dee88b.jpg',
     alt: 'Five stepped frosted-sage glass monoliths casting warm morning caustics on limestone',
     caption: 'Domain warm-up cadence',
     durationLabel: 'Visual study · Warm-up curve',
@@ -71,8 +76,7 @@ export const GOOGLE_FLOW_MEDIA = {
   },
   templateCraftDemo: {
     id: 'template-craft-demo',
-    videoSrc: '/templates/flyleaf/demo_editorial_craft.mp4',
-    posterSrc: '/templates/flyleaf/aistudio/demo_editorial_craft_poster_ab0606bb.jpg',
+    posterSrc: '/templates/flyleaf/demo_editorial_craft_poster_ab0606bb.jpg',
     alt: 'Open linen-bound cotton journal on pale oak bathed in dappled morning pine shadows',
     caption: 'Letter-grade typography & craft',
     durationLabel: 'Visual study · Paper craft',
@@ -80,14 +84,14 @@ export const GOOGLE_FLOW_MEDIA = {
   },
   prefooterStill: {
     id: 'prefooter-still',
-    posterSrc: '/templates/flyleaf/aistudio/prefooter_morning_correspondence_21978779.jpg',
+    posterSrc: '/templates/flyleaf/prefooter_morning_correspondence_21978779.jpg',
     fallbackPosterSrc: '/templates/flyleaf/template_milestone_header.jpg',
     alt: 'Ivory cotton envelopes tied with deep pine twine on a travertine sill overlooking a misty pine canopy',
     caption: 'Dedicated warm-up concierge',
     durationLabel: 'Still plate',
-    mood: 'hero-morning' as ScenicMood,
+    mood: 'hero-morning',
   },
-} as const;
+};
 
 export type HeroScenarioId = 'trial-day-3' | 'inactive-14d' | 'seat-expansion';
 
@@ -465,7 +469,7 @@ export const EDITORIAL_TEMPLATES: EditorialTemplate[] = [
     tabLabel: 'Product Digest',
     senderName: 'Terrain Journal',
     senderEmail: 'notes@terrain.studio',
-    headerImage: '/templates/flyleaf/aistudio/demo_editorial_craft_poster_ab0606bb.jpg',
+    headerImage: '/templates/flyleaf/demo_editorial_craft_poster_ab0606bb.jpg',
     headerAlt: 'Open linen-bound cotton journal on pale oak bathed in dappled morning pine shadows',
     subject: 'Issue 14: Quieter notifications & faster warm-up',
     kicker: 'MONTHLY DISPATCH · ISSUE 14',
@@ -486,7 +490,7 @@ export const EDITORIAL_TEMPLATES: EditorialTemplate[] = [
     tabLabel: 'Milestone',
     senderName: 'Alder Workspace',
     senderEmail: 'workspace@alder.co',
-    headerImage: '/templates/flyleaf/aistudio/prefooter_morning_correspondence_21978779.jpg',
+    headerImage: '/templates/flyleaf/prefooter_morning_correspondence_21978779.jpg',
     headerAlt: 'Ivory cotton envelopes tied with deep pine twine on a travertine sill overlooking a misty pine canopy',
     subject: 'Domain crossed 99.4% primary placement',
     kicker: 'WARM-UP COMPLETE',

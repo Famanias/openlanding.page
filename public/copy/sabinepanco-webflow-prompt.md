@@ -4,6 +4,7 @@ Import the **Sabine Pan Co.** (Digital Experience & Technology) landing page tem
 
 - **Live Reference:** https://www.openlanding.page/templates/sabinepanco
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/sabinepanco-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/sabinepanco.html
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

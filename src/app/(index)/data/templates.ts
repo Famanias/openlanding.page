@@ -5838,7 +5838,7 @@ RAW_TEMPLATES.push(
   {
     slug: "elevate",
     createdAt: "2026-12-08",
-    hasDownload: false,
+    hasDownload: true,
     title: "Elevate",
     description: "Boutique web design studio building marketing websites, website redesigns, and conversion-focused landing pages with done-for-you launch and 100% client ownership.",
     category: "studio" as TemplateCategory,
@@ -5870,7 +5870,7 @@ RAW_TEMPLATES.push(
   {
     slug: "flyleaf",
     createdAt: "2026-12-09",
-    hasDownload: false,
+    hasDownload: true,
     title: "flyleaf",
     description: "Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.",
     category: "studio" as TemplateCategory,
@@ -5880,13 +5880,13 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/flyleaf/preview-1600.webp",
     promptMarkdown: FLYLEAF_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
     slug: "sabinepanco",
     createdAt: "2026-12-09",
-    hasDownload: false,
+    hasDownload: true,
     title: "Sabine Pan Co.",
     description: "12-Gauge Domestic Carbon Steel Skillets, Hand-Set Copper Rivets & 500 °F Grapeseed Seasoning · Individually Serialized Lifetime Guarantee from Gilmer, East Texas.",
     category: "studio" as TemplateCategory,
@@ -5896,7 +5896,7 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/sabinepanco/preview-1600.webp",
     promptMarkdown: SABINEPANCO_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 );
 

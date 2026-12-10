@@ -255,22 +255,27 @@ export function DemoMediaPlayer({
 
       {/* High-Res Google Flow Still Plate with Gentle Controllable Editorial Drift */}
       {hasPosterAsset && posterSrc && !posterFailed && (
-        <motion.img
-          src={posterSrc}
-          alt={alt}
-          referrerPolicy="no-referrer"
-          onLoad={() => setPosterReady(true)}
-          onError={() => setPosterFailed(true)}
+        <motion.div
           animate={
             isPlaying && !prefersReducedMotion && !videoReady
               ? { scale: [1, 1.045, 1], x: ['0%', '-0.8%', '0%'] }
               : { scale: 1, x: '0%' }
           }
           transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${
+          className={`absolute inset-0 transition-opacity duration-700 ${
             posterReady ? 'opacity-100' : 'opacity-0'
           }`}
-        />
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={posterSrc}
+            alt={alt}
+            referrerPolicy="no-referrer"
+            onLoad={() => setPosterReady(true)}
+            onError={() => setPosterFailed(true)}
+            className="w-full h-full object-cover object-center"
+          />
+        </motion.div>
       )}
 
       {/* Primary Drop-In Google Flow Video Clip (when .mp4 is present) */}

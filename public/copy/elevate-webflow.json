@@ -5,7 +5,7 @@
   "description": "Boutique web design studio building marketing websites, website redesigns, and conversion-focused landing pages with done-for-you launch and 100% client ownership.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/elevate",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/downloads/elevate.html",
   "manifestUrl": "https://www.openlanding.page/copy/elevate-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/elevate-webflow-prompt.md",
   "variables": {
