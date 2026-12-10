@@ -1,0 +1,572 @@
+{
+  "slug": "headland",
+  "title": "Headland",
+  "industry": "Digital Experience & Technology",
+  "description": "Waterproof 18 oz waxed-canvas travel packs with RF-welded 420D TPU liners, hydrostatic storm bench, and lifetime seam repair in Portland, Maine and Aberdeen, Scotland.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/headland",
+  "downloadUrl": "https://www.openlanding.page/downloads/headland.html",
+  "manifestUrl": "https://www.openlanding.page/copy/headland-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/headland-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Headland Tokens",
+    "colors": [
+      {
+        "name": "Color / Paper",
+        "cssVar": "--color-paper",
+        "value": "#FAF8F4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Paper 2",
+        "cssVar": "--color-paper-2",
+        "value": "#F1EDE4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Paper 3",
+        "cssVar": "--color-paper-3",
+        "value": "#E6E0D3",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink",
+        "cssVar": "--color-ink",
+        "value": "#1E2936",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Secondary",
+        "cssVar": "--color-ink-secondary",
+        "value": "#435160",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Muted",
+        "cssVar": "--color-ink-muted",
+        "value": "#5E6B78",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark",
+        "cssVar": "--color-dark",
+        "value": "#22303F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark 2",
+        "cssVar": "--color-dark-2",
+        "value": "#2B3B4D",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark Ink",
+        "cssVar": "--color-dark-ink",
+        "value": "#FAF8F4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark Ink Secondary",
+        "cssVar": "--color-dark-ink-secondary",
+        "value": "#CFD8E1",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark Ink Muted",
+        "cssVar": "--color-dark-ink-muted",
+        "value": "#A4B2C0",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Light",
+        "cssVar": "--color-rule-light",
+        "value": "rgba(30, 41, 54, 0.10)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Dark",
+        "cssVar": "--color-rule-dark",
+        "value": "rgba(250, 248, 244, 0.14)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Scrim Light",
+        "cssVar": "--color-scrim-light",
+        "value": "rgba(30, 41, 54, 0.24)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Control",
+        "cssVar": "--color-border-control",
+        "value": "#828E9B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Control Dark",
+        "cssVar": "--color-border-control-dark",
+        "value": "#8A99A8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent",
+        "cssVar": "--color-accent",
+        "value": "#9A5523",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Hover",
+        "cssVar": "--color-accent-hover",
+        "value": "#7E4319",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Ink",
+        "cssVar": "--color-accent-ink",
+        "value": "#FAF8F4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent On Dark",
+        "cssVar": "--color-accent-on-dark",
+        "value": "#EAB37C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Focus",
+        "cssVar": "--color-focus",
+        "value": "#683510",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Focus Dark",
+        "cssVar": "--color-focus-dark",
+        "value": "#F4C89B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Swatch Olive",
+        "cssVar": "--color-swatch-olive",
+        "value": "#4E6144",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Swatch Slate",
+        "cssVar": "--color-swatch-slate",
+        "value": "#35475C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Swatch Ochre",
+        "cssVar": "--color-swatch-ochre",
+        "value": "#A97736",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Sim Water",
+        "cssVar": "--color-sim-water",
+        "value": "#1D6E7E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Sim Water Dark",
+        "cssVar": "--color-sim-water-dark",
+        "value": "#74CAD9",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Sim Brass",
+        "cssVar": "--color-sim-brass",
+        "value": "#BD9548",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Error",
+        "cssVar": "--color-error",
+        "value": "#A62B27",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Error Dark",
+        "cssVar": "--color-error-dark",
+        "value": "#F59E9A",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "Fraunces",
+        "fallback": "Georgia, Times New Roman, serif",
+        "googleFont": "Fraunces"
+      },
+      {
+        "name": "Font / Body",
+        "cssVar": "--font-body",
+        "family": "var(--font-plus-jakarta)",
+        "fallback": "system-ui, -apple-system, sans-serif"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "Space Mono",
+        "fallback": "ui-monospace, SFMono-Regular, monospace",
+        "googleFont": "Space Mono"
+      },
+      {
+        "name": "Font / Fraunces",
+        "cssVar": "--font-fraunces",
+        "family": "Fraunces",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Fraunces"
+      },
+      {
+        "name": "Font / Plus Jakarta Sans",
+        "cssVar": "--font-plus-jakarta-sans",
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / Space Mono",
+        "cssVar": "--font-space-mono",
+        "family": "Space Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Space Mono"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Size / Radius Card",
+        "cssVar": "--radius-card",
+        "value": "1.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Inner",
+        "cssVar": "--radius-inner",
+        "value": "1rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Input",
+        "cssVar": "--radius-input",
+        "value": "0.875rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Pill",
+        "cssVar": "--radius-pill",
+        "value": "9999px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 3xs",
+        "cssVar": "--space-3xs",
+        "value": "0.125rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 2xs",
+        "cssVar": "--space-2xs",
+        "value": "0.25rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Xs",
+        "cssVar": "--space-xs",
+        "value": "0.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Sm",
+        "cssVar": "--space-sm",
+        "value": "0.75rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Md",
+        "cssVar": "--space-md",
+        "value": "1rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Lg",
+        "cssVar": "--space-lg",
+        "value": "1.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Xl",
+        "cssVar": "--space-xl",
+        "value": "2.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 2xl",
+        "cssVar": "--space-2xl",
+        "value": "4rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 3xl",
+        "cssVar": "--space-3xl",
+        "value": "5.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 4xl",
+        "cssVar": "--space-4xl",
+        "value": "7.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Nav Height",
+        "cssVar": "--nav-height",
+        "value": "4.25rem",
+        "isCustomExpression": false
+      }
+    ]
+  },
+  "assets": [
+    {
+      "fileName": "headland.webp",
+      "publicPath": "https://www.openlanding.page/gallery/headland.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "craft-brass_5aea1e4b.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/craft-brass_5aea1e4b.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "craft-duck_8cef7b9e.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/craft-duck_8cef7b9e.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "craft-leather_593203dd.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/craft-leather_593203dd.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "craft-liner_7c491fa6.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/craft-liner_7c491fa6.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "dispatch-0142_81cf0bdb.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/dispatch-0142_81cf0bdb.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "dispatch-0289_93de9f07.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/dispatch-0289_93de9f07.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "dispatch-0317_ae210b7e.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/dispatch-0317_ae210b7e.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-harbor-pier_6fd68445.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/hero-harbor-pier_6fd68445.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pack-harbor-38l_d76a00d8.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/pack-harbor-38l_d76a00d8.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pack-locker-45l_130b682b.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/pack-locker-45l_130b682b.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pack-rolltop-24l_25c1cebc.mp4",
+      "publicPath": "https://www.openlanding.page/templates/headland/pack-rolltop-24l_25c1cebc.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/headland/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "craft-atelier-macro.jpg",
+      "publicPath": "https://www.openlanding.page/templates/headland/media/craft-atelier-macro.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "dispatch-coastal-ferry.jpg",
+      "publicPath": "https://www.openlanding.page/templates/headland/media/dispatch-coastal-ferry.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-harbor-pier.jpg",
+      "publicPath": "https://www.openlanding.page/templates/headland/media/hero-harbor-pier.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pack-harbor-38l.jpg",
+      "publicPath": "https://www.openlanding.page/templates/headland/media/pack-harbor-38l.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pack-locker-45l.jpg",
+      "publicPath": "https://www.openlanding.page/templates/headland/media/pack-locker-45l.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pack-rolltop-24l.jpg",
+      "publicPath": "https://www.openlanding.page/templates/headland/media/pack-rolltop-24l.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Harbor Hero (`HeroFold.tsx`)",
+      "summary": "Section `#top` pairing `MaskedHeadline` H1 (`\"Built for wet crossings\"`), subhead (`\"18 oz waxed canvas, RF-welded TPU, lifetime repair.\"`), `\"Shop packs\"` (`#packs`) and `\"Craft anatomy\"` (`#craft`) CTAs, wide `hero-weekender` `ScrollMediaFrame`, and a live `figcaption` control bar for `38L Harbor Weekender` (`$385`, `20.5 × 13.5 × 8.5 in`) with shared-`layoutId` finish swatches (`Waxed Olive`, `Storm Slate`, `Saddle Ochre`) syncing `activeFinish` and a quick `\"Add to bag\"` action.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".hl-hero",
+        ".hl-hero-top",
+        ".hl-hero-stat-col",
+        ".hl-hero-datums",
+        ".hl-hero-plate-wrap",
+        ".hl-hero-plate-frame",
+        ".hl-hero-rail"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Pack Collection (`PackCollection.tsx`)",
+      "summary": "Section `#packs` presents an asymmetrical editorial catalog led by the full-width `38L Harbor Weekender` (`$385`, `hl-pack-lead`) above a 2-column grid of `24L Daily Rolltop` (`$295`) and `45L Expedition Locker` (`$420`). Each card displays `MediaSlot` imagery, `RollingNumber` pricing, dimension/weight/carry-class metadata, per-pack colorway pills, a smooth `AnimatePresence` `\"Specs and airline fit\"` disclosure (`PACKS`), and `\"Add to bag\"`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hl-packs-grid",
+        ".hl-pack-lead",
+        ".hl-pack-card",
+        ".hl-promo-pack-btn",
+        ".hl-pack-lead-span"
+      ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Craft Anatomy (`CraftAnatomy.tsx`)",
+      "summary": "Section `#craft` on `band-dark` splits into a sticky structural index (`CRAFT_LAYERS`) alongside four full-bleed `4:3` `ScrollMediaFrame` plate cards (`18 oz Martexin shelter duck`, `RF-welded 420D TPU liner`, `Sand-cast solid brass`, `11 oz English bridle leather`), each paired with two-column material specification callouts.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hl-craft-grid",
+        ".hl-craft-sticky",
+        ".hl-craft-step-btn",
+        ".hl-craft-plates",
+        ".hl-craft-plate-card",
+        ".hl-craft-step-bg"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Field Dispatches & Dossier Drawer (`FieldDispatches.tsx`)",
+      "summary": "Section `#dispatches` lists three workshop repair ledger rows (`#HL-0142` `38L Harbor Weekender`, `#HL-0289` `24L Daily Rolltop`, `#HL-0317` `45L Expedition Locker`) across Aberdeen, Scotland and Portland, Maine. Clicking `\"Open dossier\"` opens `FieldDispatchDrawer` (`role=\"dialog\"`, `data-testid=\"field-dossier-drawer\"`) with logged route, bench inspection notes, animated stitch-and-hardware checklist, and `\"Add matching pack\"`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hl-field-slot",
+        ".hl-drawer-scrim",
+        ".hl-drawer",
+        ".hl-drawer-head",
+        ".hl-drawer-body",
+        ".hl-drawer-foot"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "First Crossing Offer (`PromoOfferCta.tsx`)",
+      "summary": "Section `#offer` renders a warm card (`\"Take 15% off your pack, plus a free wax tin\"`) with an interactive pack + finish selector (`computePromoPrice` at `PROMO_DISCOUNT_RATE = 0.15`), automatic complimentary `4 oz Martexin Wax Tin` (`$18` value) line item, live `RollingNumber` offer total, and `\"Claim 15% off and add to bag\"`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Closing Workshop Letter (`FooterLetter.tsx`)",
+      "summary": "Dark-band workshop sign-off referencing Portland, Maine and Aberdeen, Scotland, P.S. offer link (`#offer`), footer nav (`#packs`, `#craft`, `#dispatches`, `#offer`), warranty line (`45-day rain trial and free lifetime seam repair`), and `\"Back to top\"` smooth scroll trigger.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hl-letter-prose"
+      ]
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Pack Bag Drawer (`PackBagDrawer.tsx`)",
+      "summary": "Slide-over `role=\"dialog\"` (`data-endpoint=\"\"`, `data-testid=\"pack-bag-drawer\"`) with complimentary `$350` wax tin progress meter (`WAX_TIN_THRESHOLD`), per-item quantity steppers & removal animations, automatic `15%` promo or `12%` multi-item kit discount math (`computeBagTotals`), and a local `\"Pack bag summary (demo preview, not sent)\"` state with reset.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hl-tablet-bag",
+        ".hl-packs-grid",
+        ".hl-pack-lead",
+        ".hl-pack-card",
+        ".hl-promo-pack-btn",
+        ".hl-drawer-scrim",
+        ".hl-drawer",
+        ".hl-drawer-head",
+        ".hl-drawer-body",
+        ".hl-drawer-foot",
+        ".hl-pack-lead-span"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "headland-styles-1",
+      "location": "head",
+      "title": "Headland Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 41958,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */\r\n/* Redesign · Brighter Coastal Gallery · Generous 20px-24px Curves & Pill Controls · Distilled Copy · Photography + Flow Video Slots */\r\n\r\n\n:root {\r\n  /* Brighter Coastal Gallery Neutrals (Softer contrast, airy sunlit chalk & harbor slate) */\r\n  --color-paper: #FAF8F4;\r\n  --color-paper-2: #F1EDE4;\r\n  --color-paper-3: #E6E0D3;\r\n  --color-ink: #1E2936;\r\n  --color-ink-secondary: #435160;\r\n  --color-ink-muted: #5E6B78;\r\n\r\n  /* Softened Deep Harbor Slate for Craft, Kit & Footer bands */\r\n  --color-dark: #22303F;\r\n  --color-dark-2: #2B3B4D;\r\n  --color-dark-ink: #FAF8F4;\r\n  --color-dark-ink-secondary: #CFD8E1;\r\n  --color-dark-ink-muted: #A4B2C0;\r\n\r\n  --color-rule-light: rgba(30, 41, 54, 0.10);\r\n  --color-rule-dark: rgba(250, 248, 244, 0.14);\r\n  --color-scrim-light: rgba(30, 41, 54, 0.24);\r\n  --color-border-control: #828E9B;\r\n  --color-border-control-dark: #8A99A8;\r\n\r\n  /* Single UI Chrome Accent: Warm English Bridle Leather */\r\n  --color-accent: #9A5523;\r\n  --color-accent-hover: #7E4319;\r\n  --color-accent-ink: #FAF8F4;\r\n  --color-accent-on-dark: #EAB37C;\r\n  --color-focus: #683510;\r\n  --color-focus-dark: #F4C89B;\r\n\r\n  /* Material Swatch, Storm Bench & Validation Semantic Tokens */\r\n  --color-swatch-olive: #4E6144;\r\n  --color-swatch-slate: #35475C;\r\n  --color-swatch-ochre: #A97736;\r\n  --color-sim-water: #1D6E7E;\r\n  --color-sim-water-dark: #74CAD9;\r\n  --color-sim-brass: #BD9548;\r\n  --color-error: #A62B27;\r\n  --color-error-dark: #F59E9A;\r\n\r\n  /* Generous Modern Curve Radius System (Nested math: r_inner = r_outer - padding) */\r\n  --radius-card: 1.5rem;      /* 24px cards, media frames, drawers */\r\n  --radius-inner: 1rem;       /* 16px concentric nested frames & boxes */\r\n  --radius-input: 0.875rem;   /* 14px form inputs & selects */\r\n  --radius-pill: 9999px;      /* Full-pill buttons, toggles, chips, progress */\r\n\r\n  /* Typography */\r\n  --font-display: var(--font-fraunces), Georgia, \"Times New Roman\", serif;\r\n  --font-body: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;\r\n  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;\r\n\r\n  /* 4px Spacing Scale */\r\n  --space-3xs: 0.125rem;\r\n  --space-2xs: 0.25rem;\r\n  --space-xs: 0.5rem;\r\n  --space-sm: 0.75rem;\r\n  --space-md: 1rem;\r\n  --space-lg: 1.5rem;\r\n  --space-xl: 2.5rem;\r\n  --space-2xl: 4rem;\r\n  --space-3xl: 5.5rem;\r\n  --space-4xl: 7.5rem;\r\n\r\n  /* Navigation & Named Z-Scale */\r\n  --nav-height: 4.25rem;\r\n  --z-base: 1;\r\n  --z-raised: 10;\r\n  --z-sticky: 200;\r\n  --z-mega-scrim: 250;\r\n  --z-sticky-nav: 300;\r\n  --z-mega: 350;\r\n  --z-drawer-scrim: 450;\r\n  --z-drawer: 500;\r\n\r\n  /* Restrained Motion */\r\n  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);\r\n  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);\r\n  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);\r\n  --dur-fast: 150ms;\r\n  --dur-base: 260ms;\r\n  --dur-enter: 460ms;\r\n\r\n  --mark-accent: var(--color-accent);\r\n}\r\n\r\n/* Base document & overflow safety */\r\nhtml {\r\n  overflow-x: clip;\r\n  scroll-behavior: smooth;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 100%;\r\n  scrollbar-color: var(--color-ink-muted) var(--color-paper-2);\r\n}\r\n\r\nbody {\r\n  overflow-x: clip;\r\n  margin: 0;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 1rem;\r\n  font-weight: 400;\r\n  line-height: 1.58;\r\n  caret-color: var(--color-accent);\r\n  -webkit-font-smoothing: antialiased;\r\n}\r\n\r\n::selection {\r\n  background-color: var(--color-accent);\r\n  color: var(--color-accent-ink);\r\n}\r\n\r\n/* Skip Link */\r\n.skip-link {\r\n  position: fixed;\r\n  top: var(--space-sm);\r\n  left: var(--space-sm);\r\n  z-index: 600;\r\n  padding: var(--space-sm) var(--space-lg);\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-ink);\r\n  color: var(--color-dark-ink);\r\n  font-weight: 500;\r\n  text-decoration: none;\r\n  transform: translateY(-180%);\r\n  outline: 2px solid transparent;\r\n}\r\n\r\n.skip-link:focus-visible {\r\n  transform: translateY(0);\r\n  outline: 2px solid var(--color-focus-dark);\r\n  outline-offset: 2px;\r\n}\r\n\r\n/* Container & Anchored Sections */\r\n.container-hl {\r\n  width: 100%;\r\n  max-width: 85rem;\r\n  margin-inline: auto;\r\n  padding-inline: clamp(1rem, 4vw, 4rem);\r\n}\r\n\r\n.hl-anchor {\r\n  scroll-margin-top: 5.5rem;\r\n}\r\n\r\n/* Band Surfaces */\r\n.band-paper {\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  --mark-accent: var(--color-accent);\r\n}\r\n\r\n.band-paper-2 {\r\n  background-color: var(--color-paper-2);\r\n  color: var(--color-ink);\r\n  --mark-accent: var(--color-accent);\r\n}\r\n\r\n.band-dark {\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n}\r\n\r\n.surface-dark-2 {\r\n  background-color: var(--color-dark-2);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n}\r\n\r\n/* Typography Hierarchy */\r\n.hl-h1 {\r\n  font-family: var(--font-display);\r\n  font-weight: 700;\r\n  font-style: normal;\r\n  font-size: clamp(2.15rem, 3.6vw, 3.35rem);\r\n  line-height: 1.08;\r\n  letter-spacing: -0.025em;\r\n  text-wrap: balance;\r\n  overflow-wrap: anywhere;\r\n  min-width: 0;\r\n  margin: 0;\r\n}\r\n\r\n.hl-stat-display {\r\n  font-family: var(--font-display);\r\n  font-weight: 700;\r\n  font-style: normal;\r\n  font-size: clamp(2.35rem, 4vw, 3.5rem);\r\n  line-height: 1;\r\n  letter-spacing: -0.03em;\r\n  font-variant-numeric: tabular-nums;\r\n  overflow-wrap: anywhere;\r\n  min-width: 0;\r\n  margin: 0;\r\n}\r\n\r\n.hl-h2 {\r\n  font-family: var(--font-display);\r\n  font-weight: 700;\r\n  font-style: normal;\r\n  font-size: clamp(1.75rem, 2.7vw, 2.65rem);\r\n  line-height: 1.12;\r\n  letter-spacing: -0.02em;\r\n  text-wrap: balance;\r\n  overflow-wrap: anywhere;\r\n  min-width: 0;\r\n  margin: 0;\r\n}\r\n\r\n.hl-h3 {\r\n  font-family: var(--font-display);\r\n  font-weight: 700;\r\n  font-style: normal;\r\n  font-size: clamp(1.15rem, 1.45vw, 1.35rem);\r\n  line-height: 1.24;\r\n  text-wrap: balance;\r\n  overflow-wrap: anywhere;\r\n  min-width: 0;\r\n  margin: 0;\r\n}\r\n\r\n.hl-wordmark {\r\n  font-family: var(--font-display);\r\n  font-weight: 700;\r\n  font-style: normal;\r\n  font-size: 1.25rem;\r\n  line-height: 1;\r\n  letter-spacing: -0.02em;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hl-letter-prose {\r\n  font-family: var(--font-display);\r\n  font-weight: 700;\r\n  font-style: normal;\r\n  font-size: clamp(1.25rem, 2.1vw, 1.65rem);\r\n  line-height: 1.4;\r\n  letter-spacing: -0.015em;\r\n  margin: 0;\r\n  max-width: 54ch;\r\n}\r\n\r\n.hl-prose {\r\n  font-family: var(--font-body);\r\n  font-weight: 400;\r\n  font-size: 1rem;\r\n  line-height: 1.55;\r\n  text-wrap: pretty;\r\n  max-width: 54ch;\r\n}\r\n\r\n.hl-tabular {\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* Outlier Space Mono strictly for Storm Bench readouts & Dispatch serials */\r\n.hl-mono {\r\n  font-family: var(--font-mono);\r\n  font-weight: 400;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hl-ink-secondary {\r\n  color: var(--color-ink-secondary);\r\n}\r\n\r\n.hl-ink-muted {\r\n  color: var(--color-ink-muted);\r\n}\r\n\r\n.hl-dark-secondary {\r\n  color: var(--color-dark-ink-secondary);\r\n}\r\n\r\n.hl-dark-muted {\r\n  color: var(--color-dark-ink-muted);\r\n}\r\n\r\n/* Instant Focus Rings */\r\n.hl-focus-light {\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.hl-focus-light:focus-visible {\r\n  outline: 2px solid var(--color-focus);\r\n  outline-offset: 2px;\r\n}\r\n\r\n.hl-focus-dark {\r\n  outline: 2px solid transparent;\r\n  outline-offset: 3px;\r\n}\r\n\r\n.hl-focus-dark:focus-visible {\r\n  outline: 2px solid var(--color-focus-dark);\r\n  outline-offset: 3px;\r\n}\r\n\r\n/* Full-Pill Buttons & Controls */\r\n.btn-primary {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-xs);\r\n  min-height: 2.75rem;\r\n  padding: 0 1.4rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-accent);\r\n  color: var(--color-accent-ink);\r\n  border: 1px solid var(--color-accent);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  letter-spacing: 0;\r\n  white-space: nowrap;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition:\r\n    background-color var(--dur-fast) var(--ease-out),\r\n    border-color var(--dur-fast) var(--ease-out),\r\n    transform var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.btn-primary:focus-visible {\r\n  outline: 2px solid var(--color-focus);\r\n  outline-offset: 2px;\r\n}\r\n\r\n.btn-primary:active:not(:disabled) {\r\n  transform: translateY(1px);\r\n}\r\n\r\n.btn-primary:disabled {\r\n  opacity: 0.55;\r\n  cursor: not-allowed;\r\n}\r\n\r\n.btn-outline-light {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-xs);\r\n  min-height: 2.75rem;\r\n  padding: 0 1.25rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: transparent;\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-border-control);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  letter-spacing: 0;\r\n  white-space: nowrap;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition:\r\n    background-color var(--dur-fast) var(--ease-out),\r\n    border-color var(--dur-fast) var(--ease-out),\r\n    color var(--dur-fast) var(--ease-out),\r\n    transform var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.btn-outline-light:focus-visible {\r\n  outline: 2px solid var(--color-focus);\r\n  outline-offset: 2px;\r\n}\r\n\r\n.btn-outline-light:active:not(:disabled) {\r\n  transform: translateY(1px);\r\n}\r\n\r\n.btn-outline-light:disabled {\r\n  opacity: 0.55;\r\n  cursor: not-allowed;\r\n}\r\n\r\n.btn-primary-on-dark {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-xs);\r\n  min-height: 2.75rem;\r\n  padding: 0 1.5rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-dark-ink);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-dark-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  letter-spacing: 0;\r\n  white-space: nowrap;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 3px;\r\n  transition:\r\n    background-color var(--dur-fast) var(--ease-out),\r\n    border-color var(--dur-fast) var(--ease-out),\r\n    transform var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.btn-primary-on-dark:focus-visible {\r\n  outline: 2px solid var(--color-focus-dark);\r\n  outline-offset: 3px;\r\n}\r\n\r\n.btn-primary-on-dark:active:not(:disabled) {\r\n  transform: translateY(1px);\r\n}\r\n\r\n.btn-outline-dark {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-xs);\r\n  min-height: 2.75rem;\r\n  padding: 0 1.25rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: transparent;\r\n  color: var(--color-dark-ink);\r\n  border: 1px solid var(--color-border-control-dark);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  letter-spacing: 0;\r\n  white-space: nowrap;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 3px;\r\n  transition:\r\n    background-color var(--dur-fast) var(--ease-out),\r\n    border-color var(--dur-fast) var(--ease-out),\r\n    color var(--dur-fast) var(--ease-out),\r\n    transform var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.btn-outline-dark:focus-visible {\r\n  outline: 2px solid var(--color-focus-dark);\r\n  outline-offset: 3px;\r\n}\r\n\r\n.btn-outline-dark:active:not(:disabled) {\r\n  transform: translateY(1px);\r\n}\r\n\r\n.link-inline-light {\r\n  color: var(--color-accent);\r\n  font-weight: 500;\r\n  text-decoration: underline;\r\n  text-underline-offset: 0.22em;\r\n  text-decoration-thickness: 1px;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition: color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.link-inline-light:focus-visible {\r\n  outline: 2px solid var(--color-focus);\r\n  outline-offset: 2px;\r\n}\r\n\r\n.link-inline-dark {\r\n  color: var(--color-accent-on-dark);\r\n  font-weight: 500;\r\n  text-decoration: underline;\r\n  text-underline-offset: 0.22em;\r\n  text-decoration-thickness: 1px;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 3px;\r\n  transition: color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.link-inline-dark:focus-visible {\r\n  outline: 2px solid var(--color-focus-dark);\r\n  outline-offset: 3px;\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-primary:hover:not(:disabled) {\r\n    background-color: var(--color-accent-hover);\r\n    border-color: var(--color-accent-hover);\r\n  }\r\n  .btn-outline-light:hover:not(:disabled) {\r\n    background-color: var(--color-paper-3);\r\n    border-color: var(--color-ink);\r\n  }\r\n  .btn-primary-on-dark:hover:not(:disabled) {\r\n    background-color: var(--color-paper-2);\r\n    border-color: var(--color-paper-2);\r\n  }\r\n  .btn-outline-dark:hover:not(:disabled) {\r\n    background-color: var(--color-dark-2);\r\n    border-color: var(--color-dark-ink);\r\n  }\r\n  .link-inline-light:hover {\r\n    color: var(--color-accent-hover);\r\n  }\r\n  .link-inline-dark:hover {\r\n    color: var(--color-dark-ink);\r\n  }\r\n  .nav-compact-btn {\r\n    min-height: 2.5rem;\r\n  }\r\n}\r\n\r\n/* Unified MediaSlot & Photography / Flow Video Framing */\r\n.hl-media-shell {\r\n  position: relative;\r\n  width: 100%;\r\n  height: 100%;\r\n  overflow: hidden;\r\n  background-color: var(--color-paper-2);\r\n}\r\n\r\n.hl-media-asset {\r\n  position: absolute;\r\n  inset: 0;\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: cover;\r\n  display: block;\r\n  transition:\r\n    transform var(--dur-enter) var(--ease-out),\r\n    filter var(--dur-base) var(--ease-out);\r\n}\r\n\r\n.hl-media-video {\r\n  object-fit: cover;\r\n}\r\n\r\n.hl-focal-duck {\r\n  transform: scale(1.16);\r\n}\r\n\r\n.hl-focal-liner {\r\n  transform: scale(1.32);\r\n}\r\n\r\n.hl-focal-brass {\r\n  transform: scale(1.26);\r\n}\r\n\r\n.hl-focal-leather {\r\n  transform: scale(1.24);\r\n}\r\n\r\n/* Subtle colorway studio balance only when previewing non-native finishes */\r\n.hl-tone-olive {\r\n  filter: saturate(0.95) contrast(1.02);\r\n}\r\n\r\n.hl-tone-slate {\r\n  filter: saturate(0.55) contrast(1.06) brightness(0.95);\r\n}\r\n\r\n.hl-tone-ochre {\r\n  filter: sepia(0.22) saturate(1.12) brightness(1.02);\r\n}\r\n\r\n.hl-media-play-btn {\r\n  position: absolute;\r\n  right: var(--space-sm);\r\n  bottom: var(--space-sm);\r\n  z-index: 2;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-2xs);\r\n  min-height: 2.25rem;\r\n  padding: 0 var(--space-sm);\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-rule-light);\r\n  font-size: 0.8125rem;\r\n  font-weight: 500;\r\n  cursor: pointer;\r\n}\r\n\r\n.hl-media-play-compact {\r\n  width: 2.25rem;\r\n  padding: 0;\r\n}\r\n\r\n.hl-media-fallback {\r\n  width: 100%;\r\n  height: 100%;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  background-color: var(--color-paper-2);\r\n}\r\n\r\n/* Header N11 · Sticky Solid Coastal Bar */\r\n.hl-header {\r\n  position: sticky;\r\n  top: 0;\r\n  height: var(--nav-height);\r\n  z-index: var(--z-sticky-nav);\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n  --mark-accent: var(--color-accent);\r\n  transition:\r\n    background-color var(--dur-base) var(--ease-out),\r\n    box-shadow var(--dur-base) var(--ease-out);\r\n}\r\n\r\n.hl-header-inner {\r\n  height: 100%;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-md);\r\n}\r\n\r\n.hl-brand-link {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--space-xs);\r\n  color: var(--color-ink);\r\n  text-decoration: none;\r\n  flex-shrink: 0;\r\n  min-height: 2.75rem;\r\n  border-radius: var(--radius-pill);\r\n}\r\n\r\n.hl-desktop-nav {\r\n  display: none;\r\n  align-items: center;\r\n  gap: var(--space-lg);\r\n}\r\n\r\n.hl-nav-item {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--space-2xs);\r\n  min-height: 2.5rem;\r\n  padding: 0 var(--space-xs);\r\n  border-radius: var(--radius-pill);\r\n  background: transparent;\r\n  border: none;\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  letter-spacing: 0;\r\n  white-space: nowrap;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n  transition: color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.hl-nav-item[aria-expanded=\"true\"] {\r\n  color: var(--color-accent);\r\n}\r\n\r\n.hl-nav-chevron {\r\n  transition: transform var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.hl-nav-item[aria-expanded=\"true\"] .hl-nav-chevron {\r\n  transform: rotate(180deg);\r\n}\r\n\r\n.hl-header-utils {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--space-sm);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.hl-tablet-bag {\r\n  display: none;\r\n}\r\n\r\n.hl-desktop-only {\r\n  display: none;\r\n}\r\n\r\n.hl-mobile-menu-btn {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-xs);\r\n  min-width: 2.75rem;\r\n  min-height: 2.75rem;\r\n  padding-inline: var(--space-md);\r\n  border-radius: var(--radius-pill);\r\n  background-color: transparent;\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-border-control);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  cursor: pointer;\r\n}\r\n\r\n@media (max-width: 59.99rem) {\r\n  .hl-wordmark {\r\n    font-size: 1.125rem;\r\n  }\r\n}\r\n\r\n@media (min-width: 40rem) and (max-width: 59.99rem) {\r\n  .hl-tablet-bag {\r\n    display: inline-flex;\r\n  }\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .hl-desktop-nav {\r\n    display: flex;\r\n  }\r\n  .hl-desktop-only {\r\n    display: inline-flex;\r\n  }\r\n  .hl-mobile-menu-btn {\r\n    display: none;\r\n  }\r\n  .hl-tablet-bag {\r\n    display: none;\r\n  }\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hl-nav-item:hover {\r\n    color: var(--color-accent);\r\n  }\r\n  .hl-mobile-menu-btn:hover {\r\n    background-color: var(--color-paper-3);\r\n    border-color: var(--color-ink);\r\n  }\r\n}\r\n\r\n/* Mega-Menu Scrim & Rounded Panel */\r\n.hl-mega-scrim {\r\n  position: fixed;\r\n  inset: 0;\r\n  z-index: var(--z-mega-scrim);\r\n  background-color: var(--color-scrim-light);\r\n}\r\n\r\n.hl-mega-panel {\r\n  position: absolute;\r\n  top: 100%;\r\n  left: 0;\r\n  right: 0;\r\n  z-index: var(--z-mega);\r\n  background-color: var(--color-paper-2);\r\n  color: var(--color-ink);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n  border-bottom-left-radius: var(--radius-card);\r\n  border-bottom-right-radius: var(--radius-card);\r\n  padding-block: var(--space-xl);\r\n}\r\n\r\n.hl-mega-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr);\r\n  gap: var(--space-xl);\r\n  align-items: start;\r\n}\r\n\r\n.hl-mega-col-title {\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  color: var(--color-ink-muted);\r\n  margin: 0 0 var(--space-sm) 0;\r\n  padding-bottom: var(--space-xs);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.hl-mega-link {\r\n  display: block;\r\n  padding: var(--space-xs) var(--space-sm);\r\n  margin-inline: calc(var(--space-sm) * -1);\r\n  border-radius: var(--radius-input);\r\n  color: var(--color-ink);\r\n  text-decoration: none;\r\n  transition: background-color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hl-mega-link:hover {\r\n    background-color: var(--color-paper-3);\r\n  }\r\n}\r\n\r\n.hl-mega-promo {\r\n  background-color: var(--color-paper);\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-card);\r\n  padding: var(--space-md);\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-sm);\r\n}\r\n\r\n/* Hero H4 · Bright Coastal Gallery Fold */\r\n.hl-hero {\r\n  padding-block-start: var(--space-lg);\r\n  padding-block-end: var(--space-2xl);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.hl-hero-top {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-lg);\r\n  align-items: end;\r\n}\r\n\r\n.hl-hero-stat-col {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-xs);\r\n  padding-top: var(--space-md);\r\n  border-top: 1px solid var(--color-rule-light);\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .hl-hero-top {\r\n    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr);\r\n    gap: var(--space-xl);\r\n  }\r\n  .hl-hero-stat-col {\r\n    padding-top: 0;\r\n    border-top: none;\r\n    padding-left: var(--space-xl);\r\n    border-left: 1px solid var(--color-rule-light);\r\n  }\r\n}\r\n\r\n.hl-hero-datums {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: var(--space-md);\r\n  margin-top: var(--space-2xs);\r\n  padding-top: var(--space-xs);\r\n  border-top: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.hl-datum-divider {\r\n  width: 1px;\r\n  height: 0.9rem;\r\n  background-color: var(--color-rule-light);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.hl-hero-plate-wrap {\r\n  margin-top: var(--space-lg);\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-card);\r\n  background-color: var(--color-paper-2);\r\n  overflow: hidden;\r\n}\r\n\r\n.hl-hero-plate-frame {\r\n  position: relative;\r\n  width: 100%;\r\n  aspect-ratio: 16 / 9;\r\n  display: block;\r\n  overflow: hidden;\r\n}\r\n\r\n.hl-hero-rail {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-sm) var(--space-lg);\r\n  padding: var(--space-sm) var(--space-lg);\r\n  background-color: var(--color-paper);\r\n  border-top: 1px solid var(--color-rule-light);\r\n}\r\n\r\n/* Pill Swatch Chips */\r\n.hl-swatch-btn {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--space-xs);\r\n  min-height: 2.75rem;\r\n  padding: 0 1rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: transparent;\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-rule-light);\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  cursor: pointer;\r\n  transition:\r\n    border-color var(--dur-fast) var(--ease-out),\r\n    background-color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.hl-swatch-btn[aria-pressed=\"true\"] {\r\n  border-color: transparent;\r\n  background-color: transparent;\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hl-swatch-btn:hover {\r\n    border-color: var(--color-ink);\r\n  }\r\n}\r\n\r\n.hl-swatch-chip {\r\n  width: 0.875rem;\r\n  height: 0.875rem;\r\n  border-radius: var(--radius-pill);\r\n  border: 1px solid var(--color-rule-light);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.swatch-olive {\r\n  background-color: var(--color-swatch-olive);\r\n}\r\n\r\n.swatch-slate {\r\n  background-color: var(--color-swatch-slate);\r\n}\r\n\r\n.swatch-ochre {\r\n  background-color: var(--color-swatch-ochre);\r\n}\r\n\r\n/* Section Rhythms */\r\n.hl-section {\r\n  padding-block: var(--space-3xl);\r\n}\r\n\r\n.hl-section-tight {\r\n  padding-block: var(--space-2xl);\r\n}\r\n\r\n.hl-section-head {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-xs);\r\n  margin-bottom: var(--space-xl);\r\n}\r\n\r\n/* Section 2: Hydrostatic Storm Bench */\r\n.hl-bench-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xl);\r\n  align-items: start;\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .hl-bench-grid {\r\n    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);\r\n    gap: var(--space-2xl);\r\n  }\r\n}\r\n\r\n.hl-seg-group {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xs);\r\n}\r\n\r\n@media (min-width: 36rem) {\r\n  .hl-seg-group {\r\n    grid-template-columns: repeat(3, minmax(0, 1fr));\r\n  }\r\n}\r\n\r\n.hl-seg-btn {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  text-align: center;\r\n  min-height: 2.75rem;\r\n  padding: var(--space-xs) var(--space-md);\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-border-control);\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  line-height: 1.2;\r\n  cursor: pointer;\r\n  transition:\r\n    background-color var(--dur-fast) var(--ease-out),\r\n    border-color var(--dur-fast) var(--ease-out),\r\n    color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.hl-seg-btn[aria-pressed=\"true\"] {\r\n  background-color: transparent;\r\n  border-color: transparent;\r\n  color: var(--color-accent-ink);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hl-seg-btn:hover:not([aria-pressed=\"true\"]) {\r\n    background-color: var(--color-paper-3);\r\n    border-color: var(--color-ink);\r\n  }\r\n}\r\n\r\n/* Range Sliders */\r\n.hl-range {\r\n  width: 100%;\r\n  height: 2.75rem;\r\n  accent-color: var(--color-accent);\r\n  background: transparent;\r\n  cursor: pointer;\r\n  margin: 0;\r\n}\r\n\r\n.hl-range:focus-visible {\r\n  outline: 2px solid var(--color-focus);\r\n  outline-offset: 2px;\r\n}\r\n\r\n.hl-bench-readouts {\r\n  display: grid;\r\n  grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  gap: var(--space-md);\r\n  padding-top: var(--space-md);\r\n  border-top: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.hl-bench-canvas-frame {\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-card);\r\n  background-color: var(--color-paper);\r\n  padding: var(--space-sm);\r\n  overflow: hidden;\r\n}\r\n\r\n.hl-bench-canvas {\r\n  display: block;\r\n  width: 100%;\r\n  aspect-ratio: 4 / 3;\r\n  border-radius: var(--radius-inner);\r\n}\r\n\r\n/* Section 3: F6 Asymmetric Flagship Carry Floor */\r\n.hl-packs-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xl);\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .hl-packs-grid {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  }\r\n}\r\n\r\n.hl-pack-lead {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-lg);\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-card);\r\n  background-color: var(--color-paper-2);\r\n  padding: var(--space-lg);\r\n  transition: transform var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .hl-pack-lead {\r\n    grid-column: 1 / -1;\r\n    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);\r\n    gap: var(--space-2xl);\r\n    align-items: center;\r\n  }\r\n}\r\n\r\n.hl-pack-card {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-md);\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-card);\r\n  background-color: var(--color-paper-2);\r\n  padding: var(--space-lg);\r\n  transition: transform var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hl-pack-lead:hover,\r\n  .hl-pack-card:hover {\r\n    transform: translateY(-2px);\r\n  }\r\n}\r\n\r\n.hl-plate-43 {\r\n  position: relative;\r\n  width: 100%;\r\n  aspect-ratio: 16 / 9;\r\n  border-radius: var(--radius-inner);\r\n  border: 1px solid var(--color-rule-light);\r\n  background-color: var(--color-paper);\r\n  overflow: hidden;\r\n  display: block;\r\n}\r\n\r\n.hl-plate-43-dark {\r\n  position: relative;\r\n  width: 100%;\r\n  aspect-ratio: 16 / 9;\r\n  border-radius: var(--radius-inner);\r\n  border: 1px solid var(--color-rule-dark);\r\n  background-color: var(--color-dark);\r\n  overflow: hidden;\r\n  display: block;\r\n}\r\n\r\n.hl-plate-1610 {\r\n  position: relative;\r\n  width: 100%;\r\n  aspect-ratio: 16 / 9;\r\n  border-radius: var(--radius-inner);\r\n  border: 1px solid var(--color-rule-light);\r\n  background-color: var(--color-paper-2);\r\n  overflow: hidden;\r\n  display: block;\r\n}\r\n\r\n/* Accordion & Disclosure 0fr -> 1fr */\r\n.hl-disclosure-panel {\r\n  display: grid;\r\n  grid-template-rows: 0fr;\r\n  transition: grid-template-rows var(--dur-base) var(--ease-out);\r\n}\r\n\r\n.hl-disclosure-panel[data-open=\"true\"] {\r\n  grid-template-rows: 1fr;\r\n}\r\n\r\n.hl-disclosure-inner {\r\n  overflow: hidden;\r\n}\r\n\r\n.hl-disclosure-trigger {\r\n  width: 100%;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-sm);\r\n  min-height: 2.75rem;\r\n  padding: var(--space-xs) 0;\r\n  background: transparent;\r\n  border: none;\r\n  border-top: 1px solid var(--color-rule-light);\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  text-align: left;\r\n  cursor: pointer;\r\n}\r\n\r\n/* Section 4: F2 Sticky-Left Craft Anatomy */\r\n.hl-craft-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xl);\r\n}\r\n\r\n.hl-craft-sticky {\r\n  position: static;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-lg);\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .hl-craft-grid {\r\n    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);\r\n    gap: var(--space-2xl);\r\n    align-items: start;\r\n  }\r\n  .hl-craft-sticky {\r\n    position: sticky;\r\n    top: calc(var(--nav-height) + var(--space-lg));\r\n    align-self: start;\r\n    z-index: var(--z-sticky);\r\n  }\r\n}\r\n\r\n.hl-craft-step-btn {\r\n  width: 100%;\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--space-sm);\r\n  min-height: 2.75rem;\r\n  padding: var(--space-xs) var(--space-md);\r\n  border-radius: var(--radius-pill);\r\n  background: transparent;\r\n  border: 1px solid transparent;\r\n  color: var(--color-dark-ink-muted);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  text-align: left;\r\n  cursor: pointer;\r\n  transition:\r\n    color var(--dur-fast) var(--ease-out),\r\n    background-color var(--dur-fast) var(--ease-out),\r\n    border-color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.hl-craft-step-btn[aria-current=\"step\"] {\r\n  background-color: transparent;\r\n  border-color: transparent;\r\n  color: var(--color-dark-ink);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hl-craft-step-btn:hover {\r\n    color: var(--color-dark-ink);\r\n  }\r\n}\r\n\r\n.hl-craft-plates {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xl);\r\n}\r\n\r\n.hl-craft-plate-card {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-md);\r\n  padding: var(--space-lg);\r\n  border-radius: var(--radius-card);\r\n  border: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n/* Section 5: Field Dispatches Ledger */\r\n.hl-ledger-list {\r\n  display: flex;\r\n  flex-direction: column;\r\n  border-top: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.hl-ledger-row {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-md);\r\n  padding-block: var(--space-lg);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n  align-items: center;\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .hl-ledger-row {\r\n    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) auto;\r\n    gap: var(--space-xl);\r\n  }\r\n}\r\n\r\n/* Section 6: Crossing Kit Configurator */\r\n.hl-kit-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xl);\r\n  align-items: start;\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .hl-kit-grid {\r\n    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);\r\n    gap: var(--space-2xl);\r\n  }\r\n}\r\n\r\n.hl-dark-opt-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));\r\n  gap: var(--space-xs);\r\n}\r\n\r\n.hl-dark-opt-btn {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-xs);\r\n  min-height: 2.75rem;\r\n  padding: var(--space-xs) var(--space-md);\r\n  border-radius: var(--radius-pill);\r\n  background-color: transparent;\r\n  color: var(--color-dark-ink);\r\n  border: 1px solid var(--color-border-control-dark);\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  line-height: 1.2;\r\n  cursor: pointer;\r\n  transition:\r\n    background-color var(--dur-fast) var(--ease-out),\r\n    border-color var(--dur-fast) var(--ease-out),\r\n    color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.hl-dark-addon-btn {\r\n  border-radius: var(--radius-inner);\r\n  justify-content: space-between;\r\n  padding: var(--space-sm) var(--space-md);\r\n  text-align: left;\r\n}\r\n\r\n.hl-dark-opt-btn[aria-pressed=\"true\"] {\r\n  background-color: var(--color-dark-2);\r\n  border-color: var(--color-accent-on-dark);\r\n  color: var(--color-accent-on-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hl-dark-opt-btn:hover:not([aria-pressed=\"true\"]) {\r\n    background-color: var(--color-dark-2);\r\n    border-color: var(--color-dark-ink);\r\n  }\r\n}\r\n\r\n.hl-kit-summary-card {\r\n  border-radius: var(--radius-card);\r\n  border: 1px solid var(--color-rule-dark);\r\n  padding: var(--space-lg);\r\n}\r\n\r\n/* Section 6: Final Promo Offer CTA */\r\n.hl-promo-card {\r\n  border-radius: var(--radius-card);\r\n  border: 1px solid var(--color-rule-light);\r\n  background-color: var(--color-paper);\r\n  padding: clamp(1.5rem, 3.5vw, 3rem);\r\n}\r\n\r\n.hl-promo-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xl);\r\n  align-items: center;\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .hl-promo-grid {\r\n    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);\r\n    gap: var(--space-2xl);\r\n  }\r\n}\r\n\r\n.hl-promo-eyebrow {\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  color: var(--color-accent);\r\n  margin: 0;\r\n}\r\n\r\n.hl-accent-text {\r\n  color: var(--color-accent);\r\n}\r\n\r\n.hl-promo-picker {\r\n  border-radius: var(--radius-inner);\r\n  border: 1px solid var(--color-rule-light);\r\n  background-color: var(--color-paper-2);\r\n  padding: var(--space-lg);\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-md);\r\n}\r\n\r\n.hl-promo-pack-btn {\r\n  width: 100%;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-sm);\r\n  min-height: 3.5rem;\r\n  padding: var(--space-sm) var(--space-md);\r\n  border-radius: var(--radius-inner);\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-rule-light);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  text-align: left;\r\n  cursor: pointer;\r\n  transition:\r\n    border-color var(--dur-fast) var(--ease-out),\r\n    background-color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.hl-promo-pack-btn[aria-pressed=\"true\"] {\r\n  border-color: transparent;\r\n  background-color: transparent;\r\n  box-shadow: none;\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hl-promo-pack-btn:hover:not([aria-pressed=\"true\"]) {\r\n    border-color: var(--color-ink);\r\n  }\r\n}\r\n\r\n.hl-promo-strike {\r\n  color: var(--color-ink-muted);\r\n  text-decoration: line-through;\r\n}\r\n\r\n.hl-input {\r\n  width: 100%;\r\n  min-height: 2.75rem;\r\n  padding: 0 var(--space-md);\r\n  border-radius: var(--radius-input);\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-border-control);\r\n  font-family: var(--font-body);\r\n  font-size: 1rem;\r\n  line-height: 1;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition: border-color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n.hl-input::placeholder {\r\n  color: var(--color-ink-muted);\r\n}\r\n\r\n.hl-input:focus-visible {\r\n  outline: 2px solid var(--color-focus);\r\n  outline-offset: 2px;\r\n  border-color: var(--color-ink);\r\n}\r\n\r\n.hl-input[aria-invalid=\"true\"] {\r\n  border-color: var(--color-error);\r\n}\r\n\r\n.hl-input:disabled {\r\n  opacity: 0.55;\r\n  cursor: not-allowed;\r\n}\r\n\r\n.hl-field-slot {\r\n  min-height: 1.5lh;\r\n  margin-top: var(--space-2xs);\r\n  font-size: 0.875rem;\r\n  line-height: 1.4;\r\n}\r\n\r\n.hl-error-text {\r\n  color: var(--color-error);\r\n  display: inline-flex;\r\n  align-items: flex-start;\r\n  gap: var(--space-2xs);\r\n}\r\n\r\n/* Section 8: Footer Ft6 · Letter Close */\r\n.hl-footer {\r\n  border-top: 1px solid var(--color-rule-dark);\r\n  padding-block: var(--space-3xl) var(--space-2xl);\r\n}\r\n\r\n.hl-footer-meta {\r\n  margin-top: var(--space-2xl);\r\n  padding-top: var(--space-lg);\r\n  border-top: 1px solid var(--color-rule-dark);\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-md) var(--space-xl);\r\n}\r\n\r\n/* Rounded Slide-Over Drawers */\r\n.hl-drawer-scrim {\r\n  position: fixed;\r\n  inset: 0;\r\n  z-index: var(--z-drawer-scrim);\r\n  background-color: var(--color-scrim-light);\r\n}\r\n\r\n.hl-drawer {\r\n  position: fixed;\r\n  top: 0;\r\n  right: 0;\r\n  bottom: 0;\r\n  width: min(100%, 28rem);\r\n  z-index: var(--z-drawer);\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border-left: 1px solid var(--color-rule-light);\r\n  border-top-left-radius: var(--radius-card);\r\n  border-bottom-left-radius: var(--radius-card);\r\n  overflow: hidden;\r\n  display: flex;\r\n  flex-direction: column;\r\n  --mark-accent: var(--color-accent);\r\n}\r\n\r\n.hl-drawer-head {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-md);\r\n  padding: var(--space-md) var(--space-lg);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.hl-drawer-body {\r\n  flex: 1;\r\n  overflow-y: auto;\r\n  padding: var(--space-lg);\r\n}\r\n\r\n.hl-drawer-foot {\r\n  padding: var(--space-md) var(--space-lg);\r\n  border-top: 1px solid var(--color-rule-light);\r\n  background-color: var(--color-paper-2);\r\n}\r\n\r\n.hl-stepper-btn {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 2.75rem;\r\n  height: 2.75rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: transparent;\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-border-control);\r\n  cursor: pointer;\r\n  flex-shrink: 0;\r\n  transition: background-color var(--dur-fast) var(--ease-out);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hl-stepper-btn:hover {\r\n    background-color: var(--color-paper-3);\r\n  }\r\n}\r\n\r\n/* Progress Bar ($350 Wax Tin) */\r\n.hl-progress-track {\r\n  width: 100%;\r\n  height: 0.45rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-paper-3);\r\n  overflow: hidden;\r\n}\r\n\r\n.hl-progress-fill {\r\n  height: 100%;\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-accent);\r\n  transition: transform var(--dur-base) var(--ease-out);\r\n  transform-origin: left center;\r\n}\r\n\r\n/* Semantic Hairline & Box Utilities */\r\n.hl-border-light {\r\n  border: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.hl-border-t-light {\r\n  border-top: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.hl-border-b-light {\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.hl-border-dark {\r\n  border: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n.hl-border-t-dark {\r\n  border-top: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n.hl-border-b-dark {\r\n  border-bottom: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n.hl-border-dark-ctrl {\r\n  border: 1px solid var(--color-border-control-dark);\r\n  border-radius: var(--radius-pill);\r\n}\r\n\r\n.hl-datum-divider-dark {\r\n  width: 1px;\r\n  height: 0.9rem;\r\n  background-color: var(--color-rule-dark);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.hl-accent-on-dark-text {\r\n  color: var(--color-accent-on-dark);\r\n}\r\n\r\n.hl-alert-box {\r\n  padding: var(--space-sm) var(--space-md);\r\n  border-radius: var(--radius-inner);\r\n  border: 1px solid var(--color-error);\r\n  color: var(--color-error);\r\n  background-color: var(--color-paper-2);\r\n}\r\n\r\n.hl-demo-box {\r\n  padding: var(--space-lg);\r\n  border-radius: var(--radius-card);\r\n  border: 1px solid var(--color-border-control);\r\n  background-color: var(--color-paper);\r\n}\r\n\r\n/* Editorial Motion Primitives & Shared-Element Helpers */\r\n.hl-scroll-progress {\r\n  position: absolute;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: -1px;\r\n  height: 2px;\r\n  background-color: var(--color-accent);\r\n  transform-origin: left center;\r\n  pointer-events: none;\r\n  z-index: 2;\r\n}\r\n\r\n.hl-header-scrolled {\r\n  background-color: color-mix(in srgb, var(--color-paper) 92%, transparent);\r\n  backdrop-filter: blur(12px);\r\n  -webkit-backdrop-filter: blur(12px);\r\n  box-shadow: 0 8px 28px -18px rgba(30, 41, 54, 0.24);\r\n}\r\n\r\n.hl-mask-word-clip {\r\n  display: inline-block;\r\n  overflow: hidden;\r\n  vertical-align: bottom;\r\n  padding-bottom: 0.08em;\r\n  margin-bottom: -0.08em;\r\n}\r\n\r\n.hl-mask-block-clip {\r\n  overflow: hidden;\r\n}\r\n\r\n.hl-parallax-inner {\r\n  position: relative;\r\n  width: 100%;\r\n  height: 100%;\r\n  will-change: transform;\r\n}\r\n\r\n.hl-hairline-light {\r\n  height: 1px;\r\n  width: 100%;\r\n  background-color: var(--color-rule-light);\r\n  transform-origin: left center;\r\n}\r\n\r\n.hl-hairline-dark {\r\n  height: 1px;\r\n  width: 100%;\r\n  background-color: var(--color-rule-dark);\r\n  transform-origin: left center;\r\n}\r\n\r\n/* Shared-Layout Active Indicator Surfaces */\r\n.hl-motion-pill-btn {\r\n  position: relative;\r\n  overflow: hidden;\r\n}\r\n\r\n.hl-motion-pill-label {\r\n  position: relative;\r\n  z-index: 1;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: inherit;\r\n  width: 100%;\r\n}\r\n\r\n.hl-motion-pill-label-start {\r\n  justify-content: flex-start;\r\n}\r\n\r\n.hl-motion-pill-label-between {\r\n  justify-content: space-between;\r\n}\r\n\r\n.hl-pack-lead-span {\r\n  grid-column: 1 / -1;\r\n}\r\n\r\n.hl-footer-meta-clean {\r\n  margin-top: 0;\r\n  border-top: none;\r\n}\r\n\r\n.hl-seg-active-bg {\r\n  position: absolute;\r\n  inset: 0;\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-accent);\r\n  z-index: 0;\r\n}\r\n\r\n.hl-swatch-active-bg {\r\n  position: absolute;\r\n  inset: 0;\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-paper-2);\r\n  border: 1px solid var(--color-accent);\r\n  z-index: 0;\r\n}\r\n\r\n.hl-craft-step-bg {\r\n  position: absolute;\r\n  inset: 0;\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-dark-2);\r\n  border: 1px solid var(--color-accent-on-dark);\r\n  z-index: 0;\r\n}\r\n\r\n.hl-promo-active-ring {\r\n  position: absolute;\r\n  inset: 0;\r\n  border-radius: var(--radius-inner);\r\n  border: 1.5px solid var(--color-accent);\r\n  background-color: var(--color-paper);\r\n  z-index: 0;\r\n  pointer-events: none;\r\n}\r\n\r\n.hl-ledger-arrow {\r\n  transition: transform var(--dur-base) var(--ease-out);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hl-ledger-btn:hover .hl-ledger-arrow {\r\n    transform: translateX(4px);\r\n  }\r\n  .hl-pack-lead:hover,\r\n  .hl-pack-card:hover {\r\n    box-shadow: 0 20px 44px -26px rgba(30, 41, 54, 0.22);\r\n  }\r\n  .hl-craft-plate-card {\r\n    transition:\r\n      border-color var(--dur-base) var(--ease-out),\r\n      transform var(--dur-base) var(--ease-out);\r\n  }\r\n  .hl-craft-plate-card:hover {\r\n    border-color: rgba(234, 179, 124, 0.42);\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  html {\r\n    scroll-behavior: auto;\r\n  }\r\n  *,\r\n  *::before,\r\n  *::after {\r\n    animation: none !important;\r\n    transition-property: opacity, background-color, border-color, color !important;\r\n    transition-duration: 120ms !important;\r\n    transition-timing-function: linear !important;\r\n  }\r\n}"
+    },
+    {
+      "id": "headland-runtime-1",
+      "location": "footer",
+      "title": "Headland Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 272,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// Headland — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "slug": "meridian",
+  "title": "Meridian",
+  "industry": "Digital Experience & Technology",
+  "description": "An agentic development environment where developers orchestrate parallel AI coding agents across isolated git worktrees.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/meridian",
+  "downloadUrl": "https://www.openlanding.page/downloads/meridian.html",
+  "manifestUrl": "https://www.openlanding.page/copy/meridian-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/meridian-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Meridian Tokens",
+    "colors": [
+      {
+        "name": "Color / Palette 1",
+        "cssVar": "--color-palette-1",
+        "value": "#06090F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 2",
+        "cssVar": "--color-palette-2",
+        "value": "#0C121E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 3",
+        "cssVar": "--color-palette-3",
+        "value": "#0F1726",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 4",
+        "cssVar": "--color-palette-4",
+        "value": "#F1F5F9",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 5",
+        "cssVar": "--color-palette-5",
+        "value": "#94A3B8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 6",
+        "cssVar": "--color-palette-6",
+        "value": "#64748B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 7",
+        "cssVar": "--color-palette-7",
+        "value": "#22D3EE",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 8",
+        "cssVar": "--color-palette-8",
+        "value": "#06B6D4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 9",
+        "cssVar": "--color-palette-9",
+        "value": "#F87171",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 10",
+        "cssVar": "--color-palette-10",
+        "value": "#041017",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "meridian.webp",
+      "publicPath": "https://www.openlanding.page/gallery/meridian.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "cta-summit-twilight_f0ec46d0.jpg",
+      "publicPath": "https://www.openlanding.page/templates/meridian/cta-summit-twilight_f0ec46d0.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-dusk-ridges_4fca77fb.jpg",
+      "publicPath": "https://www.openlanding.page/templates/meridian/hero-dusk-ridges_4fca77fb.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/meridian/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "testimonial-mist-horizon_a9d2b9a3.jpg",
+      "publicPath": "https://www.openlanding.page/templates/meridian/testimonial-mist-horizon_a9d2b9a3.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Scenic Twilight Ridge Hero & Live 3-Pane Workspace (`#hero-stage`)",
+      "summary": "— Full-bleed dusk backdrop combining `hero-dusk-ridges_4fca77fb.jpg` and ambient loop `hero-dusk-loop_3588290a.gif` over 3 mouse/scroll-parallaxed SVG ridge strata (`data-parallax-depth=\"0.14|0.30|0.52\"`), `34` golden-ratio distributed twinkling stars (`#hero-stars`), and dual drifting mist layers (`fogDriftA`/`fogDriftB`). Foregrounds staggered word-revealed `<h1>` (`\"Parallel agents. Isolated worktrees.\"`), subtitle (`\"Run Claude, Codex, and local models in dedicated git worktrees—main stays untouched.\"`), `\"Download\"` + `\"Watch demo\"` pills, and `#hero-mockup` (`meridian — ~/repos/vanguard-core`, `\"Pause live\"` toggle): 3 clickable `.agent-pane` worktrees (`wt/auth-passkeys` / `Claude 4.5 Sonnet`, `wt/pg-vector-idx` / `Codex-o3`, `wt/edge-cache-fix` / `Qwen3-Coder (Local)`) cycling status pills (`Building`, `Testing`, `Ready`, `Merged`), streaming terminal output with blinking cursor, inline `+`/`-` diff blocks, and `\"Merge branch\"` actions incrementing `#mockup-merge-count` (`14 worktrees merged today`+).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Teams Strip (`logo-band`)",
+      "summary": "— Caption `\"Trusted by teams\"` above a 6-column monochrome SVG mark strip (`Kestrel`, `HeliosDB`, `Northstar`, `Strata`, `Aether`, `Vanguard`) with hover brighten and staggered scroll entrance.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Asymmetric 6-Card Feature Bento (`#features`)",
+      "summary": "— Section `\"Six primitives. Zero branch collisions.\"` renders a 6-column responsive grid of interactive `[data-bento-card]` tiles with `+` pin/disclosure toggles (`data-pinned`):",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Interactive Agent Swarm Visualizer (`#swarm`)",
+      "summary": "— Section `\"Fork. Build. Merge.\"` pairs a telemetry toolbar (`Active worktrees`, `Merged into main` `24`+, `Concurrency ratio`) and `Spawn agent` / `Burst 3x` / `Pause` controls with an HTML5 `<canvas id=\"swarm-canvas\" data-testid=\"swarm-canvas\">` (DPR `<= 2`, over `swarm-ambient-loop_23abd026.gif`). Renders a scrolling `main` commit spine, 4 parallel Bezier branch lanes (`-2, -1, 1, 2`), energized `#22D3EE` progress arcs (`Forking`, `Building`, `Testing`, `Merging`), merge ripple rings, click-to-spawn lane targeting, and `#swarm-tooltip` node inspection on hover.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "5-Stage Scroll-Linked Workflow (`#workflow`)",
+      "summary": "— Section `\"Five stages to main.\"` pairs a 5-step button rail (`01. Prompt`, `02. Plan`, `03. Parallel build`, `04. Review`, `05. Merge`) with animated `#timeline-rail-fill` and a sticky monospace artifact viewer (`#timeline-preview-code`) updated via click, pointer hover, or IntersectionObserver.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Pricing & Testimonial Carousel (`#pricing`)",
+      "summary": "— Section `\"Free locally. Scales with teams.\"` switches between `Monthly` and `Annual · Save 20%` via a sliding pill indicator (`positionBillingSlider`) and `.flipping` numbers across `Solo` (`$0`, forever free, `3 concurrent worktrees`), featured `Pro` (`$29` / `$23`, `14-day trial`, `Unlimited worktrees`), and `Enterprise` (`$79` / `$63`, air-gapped policy, SAML SSO, private gateways). Below, `#testimonial-carousel` (`01 / 04` counter, prev/next buttons, dots, `ArrowLeft`/`ArrowRight` navigation, `6500ms` auto-advance pausing on hover) overlays `testimonial-mist-horizon_a9d2b9a3.jpg` with quotes from `Kestrel`, `HeliosDB`, `Northstar`, and `Strata`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Summit Final CTA, Footer & Live Status Bar (`#final-cta`, `.live-status-bar`)",
+      "summary": "— Summit dusk stage (`cta-summit-twilight_f0ec46d0.jpg` + `cta-summit-loop_227a4604.gif` + `22` stars in `#footer-stars` + dual SVG ridges) presenting `\"Ship parallel. Stay clean.\"`, `Download` + `Watch demo` CTAs, and `© 2026 Meridian Labs, Inc.` navigation links. Anchored by a fixed `38px` bottom telemetry bar with pulsing `All systems operational` dot, bounded `1,180–1,860` fluctuating `#live-agents-count` (`1,428` initial), hover-pausing commit ticker (`#live-ticker`, `3500ms`), and live `HH:MM:SS` clock (`#live-clock`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Download & Interactive Demo Modals (`#download-modal`, `#demo-modal`)",
+      "summary": "— Dismissible via `Escape`, close button, or backdrop click:",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    }
+  ],
+  "customCodeBlocks": []
+}

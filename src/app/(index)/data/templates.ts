@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -2952,6 +2952,333 @@ Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailw
 - **Unit & E2E Tests:** \`src/app/(weft)/weft/lib/workflow-engine.test.ts\` tests \`createInitialRunState\`, \`startWorkflowRun\`, \`advanceRunPhase\`, \`approveWorkflowGate\`, \`switchWorkflowPreset\`, \`getNextPresetId\`, \`getStepStatus\`, \`filterPlaybooks\`, \`formatTierPrice\`, \`validateEmail\`, and \`validateWorkspaceSubmission\`; \`tests/e2e/weft.spec.ts\` verifies \`/templates/weft\` rendering, \`390x844\` mobile \`scrollWidth <= 390\`, and \`reducedMotion: "reduce"\` visibility.
 `;
 
+export const TIDEWELL_PROMPT = `# Prompt: rebuild "Tidewell" (risograph-inspired CRM operations landing page with spatial Chaos-to-Clarity board, ROI calculator & 2.5D studio windowsill)
+
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** CRM operations landing page for **Tidewell** (\`"Tidewell — Your CRM, finally handled."\`) at \`/tidewell\` inside \`src/app/(tidewell)/\`, using **Motion (\`motion/react\`)** and **Lucide icons (\`lucide-react\`)**. Install \`npm i next react react-dom motion lucide-react\`. Keep the entire unit self-contained inside \`src/app/(tidewell)/\` with risograph illustrations and animated GIFs in \`public/templates/tidewell/\` and zero external API submissions.
+
+**Central visual concept:** A warm risograph-printed pastoral stationery aesthetic for **Tidewell** — a small crew of human strategists and quiet AI agents who clean, wire, and run your HubSpot, Salesforce, or Pipedrive CRM every week. Pairs a cream rag-paper canvas (\`#F3EBDD\` / \`#F6EEDB\`) and forest-green ink (\`#1F3D2B\`) with warm peach-gold highlights (\`#E8B27A\` / \`#F0C287\`), halftone dot fields, a misty valley hero with an interactive HTML5 \`<canvas>\` halftone fog layer and animated winding river deal dots, a scroll-driven Chaos-to-Clarity CRM cleanup board, a 3×2 animated risograph services gallery, a 4-stage watershed cadence timeline, a Humans + AI handoff loop with 90-day field notes, monthly/quarterly retainers + a live CRM Leak & ROI Calculator, an inline 20-minute audit booking card, a 2.5D multi-plane SVG studio windowsill footer with an interactive brass desk lamp, and a sticky live operations bar.
+
+## Brand & Tokens
+
+- **Positioning & Metadata (\`layout.tsx\`):** Title \`"Tidewell — Your CRM, finally handled."\`, description \`"A small crew of human strategists and AI agents who clean, wire, and run your HubSpot, Salesforce, or Pipedrive CRM every week."\`, OpenGraph website metadata + Twitter \`summary_large_image\`, viewport \`width: "device-width"\`, \`initialScale: 1\`, \`themeColor: "#F3EBDD"\`, \`<html lang="en" className="scroll-smooth">\`, \`body\` \`bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--ink)]\`.
+- **Palette (\`tidewell.css\` \`:root\`):**
+  - Surfaces & borders: \`--paper: #F3EBDD\` (page ground), \`--paper-hero: #F6EEDB\` (hero frame, plates, inputs, inverted foreground ink), \`--surface: #EAE0CE\` (bento cards, process plates, pricing & booking surfaces), \`--surface-tint: #DDE4D8\` (eyebrow pills & CRM badges), \`--line: rgba(31, 61, 43, 0.16)\`, \`--line-strong: rgba(31, 61, 43, 0.42)\`, \`--glass-bg: rgba(246, 238, 219, 0.74)\`, \`--glass-dark: rgba(31, 61, 43, 0.86)\`.
+  - Forest inks & peach-gold accents: \`--ink: #1F3D2B\` (primary ink, focus outline, dark cards & sticky bar), \`--ink-deep: #152B1E\` (hover dark ink & SVG linework), \`--ink-mid: #34563D\`, \`--ink-soft: #546A5B\`, \`--accent: #E8B27A\` (peach-gold river glow, scroll hairline, accents), \`--accent-bright: #F0C287\`, plus \`#F7E8D2\` (duplicate card tint on the Clarity board) and \`#7C2D12\` (inline booking validation error ink).
+- **Typography (\`layout.tsx\` & \`tidewell.css\`):** Load \`Fraunces\` (\`--font-fraunces\`, mapped to \`--font-serif\` / \`.font-editorial\`), \`Plus_Jakarta_Sans\` (\`--font-plus-jakarta-sans\`, mapped to \`--font-sans\` / \`.font-body\`), and \`JetBrains_Mono\` (\`--font-jetbrains-mono\`, mapped to \`--font-mono\` / \`.font-data\` with \`font-variant-numeric: tabular-nums\`) via \`next/font/google\`. \`.hero-display\` (\`clamp(2.75rem, 5vw, 4rem)\`) and \`.section-heading\` (\`clamp(2rem, 3.6vw, 2.75rem)\`) add a subtle peach-gold offset text shadow (\`2px 2px 0 rgba(232, 178, 122, 0.55)\` / \`1.5px 1.5px 0 rgba(232, 178, 122, 0.5)\`).
+- **Textures & Tokens (\`tidewell.css\`):** \`.halftone-dots\` (\`10px\`), \`.halftone-dots-fine\` (\`8px\`), \`.halftone-dots-wide\` (\`14px\`), \`.halftone-divider\` (\`22px\` masked horizontal band), \`.bento-halftone-corner\`, \`--radius-sm: 6px\`, \`--radius-control: 10px\`, \`--radius-row: 14px\`, \`--radius-card: 20px\`, \`--radius-pill: 999px\`, \`--ease: cubic-bezier(0.2, 0.8, 0.2, 1)\`, \`--container: 1440px\`.
+
+## Layout & Architecture
+
+- **Root Shell (\`TidewellApp.tsx\` & \`page.tsx\`):** Wrapped in \`<TidewellMotionShell>\` (\`MotionConfig reducedMotion="user"\` plus a fixed top \`2.5px\` peach-gold \`scaleX\` scroll progress hairline \`[data-testid="scroll-progress-bar"]\`). Renders a keyboard \`"Skip to content"\` link (\`#main-content\`), full-page \`<PaperGrainOverlay />\` (\`feTurbulence\` SVG grain at \`0.045\` opacity), \`<HeroSection />\`, \`<main id="main-content">\` (\`<TrustAndClaritySection />\`, \`<ServicesAndProcessSection />\`, \`<HumansAiAndCasesSection />\`, \`<PricingAndBookingSection />\`), and \`<FooterAndStatusBar />\`.
+- **Shared Visual & Motion Primitives (\`TidewellVisuals.tsx\`, \`MotionPrimitives.tsx\`):** Provides \`TidewellMark\` (dual wave emblem), \`EyebrowPill\`, \`PrimaryPillAction\` (dark forest or inverted cream pill with circular arrow disc), \`CheckBoxMark\`, \`HalftoneDivider\` (\`AnimatedHalftoneDivider\`), \`PrintImage\` (\`<img>\` for \`.gif\` and \`next/image\` for \`.jpg\` over a cream-to-forest CSS halftone fallback), \`MaskedWordHeading\`, \`KineticText\`, \`StaggerGroup\`/\`StaggerItem\`, \`KineticCard\`, \`ParallaxPrintPlate\`, \`ParallaxBackdrop\`, \`SlidingPillGroup\` (\`segmented\`, \`grid3\`, \`chips\` variants with \`layoutId\`), and \`AnimatedNavLink\`.
+
+## Sections
+
+1. **Pastoral Valley Hero & Frosted Navbar (\`HeroSection.tsx\`)** — Framed \`min-h-[calc(100svh-56px)]\` (\`md:min-h-[calc(100svh-68px)]\`) stage over \`ParallaxBackdrop\` (\`/templates/tidewell/hero_c2c418bc.jpg\`), interactive pointer-reactive \`<canvas data-testid="hero-fog-canvas">\` halftone mist grid, and an SVG winding river (\`RIVER_PATH_D\` stroke reveal + 5 traveling gold deal dots via \`getPointAtLength()\`). Houses the frosted-paper navbar (\`Tidewell.\`, 5 links \`#clarity\` \`Clarity\`, \`#services\` \`Services\`, \`#process\` \`Process\`, \`#work\` \`Work\`, \`#pricing\` \`Pricing\`, \`"Book a call"\` pill, and mobile drawer), centered cream-sky copy (\`"HUBSPOT · SALESFORCE · PIPEDRIVE"\`, \`MaskedWordHeading\` \`"Your CRM, finally handled."\`, \`"Book a call"\` + \`"See how it works"\`), and flanked hillside telemetry cards (\`Clean Records\` \`98.4%\` with 8 monthly \`Jan\`–\`Aug\` bars on left; dark-forest \`Pipeline Synced\` \`$4.2M\` sparkline + \`"412 dupes merged"\` / \`"Lead routed → Maya"\` rows on right).
+2. **Trust Strip & Chaos-to-Clarity Spatial Board (\`TrustAndClaritySection.tsx\`)** — Monochrome SVG emblem trust strip (\`NORTHWOOD LABS\`, \`KESTREL FREIGHT\`, \`BRAMBLE HEALTH\`, \`LINDEN PAY\`, \`ALDER & CO.\`) leading into \`#clarity\` (\`"CHAOS TO CLARITY"\` / \`"Watch three years of CRM residue straighten out."\`). Pairs a \`SlidingPillGroup\` (\`Messy\` vs \`Clean\`) and \`[data-testid="duplicates-merged-counter"]\` (\`0\` to \`1,204 duplicates merged\`) with \`[data-testid="clarity-board"]\`: 12 \`CLARITY_CARDS\` (\`c1\`–\`c12\`) gliding from tilted messy states into 3 clean pipeline columns (\`Qualified\`, \`Proposal\`, \`Closing\`) as scroll progress advances, while 3 duplicate cards (\`c2\`, \`c5\`, \`c8\`) dissolve and trigger \`.merge-pulse-ring\` halos on recipient records (with a stacked mobile board below \`md\`).
+3. **Services Gallery & Watershed Process (\`ServicesAndProcessSection.tsx\`)** — Section \`#services\` (\`"WHAT WE ACTUALLY DO"\` / \`"Six jobs your reps shouldn't do on Friday."\`) renders a 3×2 \`.bento-card\` gallery (\`Setup\`, \`Migration\`, \`Automation\`, \`Reporting\`, \`Training\` with 5 animated risograph GIFs plus \`Data hygiene\` static print, \`FIG 01\`–\`FIG 06\`). Section \`#process\` (\`"THE CADENCE"\` / \`"Audit, rebuild, run, optimize."\`) pairs a 12-column watershed split (\`/templates/tidewell/pipeline-map_763d8f8e.jpg\`) with a scroll-illuminated 4-column horizontal river SVG and 4 stage cards (\`01 Audit\` \`Days 1–4\`, \`02 Rebuild\` \`Weeks 2–3\`, \`03 Run\` \`Every week\`, \`04 Optimize\` \`Quarterly\`).
+4. **Humans + AI Handoff Loop & Field Notes (\`HumansAiAndCasesSection.tsx\`)** — Section \`#how-it-works\` (\`"HUMANS + AI AGENTS"\` / \`"Software does the grunt work. A strategist signs off."\`) contrasts \`Your Strategist\` vs \`Quiet Background Crew\` alongside \`/templates/tidewell/studio-strategist_097fbf97.jpg\` (\`1:1\`), plus the \`"LIVE HANDOFF LOOP"\` panel pairing \`/templates/tidewell/handoff-loop_8de8cc13.jpg\` (\`16:9\`) with a 3-stage key (\`01 Enrich / Dedupe / Route / Draft\`, \`02 Human Strategist Sign-Off\`, \`03 HubSpot / Salesforce / Pipedrive\`). Section \`#work\` (\`"FIELD NOTES"\` / \`"Quiet results from teams who stopped babysitting their CRM."\`) presents 3 \`CASE_STUDIES\` (\`Kestrel Freight\` \`14 hrs/wk\`, \`Bramble Health\` \`99.1%\`, \`Alder & Co.\` \`+$380k\`) with \`IntersectionObserver\`-triggered \`CountUpStat\` animations.
+5. **Retainer Tiers & CRM Leak ROI Calculator (\`PricingAndBookingSection.tsx\`)** — Section \`#pricing\` (\`"RETAINERS"\` / \`"Clear retainers. Less than one ops hire."\`) toggles \`Monthly\` vs \`Quarterly\` (\`Save ~12%\`) across \`PRICING_TIERS\`: \`Tidy\` (\`$2,800\` / \`$2,450\`), featured dark-forest \`Handled\` (\`MOST POPULAR\`, \`$4,900\` / \`$4,300\`, saves \`$7,200/yr\`), and \`Embedded\` (\`$8,200\` / \`$7,300\`). Below, \`[data-testid="roi-calculator"]\` pairs 3 range sliders (\`Leads / month\` \`60–1500\`, \`Current close rate\` \`5%–38%\`, \`Average deal size\` \`$2,000–$60,000\`) with a dark-forest output panel displaying tweened \`Estimated Monthly Pipeline Recovered\`, \`Rep Hours Returned / Month\`, \`Projected Annual ROI\`, and a 5-month (\`M1\`–\`M5\`) solid + mist-fade stacked trajectory chart.
+6. **20-Minute Audit Booking Card (\`PricingAndBookingSection.tsx\`)** — Section \`#book\` centers a cream booking card over \`ParallaxBackdrop\` (\`/templates/tidewell/footer-bg_1b49b61c.jpg\`). Left column pairs \`"20-MINUTE CRM AUDIT"\` / \`"Ready to like your CRM again?"\` with a one-click \`hello@tidewell.co\` copy button (\`aria-live="polite"\`); right column hosts a 4-step form (\`1. Pick a day\` \`Tue 10 | Wed 11 | Thu 12\`, \`2. Pick a time (ET)\` \`10:00 AM | 1:30 PM | 4:00 PM\`, \`3. Which CRM are we rescuing?\` \`HubSpot | Salesforce | Pipedrive\`, \`4. Work email\`) validating locally and swapping to \`[data-testid="booking-confirmation"]\` (\`"SLOT HELD"\`).
+7. **2.5D Studio Windowsill Footer & Sticky Live Status Bar (\`FooterAndStatusBar.tsx\`, \`StudioWindowsillScene.tsx\`)** — Editorial footer (\`Services\`, \`Company\`, \`Resources\`, colophon) set above \`[data-testid="studio-windowsill-scene"]\`: a 5-plane pure-SVG/CSS diorama (\`0.0x\` speckled cream wall, \`0.35x\` halftone window strip & swaying fern shadows, \`0.5x\` woodgrain forest sill, \`0.85x\` potted Boston fern + stacked linen notebooks + steaming ceramic mug + turned-brass desk lamp, \`1.0x\` stippled halftone light cone) with pointer-driven 2.5D parallax and an accessible button toggling \`data-lamp-state="on|off"\`. Anchored by a sticky \`44px\` dark-forest \`<aside>\` showing live \`Team online\` clock (\`[data-testid="live-clock"]\`), hover/focus-pausing \`.ticker-track\` marquee, and incrementing \`[data-testid="live-pipeline-counter"]\` (\`$4,821,400\`+).
+
+## Interactive Mechanics & Logic
+
+- **Pure Domain & Motion Helpers (\`lib/tidewell.ts\`):**
+  - \`interpolateClarityCard(card, progress)\` and \`computeMergedDuplicatesCount(progress)\`: uses \`easeOutCubic\` across \`0..1\` to interpolate \`CLARITY_CARDS\` into 3 columns × 3 rows (\`colTargets = [2.4, 35.8, 69.2]\`, \`rowTargets = [22, 52, 82]\`), flips \`showCleanContent\` at \`0.52\`, fades duplicate cards between \`0.58\` and \`0.86\`, and climbs \`0\` to \`MAX_DUPLICATES_MERGED\` (\`1204\`) after \`0.15\`.
+  - \`getTierDisplayPrice\` / \`getAnnualSavingsForTier\` return monthly/quarterly pricing and 12-month savings.
+  - \`calculateRoiMetrics(inputs)\` clamps \`leadsPerMonth\` (\`40..2000\`), \`closeRatePct\` (\`4..45\`), \`avgDealSize\` (\`1000..120000\`), models 12% recovered leads + 1.8% close-rate lift (\`0.65\` conservatism factor), calculates \`repHoursReturnedPerMonth\` (\`18 + leads * 0.08\`, clamped \`20..140\`), computes \`projectedAnnualRoiPct\` against \`$58,800/yr\` (floor \`110%\`), and generates 5 normalized \`comparisonBars\` (\`M1\`–\`M5\`).
+  - \`validateBookingForm(input)\` enforces trimmed non-empty email, \`/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/\` format, and selected \`day\`/\`time\` with clear inline error strings (no network request).
+  - \`normalizePointerPosition\`, \`computeParallaxLayerOffset\` (clamped depth \`0..1.25\`), \`TIDEWELL_SPRINGS\` (\`expressive\`, \`snappy\`, \`gentle\`), \`computeStaggerDelay\`, and \`computeBoundedParallaxRange\` bound all pointer parallax and scroll overscan (\`safeScale\`).
+
+## Motion & Fallbacks
+
+- **Springs, Canvas & CSS Choreography:** \`TIDEWELL_SPRINGS\` (\`expressive\`: \`320/24/0.85\`, \`snappy\`: \`460/28/0.7\`, \`gentle\`: \`180/26/1\`) power \`MotionPrimitives.tsx\`. \`HeroSection\` drives the \`<canvas>\` fog grid and SVG \`getPointAtLength\` deal dots via \`requestAnimationFrame\`; \`StudioWindowsillScene\` layers CSS keyframes (\`fernSwaySlow\`, \`fernSwayCounter\`, \`fernShadowDrift\`, \`mugSteamRise\`, \`lampConeBreathe\`) with pointer parallax.
+- **Reduced Motion & Media Fallbacks:** \`<MotionConfig reducedMotion="user">\` disables Motion transforms; \`tidewell.css\` \`@media (prefers-reduced-motion: reduce)\` freezes \`.word-reveal\`, \`.river-stroke-animate\`, keyframe loops, \`.ticker-track\`, and \`.reveal-block\` in settled states; JS listeners freeze hero fog/dots after 1 frame, lock the Clarity board to \`'clean'\`, light the full Process river (\`1\`), show final \`CountUpStat\` values immediately, skip \`useTweenNumber\` interpolation, pause \`FooterAndStatusBar\` pipeline increments, and zero out 2.5D windowsill pointer parallax. \`PrintImage\` shows a cream-to-forest halftone fallback if an asset fails to load.
+
+## Assets, Structure & Verification
+
+- **Files (\`src/app/(tidewell)/\`):** \`layout.tsx\`, \`tidewell/{page.tsx,TidewellApp.tsx,tidewell.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx,DESIGN.md,PROMPT.md}\`, \`tidewell/hooks/use-mobile.ts\`, \`tidewell/lib/{tidewell,tidewell.test}.ts\`, and \`tidewell/components/tidewell/{HeroSection,TrustAndClaritySection,ServicesAndProcessSection,HumansAiAndCasesSection,PricingAndBookingSection,FooterAndStatusBar,StudioWindowsillScene,TidewellVisuals,MotionPrimitives}.tsx\`.
+- **Media (\`public/templates/tidewell/\`):** \`preview-1600.webp\`, \`hero_c2c418bc.jpg\`, \`archive-hygiene_ce63dd18.jpg\`, \`pipeline-map_763d8f8e.jpg\`, \`process-audit_43605562.jpg\`, \`process-rebuild_f3104afb.jpg\`, \`process-run_2f387736.jpg\`, \`process-optimize_fd78cae7.jpg\`, \`studio-strategist_097fbf97.jpg\`, \`handoff-loop_8de8cc13.jpg\`, \`case-kestrel_e1367c24.jpg\`, \`case-bramble_1b624c67.jpg\`, \`case-alder_3d7462c8.jpg\`, \`footer-bg_1b49b61c.jpg\`, plus 5 animated GIFs (\`service-setup_b20f6604.gif\`, \`service-migration_e3cdfbc9.gif\`, \`service-automation_2aa7e587.gif\`, \`service-reporting_a246c273.gif\`, \`service-training_1fbc8f46.gif\`).
+- **Unit & E2E Tests:** \`src/app/(tidewell)/tidewell/lib/tidewell.test.ts\` tests Chaos-to-Clarity interpolation, \`0\`–\`1204\` merged duplicate counter, monthly/quarterly pricing, ROI scaling, booking validation, 2.5D pointer normalization/layer offsets, and stagger/overscan helpers; \`tests/e2e/tidewell.spec.ts\` verifies \`/templates/tidewell\` load, \`390×844\` mobile \`scrollWidth <= 390\`, and \`reducedMotion: "reduce"\` visibility.
+`;
+
+export const LAALAMOSA_PROMPT = `# Prompt: rebuild "La Alamosa" (historic adobe hacienda, organic lavender farm, Campo dining & Dairy Barn shop)
+
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** hospitality, culinary, spa, and farm-shop landing page for **La Alamosa** (\`"La Alamosa | Adobe hacienda and lavender farm, Los Ranchos de Albuquerque"\`) at \`/laalamosa\` inside \`src/app/(laalamosa)/\`, using **Motion (\`motion/react\`)** and **Lucide icons (\`lucide-react\`)**. Install \`npm i next react react-dom motion lucide-react\`. Keep the entire unit self-contained inside \`src/app/(laalamosa)/\` with editorial photography in \`public/templates/laalamosa/\` and zero external API or payment calls.
+
+**Central visual concept:** A sun-washed New Mexican adobe monograph for **La Alamosa** (\`Est. 1932\` at \`4803 Rio Grande Blvd NW, Los Ranchos de Albuquerque, NM 87107\`, \`4,992 ft\` elevation) built around alternating warm adobe plaster (\`#F6F0E8\` / \`#EBE1D3\` / \`#DFD2C0\`), deep bosque charcoal bands (\`#191B17\` / \`#242721\`), and Grosso lavender-plum accents (\`#503E6E\` / \`#C3B1E0\`). A single shared \`<EstateProvider>\` season selector (\`Spring acequia\`, \`June lavender bloom\`, \`Autumn cottonwood\`, \`Winter kiva\`) synchronously reshapes the Grounds field notes, Campo seasonal menus, and highlighted Hacienda Spa offers, while interactive Stay Itinerary and Farm Bag drawers calculate live subtotals, spa add-ons, and complimentary \`$75\` shipping progress locally.
+
+## Brand & Tokens
+
+- **Positioning & Metadata (\`layout.tsx\`):** Title \`"La Alamosa | Adobe hacienda and lavender farm, Los Ranchos de Albuquerque"\`, description \`"Historic John Gaw Meem adobe hacienda, 25-acre organic Grosso lavender farm, Campo dining, Hacienda Spa, and 1934 Dairy Barn Farm Shop in Los Ranchos de Albuquerque."\`, OpenGraph website card + Twitter \`summary_large_image\`, viewport \`width: "device-width"\`, \`initialScale: 1\`, \`themeColor: "#F6F0E8"\`, \`<html lang="en" className="scroll-smooth">\`.
+- **Palette (\`laalamosa.css\` \`:root\` & \`@theme inline\`):**
+  - Plaster & dark bands: \`--color-paper: #F6F0E8\` (primary adobe plaster ground & dark-band foreground), \`--color-paper-2: #EBE1D3\` (Grounds & Farm Shop alternating band, form/ledger surfaces), \`--color-paper-3: #DFD2C0\` (image frames & progress bar track), \`--color-dark: #191B17\` (Campo, Spa ledger & Footer ground), \`--color-dark-2: #242721\` (dark cards, inputs & active tab fill).
+  - Inks, rules & scrims: \`--color-ink: #1D1916\`, \`--color-ink-secondary: #3D3630\`, \`--color-ink-muted: #564D45\`, \`--color-dark-ink: #F6F0E8\`, \`--color-dark-ink-secondary: #D0C9BE\`, \`--color-dark-ink-muted: #A39C91\`, \`--color-rule-light: rgba(29, 25, 22, 0.14)\`, \`--color-rule-dark: rgba(246, 240, 232, 0.16)\`, \`--color-border-control: #73685D\`, \`--color-border-control-dark: #888277\`, \`--color-scrim-hero: rgba(25, 27, 23, 0.56)\`, \`--color-scrim-dark: rgba(25, 27, 23, 0.84)\`.
+  - Lavender, plate & status tokens: \`--color-accent: #503E6E\`, \`--color-accent-hover: #3E2F57\`, \`--color-accent-ink: #F6F0E8\`, \`--color-accent-on-dark: #C3B1E0\`, \`--color-focus: #362652\`, \`--color-focus-dark: #D9CBF0\`, \`--color-plate-adobe: #D4BC9C\`, \`--color-plate-acequia: #426352\`, \`--color-plate-sandia: #B5773B\`, \`--color-plate-lavender: #6C588F\`, \`--color-error: #9E251F\`, \`--color-error-dark: #F29994\`.
+- **Typography & Layout Tokens (\`laalamosa.css\`):** Maps \`--font-display: 'EB Garamond', Georgia, serif\` (headings \`h1\` \`clamp(2.25rem, 3.8vw, 3.5rem)\`, \`h2\` \`clamp(1.85rem, 3vw, 2.85rem)\`, \`.wordmark-text\`), \`--font-sans: 'Jost', system-ui, -apple-system, sans-serif\` (\`16px\` / \`1.6\`), and \`--font-mono: 'PT Mono', ui-monospace, SFMono-Regular, monospace\` (\`tabular-nums\` for plates, coordinates, rates, dates, and totals). \`.la-container\` caps at \`85rem\` (\`padding-inline: clamp(1rem, 4vw, 4rem)\`), desktop breakpoint at \`60rem\` (\`960px\`), radii \`--radius-pill: 9999px\`, \`--radius-card: 1.5rem\`, \`--radius-inner: 1rem\`, \`--radius-control: 1rem\`, and \`--ease-out: cubic-bezier(0.22, 1, 0.36, 1)\`.
+
+## Layout & Architecture
+
+- **Root Shell (\`LaalamosaApp.tsx\` & \`EstateContext.tsx\`):** Wraps \`<EstateProvider>\` inside \`<MotionConfig reducedMotion="user">\`. \`EstateShell\` renders \`<ScrollProgressRail />\` (\`2px\` top \`#503E6E\` \`scaleX\` bar), sets \`inert\` on the main page wrapper whenever \`anyDialogOpen\` (\`bagDrawerOpen || stayDrawerOpen || dossierRoomId !== null || mobileMenuOpen\`) is true, renders a \`"Skip to main content"\` link (\`#main-content\`), \`<Header />\`, \`<main id="main-content">\` (\`<Hero />\`, \`<Grounds />\`, \`<Rooms />\`, \`<Campo />\`, \`<FarmShop />\`, \`<LaQuinta />\`), \`<Footer />\`, and global accessible overlays (\`<MobileMenu />\`, \`<StayDrawer />\`, \`<BagDrawer />\`, \`<RoomDossier />\`).
+- **Accessible Dialog & Primitives (\`Dialog.tsx\`, \`Disclosure.tsx\`, \`MotionPrimitives.tsx\`):** \`Dialog\` provides \`drawer\`, \`center\`, and \`sheet\` variants with body-scroll lock, initial focus placement, \`Tab\`/\`Shift+Tab\` focus trapping, backdrop click close, \`Escape\` dismissal, and focus restoration. \`Disclosure\` animates \`grid-template-rows: 0fr -> 1fr\`; \`MotionPrimitives.tsx\` supplies \`MaskedHeadline\`, \`CurtainPhoto\` (clip-path reveal + scroll parallax + hover zoom + graceful alt fallback), \`MagneticButton\`, \`RollingNumber\`, \`StaggerBand\`/\`StaggerItem\`, and \`ShakeOnError\`.
+
+## Sections
+
+1. **Monograph Header & Mobile Sheet (\`Header.tsx\`, \`LaAlamosaMark.tsx\`, \`MobileMenu.tsx\`)** — Desktop (\`>=60rem\`) top bar pairs 3 metadata columns (\`Los Ranchos de Albuquerque\`, \`Est. 1932\`, \`4803 Rio Grande Blvd NW\`) and centered \`<LaAlamosaMark />\` (\`svg\` adobe portal arch, acequia waterline & lavender stem) + \`"La Alamosa"\` wordmark above a \`.la-double-rule\`, 5 smooth-scrolling links (\`#grounds\` \`Grounds\`, \`#rooms\` \`Rooms\`, \`#campo\` \`Campo\`, \`#farm-shop\` \`Farm shop\`, \`#la-quinta\` \`La Quinta\`), \`"Farm bag (N)"\` button with \`RollingNumber\`, and \`"Reserve"\` pill. Below \`60rem\`, collapses to wordmark + \`"Menu"\` button opening the full-screen \`MobileMenu\` sheet.
+2. **Hacienda & Lavender Field Hero (\`Hero.tsx\`)** — Section \`.la-hero-bg-section\` (\`clamp(500px, calc(100dvh - 108px), 680px)\`) over parallaxed \`hero-hacienda-lavender\` (\`Plate 01\`, \`Rio Grande Valley, 4,992 ft\`) and \`--color-scrim-hero\`. Pairs \`"Adobe hacienda and lavender farm since 1932"\` (\`MaskedHeadline\` H1) with a quick-booking card (\`#hero-checkin\` date, \`#hero-wing\` wing select, \`"Request stay"\` opening \`StayDrawer\` prefilled, \`"Browse Farm Shop"\`, and \`"Seasonal Harvest Dispatch"\` anchor).
+3. **Grounds, Seasons & Zone Plates (\`Grounds.tsx\`)** — Section \`#grounds\` (\`"Twenty-five organic acres in the Rio Grande bosque"\`) pairs left-column shared-pill selectors for 4 \`SEASONS\` (\`Spring acequia\`, \`June lavender bloom\`, \`Autumn cottonwood\`, \`Winter kiva\`) and 5 \`ZONES\` (\`1932 Meem Hacienda\`, \`Organic Grosso Lavender Fields\`, \`Campo Kitchen and Bar\`, \`Hacienda Spa and Saltwater Pool\`, \`1934 Dairy Barn Farm Shop\`) with a right-column \`4/3\` \`CurtainPhoto\` (\`Plate 02\`–\`Plate 06\` + GPS coordinates) and a 4-cell \`GROUND_LEDGER\` (\`Est. 1932\`, \`25 organic acres\`, \`45 guest rooms\`, \`4,992 ft elevation\`).
+4. **Wing Filterable Rooms & Dossier Modal (\`Rooms.tsx\`, \`RoomCard.tsx\`, \`RoomDossier.tsx\`)** — Section \`#rooms\` (\`"Forty-five rooms across historic adobe and open fields"\`) filters \`ROOMS\` across \`All wings\`, \`1932 Meem Hacienda\` (\`Meem Historic Adobe Room\`, \`380 sq ft\`, \`$345\`), \`Farm Modern\` (\`Farm Modern King\`, \`430 sq ft\`, \`$425\`), \`Field Suites\` (\`Field Luxury Suite\`, \`680 sq ft\`, \`$580\`), and \`Foreman’s House\` (\`The Foreman’s House\`, \`1,040 sq ft\`, \`$790\` — rendered as a full-width featured card when \`All wings\` is active) with \`aria-live="polite"\` room count, expandable \`"Architecture and policies"\` disclosures, \`"Room notes"\` opening \`RoomDossier\`, and \`"Select room"\` prefilling \`StayDrawer\`.
+5. **Campo Seasonal Kitchen & Hacienda Spa Ledger (\`Campo.tsx\`, \`SpaLedger.tsx\`)** — Dark section \`#campo\` (\`la-band-dark\`) splits into Act A (\`"Campo and Bar Campo"\`, \`Plate 07\`, keyboard-accessible \`role="tablist"\` with Arrow/Home/End support for \`Breakfast\`, \`Dinner\`, and \`Botanical cocktails\` dynamically pulled from the active \`EstateContext\` season) and Act B (\`"Hacienda Spa and seasonal stays"\`, \`Plate 08\`, \`SPA_TREATMENTS\` ledger with \`"Add to stay"\` / \`"Added"\` toggles syncing \`stayDraft.selectedSpaIds\`, \`ESTATE_AMENITIES\`, and \`SEASONAL_OFFERS\` \`Winter Respite\` / \`Weeknight Farm Getaway\` highlighting whichever offer matches the active season).
+6. **1934 Dairy Barn Farm Shop & Bag Drawer (\`FarmShop.tsx\`, \`ProductTile.tsx\`, \`BagDrawer.tsx\`)** — Section \`#farm-shop\` (\`"The 1934 Dairy Barn Farm Shop"\`, \`"Open daily 8 AM to 6 PM"\`) filters 6 \`PRODUCTS\` across \`All goods\`, \`Lavender apothecary\` (\`Grosso Lavender Salve\` \`$25\`, \`Organic Lavender Lotion\` \`$24\`, \`Lavender Skin Care Oil\` \`$28\`), \`Botanical spirits\` (\`Botanical Western Dry Gin\` \`$49\`), and \`Rio Grande pantry\` (\`Blue Corn Piñon Pancake Mix\` \`$14\`, \`Estate Raw Bosque Honey\` \`$18\`). Each \`3/4\` \`ProductTile\` includes an \`"Ingredients and batch notes"\` disclosure and \`"Add to bag"\` button wired to \`BagDrawer\` (\`$75\` complimentary ground shipping progress bar, \`+/-\`/remove controls, linen gift-wrap checkbox, and local \`"Order summary ready"\` preview).
+7. **La Quinta Gatherings, Inquiry Form & Dusk Footer (\`LaQuinta.tsx\`, \`InquiryForm.tsx\`, \`Footer.tsx\`)** — Section \`#la-quinta\` pairs \`la-quinta-ballroom\` (\`Plate 09\`) and the \`LA_QUINTA_CAPACITIES\` table (\`La Quinta Ballroom\` \`Up to 180 guests\`, \`Formal Gardens\` \`Up to 220 guests\`, \`Full Estate Buyout\` \`45 guest rooms\`) with \`<InquiryForm />\` (\`Full name\`, \`Email address\`, \`Gathering type\`, \`Preferred season\`, \`Estimated guests\` \`2–220\`, \`Notes\`, and local \`"Inquiry summary prepared"\` preview). Anchored by dark \`<Footer />\` over parallaxed \`footer-lavender-dusk\`, hosting \`#dispatch\` (\`"Seasonal Harvest Dispatch"\` email form with \`"Preview recorded..."\` confirmation), estate colophon, nav links, and \`"Back to top"\`.
+
+## Interactive Mechanics & Logic
+
+- **Pure Domain Logic (\`lib/estateLogic.ts\`):**
+  - \`getDefaultStayDates()\` sets \`2027-06-15\` to \`2027-06-18\`; \`calculateStayNights\` computes UTC day difference; \`validateCheckIn\` and \`validateCheckOut\` return calm 3-part validation errors when dates are missing or \`checkOut <= checkIn\`.
+  - \`calculateStayEstimate\` multiplies \`room.rate * nights\` and adds \`selectedSpaIds\` prices + optional \`SEASONAL_OFFERS\` \`summaryNote\`.
+  - \`addBagItem\`, \`updateBagQuantity\`, \`removeBagItem\`, and \`calculateBagTotals\` manage line items and compute \`remainingForFreeShipping\`, \`shippingProgressPercent\`, and \`qualifiesForFreeShipping\` against \`ESTATE_FACTS.freeShippingThreshold\` (\`$75\`).
+  - \`validateEmailField\`, \`validateFullName\` (\`>= 2\` chars), and \`validateGuestCount\` (integer \`2..220\`) validate all forms strictly client-side with zero network requests.
+- **Stay Itinerary Drawer (\`StayDrawer.tsx\`):** Syncs check-in/out, guest count (\`1–4\`), room, seasonal offer, spa treatment checkboxes, and \`DINNER_OPTIONS\`, updating a live subtotal ledger (\`RollingNumber\`) and producing an inline \`"Stay itinerary request summary"\` on submit.
+
+## Motion & Fallbacks
+
+- **Motion Primitives (\`lib/motionMath.ts\`, \`MotionPrimitives.tsx\`):** \`GALLERY_EASE = [0.19, 1, 0.22, 1]\` and springs (\`TACTILE_SPRING\` \`460/32/0.7\`, \`PILL_SPRING\` \`420/34/0.8\`, \`DRAWER_SPRING\` \`320/34/0.9\`) drive \`layoutId\` pills (\`grounds-season-pill\`, \`grounds-zone-pill\`, \`rooms-wing-pill\`, \`campo-menu-tab\`, \`shop-category-pill\`), \`CurtainPhoto\`, \`MagneticButton\` (\`clampMagneticOffset\`), \`computeParallaxRange\` (\`subtle\` \`±5%\` / \`1.12x\`, \`medium\` \`±9%\` / \`1.2x\`, \`dramatic\` \`±13%\` / \`1.28x\`), \`splitHeadlineChunks\` (orphan-free phrase chunks), and \`ShakeOnError\`.
+- **Reduced Motion & Fallbacks:** \`<MotionConfig reducedMotion="user">\` and \`useReducedMotion()\` disable \`ScrollProgressRail\`, parallax drift (\`overscanScale = 1\`), \`MaskedHeadline\` masks, \`CurtainPhoto\` clip-path reveals, \`MagneticButton\` offsets, \`RollingNumber\` flips, and \`ShakeOnError\` shakes while \`Dialog\` falls back to a \`160ms\` opacity fade and \`laalamosa.css\` disables smooth scrolling. \`CurtainPhoto\` and \`Hero\` handle image load errors cleanly.
+
+## Assets, Structure & Verification
+
+- **Files (\`src/app/(laalamosa)/\`):** \`layout.tsx\`, \`laalamosa/{page.tsx,LaalamosaApp.tsx,laalamosa.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx,DESIGN.md,PROMPT.md}\`, \`laalamosa/context/EstateContext.tsx\`, \`laalamosa/data/{images,laAlamosaData}.ts\`, \`laalamosa/hooks/use-mobile.ts\`, \`laalamosa/lib/{estateLogic,estateLogic.test,motionMath,motionMath.test,smoothScroll}.ts\`, and \`laalamosa/components/{BagDrawer,Campo,Dialog,Disclosure,FarmShop,Footer,Grounds,Header,Hero,InquiryForm,LaAlamosaMark,LaQuinta,MobileMenu,MotionPrimitives,Photo,ProductTile,RoomCard,RoomDossier,Rooms,SpaLedger,StayDrawer}.tsx\`.
+- **Media (\`public/templates/laalamosa/\`):** \`preview-1600.webp\` and 20 JPEG photographs (\`hero-hacienda-lavender_d491799a.jpg\`, \`zone-{hacienda,lavender,campo,spa,dairybarn}_*.jpg\`, \`room-{meem,farm-modern,field-suite,foremans}_*.jpg\`, \`campo-dining_f5889430.jpg\`, \`spa-ledger-mood_453793d7.jpg\`, \`shop-{salve,lotion,oil,gin,pancake,honey}_*.jpg\`, \`la-quinta-ballroom_3d2a9c85.jpg\`, \`footer-lavender-dusk_b4a6bb56.jpg\`).
+- **Unit & E2E Tests:** \`estateLogic.test.ts\` and \`motionMath.test.ts\` verify stay-night math, date/email/name/guest validators, stay estimates, \`$75\` shipping bag totals, magnetic clamping, parallax overscan, and headline chunking; \`tests/e2e/laalamosa.spec.ts\` checks \`/templates/laalamosa\` load, \`390×844\` mobile \`scrollWidth <= 390\`, and \`reducedMotion: "reduce"\` visibility.
+`;
+
+export const MERIDIAN_PROMPT = `# Prompt: rebuild "Meridian" (nocturnal alpine developer landing page for parallel AI coding agents across git worktrees)
+
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** developer-tools landing page for **Meridian** (\`"Meridian — Parallel AI Coding Agents Across Git Worktrees"\`) inside \`src/app/(meridian)/\` (either as modular React 19 components or a single self-contained HTML route served from \`src/app/(meridian)/meridian/route.ts\`), with scenic photography and looped GIF/video assets under \`public/templates/meridian/\` and zero external API calls.
+
+**Central visual concept:** A calm, high-contrast nocturnal alpine engineering aesthetic for **Meridian** — a local-first orchestration environment where developers run Claude, Codex, Gemini, and local Ollama models simultaneously across isolated git worktrees without touching \`main\`. Pairs deep obsidian night-slate (\`#06090F\` / \`#0C121E\` / \`#0F1726\`) and crisp cool-slate typography (\`#F1F5F9\` / \`#94A3B8\` / \`#64748B\`) with razor-thin glacier-cyan accents (\`#22D3EE\` / \`#06B6D4\`), blue-hour alpine ridge silhouettes with layered SVG fallbacks and mouse/scroll parallax, a floating glassmorphism 3-pane workspace mockup, an interactive 6-card feature bento grid, a live HTML5 \`<canvas>\` agent-swarm fork/merge visualizer, a 5-stage scroll-linked workflow timeline, monthly/annual pricing + a 4-slide testimonial carousel, a persistent live telemetry status bar, and dual Download & Walkthrough modals.
+
+## Brand & Tokens
+
+- **Positioning & Metadata:** Title \`"Meridian — Parallel AI Coding Agents Across Git Worktrees"\`, description \`"An agentic development environment where developers orchestrate parallel AI coding agents across isolated git worktrees."\`, OpenGraph website card + Twitter \`summary_large_image\` (\`Orchestrate parallel AI coding agents across isolated git worktrees. Local-first, model-agnostic, built for shipping teams.\`).
+- **Palette (\`:root\`):**
+  - Surfaces & glass: \`--bg: #06090f\` (obsidian page canvas), \`--bg-elevated: #0c121e\` (bento, tier, & carousel cards), \`--bg-surface: #0f1726\` (nested code/terminal wells), \`--bg-glass: rgba(10, 16, 28, 0.74)\` (floating app window mockup), \`--border: rgba(148, 163, 184, 0.14)\`, \`--border-strong: rgba(148, 163, 184, 0.24)\`, \`--border-cyan: rgba(34, 211, 238, 0.38)\`.
+  - Typography, cyan accents & diff states: \`--text-primary: #f1f5f9\`, \`--text-secondary: #94a3b8\`, \`--text-muted: #64748b\`, \`--cyan: #22d3ee\`, \`--cyan-strong: #06b6d4\`, \`--cyan-soft: rgba(34, 211, 238, 0.12)\`, \`--cyan-glow: rgba(34, 211, 238, 0.24)\`, \`--diff-add: #22d3ee\`, \`--diff-add-bg: rgba(34, 211, 238, 0.08)\`, \`--diff-del: #f87171\`, \`--diff-del-bg: rgba(248, 113, 113, 0.08)\`, plus \`#041017\` ink on primary \`#22d3ee\` CTAs.
+- **Typography & Layout Tokens:** Load \`Inter\` (\`400\`, \`500\`, \`600\`, \`700\`) mapped to \`--font-sans\` (\`line-height: 1.6\`, \`letter-spacing: 0.005em\`) and \`JetBrains Mono\` (\`400\`, \`500\`, \`600\`) mapped to \`--font-mono\` (\`.mono\`, \`.tabular\` with \`font-variant-numeric: tabular-nums\` for commit hashes, clocks, diffs, latency readouts, and worktree counters). Cap containers at \`--container: 1180px\` (\`24px\` inline padding), reserve \`--sticky-footer-h: 38px\`, use radii \`--radius-sm: 8px\`, \`--radius-md: 12px\`, \`--radius-lg: 16px\`, easing \`--ease-out: cubic-bezier(0.16, 1, 0.3, 1)\`, \`--ease-spring: cubic-bezier(0.22, 1, 0.36, 1)\`, \`--ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1)\`, and enforce \`2px solid var(--cyan)\` \`:focus-visible\` rings.
+
+## Layout & Architecture
+
+- **Fixed 3-Zone Header (\`#site-header\`) & Scroll Progress Rail:** \`64px\` translucent fixed bar (\`rgba(6, 9, 15, 0.62)\`, tightening to \`0.88\` past \`18px\` scroll with \`backdrop-filter: blur(16px)\` and top \`#scroll-progress-bar\` \`scaleX\` indicator). Houses an inline mountain-ridge SVG emblem + \`"Meridian"\`, 4 smooth-scroll links (\`#features\` \`Features\`, \`#swarm\` \`Swarm\`, \`#workflow\` \`Workflow\`, \`#pricing\` \`Pricing\` with active IntersectionObserver highlight), \`"Download"\` CTA opening \`#download-modal\`, and mobile hamburger toggling \`#mobile-drawer\`.
+- **Precision Motion System:** Coordinates staggered reveal cascades (\`--stagger-delay\` \`55ms\`/\`60ms\`/\`75ms\`), \`.app-window\` scroll drift (\`--scroll-y\`), scenic backdrop parallax (\`--bg-shift\`), fine-pointer radial cursor spotlight (\`--mx\`, \`--my\`, \`--spot-o\` on \`.motion-surface\` panels), damped 3D card tilt (\`--rx\`, \`--ry\`, capped at \`1.6deg\` on the workspace mockup and \`2.6deg\` on bento/pricing cards), and magnetic button pull (\`--mag-x\`, \`--mag-y\`, capped at \`4.5px\`/\`3.5px\`).
+
+## Sections
+
+1. **Scenic Twilight Ridge Hero & Live 3-Pane Workspace (\`#hero-stage\`)** — Full-bleed dusk backdrop combining \`hero-dusk-ridges_4fca77fb.jpg\` and ambient loop \`hero-dusk-loop_3588290a.gif\` over 3 mouse/scroll-parallaxed SVG ridge strata (\`data-parallax-depth="0.14|0.30|0.52"\`), \`34\` golden-ratio distributed twinkling stars (\`#hero-stars\`), and dual drifting mist layers (\`fogDriftA\`/\`fogDriftB\`). Foregrounds staggered word-revealed \`<h1>\` (\`"Parallel agents. Isolated worktrees."\`), subtitle (\`"Run Claude, Codex, and local models in dedicated git worktrees—main stays untouched."\`), \`"Download"\` + \`"Watch demo"\` pills, and \`#hero-mockup\` (\`meridian — ~/repos/vanguard-core\`, \`"Pause live"\` toggle): 3 clickable \`.agent-pane\` worktrees (\`wt/auth-passkeys\` / \`Claude 4.5 Sonnet\`, \`wt/pg-vector-idx\` / \`Codex-o3\`, \`wt/edge-cache-fix\` / \`Qwen3-Coder (Local)\`) cycling status pills (\`Building\`, \`Testing\`, \`Ready\`, \`Merged\`), streaming terminal output with blinking cursor, inline \`+\`/\`-\` diff blocks, and \`"Merge branch"\` actions incrementing \`#mockup-merge-count\` (\`14 worktrees merged today\`+).
+2. **Teams Strip (\`logo-band\`)** — Caption \`"Trusted by teams"\` above a 6-column monochrome SVG mark strip (\`Kestrel\`, \`HeliosDB\`, \`Northstar\`, \`Strata\`, \`Aether\`, \`Vanguard\`) with hover brighten and staggered scroll entrance.
+3. **Asymmetric 6-Card Feature Bento (\`#features\`)** — Section \`"Six primitives. Zero branch collisions."\` renders a 6-column responsive grid of interactive \`[data-bento-card]\` tiles with \`+\` pin/disclosure toggles (\`data-pinned\`):
+   - \`Parallel agents\` (\`span-4\`): 3 animated \`laneSweep\` progress bars (\`wt/auth-passkeys\` \`84%\`, \`wt/pg-vector-idx\` \`62%\`, \`wt/stripe-retry\` \`95%\`) with live percentage ticks (\`900ms\`).
+   - \`Worktree isolation\` (\`span-2\`): \`.wt/*\` hierarchy (\`main · clean\` splitting into \`.wt/auth :5174\`, \`.wt/vector :5175\`, \`.wt/cache :5176\` cycling active state every \`1900ms\`) layered over \`bento-isolation-loop_5ced9e34.gif\`.
+   - \`Review queue\` (\`span-2\`): Interactive diff queue (\`feat: passkey assertions\`, \`perf: HNSW vector index\`, \`fix: edge Vary headers\`, \`refactor: queue backoff\`) with an \`"Approve"\` button cycling queued branches.
+   - \`MCP tool support\` (\`span-4\`): 6-tool latency grid (\`GitHub\` \`14ms\`, \`Linear\` \`22ms\`, \`Postgres\` \`4ms\`, \`Sentry\` \`31ms\`, \`Playwright\` \`11ms\`, \`Docker\` \`6ms\`) cycling paired pulse highlights (\`1500ms\`).
+   - \`Model-agnostic\` (\`span-3\`): Tablist router (\`Claude 4.5\`, \`Codex-o3\`, \`Gemini 2.5 Pro\`, \`Ollama Local\`) auto-cycling every \`3200ms\` (or pinned on click) with role and context/throughput specs.
+   - \`Local-first\` (\`span-3\`): Concentric \`localPulse\` radar (\`LOCAL\`) beside \`Bind address: 127.0.0.1\`, \`Repo cloud sync: Disabled\`, \`Source uploaded: 0 B\` over \`bento-local-loop_709d07b9.gif\`.
+4. **Interactive Agent Swarm Visualizer (\`#swarm\`)** — Section \`"Fork. Build. Merge."\` pairs a telemetry toolbar (\`Active worktrees\`, \`Merged into main\` \`24\`+, \`Concurrency ratio\`) and \`Spawn agent\` / \`Burst 3x\` / \`Pause\` controls with an HTML5 \`<canvas id="swarm-canvas" data-testid="swarm-canvas">\` (DPR \`<= 2\`, over \`swarm-ambient-loop_23abd026.gif\`). Renders a scrolling \`main\` commit spine, 4 parallel Bezier branch lanes (\`-2, -1, 1, 2\`), energized \`#22D3EE\` progress arcs (\`Forking\`, \`Building\`, \`Testing\`, \`Merging\`), merge ripple rings, click-to-spawn lane targeting, and \`#swarm-tooltip\` node inspection on hover.
+5. **5-Stage Scroll-Linked Workflow (\`#workflow\`)** — Section \`"Five stages to main."\` pairs a 5-step button rail (\`01. Prompt\`, \`02. Plan\`, \`03. Parallel build\`, \`04. Review\`, \`05. Merge\`) with animated \`#timeline-rail-fill\` and a sticky monospace artifact viewer (\`#timeline-preview-code\`) updated via click, pointer hover, or IntersectionObserver.
+6. **Pricing & Testimonial Carousel (\`#pricing\`)** — Section \`"Free locally. Scales with teams."\` switches between \`Monthly\` and \`Annual · Save 20%\` via a sliding pill indicator (\`positionBillingSlider\`) and \`.flipping\` numbers across \`Solo\` (\`$0\`, forever free, \`3 concurrent worktrees\`), featured \`Pro\` (\`$29\` / \`$23\`, \`14-day trial\`, \`Unlimited worktrees\`), and \`Enterprise\` (\`$79\` / \`$63\`, air-gapped policy, SAML SSO, private gateways). Below, \`#testimonial-carousel\` (\`01 / 04\` counter, prev/next buttons, dots, \`ArrowLeft\`/\`ArrowRight\` navigation, \`6500ms\` auto-advance pausing on hover) overlays \`testimonial-mist-horizon_a9d2b9a3.jpg\` with quotes from \`Kestrel\`, \`HeliosDB\`, \`Northstar\`, and \`Strata\`.
+7. **Summit Final CTA, Footer & Live Status Bar (\`#final-cta\`, \`.live-status-bar\`)** — Summit dusk stage (\`cta-summit-twilight_f0ec46d0.jpg\` + \`cta-summit-loop_227a4604.gif\` + \`22\` stars in \`#footer-stars\` + dual SVG ridges) presenting \`"Ship parallel. Stay clean."\`, \`Download\` + \`Watch demo\` CTAs, and \`© 2026 Meridian Labs, Inc.\` navigation links. Anchored by a fixed \`38px\` bottom telemetry bar with pulsing \`All systems operational\` dot, bounded \`1,180–1,860\` fluctuating \`#live-agents-count\` (\`1,428\` initial), hover-pausing commit ticker (\`#live-ticker\`, \`3500ms\`), and live \`HH:MM:SS\` clock (\`#live-clock\`).
+8. **Download & Interactive Demo Modals (\`#download-modal\`, \`#demo-modal\`)** — Dismissible via \`Escape\`, close button, or backdrop click:
+   - \`Download\`: Platform tabs (\`macOS Apple Silicon\`, \`macOS Intel\`, \`Linux AppImage\`, \`CLI Only\`) displaying package commands with clipboard \`Copy\` feedback and installer checksum notice, switching to an inline-validated Enterprise email + seat form when opened from the \`Enterprise\` tier.
+   - \`Watch Demo\`: Supports toggling between the looping HD \`Video reel\` (\`demo-walkthrough-loop_58462958.gif\`, captured to \`#demo-freeze-canvas\` when paused) and an auto-advancing 4-chapter \`CLI transcript\` (\`01. Dispatch\`, \`02. Parallel Build\`, \`03. Diff Queue\`, \`04. Fast-Forward\`).
+
+## Motion & Fallbacks
+
+- **CSS Choreography & Timing:** Keyframes \`starTwinkle\`, \`fogDriftA\`/\`fogDriftB\`, \`blinkCursor\`, \`laneSweep\`, \`localPulse\`, \`opsPulse\`, \`heroFadeRise\`, \`pillPop\`, \`statBump\`, and \`priceFlip\` drive subtle motion alongside \`requestAnimationFrame\` canvas/parallax loops.
+- **Reduced Motion & Graceful Media Fallbacks:** \`@media (prefers-reduced-motion: reduce)\` disables keyframe animations, hides GIF/ambient video overlays, clears reveal/tilt/magnetic transforms, and forces all \`.reveal\`/\`.reveal-word\` elements visible; JS listeners freeze hero parallax, mockup ticks, lane counters, MCP pulses, model auto-cycling, and demo auto-advance while keeping core interactions usable.
+
+## Assets, Structure & Verification
+
+- **Files:** Served via \`src/app/(meridian)/meridian/route.ts\` from \`public/downloads/meridian.html\` alongside design/prompt specs \`src/app/(meridian)/meridian/{DESIGN.md,PROMPT.md}\`, gallery card \`public/gallery/meridian.webp\`, preview \`public/templates/meridian/preview-1600.webp\`, and scenic/loop media under \`public/templates/meridian/\` (\`hero-dusk-ridges_4fca77fb.jpg\`, \`testimonial-mist-horizon_a9d2b9a3.jpg\`, \`cta-summit-twilight_f0ec46d0.jpg\`, \`hero-dusk-loop_3588290a.gif\`, \`bento-isolation-loop_5ced9e34.gif\`, \`bento-local-loop_709d07b9.gif\`, \`swarm-ambient-loop_23abd026.gif\`, \`cta-summit-loop_227a4604.gif\`, \`demo-walkthrough-loop_58462958.gif\`).
+- **E2E Tests:** \`tests/e2e/meridian.spec.ts\` verifies \`/templates/meridian\` initial load (\`h1, h2\` visibility), \`390×844\` mobile layout without horizontal overflow (\`scrollWidth <= 390\`), and \`reducedMotion: "reduce"\` section visibility.
+`;
+
+export const ELEVATE_PROMPT = `# Prompt: rebuild "Elevate" (daylight boutique web design studio with split-slider structure previewer, live showcase & ownership handoff)
+
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** boutique web studio landing page for **Elevate Web Studio Designs** (\`"Elevate Web Studio Designs | Websites Built Directly With You"\`) at \`/elevate\` inside \`src/app/(elevate)/\`, using **Motion (\`motion/react\`)**, **Lucide icons (\`lucide-react\`)**, and **Lenis (\`lenis/react\`)**. Install \`npm i next react react-dom motion lucide-react lenis\`. Keep all code self-contained inside \`src/app/(elevate)/\` with studio photography and showcase captures under \`public/templates/elevate/\` and zero external form submissions.
+
+**Central visual concept:** A luminous daylight studio aesthetic pairing crisp white alpine plaster (\`#FFFFFF\`) and cool frosted-sky cards (\`#F3F6FB\` / \`#F7F9FD\` / \`#E7F1FC\`) with deep architectural navy (\`#111F3C\` / \`#0B1426\` / \`#0F1A30\`) and warm golden amber highlights (\`#E8A71A\` / \`#F4C14B\`). Natural sky-and-meadow horizons anchor the Hero, Services previewer, Hub-and-Spoke ecosystem, Comparison cards, and Dusk Inquiry Footer, paired with interactive proof components: a 16-petal SVG \`"100% OWNED"\` handover seal, a 4-site tabbed showcase carousel with full-page scrollable preview modal, a draggable/keyboard \`Before | Split | After\` live structure comparison stage, an 8-spoke SVG capability hub + 4-slide interactive process deck, and a 5-field client-validated inquiry form.
+
+## Brand & Tokens
+
+- **Positioning & Metadata (\`layout.tsx\`):** Title \`"Elevate Web Studio Designs | Websites Built Directly With You"\`, description \`"Boutique web design studio building marketing websites, website redesigns, and conversion-focused landing pages with done-for-you launch and 100% client ownership."\`, OpenGraph website card + Twitter \`summary_large_image\`, viewport \`width: "device-width"\`, \`initialScale: 1\`, \`themeColor: "#FFFFFF"\`.
+- **Palette (\`elevate.css\` \`:root\` & spotlight accents):**
+  - Surfaces & borders: \`--canvas: #FFFFFF\`, \`--surface-subtle: #F3F6FB\`, \`--surface-frost: #F7F9FD\`, \`--surface-sky: #E7F1FC\`, \`--surface-amber-soft: #FDF5E4\`, \`--border-hairline: rgba(17, 31, 60, 0.09)\`, \`--border-control: rgba(17, 31, 60, 0.22)\`, \`--border-dark: rgba(244, 247, 252, 0.16)\` (plus \`#FAF6EE\` / \`#EBE4D5\` / \`#F8F7F4\` in the \`CraftBentoSection\` spotlight banner and micro-UI wells).
+  - Navy inks, amber accents & validation states: \`--navy: #111F3C\`, \`--navy-deep: #0B1426\`, \`--navy-elevated: #192C52\`, \`--ink: #0F1A30\`, \`--ink-secondary: #3E4C66\`, \`--ink-muted: #5A6882\`, \`--accent: #E8A71A\`, \`--accent-bright: #F4C14B\`, \`--accent-deep: #9E6600\`, \`--accent-ink: #111F3C\`, \`--error: #B42318\`, \`--error-bg: #FEF3F2\`.
+  - Elevation & pill shadows: \`--shadow-floating\`, \`--shadow-nav\`, \`--shadow-card\`, \`--shadow-pill-navy\`, \`--shadow-pill-amber\`.
+- **Typography (\`layout.tsx\` & \`elevate.css\`):** Load \`Plus_Jakarta_Sans\`, \`DM_Sans\`, and \`JetBrains_Mono\` via \`next/font/google\` mapped to \`--font-display\`, \`--font-body\`, and \`--font-mono\` (\`.font-mono-tabular\` with \`font-variant-numeric: tabular-nums\` for step counters, dimensions, and progress indicators). Enforce \`h1..h4\` \`text-wrap: balance\` and amber text selection (\`::selection\` \`#E8A71A\` / \`#111F3C\`).
+
+## Layout & Architecture
+
+- **Root Shell (\`ElevateApp.tsx\` & \`ElevateStudioPage.tsx\`):** Wraps \`<MotionConfig reducedMotion="user">\`, \`<StudioImageProvider>\`, and \`<SmoothScrollProvider>\` (desktop wheel/trackpad Lenis inertia \`LENIS_LERP = 0.1\` driven by Motion's \`frame.update\`, automatically bypassed on touch or \`prefers-reduced-motion: reduce\`). Renders an accessible \`.skip-link\` (\`#main\`), floating capsule \`<SiteHeader />\`, \`<main id="main" inert={mobileMenuOpen || undefined}>\` containing the 8 studio bands + closing footer, and sets \`scrollToTarget\` / \`selectService\` / \`inquiryScope\` handoffs between showcase cards, services, and \`#contact\`.
+- **Header (\`SiteHeader.tsx\` & \`ElevateLogo.tsx\`):** Floating white capsule bar (\`#top\` offset \`16px\`) featuring the beveled navy+amber \`ElevateEmblemTile\` (\`"E"\` mark with golden top bar) + \`"Elevate Web Studio"\`, 5 anchor links (\`#craft\` \`Craft\`, \`#work\` \`Work\`, \`#services\` \`Services\`, \`#process\` \`Process\`, \`#faq\` \`FAQ\` with \`layoutId\` spring highlight driven by cached \`getActiveSectionId\` bounds), a \`2px\` bottom amber \`scaleX\` reading progress rail, \`"Start a project"\` pill, and mobile drawer (\`Escape\` + Lenis scroll pause).
+- **Motion & Atmospheric Primitives (\`motion/\`, \`AtmosphericBackdrop.tsx\`):** Supplies \`AtmosphericBackdrop\` (scroll-parallaxed studio imagery via \`StudioImageProvider\` + top/bottom white/frost fade masks), \`MaskedTextReveal\`, \`CurtainImageReveal\` (\`clip-path\` wipe + scale settle), \`PerspectiveScrollStage\` (\`PERSPECTIVE_PX = 1200\`, \`TILT_FROM_DEG = 6\`), \`Reveal\` (\`DURATION_REVEAL = 0.9\`, \`EASE_ARCHITECTURAL = [0.16, 1, 0.3, 1]\`), and \`useSafeReducedMotion\`.
+
+## Sections
+
+1. **Daylight Sky & Wildflower Hero (\`DaylightHero.tsx\`)** — Centered hero over \`hero-daylight-meadow\` parallax backdrop (\`fadeBottom="soft"\`, \`objectPosition="50% 62%"\`). Pairs \`MaskedTextReveal\` H1 (\`"Websites [Emblem] Built Direct"\` with spring hover tilt on \`ElevateEmblemTile\`), subtitle, \`"Start a project"\` (amber pill) + \`"See how we build"\` CTAs, unboxed \`HERO_TRUST_PILLARS\` (\`Done-for-you launch\`, \`100% client ownership\`, \`Direct with builders\`), and a lower 6-item \`STUDIO_FOCUS_PILLARS\` capability strip (\`Marketing Websites\` through \`Full Ownership\`).
+2. **Craft Bento & Ownership Seal (\`CraftBentoSection.tsx\`)** — Section \`#craft\` (\`"Built to launch with confidence"\`) leads with a warm parchment \`#FAF6EE\` spotlight card (\`"We handle the technical setup. You own 100% at handoff."\`, \`"See live examples"\` jump CTA) paired with \`HandoverCertificateMockup\`: a browser-framed 16-petal SVG golden rosette \`"100% OWNED"\` medallion alongside the handover ledger (\`Domain & DNS: Included\`, \`Hosting & SSL: Included\`, \`Full Codebase: Transferred\`). Below sit 3 uniform-height micro-UI cards (\`Direct builder access\`, \`Early live previews\` milestone curve across \`BENTO_PREVIEW_MILESTONES\`, and \`Transparent milestones\`).
+3. **Selected Live Website Showcase (\`WebsiteShowcaseSection.tsx\`)** — Section \`#work\` (\`"Live websites we have built"\`) presents a browser-framed spotlight viewer with \`ArrowLeft\`/\`ArrowRight\` steppers (\`01 / 04\` \`aria-live="polite"\`) and 4 clickable project tabs (\`SHOWCASE_PROJECTS\`: \`01 ROOTED\` Consumer App, \`02 Tolvar Earthworks\` Local Service, \`03 RADIUS\` Urban Mobility, \`04 Understudy\` Career Studio). Clicking a capture opens a scrollable full-page lightbox preview modal (pausing Lenis scroll, supporting \`Escape\`/\`ArrowLeft\`/\`ArrowRight\`, and linking directly to live sites or \`#contact\`).
+4. **Live Structure Comparison Previewer (\`LiveStructureSection.tsx\`)** — Section \`#services\` (\`"See how structure changes everything"\`) over \`structure-mountain-horizon\` transitions via \`PerspectiveScrollStage\`. Features a 3-tab \`SERVICE_SCOPES\` selector (\`Marketing websites\`, \`Website redesigns\`, \`Conversion landing pages\`) updating an interactive browser mockup with pointer-draggable and keyboard-accessible (\`Home\`/\`End\`/range slider) \`Before | Split | After\` presets (\`16%\` / \`50%\` / \`84%\`, default \`66%\`) comparing a cluttered legacy template against a clean structured build alongside 4 live \`getStructuralCriteria\` cards (\`Offer clarity\`, \`Visual hierarchy\`, \`Mobile scan\`, \`Contact path\`).
+5. **Orbital Delivery Hub & Process Slide Deck (\`OrbitalProcessSection.tsx\`, \`ProcessSlideDeck.tsx\`)** — Section \`#process\` splits into two acts:
+   - *Hub-and-Spoke Ecosystem* (\`"Kickoff to launch, handled"\` over \`orbital-rolling-hills\`): 4 left pills (\`Custom design\`, \`Mobile-first layout\`, \`Early live previews\`, \`Clean semantic build\`) and 4 right pills (\`Domain & DNS\`, \`Hosting setup\`, \`SSL & launch QA\`, \`100% ownership\`) connected via cubic-Bézier SVG curves to the centered Elevate emblem + active amber readout card.
+   - *Interactive Process Deck* (\`"Four steps from kickoff to launch"\`): Tablist + keyboard navigation (\`ArrowLeft\`/\`ArrowRight\`/\`Home\`/\`End\`) stepping across \`PROCESS_STAGES\` (\`01 Discovery & scope\` \`Day 1\`, \`02 Design & preview\` \`Week 1\`, \`03 Build & QA\` \`Week 2\`, \`04 Launch & ownership\` \`Launch Day\`) paired with 4 custom UI proof cards (\`ScopeSheetArtifact\`, \`LiveStagingArtifact\`, \`QaTelemetryArtifact\`, \`OwnershipReceiptArtifact\`).
+6. **Audience Fit & Studio Advantage (\`AudienceComparisonSection.tsx\`)** — Part A (\`"Built for teams that care"\`) pairs prev/next focus controls with 3 tinted \`CurtainImageReveal\` cards (\`Local service businesses\`, \`Boutique clinics & practices\`, \`Startups & founders\` using studio photography and direct scope prefill). Part B (\`"Clear craft without agency overhead"\`) over \`comparison-sunlit-meadow\` floats 3 \`STUDIO_ADVANTAGE_CARDS\` above the 5-row \`COMPARISON_ROWS\` Elevate vs. alternatives ledger.
+7. **Frequently Asked Questions (\`FaqSection.tsx\`)** — Section \`#faq\` (\`"Straight answers"\`) presents a centered 6-item \`FAQ_ENTRIES\` accordion with rotating \`+\` indicators and \`AnimatePresence\` height transitions.
+8. **Dusk Inquiry Footer & Client Intake Sheet (\`DuskInquiryFooter.tsx\`)** — Section \`#contact\` over \`dusk-closing-horizon\` (\`"Ready to build direct?"\`) offers \`mailto:team@elevatewebstudio.design\` + clipboard copy (\`aria-live="polite"\`) above a floating white 5-field inquiry card (\`name\`, \`email\`, optional \`currentUrl\`, scope radios/pills synced from Showcase/Services/Audience CTAs, and \`note\` >= 10 chars) showing inline field validation and a local submission summary card with reset action, above a floating rounded footer card (\`Back to top\`, copyright).
+
+## Interactive Mechanics & Logic
+
+- **Pure Studio & Validation Logic (\`lib/elevateLogic.ts\`):** Implements \`clampSplitPct\`, \`getComparisonRangeState\` (\`before < 40\`, \`split 40..60\`, \`after > 60\`), \`getStructuralCriteria\`, \`getActiveProcessStageIndex\`, \`cycleIndex\`, \`mapServiceToScope\`, \`validateOptionalUrl\`, \`validateInquiryField\`, \`validateInquiryForm\`, \`hasInquiryErrors\`, and \`resolveStudioImageSrc\` (with optional drop-in override support via \`studioImageServer.ts\`).
+- **Scroll Telemetry Helpers (\`lib/scrollLogic.ts\`):** Implements \`normalizeProgress\` and \`getActiveSectionId\` using \`HEADER_OFFSET_PX\` (\`96px\`).
+
+## Motion & Fallbacks
+
+- **Springs, Timings & Reduced Motion (\`lib/motionTokens.ts\`):** Uses \`EASE_ARCHITECTURAL = [0.16, 1, 0.3, 1]\`, \`SPRING_SNAP = { stiffness: 420, damping: 32 }\`, \`LENIS_LERP = 0.1\`, and \`<MotionConfig reducedMotion="user">\`. \`useSafeReducedMotion\` disables Lenis smooth scrolling, parallax ranges (\`AtmosphericBackdrop\`, \`PerspectiveScrollStage\`), clip-path curtain transitions, micro-UI curve animations, and accordion height easing when \`prefers-reduced-motion: reduce\` is active.
+
+## Assets, Structure & Verification
+
+- **Files (\`src/app/(elevate)/\`):** \`layout.tsx\`, \`elevate/{page.tsx,ElevateApp.tsx,elevate.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx,DESIGN.md,PROMPT.md}\`, \`elevate/components/elevate-web-studio/{AtmosphericBackdrop,AudienceComparisonSection,CraftBentoSection,DaylightHero,DuskInquiryFooter,ElevateLogo,ElevateStudioPage,FaqSection,LiveStructureSection,OrbitalProcessSection,ProcessSlideDeck,SiteHeader,StudioImageProvider,WebsiteShowcaseSection}.tsx\`, \`elevate/components/elevate-web-studio/motion/{CurtainImageReveal,MaskedTextReveal,PerspectiveScrollStage,Reveal,SmoothScrollProvider,useSafeReducedMotion}.tsx\`, \`elevate/data/{elevateData,studioImages}.ts\`, \`elevate/hooks/use-mobile.ts\`, and \`elevate/lib/{elevateLogic,elevateLogic.test,motionTokens,scrollLogic,scrollLogic.test,studioImageServer}.ts\`.
+- **Media (\`public/templates/elevate/\`):** \`preview-1600.webp\`, \`elevate-icon.svg\`, \`01-hero-daylight-meadow_2e2cd4cd.jpg\` through \`10-footer-dusk-horizon_0f22a17c.jpg\`, plus showcase captures in \`public/templates/elevate/showcase/\` (\`01-rooted-{hero,full}.jpg\`, \`02-tolvar-{hero,full}.jpg\`, \`03-radius-{hero,full}.jpg\`, \`04-understudy-{hero,full}.jpg\`).
+- **Unit & E2E Tests:** \`elevateLogic.test.ts\` and \`scrollLogic.test.ts\` verify split clamping, structural criteria bands, index cycling, inquiry URL/field validation, studio image resolution + disk paths, process stages, and active section scroll math; \`tests/e2e/elevate.spec.ts\` checks \`/templates/elevate\` load, \`390×844\` mobile \`scrollWidth <= 390\`, and \`reducedMotion: "reduce"\` visibility.
+`;
+
+export const HEADLAND_PROMPT = `# Prompt: rebuild "Headland" (maritime waxed-canvas pack storefront with dual-layer media plates, interactive pack finishes & workshop bench logs)
+
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** coastal carry & pack storefront landing page for **Headland** (\`"Headland"\`) at \`/headland\` inside \`src/app/(headland)/\`, using **Motion (\`motion/react\`)** and **Lucide icons (\`lucide-react\`)**. Install \`npm i next react react-dom motion lucide-react\`. Keep all code self-contained inside \`src/app/(headland)/\` with looping video clips under \`public/templates/headland/*.mp4\` and poster/still photography under \`public/templates/headland/media/\`, with zero backend checkout submissions.
+
+**Central visual concept:** A rugged coastal print-catalog aesthetic pairing warm sail-paper surfaces (\`#FAF8F4\` / \`#F1EDE4\` / \`#E6E0D3\`) and crisp marine slate ink (\`#1E2936\` / \`#435160\` / \`#5E6B78\`) with deep North Sea harbour sections (\`#22303F\` / \`#2B3B4D\` / \`#FAF8F4\` ink) and oiled copper-ochre accents (\`#9A5523\` / \`#EAB37C\`). Wide \`Fraunces\` editorial headings, clean \`Plus Jakarta Sans\` UI copy, and \`Space Mono\` serial numbers unify six structured bands: a Harbor Hero with synced colorway switching, an asymmetrical 3-pack Collection with collapsible airline-fit disclosures, a sticky dark-band Craft Anatomy stack across four structural layers, an interactive Field Dispatches ledger with slide-over service dossiers, a 15% First Crossing Offer calculator with complimentary wax tin unlock, and a Closing Workshop Letter from Portland, Maine and Aberdeen, Scotland — all backed by a slide-over Pack Bag Drawer and ambient poster-plus-video \`MediaSlot\` plates.
+
+## Brand & Tokens
+
+- **Positioning & Metadata (\`layout.tsx\`):** Title \`"Headland"\`, \`viewport.themeColor: "#FAF8F4"\`, font classes mapped onto \`<html>\`.
+- **Palette (\`headland.css\` \`:root\`):**
+  - Light paper surfaces & inks: \`--color-paper: #FAF8F4\`, \`--color-paper-2: #F1EDE4\`, \`--color-paper-3: #E6E0D3\`, \`--color-ink: #1E2936\`, \`--color-ink-secondary: #435160\`, \`--color-ink-muted: #5E6B78\`.
+  - Dark maritime slate surfaces & inks: \`--color-dark: #22303F\`, \`--color-dark-2: #2B3B4D\`, \`--color-dark-ink: #FAF8F4\`, \`--color-dark-ink-secondary: #CFD8E1\`, \`--color-dark-ink-muted: #A4B2C0\`.
+  - Accents, finishes & technical tones: \`--color-accent: #9A5523\`, \`--color-accent-hover: #7E4319\`, \`--color-accent-ink: #FAF8F4\`, \`--color-accent-on-dark: #EAB37C\`, \`--color-swatch-olive: #4E6144\`, \`--color-swatch-slate: #35475C\`, \`--color-swatch-ochre: #A97736\`, \`--color-sim-water: #1D6E7E\`, \`--color-sim-water-dark: #74CAD9\`, \`--color-sim-brass: #BD9548\`, \`--color-error: #A62B27\`, \`--color-error-dark: #F59E9A\`.
+  - Geometry, header & z-layers: \`--radius-card: 1.5rem\`, \`--radius-inner: 1rem\`, \`--radius-input: 0.875rem\`, \`--radius-pill: 9999px\`, \`--nav-height: 4.25rem\`, \`--z-base: 1\` through \`--z-drawer: 500\`.
+- **Typography (\`layout.tsx\` & \`headland.css\`):** Load \`Fraunces\` (\`--font-fraunces\`), \`Plus_Jakarta_Sans\` (\`--font-plus-jakarta-sans\`), and \`Space_Mono\` (\`weight: ["400", "700"]\`, \`--font-space-mono\`) via \`next/font/google\`, aliased to \`--font-display\`, \`--font-body\`, and \`--font-mono\`, with \`.hl-tabular\` for pack prices, dimensions, serials, and offer savings.
+
+## Layout & Architecture
+
+- **Root Shell (\`HeadlandApp.tsx\` & \`HeadlandStorefront.tsx\`):** Wraps \`<MotionConfig reducedMotion="user">\` around \`<HeaderNav />\`, \`<main>\` (\`inert\` when \`bagOpen || mobileMenuOpen || Boolean(activeDossier)\`), the six storefront sections, \`<FieldDispatchDrawer />\`, and \`<PackBagDrawer />\`. Synchronizes shared \`activeFinish\` (default \`'olive'\`), bag items, \`promoApplied\` state (\`15%\` offer flag), and \`Escape\` dismissal.
+- **Sticky Navigation (\`HeaderNav.tsx\` & \`HeadlandMark.tsx\`):** Features the inline geometric \`HeadlandMark\` SVG (double-felled seam fold + sand-cast D-ring in \`--color-accent\`), hover/keyboard-accessible \`Packs\` and \`Atelier\` mega-menus (\`#packs\`, \`#craft\`, \`#dispatches\`, \`#offer\`) with live \`activeFinish\` preview via \`MediaSlot\`, bottom \`ScrollProgressRail\`, pack bag counter trigger (\`bagCount\`), and mobile accordion drawer.
+- **Dual-Layer Media Plates (\`MediaSlot.tsx\` & \`data/mediaManifest.ts\`):** Pairs fallback/poster \`.jpg\` stills (\`/templates/headland/media/*.jpg\`) with looping \`.mp4\` videos (\`/templates/headland/*.mp4\`) across all 11 keyed slots (\`hero-weekender\`, \`pack-harbor-38l\`, \`pack-rolltop-24l\`, \`pack-locker-45l\`, \`craft-duck\`, \`craft-liner\`, \`craft-brass\`, \`craft-leather\`, \`dispatch-0142\`, \`dispatch-0289\`, \`dispatch-0317\`) inside responsive aspect-ratio \`ScrollMediaFrame\` boxes with playback controls and reduced-motion static still mode.
+
+## Sections & Drawers
+
+1. **Harbor Hero (\`HeroFold.tsx\`):** Section \`#top\` pairing \`MaskedHeadline\` H1 (\`"Built for wet crossings"\`), subhead (\`"18 oz waxed canvas, RF-welded TPU, lifetime repair."\`), \`"Shop packs"\` (\`#packs\`) and \`"Craft anatomy"\` (\`#craft\`) CTAs, wide \`hero-weekender\` \`ScrollMediaFrame\`, and a live \`figcaption\` control bar for \`38L Harbor Weekender\` (\`$385\`, \`20.5 × 13.5 × 8.5 in\`) with shared-\`layoutId\` finish swatches (\`Waxed Olive\`, \`Storm Slate\`, \`Saddle Ochre\`) syncing \`activeFinish\` and a quick \`"Add to bag"\` action.
+2. **Pack Collection (\`PackCollection.tsx\`):** Section \`#packs\` presents an asymmetrical editorial catalog led by the full-width \`38L Harbor Weekender\` (\`$385\`, \`hl-pack-lead\`) above a 2-column grid of \`24L Daily Rolltop\` (\`$295\`) and \`45L Expedition Locker\` (\`$420\`). Each card displays \`MediaSlot\` imagery, \`RollingNumber\` pricing, dimension/weight/carry-class metadata, per-pack colorway pills, a smooth \`AnimatePresence\` \`"Specs and airline fit"\` disclosure (\`PACKS\`), and \`"Add to bag"\`.
+3. **Craft Anatomy (\`CraftAnatomy.tsx\`):** Section \`#craft\` on \`band-dark\` splits into a sticky structural index (\`CRAFT_LAYERS\`) alongside four full-bleed \`4:3\` \`ScrollMediaFrame\` plate cards (\`18 oz Martexin shelter duck\`, \`RF-welded 420D TPU liner\`, \`Sand-cast solid brass\`, \`11 oz English bridle leather\`), each paired with two-column material specification callouts.
+4. **Field Dispatches & Dossier Drawer (\`FieldDispatches.tsx\`):** Section \`#dispatches\` lists three workshop repair ledger rows (\`#HL-0142\` \`38L Harbor Weekender\`, \`#HL-0289\` \`24L Daily Rolltop\`, \`#HL-0317\` \`45L Expedition Locker\`) across Aberdeen, Scotland and Portland, Maine. Clicking \`"Open dossier"\` opens \`FieldDispatchDrawer\` (\`role="dialog"\`, \`data-testid="field-dossier-drawer"\`) with logged route, bench inspection notes, animated stitch-and-hardware checklist, and \`"Add matching pack"\`.
+5. **First Crossing Offer (\`PromoOfferCta.tsx\`):** Section \`#offer\` renders a warm card (\`"Take 15% off your pack, plus a free wax tin"\`) with an interactive pack + finish selector (\`computePromoPrice\` at \`PROMO_DISCOUNT_RATE = 0.15\`), automatic complimentary \`4 oz Martexin Wax Tin\` (\`$18\` value) line item, live \`RollingNumber\` offer total, and \`"Claim 15% off and add to bag"\`.
+6. **Closing Workshop Letter (\`FooterLetter.tsx\`):** Dark-band workshop sign-off referencing Portland, Maine and Aberdeen, Scotland, P.S. offer link (\`#offer\`), footer nav (\`#packs\`, \`#craft\`, \`#dispatches\`, \`#offer\`), warranty line (\`45-day rain trial and free lifetime seam repair\`), and \`"Back to top"\` smooth scroll trigger.
+7. **Pack Bag Drawer (\`PackBagDrawer.tsx\`):** Slide-over \`role="dialog"\` (\`data-endpoint=""\`, \`data-testid="pack-bag-drawer"\`) with complimentary \`$350\` wax tin progress meter (\`WAX_TIN_THRESHOLD\`), per-item quantity steppers & removal animations, automatic \`15%\` promo or \`12%\` multi-item kit discount math (\`computeBagTotals\`), and a local \`"Pack bag summary (demo preview, not sent)"\` state with reset.
+
+## Interactive Mechanics & Logic
+
+- **Catalog Data (\`data/headlandData.ts\`):** Exports \`FINISH_OPTIONS\`, \`PACKS\`, \`ADDON_POUCHES\`, \`SHELL_ASSEMBLIES\`, \`CRAFT_LAYERS\`, \`FIELD_DISPATCHES\`, \`TRIP_OPTIONS\`, \`CLIMATE_OPTIONS\`, \`AIRLINE_OPTIONS\`, \`REPAIR_SERVICES\`, \`WAX_TIN_THRESHOLD\` (\`350\`), and \`KIT_DISCOUNT_RATE\` (\`0.12\`).
+- **Pure Commerce & Workshop Helpers (\`lib/headlandLogic.ts\`):** Implements \`computeStormBenchMetrics\`, \`formatDurationMinutes\`, \`computeCrossingKit\`, \`computePromoPrice\`, \`computeBagTotals\`, \`validateRepairField\`, and \`validateRepairForm\`.
+
+## Motion & Fallbacks
+
+- **Springs, Timings & Reduced Motion (\`MotionPrimitives.tsx\` & \`headland.css\`):** Uses \`EDITORIAL_EASE\`, \`SPRING_TACTILE\`, \`VIEWPORT_ONCE\`, \`<MotionConfig reducedMotion="user">\`, \`MaskedHeadline\`, \`MaskedTextBlock\`, \`EditorialReveal\`, \`HairlineDraw\`, \`ScrollMediaFrame\`, \`RollingNumber\`, and \`ScrollProgressRail\`, paired with \`@media (prefers-reduced-motion: reduce)\` CSS transitions in \`headland.css\`.
+
+## Assets, Structure & Verification
+
+- **Files (\`src/app/(headland)/\`):** \`layout.tsx\`, \`headland/{page.tsx,HeadlandApp.tsx,headland.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx,DESIGN.md,PROMPT.md}\`, \`headland/components/headland/{CraftAnatomy,FieldDispatches,FooterLetter,HeaderNav,HeadlandMark,HeadlandStorefront,HeroFold,MediaSlot,MotionPrimitives,PackBagDrawer,PackCollection,PromoOfferCta}.tsx\`, \`headland/data/{headlandData,mediaManifest}.ts\`, \`headland/hooks/use-mobile.ts\`, and \`headland/lib/{headlandLogic,headlandLogic.test}.ts\`.
+- **Media (\`public/templates/headland/\`):** \`preview-1600.webp\` and 11 \`.mp4\` clips (\`craft-brass_5aea1e4b.mp4\`, \`craft-duck_8cef7b9e.mp4\`, \`craft-leather_593203dd.mp4\`, \`craft-liner_7c491fa6.mp4\`, \`dispatch-0142_81cf0bdb.mp4\`, \`dispatch-0289_93de9f07.mp4\`, \`dispatch-0317_ae210b7e.mp4\`, \`hero-harbor-pier_6fd68445.mp4\`, \`pack-harbor-38l_d76a00d8.mp4\`, \`pack-locker-45l_130b682b.mp4\`, \`pack-rolltop-24l_25c1cebc.mp4\`), plus poster stills in \`public/templates/headland/media/\` (\`hero-harbor-pier.jpg\`, \`pack-harbor-38l.jpg\`, \`pack-rolltop-24l.jpg\`, \`pack-locker-45l.jpg\`, \`craft-atelier-macro.jpg\`, \`dispatch-coastal-ferry.jpg\`, \`FLOW_PROMPTS.md\`).
+- **Unit & E2E Tests:** \`headlandLogic.test.ts\` covers bag wax-tin threshold/kit discounts, promo pricing (\`computePromoPrice\`), storm bench metrics, crossing kit selection, and repair form validation; \`tests/e2e/headland.spec.ts\` verifies \`/templates/headland\` render, \`390×844\` zero horizontal overflow, and \`reducedMotion: "reduce"\` visibility.
+`;
+
+export const FLYLEAF_PROMPT = `# flyleaf — Lifecycle Email & Retention Automation — Landing Page
+
+Build a complete, responsive, interaction-rich landing page for **flyleaf** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+
+## Brand & Positioning
+- **Title:** flyleaf — Lifecycle Email & Retention Automation
+- **Description:** Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.
+- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
+`;
+
+export const SABINEPANCO_PROMPT = `# Prompt: rebuild "Sabine Pan Co." (East Texas 12-gauge carbon steel foundry storefront with sticky bench tour, field dossiers & magnetic bag drawer)
+
+Paste everything below the line into your AI coding agent.
+
+---
+
+Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4** American cookware storefront landing page for **Sabine Pan Co.** (\`"Sabine Pan Co. — Gilmer, Texas Carbon Steel Cookware"\`) at \`/sabinepanco\` inside \`src/app/(sabinepanco)/\`, using **Lucide icons (\`lucide-react\`)** and custom CSS motion choreography (\`sabinepanco.css\`). Install \`npm i next react react-dom lucide-react\`. Keep all code self-contained inside \`src/app/(sabinepanco)/\` with foundry and product photography under \`public/templates/sabinepanco/\` and zero external checkout or form backends.
+
+**Central visual concept:** An industrial East Texas foundry editorial palette pairing raw unbleached linen (\`#F5F1E9\`) and warm tallow (\`#E9E2D4\`) surfaces with blued-steel obsidian dark bands (\`#121113\` / \`#211D1B\`), forge-ember crimson accents (\`#9E3321\`), grapeseed-oil amber (\`#C88A1E\`), and tempered cobalt (\`#234B6E\`). Stamped \`mask-rise\` display headlines, tabular monospace metallurgy readouts, \`forge-wipe\` photography reveals, magnetic crimson CTAs (\`MagneticButton\`), a 4-stage sticky Gilmer foundry walkthrough, a 4-tile asymmetric field journal opening slide-over cooking dossiers, and a slide-over shopping bag drawer with shipping progress and a 20% service discount switch anchor the storefront.
+
+## Brand & Tokens
+
+- **Positioning & Metadata (\`layout.tsx\`):** Title \`"Sabine Pan Co. — Gilmer, Texas Carbon Steel Cookware"\`, description \`"12-Gauge Domestic Carbon Steel Skillets, Hand-Set Copper Rivets & 500 °F Grapeseed Seasoning · Individually Serialized Lifetime Guarantee from Gilmer, East Texas."\`, OpenGraph website card + Twitter \`summary_large_image\`, viewport \`width: "device-width"\`, \`initialScale: 1\`, \`themeColor: "#F5F1E9"\`.
+- **Palette (\`sabinepanco.css\` \`:root\`):**
+  - Surfaces & inks: \`--bg-linen: #F5F1E9\`, \`--bg-tallow: #E9E2D4\`, \`--bg-blued: #121113\`, \`--bg-forge: #211D1B\`, \`--ink-steel: #121113\`, \`--ink-linen: #F5F1E9\`, \`--muted-ash: #665E57\`.
+  - Metallurgy accents & hairlines: \`--accent-ember: #9E3321\`, \`--accent-amber: #C88A1E\`, \`--accent-temper: #234B6E\`, \`--rule-hairline-light: rgba(18, 17, 19, 0.13)\`, \`--rule-hairline-dark: rgba(245, 241, 233, 0.14)\`.
+- **Typography (\`sabinepanco.css\`):** Maps \`--font-serif: var(--font-petrona), Georgia, serif\`, \`--font-sans: var(--font-commissioner), system-ui, -apple-system, sans-serif\`, \`--font-mono: var(--font-courier-prime), ui-monospace, monospace\`, with \`.font-serif-display\` (\`text-wrap: balance\`) and \`.font-foundry-mono\` (\`font-variant-numeric: tabular-nums\`).
+
+## Layout & Architecture
+
+- **Root Shell (\`SabinepancoApp.tsx\` & \`SabineFlagship.tsx\`):** Tracks \`headerState\` (\`'top' | 'scrolled' | 'hidden'\`), \`activeSection\`, \`cart\`, \`serviceDiscount\`, \`bagOpen\`, and \`activeStory\`. Runs a \`requestAnimationFrame\`-throttled scroll listener writing \`--hero-p\`, plus two \`IntersectionObserver\` instances animating \`[data-reveal]\` elements (\`data-in="true"\`) and highlighting \`SECTION_IDS\` (\`['shop', 'gilmer-shop', 'field-journal']\`). Renders \`<HeaderNav />\`, \`<main>\` (5 sections), \`<FooterSection />\`, a mobile \`<768px\` fixed bottom buy bar (\`Shop 11" · $225\`), \`<BagDrawer />\`, and \`<FieldDossierDrawer />\`.
+- **Header (\`HeaderNav.tsx\` & \`SabineLogo.tsx\`):** Fixed scroll-reactive navigation featuring \`SabineLogo\` (28×28 SVG skillet silhouette with triangular hang cutout and twin C110 copper rivets + optional \`.logo-draw-path\` stroke animation) + \`"SABINE PAN CO."\`, 3 desktop nav links (\`#shop\` \`Shop\`, \`#gilmer-shop\` \`Foundry\`, \`#field-journal\` \`Journal\`) with a sliding \`#C88A1E\` underline indicator, \`"Bag"\` counter button, and circle-clip full-screen mobile menu (\`.mobile-menu-panel\`, \`Escape\` dismissal).
+- **Editorial Photography & Magnetic CTAs (\`EditorialPhoto.tsx\`, \`MagneticButton.tsx\`):** Wraps images in \`forge-wipe\` containers with seeded typographic fallback panels; \`MagneticButton\` shifts \`--mx\`/\`--my\` toward fine-pointer cursor coordinates alongside directional fill wipe and vertical dual-label roll.
+
+## Sections & Drawers
+
+1. **Full-Bleed Hearth Hero (\`HeroSection.tsx\`):** Section \`#top\` over \`hero-sabine-hearth.jpg\` with directional contrast scrims and \`--hero-p\` scroll-exit scaling. Displays \`line-mask-rise\` H1 (\`"Pressed once in East Texas. Seasoned for a century."\`) and a bottom frosted configuration dock switching between \`original-11\` (\`$225\`) and \`complete-set\` (\`$320\`) with a \`<MagneticButton>\` CTA and \`#shop\` anchor.
+2. **Shoppable Cookware Catalog & Companion Gear (\`CatalogSection.tsx\`):** Section \`#shop\` (\`"One skillet. Built for life."\`) presents 3 \`FLAGSHIP_PRODUCTS\` cards (\`The Original 11" Skillet\` \`$225\`, \`The Original Complete Set\` \`$320\`, \`Carbon Steel Accessory Set\` \`$105\`) featuring radial \`--spot-x\`/\`--spot-y\` card spotlights, \`.skillet-grid\` sibling dimming on hover, \`grid-template-rows\` expandable spec accordions, and temporary \`"Added to Bag"\` feedback, followed by the 4-card \`COMPANION_ACCESSORIES\` strip (\`Saddle-Leather Handle Cover\` \`$34\`, \`Waxed Canvas Skillet Bag\` \`$48\`, \`Chainmail Scrubber\` \`$22\`, \`500 °F Seasoning Tin\` \`$18\`).
+3. **Gilmer Foundry Tour (\`FoundryTourSection.tsx\`):** Section \`#gilmer-shop\` (\`"Pressed, riveted, and baked in Gilmer."\`) pairs a sticky \`4:5\` clip-path stage gallery on desktop with 4 scroll-and-click synchronized \`FOUNDRY_STAGES\` steps (\`01 12-Gauge Steel Pressing\` \`0.105" US Steel\`, \`02 Hand-Set Copper Rivets\` \`Solid C110 Copper\`, \`03 500 °F Grapeseed Bake\` \`60-Min Oven Cure\`, \`04 Underside Serial Stamp\` \`Lifetime Guarantee\`).
+4. **Field Journal Bento & Dossier Drawer (\`FieldBentoSection.tsx\`, \`FieldDossierDrawer.tsx\`):** Section \`#field-journal\` (\`"Mesquite coals to glass-top induction."\`) leads with an intersection-triggered numeric counter row (\`DURABILITY_STATS\`: \`500 °F\` Factory Bake, \`3.88 lb\` Balanced Weight, \`100 %\` American Steel, \`12 GA\` Single Sheet) above a 4-tile \`FIELD_STORIES\` grid (\`Directly on Mesquite Coals\` \`640 °F\`, \`Dead-Flat Glass-Top Sear\` \`510 °F\`, \`Oven to Waxed Canvas\` \`900 °F\`, \`Struck & Inspected by Hand\` \`12-GA\`). Selecting a card opens \`FieldDossierDrawer\` with heat/fat telemetry, field notes, execution steps, and an original skillet add-to-bag button.
+5. **Final Conversion Band (\`FinalCtaSection.tsx\`):** Section \`#order\` (\`"Buy one skillet. Cook on it for life."\`) cross-fades \`sku-original-11.jpg\` / \`sku-complete-set.jpg\` beside radio cards (\`Original 11"\` \`$225\`, \`Complete Set\` \`$320\`) and a \`<MagneticButton>\` bag trigger.
+6. **Foundry Footer (\`FooterSection.tsx\`) & Bag Drawer (\`BagDrawer.tsx\`):** 3-column dark footer (\`418 Piney Woods Mill Road, Gilmer, TX 75644\`, \`forge@sabinepanco.com\`), full-width \`"SABINE PAN CO."\` display wordmark, copyright, and \`"Back to Top"\` trigger. \`BagDrawer\` manages quantity steppers, item removal, \`$150\` free US shipping progress meter (\`FREE_SHIPPING_THRESHOLD\`), a \`20%\` Military/First Responder discount switch (\`SERVICE_DISCOUNT_RATE = 0.2\`), and local \`#SB-41842+\` foundry receipt confirmation.
+
+## Interactive Mechanics & Pure Logic
+
+- **Catalog & Customizer Logic (\`lib/sabine-logic.ts\`):** Exports \`FREE_SHIPPING_THRESHOLD\` (\`150\`), \`SERVICE_DISCOUNT_RATE\` (\`0.2\`), \`ENGRAVING_PRICE\` (\`25\`), \`MAX_ENGRAVING_LENGTH\` (\`18\`), \`BASE_PRICES\`, \`ACCESSORY_PRICES\`, \`normalizeEngraving\`, \`calculateCustomizerPricing\` (skipping redundant accessory charges when \`complete-set\` is selected), \`addItemToCart\`, \`updateCartQuantity\`, \`removeCartItem\`, \`calculateCartTotals\`, \`computePatinaTelemetry\`, \`getScrollPhase\`, \`validateRegistryForm\` (\`#SB-\\d{4,6}\` serial & service code \`SABINE-SVC20\`), and \`formatCurrency\`.
+
+## Motion & Fallbacks
+
+- **Easing, Reveals & Reduced Motion (\`sabinepanco.css\`):** Defines \`--ease-stamp\`, \`--ease-temper\`, \`--ease-wipe\`, and \`--ease-spring\`. Entry animations (\`.hero-photo-enter\`, \`.hero-header-enter\`, \`.hero-line-enter\`, \`.hero-dock-enter\`, \`.hero-cta-wipe\`), \`--hero-p\` scroll parallax, and all four \`[data-reveal]\` presets (\`mask-rise\`, \`forge-wipe\`, \`rivet-rule\`, \`cascade-stamp\`) apply strictly inside \`@media (prefers-reduced-motion: no-preference)\`, while \`.btn-forge-cta\` magnetism and \`.skillet-card\` spotlights disable inside \`@media (hover: none)\`.
+
+## Assets, Structure & Verification
+
+- **Files (\`src/app/(sabinepanco)/\`):** \`layout.tsx\`, \`sabinepanco/{page.tsx,SabinepancoApp.tsx,sabinepanco.css,assets.tsx,assets.generated.ts,icon.svg,opengraph-image.tsx,DESIGN.md,PROMPT.md}\`, \`sabinepanco/components/{BagDrawer,CatalogSection,EditorialPhoto,FieldBentoSection,FieldDossierDrawer,FinalCtaSection,FooterSection,FoundryTourSection,HeaderNav,MagneticButton,SabineFlagship,SabineLogo}.tsx\`, \`sabinepanco/hooks/use-mobile.ts\`, and \`sabinepanco/lib/{catalog-data,sabine-logic,sabine-logic.test}.ts\`.
+- **Media (\`public/templates/sabinepanco/\`):** \`preview-1600.webp\` and 13 photographs (\`hero-sabine-hearth.jpg\`, \`sku-original-11.jpg\`, \`sku-complete-set.jpg\`, \`sku-accessory-kit.jpg\`, \`acc-leather-sleeve.jpg\`, \`acc-waxed-bag.jpg\`, \`acc-chainmail.jpg\`, \`acc-seasoning-tin.jpg\`, \`gilmer-foundry-craft.jpg\`, \`field-hearth-sear.jpg\`, \`patina-cycle-01.jpg\`, \`patina-cycle-25.jpg\`, \`patina-cycle-100.jpg\`).
+- **Unit & E2E Tests:** \`sabine-logic.test.ts\` tests engraving normalization, bundle pricing without accessory double-charging, cart totals/shipping unlock, patina telemetry interpolation, scroll phases, and registry validation; \`tests/e2e/sabinepanco.spec.ts\` checks \`/templates/sabinepanco\` load, \`390×844\` \`scrollWidth <= 390\`, and \`reducedMotion: "reduce"\` visibility.
+`;
+
 export const RAW_TEMPLATES: Omit<TemplateItem, "registrationOrder">[] = [
   {
     slug: "amaoto",
@@ -5457,6 +5784,147 @@ RAW_TEMPLATES.push(
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/weft/preview-1600.webp",
     promptMarkdown: WEFT_PROMPT,
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "tidewell",
+    createdAt: "2026-12-08",
+    hasDownload: true,
+    title: "Tidewell",
+    description: "A small crew of human strategists and AI agents who clean, wire, and run your HubSpot, Salesforce, or Pipedrive CRM every week.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/tidewell/preview-1600.webp",
+    promptMarkdown: TIDEWELL_PROMPT,
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "laalamosa",
+    createdAt: "2026-12-08",
+    hasDownload: true,
+    title: "La Alamosa",
+    description: "Historic John Gaw Meem adobe hacienda, 25-acre organic Grosso lavender farm, Campo dining, Hacienda Spa, and 1934 Dairy Barn Farm Shop in Los Ranchos de Albuquerque.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/laalamosa/preview-1600.webp",
+    promptMarkdown: LAALAMOSA_PROMPT,
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "meridian",
+    createdAt: "2026-12-08",
+    hasDownload: true,
+    title: "Meridian",
+    description: "An agentic development environment where developers orchestrate parallel AI coding agents across isolated git worktrees.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/meridian/preview-1600.webp",
+    promptMarkdown: MERIDIAN_PROMPT,
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "elevate",
+    createdAt: "2026-12-08",
+    hasDownload: true,
+    title: "Elevate",
+    description: "Boutique web design studio building marketing websites, website redesigns, and conversion-focused landing pages with done-for-you launch and 100% client ownership.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/elevate/preview-1600.webp",
+    promptMarkdown: ELEVATE_PROMPT,
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "headland",
+    createdAt: "2026-12-09",
+    hasDownload: true,
+    title: "Headland",
+    description: "Waterproof 18 oz waxed-canvas travel packs with RF-welded 420D TPU liners, hydrostatic storm bench, and lifetime seam repair in Portland, Maine and Aberdeen, Scotland.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/headland/preview-1600.webp",
+    promptMarkdown: HEADLAND_PROMPT,
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "flyleaf",
+    createdAt: "2026-12-09",
+    hasDownload: true,
+    title: "flyleaf",
+    description: "Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/flyleaf/preview-1600.webp",
+    promptMarkdown: FLYLEAF_PROMPT,
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "sabinepanco",
+    createdAt: "2026-12-09",
+    hasDownload: true,
+    title: "Sabine Pan Co.",
+    description: "12-Gauge Domestic Carbon Steel Skillets, Hand-Set Copper Rivets & 500 °F Grapeseed Seasoning · Individually Serialized Lifetime Guarantee from Gilmer, East Texas.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/sabinepanco/preview-1600.webp",
+    promptMarkdown: SABINEPANCO_PROMPT,
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "axios",
+    createdAt: "2026-12-10",
+    hasDownload: true,
+    title: "Axios Photography",
+    description: "Warm, editorial photography and video portfolio for a Central New Jersey studio featuring a 5-scene rotating hero, 3D Z-axis photo tunnel, concave-cylinder reel wheel, hairline rate ledger with live photo preview, interactive session estimator, and split story lightbox.",
+    category: "portfolio" as TemplateCategory,
+    categories: ["portfolio" as TemplateCategory, "editorial" as TemplateCategory, "studio" as TemplateCategory],
+    industry: "Photography & Videography",
+    stack: "HTML · CSS · Vanilla JS",
+    badges: ["Standalone HTML", "Responsive", "Accessible"],
+    previewImage: "/templates/axios/preview-1600.webp",
+    promptMarkdown: `# Rebuild Axios Photography — standalone photography portfolio
+
+Recreate the **Axios Photography** experience as one complete, self-contained HTML document at \`/axios\` (\`/templates/axios\`), matching \`public/downloads/axios.html\`. Preserve its copy, responsive layouts, inline SVG icons, embedded photographs, CSS motion choreography, and vanilla JS SPA hash router (\`#home\`, \`#portfolio/<cat>\`, \`#video\`, \`#packages\`, \`#about\`, \`#contact\`).
+
+## Visual System
+- **Palette:** Warm cream paper \`#FFFCF7\`, cream band \`#F7F0E6\`, linen \`#EBDFCD\`, deep cocoa ink \`#2A221D\`, cocoa muted \`#6A5A4E\`, honey amber \`#9C6A2B\`, sunlit gold \`#EDBE7A\`, and blush skin highlight \`#EED8CB\`.
+- **Typography:** Lora (400, 500, italic 400) for editorial display headlines and quotes paired with Poppins (300, 400, 500) for navigation, labels, and body copy.
+
+## Key Sections & Interactions
+1. **Rotating Scenic Hero:** Five crossfading \`16:9\` golden-hour New Jersey landscapes behind a protective bottom/left cream paper scrim, with descender-safe masked line-rise headlines, parallax motion, and reduced-motion/offscreen auto-pause.
+2. **3D Z-Axis Photo Tunnel & Hover Outline Swap:** Scroll-driven perspective contact-sheet tunnel with category filter pills, damped cursor parallax, and hollow-outline milestone title swap behind hovered/focused frames.
+3. **Concave-Cylinder Reel Wheel & 9:16 Modal:** Rounded trapezoidal cylinder carousel (\`clip-path: path(...)\`) with 1:1 drag, velocity-sampled fling momentum, arrow nudging, and a dedicated \`9:16\` click-to-load Reel player \`<dialog>\` shared across \`#home\` and \`#video\`.
+4. **Hairline Rate Ledger & Interactive Session Builder:** \`#home\` pairs a 5-row fine-print rate ledger with a synced optical-crossfade preview plate; \`#packages\` offers 3 category tabs, selectable hairline tier rows, interactive add-ons, and a sticky live estimate + 30% retainer card passing \`#contact?session=...&addons=...\` straight into the booking form.
+5. **Split Story Lightbox & Editorial Handoffs:** Native \`<dialog>\` lightbox with filmstrip thumbnails and \`01 / XX\` paging, reviews carousel, Instagram strip, angled booking ribbon, FAQ accordion, and validated inquiry form.`,
     model: "Gemini 4 Neon xHigh",
   }
 );
