@@ -13,7 +13,7 @@ import { watermarkHtml } from "./watermark";
 const require = createRequire(import.meta.url);
 
 export async function collectAssets(slug: StandaloneSlug, root: string, assets: AssetStore) {
-  const optimize = ["laalamosa", "savepoint", "synapxe", "tidewell", "xibalba"].includes(slug);
+  const optimize = ["elevate", "flyleaf", "laalamosa", "sabinepanco", "savepoint", "synapxe", "tidewell", "xibalba"].includes(slug);
   const prepare = (url: string) => assets.prepare(url, optimize);
   const mediaDirectories = [path.join(root, "public/templates", slug), path.join(root, "public/assets", slug)];
   const media = mediaDirectories.flatMap(dir => fs.existsSync(dir) ? fs.readdirSync(dir, {recursive:true, withFileTypes:true}) : []).filter(file => file.isFile() && !/aistudio/.test(file.parentPath)).map(file => path.join(file.parentPath, file.name));

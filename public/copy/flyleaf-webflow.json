@@ -5,7 +5,7 @@
   "description": "Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/flyleaf",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/downloads/flyleaf.html",
   "manifestUrl": "https://www.openlanding.page/copy/flyleaf-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/flyleaf-webflow-prompt.md",
   "variables": {
@@ -90,9 +90,39 @@
       "role": "Gallery preview capture"
     },
     {
+      "fileName": "demo_behavioral_flow_poster_f62a0922.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/demo_behavioral_flow_poster_f62a0922.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "demo_deliverability_pulse_poster_09dee88b.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/demo_deliverability_pulse_poster_09dee88b.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "demo_editorial_craft_poster_ab0606bb.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/demo_editorial_craft_poster_ab0606bb.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
       "fileName": "editorial_interlude_desk.jpg",
       "publicPath": "https://www.openlanding.page/templates/flyleaf/editorial_interlude_desk.jpg",
       "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "footer_pine_dusk_mist_b58b2fb5.mp4",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/footer_pine_dusk_mist_b58b2fb5.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero_pine_canopy_57d8844f.mp4",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/hero_pine_canopy_57d8844f.mp4",
+      "contentType": "video/mp4",
       "role": "Template media asset"
     },
     {
@@ -114,9 +144,21 @@
       "role": "Template media asset"
     },
     {
+      "fileName": "prefooter_morning_correspondence_21978779.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/prefooter_morning_correspondence_21978779.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
       "fileName": "preview-1600.webp",
       "publicPath": "https://www.openlanding.page/templates/flyleaf/preview-1600.webp",
       "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "showcase_quiet_inbox_reel_poster_0d98e7af.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/showcase_quiet_inbox_reel_poster_0d98e7af.jpg",
+      "contentType": "image/jpeg",
       "role": "Template media asset"
     },
     {
@@ -128,54 +170,6 @@
     {
       "fileName": "template_milestone_header.jpg",
       "publicPath": "https://www.openlanding.page/templates/flyleaf/template_milestone_header.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "demo_behavioral_flow_poster_f62a0922.jpg",
-      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/demo_behavioral_flow_poster_f62a0922.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "demo_deliverability_pulse_poster_09dee88b.jpg",
-      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/demo_deliverability_pulse_poster_09dee88b.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "demo_editorial_craft_poster_ab0606bb.jpg",
-      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/demo_editorial_craft_poster_ab0606bb.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "footer_pine_dusk_mist_b58b2fb5.mp4",
-      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/footer_pine_dusk_mist_b58b2fb5.mp4",
-      "contentType": "video/mp4",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "hero_pine_canopy_57d8844f.mp4",
-      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/hero_pine_canopy_57d8844f.mp4",
-      "contentType": "video/mp4",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "image_090e3062.png",
-      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/image_090e3062.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "prefooter_morning_correspondence_21978779.jpg",
-      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/prefooter_morning_correspondence_21978779.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "showcase_quiet_inbox_reel_poster_0d98e7af.jpg",
-      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/showcase_quiet_inbox_reel_poster_0d98e7af.jpg",
       "contentType": "image/jpeg",
       "role": "Template media asset"
     }

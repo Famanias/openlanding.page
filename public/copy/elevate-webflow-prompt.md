@@ -4,6 +4,7 @@ Import the **Elevate** (Digital Experience & Technology) landing page template f
 
 - **Live Reference:** https://www.openlanding.page/templates/elevate
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/elevate-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/elevate.html
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

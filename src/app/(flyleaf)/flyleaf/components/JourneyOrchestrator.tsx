@@ -289,7 +289,7 @@ export function JourneyOrchestrator() {
                         <div className="mt-2.5 flex items-start gap-3">
                           <div className="relative w-11 h-11 rounded-lg overflow-hidden border border-[#DCE4DF] shrink-0">
                             <EditorialPhoto
-                              src="/templates/flyleaf/aistudio/demo_behavioral_flow_poster_f62a0922.jpg"
+                              src="/templates/flyleaf/demo_behavioral_flow_poster_f62a0922.jpg"
                               alt="Frosted glass workflow cards linked by fine brass rods"
                               fill
                               sizes="44px"
