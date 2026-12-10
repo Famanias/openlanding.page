@@ -13,7 +13,7 @@ import { watermarkHtml } from "./watermark";
 const require = createRequire(import.meta.url);
 
 export async function collectAssets(slug: StandaloneSlug, root: string, assets: AssetStore) {
-  const optimize = ["savepoint", "synapxe", "xibalba"].includes(slug);
+  const optimize = ["elevate", "flyleaf", "laalamosa", "sabinepanco", "savepoint", "synapxe", "tidewell", "xibalba"].includes(slug);
   const prepare = (url: string) => assets.prepare(url, optimize);
   const mediaDirectories = [path.join(root, "public/templates", slug), path.join(root, "public/assets", slug)];
   const media = mediaDirectories.flatMap(dir => fs.existsSync(dir) ? fs.readdirSync(dir, {recursive:true, withFileTypes:true}) : []).filter(file => file.isFile() && !/aistudio/.test(file.parentPath)).map(file => path.join(file.parentPath, file.name));
@@ -51,7 +51,7 @@ export async function collectAssets(slug: StandaloneSlug, root: string, assets: 
     }
     {
       // Authored helpers construct paths from BASE plus these literal basenames.
-      for (const [name] of literals.join("\n").matchAll(/[\w.-]+\.(?:png|jpe?g|webp|avif|svg|glb|ttf|woff2?|mp4|json)\b/g)) {
+      for (const [name] of literals.join("\n").matchAll(/[\w.-]+\.(?:png|jpe?g|gif|webp|avif|svg|glb|ttf|woff2?|mp4|json)\b/g)) {
         const candidates = media.filter(file => path.basename(file) === name).sort((a,b) => a.length - b.length);
         if (candidates[0]) await prepare("/" + path.relative(path.join(root,"public"), candidates[0]).replace(/\\/g,"/"));
       }

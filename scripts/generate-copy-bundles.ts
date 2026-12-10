@@ -14,6 +14,14 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[] }
 > = {
+  axios: { name: "Axios Photography", dependencies: [] },
+  sabinepanco: { name: "Sabine Pan Co.", dependencies: ["lucide-react","motion"] },
+  flyleaf: { name: "flyleaf", dependencies: ["lucide-react","motion"] },
+  headland: { name: "Headland", dependencies: ["lucide-react","motion"] },
+  elevate: { name: "Elevate", dependencies: ["lucide-react","motion"] },
+  meridian: { name: "Meridian", dependencies: [] },
+  laalamosa: { name: "La Alamosa", dependencies: ["lucide-react", "motion"] },
+  tidewell: { name: "Tidewell", dependencies: ["lucide-react", "motion"] },
   weft: { name: "weft", dependencies: ["lucide-react", "motion"] },
   solway: { name: "solway", dependencies: ["lucide-react", "motion"] },
   cinder: { name: "Cinder", dependencies: ["lenis"] },

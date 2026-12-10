@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 export { adaptProps } from "./runtime";
 
-const MIME: Record<string, string> = { ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".ico": "image/x-icon", ".glb": "model/gltf-binary", ".mp4": "video/mp4", ".json": "application/json" };
+const MIME: Record<string, string> = { ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".ico": "image/x-icon", ".glb": "model/gltf-binary", ".mp4": "video/mp4", ".json": "application/json" };
 function inside(file: string, directory: string) {
   const relative = path.relative(directory, file);
   return relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
@@ -37,10 +37,19 @@ export class AssetStore {
 
   async prepare(url: string, optimizeLargeArtwork = false): Promise<string> {
     const original = this.add(url);
-    if (optimizeLargeArtwork && original.startsWith("data:image/jpeg;") && original.length > 700_000) {
-      const { default: sharp } = await import("sharp");
-      const image = await sharp(Buffer.from(original.slice(original.indexOf(",") + 1), "base64")).webp({quality:92, alphaQuality:100, effort:5}).toBuffer();
-      this.entries[url] = `data:image/webp;base64,${image.toString("base64")}`;
+    if (optimizeLargeArtwork && original.length > 700_000) {
+      const isJpeg = original.startsWith("data:image/jpeg;");
+      const isGif = original.startsWith("data:image/gif;");
+      if (isJpeg || isGif) {
+        const { default: sharp } = await import("sharp");
+        const input = Buffer.from(original.slice(original.indexOf(",") + 1), "base64");
+        const image = isGif
+          ? await sharp(input, { animated: true }).webp({ quality: 80, effort: 4 }).toBuffer()
+          : await sharp(input).webp({ quality: 92, alphaQuality: 100, effort: 5 }).toBuffer();
+        if (image.length < input.length) {
+          this.entries[url] = `data:image/webp;base64,${image.toString("base64")}`;
+        }
+      }
     }
     return this.entries[url] ?? original;
   }

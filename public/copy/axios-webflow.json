@@ -1,0 +1,124 @@
+{
+  "slug": "axios",
+  "title": "Axios Photography",
+  "industry": "Photography & Videography",
+  "description": "Warm, editorial photography and video portfolio for a Central New Jersey studio featuring a 5-scene rotating hero, 3D Z-axis photo tunnel, concave-cylinder reel wheel, hairline rate ledger with live photo preview, interactive session estimator, and split story lightbox.",
+  "stack": "HTML · CSS · Vanilla JS",
+  "liveUrl": "https://www.openlanding.page/templates/axios",
+  "downloadUrl": "https://www.openlanding.page/downloads/axios.html",
+  "manifestUrl": "https://www.openlanding.page/copy/axios-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/axios-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Axios Photography Tokens",
+    "colors": [
+      {
+        "name": "Color / Palette 1",
+        "cssVar": "--color-palette-1",
+        "value": "#FFFCF7",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 2",
+        "cssVar": "--color-palette-2",
+        "value": "#F7F0E6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 3",
+        "cssVar": "--color-palette-3",
+        "value": "#EBDFCD",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 4",
+        "cssVar": "--color-palette-4",
+        "value": "#2A221D",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 5",
+        "cssVar": "--color-palette-5",
+        "value": "#6A5A4E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 6",
+        "cssVar": "--color-palette-6",
+        "value": "#9C6A2B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 7",
+        "cssVar": "--color-palette-7",
+        "value": "#EDBE7A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 8",
+        "cssVar": "--color-palette-8",
+        "value": "#EED8CB",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "axios.webp",
+      "publicPath": "https://www.openlanding.page/gallery/axios.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/axios/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Rotating Scenic Hero",
+      "summary": "Five crossfading `16:9` golden-hour New Jersey landscapes behind a protective bottom/left cream paper scrim, with descender-safe masked line-rise headlines, parallax motion, and reduced-motion/offscreen auto-pause.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "3D Z-Axis Photo Tunnel & Hover Outline Swap",
+      "summary": "Scroll-driven perspective contact-sheet tunnel with category filter pills, damped cursor parallax, and hollow-outline milestone title swap behind hovered/focused frames.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Concave-Cylinder Reel Wheel & 9:16 Modal",
+      "summary": "Rounded trapezoidal cylinder carousel (`clip-path: path(...)`) with 1:1 drag, velocity-sampled fling momentum, arrow nudging, and a dedicated `9:16` click-to-load Reel player `<dialog>` shared across `#home` and `#video`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Hairline Rate Ledger & Interactive Session Builder",
+      "summary": "`#home` pairs a 5-row fine-print rate ledger with a synced optical-crossfade preview plate; `#packages` offers 3 category tabs, selectable hairline tier rows, interactive add-ons, and a sticky live estimate + 30% retainer card passing `#contact?session=...&addons=...` straight into the booking form.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Split Story Lightbox & Editorial Handoffs",
+      "summary": "Native `<dialog>` lightbox with filmstrip thumbnails and `01 / XX` paging, reviews carousel, Instagram strip, angled booking ribbon, FAQ accordion, and validated inquiry form.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    }
+  ],
+  "customCodeBlocks": []
+}
