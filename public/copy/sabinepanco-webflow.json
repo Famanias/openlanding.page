@@ -1,0 +1,302 @@
+{
+  "slug": "sabinepanco",
+  "title": "Sabine Pan Co.",
+  "industry": "Digital Experience & Technology",
+  "description": "12-Gauge Domestic Carbon Steel Skillets, Hand-Set Copper Rivets & 500 °F Grapeseed Seasoning · Individually Serialized Lifetime Guarantee from Gilmer, East Texas.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/sabinepanco",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/sabinepanco-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/sabinepanco-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Sabine Pan Co. Tokens",
+    "colors": [
+      {
+        "name": "Color / Bg Linen",
+        "cssVar": "--bg-linen",
+        "value": "#F5F1E9",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Tallow",
+        "cssVar": "--bg-tallow",
+        "value": "#E9E2D4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Blued",
+        "cssVar": "--bg-blued",
+        "value": "#121113",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Forge",
+        "cssVar": "--bg-forge",
+        "value": "#211D1B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Steel",
+        "cssVar": "--ink-steel",
+        "value": "#121113",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Linen",
+        "cssVar": "--ink-linen",
+        "value": "#F5F1E9",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Muted Ash",
+        "cssVar": "--muted-ash",
+        "value": "#665E57",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Ember",
+        "cssVar": "--accent-ember",
+        "value": "#9E3321",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Amber",
+        "cssVar": "--accent-amber",
+        "value": "#C88A1E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Temper",
+        "cssVar": "--accent-temper",
+        "value": "#234B6E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Hairline Light",
+        "cssVar": "--rule-hairline-light",
+        "value": "rgba(18, 17, 19, 0.13)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Hairline Dark",
+        "cssVar": "--rule-hairline-dark",
+        "value": "rgba(245, 241, 233, 0.14)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 9",
+        "cssVar": "--color-palette-9",
+        "value": "#7D2618",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 10",
+        "cssVar": "--color-palette-10",
+        "value": "#7C441D",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Serif",
+        "cssVar": "--font-serif",
+        "family": "var(--font-petrona)",
+        "fallback": "Georgia, serif"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "var(--font-commissioner)",
+        "fallback": "system-ui, -apple-system, sans-serif"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "var(--font-courier-prime)",
+        "fallback": "ui-monospace, monospace"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "sabinepanco.webp",
+      "publicPath": "https://www.openlanding.page/gallery/sabinepanco.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "acc-chainmail.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/acc-chainmail.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "acc-leather-sleeve.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/acc-leather-sleeve.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "acc-seasoning-tin.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/acc-seasoning-tin.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "acc-waxed-bag.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/acc-waxed-bag.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "field-hearth-sear.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/field-hearth-sear.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "gilmer-foundry-craft.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/gilmer-foundry-craft.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-sabine-hearth.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/hero-sabine-hearth.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "patina-cycle-01.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/patina-cycle-01.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "patina-cycle-100.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/patina-cycle-100.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "patina-cycle-25.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/patina-cycle-25.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sku-accessory-kit.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/sku-accessory-kit.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sku-complete-set.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/sku-complete-set.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sku-original-11.jpg",
+      "publicPath": "https://www.openlanding.page/templates/sabinepanco/sku-original-11.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Full-Bleed Hearth Hero (`HeroSection.tsx`)",
+      "summary": "Section `#top` over `hero-sabine-hearth.jpg` with directional contrast scrims and `--hero-p` scroll-exit scaling. Displays `line-mask-rise` H1 (`\"Pressed once in East Texas. Seasoned for a century.\"`) and a bottom frosted configuration dock switching between `original-11` (`$225`) and `complete-set` (`$320`) with a `<MagneticButton>` CTA and `#shop` anchor.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hero-photo-enter",
+        ".hero-header-enter",
+        ".hero-nav-stagger",
+        ".hero-line-enter",
+        ".hero-dock-enter",
+        ".hero-cta-wipe",
+        ".hero-parallax-img",
+        ".hero-exit-shell"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Shoppable Cookware Catalog & Companion Gear (`CatalogSection.tsx`)",
+      "summary": "Section `#shop` (`\"One skillet. Built for life.\"`) presents 3 `FLAGSHIP_PRODUCTS` cards (`The Original 11\" Skillet` `$225`, `The Original Complete Set` `$320`, `Carbon Steel Accessory Set` `$105`) featuring radial `--spot-x`/`--spot-y` card spotlights, `.skillet-grid` sibling dimming on hover, `grid-template-rows` expandable spec accordions, and temporary `\"Added to Bag\"` feedback, followed by the 4-card `COMPANION_ACCESSORIES` strip (`Saddle-Leather Handle Cover` `$34`, `Waxed Canvas Skillet Bag` `$48`, `Chainmail Scrubber` `$22`, `500 °F Seasoning Tin` `$18`).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Gilmer Foundry Tour (`FoundryTourSection.tsx`)",
+      "summary": "Section `#gilmer-shop` (`\"Pressed, riveted, and baked in Gilmer.\"`) pairs a sticky `4:5` clip-path stage gallery on desktop with 4 scroll-and-click synchronized `FOUNDRY_STAGES` steps (`01 12-Gauge Steel Pressing` `0.105\" US Steel`, `02 Hand-Set Copper Rivets` `Solid C110 Copper`, `03 500 °F Grapeseed Bake` `60-Min Oven Cure`, `04 Underside Serial Stamp` `Lifetime Guarantee`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".font-foundry-mono"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Field Journal Bento & Dossier Drawer (`FieldBentoSection.tsx`, `FieldDossierDrawer.tsx`)",
+      "summary": "Section `#field-journal` (`\"Mesquite coals to glass-top induction.\"`) leads with an intersection-triggered numeric counter row (`DURABILITY_STATS`: `500 °F` Factory Bake, `3.88 lb` Balanced Weight, `100 %` American Steel, `12 GA` Single Sheet) above a 4-tile `FIELD_STORIES` grid (`Directly on Mesquite Coals` `640 °F`, `Dead-Flat Glass-Top Sear` `510 °F`, `Oven to Waxed Canvas` `900 °F`, `Struck & Inspected by Hand` `12-GA`). Selecting a card opens `FieldDossierDrawer` with heat/fat telemetry, field notes, execution steps, and an original skillet add-to-bag button.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Final Conversion Band (`FinalCtaSection.tsx`)",
+      "summary": "Section `#order` (`\"Buy one skillet. Cook on it for life.\"`) cross-fades `sku-original-11.jpg` / `sku-complete-set.jpg` beside radio cards (`Original 11\"` `$225`, `Complete Set` `$320`) and a `<MagneticButton>` bag trigger.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Foundry Footer (`FooterSection.tsx`) & Bag Drawer (`BagDrawer.tsx`)",
+      "summary": "3-column dark footer (`418 Piney Woods Mill Road, Gilmer, TX 75644`, `forge@sabinepanco.com`), full-width `\"SABINE PAN CO.\"` display wordmark, copyright, and `\"Back to Top\"` trigger. `BagDrawer` manages quantity steppers, item removal, `$150` free US shipping progress meter (`FREE_SHIPPING_THRESHOLD`), a `20%` Military/First Responder discount switch (`SERVICE_DISCOUNT_RATE = 0.2`), and local `#SB-41842+` foundry receipt confirmation.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".font-foundry-mono"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "sabinepanco-styles-1",
+      "location": "head",
+      "title": "Sabine Pan Co. Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 12732,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": ":root {\r\n  /* Brand Color Tokens */\r\n  --bg-linen: #F5F1E9;\r\n  --bg-tallow: #E9E2D4;\r\n  --bg-blued: #121113;\r\n  --bg-forge: #211D1B;\r\n  --ink-steel: #121113;\r\n  --ink-linen: #F5F1E9;\r\n  --muted-ash: #665E57;\r\n  --accent-ember: #9E3321;\r\n  --accent-amber: #C88A1E;\r\n  --accent-temper: #234B6E;\r\n  --rule-hairline-light: rgba(18, 17, 19, 0.13);\r\n  --rule-hairline-dark: rgba(245, 241, 233, 0.14);\r\n\r\n  /* Typography */\r\n  --font-serif: var(--font-petrona), Georgia, serif;\r\n  --font-sans: var(--font-commissioner), system-ui, -apple-system, sans-serif;\r\n  --font-mono: var(--font-courier-prime), ui-monospace, monospace;\r\n\r\n  /* Forged / Tempered Motion Tokens */\r\n  --ease-stamp: cubic-bezier(0.15, 1, 0.22, 1);\r\n  --ease-temper: cubic-bezier(0.24, 1, 0.34, 1);\r\n  --ease-wipe: cubic-bezier(0.77, 0, 0.175, 1);\r\n  --ease-spring: linear(0, 0.42 10%, 0.88 23%, 1.04 36%, 1.00 58%, 1);\r\n\r\n  --dur-instant: 85ms;\r\n  --dur-fast: 185ms;\r\n  --dur-base: 450ms;\r\n  --dur-slow: 860ms;\r\n  --dur-hero: 1220ms;\r\n  --stagger: 65ms;\r\n\r\n  /* Scroll-driven CSS vars written via single rAF loop */\r\n  --scroll-p: 0;\r\n  --scroll-vel: 0;\r\n  --hero-p: 0;\r\n}\r\n\r\n@layer base {\r\n  body {\r\n    font-family: var(--font-sans);\r\n    font-size: 16px;\r\n    line-height: 1.62;\r\n  }\r\n\r\n  h1, h2, h3, .font-serif-display {\r\n    font-family: var(--font-serif);\r\n    text-wrap: balance;\r\n  }\r\n\r\n  .font-foundry-mono {\r\n    font-family: var(--font-mono);\r\n    font-variant-numeric: tabular-nums;\r\n  }\r\n}\r\n\r\n/* ==========================================================================\r\n   THERMAL TEMPERING RAIL (2px top hairline: Grapeseed Amber -> Tempered Cobalt)\r\n   ========================================================================== */\r\n.thermal-rail-bar {\r\n  transform-origin: left center;\r\n  transform: scaleX(var(--scroll-p, 0));\r\n  background: linear-gradient(90deg, #C88A1E 0%, #9E3321 48%, #234B6E 100%);\r\n  will-change: transform;\r\n}\r\n\r\n/* ==========================================================================\r\n   HERO CHOREOGRAPHED LOAD SEQUENCE (0ms - 1220ms, CLS = 0)\r\n   ========================================================================== */\r\n@keyframes hero-photo-press {\r\n  0% {\r\n    clip-path: inset(0 0 8% 0);\r\n    transform: scale(1.06);\r\n  }\r\n  100% {\r\n    clip-path: inset(0 0 0% 0);\r\n    transform: scale(1);\r\n  }\r\n}\r\n\r\n@keyframes header-drop {\r\n  0% {\r\n    transform: translateY(-14px);\r\n    opacity: 0;\r\n  }\r\n  100% {\r\n    transform: translateY(0);\r\n    opacity: 1;\r\n  }\r\n}\r\n\r\n@keyframes logo-stroke-draw {\r\n  0% {\r\n    stroke-dashoffset: 140;\r\n  }\r\n  100% {\r\n    stroke-dashoffset: 0;\r\n  }\r\n}\r\n\r\n@keyframes line-mask-rise {\r\n  0% {\r\n    transform: translateY(112%);\r\n    letter-spacing: -0.005em;\r\n  }\r\n  100% {\r\n    transform: translateY(0%);\r\n    letter-spacing: -0.025em;\r\n  }\r\n}\r\n\r\n@keyframes dock-settle {\r\n  0% {\r\n    transform: translateY(18px);\r\n    opacity: 0;\r\n  }\r\n  100% {\r\n    transform: translateY(0);\r\n    opacity: 1;\r\n  }\r\n}\r\n\r\n@keyframes ember-cta-wipe {\r\n  0% {\r\n    clip-path: inset(0 100% 0 0);\r\n  }\r\n  100% {\r\n    clip-path: inset(0 0% 0 0);\r\n  }\r\n}\r\n\r\n@keyframes form-shake {\r\n  0%, 100% { transform: translateX(0); }\r\n  20% { transform: translateX(-6px); }\r\n  40% { transform: translateX(6px); }\r\n  60% { transform: translateX(-5px); }\r\n  80% { transform: translateX(4px); }\r\n}\r\n\r\n@keyframes stamp-detent {\r\n  0% {\r\n    transform: scale(1.18) rotate(-2.5deg);\r\n    opacity: 0;\r\n  }\r\n  60% {\r\n    transform: scale(0.96) rotate(-1deg);\r\n    opacity: 1;\r\n  }\r\n  100% {\r\n    transform: scale(1) rotate(-1deg);\r\n    opacity: 1;\r\n  }\r\n}\r\n\r\n@keyframes xray-pin-snap {\r\n  0% {\r\n    transform: scale(0.82) translateY(6px);\r\n    opacity: 0;\r\n  }\r\n  100% {\r\n    transform: scale(1) translateY(0);\r\n    opacity: 1;\r\n  }\r\n}\r\n\r\n.animate-form-shake {\r\n  animation: form-shake 360ms var(--ease-stamp);\r\n}\r\n\r\n.animate-stamp-detent {\r\n  animation: stamp-detent 420ms var(--ease-spring) both;\r\n}\r\n\r\n.animate-xray-snap {\r\n  animation: xray-pin-snap 260ms var(--ease-stamp) both;\r\n}\r\n\r\n@media (prefers-reduced-motion: no-preference) {\r\n  .hero-photo-enter {\r\n    animation: hero-photo-press var(--dur-hero) var(--ease-stamp) both;\r\n  }\r\n\r\n  .hero-header-enter {\r\n    animation: header-drop 540ms var(--ease-stamp) 140ms both;\r\n  }\r\n\r\n  .hero-nav-stagger {\r\n    animation: header-drop 460ms var(--ease-stamp) calc(170ms + var(--i, 0) * 55ms) both;\r\n  }\r\n\r\n  .logo-draw-path {\r\n    stroke-dasharray: 140;\r\n    stroke-dashoffset: 0;\r\n    animation: logo-stroke-draw 880ms var(--ease-stamp) 140ms both;\r\n  }\r\n\r\n  .hero-line-enter {\r\n    display: inline-block;\r\n    animation: line-mask-rise 760ms var(--ease-stamp) calc(250ms + var(--line-i, 0) * 85ms) both;\r\n  }\r\n\r\n  .hero-dock-enter {\r\n    animation: dock-settle 620ms var(--ease-temper) 580ms both;\r\n  }\r\n\r\n  .hero-cta-wipe {\r\n    animation: ember-cta-wipe 640ms var(--ease-wipe) 640ms both;\r\n  }\r\n\r\n  /* Scroll-linked hero exit parallax */\r\n  .hero-parallax-img {\r\n    transform: translate3d(0, calc(var(--hero-p, 0) * -6%), 0);\r\n    will-change: transform;\r\n  }\r\n\r\n  .hero-exit-shell {\r\n    transform: scale(calc(1 - var(--hero-p, 0) * 0.035));\r\n    transform-origin: center top;\r\n    will-change: transform;\r\n  }\r\n\r\n  /* ==========================================================================\r\n     FIVE SCROLL REVEAL VOCABULARIES ([data-reveal] + [data-in=\"true\"])\r\n     Hidden pre-reveal styles apply ONLY inside prefers-reduced-motion: no-preference\r\n     ========================================================================== */\r\n\r\n  /* 1. Display Headlines (mask-rise) */\r\n  [data-reveal=\"mask-rise\"] {\r\n    overflow: clip;\r\n  }\r\n  [data-reveal=\"mask-rise\"] > .reveal-line {\r\n    display: inline-block;\r\n    transform: translateY(112%);\r\n    letter-spacing: -0.005em;\r\n    transition:\r\n      transform var(--dur-slow) var(--ease-stamp) calc(var(--i, 0) * 85ms),\r\n      letter-spacing var(--dur-slow) var(--ease-stamp) calc(var(--i, 0) * 85ms);\r\n  }\r\n  [data-reveal=\"mask-rise\"][data-in=\"true\"] > .reveal-line {\r\n    transform: translateY(0%);\r\n    letter-spacing: -0.025em;\r\n  }\r\n\r\n  /* 2. All Photographs (forge-wipe) */\r\n  [data-reveal=\"forge-wipe\"] {\r\n    clip-path: inset(0 0 18% 0);\r\n    opacity: 0.2;\r\n    transition:\r\n      clip-path var(--dur-slow) var(--ease-wipe) calc(var(--i, 0) * var(--stagger)),\r\n      opacity 520ms var(--ease-temper) calc(var(--i, 0) * var(--stagger));\r\n  }\r\n  [data-reveal=\"forge-wipe\"] img {\r\n    transform: scale(1.08);\r\n    transition: transform 980ms var(--ease-stamp) calc(var(--i, 0) * var(--stagger));\r\n  }\r\n  [data-reveal=\"forge-wipe\"][data-in=\"true\"] {\r\n    clip-path: inset(0 0 0% 0);\r\n    opacity: 1;\r\n  }\r\n  [data-reveal=\"forge-wipe\"][data-in=\"true\"] img {\r\n    transform: scale(1);\r\n  }\r\n\r\n  /* 3. Stamped Datum Rules (rivet-rule) */\r\n  [data-reveal=\"rivet-rule\"] {\r\n    transform-origin: left center;\r\n    transform: scaleX(0);\r\n    transition: transform var(--dur-slow) var(--ease-stamp) calc(var(--i, 0) * var(--stagger));\r\n  }\r\n  [data-reveal=\"rivet-rule\"][data-in=\"true\"] {\r\n    transform: scaleX(1);\r\n  }\r\n\r\n  /* 4. Product & Bento Cards (cascade-stamp) */\r\n  [data-reveal=\"cascade-stamp\"] {\r\n    transform: translateY(30px) scale(0.97);\r\n    opacity: 0;\r\n    transition:\r\n      transform var(--dur-base) var(--ease-temper) calc(var(--i, 0) * var(--stagger)),\r\n      opacity var(--dur-base) var(--ease-temper) calc(var(--i, 0) * var(--stagger));\r\n  }\r\n  [data-reveal=\"cascade-stamp\"][data-in=\"true\"] {\r\n    transform: translateY(0) scale(1);\r\n    opacity: 1;\r\n  }\r\n}\r\n\r\n/* ==========================================================================\r\n   INTERACTION PHYSICS\r\n   ========================================================================== */\r\n\r\n/* Text link L->R draw-in, exit right */\r\n.sabine-link {\r\n  position: relative;\r\n}\r\n.sabine-link::after {\r\n  content: \"\";\r\n  position: absolute;\r\n  left: 0;\r\n  bottom: -2px;\r\n  width: 100%;\r\n  height: 1px;\r\n  background-color: currentColor;\r\n  transform: scaleX(0);\r\n  transform-origin: right center;\r\n  transition: transform 280ms var(--ease-stamp);\r\n}\r\n.sabine-link:hover::after,\r\n.sabine-link:focus-visible::after {\r\n  transform: scaleX(1);\r\n  transform-origin: left center;\r\n}\r\n\r\n/* Primary Forge-Ember Magnetic CTA with directional fill wipe & dual-label roll */\r\n.btn-forge-cta {\r\n  position: relative;\r\n  overflow: hidden;\r\n  isolation: isolate;\r\n  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);\r\n  transition:\r\n    transform 185ms var(--ease-spring),\r\n    color 220ms var(--ease-temper);\r\n}\r\n.btn-forge-cta::before {\r\n  content: \"\";\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: -1;\r\n  background-color: #7D2618;\r\n  transform: scaleX(0);\r\n  transform-origin: left center;\r\n  transition: transform 340ms var(--ease-wipe);\r\n}\r\n.btn-forge-cta:hover::before,\r\n.btn-forge-cta:focus-visible::before {\r\n  transform: scaleX(1);\r\n}\r\n.btn-forge-cta:active {\r\n  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(0.97);\r\n}\r\n\r\n.btn-forge-cta .btn-label-stack {\r\n  display: inline-grid;\r\n  overflow: hidden;\r\n  vertical-align: middle;\r\n}\r\n.btn-forge-cta .btn-label-stack > span {\r\n  grid-area: 1 / 1;\r\n  transition: transform 300ms var(--ease-stamp);\r\n}\r\n.btn-forge-cta .btn-label-stack > span:last-child {\r\n  transform: translateY(120%);\r\n}\r\n.btn-forge-cta:hover .btn-label-stack > span:first-child,\r\n.btn-forge-cta:focus-visible .btn-label-stack > span:first-child {\r\n  transform: translateY(-120%);\r\n}\r\n.btn-forge-cta:hover .btn-label-stack > span:last-child,\r\n.btn-forge-cta:focus-visible .btn-label-stack > span:last-child {\r\n  transform: translateY(0%);\r\n}\r\n\r\n/* Product Card Spotlight + Sibling Dimming */\r\n.skillet-grid:has(.skillet-card:hover) .skillet-card:not(:hover) {\r\n  opacity: 0.68;\r\n}\r\n\r\n.skillet-card {\r\n  position: relative;\r\n  transition:\r\n    transform 300ms var(--ease-temper),\r\n    opacity 260ms var(--ease-temper),\r\n    border-color 240ms var(--ease-temper);\r\n}\r\n.skillet-card:hover {\r\n  transform: translateY(-6px);\r\n}\r\n.skillet-card .card-spotlight {\r\n  pointer-events: none;\r\n  position: absolute;\r\n  inset: 0;\r\n  opacity: 0;\r\n  background: radial-gradient(\r\n    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),\r\n    rgba(200, 138, 30, 0.16),\r\n    transparent 70%\r\n  );\r\n  transition: opacity 260ms var(--ease-temper);\r\n}\r\n.skillet-card:hover .card-spotlight {\r\n  opacity: 1;\r\n}\r\n.skillet-card .skillet-photo {\r\n  transition: transform 520ms var(--ease-stamp);\r\n}\r\n.skillet-card:hover .skillet-photo {\r\n  transform: scale(1.05);\r\n}\r\n\r\n/* Grid-template-rows Accordion (0fr -> 1fr) */\r\n.accordion-grid {\r\n  display: grid;\r\n  grid-template-rows: 0fr;\r\n  transition: grid-template-rows 340ms var(--ease-temper);\r\n}\r\n.accordion-grid[data-open=\"true\"] {\r\n  grid-template-rows: 1fr;\r\n}\r\n.accordion-inner {\r\n  overflow: hidden;\r\n}\r\n\r\n/* Mobile Full-Screen Menu Circle Clip */\r\n.mobile-menu-panel {\r\n  clip-path: circle(0% at calc(100% - 32px) 28px);\r\n  pointer-events: none;\r\n  transition: clip-path 480ms var(--ease-wipe);\r\n}\r\n.mobile-menu-panel[data-open=\"true\"] {\r\n  clip-path: circle(150% at calc(100% - 32px) 28px);\r\n  pointer-events: auto;\r\n}\r\n\r\n/* Header Reactive States */\r\n.sabine-header {\r\n  transition:\r\n    transform 340ms var(--ease-temper),\r\n    background-color 280ms var(--ease-temper),\r\n    padding 280ms var(--ease-temper),\r\n    border-color 280ms var(--ease-temper);\r\n}\r\n.sabine-header[data-state=\"hidden\"] {\r\n  transform: translateY(-100%);\r\n}\r\n\r\n/* Disable hover-only & magnetic physics on touch viewports */\r\n@media (hover: none) {\r\n  .btn-forge-cta {\r\n    transform: none !important;\r\n  }\r\n  .skillet-grid:has(.skillet-card:hover) .skillet-card:not(:hover) {\r\n    opacity: 1;\r\n  }\r\n  .skillet-card:hover {\r\n    transform: none;\r\n  }\r\n  .skillet-card:hover .card-spotlight {\r\n    opacity: 0;\r\n  }\r\n}\r\n\r\n/* Custom range slider for Section 2 Patina Cycle */\r\ninput[type=\"range\"].patina-slider {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 100%;\r\n  height: 4px;\r\n  background: linear-gradient(90deg, #C88A1E 0%, #7C441D 45%, #121113 100%);\r\n  border-radius: 2px;\r\n  outline: none;\r\n}\r\ninput[type=\"range\"].patina-slider::-webkit-slider-thumb {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 22px;\r\n  height: 22px;\r\n  border-radius: 9999px;\r\n  background: #9E3321;\r\n  border: 2px solid #F5F1E9;\r\n  box-shadow: 0 2px 6px rgba(18, 17, 19, 0.35);\r\n  cursor: pointer;\r\n  transition: transform 150ms var(--ease-spring);\r\n}\r\ninput[type=\"range\"].patina-slider::-webkit-slider-thumb:hover {\r\n  transform: scale(1.12);\r\n}\r\ninput[type=\"range\"].patina-slider::-moz-range-thumb {\r\n  width: 22px;\r\n  height: 22px;\r\n  border-radius: 9999px;\r\n  background: #9E3321;\r\n  border: 2px solid #F5F1E9;\r\n  box-shadow: 0 2px 6px rgba(18, 17, 19, 0.35);\r\n  cursor: pointer;\r\n}"
+    },
+    {
+      "id": "sabinepanco-runtime-1",
+      "location": "footer",
+      "title": "Sabine Pan Co. Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 278,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// Sabine Pan Co. — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}

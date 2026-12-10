@@ -1,0 +1,488 @@
+@import "tailwindcss" source("..");
+
+:root {
+  /* Brand Color Tokens */
+  --bg-linen: #F5F1E9;
+  --bg-tallow: #E9E2D4;
+  --bg-blued: #121113;
+  --bg-forge: #211D1B;
+  --ink-steel: #121113;
+  --ink-linen: #F5F1E9;
+  --muted-ash: #665E57;
+  --accent-ember: #9E3321;
+  --accent-amber: #C88A1E;
+  --accent-temper: #234B6E;
+  --rule-hairline-light: rgba(18, 17, 19, 0.13);
+  --rule-hairline-dark: rgba(245, 241, 233, 0.14);
+
+  /* Typography */
+  --font-serif: var(--font-petrona), Georgia, serif;
+  --font-sans: var(--font-commissioner), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-courier-prime), ui-monospace, monospace;
+
+  /* Forged / Tempered Motion Tokens */
+  --ease-stamp: cubic-bezier(0.15, 1, 0.22, 1);
+  --ease-temper: cubic-bezier(0.24, 1, 0.34, 1);
+  --ease-wipe: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: linear(0, 0.42 10%, 0.88 23%, 1.04 36%, 1.00 58%, 1);
+
+  --dur-instant: 85ms;
+  --dur-fast: 185ms;
+  --dur-base: 450ms;
+  --dur-slow: 860ms;
+  --dur-hero: 1220ms;
+  --stagger: 65ms;
+
+  /* Scroll-driven CSS vars written via single rAF loop */
+  --scroll-p: 0;
+  --scroll-vel: 0;
+  --hero-p: 0;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.62;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .font-foundry-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   THERMAL TEMPERING RAIL (2px top hairline: Grapeseed Amber -> Tempered Cobalt)
+   ========================================================================== */
+.thermal-rail-bar {
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-p, 0));
+  background: linear-gradient(90deg, #C88A1E 0%, #9E3321 48%, #234B6E 100%);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   HERO CHOREOGRAPHED LOAD SEQUENCE (0ms - 1220ms, CLS = 0)
+   ========================================================================== */
+@keyframes hero-photo-press {
+  0% {
+    clip-path: inset(0 0 8% 0);
+    transform: scale(1.06);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes header-drop {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes logo-stroke-draw {
+  0% {
+    stroke-dashoffset: 140;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes line-mask-rise {
+  0% {
+    transform: translateY(112%);
+    letter-spacing: -0.005em;
+  }
+  100% {
+    transform: translateY(0%);
+    letter-spacing: -0.025em;
+  }
+}
+
+@keyframes dock-settle {
+  0% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ember-cta-wipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes form-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes stamp-detent {
+  0% {
+    transform: scale(1.18) rotate(-2.5deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.96) rotate(-1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 1;
+  }
+}
+
+@keyframes xray-pin-snap {
+  0% {
+    transform: scale(0.82) translateY(6px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-form-shake {
+  animation: form-shake 360ms var(--ease-stamp);
+}
+
+.animate-stamp-detent {
+  animation: stamp-detent 420ms var(--ease-spring) both;
+}
+
+.animate-xray-snap {
+  animation: xray-pin-snap 260ms var(--ease-stamp) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo-enter {
+    animation: hero-photo-press var(--dur-hero) var(--ease-stamp) both;
+  }
+
+  .hero-header-enter {
+    animation: header-drop 540ms var(--ease-stamp) 140ms both;
+  }
+
+  .hero-nav-stagger {
+    animation: header-drop 460ms var(--ease-stamp) calc(170ms + var(--i, 0) * 55ms) both;
+  }
+
+  .logo-draw-path {
+    stroke-dasharray: 140;
+    stroke-dashoffset: 0;
+    animation: logo-stroke-draw 880ms var(--ease-stamp) 140ms both;
+  }
+
+  .hero-line-enter {
+    display: inline-block;
+    animation: line-mask-rise 760ms var(--ease-stamp) calc(250ms + var(--line-i, 0) * 85ms) both;
+  }
+
+  .hero-dock-enter {
+    animation: dock-settle 620ms var(--ease-temper) 580ms both;
+  }
+
+  .hero-cta-wipe {
+    animation: ember-cta-wipe 640ms var(--ease-wipe) 640ms both;
+  }
+
+  /* Scroll-linked hero exit parallax */
+  .hero-parallax-img {
+    transform: translate3d(0, calc(var(--hero-p, 0) * -6%), 0);
+    will-change: transform;
+  }
+
+  .hero-exit-shell {
+    transform: scale(calc(1 - var(--hero-p, 0) * 0.035));
+    transform-origin: center top;
+    will-change: transform;
+  }
+
+  /* ==========================================================================
+     FIVE SCROLL REVEAL VOCABULARIES ([data-reveal] + [data-in="true"])
+     Hidden pre-reveal styles apply ONLY inside prefers-reduced-motion: no-preference
+     ========================================================================== */
+
+  /* 1. Display Headlines (mask-rise) */
+  [data-reveal="mask-rise"] {
+    overflow: clip;
+  }
+  [data-reveal="mask-rise"] > .reveal-line {
+    display: inline-block;
+    transform: translateY(112%);
+    letter-spacing: -0.005em;
+    transition:
+      transform var(--dur-slow) var(--ease-stamp) calc(var(--i, 0) * 85ms),
+      letter-spacing var(--dur-slow) var(--ease-stamp) calc(var(--i, 0) * 85ms);
+  }
+  [data-reveal="mask-rise"][data-in="true"] > .reveal-line {
+    transform: translateY(0%);
+    letter-spacing: -0.025em;
+  }
+
+  /* 2. All Photographs (forge-wipe) */
+  [data-reveal="forge-wipe"] {
+    clip-path: inset(0 0 18% 0);
+    opacity: 0.2;
+    transition:
+      clip-path var(--dur-slow) var(--ease-wipe) calc(var(--i, 0) * var(--stagger)),
+      opacity 520ms var(--ease-temper) calc(var(--i, 0) * var(--stagger));
+  }
+  [data-reveal="forge-wipe"] img {
+    transform: scale(1.08);
+    transition: transform 980ms var(--ease-stamp) calc(var(--i, 0) * var(--stagger));
+  }
+  [data-reveal="forge-wipe"][data-in="true"] {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+  }
+  [data-reveal="forge-wipe"][data-in="true"] img {
+    transform: scale(1);
+  }
+
+  /* 3. Stamped Datum Rules (rivet-rule) */
+  [data-reveal="rivet-rule"] {
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform var(--dur-slow) var(--ease-stamp) calc(var(--i, 0) * var(--stagger));
+  }
+  [data-reveal="rivet-rule"][data-in="true"] {
+    transform: scaleX(1);
+  }
+
+  /* 4. Product & Bento Cards (cascade-stamp) */
+  [data-reveal="cascade-stamp"] {
+    transform: translateY(30px) scale(0.97);
+    opacity: 0;
+    transition:
+      transform var(--dur-base) var(--ease-temper) calc(var(--i, 0) * var(--stagger)),
+      opacity var(--dur-base) var(--ease-temper) calc(var(--i, 0) * var(--stagger));
+  }
+  [data-reveal="cascade-stamp"][data-in="true"] {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   INTERACTION PHYSICS
+   ========================================================================== */
+
+/* Text link L->R draw-in, exit right */
+.sabine-link {
+  position: relative;
+}
+.sabine-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms var(--ease-stamp);
+}
+.sabine-link:hover::after,
+.sabine-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Primary Forge-Ember Magnetic CTA with directional fill wipe & dual-label roll */
+.btn-forge-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transition:
+    transform 185ms var(--ease-spring),
+    color 220ms var(--ease-temper);
+}
+.btn-forge-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #7D2618;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 340ms var(--ease-wipe);
+}
+.btn-forge-cta:hover::before,
+.btn-forge-cta:focus-visible::before {
+  transform: scaleX(1);
+}
+.btn-forge-cta:active {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(0.97);
+}
+
+.btn-forge-cta .btn-label-stack {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.btn-forge-cta .btn-label-stack > span {
+  grid-area: 1 / 1;
+  transition: transform 300ms var(--ease-stamp);
+}
+.btn-forge-cta .btn-label-stack > span:last-child {
+  transform: translateY(120%);
+}
+.btn-forge-cta:hover .btn-label-stack > span:first-child,
+.btn-forge-cta:focus-visible .btn-label-stack > span:first-child {
+  transform: translateY(-120%);
+}
+.btn-forge-cta:hover .btn-label-stack > span:last-child,
+.btn-forge-cta:focus-visible .btn-label-stack > span:last-child {
+  transform: translateY(0%);
+}
+
+/* Product Card Spotlight + Sibling Dimming */
+.skillet-grid:has(.skillet-card:hover) .skillet-card:not(:hover) {
+  opacity: 0.68;
+}
+
+.skillet-card {
+  position: relative;
+  transition:
+    transform 300ms var(--ease-temper),
+    opacity 260ms var(--ease-temper),
+    border-color 240ms var(--ease-temper);
+}
+.skillet-card:hover {
+  transform: translateY(-6px);
+}
+.skillet-card .card-spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(200, 138, 30, 0.16),
+    transparent 70%
+  );
+  transition: opacity 260ms var(--ease-temper);
+}
+.skillet-card:hover .card-spotlight {
+  opacity: 1;
+}
+.skillet-card .skillet-photo {
+  transition: transform 520ms var(--ease-stamp);
+}
+.skillet-card:hover .skillet-photo {
+  transform: scale(1.05);
+}
+
+/* Grid-template-rows Accordion (0fr -> 1fr) */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 340ms var(--ease-temper);
+}
+.accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Mobile Full-Screen Menu Circle Clip */
+.mobile-menu-panel {
+  clip-path: circle(0% at calc(100% - 32px) 28px);
+  pointer-events: none;
+  transition: clip-path 480ms var(--ease-wipe);
+}
+.mobile-menu-panel[data-open="true"] {
+  clip-path: circle(150% at calc(100% - 32px) 28px);
+  pointer-events: auto;
+}
+
+/* Header Reactive States */
+.sabine-header {
+  transition:
+    transform 340ms var(--ease-temper),
+    background-color 280ms var(--ease-temper),
+    padding 280ms var(--ease-temper),
+    border-color 280ms var(--ease-temper);
+}
+.sabine-header[data-state="hidden"] {
+  transform: translateY(-100%);
+}
+
+/* Disable hover-only & magnetic physics on touch viewports */
+@media (hover: none) {
+  .btn-forge-cta {
+    transform: none !important;
+  }
+  .skillet-grid:has(.skillet-card:hover) .skillet-card:not(:hover) {
+    opacity: 1;
+  }
+  .skillet-card:hover {
+    transform: none;
+  }
+  .skillet-card:hover .card-spotlight {
+    opacity: 0;
+  }
+}
+
+/* Custom range slider for Section 2 Patina Cycle */
+input[type="range"].patina-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #C88A1E 0%, #7C441D 45%, #121113 100%);
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"].patina-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #9E3321;
+  border: 2px solid #F5F1E9;
+  box-shadow: 0 2px 6px rgba(18, 17, 19, 0.35);
+  cursor: pointer;
+  transition: transform 150ms var(--ease-spring);
+}
+input[type="range"].patina-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].patina-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #9E3321;
+  border: 2px solid #F5F1E9;
+  box-shadow: 0 2px 6px rgba(18, 17, 19, 0.35);
+  cursor: pointer;
+}

@@ -1,0 +1,222 @@
+{
+  "slug": "flyleaf",
+  "title": "flyleaf",
+  "industry": "Digital Experience & Technology",
+  "description": "Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/flyleaf",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/flyleaf-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/flyleaf-webflow-prompt.md",
+  "variables": {
+    "collectionName": "flyleaf Tokens",
+    "colors": [
+      {
+        "name": "Color / Palette 1",
+        "cssVar": "--color-palette-1",
+        "value": "#FBFBF8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 2",
+        "cssVar": "--color-palette-2",
+        "value": "#15362B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 3",
+        "cssVar": "--color-palette-3",
+        "value": "#E6EFEA",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 4",
+        "cssVar": "--color-palette-4",
+        "value": "#EEF3F0",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Serif",
+        "cssVar": "--font-serif",
+        "family": "Newsreader",
+        "fallback": "Georgia, Times New Roman, serif",
+        "googleFont": "Newsreader"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "Manrope",
+        "fallback": "-apple-system, BlinkMacSystemFont, sans-serif",
+        "googleFont": "Manrope"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "ui-monospace, SFMono-Regular, monospace",
+        "googleFont": "IBM Plex Mono"
+      },
+      {
+        "name": "Font / IBM Plex Mono",
+        "cssVar": "--font-ibm-plex-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "IBM Plex Mono"
+      },
+      {
+        "name": "Font / Manrope",
+        "cssVar": "--font-manrope",
+        "family": "Manrope",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Manrope"
+      },
+      {
+        "name": "Font / Newsreader",
+        "cssVar": "--font-newsreader",
+        "family": "Newsreader",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Newsreader"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "flyleaf.webp",
+      "publicPath": "https://www.openlanding.page/gallery/flyleaf.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "editorial_interlude_desk.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/editorial_interlude_desk.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "portrait_claire_vance.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/portrait_claire_vance.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "portrait_daniel_okafor.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/portrait_daniel_okafor.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "portrait_hanna_lindqvist.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/portrait_hanna_lindqvist.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "template_digest_header.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/template_digest_header.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "template_milestone_header.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/template_milestone_header.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "demo_behavioral_flow_poster_f62a0922.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/demo_behavioral_flow_poster_f62a0922.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "demo_deliverability_pulse_poster_09dee88b.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/demo_deliverability_pulse_poster_09dee88b.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "demo_editorial_craft_poster_ab0606bb.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/demo_editorial_craft_poster_ab0606bb.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "footer_pine_dusk_mist_b58b2fb5.mp4",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/footer_pine_dusk_mist_b58b2fb5.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero_pine_canopy_57d8844f.mp4",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/hero_pine_canopy_57d8844f.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "image_090e3062.png",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/image_090e3062.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "prefooter_morning_correspondence_21978779.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/prefooter_morning_correspondence_21978779.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "showcase_quiet_inbox_reel_poster_0d98e7af.jpg",
+      "publicPath": "https://www.openlanding.page/templates/flyleaf/aistudio/showcase_quiet_inbox_reel_poster_0d98e7af.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Main Landing Page",
+      "summary": "Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".sage-dot-grid",
+        ".sage-dot-grid-frosted",
+        ".sage-soft-grid",
+        ".065"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "flyleaf-styles-1",
+      "location": "head",
+      "title": "flyleaf Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 1098,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme inline {\r\n  --font-serif: var(--font-newsreader), Georgia, \"Times New Roman\", serif;\r\n  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    scroll-behavior: smooth;\r\n    background-color: #fbfbf8;\r\n    color: #15362b;\r\n  }\r\n\r\n  body {\r\n    background-color: #fbfbf8;\r\n    color: #15362b;\r\n    font-family: var(--font-sans);\r\n    -webkit-font-smoothing: antialiased;\r\n    -moz-osx-font-smoothing: grayscale;\r\n  }\r\n}\r\n\r\n.sage-dot-grid {\r\n  background-color: #e6efea;\r\n  background-image: radial-gradient(rgba(21, 54, 43, 0.09) 1px, transparent 1px);\r\n  background-size: 16px 16px;\r\n}\r\n\r\n.sage-dot-grid-frosted {\r\n  background-color: rgba(230, 239, 234, 0.82);\r\n  background-image: radial-gradient(rgba(21, 54, 43, 0.09) 1px, transparent 1px);\r\n  background-size: 16px 16px;\r\n}\r\n\r\n.sage-soft-grid {\r\n  background-color: #eef3f0;\r\n  background-image: radial-gradient(rgba(21, 54, 43, 0.065) 1px, transparent 1px);\r\n  background-size: 18px 18px;\r\n}"
+    },
+    {
+      "id": "flyleaf-runtime-1",
+      "location": "footer",
+      "title": "flyleaf Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 271,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// flyleaf — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}
