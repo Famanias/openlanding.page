@@ -99,6 +99,13 @@ describe("shopify bundle-zip", () => {
         const liquid = files[`${root}/${section.filePath}`] as string;
         const schema = extractSchemaJson(liquid);
         expect((schema.name as string).length).toBeLessThanOrEqual(SHOPIFY_MAX_SCHEMA_NAME_CHARS);
+        const settings = schema.settings as Array<Record<string, unknown>>;
+        for (const s of settings) {
+          expect(
+            typeof s.default === "string" && s.default.trim() === "",
+            `${tpl.slug} ${section.filePath} setting ${String(s.id)} has blank default`
+          ).toBe(false);
+        }
         expect(liquid).not.toContain("data:image/");
         expect(liquid).not.toContain("data:font/");
       }
