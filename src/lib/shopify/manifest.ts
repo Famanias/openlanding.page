@@ -61,6 +61,7 @@ export interface ShopifyTemplateManifest {
   slug: WebflowTemplateManifest["slug"];
   assetPrefix: string;
   wrapperClasses?: string;
+  compiledCss?: string;
   bundleFolder: string;
   templateSuffix: string;
   pageTemplatePath: string;

@@ -5,6 +5,7 @@ import type { WebflowAssetEntry } from "../webflow/manifest";
 
 export interface ExtractedStandaloneTemplate {
   wrapperClasses: string;
+  extractedCss: string | null;
   headerHtml: string | null;
   footerHtml: string | null;
   contentSections: string[];
@@ -88,6 +89,16 @@ export function loadStandaloneTemplateHtml(
   const bodyMatch = /<body([^>]*)>([\s\S]*?)<\/body>/i.exec(raw);
   if (!bodyMatch) return null;
 
+  const styleBlocks = [...raw.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
+    .map((m) =>
+      m[1]
+        .replace(/@font-face\s*\{[^}]*data:font\/[^}]*\}/gi, "")
+        .replace(/data:(?:image|font)\/[^"')>\s]+/gi, "about:blank")
+        .trim()
+    )
+    .filter(Boolean);
+  const extractedCss = styleBlocks.length > 0 ? styleBlocks.join("\n\n") : null;
+
   const bodyAttrs = bodyMatch[1] ?? "";
   const bodyClassMatch = /\bclass=["']([^"']+)["']/i.exec(bodyAttrs);
   const bodyContent = bodyMatch[2].replace(/<script\b[\s\S]*?<\/script>/gi, "");
@@ -111,11 +122,21 @@ export function loadStandaloneTemplateHtml(
   const headerHtml = headers[0] ? sanitizeExtractedHtml(headers[0], assets) : null;
   const footerHtml =
     footers.length > 0 ? sanitizeExtractedHtml(footers[footers.length - 1], assets) : null;
+
+  // Avoid emitting a client-only SPA stub (<div id="root"><h1>...</h1></div>) as section HTML.
+  const isClientOnlyStub =
+    contentSections.length === 0 &&
+    /<div\b[^>]*id=["']root["'][^>]*>/i.test(contentScope) &&
+    contentScope.trim().length < 1500;
+
   const fallbackBodyHtml =
-    contentSections.length === 0 ? sanitizeExtractedHtml(contentScope, assets) || null : null;
+    contentSections.length === 0 && !isClientOnlyStub
+      ? sanitizeExtractedHtml(contentScope, assets) || null
+      : null;
 
   return {
     wrapperClasses,
+    extractedCss,
     headerHtml,
     footerHtml,
     contentSections,

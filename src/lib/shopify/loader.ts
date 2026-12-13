@@ -1,5 +1,9 @@
 import { loadOrBuildWebflowManifest } from "../webflow/loader";
-import { buildShopifyManifest, type ShopifyTemplateManifest } from "./manifest";
+import {
+  buildShopifyManifest,
+  normalizeShopifyCss,
+  type ShopifyTemplateManifest,
+} from "./manifest";
 import { loadStandaloneTemplateHtml } from "./standalone-html";
 
 export const SHOPIFY_RESPONSE_HEADERS = {
@@ -38,9 +42,14 @@ export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | nul
     return htmlMarkup ? { ...section, htmlMarkup } : section;
   });
 
+  const compiledCss = standalone.extractedCss
+    ? normalizeShopifyCss(standalone.extractedCss, manifest.slug, webflow.variables.fonts)
+    : undefined;
+
   return {
     ...manifest,
     ...(standalone.wrapperClasses ? { wrapperClasses: standalone.wrapperClasses } : {}),
+    ...(compiledCss ? { compiledCss } : {}),
     sections: hydratedSections,
   };
 }

@@ -126,11 +126,36 @@ describe("shopify bundle-zip", () => {
       expect(css).not.toContain("data:font/");
     }
 
-    // Spot-check zip size on a few templates including calder
-    for (const slug of ["calder", TEMPLATES[0].slug, TEMPLATES[TEMPLATES.length - 1].slug]) {
+    // Spot-check zip size on a few templates including calder, synapxe, razorline, strata
+    for (const slug of ["calder", "synapxe", "razorline", "strata", TEMPLATES[0].slug, TEMPLATES[TEMPLATES.length - 1].slug]) {
       const manifest = loadShopifyManifest(slug)!;
       const zipBytes = await buildShopifyBundleZip(manifest);
-      expect(zipBytes.byteLength).toBeLessThan(500 * 1024);
+      expect(zipBytes.byteLength, `${slug} zip size`).toBeLessThan(500 * 1024);
     }
+
+    // Verify synapxe includes compiled Tailwind utility CSS
+    const synapxeManifest = loadShopifyManifest("synapxe")!;
+    const synapxeFiles = buildShopifyBundleFiles(synapxeManifest);
+    const synapxeCss = synapxeFiles[`${synapxeManifest.bundleFolder}/assets/${synapxeManifest.stylesheetAsset}`] as string;
+    expect(synapxeCss).toContain("synapxe");
+    expect(synapxeCss.length).toBeGreaterThan(10_000);
+
+    // Verify razorline does not emit an empty <div id="root"> SPA stub
+    const razorlineManifest = loadShopifyManifest("razorline")!;
+    const razorlineFiles = buildShopifyBundleFiles(razorlineManifest);
+    const razorFirst = razorlineManifest.sections.find((s) => s.includedInPageTemplate)!;
+    const razorLiquid = razorlineFiles[`${razorlineManifest.bundleFolder}/${razorFirst.filePath}`] as string;
+    expect(razorLiquid.split("{% schema %}")[0]).not.toContain('<div id="root">');
+    expect(razorLiquid.split("{% schema %}")[0]).toContain("section.settings.heading");
+
+    // Verify strata preserves hero-first order and includes compiled CSS
+    const strataManifest = loadShopifyManifest("strata")!;
+    const strataFiles = buildShopifyBundleFiles(strataManifest);
+    const strataPage = JSON.parse(
+      strataFiles[`${strataManifest.bundleFolder}/${strataManifest.pageTemplatePath}`] as string
+    ) as { order: string[]; sections: Record<string, { type: string }> };
+    expect(strataPage.order[0]).toContain("hero");
+    const strataCss = strataFiles[`${strataManifest.bundleFolder}/assets/${strataManifest.stylesheetAsset}`] as string;
+    expect(strataCss).toContain(".hero");
   }, 30_000);
 });
