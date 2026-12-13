@@ -16,6 +16,7 @@ const PROMPT_COPY_LABELS: Record<Exclude<PromptCopyKind, "mcp">, string> = {
   webflow: "Copied Webflow prompt",
   wordpress: "Copied WordPress prompt",
   elementor: "Copied Elementor prompt",
+  shopify: "Copied Shopify prompt",
 };
 
 export interface TemplateCardProps {

@@ -16,18 +16,21 @@ import { fetchWebflowPrompt } from "./detail/CopyWebflowPromptButton";
 import {
   elementorTemplatePath,
   promptPath,
+  shopifyBundlePath,
+  shopifyPromptPath,
   wordpressPromptPath,
   wordpressThemeZipPath,
 } from "./detail/detail-content";
 
 export type McpDialogTemplate = Pick<GalleryTemplate, "slug" | "title">;
-export type PromptCopyKind = "prompt" | "webflow" | "wordpress" | "elementor" | "mcp";
+export type PromptCopyKind = "prompt" | "webflow" | "wordpress" | "elementor" | "shopify" | "mcp";
 
 export const PROMPT_COPY_EVENT: Readonly<Record<PromptCopyKind, AiConversionEvent>> = {
   prompt: "prompt_copy",
   webflow: "webflow_prompt_copy",
   wordpress: "wordpress_prompt_copy",
   elementor: "elementor_prompt_copy",
+  shopify: "shopify_prompt_copy",
   mcp: "mcp_config_copy",
 };
 
@@ -91,6 +94,15 @@ const PROMPT_OPTIONS: readonly PromptOptionConfig[] = [
     describe: (title) =>
       `Elementor Free/Pro Flexbox Container v0.4 import playbook and design tokens for ${title}.`,
     loadPrompt: (slug) => fetchPromptText(wordpressPromptPath(slug, "elementor")),
+  },
+  {
+    kind: "shopify",
+    label: "Copy Shopify prompt",
+    copiedLabel: "Copied Shopify prompt",
+    errorMessage: "Couldn't copy Shopify prompt. Please try again.",
+    describe: (title) =>
+      `Shopify Online Store 2.0 scoped Liquid sections, page template JSON, and Admin MCP playbook for ${title}.`,
+    loadPrompt: (slug) => fetchPromptText(shopifyPromptPath(slug)),
   },
 ];
 
@@ -175,12 +187,12 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
         <div className="community-dialog-header">
           <div>
             <h2 id="mcp-setup-title" className="community-dialog-title">
-              {template ? `Copy ${template.title} prompt` : "Import templates to Webflow & WordPress via MCP"}
+              {template ? `Copy ${template.title} prompt` : "Import templates to Webflow, WordPress & Shopify via MCP"}
             </h2>
             <p className="community-dialog-subtitle">
               {template
-                ? "Choose a prompt for your AI coding agent, download WordPress/Elementor exports, or connect the OpenLanding MCP below."
-                : "Connect the OpenLanding MCP alongside Webflow MCP or the WordPress MCP Adapter in Claude Desktop, Cursor, Claude Code, or Antigravity."}
+                ? "Choose a prompt for your AI coding agent, download WordPress/Elementor/Shopify exports, or connect the OpenLanding MCP below."
+                : "Connect the OpenLanding MCP alongside Webflow MCP, WordPress MCP Adapter, or Shopify Admin MCP in Claude Desktop, Cursor, Claude Code, or Antigravity."}
             </p>
           </div>
           <button
@@ -246,7 +258,7 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
               }}
             >
               <span className="community-field-hint" style={{ marginRight: "auto" }}>
-                Direct WordPress exports:
+                Direct exports:
               </span>
               <a
                 href={wordpressThemeZipPath(template.slug)}
@@ -283,6 +295,24 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
               >
                 <DownloadSimple size={15} aria-hidden="true" />
                 <span>Elementor (.json)</span>
+              </a>
+              <a
+                href={shopifyBundlePath(template.slug)}
+                download={`openlanding-${template.slug}-shopify.zip`}
+                onClick={() => trackAiEvent("shopify_bundle_download", { slug: template.slug })}
+                className="community-secondary-btn"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  minHeight: "34px",
+                  padding: "6px 12px",
+                  fontSize: "12px",
+                  textDecoration: "none",
+                }}
+              >
+                <DownloadSimple size={15} aria-hidden="true" />
+                <span>Shopify OS 2.0 (.zip)</span>
               </a>
             </div>
           </>
