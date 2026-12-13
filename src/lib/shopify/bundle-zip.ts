@@ -348,10 +348,15 @@ export function buildShopifyOverlayCss(manifest: ShopifyTemplateManifest): strin
   const prefix = manifest.assetPrefix;
   const baseCss = `/* OpenLanding Shopify OS 2.0 Scoped Overlay: ${manifest.title} (${manifest.slug}) */
 .${prefix}-section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  font-size: 16px;
+  line-height: 1.5;
   background-color: var(--ol-bg, ${manifest.palette.background});
   color: var(--ol-fg, ${manifest.palette.text});
-  padding-top: var(--ol-pad-top, 72px);
-  padding-bottom: var(--ol-pad-bottom, 72px);
+  padding-top: var(--ol-pad-top, 0px);
+  padding-bottom: var(--ol-pad-bottom, 0px);
 }
 .${prefix}-inner {
   max-width: 1200px;
@@ -422,7 +427,14 @@ export function buildShopifyOverlayCss(manifest: ShopifyTemplateManifest): strin
     .map((b) => b.code.trim())
     .join("\n\n");
 
-  return headBlocks ? `${baseCss}\n${headBlocks}\n` : baseCss;
+  const parts = [baseCss];
+  if (manifest.compiledCss?.trim()) {
+    parts.push(manifest.compiledCss.trim());
+  }
+  if (headBlocks) {
+    parts.push(headBlocks);
+  }
+  return `${parts.join("\n\n")}\n`;
 }
 
 export function buildShopifyOverlayJs(manifest: ShopifyTemplateManifest): string | null {
