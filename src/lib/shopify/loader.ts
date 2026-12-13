@@ -1,19 +1,45 @@
 import { loadOrBuildWebflowManifest } from "../webflow/loader";
+import { scopeShopifyCss } from "./css-scoper";
 import {
+  SHOPIFY_MAX_TEMPLATE_SECTIONS,
   buildShopifyManifest,
-  normalizeShopifyCss,
+  formatShopifySchemaName,
+  toShopifyHandle,
+  type ShopifySectionSpec,
   type ShopifyTemplateManifest,
 } from "./manifest";
-import { loadStandaloneTemplateHtml } from "./standalone-html";
+import {
+  inferSectionSummaryFromHtml,
+  inferSectionTitleFromHtml,
+  loadStandaloneTemplateHtml,
+} from "./standalone-html";
 
 export const SHOPIFY_RESPONSE_HEADERS = {
   "cache-control": "public, max-age=3600, s-maxage=86400",
   "x-content-type-options": "nosniff",
 } as const;
 
+function dedupeHandle(base: string, used: Set<string>, maxLen = 36): string {
+  if (!used.has(base)) {
+    used.add(base);
+    return base;
+  }
+  let suffix = 2;
+  while (true) {
+    const tail = `-${suffix}`;
+    const trimmed = base.slice(0, Math.max(1, maxLen - tail.length)).replace(/-+$/g, "");
+    const candidate = `${trimmed}${tail}`;
+    if (!used.has(candidate)) {
+      used.add(candidate);
+      return candidate;
+    }
+    suffix += 1;
+  }
+}
+
 /**
  * Load or build the Shopify Online Store 2.0 manifest for an allowlisted slug,
- * hydrating sections with the actual rendered template HTML from public/downloads/<slug>.html.
+ * hydrating DOM-truthful sections and AST-scoped CSS via 3-tier SSR/standalone extraction.
  */
 export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | null {
   const webflow = loadOrBuildWebflowManifest(slug);
@@ -23,41 +49,139 @@ export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | nul
   const standalone = loadStandaloneTemplateHtml(manifest.slug, manifest.assets);
   if (!standalone) return manifest;
 
-  let contentIdx = 0;
-  const hydratedSections = manifest.sections.map((section) => {
-    let htmlMarkup: string | undefined;
-    let summary = section.summary;
-    if (section.role === "chrome-header" && standalone.headerHtml) {
-      htmlMarkup = standalone.headerHtml;
-    } else if (section.role === "chrome-footer" && standalone.footerHtml) {
-      htmlMarkup = standalone.footerHtml;
-    } else if (section.role === "content") {
-      if (standalone.contentSections.length > 0) {
-        htmlMarkup = standalone.contentSections[contentIdx];
-        contentIdx += 1;
-      } else if (contentIdx === 0 && standalone.fallbackBodyHtml) {
+  const compiledCss = standalone.extractedCss
+    ? scopeShopifyCss(standalone.extractedCss, {
+        slug: manifest.slug,
+        fonts: webflow.variables.fonts,
+      })
+    : undefined;
+
+  const needsScrollRuntime = Boolean(
+    standalone.extractedCss &&
+      /var\(\s*--p\b|\.reveal\b|data-[a-z-]*reveal/i.test(standalone.extractedCss)
+  );
+  const scriptAsset = manifest.scriptAsset ?? (needsScrollRuntime ? `${manifest.assetPrefix}.js` : null);
+
+  let hydratedSections: ShopifySectionSpec[];
+  let pageTemplateSectionIds: string[];
+  let excludedChromeSectionIds: string[];
+
+  if (standalone.contentSections.length > 0) {
+    const usedHandles = new Set<string>();
+    const baseContentSections = manifest.sections.filter((s) => s.role === "content");
+    const domSections = standalone.contentSections.slice(0, SHOPIFY_MAX_TEMPLATE_SECTIONS);
+
+    hydratedSections = domSections.map((html, idx) => {
+      const base = baseContentSections[idx];
+      const inferredTitle = inferSectionTitleFromHtml(html, idx + 1);
+      const isGenericInferred = /^Section \d+$/i.test(inferredTitle);
+      const baseTitle =
+        base && !/^Main Landing Page$/i.test(base.title.trim()) ? base.title : undefined;
+      const title = !isGenericInferred ? inferredTitle : baseTitle ?? inferredTitle;
+      const handle = dedupeHandle(toShopifyHandle(title), usedHandles);
+      const sectionType = `${manifest.assetPrefix}-${handle}`;
+      const summary = inferSectionSummaryFromHtml(
+        html,
+        base && !/^act as\b/i.test(base.summary.trim()) ? base.summary : manifest.description
+      );
+
+      return {
+        id: `section-${idx + 1}`,
+        index: idx + 1,
+        title,
+        schemaName: formatShopifySchemaName(title, idx + 1),
+        handle,
+        sectionType,
+        filePath: `sections/${sectionType}.liquid`,
+        summary,
+        role: "content",
+        includedInPageTemplate: true,
+        deliveryMode: base?.deliveryMode ?? "native-liquid",
+        cssSelectors: base?.cssSelectors ?? [],
+        htmlMarkup: html,
+      };
+    });
+
+    pageTemplateSectionIds = hydratedSections.map((s) => s.id);
+    excludedChromeSectionIds = [];
+
+    if (standalone.headerHtml) {
+      const idx = hydratedSections.length + 1;
+      const handle = dedupeHandle("header", usedHandles);
+      const sectionType = `${manifest.assetPrefix}-${handle}`;
+      const id = `section-${idx}`;
+      hydratedSections.push({
+        id,
+        index: idx,
+        title: "Header",
+        schemaName: formatShopifySchemaName("Header", idx),
+        handle,
+        sectionType,
+        filePath: `sections/${sectionType}.liquid`,
+        summary: "Optional standalone header navigation bar.",
+        role: "chrome-header",
+        includedInPageTemplate: false,
+        deliveryMode: "native-liquid",
+        cssSelectors: [],
+        htmlMarkup: standalone.headerHtml,
+      });
+      excludedChromeSectionIds.push(id);
+    }
+
+    if (standalone.footerHtml) {
+      const idx = hydratedSections.length + 1;
+      const handle = dedupeHandle("footer", usedHandles);
+      const sectionType = `${manifest.assetPrefix}-${handle}`;
+      const id = `section-${idx}`;
+      hydratedSections.push({
+        id,
+        index: idx,
+        title: "Footer",
+        schemaName: formatShopifySchemaName("Footer", idx),
+        handle,
+        sectionType,
+        filePath: `sections/${sectionType}.liquid`,
+        summary: "Optional standalone footer.",
+        role: "chrome-footer",
+        includedInPageTemplate: false,
+        deliveryMode: "native-liquid",
+        cssSelectors: [],
+        htmlMarkup: standalone.footerHtml,
+      });
+      excludedChromeSectionIds.push(id);
+    }
+  } else {
+    hydratedSections = manifest.sections.map((section, idx) => {
+      let htmlMarkup: string | undefined;
+      let summary = section.summary;
+      if (section.role === "chrome-header" && standalone.headerHtml) {
+        htmlMarkup = standalone.headerHtml;
+      } else if (section.role === "chrome-footer" && standalone.footerHtml) {
+        htmlMarkup = standalone.footerHtml;
+      } else if (idx === 0 && standalone.fallbackBodyHtml) {
         htmlMarkup = standalone.fallbackBodyHtml;
-        contentIdx += 1;
       } else if (/^act as\b/i.test(summary.trim())) {
-        // Never leak raw LLM prompt instructions into client-only SPA fallback sections.
         summary = manifest.description;
       }
-    }
-    return {
-      ...section,
-      summary,
-      ...(htmlMarkup ? { htmlMarkup } : {}),
-    };
-  });
-
-  const compiledCss = standalone.extractedCss
-    ? normalizeShopifyCss(standalone.extractedCss, manifest.slug, webflow.variables.fonts)
-    : undefined;
+      return {
+        ...section,
+        summary,
+        ...(htmlMarkup ? { htmlMarkup } : {}),
+      };
+    });
+    pageTemplateSectionIds = manifest.pageTemplateSectionIds;
+    excludedChromeSectionIds = manifest.excludedChromeSectionIds;
+  }
 
   return {
     ...manifest,
-    ...(standalone.wrapperClasses ? { wrapperClasses: standalone.wrapperClasses } : {}),
+    scriptAsset,
+    ...(standalone.rootStateClasses ? { wrapperClasses: standalone.rootStateClasses } : {}),
+    ...(standalone.canvasClasses ? { canvasClasses: standalone.canvasClasses } : {}),
     ...(compiledCss ? { compiledCss } : {}),
+    ...(needsScrollRuntime ? { needsScrollRuntime } : {}),
     sections: hydratedSections,
+    pageTemplateSectionIds,
+    excludedChromeSectionIds,
   };
 }

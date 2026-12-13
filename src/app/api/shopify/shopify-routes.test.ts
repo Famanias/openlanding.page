@@ -75,4 +75,20 @@ describe("Shopify API routes", () => {
       expect(bRes.headers.get("x-content-type-options")).toBe("nosniff");
     }
   });
+
+  it("returns >= 6 sections and < 500 KB zips for all 6 SPA-stub slugs", async () => {
+    for (const slug of ["halodesk", "inesvale", "nicopark", "poppypatch", "razorline", "riff"]) {
+      const res = await getBundle(
+        new Request(`https://www.openlanding.page/api/shopify/${slug}/bundle`),
+        routeContext(slug)
+      );
+      expect(res.status, slug).toBe(200);
+      const buf = new Uint8Array(await res.arrayBuffer());
+      expect(buf.byteLength, `${slug} zip size`).toBeLessThan(500 * 1024);
+      const zip = await JSZip.loadAsync(buf);
+      const pageJsonRaw = await zip.file(`openlanding-${slug}-shopify/templates/page.${slug}.json`)!.async("string");
+      const pageJson = JSON.parse(pageJsonRaw) as { order: string[] };
+      expect(pageJson.order.length, `${slug} section count`).toBeGreaterThanOrEqual(6);
+    }
+  });
 });

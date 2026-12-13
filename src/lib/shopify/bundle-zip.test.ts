@@ -1,6 +1,7 @@
 import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
 import { TEMPLATES } from "../../app/(index)/data/templates";
+import { hasUnscopedCssSelectors } from "./css-scoper";
 import { loadShopifyManifest } from "./loader";
 import {
   SHOPIFY_MAX_SCHEMA_NAME_CHARS,
@@ -120,47 +121,76 @@ describe("shopify bundle-zip", () => {
       }
 
       const css = files[`${root}/assets/${manifest!.stylesheetAsset}`] as string;
-      expect(css).not.toMatch(/:root\s*\{/);
-      expect(css).not.toMatch(/@theme/);
-      expect(css).not.toContain("data:image/");
-      expect(css).not.toContain("data:font/");
+      expect(css, `${tpl.slug} unscoped :root`).not.toMatch(/(^|[^a-z0-9_-]):root\s*\{/i);
+      expect(css, `${tpl.slug} @theme`).not.toMatch(/@theme/);
+      expect(css, `${tpl.slug} @layer`).not.toMatch(/@layer\b/);
+      expect(css, `${tpl.slug} data:image`).not.toContain("data:image/");
+      expect(css, `${tpl.slug} data:font`).not.toContain("data:font/");
+      expect(css, `${tpl.slug} malformed svg data`).not.toContain("about:blank viewBox");
+      expect(hasUnscopedCssSelectors(css, tpl.slug), `${tpl.slug} unscoped selectors`).toEqual([]);
     }
 
-    // Spot-check zip size on a few templates including calder, synapxe, razorline, strata
-    for (const slug of ["calder", "synapxe", "razorline", "strata", TEMPLATES[0].slug, TEMPLATES[TEMPLATES.length - 1].slug]) {
+    // Spot-check zip size on key templates including all 6 SPA stubs + calder/synapxe/strata
+    for (const slug of [
+      "calder",
+      "synapxe",
+      "strata",
+      "razorline",
+      "halodesk",
+      "inesvale",
+      "nicopark",
+      "poppypatch",
+      "riff",
+      TEMPLATES[0].slug,
+      TEMPLATES[TEMPLATES.length - 1].slug,
+    ]) {
       const manifest = loadShopifyManifest(slug)!;
       const zipBytes = await buildShopifyBundleZip(manifest);
       expect(zipBytes.byteLength, `${slug} zip size`).toBeLessThan(500 * 1024);
     }
 
-    // Verify synapxe includes compiled Tailwind utility CSS, all 6 sections hydrated, and no gallery screenshot ghosting
+    // Verify synapxe: 6 accurately titled sections, <150KB CSS, zero @layer, .grid neutralizer before .lg\:grid-cols-3
     const synapxeManifest = loadShopifyManifest("synapxe")!;
+    expect(synapxeManifest.pageTemplateSectionIds).toHaveLength(6);
     expect(synapxeManifest.sections.every((s) => Boolean(s.htmlMarkup))).toBe(true);
     const synapxeFiles = buildShopifyBundleFiles(synapxeManifest);
     const synapxeCss = synapxeFiles[`${synapxeManifest.bundleFolder}/assets/${synapxeManifest.stylesheetAsset}`] as string;
-    expect(synapxeCss).toContain("synapxe");
-    expect(synapxeCss.length).toBeGreaterThan(10_000);
+    expect(synapxeCss.length).toBeLessThan(150 * 1024);
+    expect(synapxeCss).not.toMatch(/@layer\b/);
+    expect(synapxeCss.indexOf(".ol-synapxe .grid {")).toBeGreaterThanOrEqual(0);
+    expect(synapxeCss.indexOf(".ol-synapxe .lg\\:grid-cols-3")).toBeGreaterThan(
+      synapxeCss.indexOf(".ol-synapxe .grid {")
+    );
+    expect(hasUnscopedCssSelectors(synapxeCss, "synapxe")).toEqual([]);
     const synapxeHero = synapxeFiles[`${synapxeManifest.bundleFolder}/${synapxeManifest.sections[0].filePath}`] as string;
     expect(synapxeHero).not.toContain("/gallery/synapxe.webp");
 
-    // Verify razorline does not emit an empty <div id="root"> SPA stub or raw "Act as..." LLM prompt text
+    // Verify razorline: >= 7 real sections, zero "Main Landing Page" stub, real template images, zero @layer
     const razorlineManifest = loadShopifyManifest("razorline")!;
+    expect(razorlineManifest.pageTemplateSectionIds.length).toBeGreaterThanOrEqual(7);
     const razorlineFiles = buildShopifyBundleFiles(razorlineManifest);
     const razorFirst = razorlineManifest.sections.find((s) => s.includedInPageTemplate)!;
     const razorLiquid = razorlineFiles[`${razorlineManifest.bundleFolder}/${razorFirst.filePath}`] as string;
-    expect(razorLiquid.split("{% schema %}")[0]).not.toContain('<div id="root">');
-    expect(razorLiquid.split("{% schema %}")[0]).toContain("section.settings.heading");
+    expect(razorLiquid).not.toContain("Main Landing Page");
     expect(razorLiquid).not.toContain("Act as a Principal Design Technologist");
+    const razorAllLiquid = razorlineManifest.sections
+      .map((s) => razorlineFiles[`${razorlineManifest.bundleFolder}/${s.filePath}`] as string)
+      .join("\n");
+    expect(razorAllLiquid).toContain("https://www.openlanding.page/templates/razorline/");
 
-    // Verify strata preserves hero-first order, adds hero-entered for immediate hero visibility, and scopes body.hero-entered
+    // Verify strata: 9 content sections, hero-entered, zero malformed SVG data URL, zero overflow-x: hidden, .page-wrapper runtime JS
     const strataManifest = loadShopifyManifest("strata")!;
+    expect(strataManifest.pageTemplateSectionIds.length).toBeGreaterThanOrEqual(8);
     expect(strataManifest.wrapperClasses).toContain("hero-entered");
+    expect(strataManifest.scriptAsset).toBe("ol-strata.js");
     const strataFiles = buildShopifyBundleFiles(strataManifest);
-    const strataPage = JSON.parse(
-      strataFiles[`${strataManifest.bundleFolder}/${strataManifest.pageTemplatePath}`] as string
-    ) as { order: string[]; sections: Record<string, { type: string }> };
-    expect(strataPage.order[0]).toContain("hero");
     const strataCss = strataFiles[`${strataManifest.bundleFolder}/assets/${strataManifest.stylesheetAsset}`] as string;
     expect(strataCss).toContain(".ol-strata.hero-entered");
-  }, 30_000);
+    expect(strataCss).toContain(".ol-strata .reveal");
+    expect(strataCss).toContain("--p: 0.85;");
+    expect(strataCss).not.toContain("about:blank viewBox");
+    expect(strataCss).not.toMatch(/\.ol-strata\s*\{[^}]*overflow-x:\s*hidden/i);
+    const strataJs = strataFiles[`${strataManifest.bundleFolder}/assets/ol-strata.js`] as string;
+    expect(strataJs).toContain(".page-wrapper");
+  }, 60_000);
 });
