@@ -147,7 +147,7 @@ export function buildShopifySectionLiquid(
       max: 160,
       step: 8,
       unit: "px",
-      default: 72,
+      default: section.htmlMarkup ? 0 : 72,
     },
     {
       type: "range",
@@ -157,7 +157,7 @@ export function buildShopifySectionLiquid(
       max: 160,
       step: 8,
       unit: "px",
-      default: 72,
+      default: section.htmlMarkup ? 0 : 72,
     },
   ];
 
@@ -221,15 +221,12 @@ ${
 }`
       : "";
 
-  return `{{ '${manifest.stylesheetAsset}' | asset_url | stylesheet_tag }}
-${googleFontsSnippet}<div
-  class="${prefix} ${prefix}-section"
-  id="ol-{{ section.id }}"
-  data-ol-template="${manifest.slug}"
-  data-ol-section="${section.id}"
-  style="--ol-bg: {{ section.settings.background_color }}; --ol-fg: {{ section.settings.text_color }}; --ol-accent: {{ section.settings.accent_color }}; --ol-pad-top: {{ section.settings.padding_top }}px; --ol-pad-bottom: {{ section.settings.padding_bottom }}px;"
->
-  <div class="${prefix}-inner">
+  const extraClasses = manifest.wrapperClasses ? ` ${manifest.wrapperClasses}` : "";
+
+  const contentMarkup = section.htmlMarkup
+    ? `  ${section.htmlMarkup}
+  <div class="${prefix}-inner">`
+    : `  <div class="${prefix}-inner">
     {%- if section.settings.eyebrow != blank -%}
       <p class="${prefix}-eyebrow">{{ section.settings.eyebrow | escape }}</p>
     {%- endif -%}
@@ -250,7 +247,17 @@ ${googleFontsSnippet}<div
       <div class="${prefix}-media-wrap">
         {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', class: '${prefix}-media', alt: section.settings.image_alt | default: section.settings.image.alt | default: section.settings.heading }}
       </div>
-    {%- endif -%}
+    {%- endif -%}`;
+
+  return `{{ '${manifest.stylesheetAsset}' | asset_url | stylesheet_tag }}
+${googleFontsSnippet}<div
+  class="${prefix} ${prefix}-section${extraClasses}"
+  id="ol-{{ section.id }}"
+  data-ol-template="${manifest.slug}"
+  data-ol-section="${section.id}"
+  style="--ol-bg: {{ section.settings.background_color }}; --ol-fg: {{ section.settings.text_color }}; --ol-accent: {{ section.settings.accent_color }}; --ol-pad-top: {{ section.settings.padding_top }}px; --ol-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+${contentMarkup}
     {%- assign ol_product = section.settings.featured_product -%}
     {%- if ol_product != blank -%}
       <div class="${prefix}-product-card">
