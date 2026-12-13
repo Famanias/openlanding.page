@@ -85,7 +85,7 @@ export function buildShopifySectionLiquid(
       type: "text",
       id: "cta_label",
       label: "Button label",
-      default: isFirst ? "Explore" : "",
+      ...(isFirst ? { default: "Explore" } : {}),
     },
     {
       type: "url",
@@ -101,7 +101,6 @@ export function buildShopifySectionLiquid(
       type: "text",
       id: "image_alt",
       label: "Image alt text",
-      default: "",
     },
     {
       type: "product",
@@ -176,16 +175,25 @@ export function buildShopifySectionLiquid(
       type: "liquid",
       id: "custom_html",
       label: "Interactive island markup",
-      default: "",
     });
   }
+
+  // Shopify's theme compiler rejects blank string defaults in {% schema %} settings.
+  const sanitizedSettings = settings.map((setting) => {
+    if (typeof setting.default === "string" && setting.default.trim() === "") {
+      const rest = { ...setting };
+      delete rest.default;
+      return rest;
+    }
+    return setting;
+  });
 
   const schemaJson = JSON.stringify(
     {
       name: safeSchemaName,
       tag: "section",
       class: `${prefix}-shopify-section`,
-      settings,
+      settings: sanitizedSettings,
       presets: [{ name: safeSchemaName }],
     },
     null,

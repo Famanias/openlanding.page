@@ -4,6 +4,7 @@ import { loadOrBuildWebflowManifest } from "../webflow/loader";
 import type { WebflowTemplateManifest } from "../webflow/manifest";
 import { contrastRatioHex } from "../wordpress/manifest";
 import { loadShopifyManifest } from "./loader";
+import { buildShopifySectionLiquid } from "./bundle-zip";
 import {
   SHOPIFY_MAX_SCHEMA_NAME_CHARS,
   buildShopifyManifest,
@@ -241,5 +242,20 @@ html, body {
     expect(calder?.slug).toBe("calder");
     expect(loadShopifyManifest("../bad")).toBeNull();
     expect(loadShopifyManifest("nonexistent")).toBeNull();
+  });
+
+  it("omits blank string defaults in generated Liquid schema settings", () => {
+    const manifest = loadShopifyManifest("calder")!;
+    for (const section of manifest.sections) {
+      const liquid = buildShopifySectionLiquid(manifest, section, {
+        isFirstPageSection: section.id === manifest.pageTemplateSectionIds[0],
+      });
+      const match = /\{%\s*schema\s*%\}([\s\S]*?)\{%\s*endschema\s*%\}/.exec(liquid);
+      expect(match).not.toBeNull();
+      const schema = JSON.parse(match![1]) as { settings: Array<Record<string, unknown>> };
+      for (const s of schema.settings) {
+        expect(typeof s.default === "string" && s.default.trim() === "").toBe(false);
+      }
+    }
   });
 });
