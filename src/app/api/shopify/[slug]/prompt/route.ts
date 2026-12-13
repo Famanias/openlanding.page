@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { loadShopifyManifest, SHOPIFY_RESPONSE_HEADERS } from "../../../../../lib/shopify/loader";
 import { buildShopifyPromptMarkdown } from "../../../../../lib/shopify/manifest";
 
-export const runtime = "nodejs";
-
 export async function GET(
   _request: Request,
   context: { params: Promise<{ slug: string }> }
