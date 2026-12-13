@@ -22,6 +22,9 @@ describe("/api/mcp route", () => {
         "get_wordpress_section",
         "get_wordpress_prompt",
         "get_elementor_template",
+        "get_shopify_manifest",
+        "get_shopify_section",
+        "get_shopify_prompt",
       ])
     );
   });
@@ -46,7 +49,7 @@ describe("/api/mcp route", () => {
       })
     );
     const listJson = await listRes.json();
-    expect(listJson.result.tools).toHaveLength(9);
+    expect(listJson.result.tools).toHaveLength(12);
   });
 
   it("returns HTTP 202 with empty body for JSON-RPC notifications without an id", async () => {
@@ -116,6 +119,8 @@ describe("/api/mcp route", () => {
           wordpressPromptUrl: "https://www.openlanding.page/api/wordpress/calder/prompt",
           wordpressThemeZipUrl: "https://www.openlanding.page/api/wordpress/calder/theme",
           elementorJsonUrl: "https://www.openlanding.page/api/wordpress/calder/elementor",
+          shopifyPromptUrl: "https://www.openlanding.page/api/shopify/calder/prompt",
+          shopifyBundleUrl: "https://www.openlanding.page/api/shopify/calder/bundle",
         }),
       ]),
     );
@@ -152,6 +157,36 @@ describe("/api/mcp route", () => {
     expect(badSection.result.isError).toBe(true);
     const badBuilder = await callTool("get_wordpress_prompt", { slug: "calder", builder: "divi" });
     expect(badBuilder.result.isError).toBe(true);
+
+    const shopifyManifestOut = await callTool("get_shopify_manifest", { slug: "calder" });
+    expect(shopifyManifestOut.result.isError).toBeFalsy();
+    const shopifyManifest = JSON.parse(shopifyManifestOut.result.content[0].text);
+    expect(shopifyManifest.pageTemplatePath).toBe("templates/page.calder.json");
+    expect(shopifyManifest.stylesheetAsset).toBe("ol-calder.css");
+    expect(shopifyManifest.pageTemplateSectionIds.length).toBeGreaterThan(0);
+
+    const shopifySectionOut = await callTool("get_shopify_section", {
+      slug: "calder",
+      sectionId: shopifyManifest.sections[0].id,
+    });
+    expect(shopifySectionOut.result.isError).toBeFalsy();
+    const shopifySection = JSON.parse(shopifySectionOut.result.content[0].text);
+    expect(shopifySection.section.filePath).toMatch(/^sections\/ol-calder-.*\.liquid$/);
+    expect(shopifySection.sectionLiquid).toContain("{% schema %}");
+    expect(shopifySection.sectionLiquid).toContain("ol-calder.css");
+
+    const shopifyPrompt = await callTool("get_shopify_prompt", { slug: "calder" });
+    expect(shopifyPrompt.result.isError).toBeFalsy();
+    expect(shopifyPrompt.result.content[0].text).toContain("shopify-store-tools");
+    expect(shopifyPrompt.result.content[0].text).toContain("SHOPIFY_ADMIN_ACCESS_TOKEN");
+
+    const badShopifySlug = await callTool("get_shopify_manifest", { slug: "../bad" });
+    expect(badShopifySlug.result.isError).toBe(true);
+    const badShopifySection = await callTool("get_shopify_section", {
+      slug: "calder",
+      sectionId: "section-999",
+    });
+    expect(badShopifySection.result.isError).toBe(true);
   });
 
   it("returns structured JSON-RPC and tool errors for invalid JSON, unknown methods, and unknown slugs", async () => {

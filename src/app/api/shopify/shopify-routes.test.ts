@@ -1,0 +1,78 @@
+import JSZip from "jszip";
+import { describe, expect, it } from "vitest";
+import { GET as getBundle } from "./[slug]/bundle/route";
+import { GET as getPrompt } from "./[slug]/prompt/route";
+
+function routeContext(slug: string) {
+  return { params: Promise.resolve({ slug }) };
+}
+
+describe("Shopify API routes", () => {
+  it("GET /api/shopify/calder/prompt returns Markdown playbook with expected headers", async () => {
+    const res = await getPrompt(
+      new Request("https://www.openlanding.page/api/shopify/calder/prompt"),
+      routeContext("calder")
+    );
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=3600, s-maxage=86400");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+
+    const text = await res.text();
+    expect(text).toContain("SHOPIFY_STORE_DOMAIN");
+    expect(text).toContain("SHOPIFY_ADMIN_ACCESS_TOKEN");
+    expect(text).toContain("shopify-store-tools");
+    expect(text).toContain("templates/page.calder.json");
+  });
+
+  it("GET /api/shopify/calder/bundle returns a valid OS 2.0 overlay zip", async () => {
+    const res = await getBundle(
+      new Request("https://www.openlanding.page/api/shopify/calder/bundle"),
+      routeContext("calder")
+    );
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/zip");
+    expect(res.headers.get("content-disposition")).toBe(
+      'attachment; filename="openlanding-calder-shopify.zip"'
+    );
+    expect(res.headers.get("cache-control")).toBe("public, max-age=3600, s-maxage=86400");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+
+    const zip = await JSZip.loadAsync(new Uint8Array(await res.arrayBuffer()));
+    const names = Object.keys(zip.files);
+    expect(names).toContain("openlanding-calder-shopify/templates/page.calder.json");
+    expect(names).toContain("openlanding-calder-shopify/assets/ol-calder.css");
+    expect(names).toContain("openlanding-calder-shopify/README.md");
+    expect(names.some((n) => /^openlanding-calder-shopify\/sections\/ol-calder-.*\.liquid$/.test(n))).toBe(true);
+  });
+
+  it("normalizes uppercase slugs and returns 404 with nosniff for invalid or traversal slugs", async () => {
+    const upperPrompt = await getPrompt(
+      new Request("https://www.openlanding.page/api/shopify/CALDER/prompt"),
+      routeContext("CALDER")
+    );
+    expect(upperPrompt.status).toBe(200);
+
+    const upperBundle = await getBundle(
+      new Request("https://www.openlanding.page/api/shopify/CALDER/bundle"),
+      routeContext("CALDER")
+    );
+    expect(upperBundle.status).toBe(200);
+
+    for (const badSlug of ["../secrets", "nonexistent-slug", "", "calder/../../etc"]) {
+      const pRes = await getPrompt(
+        new Request("https://www.openlanding.page/api/shopify/bad/prompt"),
+        routeContext(badSlug)
+      );
+      expect(pRes.status, `prompt ${badSlug}`).toBe(404);
+      expect(pRes.headers.get("x-content-type-options")).toBe("nosniff");
+
+      const bRes = await getBundle(
+        new Request("https://www.openlanding.page/api/shopify/bad/bundle"),
+        routeContext(badSlug)
+      );
+      expect(bRes.status, `bundle ${badSlug}`).toBe(404);
+      expect(bRes.headers.get("x-content-type-options")).toBe("nosniff");
+    }
+  });
+});

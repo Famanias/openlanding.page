@@ -17,15 +17,17 @@ describe("detail, dialog, and snippet conversion actions", () => {
     await copyTextAndTrack(() => "# webflow", PROMPT_COPY_EVENT.webflow, { slug: "calder" }, { writeText, track });
     await copyTextAndTrack(() => "# wp", PROMPT_COPY_EVENT.wordpress, { slug: "calder" }, { writeText, track });
     await copyTextAndTrack(() => "# el", PROMPT_COPY_EVENT.elementor, { slug: "calder" }, { writeText, track });
+    await copyTextAndTrack(() => "# shopify", PROMPT_COPY_EVENT.shopify, { slug: "calder" }, { writeText, track });
     await copyTextAndTrack(() => OPENLANDING_MCP_CONFIG_JSON, PROMPT_COPY_EVENT.mcp, { slug: "calder" }, { writeText, track });
     await copyTextAndTrack(() => "claude mcp add ...", "snippet_copy", undefined, { writeText, track });
 
-    expect(writeText).toHaveBeenCalledTimes(6);
+    expect(writeText).toHaveBeenCalledTimes(7);
     expect(track.mock.calls).toEqual([
       ["prompt_copy", { slug: "calder" }],
       ["webflow_prompt_copy", { slug: "calder" }],
       ["wordpress_prompt_copy", { slug: "calder" }],
       ["elementor_prompt_copy", { slug: "calder" }],
+      ["shopify_prompt_copy", { slug: "calder" }],
       ["mcp_config_copy", { slug: "calder" }],
       ["snippet_copy", undefined],
     ]);
@@ -69,6 +71,10 @@ describe("detail, dialog, and snippet conversion actions", () => {
     expect(dialogHtml).toContain("Copy CALDER prompt");
     expect(dialogHtml).toContain('href="/api/wordpress/calder/theme"');
     expect(dialogHtml).toContain('href="/api/wordpress/calder/elementor?download=1"');
+    expect(dialogHtml).toContain("Copy Shopify prompt");
+    expect(dialogHtml).toContain('href="/api/shopify/calder/bundle"');
+    expect(dialogHtml).toContain('download="openlanding-calder-shopify.zip"');
+    expect(dialogHtml).toContain("Shopify OS 2.0 (.zip)");
 
     const snippetHtml = renderToStaticMarkup(<CopySnippet value="claude mcp add" label="Terminal" />);
     expect(snippetHtml).toContain("claude mcp add");
