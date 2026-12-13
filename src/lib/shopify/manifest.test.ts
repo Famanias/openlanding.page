@@ -26,6 +26,7 @@ function makeMinimalWebflowManifest(
     liveUrl: `${SITE_URL}/calder`,
     webflowPromptUrl: `${SITE_URL}/api/webflow/calder/prompt`,
     variables: {
+      collectionName: "CALDER",
       colors: [
         { name: "Color / Paper", cssVar: "--color-bg", value: "#0f1110", isCustomExpression: false },
         { name: "Color / Ink", cssVar: "--color-ink", value: "#f4f1e9", isCustomExpression: false },
@@ -147,6 +148,7 @@ describe("shopify manifest", () => {
     const darkOnDark = resolveShopifyPalette(
       makeMinimalWebflowManifest({
         variables: {
+          collectionName: "CALDER",
           colors: [
             { name: "BG", cssVar: "--color-bg", value: "#101010", isCustomExpression: false },
             { name: "Ink", cssVar: "--color-ink", value: "#181818", isCustomExpression: false },
@@ -163,6 +165,7 @@ describe("shopify manifest", () => {
     const oklchOnly = resolveShopifyPalette(
       makeMinimalWebflowManifest({
         variables: {
+          collectionName: "CALDER",
           colors: [{ name: "BG", cssVar: "--color-bg", value: "oklch(0.2 0.02 250)", isCustomExpression: false }],
           fonts: [],
           sizes: [],
