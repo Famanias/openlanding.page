@@ -5,7 +5,6 @@ import { loadShopifyManifest } from "./loader";
 import {
   SHOPIFY_MAX_SCHEMA_NAME_CHARS,
   SHOPIFY_MAX_TEMPLATE_SECTIONS,
-  buildShopifyManifest,
 } from "./manifest";
 import {
   buildShopifyBundleFiles,
