@@ -1,4 +1,5 @@
 import JSZip from "jszip";
+import { scopeShopifyCss } from "./css-scoper";
 import {
   SHOPIFY_MAX_SCHEMA_NAME_CHARS,
   SHOPIFY_MAX_TEMPLATE_SECTIONS,
@@ -209,56 +210,25 @@ export function buildShopifySectionLiquid(
 `
     : "";
 
+  const shouldLoadScript =
+    Boolean(manifest.scriptAsset) &&
+    (isFirst || section.deliveryMode === "hybrid-liquid-island");
+
+  const scriptTag = shouldLoadScript
+    ? `  <script type="module" src="{{ '${manifest.scriptAsset}' | asset_url }}" defer></script>\n`
+    : "";
+
   const hybridSnippet =
     section.deliveryMode === "hybrid-liquid-island"
       ? `    <div class="ol-embed-stage" data-ol-embed="${manifest.slug}-${section.id}">
       {{ section.settings.custom_html }}
-    </div>
-${
-  manifest.scriptAsset
-    ? `    <script type="module" src="{{ '${manifest.scriptAsset}' | asset_url }}" defer></script>\n`
-    : ""
-}`
+    </div>\n`
       : "";
 
-  const extraClasses = manifest.wrapperClasses ? ` ${manifest.wrapperClasses}` : "";
+  const rootClasses = manifest.wrapperClasses ? ` ${manifest.wrapperClasses}` : "";
+  const canvasClasses = manifest.canvasClasses ? ` ${manifest.canvasClasses}` : "";
 
-  const contentMarkup = section.htmlMarkup
-    ? `  ${section.htmlMarkup}
-  <div class="${prefix}-inner">`
-    : `  <div class="${prefix}-inner">
-    {%- if section.settings.eyebrow != blank -%}
-      <p class="${prefix}-eyebrow">{{ section.settings.eyebrow | escape }}</p>
-    {%- endif -%}
-    {%- if section.settings.heading != blank -%}
-      <${headingTag} class="${prefix}-heading">{{ section.settings.heading | escape }}</${headingTag}>
-    {%- endif -%}
-    {%- if section.settings.body != blank -%}
-      <div class="${prefix}-body rte">{{ section.settings.body }}</div>
-    {%- endif -%}
-    {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
-      <div class="${prefix}-actions">
-        <a class="${prefix}-cta" href="{{ section.settings.cta_url }}">
-          {{ section.settings.cta_label | escape }}
-        </a>
-      </div>
-    {%- endif -%}
-    {%- if section.settings.image != blank -%}
-      <div class="${prefix}-media-wrap">
-        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', class: '${prefix}-media', alt: section.settings.image_alt | default: section.settings.image.alt | default: section.settings.heading }}
-      </div>
-    {%- endif -%}`;
-
-  return `{{ '${manifest.stylesheetAsset}' | asset_url | stylesheet_tag }}
-${googleFontsSnippet}<div
-  class="${prefix} ${prefix}-section${extraClasses}"
-  id="ol-{{ section.id }}"
-  data-ol-template="${manifest.slug}"
-  data-ol-section="${section.id}"
-  style="--ol-bg: {{ section.settings.background_color }}; --ol-fg: {{ section.settings.text_color }}; --ol-accent: {{ section.settings.accent_color }}; --ol-pad-top: {{ section.settings.padding_top }}px; --ol-pad-bottom: {{ section.settings.padding_bottom }}px;"
->
-${contentMarkup}
-    {%- assign ol_product = section.settings.featured_product -%}
+  const commerceMarkup = `    {%- assign ol_product = section.settings.featured_product -%}
     {%- if ol_product != blank -%}
       <div class="${prefix}-product-card">
         {%- if ol_product.featured_image != blank -%}
@@ -301,9 +271,53 @@ ${contentMarkup}
           </article>
         {%- endfor -%}
       </div>
+    {%- endif -%}`;
+
+  const bodyMarkup = section.htmlMarkup
+    ? `  <div class="${prefix}-canvas${canvasClasses}">
+    ${section.htmlMarkup}
+  </div>
+  {%- if section.settings.featured_product != blank or section.settings.featured_collection != blank -%}
+  <div class="${prefix}-inner">
+${commerceMarkup}
+  </div>
+  {%- endif -%}
+${hybridSnippet}${scriptTag}`
+    : `  <div class="${prefix}-inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="${prefix}-eyebrow">{{ section.settings.eyebrow | escape }}</p>
     {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <${headingTag} class="${prefix}-heading">{{ section.settings.heading | escape }}</${headingTag}>
+    {%- endif -%}
+    {%- if section.settings.body != blank -%}
+      <div class="${prefix}-body rte">{{ section.settings.body }}</div>
+    {%- endif -%}
+    {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+      <div class="${prefix}-actions">
+        <a class="${prefix}-cta" href="{{ section.settings.cta_url }}">
+          {{ section.settings.cta_label | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+    {%- if section.settings.image != blank -%}
+      <div class="${prefix}-media-wrap">
+        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', class: '${prefix}-media', alt: section.settings.image_alt | default: section.settings.image.alt | default: section.settings.heading }}
+      </div>
+    {%- endif -%}
+${commerceMarkup}
 ${hybridSnippet}  </div>
-</div>
+${scriptTag}`;
+
+  return `{{ '${manifest.stylesheetAsset}' | asset_url | stylesheet_tag }}
+${googleFontsSnippet}<div
+  class="${prefix} ${prefix}-section${rootClasses}"
+  id="ol-{{ section.id }}"
+  data-ol-template="${manifest.slug}"
+  data-ol-section="${section.id}"
+  style="--ol-bg: {{ section.settings.background_color }}; --ol-fg: {{ section.settings.text_color }}; --ol-accent: {{ section.settings.accent_color }}; --ol-pad-top: {{ section.settings.padding_top }}px; --ol-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+${bodyMarkup}</div>
 
 {% schema %}
 ${schemaJson}
@@ -427,33 +441,41 @@ export function buildShopifyOverlayCss(manifest: ShopifyTemplateManifest): strin
 }
 `;
 
-  const headBlocks = manifest.customCodeBlocks
-    .filter((b) => b.location === "head" && b.code.trim().length > 0)
-    .map((b) => b.code.trim())
-    .join("\n\n");
-
   const parts = [baseCss];
   if (manifest.compiledCss?.trim()) {
     parts.push(manifest.compiledCss.trim());
-  }
-  if (headBlocks) {
-    parts.push(headBlocks);
+  } else {
+    const headBlocks = manifest.customCodeBlocks
+      .filter((b) => b.location === "head" && b.code.trim().length > 0)
+      .map((b) => b.code.trim())
+      .join("\n\n");
+    if (headBlocks) {
+      parts.push(scopeShopifyCss(headBlocks, { slug: manifest.slug }));
+    }
   }
   return `${parts.join("\n\n")}\n`;
 }
 
 export function buildShopifyOverlayJs(manifest: ShopifyTemplateManifest): string | null {
+  // Exclude HTML <script> tags or top-level ES import snippets that cannot run inside an IIFE.
   const footerBlocks = manifest.customCodeBlocks
-    .filter((b) => b.location === "footer" && b.code.trim().length > 0)
+    .filter(
+      (b) =>
+        b.location === "footer" &&
+        b.code.trim().length > 0 &&
+        !/<script\b|\bimport\s+[\w*{]/i.test(b.code)
+    )
     .map((b) => b.code.trim());
 
-  if (footerBlocks.length === 0) return null;
+  if (footerBlocks.length === 0 && !manifest.needsScrollRuntime) return null;
 
   const slugLiteral = JSON.stringify(manifest.slug);
+  const prefixLiteral = JSON.stringify(manifest.assetPrefix);
   return `/* OpenLanding Shopify OS 2.0 Runtime: ${manifest.title} (${manifest.slug}) */
 (() => {
   if (typeof window === "undefined") return;
   const slug = ${slugLiteral};
+  const prefix = ${prefixLiteral};
   window.__olRuntime = window.__olRuntime || {};
   if (window.__olRuntime[slug]) return;
 
@@ -461,9 +483,64 @@ export function buildShopifyOverlayJs(manifest: ShopifyTemplateManifest): string
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  let rafId = 0;
+  const updateScrollProgress = () => {
+    rafId = 0;
+    const vh = window.innerHeight || 900;
+    const sections = document.querySelectorAll("." + prefix + " section");
+    for (const sec of sections) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.height <= vh * 1.15) continue;
+      const isHero = sec.classList.contains("hero") || sec.id === "top";
+      const span = Math.max(1, rect.height - vh);
+      let p = Math.min(1, Math.max(0, -rect.top / span));
+      if (!isHero && rect.top < vh * 0.65) {
+        p = Math.max(0.75, p);
+      }
+      sec.style.setProperty("--p", p.toFixed(4));
+    }
+  };
+
+  const scheduleUpdate = () => {
+    if (!rafId) rafId = window.requestAnimationFrame(updateScrollProgress);
+  };
+
   const init = () => {
-    if (prefersReducedMotion) return;
-${footerBlocks.map((code) => `    // Runtime block\n    (() => {\n${code}\n    })();`).join("\n")}
+    const revealEls = document.querySelectorAll(
+      "." + prefix + " .reveal, ." + prefix + " [data-reveal], ." + prefix + " [data-hf-reveal], ." + prefix + " [data-sx-reveal]"
+    );
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view", "is-visible");
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { rootMargin: "0px 0px -5% 0px" }
+      );
+      for (const el of revealEls) {
+        el.classList.add("in-view", "is-visible");
+        io.observe(el);
+      }
+    } else {
+      for (const el of revealEls) {
+        el.classList.add("in-view", "is-visible");
+      }
+    }
+
+    if (!prefersReducedMotion) {
+      updateScrollProgress();
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate, { passive: true });
+      const pageWrapper = document.querySelector(".page-wrapper");
+      if (pageWrapper) {
+        pageWrapper.addEventListener("scroll", scheduleUpdate, { passive: true });
+      }
+${footerBlocks.map((code) => `      (() => {\n${code}\n      })();`).join("\n")}
+    }
   };
 
   window.__olRuntime[slug] = { init };

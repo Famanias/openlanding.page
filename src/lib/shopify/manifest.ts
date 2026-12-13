@@ -12,6 +12,7 @@ import {
   parseHexColor,
   sanitizeFontFallback,
 } from "../wordpress/manifest";
+import { scopeShopifyCss } from "./css-scoper";
 
 export const SHOPIFY_MAX_SCHEMA_NAME_CHARS = 25 as const;
 export const SHOPIFY_MAX_TEMPLATE_SECTIONS = 25 as const;
@@ -61,7 +62,9 @@ export interface ShopifyTemplateManifest {
   slug: WebflowTemplateManifest["slug"];
   assetPrefix: string;
   wrapperClasses?: string;
+  canvasClasses?: string;
   compiledCss?: string;
+  needsScrollRuntime?: boolean;
   bundleFolder: string;
   templateSuffix: string;
   pageTemplatePath: string;
@@ -229,42 +232,12 @@ export function normalizeShopifyCss(
   slug: string,
   fonts: WebflowTemplateManifest["variables"]["fonts"]
 ): string {
-  const scopeClass = `.ol-${slug}`;
-  let normalized = stripDataUrls(css);
-
-  normalized = normalized.replace(/@theme(?:\s+(?:inline|static))?\s*\{/g, `${scopeClass} {`);
-
-  // Scope top-level :root, html, and body selectors (including body.hero-entered) without touching .body-copy or @keyframes.
-  normalized = normalized.replace(
-    /(^|[}{;\s,])(?::root|html|body)(?=\s*[{,.#[:])/gm,
-    `$1${scopeClass}`
-  );
-
-  // Rewrite root-relative asset paths (/...) to canonical origin while preserving protocol-relative (//...) URLs.
-  normalized = normalized.replace(
-    /url\(\s*(['"]?)(\/(?!\/)[^)'"\s][^)'"]*?)\1\s*\)/g,
-    (_match, quote: string, assetPath: string) => `url(${quote}${SITE_URL}${assetPath}${quote})`
-  );
-
-  const seenVars = new Set<string>();
-  const fontDeclarations: string[] = [];
-
-  for (const font of fonts) {
-    const googleFont = font.googleFont?.trim();
-    if (!googleFont || seenVars.has(font.cssVar)) continue;
-    const varRefRe = new RegExp(`var\\(\\s*${escapeRegExp(font.cssVar)}\\s*(?:,|\\))`);
-    if (!varRefRe.test(normalized)) continue;
-
-    seenVars.add(font.cssVar);
-    const fallback = sanitizeFontFallback(font.fallback);
-    fontDeclarations.push(`  ${font.cssVar}: "${googleFont}", ${fallback};`);
-  }
-
-  if (fontDeclarations.length > 0) {
-    normalized = `${normalized.trimEnd()}\n\n${scopeClass} {\n${fontDeclarations.join("\n")}\n}`;
-  }
-
-  return normalized;
+  return scopeShopifyCss(css, {
+    slug,
+    fonts,
+    includeHostNeutralizer: false,
+    includeVisibilityFloor: false,
+  });
 }
 
 function formatShopifyFontFamily(family: string, fallback: string): string {
