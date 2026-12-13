@@ -12,9 +12,10 @@ describe("/mcp page", () => {
     expect(meta.title).toContain("OpenLanding MCP");
     expect(meta.description).toContain("WordPress");
     expect(meta.description).toContain("Elementor");
+    expect(meta.description).toContain("Shopify");
   });
 
-  it("server-renders setup tabs, platform pairing tabs, direct WordPress/Elementor exports, and all 9 MCP tools", async () => {
+  it("server-renders setup tabs, platform pairing tabs, direct WordPress/Elementor/Shopify exports, and all 12 MCP tools", async () => {
     const html = renderToStaticMarkup(await McpPage());
     expect(html).toContain('class="site-header"');
     expect(html).toContain('class="site-footer"');
@@ -32,6 +33,15 @@ describe("/mcp page", () => {
     expect(html).toContain('href="/api/wordpress/calder/theme"');
     expect(html).toContain('href="/api/wordpress/calder/elementor?download=1"');
     expect(html).toContain('href="/api/wordpress/calder/prompt"');
+    expect(html).toContain("Shopify (Admin MCP)");
+    expect(html).toContain("shopify-store-tools@latest");
+    expect(html).toContain("SHOPIFY_STORE_DOMAIN");
+    expect(html).toContain("SHOPIFY_ADMIN_ACCESS_TOKEN");
+    expect(html).toContain("get_shopify_manifest");
+    expect(html).toContain("get_shopify_section");
+    expect(html).toContain("get_shopify_prompt");
+    expect(html).toContain('href="/api/shopify/calder/bundle"');
+    expect(html).toContain('href="/api/shopify/calder/prompt"');
     expect(html).toContain('href="/mcp.md"');
     expect(html).toContain("claude mcp add --transport http openlanding");
     expect(html).toContain(".cursor/mcp.json");
