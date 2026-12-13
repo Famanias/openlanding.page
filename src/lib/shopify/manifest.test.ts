@@ -27,10 +27,10 @@ function makeMinimalWebflowManifest(
     webflowPromptUrl: `${SITE_URL}/api/webflow/calder/prompt`,
     variables: {
       colors: [
-        { name: "Color / Paper", cssVar: "--color-bg", value: "#0f1110" },
-        { name: "Color / Ink", cssVar: "--color-ink", value: "#f4f1e9" },
-        { name: "Color / Error", cssVar: "--color-error", value: "#ff4444" },
-        { name: "Color / Accent", cssVar: "--color-accent", value: "#daf0bc" },
+        { name: "Color / Paper", cssVar: "--color-bg", value: "#0f1110", isCustomExpression: false },
+        { name: "Color / Ink", cssVar: "--color-ink", value: "#f4f1e9", isCustomExpression: false },
+        { name: "Color / Error", cssVar: "--color-error", value: "#ff4444", isCustomExpression: false },
+        { name: "Color / Accent", cssVar: "--color-accent", value: "#daf0bc", isCustomExpression: false },
       ],
       fonts: [
         {
@@ -50,7 +50,7 @@ function makeMinimalWebflowManifest(
         index: 1,
         title: "Sticky Header & Mobile Drawer (`Header.tsx`)",
         summary: "Top navigation bar.",
-        deliveryMode: "native-elements",
+        deliveryMode: "native-whtml",
         cssSelectors: [".header"],
       },
       {
@@ -58,7 +58,7 @@ function makeMinimalWebflowManifest(
         index: 2,
         title: "Top Navigation & Diagonal Split Hero (`DaymarkPage.tsx`)",
         summary: "Hero section with CTA.",
-        deliveryMode: "native-elements",
+        deliveryMode: "native-whtml",
         cssSelectors: [".hero"],
       },
       {
@@ -66,7 +66,7 @@ function makeMinimalWebflowManifest(
         index: 3,
         title: "Final CTA, Convergence Reactor & Footer",
         summary: "Closing CTA and footer.",
-        deliveryMode: "native-elements",
+        deliveryMode: "native-whtml",
         cssSelectors: [".cta-footer"],
       },
       {
@@ -74,7 +74,7 @@ function makeMinimalWebflowManifest(
         index: 4,
         title: "Editorial Footer (`Footer.tsx`)",
         summary: "Standalone colophon footer.",
-        deliveryMode: "native-elements",
+        deliveryMode: "native-whtml",
         cssSelectors: [".footer"],
       },
     ],
@@ -120,7 +120,7 @@ describe("shopify manifest", () => {
             index: 1,
             title: "Header (`Header.tsx`)",
             summary: "Header",
-            deliveryMode: "native-elements",
+            deliveryMode: "native-whtml",
             cssSelectors: [],
           },
           {
@@ -128,7 +128,7 @@ describe("shopify manifest", () => {
             index: 2,
             title: "Footer (`Footer.tsx`)",
             summary: "Footer",
-            deliveryMode: "native-elements",
+            deliveryMode: "native-whtml",
             cssSelectors: [],
           },
         ],
@@ -148,8 +148,8 @@ describe("shopify manifest", () => {
       makeMinimalWebflowManifest({
         variables: {
           colors: [
-            { name: "BG", cssVar: "--color-bg", value: "#101010" },
-            { name: "Ink", cssVar: "--color-ink", value: "#181818" },
+            { name: "BG", cssVar: "--color-bg", value: "#101010", isCustomExpression: false },
+            { name: "Ink", cssVar: "--color-ink", value: "#181818", isCustomExpression: false },
           ],
           fonts: [],
           sizes: [],
@@ -163,7 +163,7 @@ describe("shopify manifest", () => {
     const oklchOnly = resolveShopifyPalette(
       makeMinimalWebflowManifest({
         variables: {
-          colors: [{ name: "BG", cssVar: "--color-bg", value: "oklch(0.2 0.02 250)" }],
+          colors: [{ name: "BG", cssVar: "--color-bg", value: "oklch(0.2 0.02 250)", isCustomExpression: false }],
           fonts: [],
           sizes: [],
         },
