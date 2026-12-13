@@ -39,7 +39,13 @@ function extractTopLevelTags(html: string, tagName: string): string[] {
 }
 
 function sanitizeExtractedHtml(html: string, assets: readonly WebflowAssetEntry[]): string {
-  const imageAssets = assets.filter((a) => a.contentType.startsWith("image/") && !/^data:/i.test(a.publicPath));
+  // Exclude gallery capture screenshots so we never inject a full-page screenshot behind live hero text.
+  const imageAssets = assets.filter(
+    (a) =>
+      a.contentType.startsWith("image/") &&
+      !/^data:/i.test(a.publicPath) &&
+      !/\/gallery\/|preview-1600/i.test(a.publicPath)
+  );
   let assetIdx = 0;
 
   let clean = html
@@ -104,10 +110,14 @@ export function loadStandaloneTemplateHtml(
   const bodyContent = bodyMatch[2].replace(/<script\b[\s\S]*?<\/script>/gi, "");
 
   // Capture outer site wrapper class (e.g. "cr-site") inside #standalone-root if present.
+  // Also add ready-state classes (is-loaded, hero-entered, is-ready) when template CSS gates initial hero visibility on them.
   const rootMatch = /<div\b[^>]*id=["']standalone-root["'][^>]*>\s*<div\b[^>]*class=["']([^"']+)["']/i.exec(
     bodyContent
   );
-  const wrapperClasses = [bodyClassMatch?.[1], rootMatch?.[1]]
+  const readyClasses = ["is-loaded", "hero-entered", "is-ready"].filter(
+    (cls) => extractedCss && new RegExp(`\\.${cls}\\b`).test(extractedCss)
+  );
+  const wrapperClasses = [bodyClassMatch?.[1], rootMatch?.[1], ...readyClasses]
     .filter((v): v is string => Boolean(v && v.trim()))
     .join(" ");
 
@@ -115,8 +125,10 @@ export function loadStandaloneTemplateHtml(
   const footers = extractTopLevelTags(bodyContent, "footer");
 
   const mainMatch = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(bodyContent);
+  const mainSections = mainMatch ? extractTopLevelTags(mainMatch[1], "section") : [];
+  const allBodySections = extractTopLevelTags(bodyContent, "section");
+  const rawSections = allBodySections.length > mainSections.length ? allBodySections : mainSections;
   const contentScope = mainMatch ? mainMatch[1] : bodyContent;
-  const rawSections = extractTopLevelTags(contentScope, "section");
 
   const contentSections = rawSections.map((s) => sanitizeExtractedHtml(s, assets)).filter(Boolean);
   const headerHtml = headers[0] ? sanitizeExtractedHtml(headers[0], assets) : null;

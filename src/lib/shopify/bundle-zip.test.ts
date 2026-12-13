@@ -133,29 +133,34 @@ describe("shopify bundle-zip", () => {
       expect(zipBytes.byteLength, `${slug} zip size`).toBeLessThan(500 * 1024);
     }
 
-    // Verify synapxe includes compiled Tailwind utility CSS
+    // Verify synapxe includes compiled Tailwind utility CSS, all 6 sections hydrated, and no gallery screenshot ghosting
     const synapxeManifest = loadShopifyManifest("synapxe")!;
+    expect(synapxeManifest.sections.every((s) => Boolean(s.htmlMarkup))).toBe(true);
     const synapxeFiles = buildShopifyBundleFiles(synapxeManifest);
     const synapxeCss = synapxeFiles[`${synapxeManifest.bundleFolder}/assets/${synapxeManifest.stylesheetAsset}`] as string;
     expect(synapxeCss).toContain("synapxe");
     expect(synapxeCss.length).toBeGreaterThan(10_000);
+    const synapxeHero = synapxeFiles[`${synapxeManifest.bundleFolder}/${synapxeManifest.sections[0].filePath}`] as string;
+    expect(synapxeHero).not.toContain("/gallery/synapxe.webp");
 
-    // Verify razorline does not emit an empty <div id="root"> SPA stub
+    // Verify razorline does not emit an empty <div id="root"> SPA stub or raw "Act as..." LLM prompt text
     const razorlineManifest = loadShopifyManifest("razorline")!;
     const razorlineFiles = buildShopifyBundleFiles(razorlineManifest);
     const razorFirst = razorlineManifest.sections.find((s) => s.includedInPageTemplate)!;
     const razorLiquid = razorlineFiles[`${razorlineManifest.bundleFolder}/${razorFirst.filePath}`] as string;
     expect(razorLiquid.split("{% schema %}")[0]).not.toContain('<div id="root">');
     expect(razorLiquid.split("{% schema %}")[0]).toContain("section.settings.heading");
+    expect(razorLiquid).not.toContain("Act as a Principal Design Technologist");
 
-    // Verify strata preserves hero-first order and includes compiled CSS
+    // Verify strata preserves hero-first order, adds hero-entered for immediate hero visibility, and scopes body.hero-entered
     const strataManifest = loadShopifyManifest("strata")!;
+    expect(strataManifest.wrapperClasses).toContain("hero-entered");
     const strataFiles = buildShopifyBundleFiles(strataManifest);
     const strataPage = JSON.parse(
       strataFiles[`${strataManifest.bundleFolder}/${strataManifest.pageTemplatePath}`] as string
     ) as { order: string[]; sections: Record<string, { type: string }> };
     expect(strataPage.order[0]).toContain("hero");
     const strataCss = strataFiles[`${strataManifest.bundleFolder}/assets/${strataManifest.stylesheetAsset}`] as string;
-    expect(strataCss).toContain(".hero");
+    expect(strataCss).toContain(".ol-strata.hero-entered");
   }, 30_000);
 });

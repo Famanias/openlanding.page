@@ -412,6 +412,11 @@ export function buildShopifyOverlayCss(manifest: ShopifyTemplateManifest): strin
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   margin-top: 24px;
 }
+.${prefix}-section [data-reveal],
+.${prefix}-section [data-hf-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .${prefix}-section *,
   .${prefix}-section *::before,

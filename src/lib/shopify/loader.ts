@@ -26,6 +26,7 @@ export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | nul
   let contentIdx = 0;
   const hydratedSections = manifest.sections.map((section) => {
     let htmlMarkup: string | undefined;
+    let summary = section.summary;
     if (section.role === "chrome-header" && standalone.headerHtml) {
       htmlMarkup = standalone.headerHtml;
     } else if (section.role === "chrome-footer" && standalone.footerHtml) {
@@ -37,9 +38,16 @@ export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | nul
       } else if (contentIdx === 0 && standalone.fallbackBodyHtml) {
         htmlMarkup = standalone.fallbackBodyHtml;
         contentIdx += 1;
+      } else if (/^act as\b/i.test(summary.trim())) {
+        // Never leak raw LLM prompt instructions into client-only SPA fallback sections.
+        summary = manifest.description;
       }
     }
-    return htmlMarkup ? { ...section, htmlMarkup } : section;
+    return {
+      ...section,
+      summary,
+      ...(htmlMarkup ? { htmlMarkup } : {}),
+    };
   });
 
   const compiledCss = standalone.extractedCss
