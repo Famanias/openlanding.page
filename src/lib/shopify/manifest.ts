@@ -233,7 +233,7 @@ export function normalizeShopifyCss(
 
   // Scope top-level :root, html, and body selectors without touching class names (.body-copy) or @keyframes.
   normalized = normalized.replace(
-    /(^|[}\s,])(?::root|html|body)(?=\s*[{,])/gm,
+    /(^|[}{;\s,])(?::root|html|body)(?=\s*[{,])/gm,
     `$1${scopeClass}`
   );
 

@@ -112,5 +112,7 @@ describe("brand and about discovery", () => {
     expect(txt).toContain("https://www.openlanding.page/guides/free-html-to-figma");
     expect(txt).toContain("/api/wordpress/<slug>/theme");
     expect(txt).toContain("/api/wordpress/<slug>/elementor");
+    expect(txt).toContain("/api/shopify/<slug>/bundle");
+    expect(txt).toContain("/api/shopify/<slug>/prompt");
   });
 });
