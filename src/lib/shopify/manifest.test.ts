@@ -24,6 +24,8 @@ function makeMinimalWebflowManifest(
     description: "Architectural landing page.",
     stack: "Next.js",
     liveUrl: `${SITE_URL}/calder`,
+    downloadUrl: null,
+    manifestUrl: `${SITE_URL}/copy/calder-webflow.json`,
     webflowPromptUrl: `${SITE_URL}/api/webflow/calder/prompt`,
     variables: {
       collectionName: "CALDER",
