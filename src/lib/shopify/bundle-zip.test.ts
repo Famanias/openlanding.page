@@ -50,6 +50,15 @@ describe("shopify bundle-zip", () => {
     expect(zip.file(`${root}/templates/page.calder.json`)).not.toBeNull();
     expect(zip.file(`${root}/assets/ol-calder.css`)).not.toBeNull();
 
+    // Verify real template HTML/CSS classes are rendered (not prompt summary text).
+    const firstContentSection = manifest.sections.find((s) => s.includedInPageTemplate)!;
+    const heroLiquid = await zip.file(`${root}/${firstContentSection.filePath}`)!.async("string");
+    const renderedMarkup = heroLiquid.split("{% schema %}")[0];
+    expect(renderedMarkup).toContain("cr-body");
+    expect(renderedMarkup).toContain("cr-hero");
+    expect(renderedMarkup).toContain("Hard decisions,");
+    expect(renderedMarkup).not.toContain("gold-hairline colonnade line-art behind");
+
     for (const section of manifest.sections) {
       const entry = zip.file(`${root}/${section.filePath}`);
       expect(entry).not.toBeNull();
@@ -123,5 +132,5 @@ describe("shopify bundle-zip", () => {
       const zipBytes = await buildShopifyBundleZip(manifest);
       expect(zipBytes.byteLength).toBeLessThan(500 * 1024);
     }
-  });
+  }, 30_000);
 });

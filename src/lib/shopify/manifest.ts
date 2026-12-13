@@ -54,11 +54,13 @@ export interface ShopifySectionSpec {
   deliveryMode: "native-liquid" | "hybrid-liquid-island";
   cssSelectors: string[];
   customCodeReason?: string;
+  htmlMarkup?: string;
 }
 
 export interface ShopifyTemplateManifest {
   slug: WebflowTemplateManifest["slug"];
   assetPrefix: string;
+  wrapperClasses?: string;
   bundleFolder: string;
   templateSuffix: string;
   pageTemplatePath: string;
