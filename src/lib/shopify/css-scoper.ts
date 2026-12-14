@@ -395,16 +395,26 @@ ${scopeClass} .page-width {
 }
 
 function buildVisibilityFloor(scopeClass: string, hasScrollP: boolean): string {
-  const base = `${scopeClass} .reveal,
-${scopeClass} [data-reveal],
-${scopeClass} [data-hf-reveal],
-${scopeClass} [data-sx-reveal],
-${scopeClass} [data-cr-reveal],
-${scopeClass} [data-anim-reveal],
-${scopeClass} [class*="reveal-hidden"] {
+  const staticScope = `${scopeClass}:not([data-ol-live-ready="true"])`;
+  const base = `${staticScope} .reveal,
+${staticScope} [data-reveal],
+${staticScope} [data-hf-reveal],
+${staticScope} [data-sx-reveal],
+${staticScope} [data-cr-reveal],
+${staticScope} [data-anim-reveal],
+${staticScope} [class*="reveal-hidden"] {
   opacity: 1 !important;
   transform: none !important;
   visibility: visible !important;
+}
+${scopeClass} [data-ol-ssr-superseded="true"] {
+  display: none !important;
+}
+${scopeClass} ${scopeClass}-live-root[data-ol-hide-chrome="true"] > ${scopeClass}-canvas > header,
+${scopeClass} ${scopeClass}-live-root[data-ol-hide-chrome="true"] > ${scopeClass}-canvas > footer,
+${scopeClass} ${scopeClass}-live-root[data-ol-hide-chrome="true"] > ${scopeClass}-canvas > div > header,
+${scopeClass} ${scopeClass}-live-root[data-ol-hide-chrome="true"] > ${scopeClass}-canvas > div > footer {
+  display: none !important;
 }
 ${scopeClass} .loader,
 ${scopeClass} .preloader {
@@ -414,7 +424,7 @@ ${scopeClass} .preloader {
   if (!hasScrollP) return base;
 
   return `${base}
-${scopeClass} section:not(.hero):not([id="top"]) {
+${staticScope} section:not(.hero):not([id="top"]) {
   --p: 0.85;
 }
 @media (prefers-reduced-motion: reduce) {

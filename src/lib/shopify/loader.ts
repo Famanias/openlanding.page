@@ -13,6 +13,7 @@ import {
   inferSectionTitleFromHtml,
   loadStandaloneTemplateHtml,
 } from "./standalone-html";
+import { loadShopifyRuntimeMeta } from "./runtime-loader";
 
 export const SHOPIFY_RESPONSE_HEADERS = {
   "cache-control": "public, max-age=3600, s-maxage=86400",
@@ -56,11 +57,15 @@ export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | nul
       })
     : undefined;
 
+  const runtimeMeta = loadShopifyRuntimeMeta(manifest.slug);
   const needsScrollRuntime = Boolean(
     standalone.extractedCss &&
       /var\(\s*--p\b|\.reveal\b|data-[a-z-]*reveal/i.test(standalone.extractedCss)
   );
-  const scriptAsset = manifest.scriptAsset ?? (needsScrollRuntime ? `${manifest.assetPrefix}.js` : null);
+  const scriptAsset =
+    runtimeMeta?.entryFile ??
+    manifest.scriptAsset ??
+    (needsScrollRuntime ? `${manifest.assetPrefix}.js` : null);
 
   let hydratedSections: ShopifySectionSpec[];
   let pageTemplateSectionIds: string[];
@@ -180,6 +185,17 @@ export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | nul
     ...(standalone.canvasClasses ? { canvasClasses: standalone.canvasClasses } : {}),
     ...(compiledCss ? { compiledCss } : {}),
     ...(needsScrollRuntime ? { needsScrollRuntime } : {}),
+    ...(runtimeMeta
+      ? {
+          runtime: {
+            kind: runtimeMeta.kind,
+            entryAsset: runtimeMeta.entryFile,
+            vendorAssets: runtimeMeta.vendors,
+            entryBytes: runtimeMeta.entryBytes,
+            capabilities: runtimeMeta.capabilities,
+          },
+        }
+      : {}),
     sections: hydratedSections,
     pageTemplateSectionIds,
     excludedChromeSectionIds,

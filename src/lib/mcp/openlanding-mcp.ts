@@ -527,6 +527,11 @@ function executeToolCall(name: string, args: Record<string, unknown> = {}): McpT
         sectionLiquid: buildShopifySectionLiquid(manifest, section, {
           isFirstPageSection: manifest.pageTemplateSectionIds[0] === section.id,
         }),
+        runtimeAssets: manifest.runtime
+          ? [manifest.runtime.entryAsset, ...manifest.runtime.vendorAssets]
+          : manifest.scriptAsset
+            ? [manifest.scriptAsset]
+            : [],
         palette: manifest.palette,
         fonts: manifest.fonts,
         customCodeBlocks:
