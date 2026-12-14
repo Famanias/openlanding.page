@@ -57,9 +57,12 @@ body { overflow-x: hidden; color: #fff; }
 `;
     const out = scopeShopifyCss(raw, { slug: "strata" });
     expect(out).toContain(".ol-strata { overflow-x: clip; color: #fff; }");
-    expect(out).toContain(".ol-strata .reveal");
+    expect(out).toContain('.ol-strata:not([data-ol-live-ready="true"]) .reveal');
     expect(out).toContain("opacity: 1 !important;");
-    expect(out).toContain('.ol-strata section:not(.hero):not([id="top"]) {\n  --p: 0.85;\n}');
+    expect(out).toContain('.ol-strata:not([data-ol-live-ready="true"]) section:not(.hero):not([id="top"]) {\n  --p: 0.85;\n}');
+    expect(out).toContain('.ol-strata [data-ol-ssr-superseded="true"]');
+    expect(out).toContain('.ol-strata .ol-strata-live-root[data-ol-hide-chrome="true"]');
     expect(out).toContain(".ol-strata .loader");
+    expect(hasUnscopedCssSelectors(out, "strata")).toEqual([]);
   });
 });

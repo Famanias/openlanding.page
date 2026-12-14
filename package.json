@@ -26,6 +26,7 @@
     "process-images": "tsx scripts/process-images.ts",
     "process-clips": "tsx scripts/process-clips.ts",
     "export:templates": "tsx scripts/export-templates.ts",
+    "build:shopify-runtimes": "tsx scripts/build-shopify-runtimes.ts",
     "watermark:downloads": "tsx scripts/watermark-downloads.ts",
     "verify:exports": "tsx scripts/verify-exports.ts",
     "indexnow": "tsx scripts/indexnow.ts"

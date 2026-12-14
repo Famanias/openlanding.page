@@ -187,6 +187,21 @@ describe("/api/mcp route", () => {
       sectionId: "section-999",
     });
     expect(badShopifySection.result.isError).toBe(true);
+
+    const synapxeManifestOut = await callTool("get_shopify_manifest", { slug: "synapxe" });
+    const synapxeManifest = JSON.parse(synapxeManifestOut.result.content[0].text);
+    expect(synapxeManifest.runtime.kind).toBe("react-esm");
+    expect(synapxeManifest.runtime.capabilities.three).toBe(true);
+    expect(synapxeManifest.runtime.vendorAssets).toContain("ol-vendor-three-186.js");
+
+    const synapxeSectionOut = await callTool("get_shopify_section", {
+      slug: "synapxe",
+      sectionId: "section-1",
+    });
+    const synapxeSection = JSON.parse(synapxeSectionOut.result.content[0].text);
+    expect(synapxeSection.runtimeAssets).toContain("ol-synapxe.js");
+    expect(synapxeSection.runtimeAssets).toContain("ol-vendor-three-186.js");
+    expect(synapxeSection.sectionLiquid).toContain("enable_live_runtime");
   });
 
   it("returns structured JSON-RPC and tool errors for invalid JSON, unknown methods, and unknown slugs", async () => {

@@ -13,6 +13,15 @@ import {
   sanitizeFontFallback,
 } from "../wordpress/manifest";
 import { scopeShopifyCss } from "./css-scoper";
+import type { ShopifyRuntimeCapabilities } from "./runtime-loader";
+
+export interface ShopifyRuntimeMetadata {
+  kind: "react-esm" | "vanilla-html";
+  entryAsset: string;
+  vendorAssets: string[];
+  entryBytes: number;
+  capabilities: ShopifyRuntimeCapabilities;
+}
 
 export const SHOPIFY_MAX_SCHEMA_NAME_CHARS = 25 as const;
 export const SHOPIFY_MAX_TEMPLATE_SECTIONS = 25 as const;
@@ -65,6 +74,7 @@ export interface ShopifyTemplateManifest {
   canvasClasses?: string;
   compiledCss?: string;
   needsScrollRuntime?: boolean;
+  runtime?: ShopifyRuntimeMetadata;
   bundleFolder: string;
   templateSuffix: string;
   pageTemplatePath: string;
@@ -443,7 +453,11 @@ Configure **OpenLanding MCP** (\`${SITE_URL}/api/mcp\`) alongside **\`npx -y sho
 3. **Read store catalog context:** Call \`shopify_product_list\` and \`shopify_product_variant_list\` to map real product handles, URLs, and prices. For collections, either bind them directly via each section's native \`featured_collection\` schema picker (\`type: "collection"\`) or read collection handles with a 1-call read-only Admin GraphQL \`collections\` query (using \`SHOPIFY_STORE_DOMAIN\` + \`SHOPIFY_ADMIN_ACCESS_TOKEN\`) or the merchant's Storefront MCP (\`https://<SHOPIFY_STORE_DOMAIN>/api/mcp\` \`search_shop_catalog\`).
 4. **Fetch template & upload overlay files:** Call \`get_shopify_manifest({ slug: "${shopifyManifest.slug}" })\` and \`get_shopify_section({ slug: "${shopifyManifest.slug}", sectionId: "section-1" })\` (or \`get_shopify_prompt\`) from OpenLanding MCP. Upload \`assets/${shopifyManifest.stylesheetAsset}\`${
     shopifyManifest.scriptAsset ? `, \`assets/${shopifyManifest.scriptAsset}\`` : ""
-  }, each \`sections/${shopifyManifest.assetPrefix}-*.liquid\`, and \`${shopifyManifest.pageTemplatePath}\` via \`shopify_theme_update_file\`. Optionally validate Liquid/schema with \`@shopify/dev-mcp\`.
+  }${
+    shopifyManifest.runtime?.vendorAssets?.length
+      ? `, ${shopifyManifest.runtime.vendorAssets.map((v) => `\`assets/${v}\``).join(", ")}`
+      : ""
+  }, each \`sections/${shopifyManifest.assetPrefix}-*.liquid\`, and \`${shopifyManifest.pageTemplatePath}\` via \`shopify_theme_update_file\`. Toggle \`enable_live_runtime\` or \`show_template_chrome\` in the first section's Theme Editor settings as needed. Optionally validate Liquid/schema with \`@shopify/dev-mcp\`.
 5. **Create or update the landing page:** Call \`shopify_page_create\` or \`shopify_page_update\` with \`templateSuffix: "${shopifyManifest.templateSuffix}"\`.
 
 ### Path B — Zero-Auth \`.zip\` Overlay + Shopify CLI

@@ -130,10 +130,12 @@ describe("shopify bundle-zip", () => {
       expect(hasUnscopedCssSelectors(css, tpl.slug), `${tpl.slug} unscoped selectors`).toEqual([]);
     }
 
-    // Spot-check zip size on key templates including all 6 SPA stubs + calder/synapxe/strata
+    // Spot-check zip size on key templates including 3D + all 6 SPA stubs + calder/synapxe/strata
     for (const slug of [
       "calder",
       "synapxe",
+      "lumen",
+      "celestial-horizon",
       "strata",
       "razorline",
       "halodesk",
@@ -146,14 +148,21 @@ describe("shopify bundle-zip", () => {
     ]) {
       const manifest = loadShopifyManifest(slug)!;
       const zipBytes = await buildShopifyBundleZip(manifest);
-      expect(zipBytes.byteLength, `${slug} zip size`).toBeLessThan(500 * 1024);
+      expect(zipBytes.byteLength, `${slug} zip size`).toBeLessThan(1500 * 1024);
     }
 
-    // Verify synapxe: 6 accurately titled sections, <150KB CSS, zero @layer, .grid neutralizer before .lg\:grid-cols-3
+    // Verify synapxe: 6 accurately titled sections, <150KB CSS, zero @layer, .grid neutralizer before .lg\:grid-cols-3,
+    // and 1:1 Three.js + React ESM runtime assets with modulepreload and zero importmap
     const synapxeManifest = loadShopifyManifest("synapxe")!;
     expect(synapxeManifest.pageTemplateSectionIds).toHaveLength(6);
     expect(synapxeManifest.sections.every((s) => Boolean(s.htmlMarkup))).toBe(true);
+    expect(synapxeManifest.runtime?.kind).toBe("react-esm");
+    expect(synapxeManifest.runtime?.capabilities.three).toBe(true);
+    expect(synapxeManifest.runtime?.vendorAssets).toContain("ol-vendor-three-186.js");
+    expect(synapxeManifest.runtime?.vendorAssets).not.toContain("ol-vendor-r3f-9.js");
     const synapxeFiles = buildShopifyBundleFiles(synapxeManifest);
+    expect(synapxeFiles[`${synapxeManifest.bundleFolder}/assets/ol-synapxe.js`]).toBeTruthy();
+    expect(synapxeFiles[`${synapxeManifest.bundleFolder}/assets/ol-vendor-three-186.js`]).toBeTruthy();
     const synapxeCss = synapxeFiles[`${synapxeManifest.bundleFolder}/assets/${synapxeManifest.stylesheetAsset}`] as string;
     expect(synapxeCss.length).toBeLessThan(150 * 1024);
     expect(synapxeCss).not.toMatch(/@layer\b/);
@@ -164,6 +173,10 @@ describe("shopify bundle-zip", () => {
     expect(hasUnscopedCssSelectors(synapxeCss, "synapxe")).toEqual([]);
     const synapxeHero = synapxeFiles[`${synapxeManifest.bundleFolder}/${synapxeManifest.sections[0].filePath}`] as string;
     expect(synapxeHero).not.toContain("/gallery/synapxe.webp");
+    expect(synapxeHero).toContain("enable_live_runtime");
+    expect(synapxeHero).toContain("show_template_chrome");
+    expect(synapxeHero).toContain("rel=\"modulepreload\"");
+    expect(synapxeHero).not.toContain("importmap");
 
     // Verify razorline: >= 7 real sections, zero "Main Landing Page" stub, real template images, zero @layer
     const razorlineManifest = loadShopifyManifest("razorline")!;
@@ -178,19 +191,20 @@ describe("shopify bundle-zip", () => {
       .join("\n");
     expect(razorAllLiquid).toContain("https://www.openlanding.page/templates/razorline/");
 
-    // Verify strata: 9 content sections, hero-entered, zero malformed SVG data URL, zero overflow-x: hidden, .page-wrapper runtime JS
+    // Verify strata: 9 content sections, hero-entered, zero malformed SVG data URL, zero overflow-x: hidden, vanilla runtime JS
     const strataManifest = loadShopifyManifest("strata")!;
     expect(strataManifest.pageTemplateSectionIds.length).toBeGreaterThanOrEqual(8);
     expect(strataManifest.wrapperClasses).toContain("hero-entered");
     expect(strataManifest.scriptAsset).toBe("ol-strata.js");
+    expect(strataManifest.runtime?.kind).toBe("vanilla-html");
     const strataFiles = buildShopifyBundleFiles(strataManifest);
     const strataCss = strataFiles[`${strataManifest.bundleFolder}/assets/${strataManifest.stylesheetAsset}`] as string;
     expect(strataCss).toContain(".ol-strata.hero-entered");
-    expect(strataCss).toContain(".ol-strata .reveal");
+    expect(strataCss).toContain('.ol-strata:not([data-ol-live-ready="true"]) .reveal');
     expect(strataCss).toContain("--p: 0.85;");
     expect(strataCss).not.toContain("about:blank viewBox");
     expect(strataCss).not.toMatch(/\.ol-strata\s*\{[^}]*overflow-x:\s*hidden/i);
     const strataJs = strataFiles[`${strataManifest.bundleFolder}/assets/ol-strata.js`] as string;
-    expect(strataJs).toContain(".page-wrapper");
+    expect(strataJs).toContain("runShopifyVanillaExperience");
   }, 60_000);
 });

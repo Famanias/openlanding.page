@@ -1,5 +1,6 @@
 import JSZip from "jszip";
 import { scopeShopifyCss } from "./css-scoper";
+import { readShopifyRuntimeAssets } from "./runtime-loader";
 import {
   SHOPIFY_MAX_SCHEMA_NAME_CHARS,
   SHOPIFY_MAX_TEMPLATE_SECTIONS,
@@ -171,6 +172,23 @@ export function buildShopifySectionLiquid(
     });
   }
 
+  if (isFirst) {
+    settings.push(
+      {
+        type: "checkbox",
+        id: "enable_live_runtime",
+        label: "Enable interactive 3D & motion runtime",
+        default: true,
+      },
+      {
+        type: "checkbox",
+        id: "show_template_chrome",
+        label: "Show template header and footer",
+        default: false,
+      }
+    );
+  }
+
   if (section.deliveryMode === "hybrid-liquid-island") {
     settings.push({
       type: "liquid",
@@ -214,8 +232,17 @@ export function buildShopifySectionLiquid(
     Boolean(manifest.scriptAsset) &&
     (isFirst || section.deliveryMode === "hybrid-liquid-island");
 
+  const vendorPreloads =
+    isFirst && manifest.runtime?.vendorAssets?.length
+      ? manifest.runtime.vendorAssets
+          .map((v) => `  <link rel="modulepreload" href="{{ '${v}' | asset_url }}">`)
+          .join("\n") + "\n"
+      : "";
+
   const scriptTag = shouldLoadScript
-    ? `  <script type="module" src="{{ '${manifest.scriptAsset}' | asset_url }}" defer></script>\n`
+    ? isFirst
+      ? `  {%- if section.settings.enable_live_runtime -%}\n${vendorPreloads}  <script type="module" src="{{ '${manifest.scriptAsset}' | asset_url }}" defer></script>\n  {%- endif -%}\n`
+      : `  <script type="module" src="{{ '${manifest.scriptAsset}' | asset_url }}" defer></script>\n`
     : "";
 
   const hybridSnippet =
@@ -314,7 +341,11 @@ ${googleFontsSnippet}<div
   class="${prefix} ${prefix}-section${rootClasses}"
   id="ol-{{ section.id }}"
   data-ol-template="${manifest.slug}"
-  data-ol-section="${section.id}"
+  data-ol-section="${section.id}"${
+    isFirst
+      ? `\n  data-ol-live-runtime="{{ section.settings.enable_live_runtime }}"\n  data-ol-hide-chrome="{% if section.settings.show_template_chrome %}false{% else %}true{% endif %}"\n  data-ol-page-template="true"`
+      : ""
+  }
   style="--ol-bg: {{ section.settings.background_color }}; --ol-fg: {{ section.settings.text_color }}; --ol-accent: {{ section.settings.accent_color }}; --ol-pad-top: {{ section.settings.padding_top }}px; --ol-pad-bottom: {{ section.settings.padding_bottom }}px;"
 >
 ${bodyMarkup}</div>
@@ -577,9 +608,16 @@ export function buildShopifyBundleFiles(
 
   files[`${root}/assets/${manifest.stylesheetAsset}`] = buildShopifyOverlayCss(manifest);
 
-  const overlayJs = buildShopifyOverlayJs(manifest);
-  if (manifest.scriptAsset && overlayJs) {
-    files[`${root}/assets/${manifest.scriptAsset}`] = overlayJs;
+  const compiledRuntimeAssets = readShopifyRuntimeAssets(manifest.slug);
+  if (compiledRuntimeAssets) {
+    for (const [assetName, code] of Object.entries(compiledRuntimeAssets)) {
+      files[`${root}/assets/${assetName}`] = code;
+    }
+  } else {
+    const overlayJs = buildShopifyOverlayJs(manifest);
+    if (manifest.scriptAsset && overlayJs) {
+      files[`${root}/assets/${manifest.scriptAsset}`] = overlayJs;
+    }
   }
 
   const firstPageSectionId = manifest.pageTemplateSectionIds[0];

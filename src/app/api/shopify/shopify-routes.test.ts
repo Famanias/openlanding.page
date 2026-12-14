@@ -91,4 +91,24 @@ describe("Shopify API routes", () => {
       expect(pageJson.order.length, `${slug} section count`).toBeGreaterThanOrEqual(6);
     }
   });
+
+  it("packages 1:1 Three.js runtime + vendor chunks in GET /api/shopify/synapxe/bundle and prompt", async () => {
+    const bRes = await getBundle(
+      new Request("https://www.openlanding.page/api/shopify/synapxe/bundle"),
+      routeContext("synapxe")
+    );
+    expect(bRes.status).toBe(200);
+    const zip = await JSZip.loadAsync(new Uint8Array(await bRes.arrayBuffer()));
+    expect(zip.file("openlanding-synapxe-shopify/assets/ol-synapxe.js")).not.toBeNull();
+    expect(zip.file("openlanding-synapxe-shopify/assets/ol-vendor-three-186.js")).not.toBeNull();
+
+    const pRes = await getPrompt(
+      new Request("https://www.openlanding.page/api/shopify/synapxe/prompt"),
+      routeContext("synapxe")
+    );
+    expect(pRes.status).toBe(200);
+    const md = await pRes.text();
+    expect(md).toContain("ol-vendor-three-186.js");
+    expect(md).toContain("enable_live_runtime");
+  });
 });
