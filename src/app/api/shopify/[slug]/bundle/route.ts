@@ -1,11 +1,18 @@
 import { NextResponse } from "next/server";
+import { buildDownloadGateResponse } from "../../../../../lib/auth/guard";
+import { getRequestSession } from "../../../../../lib/auth/session";
 import { buildShopifyBundleZip } from "../../../../../lib/shopify/bundle-zip";
-import { loadShopifyManifest, SHOPIFY_RESPONSE_HEADERS } from "../../../../../lib/shopify/loader";
+import { loadShopifyManifest, SHOPIFY_PRIVATE_EXPORT_HEADERS } from "../../../../../lib/shopify/loader";
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ slug: string }> }
 ) {
+  const user = await getRequestSession(request);
+  if (!user) {
+    return buildDownloadGateResponse(request);
+  }
+
   const { slug } = await context.params;
   const manifest = loadShopifyManifest(slug);
   if (!manifest) {
@@ -19,7 +26,7 @@ export async function GET(
   return new Response(new Uint8Array(zipBytes), {
     status: 200,
     headers: {
-      ...SHOPIFY_RESPONSE_HEADERS,
+      ...SHOPIFY_PRIVATE_EXPORT_HEADERS,
       "content-type": "application/zip",
       "content-disposition": `attachment; filename="${manifest.bundleFolder}.zip"`,
     },

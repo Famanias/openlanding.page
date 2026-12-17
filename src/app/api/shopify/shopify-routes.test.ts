@@ -1,7 +1,20 @@
 import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
+import {
+  SESSION_COOKIE_NAME,
+  getAuthSessionSecret,
+  signSessionToken,
+} from "../../../lib/auth/session";
 import { GET as getBundle } from "./[slug]/bundle/route";
 import { GET as getPrompt } from "./[slug]/prompt/route";
+
+async function authHeaders() {
+  const token = await signSessionToken(
+    { id: "google:1", provider: "google", name: "Test", email: null, avatarUrl: null },
+    getAuthSessionSecret(),
+  );
+  return { cookie: `${SESSION_COOKIE_NAME}=${token}` };
+}
 
 function routeContext(slug: string) {
   return { params: Promise.resolve({ slug }) };
@@ -25,9 +38,19 @@ describe("Shopify API routes", () => {
     expect(text).toContain("templates/page.calder.json");
   });
 
-  it("GET /api/shopify/calder/bundle returns a valid OS 2.0 overlay zip", async () => {
-    const res = await getBundle(
+  it("GET /api/shopify/calder/bundle requires auth and returns a valid OS 2.0 overlay zip", async () => {
+    const anonRes = await getBundle(
       new Request("https://www.openlanding.page/api/shopify/calder/bundle"),
+      routeContext("calder")
+    );
+    expect(anonRes.status).toBe(401);
+    expect(anonRes.headers.get("cache-control")).toBe("private, no-store");
+    expect(anonRes.headers.get("vary")).toBe("Cookie");
+
+    const res = await getBundle(
+      new Request("https://www.openlanding.page/api/shopify/calder/bundle", {
+        headers: await authHeaders(),
+      }),
       routeContext("calder")
     );
     expect(res.status).toBe(200);
@@ -35,7 +58,8 @@ describe("Shopify API routes", () => {
     expect(res.headers.get("content-disposition")).toBe(
       'attachment; filename="openlanding-calder-shopify.zip"'
     );
-    expect(res.headers.get("cache-control")).toBe("public, max-age=3600, s-maxage=86400");
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    expect(res.headers.get("vary")).toBe("Cookie");
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
 
     const zip = await JSZip.loadAsync(new Uint8Array(await res.arrayBuffer()));
@@ -53,8 +77,9 @@ describe("Shopify API routes", () => {
     );
     expect(upperPrompt.status).toBe(200);
 
+    const headers = await authHeaders();
     const upperBundle = await getBundle(
-      new Request("https://www.openlanding.page/api/shopify/CALDER/bundle"),
+      new Request("https://www.openlanding.page/api/shopify/CALDER/bundle", { headers }),
       routeContext("CALDER")
     );
     expect(upperBundle.status).toBe(200);
@@ -68,7 +93,7 @@ describe("Shopify API routes", () => {
       expect(pRes.headers.get("x-content-type-options")).toBe("nosniff");
 
       const bRes = await getBundle(
-        new Request("https://www.openlanding.page/api/shopify/bad/bundle"),
+        new Request("https://www.openlanding.page/api/shopify/bad/bundle", { headers }),
         routeContext(badSlug)
       );
       expect(bRes.status, `bundle ${badSlug}`).toBe(404);
@@ -77,9 +102,10 @@ describe("Shopify API routes", () => {
   });
 
   it("returns >= 6 sections and < 500 KB zips for all 6 SPA-stub slugs", async () => {
+    const headers = await authHeaders();
     for (const slug of ["halodesk", "inesvale", "nicopark", "poppypatch", "razorline", "riff"]) {
       const res = await getBundle(
-        new Request(`https://www.openlanding.page/api/shopify/${slug}/bundle`),
+        new Request(`https://www.openlanding.page/api/shopify/${slug}/bundle`, { headers }),
         routeContext(slug)
       );
       expect(res.status, slug).toBe(200);
@@ -94,7 +120,7 @@ describe("Shopify API routes", () => {
 
   it("packages 1:1 Three.js runtime + vendor chunks in GET /api/shopify/synapxe/bundle and prompt", async () => {
     const bRes = await getBundle(
-      new Request("https://www.openlanding.page/api/shopify/synapxe/bundle"),
+      new Request("https://www.openlanding.page/api/shopify/synapxe/bundle", { headers: await authHeaders() }),
       routeContext("synapxe")
     );
     expect(bRes.status).toBe(200);

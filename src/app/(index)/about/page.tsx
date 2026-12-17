@@ -74,7 +74,7 @@ export default async function AboutPage() {
           </li>
           <li>
             <strong>Source you can use.</strong> Templates and contributed HTML are MIT-licensed: use, modify
-            and ship them in personal or commercial projects, with no sign-up or paywall.
+            and ship them in personal or commercial projects, with no paywall (free Google or GitHub sign-in unlocks downloads).
           </li>
           <li>
             <strong>AI rebuild prompts.</strong> Every template has a plain Markdown prompt (at

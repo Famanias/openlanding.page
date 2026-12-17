@@ -4,7 +4,8 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Copy, DownloadSimple, Check, ThumbsUp, ThumbsDown, Info } from "@phosphor-icons/react/dist/ssr";
 import type { GalleryTemplate } from "../data/categories";
-import { downloadStandalone, isLocalDownloadClient } from "../lib/download";
+import { AuthRequiredError, downloadStandalone, isLocalDownloadClient } from "../lib/download";
+import { useAuth } from "./auth/AuthProvider";
 import { templatePath } from "../../../lib/template-routing";
 import { templateDetailPath } from "../../../lib/catalog-routes";
 import { McpSetupDialog, type PromptCopyKind } from "./McpSetupDialog";
@@ -46,7 +47,11 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
     return () => { if (timerRef.current) clearTimeout(timerRef.current); };
   }, [copiedAction]);
 
+  const { requireAuth, handleSessionExpired } = useAuth();
+
   const handleDownloadTemplate = async () => {
+    const ok = await requireAuth({ kind: "html", id: template.slug, title: template.title });
+    if (!ok) return;
     setCopyError("");
     setCopiedAction(null);
     setBusy(true);
@@ -54,7 +59,13 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
       await downloadStandalone(template.slug);
       setCopiedAction("template");
       if (!isLocalDownloadClient()) onDownloaded?.();
-    } catch { setCopyError("Couldn't download. Please try again."); }
+    } catch (err) {
+      if (err instanceof AuthRequiredError) {
+        handleSessionExpired({ kind: "html", id: template.slug, title: template.title });
+      } else {
+        setCopyError("Couldn't download. Please try again.");
+      }
+    }
     finally { setBusy(false); }
   };
 

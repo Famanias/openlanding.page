@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+import { SESSION_COOKIE_NAME, getAuthSessionSecret, signSessionToken } from "./auth/session";
 import { Redis } from "@upstash/redis";
 import { MemoryAnalyticsStore } from "./analytics/store";
 import { DOWNLOADS_KEY, MemoryDownloadStore, UpstashDownloadStore, handleDownloadTrack } from "./downloads";
@@ -80,18 +81,35 @@ describe("download tracking", () => {
     state.store = store;
     const valid = new Set(["koji"]);
 
+    const postRequest = (slug: string, origin: string | null = "https://openlanding.page", ip = "198.51.100.1", query = "") =>
+      new NextRequest(`https://openlanding.page/api/downloads/${slug}${query}`, {
+        method: "POST",
+        headers: origin !== null ? { "x-forwarded-for": ip, origin } : { "x-forwarded-for": ip },
+      });
+
+    const token = await signSessionToken(
+      { id: "google:1", provider: "google", name: "Test", email: null, avatarUrl: null },
+      getAuthSessionSecret(),
+    );
+    const authPostRequest = (slug: string) =>
+      new NextRequest(`https://openlanding.page/api/downloads/${slug}`, {
+        method: "POST",
+        headers: { "x-forwarded-for": "198.51.100.1", origin: "https://openlanding.page", cookie: `${SESSION_COOKIE_NAME}=${token}` },
+      });
+
+    expect((await trackDownloadRoute(postRequest("koji"), { params: Promise.resolve({ slug: "koji" }) })).status).toBe(401);
     expect((await handleDownloadTrack(postRequest("unknown"), "unknown", valid, store, state.secret)).status).toBe(404);
     expect((await handleDownloadTrack(postRequest("koji", null), "koji", valid, store, state.secret)).status).toBe(403);
     expect((await handleDownloadTrack(postRequest("koji", "https://evil.test"), "koji", valid, store, state.secret)).status).toBe(403);
 
     for (let i = 1; i <= 3; i++) {
-      const ok = await trackDownloadRoute(postRequest("koji"), { params: Promise.resolve({ slug: "koji" }) });
+      const ok = await trackDownloadRoute(authPostRequest("koji"), { params: Promise.resolve({ slug: "koji" }) });
       expect(ok.status).toBe(200);
       expect(ok.headers.get("Cache-Control")).toBe("private, no-store");
       expect(await ok.json()).toEqual({ slug: "koji", count: i });
     }
 
-    const limited = await trackDownloadRoute(postRequest("koji"), { params: Promise.resolve({ slug: "koji" }) });
+    const limited = await trackDownloadRoute(authPostRequest("koji"), { params: Promise.resolve({ slug: "koji" }) });
     expect(limited.status).toBe(429);
     expect(limited.headers.get("Retry-After")).toBeTruthy();
     expect((await store.counts(["koji"])).koji).toBe(3);
@@ -104,9 +122,13 @@ describe("download tracking", () => {
     state.store = store;
     state.analyticsStore = analyticsStore;
 
+    const token = await signSessionToken(
+      { id: "google:1", provider: "google", name: "Test", email: null, avatarUrl: null },
+      getAuthSessionSecret(),
+    );
     const reqAi = new NextRequest("https://gallery.test/api/downloads/koji?ai_source=chatgpt", {
       method: "POST",
-      headers: { origin: "https://gallery.test" },
+      headers: { origin: "https://gallery.test", cookie: `${SESSION_COOKIE_NAME}=${token}` },
     });
     const resAi = await trackDownloadRoute(reqAi, { params: Promise.resolve({ slug: "koji" }) });
     expect(resAi.status).toBe(200);
@@ -115,7 +137,7 @@ describe("download tracking", () => {
 
     const reqInvalid = new NextRequest("https://gallery.test/api/downloads/koji?ai_source=evil", {
       method: "POST",
-      headers: { origin: "https://gallery.test" },
+      headers: { origin: "https://gallery.test", cookie: `${SESSION_COOKIE_NAME}=${token}` },
     });
     const resInvalid = await trackDownloadRoute(reqInvalid, {
       params: Promise.resolve({ slug: "koji" }),
@@ -155,9 +177,13 @@ describe("download tracking", () => {
     state.store = store;
     state.analyticsStore = analyticsStore;
 
+    const token = await signSessionToken(
+      { id: "google:1", provider: "google", name: "Test", email: null, avatarUrl: null },
+      getAuthSessionSecret(),
+    );
     const req = new NextRequest("http://localhost:3000/api/downloads/cinder", {
       method: "POST",
-      headers: { origin: "http://localhost:3000" },
+      headers: { origin: "http://localhost:3000", cookie: `${SESSION_COOKIE_NAME}=${token}` },
     });
     const res = await trackDownloadRoute(req, { params: Promise.resolve({ slug: "cinder" }) });
     expect(res.status).toBe(200);
