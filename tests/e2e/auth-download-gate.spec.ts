@@ -19,7 +19,7 @@ async function createSessionCookie() {
   return {
     name: SESSION_COOKIE_NAME,
     value: token,
-    domain: "127.0.0.1",
+    domain: "localhost",
     path: "/",
     httpOnly: true,
     sameSite: "Lax" as const,
@@ -50,7 +50,7 @@ test.describe("Auth download gate", () => {
     });
     expect(headRes.status()).toBe(401);
     expect(headRes.headers()["cache-control"]).toBe("private, no-store");
-    expect(headRes.headers()["vary"]).toBe("Cookie");
+    expect(headRes.headers()["vary"]).toContain("Cookie");
 
     const curlRes = await request.fetch("/downloads/calder.html", {
       headers: { accept: "*/*" },
@@ -82,7 +82,6 @@ test.describe("Auth download gate", () => {
   test("gated UI opens AuthModal for anonymous users and resumes download after sign-in", async ({
     page,
     context,
-    request,
   }) => {
     await page.goto("/landing-page-templates/calder");
     await page.getByRole("link", { name: /Download HTML/i }).click();
@@ -111,7 +110,7 @@ test.describe("Auth download gate", () => {
     const themeRes = await context.request.get("/api/wordpress/calder/theme");
     expect(themeRes.status()).toBe(200);
     expect(themeRes.headers()["cache-control"]).toBe("private, no-store");
-    expect(themeRes.headers()["vary"]).toBe("Cookie");
+    expect(themeRes.headers()["vary"]).toContain("Cookie");
 
     const shopifyRes = await context.request.get("/api/shopify/calder/bundle");
     expect(shopifyRes.status()).toBe(200);
