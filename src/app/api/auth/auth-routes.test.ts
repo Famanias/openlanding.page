@@ -262,4 +262,32 @@ describe("auth API routes", () => {
       avatarUrl: "https://avatars.githubusercontent.com/u/777",
     });
   });
+
+  it("GET /api/auth/google and /api/auth/github redirect to canonical AUTH_URL origin without setting cookies", async () => {
+    process.env.AUTH_URL = "https://www.openlanding.page";
+
+    const gRes = await googleStart(
+      new Request(
+        "https://openlanding.page/api/auth/google?next=%2Fpricing&dl=html%3Acalder",
+      ),
+    );
+    expect(gRes.status).toBe(302);
+    expect(gRes.headers.get("location")).toBe(
+      "https://www.openlanding.page/api/auth/google?next=%2Fpricing&dl=html%3Acalder",
+    );
+    expect(gRes.headers.get("cache-control")).toBe("private, no-store");
+    expect(gRes.headers.get("set-cookie")).toBeNull();
+
+    const ghRes = await githubStart(
+      new Request(
+        "https://openlanding.page/api/auth/github?next=%2Fpricing&dl=html%3Acalder",
+      ),
+    );
+    expect(ghRes.status).toBe(302);
+    expect(ghRes.headers.get("location")).toBe(
+      "https://www.openlanding.page/api/auth/github?next=%2Fpricing&dl=html%3Acalder",
+    );
+    expect(ghRes.headers.get("cache-control")).toBe("private, no-store");
+    expect(ghRes.headers.get("set-cookie")).toBeNull();
+  });
 });

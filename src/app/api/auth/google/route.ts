@@ -5,6 +5,7 @@ import {
   generateOAuthState,
   generatePkcePair,
   getAuthBaseUrl,
+  getCanonicalAuthRedirectUrl,
   getProviderCredentials,
 } from "../../../../lib/auth/oauth";
 import {
@@ -24,6 +25,14 @@ import {
 const KNOWN_SLUGS = new Set(TEMPLATES.map((t) => t.slug));
 
 export async function GET(request: Request) {
+  const canonicalStartUrl = getCanonicalAuthRedirectUrl(request);
+  if (canonicalStartUrl) {
+    return NextResponse.redirect(canonicalStartUrl, {
+      status: 302,
+      headers: PRIVATE_AUTH_HEADERS,
+    });
+  }
+
   const url = new URL(request.url);
   const next = sanitizeNextPath(url.searchParams.get("next"), "/");
   const parsedDl = parseDownloadAction(url.searchParams.get("dl"), KNOWN_SLUGS);
