@@ -46,7 +46,17 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return templateCanonicalHeaders(RAW_TEMPLATES.filter(template => !template.archived).map(template => template.slug));
+    return [
+      ...templateCanonicalHeaders(RAW_TEMPLATES.filter(template => !template.archived).map(template => template.slug)),
+      {
+        source: "/downloads/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Vary", value: "Cookie" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+    ];
   },
   async redirects() {
     return [

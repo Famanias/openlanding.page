@@ -12,7 +12,7 @@ export function buildFaq(templateCount: number): FaqEntry[] {
     },
     {
       question: "Are the templates really free?",
-      answer: "Yes. Every template and contributed HTML download is released under the MIT License, so you can use, modify and ship it in personal or commercial projects with no paywall or sign-up. Linked community websites keep their own terms.",
+      answer: "Yes. Every template and contributed HTML download is released under the MIT License, so you can use, modify and ship it in personal or commercial projects with no paywall (free Google or GitHub sign-in is required for file downloads). Linked community websites keep their own terms.",
     },
     {
       question: "How do I use a template with an AI coding agent?",

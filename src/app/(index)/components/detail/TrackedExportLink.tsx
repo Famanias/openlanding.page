@@ -3,6 +3,14 @@
 import React from "react";
 import { DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 import { trackAiEvent } from "../../../../lib/analytics/ai-attribution";
+import type { DownloadActionKind } from "../../../../lib/auth/types";
+import { useAuth } from "../auth/AuthProvider";
+
+const EVENT_TO_KIND: Record<TrackedExportLinkProps["eventName"], DownloadActionKind> = {
+  wordpress_theme_download: "wp-theme",
+  elementor_json_download: "elementor",
+  shopify_bundle_download: "shopify",
+};
 
 export interface TrackedExportLinkProps {
   slug: string;
@@ -21,11 +29,19 @@ export function TrackedExportLink({
   eventName,
   className = "",
 }: TrackedExportLinkProps) {
+  const { status, requireAuth } = useAuth();
   return (
     <a
       href={href}
       download={download}
-      onClick={() => trackAiEvent(eventName, { slug })}
+      onClick={(e) => {
+        if (status !== "authenticated") {
+          e.preventDefault();
+          void requireAuth({ kind: EVENT_TO_KIND[eventName], id: slug });
+          return;
+        }
+        trackAiEvent(eventName, { slug });
+      }}
       className={className}
     >
       <DownloadSimple size={18} aria-hidden="true" />

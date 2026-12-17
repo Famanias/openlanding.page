@@ -27,6 +27,12 @@ export default defineConfig({
     reuseExistingServer: true,
     env: {
       VOTES_ALLOW_MEMORY: "1",
+      AUTH_SESSION_SECRET: process.env.AUTH_SESSION_SECRET ?? "playwright-local-test-secret-32-bytes-min",
+      AUTH_URL: process.env.AUTH_URL ?? baseURL,
+      GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID ?? "playwright-dummy-google-client-id",
+      GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET ?? "playwright-dummy-google-client-secret",
+      GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID ?? "playwright-dummy-github-client-id",
+      GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET ?? "playwright-dummy-github-client-secret",
       NODE_OPTIONS: "--max-old-space-size=4096",
       ...(existsSync(offlineFontMock) ? { NEXT_FONT_GOOGLE_MOCKED_RESPONSES: offlineFontMock } : {}),
     },

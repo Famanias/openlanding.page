@@ -10,6 +10,7 @@ import {
   SubmissionDialog,
 } from "./community/SubmissionDialog";
 import { updateGalleryFilters, useGalleryFilters } from "./useGalleryFilters";
+import { AuthMenu } from "./auth/AuthMenu";
 
 export type SiteNavSection = "index" | "category" | "about" | "mcp" | "skill" | "figma-plugin";
 
@@ -184,6 +185,7 @@ export function Header({ isHome = true, currentNav }: HeaderProps = {}) {
                 <span>{starCount ?? (starsUnavailable ? "—" : "…")}</span>
               </span>
             </a>
+            <AuthMenu />
           </nav>
         </div>
       </header>

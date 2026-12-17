@@ -125,7 +125,7 @@ export function buildTemplateFaq(t: Pick<TemplateItem, "title" | "stack" | "mode
   return [
     {
       question: `Is ${t.title} free?`,
-      answer: `Yes. ${t.title} is free and open source under the MIT License, with no sign-up or paywall. You can open the live template, copy its AI rebuild prompt${t.hasDownload ? " or download the standalone HTML" : ""}.`,
+      answer: `Yes. ${t.title} is free and open source under the MIT License, with no paywall. You can open the live template, copy its AI rebuild prompt${t.hasDownload ? " or download the standalone HTML" : ""}.`,
     },
     {
       question: `What is ${t.title} built with?`,
