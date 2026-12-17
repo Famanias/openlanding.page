@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { buildDownloadGateResponse, isBrowserDocumentNavigation } from "./guard";
+import { getCanonicalAuthRedirectUrl } from "./oauth";
 import {
   appendDownloadResumeParam,
   mapDownloadPathToAction,
@@ -184,5 +185,78 @@ describe("download gate guard", () => {
     );
     expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(res.headers.get("vary")).toBe("Cookie");
+  });
+});
+
+describe("getCanonicalAuthRedirectUrl", () => {
+  const originalAuthUrl = process.env.AUTH_URL;
+
+  afterEach(() => {
+    if (originalAuthUrl === undefined) {
+      delete process.env.AUTH_URL;
+    } else {
+      process.env.AUTH_URL = originalAuthUrl;
+    }
+  });
+
+  it("returns null when origins match or AUTH_URL is unset", () => {
+    delete process.env.AUTH_URL;
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request("https://openlanding.page/api/auth/google?next=/"),
+      ),
+    ).toBeNull();
+
+    process.env.AUTH_URL = "https://www.openlanding.page";
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request("https://www.openlanding.page/api/auth/google?next=/"),
+      ),
+    ).toBeNull();
+  });
+
+  it("returns canonical URL preserving query params on origin mismatch", () => {
+    process.env.AUTH_URL = "https://www.openlanding.page";
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request(
+          "https://openlanding.page/api/auth/google?next=%2Fpricing&dl=html%3Acalder",
+        ),
+      ),
+    ).toBe(
+      "https://www.openlanding.page/api/auth/google?next=%2Fpricing&dl=html%3Acalder",
+    );
+
+    process.env.AUTH_URL = "http://localhost:3000";
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request("http://127.0.0.1:3000/api/auth/github?next=%2F"),
+      ),
+    ).toBe("http://localhost:3000/api/auth/github?next=%2F");
+  });
+
+  it("respects x-forwarded-host and x-forwarded-proto", () => {
+    process.env.AUTH_URL = "https://www.openlanding.page";
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request("http://127.0.0.1:3000/api/auth/google?next=/", {
+          headers: {
+            "x-forwarded-host": "www.openlanding.page, proxy.internal",
+            "x-forwarded-proto": "https, http",
+          },
+        }),
+      ),
+    ).toBeNull();
+
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request("http://127.0.0.1:3000/api/auth/google?next=/", {
+          headers: {
+            "x-forwarded-host": "openlanding.page",
+            "x-forwarded-proto": "https",
+          },
+        }),
+      ),
+    ).toBe("https://www.openlanding.page/api/auth/google?next=/");
   });
 });
