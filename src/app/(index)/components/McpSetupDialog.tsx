@@ -21,6 +21,7 @@ import {
   wordpressPromptPath,
   wordpressThemeZipPath,
 } from "./detail/detail-content";
+import { useAuth } from "./auth/AuthProvider";
 
 export type McpDialogTemplate = Pick<GalleryTemplate, "slug" | "title">;
 export type PromptCopyKind = "prompt" | "webflow" | "wordpress" | "elementor" | "shopify" | "mcp";
@@ -114,6 +115,7 @@ export interface McpSetupDialogProps {
 }
 
 export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDialogProps) {
+  const { status, openAuthModal } = useAuth();
   const [mounted, setMounted] = useState(false);
   const [copiedKind, setCopiedKind] = useState<PromptCopyKind | null>(null);
   const [copyError, setCopyError] = useState("");
@@ -263,7 +265,15 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
               <a
                 href={wordpressThemeZipPath(template.slug)}
                 download={`openlanding-${template.slug}-wp-theme.zip`}
-                onClick={() => trackAiEvent("wordpress_theme_download", { slug: template.slug })}
+                onClick={(e) => {
+                  if (status !== "authenticated") {
+                    e.preventDefault();
+                    onClose();
+                    openAuthModal({ action: { kind: "wp-theme", id: template.slug, title: template.title }, reason: "download" });
+                    return;
+                  }
+                  trackAiEvent("wordpress_theme_download", { slug: template.slug });
+                }}
                 className="community-secondary-btn"
                 style={{
                   display: "inline-flex",
@@ -281,7 +291,15 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
               <a
                 href={elementorTemplatePath(template.slug, true)}
                 download={`${template.slug}-elementor.json`}
-                onClick={() => trackAiEvent("elementor_json_download", { slug: template.slug })}
+                onClick={(e) => {
+                  if (status !== "authenticated") {
+                    e.preventDefault();
+                    onClose();
+                    openAuthModal({ action: { kind: "elementor", id: template.slug, title: template.title }, reason: "download" });
+                    return;
+                  }
+                  trackAiEvent("elementor_json_download", { slug: template.slug });
+                }}
                 className="community-secondary-btn"
                 style={{
                   display: "inline-flex",
@@ -299,7 +317,15 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
               <a
                 href={shopifyBundlePath(template.slug)}
                 download={`openlanding-${template.slug}-shopify.zip`}
-                onClick={() => trackAiEvent("shopify_bundle_download", { slug: template.slug })}
+                onClick={(e) => {
+                  if (status !== "authenticated") {
+                    e.preventDefault();
+                    onClose();
+                    openAuthModal({ action: { kind: "shopify", id: template.slug, title: template.title }, reason: "download" });
+                    return;
+                  }
+                  trackAiEvent("shopify_bundle_download", { slug: template.slug });
+                }}
                 className="community-secondary-btn"
                 style={{
                   display: "inline-flex",
