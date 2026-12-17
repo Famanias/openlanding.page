@@ -4,7 +4,7 @@ import { ArrowDown, ArrowSquareOut, DownloadSimple } from "@phosphor-icons/react
 import { catalogIndexPath } from "../../../lib/catalog-routes";
 import { hubBreadcrumbJsonLd, type HubBreadcrumbItem } from "../../../lib/hub-json-ld";
 import { serializeJsonLd } from "../../../lib/json-ld";
-import { MCP_PROTOCOL_VERSION, MCP_TOOLS } from "../../../lib/mcp/openlanding-mcp";
+import { MCP_PROTOCOL_VERSION, MCP_TOOLS } from "../../../lib/mcp/mcp-metadata";
 import { PUBLIC_TEMPLATES } from "../../../lib/seo";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "../../../lib/site";
 import { CatalogChrome } from "../landing-page-templates/CatalogChrome";
@@ -17,13 +17,14 @@ const H1 = "OpenLanding MCP server";
 const TITLE = `OpenLanding MCP Server — Connect ${SITE_NAME} to Claude, Cursor & Codex`;
 
 function buildDescription(count: number): string {
-  return `Connect Claude, Claude Code, Cursor, Codex, or Antigravity to ${count} free MIT landing page templates for Next.js, Webflow, WordPress Block Themes, and Elementor over Streamable HTTP MCP (/api/mcp). No API key required.`;
+  return `Connect Claude, Claude Code, Cursor, Codex, or Antigravity to ${count} free MIT landing page templates for Next.js, Webflow, WordPress Block Themes, Elementor, and Shopify OS 2.0 over Streamable HTTP MCP (/api/mcp). No API key required.`;
 }
 
 function toolPlatformBadge(toolName: string): string {
   if (toolName.includes("webflow")) return "Webflow";
   if (toolName.includes("elementor")) return "Elementor";
   if (toolName.includes("wordpress")) return "WordPress";
+  if (toolName.includes("shopify")) return "Shopify";
   if (toolName === "get_template_prompt") return "Next.js / HTML";
   return "Catalog";
 }
@@ -54,6 +55,23 @@ const DIRECT_ENDPOINTS = [
       "Complete import playbook for local AI agents or the official WordPress MCP Adapter. Defaults to ?format=block-theme; pass ?format=elementor for Elementor.",
     sampleLabel: "Inspect calder playbook",
     sampleHref: "/api/wordpress/calder/prompt",
+  },
+  {
+    route: "GET /api/shopify/<slug>/bundle",
+    badge: "Shopify OS 2.0 · .zip",
+    description:
+      "On-demand Shopify Online Store 2.0 overlay .zip (scoped ol-<slug>.css, optional ol-<slug>.js, editable Liquid sections with product/collection pickers, and templates/page.<slug>.json).",
+    sampleLabel: "Download calder .zip",
+    sampleHref: "/api/shopify/calder/bundle",
+    download: "openlanding-calder-shopify.zip",
+  },
+  {
+    route: "GET /api/shopify/<slug>/prompt",
+    badge: "Shopify playbook",
+    description:
+      "Complete Shopify OS 2.0 import playbook for paired Admin MCP (shopify-store-tools) or Shopify CLI (shopify theme push --unpublished).",
+    sampleLabel: "Inspect calder Shopify playbook",
+    sampleHref: "/api/shopify/calder/prompt",
   },
 ] as const;
 
@@ -113,7 +131,7 @@ export default async function McpPage() {
           <li>Endpoint: /api/mcp</li>
           <li>Protocol {MCP_PROTOCOL_VERSION}</li>
           <li>{MCP_TOOLS.length} tools</li>
-          <li>Next.js · Webflow · WordPress · Elementor</li>
+          <li>Next.js · Webflow · WordPress · Elementor · Shopify</li>
           <li>No API key or login</li>
         </ul>
         <div className="tool-hero-actions">
@@ -173,7 +191,7 @@ export default async function McpPage() {
 
       <section className="catalog-section" aria-labelledby="mcp-wordpress-http-heading">
         <div className="catalog-section-head">
-          <h2 id="mcp-wordpress-http-heading">Direct WordPress &amp; Elementor exports</h2>
+          <h2 id="mcp-wordpress-http-heading">Direct WordPress, Elementor &amp; Shopify exports</h2>
           <p className="catalog-section-note">On-demand HTTP routes · no MCP client required</p>
         </div>
         <div className="tool-grid">

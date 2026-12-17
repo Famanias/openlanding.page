@@ -20,6 +20,15 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   partialPrefetching: true,
+  outputFileTracingExcludes: {
+    "/api/**": ["./public/downloads/**"],
+    "/mcp": ["./public/downloads/**", "./public/copy/**", "./public/gallery/**"],
+    "/about.md": ["./public/**"],
+    "/pricing.md": ["./public/**"],
+    "/figma-plugin.md": ["./public/**"],
+    "/mcp.md": ["./public/**"],
+    "/skill.md": ["./public/**"],
+  },
   turbopack: {
     // Allow resolving dependencies when run from a worktree without scanning parent checkouts.
     root: existsSync(path.join(__dirname, "node_modules")) ? __dirname : path.resolve(__dirname, ".."),

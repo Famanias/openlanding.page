@@ -1,7 +1,7 @@
 import { SITE_URL } from "../../../lib/site";
 
 export type McpClientId = "claude" | "claude-code" | "cursor" | "codex" | "other";
-export type McpPairingId = "webflow" | "wordpress-local" | "wordpress-remote";
+export type McpPairingId = "webflow" | "wordpress-local" | "wordpress-remote" | "shopify-admin";
 
 export interface McpClientGuide {
   id: McpClientId;
@@ -95,6 +95,26 @@ const WORDPRESS_REMOTE_PAIR_JSON = JSON.stringify(
   2,
 );
 
+const SHOPIFY_ADMIN_PAIR_JSON = JSON.stringify(
+  {
+    mcpServers: {
+      openlanding: {
+        url: MCP_URL,
+      },
+      shopify: {
+        command: "npx",
+        args: ["-y", "shopify-store-tools@latest"],
+        env: {
+          SHOPIFY_STORE_DOMAIN: "your-store.myshopify.com",
+          SHOPIFY_ADMIN_ACCESS_TOKEN: "shpat_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        },
+      },
+    },
+  },
+  null,
+  2,
+);
+
 export const MCP_CLIENT_GUIDES: readonly McpClientGuide[] = [
   {
     id: "claude",
@@ -105,7 +125,7 @@ export const MCP_CLIENT_GUIDES: readonly McpClientGuide[] = [
     snippetLabel: "MCP Server URL",
     snippet: MCP_URL,
     compact: true,
-    note: "Pair with Webflow MCP (https://mcp.webflow.com/mcp) or the official WordPress MCP Adapter in Step 03 below.",
+    note: "Pair with Webflow MCP (https://mcp.webflow.com/mcp), WordPress MCP Adapter, or Shopify Admin MCP in Step 03 below.",
   },
   {
     id: "claude-code",
@@ -115,7 +135,7 @@ export const MCP_CLIENT_GUIDES: readonly McpClientGuide[] = [
       "Run this command once to connect Claude Code to the stateless Streamable HTTP MCP server:",
     snippetLabel: "Terminal",
     snippet: `claude mcp add --transport http openlanding ${MCP_URL}`,
-    note: "Also works directly against a local wp-content/themes/ folder (LocalWP / Studio) or paired with Webflow MCP / WordPress MCP Adapter below.",
+    note: "Also works directly against a local wp-content/themes/ or Shopify theme folder, or paired with Webflow MCP, WordPress MCP Adapter, or Shopify Admin MCP below.",
   },
   {
     id: "cursor",
@@ -125,14 +145,14 @@ export const MCP_CLIENT_GUIDES: readonly McpClientGuide[] = [
       "Add the server entry to ~/.cursor/mcp.json (global) or .cursor/mcp.json (per project), then reload Cursor:",
     snippetLabel: ".cursor/mcp.json",
     snippet: CURSOR_JSON,
-    note: "Need Webflow or WordPress live-site imports too? Copy one of the paired configs in Step 03 below.",
+    note: "Need Webflow, WordPress, or Shopify live-site imports too? Copy one of the paired configs in Step 03 below.",
   },
   {
     id: "codex",
     label: "Codex",
     stepTitle: "Add the HTTP MCP server in Codex CLI",
     summary:
-      "Register the endpoint with Codex so it can list templates and pull Next.js prompts, Webflow manifests, WordPress Block Themes, or Elementor JSON on demand:",
+      "Register the endpoint with Codex so it can list templates and pull Next.js prompts, Webflow manifests, WordPress Block Themes, Elementor JSON, or Shopify OS 2.0 sections on demand:",
     snippetLabel: "Terminal",
     snippet: `codex mcp add openlanding --url ${MCP_URL}`,
   },
@@ -144,7 +164,7 @@ export const MCP_CLIENT_GUIDES: readonly McpClientGuide[] = [
       "Works with Antigravity, Windsurf, Cline, or any MCP client that supports Streamable HTTP (JSON-RPC 2.0):",
     snippetLabel: "mcpServers JSON",
     snippet: CURSOR_JSON,
-    note: "To push straight into Webflow or WordPress, pick a paired config in Step 03 below.",
+    note: "To push straight into Webflow, WordPress, or Shopify, pick a paired config in Step 03 below.",
   },
 ];
 
@@ -175,6 +195,15 @@ export const MCP_PAIRING_GUIDES: readonly McpPairingGuide[] = [
     snippet: WORDPRESS_REMOTE_PAIR_JSON,
     note: "Generate the Application Password under WordPress Admin → Users → Profile using a dedicated Editor or Author account.",
   },
+  {
+    id: "shopify-admin",
+    label: "Shopify (Admin MCP)",
+    summary:
+      "Pair OpenLanding MCP with shopify-store-tools to duplicate your active theme into a safe draft, upload scoped OS 2.0 Liquid sections and templates/page.<slug>.json, and map real store products and collections:",
+    snippetLabel: "OpenLanding + Shopify Admin MCP JSON",
+    snippet: SHOPIFY_ADMIN_PAIR_JSON,
+    note: "Required Admin API scopes: read_themes, write_themes, read_content, write_content, read_products, read_files, write_files (Dev Dashboard apps may alternatively pass SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET). Theme writes via Admin API require Shopify's theme API exemption; otherwise extract the .zip overlay and push to a draft theme with shopify theme push --unpublished. Optional @shopify/dev-mcp@latest pairing validates Liquid/JSON schemas locally; collections can be bound via each section's native collection schema picker or read via Admin GraphQL / Storefront MCP (https://<SHOPIFY_STORE_DOMAIN>/api/mcp).",
+  },
 ];
 
 export const EXAMPLE_PROMPTS: readonly { label: string; prompt: string }[] = [
@@ -197,5 +226,10 @@ export const EXAMPLE_PROMPTS: readonly { label: string; prompt: string }[] = [
     label: "Import into Elementor",
     prompt:
       "Use openlanding get_elementor_template('calder') and get_wordpress_prompt('calder', { builder: 'elementor' }) to generate and customize an Elementor v0.4 Flexbox Container page.",
+  },
+  {
+    label: "Import into Shopify (OS 2.0)",
+    prompt:
+      "Use openlanding get_shopify_manifest('calder') and get_shopify_section alongside my Shopify Admin MCP to duplicate my active theme into a draft, upload the scoped OS 2.0 Liquid sections and page.calder.json, and wire in my store's products and collections.",
   },
 ];

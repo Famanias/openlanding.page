@@ -53,6 +53,7 @@ const HEADER = [
   "- Template pages live at /templates/<slug>; each rebuild prompt is plain Markdown at /copy/<slug>-prompt.md.",
   "- Each template is described (stack, license, how to use it with an AI coding agent, FAQ) at /landing-page-templates/<slug>.",
   "- On-demand WordPress exports: Block Theme (.zip) at /api/wordpress/<slug>/theme, Elementor (.json) at /api/wordpress/<slug>/elementor, and Markdown playbooks at /api/wordpress/<slug>/prompt (?format=block-theme|elementor).",
+  "- On-demand Shopify Online Store 2.0 exports: Scoped Overlay (.zip) at /api/shopify/<slug>/bundle and Markdown playbooks at /api/shopify/<slug>/prompt.",
   "- Source: https://github.com/Famanias/openlanding.page",
   "",
 ];

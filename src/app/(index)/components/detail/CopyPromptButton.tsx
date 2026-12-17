@@ -16,7 +16,8 @@ export async function fetchPromptText(path: string): Promise<string> {
 export type PromptButtonEventName =
   | "prompt_copy"
   | "wordpress_prompt_copy"
-  | "elementor_prompt_copy";
+  | "elementor_prompt_copy"
+  | "shopify_prompt_copy";
 
 export interface CopyPromptButtonProps {
   slug: string;

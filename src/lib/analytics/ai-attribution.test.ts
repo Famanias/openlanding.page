@@ -3,6 +3,7 @@ import {
   classifyAiSource,
   copyTextAndTrack,
   getSessionAiSource,
+  isAiConversionEvent,
   persistSessionAiSource,
   sanitizeEventPayload,
   trackAiEvent,
@@ -93,6 +94,15 @@ describe("persistSessionAiSource & getSessionAiSource", () => {
 });
 
 describe("sanitizeEventPayload, trackAiEvent & copyTextAndTrack", () => {
+  it("accepts Shopify conversion events in the allowlist", () => {
+    expect(isAiConversionEvent("shopify_prompt_copy")).toBe(true);
+    expect(isAiConversionEvent("shopify_bundle_download")).toBe(true);
+    expect(sanitizeEventPayload("shopify_bundle_download", { slug: "calder" })).toEqual({
+      event: "shopify_bundle_download",
+      slug: "calder",
+    });
+  });
+
   it("strips non-allowlisted PII keys, respects explicit undefined ai_source, and swallows transport errors", async () => {
     expect(
       sanitizeEventPayload("prompt_copy", {

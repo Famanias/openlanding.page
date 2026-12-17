@@ -1,0 +1,3206 @@
+{
+  "version": 1,
+  "vendors": {
+    "host": {
+      "fileName": "ol-vendor-host-v1.js",
+      "bytes": 6396
+    },
+    "react": {
+      "fileName": "ol-vendor-react-19.js",
+      "bytes": 225349
+    },
+    "three": {
+      "fileName": "ol-vendor-three-186.js",
+      "bytes": 742322
+    },
+    "r3f": {
+      "fileName": "ol-vendor-r3f-9.js",
+      "bytes": 2041121
+    },
+    "gsap": {
+      "fileName": "ol-vendor-gsap-315.js",
+      "bytes": 116446
+    },
+    "motion": {
+      "fileName": "ol-vendor-motion-14.js",
+      "bytes": 211142
+    },
+    "lenis": {
+      "fileName": "ol-vendor-lenis-13.js",
+      "bytes": 19723
+    }
+  },
+  "templates": {
+    "sabinepanco": {
+      "slug": "sabinepanco",
+      "kind": "react-esm",
+      "entryFile": "ol-sabinepanco.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 66807,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "flyleaf": {
+      "slug": "flyleaf",
+      "kind": "react-esm",
+      "entryFile": "ol-flyleaf.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 101994,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "headland": {
+      "slug": "headland",
+      "kind": "react-esm",
+      "entryFile": "ol-headland.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 65537,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "elevate": {
+      "slug": "elevate",
+      "kind": "react-esm",
+      "entryFile": "ol-elevate.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 142058,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "meridian": {
+      "slug": "meridian",
+      "kind": "vanilla-html",
+      "entryFile": "ol-meridian.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 36517,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "laalamosa": {
+      "slug": "laalamosa",
+      "kind": "react-esm",
+      "entryFile": "ol-laalamosa.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 92183,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "tidewell": {
+      "slug": "tidewell",
+      "kind": "react-esm",
+      "entryFile": "ol-tidewell.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 111210,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "weft": {
+      "slug": "weft",
+      "kind": "react-esm",
+      "entryFile": "ol-weft.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 107642,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "solway": {
+      "slug": "solway",
+      "kind": "react-esm",
+      "entryFile": "ol-solway.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 91172,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "cinder": {
+      "slug": "cinder",
+      "kind": "react-esm",
+      "entryFile": "ol-cinder.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 48132,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "coursegrade": {
+      "slug": "coursegrade",
+      "kind": "react-esm",
+      "entryFile": "ol-coursegrade.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 94170,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "albedo": {
+      "slug": "albedo",
+      "kind": "react-esm",
+      "entryFile": "ol-albedo.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 82112,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "corbel": {
+      "slug": "corbel",
+      "kind": "react-esm",
+      "entryFile": "ol-corbel.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 72391,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "talus": {
+      "slug": "talus",
+      "kind": "react-esm",
+      "entryFile": "ol-talus.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 88997,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "sonde": {
+      "slug": "sonde",
+      "kind": "react-esm",
+      "entryFile": "ol-sonde.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 71240,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "dither-city": {
+      "slug": "dither-city",
+      "kind": "react-esm",
+      "entryFile": "ol-dither-city.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js",
+        "ol-vendor-three-186.js",
+        "ol-vendor-r3f-9.js"
+      ],
+      "entryBytes": 71868,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142,
+        "ol-vendor-three-186.js": 742322,
+        "ol-vendor-r3f-9.js": 2041379
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": true,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "asagiri": {
+      "slug": "asagiri",
+      "kind": "react-esm",
+      "entryFile": "ol-asagiri.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-r3f-9.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 123920,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-r3f-9.js": 2041379,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": true,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "kirigami": {
+      "slug": "kirigami",
+      "kind": "react-esm",
+      "entryFile": "ol-kirigami.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 89620,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "bloom-decay": {
+      "slug": "bloom-decay",
+      "kind": "react-esm",
+      "entryFile": "ol-bloom-decay.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 82204,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "thelastlight": {
+      "slug": "thelastlight",
+      "kind": "react-esm",
+      "entryFile": "ol-thelastlight.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 168299,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "celestial-horizon": {
+      "slug": "celestial-horizon",
+      "kind": "react-esm",
+      "entryFile": "ol-celestial-horizon.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js",
+        "ol-vendor-three-186.js",
+        "ol-vendor-r3f-9.js"
+      ],
+      "entryBytes": 73017,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-react-19.js": 225349,
+        "ol-vendor-motion-14.js": 211142,
+        "ol-vendor-three-186.js": 742322,
+        "ol-vendor-r3f-9.js": 2041121
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": true,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "solstice": {
+      "slug": "solstice",
+      "kind": "react-esm",
+      "entryFile": "ol-solstice.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 91469,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "snoot": {
+      "slug": "snoot",
+      "kind": "react-esm",
+      "entryFile": "ol-snoot.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 970683,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "tolvar": {
+      "slug": "tolvar",
+      "kind": "react-esm",
+      "entryFile": "ol-tolvar.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 49101,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "elsewhere": {
+      "slug": "elsewhere",
+      "kind": "react-esm",
+      "entryFile": "ol-elsewhere.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 49456,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "serraform": {
+      "slug": "serraform",
+      "kind": "react-esm",
+      "entryFile": "ol-serraform.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 309228,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "mizunowa": {
+      "slug": "mizunowa",
+      "kind": "react-esm",
+      "entryFile": "ol-mizunowa.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 1134221,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "afterwalk": {
+      "slug": "afterwalk",
+      "kind": "react-esm",
+      "entryFile": "ol-afterwalk.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 29009,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "datum": {
+      "slug": "datum",
+      "kind": "react-esm",
+      "entryFile": "ol-datum.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 57130,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "surface08": {
+      "slug": "surface08",
+      "kind": "react-esm",
+      "entryFile": "ol-surface08.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 240061,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "tessera": {
+      "slug": "tessera",
+      "kind": "react-esm",
+      "entryFile": "ol-tessera.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 370402,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "mesamarket": {
+      "slug": "mesamarket",
+      "kind": "react-esm",
+      "entryFile": "ol-mesamarket.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 150415,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "postmark": {
+      "slug": "postmark",
+      "kind": "react-esm",
+      "entryFile": "ol-postmark.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 125001,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "rooted": {
+      "slug": "rooted",
+      "kind": "vanilla-html",
+      "entryFile": "ol-rooted.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 7140,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "echolog": {
+      "slug": "echolog",
+      "kind": "vanilla-html",
+      "entryFile": "ol-echolog.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 857255,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "aerune": {
+      "slug": "aerune",
+      "kind": "react-esm",
+      "entryFile": "ol-aerune.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 26394,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "orbitbeyond": {
+      "slug": "orbitbeyond",
+      "kind": "react-esm",
+      "entryFile": "ol-orbitbeyond.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 74467,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "forum": {
+      "slug": "forum",
+      "kind": "react-esm",
+      "entryFile": "ol-forum.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-motion-14.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 96040,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-motion-14.js": 211142,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": true,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "frameone": {
+      "slug": "frameone",
+      "kind": "react-esm",
+      "entryFile": "ol-frameone.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 26588,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "kinfield": {
+      "slug": "kinfield",
+      "kind": "react-esm",
+      "entryFile": "ol-kinfield.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 37709,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "grandstand": {
+      "slug": "grandstand",
+      "kind": "react-esm",
+      "entryFile": "ol-grandstand.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 24101,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "daymark": {
+      "slug": "daymark",
+      "kind": "react-esm",
+      "entryFile": "ol-daymark.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 12199,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "holloway": {
+      "slug": "holloway",
+      "kind": "react-esm",
+      "entryFile": "ol-holloway.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 76948,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "glyphwork": {
+      "slug": "glyphwork",
+      "kind": "react-esm",
+      "entryFile": "ol-glyphwork.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 68976,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "radius": {
+      "slug": "radius",
+      "kind": "react-esm",
+      "entryFile": "ol-radius.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 38929,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "patchbay": {
+      "slug": "patchbay",
+      "kind": "react-esm",
+      "entryFile": "ol-patchbay.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 41052,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "kairok": {
+      "slug": "kairok",
+      "kind": "react-esm",
+      "entryFile": "ol-kairok.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 74561,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "tourne": {
+      "slug": "tourne",
+      "kind": "react-esm",
+      "entryFile": "ol-tourne.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 47333,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "velora": {
+      "slug": "velora",
+      "kind": "vanilla-html",
+      "entryFile": "ol-velora.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 13142,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "nema": {
+      "slug": "nema",
+      "kind": "vanilla-html",
+      "entryFile": "ol-nema.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 11011,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "auven": {
+      "slug": "auven",
+      "kind": "vanilla-html",
+      "entryFile": "ol-auven.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 11952,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "vyra": {
+      "slug": "vyra",
+      "kind": "vanilla-html",
+      "entryFile": "ol-vyra.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 17326,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "orova": {
+      "slug": "orova",
+      "kind": "vanilla-html",
+      "entryFile": "ol-orova.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 8528,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "cirro": {
+      "slug": "cirro",
+      "kind": "vanilla-html",
+      "entryFile": "ol-cirro.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 11621,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "aurel": {
+      "slug": "aurel",
+      "kind": "react-esm",
+      "entryFile": "ol-aurel.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 64326,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "arcsignal": {
+      "slug": "arcsignal",
+      "kind": "react-esm",
+      "entryFile": "ol-arcsignal.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 170771,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "waypoint": {
+      "slug": "waypoint",
+      "kind": "react-esm",
+      "entryFile": "ol-waypoint.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 94496,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "khora": {
+      "slug": "khora",
+      "kind": "vanilla-html",
+      "entryFile": "ol-khora.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 19183,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "pitchlane": {
+      "slug": "pitchlane",
+      "kind": "vanilla-html",
+      "entryFile": "ol-pitchlane.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 9807,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "strata": {
+      "slug": "strata",
+      "kind": "vanilla-html",
+      "entryFile": "ol-strata.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 6574,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6396
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "savepoint": {
+      "slug": "savepoint",
+      "kind": "react-esm",
+      "entryFile": "ol-savepoint.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 63813,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "lenus": {
+      "slug": "lenus",
+      "kind": "react-esm",
+      "entryFile": "ol-lenus.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 202501,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "penumbra": {
+      "slug": "penumbra",
+      "kind": "react-esm",
+      "entryFile": "ol-penumbra.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 68941,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "zeno": {
+      "slug": "zeno",
+      "kind": "react-esm",
+      "entryFile": "ol-zeno.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 76205,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "starriot": {
+      "slug": "starriot",
+      "kind": "react-esm",
+      "entryFile": "ol-starriot.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 59132,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "nexus": {
+      "slug": "nexus",
+      "kind": "react-esm",
+      "entryFile": "ol-nexus.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 48313,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "razorline": {
+      "slug": "razorline",
+      "kind": "react-esm",
+      "entryFile": "ol-razorline.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 72862,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "poppypatch": {
+      "slug": "poppypatch",
+      "kind": "react-esm",
+      "entryFile": "ol-poppypatch.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 87217,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "nicopark": {
+      "slug": "nicopark",
+      "kind": "react-esm",
+      "entryFile": "ol-nicopark.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 124185,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "inesvale": {
+      "slug": "inesvale",
+      "kind": "react-esm",
+      "entryFile": "ol-inesvale.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 81641,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "riff": {
+      "slug": "riff",
+      "kind": "react-esm",
+      "entryFile": "ol-riff.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 98714,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "halodesk": {
+      "slug": "halodesk",
+      "kind": "react-esm",
+      "entryFile": "ol-halodesk.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 101202,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "stillwater": {
+      "slug": "stillwater",
+      "kind": "vanilla-html",
+      "entryFile": "ol-stillwater.js",
+      "vendors": [
+        "ol-vendor-host-v1.js"
+      ],
+      "entryBytes": 6061,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "mercer": {
+      "slug": "mercer",
+      "kind": "react-esm",
+      "entryFile": "ol-mercer.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 78151,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "landingx": {
+      "slug": "landingx",
+      "kind": "react-esm",
+      "entryFile": "ol-landingx.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 13690,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "avel": {
+      "slug": "avel",
+      "kind": "react-esm",
+      "entryFile": "ol-avel.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 18537,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "pello": {
+      "slug": "pello",
+      "kind": "react-esm",
+      "entryFile": "ol-pello.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 62026,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "ctrlroom": {
+      "slug": "ctrlroom",
+      "kind": "react-esm",
+      "entryFile": "ol-ctrlroom.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 144912,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "noiseclub": {
+      "slug": "noiseclub",
+      "kind": "react-esm",
+      "entryFile": "ol-noiseclub.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 104863,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "parallel": {
+      "slug": "parallel",
+      "kind": "react-esm",
+      "entryFile": "ol-parallel.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 257589,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "warpwander": {
+      "slug": "warpwander",
+      "kind": "react-esm",
+      "entryFile": "ol-warpwander.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 75861,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "lumen": {
+      "slug": "lumen",
+      "kind": "react-esm",
+      "entryFile": "ol-lumen.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 214802,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "morta": {
+      "slug": "morta",
+      "kind": "react-esm",
+      "entryFile": "ol-morta.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 88370,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "synapxe": {
+      "slug": "synapxe",
+      "kind": "react-esm",
+      "entryFile": "ol-synapxe.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 143100,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 225212,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "xibalba": {
+      "slug": "xibalba",
+      "kind": "react-esm",
+      "entryFile": "ol-xibalba.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 44350,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "perigee": {
+      "slug": "perigee",
+      "kind": "react-esm",
+      "entryFile": "ol-perigee.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 67078,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "loam": {
+      "slug": "loam",
+      "kind": "react-esm",
+      "entryFile": "ol-loam.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 202578,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "lowtide": {
+      "slug": "lowtide",
+      "kind": "react-esm",
+      "entryFile": "ol-lowtide.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-three-186.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 596682,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-three-186.js": 742322,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "firstday": {
+      "slug": "firstday",
+      "kind": "react-esm",
+      "entryFile": "ol-firstday.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 33011,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "assemblage": {
+      "slug": "assemblage",
+      "kind": "react-esm",
+      "entryFile": "ol-assemblage.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 41084,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "cullet": {
+      "slug": "cullet",
+      "kind": "react-esm",
+      "entryFile": "ol-cullet.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 84272,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "nightline": {
+      "slug": "nightline",
+      "kind": "react-esm",
+      "entryFile": "ol-nightline.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 24931,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "understudy": {
+      "slug": "understudy",
+      "kind": "react-esm",
+      "entryFile": "ol-understudy.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 97920,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "flori": {
+      "slug": "flori",
+      "kind": "react-esm",
+      "entryFile": "ol-flori.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 35775,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "amaoto": {
+      "slug": "amaoto",
+      "kind": "react-esm",
+      "entryFile": "ol-amaoto.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 133650,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "nulo": {
+      "slug": "nulo",
+      "kind": "react-esm",
+      "entryFile": "ol-nulo.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 25450,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "serein": {
+      "slug": "serein",
+      "kind": "react-esm",
+      "entryFile": "ol-serein.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 23444,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "pipkin": {
+      "slug": "pipkin",
+      "kind": "react-esm",
+      "entryFile": "ol-pipkin.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 66515,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "valence": {
+      "slug": "valence",
+      "kind": "react-esm",
+      "entryFile": "ol-valence.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 78666,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "chinagraph": {
+      "slug": "chinagraph",
+      "kind": "react-esm",
+      "entryFile": "ol-chinagraph.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 46853,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "fixture": {
+      "slug": "fixture",
+      "kind": "react-esm",
+      "entryFile": "ol-fixture.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 56693,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "aftercart": {
+      "slug": "aftercart",
+      "kind": "react-esm",
+      "entryFile": "ol-aftercart.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 19776,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "tally": {
+      "slug": "tally",
+      "kind": "react-esm",
+      "entryFile": "ol-tally.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 81319,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "satoyama": {
+      "slug": "satoyama",
+      "kind": "react-esm",
+      "entryFile": "ol-satoyama.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 62285,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "mio": {
+      "slug": "mio",
+      "kind": "react-esm",
+      "entryFile": "ol-mio.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 68406,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "hiyas": {
+      "slug": "hiyas",
+      "kind": "react-esm",
+      "entryFile": "ol-hiyas.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 49215,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "rill": {
+      "slug": "rill",
+      "kind": "react-esm",
+      "entryFile": "ol-rill.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 33982,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "alpine-reel": {
+      "slug": "alpine-reel",
+      "kind": "react-esm",
+      "entryFile": "ol-alpine-reel.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 25955,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "kazeko": {
+      "slug": "kazeko",
+      "kind": "react-esm",
+      "entryFile": "ol-kazeko.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 33202,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "nomi": {
+      "slug": "nomi",
+      "kind": "react-esm",
+      "entryFile": "ol-nomi.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 21579,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "truecut": {
+      "slug": "truecut",
+      "kind": "react-esm",
+      "entryFile": "ol-truecut.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 22677,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "handoff": {
+      "slug": "handoff",
+      "kind": "react-esm",
+      "entryFile": "ol-handoff.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 17974,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "openhouse": {
+      "slug": "openhouse",
+      "kind": "react-esm",
+      "entryFile": "ol-openhouse.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 10936,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "volume-zero": {
+      "slug": "volume-zero",
+      "kind": "react-esm",
+      "entryFile": "ol-volume-zero.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 1143157,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": true
+      }
+    },
+    "kinetic": {
+      "slug": "kinetic",
+      "kind": "react-esm",
+      "entryFile": "ol-kinetic.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 146842,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "satsuma": {
+      "slug": "satsuma",
+      "kind": "react-esm",
+      "entryFile": "ol-satsuma.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 48240,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "aubade": {
+      "slug": "aubade",
+      "kind": "react-esm",
+      "entryFile": "ol-aubade.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 56942,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "bathys": {
+      "slug": "bathys",
+      "kind": "react-esm",
+      "entryFile": "ol-bathys.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 91218,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "iridia": {
+      "slug": "iridia",
+      "kind": "react-esm",
+      "entryFile": "ol-iridia.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 75758,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "noctiluca": {
+      "slug": "noctiluca",
+      "kind": "react-esm",
+      "entryFile": "ol-noctiluca.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 44037,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "verane": {
+      "slug": "verane",
+      "kind": "react-esm",
+      "entryFile": "ol-verane.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 55022,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "wowflutter": {
+      "slug": "wowflutter",
+      "kind": "react-esm",
+      "entryFile": "ol-wowflutter.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 27774,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "loophouse": {
+      "slug": "loophouse",
+      "kind": "react-esm",
+      "entryFile": "ol-loophouse.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 49111,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    },
+    "vector": {
+      "slug": "vector",
+      "kind": "react-esm",
+      "entryFile": "ol-vector.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 11167,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "calder": {
+      "slug": "calder",
+      "kind": "react-esm",
+      "entryFile": "ol-calder.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 43102,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "trace": {
+      "slug": "trace",
+      "kind": "react-esm",
+      "entryFile": "ol-trace.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-three-186.js"
+      ],
+      "entryBytes": 11594,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-three-186.js": 742322
+      },
+      "capabilities": {
+        "three": true,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "keytu": {
+      "slug": "keytu",
+      "kind": "react-esm",
+      "entryFile": "ol-keytu.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-gsap-315.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 35043,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-gsap-315.js": 116446,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": true,
+        "lenis": true,
+        "canvas": false
+      }
+    },
+    "koji": {
+      "slug": "koji",
+      "kind": "react-esm",
+      "entryFile": "ol-koji.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js"
+      ],
+      "entryBytes": 980417,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "orrery": {
+      "slug": "orrery",
+      "kind": "react-esm",
+      "entryFile": "ol-orrery.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-gsap-315.js"
+      ],
+      "entryBytes": 37612,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6308,
+        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-gsap-315.js": 116446
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": true,
+        "scrollTrigger": true,
+        "motion": false,
+        "lenis": false,
+        "canvas": false
+      }
+    }
+  }
+}

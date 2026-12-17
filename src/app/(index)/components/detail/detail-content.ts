@@ -147,6 +147,10 @@ export function buildTemplateFaq(t: Pick<TemplateItem, "title" | "stack" | "mode
       question: `Can I use ${t.title} in WordPress or Elementor?`,
       answer: `Yes. Download the ready-to-upload WordPress Block Theme .zip (theme.json v3 and block patterns) or the Elementor Flexbox Container .json directly on this page, or copy the WordPress or Elementor prompt and connect OpenLanding MCP (/api/mcp) alongside the WordPress MCP Adapter in ${AI_AGENTS}.`,
     },
+    {
+      question: `Can I use ${t.title} in Shopify?`,
+      answer: `Yes. Download the ready-to-upload Shopify Online Store 2.0 overlay .zip (scoped sections, CSS, and page template JSON) directly on this page, or copy the Shopify prompt and connect OpenLanding MCP (/api/mcp) alongside a paired Shopify Admin MCP in ${AI_AGENTS}.`,
+    },
   ];
 }
 
@@ -205,6 +209,14 @@ export function elementorTemplatePath(slug: string, download = false): string {
   return download
     ? `/api/wordpress/${slug}/elementor?download=1`
     : `/api/wordpress/${slug}/elementor`;
+}
+
+export function shopifyPromptPath(slug: string): string {
+  return `/api/shopify/${slug}/prompt`;
+}
+
+export function shopifyBundlePath(slug: string): string {
+  return `/api/shopify/${slug}/bundle`;
 }
 
 export function downloadPath(slug: string): string {
