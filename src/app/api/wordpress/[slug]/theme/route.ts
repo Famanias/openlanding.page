@@ -1,15 +1,22 @@
 import { NextResponse } from "next/server";
+import { buildDownloadGateResponse } from "../../../../../lib/auth/guard";
+import { getRequestSession } from "../../../../../lib/auth/session";
 import {
-  WORDPRESS_RESPONSE_HEADERS,
+  WORDPRESS_PRIVATE_EXPORT_HEADERS,
   loadGalleryScreenshotBytes,
   loadWordPressManifest,
 } from "../../../../../lib/wordpress/loader";
 import { buildWordPressThemeZip } from "../../../../../lib/wordpress/theme-zip";
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ slug: string }> },
 ) {
+  const user = await getRequestSession(request);
+  if (!user) {
+    return buildDownloadGateResponse(request);
+  }
+
   const { slug } = await context.params;
   const wpManifest = loadWordPressManifest(slug);
   if (!wpManifest) {
@@ -25,7 +32,7 @@ export async function GET(
   return new NextResponse(Buffer.from(zipBytes), {
     status: 200,
     headers: {
-      ...WORDPRESS_RESPONSE_HEADERS,
+      ...WORDPRESS_PRIVATE_EXPORT_HEADERS,
       "content-type": "application/zip",
       "content-disposition": `attachment; filename="openlanding-${wpManifest.slug}-wp-theme.zip"`,
     },

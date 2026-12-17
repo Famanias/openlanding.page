@@ -1,8 +1,21 @@
 import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
+import {
+  SESSION_COOKIE_NAME,
+  getAuthSessionSecret,
+  signSessionToken,
+} from "../../../lib/auth/session";
 import { GET as getPrompt } from "./[slug]/prompt/route";
 import { GET as getElementor } from "./[slug]/elementor/route";
 import { GET as getTheme } from "./[slug]/theme/route";
+
+async function authHeaders() {
+  const token = await signSessionToken(
+    { id: "google:1", provider: "google", name: "Test", email: null, avatarUrl: null },
+    getAuthSessionSecret(),
+  );
+  return { cookie: `${SESSION_COOKIE_NAME}=${token}` };
+}
 
 const ctx = (slug: string) => ({ params: Promise.resolve({ slug }) });
 
@@ -32,10 +45,17 @@ describe("/api/wordpress/[slug] routes", () => {
   });
 
   it("serves Elementor v0.4 JSON inline by default and as attachment with ?download=1", async () => {
-    const inlineRes = await getElementor(new Request("http://localhost/api/wordpress/calder/elementor"), ctx("calder"));
+    const anonInline = await getElementor(new Request("http://localhost/api/wordpress/calder/elementor"), ctx("calder"));
+    expect(anonInline.status).toBe(401);
+    expect(anonInline.headers.get("cache-control")).toBe("private, no-store");
+    expect(anonInline.headers.get("vary")).toBe("Cookie");
+
+    const headers = await authHeaders();
+    const inlineRes = await getElementor(new Request("http://localhost/api/wordpress/calder/elementor", { headers }), ctx("calder"));
     expect(inlineRes.status).toBe(200);
     expect(inlineRes.headers.get("content-type")).toContain("application/json");
-    expect(inlineRes.headers.get("cache-control")).toBe("public, max-age=3600, s-maxage=86400");
+    expect(inlineRes.headers.get("cache-control")).toBe("private, no-store");
+    expect(inlineRes.headers.get("vary")).toBe("Cookie");
     expect(inlineRes.headers.get("x-content-type-options")).toBe("nosniff");
     expect(inlineRes.headers.get("content-disposition")).toBeNull();
     const json = await inlineRes.json();
@@ -43,20 +63,27 @@ describe("/api/wordpress/[slug] routes", () => {
     expect(json.type).toBe("page");
 
     const dlRes = await getElementor(
-      new Request("http://localhost/api/wordpress/calder/elementor?download=1"),
+      new Request("http://localhost/api/wordpress/calder/elementor?download=1", { headers }),
       ctx("calder"),
     );
     expect(dlRes.status).toBe(200);
-    expect(dlRes.headers.get("cache-control")).toBe("public, max-age=3600, s-maxage=86400");
+    expect(dlRes.headers.get("cache-control")).toBe("private, no-store");
     expect(dlRes.headers.get("x-content-type-options")).toBe("nosniff");
     expect(dlRes.headers.get("content-disposition")).toBe('attachment; filename="calder-elementor.json"');
   });
 
   it("serves a valid downloadable WordPress Block Theme zip including screenshot.webp", async () => {
-    const res = await getTheme(new Request("http://localhost/api/wordpress/calder/theme"), ctx("calder"));
+    const anonRes = await getTheme(new Request("http://localhost/api/wordpress/calder/theme"), ctx("calder"));
+    expect(anonRes.status).toBe(401);
+
+    const res = await getTheme(
+      new Request("http://localhost/api/wordpress/calder/theme", { headers: await authHeaders() }),
+      ctx("calder"),
+    );
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("application/zip");
-    expect(res.headers.get("cache-control")).toBe("public, max-age=3600, s-maxage=86400");
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    expect(res.headers.get("vary")).toBe("Cookie");
     expect(res.headers.get("content-disposition")).toBe('attachment; filename="openlanding-calder-wp-theme.zip"');
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
 
@@ -72,13 +99,14 @@ describe("/api/wordpress/[slug] routes", () => {
     const upperRes = await getPrompt(new Request("http://localhost/api/wordpress/CALDER/prompt"), ctx("CALDER"));
     expect(upperRes.status).toBe(200);
 
+    const headers = await authHeaders();
     for (const badSlug of ["../secrets", "nonexistent-slug", "", "calder/../../etc"]) {
       for (const [handler, url] of [
         [getPrompt, `http://localhost/api/wordpress/${encodeURIComponent(badSlug)}/prompt`],
         [getElementor, `http://localhost/api/wordpress/${encodeURIComponent(badSlug)}/elementor`],
         [getTheme, `http://localhost/api/wordpress/${encodeURIComponent(badSlug)}/theme`],
       ] as const) {
-        const res = await handler(new Request(url), ctx(badSlug));
+        const res = await handler(new Request(url, { headers }), ctx(badSlug));
         expect(res.status, `${url}`).toBe(404);
       }
     }

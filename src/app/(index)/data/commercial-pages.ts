@@ -109,7 +109,7 @@ export function buildPricingPageData(templateCount: number = TEMPLATE_COUNT): Pr
     h1: `${SITE_NAME} pricing`,
     kicker: "PRICING · $0 MIT LICENSE",
     description: `All ${templateCount} ${SITE_NAME} templates, HTML downloads, AI prompts, MCP server, and Figma plugin are $0 under MIT. Optional paid private commissions.`,
-    directAnswer: `Every template, standalone HTML download, AI rebuild prompt, MCP server call, agent skill, and HTML-to-Figma plugin on ${SITE_NAME} costs $0 under the MIT License across all ${templateCount} templates. There is no pro tier, no paywall, no credit limit, and no account required; paid private commissions are optional if you want an exclusive design kept out of the public gallery.`,
+    directAnswer: `Every template, standalone HTML download, AI rebuild prompt, MCP server call, agent skill, and HTML-to-Figma plugin on ${SITE_NAME} costs $0 under the MIT License across all ${templateCount} templates. There is no pro tier, no paywall, no credit limit, and free Google or GitHub sign-in only for file downloads; paid private commissions are optional if you want an exclusive design kept out of the public gallery.`,
     lastChecked: LAST_CHECKED,
     publishedAt: PUBLISHED_AT,
     updatedAt: UPDATED_AT,

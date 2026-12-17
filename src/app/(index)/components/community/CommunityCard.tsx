@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { ArrowUpRight, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 import type { CommunityItem } from "../../../../lib/community/contracts";
+import { useAuth } from "../auth/AuthProvider";
 
 export interface CommunityCardProps {
   item: CommunityItem;
@@ -18,6 +19,7 @@ function getHostnamePlaceholder(websiteUrl: string): string {
 }
 
 export function CommunityCard({ item, isEager = false }: CommunityCardProps) {
+  const { status, requireAuth } = useAuth();
   const [imageFailed, setImageFailed] = useState(false);
   const hostname = useMemo(() => getHostnamePlaceholder(item.websiteUrl), [item.websiteUrl]);
   const showScreenshot = Boolean(item.imageUrl) && !imageFailed;
@@ -74,6 +76,12 @@ export function CommunityCard({ item, isEager = false }: CommunityCardProps) {
               aria-label="Download HTML"
               title="Download HTML (MIT License)"
               className="card-action-btn"
+              onClick={(e) => {
+                if (status !== "authenticated") {
+                  e.preventDefault();
+                  void requireAuth({ kind: "community", id: item.id, title: item.title });
+                }
+              }}
             >
               <DownloadSimple size={16} aria-hidden="true" />
             </a>

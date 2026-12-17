@@ -20,8 +20,8 @@ const AI_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: ["/", "/api/mcp"], disallow: "/api/" },
-      { userAgent: AI_CRAWLERS, allow: ["/", "/api/mcp"], disallow: "/api/" },
+      { userAgent: "*", allow: ["/", "/api/mcp"], disallow: ["/api/", "/login", "/downloads/"] },
+      { userAgent: AI_CRAWLERS, allow: ["/", "/api/mcp"], disallow: ["/api/", "/login", "/downloads/"] },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),
     host: SITE_URL,

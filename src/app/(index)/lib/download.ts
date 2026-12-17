@@ -1,6 +1,13 @@
 import { getSessionAiSource } from "../../../lib/analytics/ai-attribution";
 import type { TemplateSlug } from "../data/templates";
 
+export class AuthRequiredError extends Error {
+  constructor(message = "Sign in required to download.") {
+    super(message);
+    this.name = "AuthRequiredError";
+  }
+}
+
 export function isLocalDownloadClient(): boolean {
   if (process.env.NODE_ENV === "development") return true;
   if (typeof window === "undefined") return false;
@@ -35,6 +42,7 @@ export function trackDownload(slug: TemplateSlug): void {
 export async function downloadStandalone(slug: TemplateSlug): Promise<void> {
   const url = `/downloads/${slug}.html`;
   const response = await fetch(url, { method: "HEAD" });
+  if (response.status === 401) throw new AuthRequiredError();
   if (!response.ok) throw new Error("HTML unavailable");
   const anchor = document.createElement("a");
   anchor.href = url;
