@@ -8,7 +8,7 @@ import {
   MCP_URL,
 } from "../app/(index)/mcp/mcp-guides";
 import { REPO_URL } from "./json-ld";
-import { MCP_PROTOCOL_VERSION, MCP_TOOLS } from "./mcp/openlanding-mcp";
+import { MCP_PROTOCOL_VERSION, MCP_TOOLS } from "./mcp/mcp-metadata";
 import { PUBLIC_TEMPLATES } from "./seo";
 import { absoluteUrl, SITE_ALTERNATE_NAMES, SITE_NAME, SITE_NAME_SPACED, SITE_URL } from "./site";
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PUBLIC_TEMPLATES } from "../seo";
 import { SITE_URL } from "../site";
 import { loadOrBuildWebflowManifest } from "../webflow/loader";
 import {
@@ -48,5 +49,32 @@ describe("shopify standalone-html 3-tier extraction", () => {
     expect(inferSectionTitleFromHtml('<section id="object-anatomy"><p>Body</p></section>', 3)).toBe(
       "Object Anatomy"
     );
+  });
+
+  it("loads a non-null snapshot with no data URI leaks for every PUBLIC_TEMPLATES slug", () => {
+    for (const template of PUBLIC_TEMPLATES) {
+      const slug = template.slug;
+      const snap = loadFromSsrSnapshot(slug);
+      expect(snap, `snapshot for ${slug}`).not.toBeNull();
+
+      const loaded = loadStandaloneTemplateHtml(slug);
+      expect(loaded, `loaded for ${slug}`).not.toBeNull();
+
+      const hasSections = loaded!.contentSections.length > 0;
+      const hasFallback = Boolean(loaded!.fallbackBodyHtml && loaded!.fallbackBodyHtml.trim().length > 0);
+      expect(hasSections || hasFallback, `${slug} has sections or fallbackBodyHtml`).toBe(true);
+
+      for (const html of [
+        loaded!.headerHtml,
+        loaded!.footerHtml,
+        loaded!.fallbackBodyHtml,
+        ...loaded!.contentSections,
+        loaded!.extractedCss,
+      ]) {
+        if (!html) continue;
+        expect(html, `${slug} data:image/ leak`).not.toContain("data:image/");
+        expect(html, `${slug} data:font/ leak`).not.toContain("data:font/");
+      }
+    }
   });
 });
