@@ -4,7 +4,7 @@ import { ArrowDown, ArrowSquareOut, DownloadSimple } from "@phosphor-icons/react
 import { catalogIndexPath } from "../../../lib/catalog-routes";
 import { hubBreadcrumbJsonLd, type HubBreadcrumbItem } from "../../../lib/hub-json-ld";
 import { serializeJsonLd } from "../../../lib/json-ld";
-import { MCP_PROTOCOL_VERSION, MCP_TOOLS } from "../../../lib/mcp/openlanding-mcp";
+import { MCP_PROTOCOL_VERSION, MCP_TOOLS } from "../../../lib/mcp/mcp-metadata";
 import { PUBLIC_TEMPLATES } from "../../../lib/seo";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "../../../lib/site";
 import { CatalogChrome } from "../landing-page-templates/CatalogChrome";

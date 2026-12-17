@@ -255,56 +255,7 @@ export function extractFromHtmlDocument(
 }
 
 /**
- * Tier 1: Extract directly from Next.js pre-rendered `.next/server/app/<slug>.html` + linked CSS chunks.
- */
-export function loadFromNextSsr(
-  slug: string,
-  assets: readonly WebflowAssetEntry[] = [],
-  cwd = process.cwd()
-): ExtractedStandaloneTemplate | null {
-  const ssrHtmlPath = path.join(cwd, ".next", "server", "app", `${slug}.html`);
-  if (!fs.existsSync(ssrHtmlPath)) return null;
-
-  let rawHtml: string;
-  try {
-    rawHtml = fs.readFileSync(ssrHtmlPath, "utf8");
-  } catch {
-    return null;
-  }
-
-  const nextRoot = path.resolve(cwd, ".next");
-  const cssParts: string[] = [];
-
-  for (const match of rawHtml.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)["'][^>]*>/gi)) {
-    const href = match[1];
-    if (!href.startsWith("/_next/static/")) continue;
-    const rel = href.replace(/^\/_next\//, "");
-    const resolved = path.resolve(nextRoot, rel);
-    if (!resolved.startsWith(nextRoot + path.sep) || !fs.existsSync(resolved)) continue;
-    try {
-      const css = fs.readFileSync(resolved, "utf8").trim();
-      if (css) cssParts.push(css);
-    } catch {
-      // Ignore unreadable chunk
-    }
-  }
-
-  for (const match of rawHtml.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
-    const css = match[1].trim();
-    if (css) cssParts.push(css);
-  }
-
-  const extractedCss = cssParts.length > 0 ? cssParts.join("\n\n") : null;
-  const extracted = extractFromHtmlDocument(rawHtml, extractedCss, assets);
-  if (!extracted) return null;
-  if (extracted.contentSections.length === 0 && (!extracted.fallbackBodyHtml || extracted.fallbackBodyHtml.length < 1500)) {
-    return null;
-  }
-  return extracted;
-}
-
-/**
- * Tier 2: Load committed compact SSR snapshot from `public/copy/shopify-ssr/<slug>.json`.
+ * Load committed compact SSR snapshot from `public/copy/shopify-ssr/<slug>.json`.
  */
 export function loadFromSsrSnapshot(slug: string, cwd = process.cwd()): ExtractedStandaloneTemplate | null {
   const snapPath = path.join(cwd, "public", "copy", "shopify-ssr", `${slug}.json`);
@@ -328,47 +279,12 @@ export function loadFromSsrSnapshot(slug: string, cwd = process.cwd()): Extracte
   }
 }
 
-/**
- * Tier 3: Extract from standalone `public/downloads/<slug>.html`.
- */
-export function loadFromStandaloneDownload(
-  slug: string,
-  assets: readonly WebflowAssetEntry[] = [],
-  cwd = process.cwd()
-): ExtractedStandaloneTemplate | null {
-  const htmlPath = path.join(cwd, "public", "downloads", `${slug}.html`);
-  if (!fs.existsSync(htmlPath)) return null;
-
-  let raw: string;
-  try {
-    raw = fs.readFileSync(htmlPath, "utf8");
-  } catch {
-    return null;
-  }
-
-  const styleBlocks = [...raw.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
-    .map((m) => m[1].trim())
-    .filter(Boolean);
-  const extractedCss = styleBlocks.length > 0 ? styleBlocks.join("\n\n") : null;
-
-  return extractFromHtmlDocument(raw, extractedCss, assets);
-}
-
 export function loadStandaloneTemplateHtml(
   slug: string,
-  assets: readonly WebflowAssetEntry[] = []
+  _assets: readonly WebflowAssetEntry[] = []
 ): ExtractedStandaloneTemplate | null {
   const normalized = slug.trim().toLowerCase();
   if (!/^[a-z0-9-]+$/.test(normalized)) return null;
 
-  // Tier 1: Next.js SSR build output (.next/server/app/<slug>.html + .next/static CSS)
-  const fromNext = loadFromNextSsr(normalized, assets);
-  if (fromNext) return fromNext;
-
-  // Tier 2: Committed compact SSR snapshot (public/copy/shopify-ssr/<slug>.json)
-  const fromSnap = loadFromSsrSnapshot(normalized);
-  if (fromSnap) return fromSnap;
-
-  // Tier 3: Standalone HTML download (public/downloads/<slug>.html)
-  return loadFromStandaloneDownload(normalized, assets);
+  return loadFromSsrSnapshot(normalized);
 }
