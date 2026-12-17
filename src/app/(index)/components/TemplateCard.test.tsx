@@ -137,14 +137,18 @@ describe("TemplateCard", () => {
     expect(openDialogHtml).toContain("Copy Webflow prompt");
     expect(openDialogHtml).toContain("Copy WordPress prompt");
     expect(openDialogHtml).toContain("Copy Elementor prompt");
+    expect(openDialogHtml).toContain("Copy Shopify prompt");
     expect(openDialogHtml).not.toContain("prompt-modal-badge");
     expect(openDialogHtml).not.toContain("nav-github-stars");
     expect(openDialogHtml).not.toContain("Block Theme · MCP");
     expect(openDialogHtml).not.toContain("Elementor JSON");
     expect(openDialogHtml).toContain('href="/api/wordpress/snoot/theme"');
     expect(openDialogHtml).toContain('href="/api/wordpress/snoot/elementor?download=1"');
+    expect(openDialogHtml).toContain('href="/api/shopify/snoot/bundle"');
+    expect(openDialogHtml).toContain('download="openlanding-snoot-shopify.zip"');
     expect(openDialogHtml).toContain("WordPress Theme (.zip)");
     expect(openDialogHtml).toContain("Elementor (.json)");
+    expect(openDialogHtml).toContain("Shopify OS 2.0 (.zip)");
     expect(openDialogHtml).toContain("https://www.openlanding.page/api/mcp");
     expect(openDialogHtml).toContain("https://mcp.webflow.com/mcp");
     expect(openDialogHtml).toContain("Copy MCP config");

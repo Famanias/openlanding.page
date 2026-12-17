@@ -21,7 +21,7 @@ describe("agent markdown docs", () => {
     expect(await res.text()).toBe("# Hello");
   });
 
-  it("buildMcpMarkdown includes all 9 MCP tools, 5 clients, 3 pairings, and curl check", async () => {
+  it("buildMcpMarkdown includes all 12 MCP tools, 5 clients, 4 pairings, and curl check", async () => {
     const md = buildMcpMarkdown();
     expect(md).toContain("https://www.openlanding.page/api/mcp");
     expect(md).toContain("claude mcp add --transport http openlanding");
@@ -31,6 +31,11 @@ describe("agent markdown docs", () => {
     expect(md).toContain("https://mcp.webflow.com/mcp");
     expect(md).toContain("mcp-adapter");
     expect(md).toContain("@automattic/mcp-wordpress-remote@latest");
+    expect(md).toContain("shopify-store-tools@latest");
+    expect(md).toContain("SHOPIFY_STORE_DOMAIN");
+    expect(md).toContain("SHOPIFY_ADMIN_ACCESS_TOKEN");
+    expect(md).toContain("/api/shopify/<slug>/bundle");
+    expect(md).toContain("/api/shopify/<slug>/prompt");
     expect(md).toContain('"method":"tools/list"');
     for (const tool of MCP_TOOLS) {
       expect(md).toContain(tool.name);
@@ -59,6 +64,7 @@ describe("agent markdown docs", () => {
     const aboutMd = buildAboutMarkdown();
     expect(aboutMd).toContain(`${PUBLIC_TEMPLATES.length}`);
     expect(aboutMd).toContain("MIT");
+    expect(aboutMd).toContain("Shopify OS 2.0");
     expect(aboutMd).toContain("https://www.openlanding.page/mcp.md");
 
     for (const handler of [getSkillMd, getFigmaPluginMd, getAboutMd]) {

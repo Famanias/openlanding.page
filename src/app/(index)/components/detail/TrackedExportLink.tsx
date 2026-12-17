@@ -9,7 +9,7 @@ export interface TrackedExportLinkProps {
   href: string;
   download: string;
   label: string;
-  eventName: "wordpress_theme_download" | "elementor_json_download";
+  eventName: "wordpress_theme_download" | "elementor_json_download" | "shopify_bundle_download";
   className?: string;
 }
 

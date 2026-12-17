@@ -47,7 +47,7 @@ cd openlanding.page
 bun install
 
 # Start local Next.js development server
-bun dev
+bun run dev
 ```
 
 For more details on scripts and architecture, see [`docs/development.md`](docs/development.md).

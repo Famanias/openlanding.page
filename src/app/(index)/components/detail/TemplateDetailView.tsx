@@ -11,8 +11,8 @@ import { DownloadHtmlLink } from "./DownloadHtmlLink";
 import { TrackedExportLink } from "./TrackedExportLink";
 import {
   buildHowToSteps, buildTemplateFaq, categoryLabel, detailHeading, detailSummary, downloadPath, elementorTemplatePath,
-  formatCreatedDate, formatStack, galleryCapturePath, howToSummary, promptPath, relatedTemplates, webflowPromptPath,
-  wordpressPromptPath, wordpressThemeZipPath,
+  formatCreatedDate, formatStack, galleryCapturePath, howToSummary, promptPath, relatedTemplates, shopifyBundlePath,
+  shopifyPromptPath, webflowPromptPath, wordpressPromptPath, wordpressThemeZipPath,
 } from "./detail-content";
 
 const MIT_URL = "https://opensource.org/licenses/MIT";
@@ -74,6 +74,15 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
               eventName="elementor_prompt_copy"
               className="detail-action"
             />
+            <CopyPromptButton
+              slug={t.slug}
+              href={shopifyPromptPath(t.slug)}
+              label="Copy Shopify prompt"
+              copiedLabel="Copied Shopify prompt"
+              errorMessage="Couldn't copy Shopify prompt. Please try again."
+              eventName="shopify_prompt_copy"
+              className="detail-action"
+            />
             <a href={promptPath(t.slug)} className="detail-action">
               <FileText size={18} aria-hidden="true" />
               <span>Open prompt (Markdown)</span>
@@ -99,6 +108,14 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
               download={`${t.slug}-elementor.json`}
               label="Download Elementor (.json)"
               eventName="elementor_json_download"
+              className="detail-action"
+            />
+            <TrackedExportLink
+              slug={t.slug}
+              href={shopifyBundlePath(t.slug)}
+              download={`openlanding-${t.slug}-shopify.zip`}
+              label="Download Shopify OS 2.0 (.zip)"
+              eventName="shopify_bundle_download"
               className="detail-action"
             />
           </div>

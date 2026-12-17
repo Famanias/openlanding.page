@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { TEMPLATES, type TemplateItem } from "../../data/templates";
 import {
   buildHowToSteps, buildTemplateFaq, DETAIL_DESCRIPTION_MAX, DETAIL_TITLE_MAX, detailDescription, detailHeading, detailSummary,
-  detailTitle, elementorTemplatePath, findTemplate, formatCreatedDate, formatStack, relatedTemplates, templatePlatform,
+  detailTitle, elementorTemplatePath, findTemplate, formatCreatedDate, formatStack, relatedTemplates, shopifyBundlePath, shopifyPromptPath, templatePlatform,
   webflowManifestPath, webflowPromptPath, wordpressPromptPath, wordpressThemeZipPath,
 } from "./detail-content";
 import { fetchPromptText } from "./CopyPromptButton";
@@ -82,7 +82,7 @@ describe("how-to and FAQ", () => {
     expect(buildHowToSteps(sample({ stack: "HTML · CSS", hasDownload: false }))[3].text).toContain("No build step");
   });
 
-  it("answers six template-specific questions including Webflow, WordPress, and Elementor import", () => {
+  it("answers seven template-specific questions including Webflow, WordPress, Elementor, and Shopify import", () => {
     const faq = buildTemplateFaq(calder);
     expect(faq.map(q => q.question)).toEqual([
       "Is CALDER & ROWE free?",
@@ -91,6 +91,7 @@ describe("how-to and FAQ", () => {
       "How do I customise CALDER & ROWE with AI?",
       "Can I import CALDER & ROWE into Webflow?",
       "Can I use CALDER & ROWE in WordPress or Elementor?",
+      "Can I use CALDER & ROWE in Shopify?",
     ]);
     expect(faq[0].answer.startsWith("Yes.")).toBe(true);
     expect(faq[1].answer).toContain(calder.model);
@@ -99,8 +100,13 @@ describe("how-to and FAQ", () => {
     expect(faq[5].answer).toContain(".zip");
     expect(faq[5].answer).toContain("Elementor");
     expect(faq[5].answer).toContain("/api/mcp");
+    expect(faq[6].answer).toContain("Online Store 2.0");
+    expect(faq[6].answer).toContain(".zip");
+    expect(faq[6].answer).toContain("/api/mcp");
     expect(webflowPromptPath("snoot")).toBe("/copy/snoot-webflow-prompt.md");
     expect(webflowManifestPath("snoot")).toBe("/copy/snoot-webflow.json");
+    expect(shopifyPromptPath("calder")).toBe("/api/shopify/calder/prompt");
+    expect(shopifyBundlePath("calder")).toBe("/api/shopify/calder/bundle");
     expect(buildTemplateFaq(sample({ hasDownload: false }))[0].answer).not.toContain("download");
   });
 
@@ -144,10 +150,11 @@ describe("how-to and FAQ", () => {
     expect(await fetchPromptText(wordpressPromptPath("calder", "elementor"))).toContain("Elementor Playbook");
     await expect(fetchPromptText(wordpressPromptPath("calder"))).rejects.toThrow("500");
 
-    for (const rel of ["CopyPromptButton.tsx", "CopyWebflowPromptButton.tsx", "DownloadHtmlLink.tsx", "../McpSetupDialog.tsx", "../TemplateCard.tsx"]) {
+    for (const rel of ["CopyPromptButton.tsx", "CopyWebflowPromptButton.tsx", "DownloadHtmlLink.tsx", "TrackedExportLink.tsx", "../McpSetupDialog.tsx", "../TemplateCard.tsx"]) {
       const src = fs.readFileSync(path.resolve(import.meta.dirname, rel), "utf8");
       expect(src, rel).not.toContain("webflow/manifest");
       expect(src, rel).not.toContain("lib/wordpress");
+      expect(src, rel).not.toContain("lib/shopify");
       expect(src, rel).not.toContain("jszip");
     }
   });
