@@ -16,12 +16,55 @@ function encodeHex(bytes: Uint8Array): string {
   return hex;
 }
 
+export function getRequestOrigin(request: Request): string {
+  const requestUrl = new URL(request.url);
+  const forwardedHost = request.headers
+    .get("x-forwarded-host")
+    ?.split(",")[0]
+    ?.trim();
+  const forwardedProto = request.headers
+    .get("x-forwarded-proto")
+    ?.split(",")[0]
+    ?.trim();
+
+  if (forwardedHost) {
+    const proto = forwardedProto || requestUrl.protocol.replace(/:$/, "");
+    try {
+      return new URL(`${proto}://${forwardedHost}`).origin;
+    } catch {
+      return requestUrl.origin;
+    }
+  }
+
+  return requestUrl.origin;
+}
+
 export function getAuthBaseUrl(request: Request): string {
   const configured = process.env.AUTH_URL?.trim().replace(/\/+$/, "");
   if (configured) {
     return configured;
   }
-  return new URL(request.url).origin;
+  return getRequestOrigin(request);
+}
+
+export function getCanonicalAuthRedirectUrl(request: Request): string | null {
+  let authBaseUrl: URL;
+  try {
+    authBaseUrl = new URL(getAuthBaseUrl(request));
+  } catch {
+    return null;
+  }
+
+  if (authBaseUrl.protocol !== "http:" && authBaseUrl.protocol !== "https:") {
+    return null;
+  }
+
+  if (authBaseUrl.origin === getRequestOrigin(request)) {
+    return null;
+  }
+
+  const requestUrl = new URL(request.url);
+  return `${authBaseUrl.origin}${requestUrl.pathname}${requestUrl.search}`;
 }
 
 export function getConfiguredProviders(): { google: boolean; github: boolean } {

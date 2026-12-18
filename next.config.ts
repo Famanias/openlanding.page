@@ -60,6 +60,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "openlanding.page" }],
+        destination: "https://www.openlanding.page/:path*",
+        permanent: true,
+      },
       { source: "/templates", destination: "/landing-page-templates", permanent: true },
       ...templateRouting.redirects,
     ];
