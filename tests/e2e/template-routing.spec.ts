@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { TEMPLATES } from "../../src/app/(index)/data/templates";
+import { createSessionCookie } from "./auth.helpers";
 import { withTemplateBar } from "./template-bar.helpers";
 
 for (const template of TEMPLATES) {
@@ -60,11 +61,15 @@ test("public media wins over the template rewrite", async ({ request }) => {
 });
 
 for (const slug of ["stillwater", "cirro"]) {
-  test(`${slug}: imported HTML bytes and downloads stay intact`, async ({ request }) => {
+  test(`${slug}: imported HTML bytes and downloads stay intact`, async ({ context, request }) => {
     const original = await readFile(`public/downloads/${slug}.html`, "utf8");
+    await context.addCookies([await createSessionCookie()]);
     // The live route only adds the openlanding.page info bar script; the download stays byte-identical.
-    for (const [href, expected] of [[`/templates/${slug}`, withTemplateBar(original)], [`/downloads/${slug}.html`, original]] as const) {
-      const response = await request.get(href, { maxRedirects: 0 });
+    for (const [href, expected, req] of [
+      [`/templates/${slug}`, withTemplateBar(original), request],
+      [`/downloads/${slug}.html`, original, context.request],
+    ] as const) {
+      const response = await req.get(href, { maxRedirects: 0 });
       expect(response.status()).toBe(200);
       expect(response.headers()["content-type"]).toContain("text/html");
       expect(await response.text()).toEqual(expected);
