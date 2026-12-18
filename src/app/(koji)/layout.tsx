@@ -14,6 +14,7 @@ const body = Zen_Kaku_Gothic_New({
 const mono = DM_Mono({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-dm-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "KŌJI 麹 — Fermentation kitchen, Tower 1972, Ginza",
   description:
     "Eleven courses built on kōji, miso and shio, served at a twelve-seat concrete counter inside a 1972 Metabolist tower in Ginza.",

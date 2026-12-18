@@ -8,6 +8,7 @@ const body = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], preload: false, variable: "--font-ibm-plex-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "NIGHTLINE — sleeper trains for the long way through",
   description: "A European sleeper-train booking experience that turns every journey into a moving night window.",
 };

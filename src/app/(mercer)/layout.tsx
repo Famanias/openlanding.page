@@ -1,9 +1,13 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./mercer/mercer.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-jm-geist" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-jm-geist-mono" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
+};
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0A0D10", colorScheme: "dark" };
 

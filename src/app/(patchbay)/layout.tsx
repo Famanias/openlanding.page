@@ -9,6 +9,7 @@ const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variabl
 const DESCRIPTION = "A developer portfolio that re-routes itself. Plug into Web, Full-stack, AI or UX/UI and the whole page re-composes around that discipline.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Patchbay: one portfolio, four disciplines",
   description: DESCRIPTION,
   openGraph: { title: "Patchbay: one portfolio, four disciplines", description: DESCRIPTION, type: "website" },

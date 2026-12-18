@@ -575,6 +575,7 @@ function generateLayoutTsx(meta: ParsedMeta, slug: string, pascalSlug: string): 
 ${importNextFont}import "./${slug}/${slug}.css";
 ${fontDeclarations}
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: ${JSON.stringify(meta.title)},
   description: ${JSON.stringify(meta.description)},
   openGraph: {

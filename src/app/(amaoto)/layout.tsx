@@ -32,6 +32,7 @@ const mono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "AMAOTO — The sound of rain, kept dry.",
   description:
     "A wagasa atelier where paper, bamboo and rain become one quiet instrument.",

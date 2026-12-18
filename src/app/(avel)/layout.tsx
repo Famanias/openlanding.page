@@ -7,6 +7,7 @@ const sans = Manrope({ subsets: ["latin"], variable: "--avl-manrope" });
 const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--avl-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Avel — More room for good thinking",
   description: "Meet Avel, a fictional family of thoughtful AI models for working, creating, and making progress together.",
 };

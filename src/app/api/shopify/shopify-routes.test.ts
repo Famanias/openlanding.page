@@ -46,6 +46,7 @@ describe("Shopify API routes", () => {
     expect(anonRes.status).toBe(401);
     expect(anonRes.headers.get("cache-control")).toBe("private, no-store");
     expect(anonRes.headers.get("vary")).toBe("Cookie");
+    expect(anonRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
 
     const res = await getBundle(
       new Request("https://www.openlanding.page/api/shopify/calder/bundle", {
@@ -61,6 +62,7 @@ describe("Shopify API routes", () => {
     expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(res.headers.get("vary")).toBe("Cookie");
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
 
     const zip = await JSZip.loadAsync(new Uint8Array(await res.arrayBuffer()));
     const names = Object.keys(zip.files);

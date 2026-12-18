@@ -265,6 +265,7 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
               <a
                 href={wordpressThemeZipPath(template.slug)}
                 download={`openlanding-${template.slug}-wp-theme.zip`}
+                rel="nofollow"
                 onClick={(e) => {
                   if (status !== "authenticated") {
                     e.preventDefault();
@@ -291,6 +292,7 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
               <a
                 href={elementorTemplatePath(template.slug, true)}
                 download={`${template.slug}-elementor.json`}
+                rel="nofollow"
                 onClick={(e) => {
                   if (status !== "authenticated") {
                     e.preventDefault();
@@ -317,6 +319,7 @@ export function McpSetupDialog({ open, onClose, template, onCopied }: McpSetupDi
               <a
                 href={shopifyBundlePath(template.slug)}
                 download={`openlanding-${template.slug}-shopify.zip`}
+                rel="nofollow"
                 onClick={(e) => {
                   if (status !== "authenticated") {
                     e.preventDefault();

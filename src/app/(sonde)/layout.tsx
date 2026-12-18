@@ -28,6 +28,7 @@ const DESCRIPTION =
   "Autonomous overnight operations analyst that watches six live engineering channels and condenses operational noise into citation-locked 04:00 UTC briefs.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Sonde — Autonomous Overnight Operations Analyst",
   description: DESCRIPTION,
   openGraph: {

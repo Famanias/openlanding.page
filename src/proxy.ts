@@ -9,12 +9,9 @@ export async function proxy(request: NextRequest) {
   }
 
   const response = NextResponse.next();
-  response.headers.set("cache-control", PRIVATE_AUTH_HEADERS["cache-control"]);
-  response.headers.set("vary", PRIVATE_AUTH_HEADERS.vary);
-  response.headers.set(
-    "x-content-type-options",
-    PRIVATE_AUTH_HEADERS["x-content-type-options"],
-  );
+  for (const [key, value] of Object.entries(PRIVATE_AUTH_HEADERS)) {
+    response.headers.set(key, value);
+  }
 
   if (request.method === "GET") {
     const match = /^\/downloads\/([a-z0-9-]+)\.html$/.exec(

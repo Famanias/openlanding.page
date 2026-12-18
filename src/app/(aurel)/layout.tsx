@@ -13,6 +13,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "AUREL — Independent Luxury Horology",
   description: "An exploration of precision, permanence, and the art of making time. Discover AUREL Collection 01 — The Origin.",
   openGraph: {

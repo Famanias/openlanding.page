@@ -11,6 +11,7 @@ const DESCRIPTION =
   "A twelve-seat wood-fire tasting counter. One fire is lit at six, and every course is cooked as it burns down from flame to ash.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: { title: TITLE, description: DESCRIPTION, type: "website" },

@@ -42,7 +42,7 @@ const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 const body = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
-export const metadata: Metadata = { title: "<Brand> — <positioning>", description: "<one sentence>" };
+export const metadata: Metadata = { metadataBase: new URL("https://www.openlanding.page"), title: "<Brand> — <positioning>", description: "<one sentence>" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

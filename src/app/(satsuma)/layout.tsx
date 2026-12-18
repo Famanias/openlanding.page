@@ -14,6 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Satsuma — reels that land, made by hand",
   description:
     "A marketplace for short product reels. Brief a handpicked maker and get scroll-stopping vertical clips back in days: 6, 12 or 24 reels, shot, cut and captioned by one person.",

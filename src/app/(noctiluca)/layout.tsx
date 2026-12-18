@@ -22,6 +22,7 @@ const fragment = Fragment_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Noctiluca — a house made of moving light",
   description:
     "Six rooms in a 1912 Lisbon pumping station, each tuned to a light the sky only makes for minutes: blue hour, aurora, bioluminescence, alpenglow. Timed entry every twenty minutes.",

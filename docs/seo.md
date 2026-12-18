@@ -17,7 +17,7 @@ All generated from `TEMPLATES` (non-archived entries of `RAW_TEMPLATES`) via `sr
 | URL | Source | Notes |
 | --- | --- | --- |
 | `/robots.txt` | `src/app/robots.ts` | Allows everyone and explicitly allows `/api/mcp` while disallowing private `/api/` routes; names AI crawlers (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `meta-webindexer`); references the sitemap. |
-| `/sitemap.xml` | `src/app/sitemap.ts` | Home (`1.0`), `/landing-page-templates` (`0.8`), `/landing-page-templates/<slug>` (`0.8`), `/pricing` (`0.8`), category hubs (`0.7`), `/mcp` (`0.7`), `/vs/<slug>` (`0.7`), `/guides/<slug>` (`0.7`), `/templates/<slug>` (`0.6`), `/skill` & `/figma-plugin` (`0.6`), `/about` (`0.5`), community terms/privacy (`0.2`). Non-HTML `.md` routes are excluded from `sitemap.xml`. |
+| `/sitemap.xml` | `src/app/sitemap.ts` | Home (`1.0`), `/landing-page-templates` (`0.8`), `/landing-page-templates/<slug>` (`0.8`), `/pricing` (`0.8`), category hubs (`0.7`), `/mcp` (`0.7`), `/vs/<slug>` (`0.7`), `/guides/<slug>` (`0.7`), `/skill` & `/figma-plugin` (`0.6`), `/about` (`0.5`), community terms/privacy (`0.2`). `/templates/<slug>` live-demo routes and non-HTML `.md` routes are excluded from `sitemap.xml`. |
 | `/llms.txt` | `src/app/llms.txt/route.ts` | [llms.txt](https://llmstxt.org) index: lists `/about`, `/pricing` (+ `/pricing.md`), `/api/mcp` (`/mcp`), `/skill`, `/figma-plugin`, Markdown doc twins, `/vs/*`, `/guides/*`, category hubs, and every template with its `/copy/<slug>-prompt.md` and detail links. |
 | `/llms-full.txt` | `src/app/llms-full.txt/route.ts` | Same index with every rebuild prompt inlined. |
 | `/about.md`, `/pricing.md`, `/mcp.md`, `/skill.md`, `/figma-plugin.md` | `src/lib/agent-docs.ts` + `src/app/*.md/route.ts` | Plain Markdown twins (`Content-Type: text/markdown; charset=utf-8`, `X-Content-Type-Options: nosniff`) discovered via `<link rel="alternate" type="text/markdown">` and visible page links. |
@@ -29,7 +29,7 @@ New files under `src/app/` and `src/lib/seo.ts` use relative imports: `next.conf
 ## Canonical URLs
 
 - Gallery: `alternates.canonical` on `src/app/(index)/page.tsx` (`/`) and on the community terms/privacy pages. Not set in the `(index)` layout, which would make every child page canonicalise to `/`.
-- Templates: each template has its own isolated root layout, so the canonical is sent as an HTTP header instead, `Link: <https://www.openlanding.page/templates/<slug>>; rel="canonical"`, from `headers()` in `next.config.ts` (`templateCanonicalHeaders`). Legacy `/<slug>`, `/<alias>`, and `/templates/<alias>` URLs 308 in a single hop without trailing slashes to `/templates/<slug>` (`src/lib/template-routing.ts`), and `/templates` 308-redirects to `/landing-page-templates` (`next.config.ts`). `public/favicon.ico` (32×32 PNG-wrapped ICO) sits alongside `public/icon.svg` and both are declared in `(index)/layout.tsx`.
+- Templates: each template has its own isolated root layout (with `metadataBase: new URL("https://www.openlanding.page")`), so the canonical is sent as an HTTP header instead, `Link: <https://www.openlanding.page/templates/<slug>>; rel="canonical"`, from `headers()` in `next.config.ts` (`templateCanonicalHeaders`). Legacy `/<slug>`, `/<alias>`, and `/templates/<alias>` URLs 308 in a single hop without trailing slashes to `/templates/<slug>` (`src/lib/template-routing.ts`), `/templates` 308-redirects to `/landing-page-templates`, and apex `openlanding.page` 308-redirects to `https://www.openlanding.page` (`next.config.ts`). `public/favicon.ico` (32×32 PNG-wrapped ICO) sits alongside `public/icon.svg` and both are declared in `(index)/layout.tsx`.
 
 ## Structured data (JSON-LD)
 
@@ -48,7 +48,7 @@ Template pages have no per-page JSON-LD. Their layouts are isolated and exported
 
 ## Per-template titles and descriptions
 
-Every template already ships a unique `<title>` and meta description. Some come from its route-group layout (`metadata`), and the static-HTML templates (auven, cirro, echolog, khora, nema, orova, pitchlane, rooted, stillwater, strata, velora, vyra) carry them inside `public/downloads/<slug>.html`. When adding a template, give its layout a distinctive `title` and `description`, and never the gallery's title.
+Every template already ships a unique `<title>` and meta description. Some come from its route-group layout (`metadata`), and the static-HTML templates (auven, cirro, echolog, khora, nema, orova, pitchlane, rooted, stillwater, strata, velora, vyra) carry them inside `public/downloads/<slug>.html`. When adding a template, give its layout `metadataBase: new URL("https://www.openlanding.page")`, a distinctive `title` and `description`, and never the gallery's title.
 
 ## Server-rendered content
 
@@ -186,7 +186,7 @@ The live template at `/templates/<slug>` is a fictional brand page (e.g. "CALDER
   - H1 `<Title> landing page template` and the summary
   - the gallery capture (1600×900 attributes, cropped 16:9 from the top like the cards) with descriptive alt text
   - a facts list: industry, stack, categories linking to `categoryHubPath(id)`, badges as "Features", created date, AI model, MIT license
-  - actions: View live template, Copy prompt (a small client island whose label is server-rendered), Open prompt (Markdown) at `/copy/<slug>-prompt.md`, and Download HTML at `/downloads/<slug>.html` only when `hasDownload`. Download is a plain `download` link, so it works without JavaScript and is crawlable.
+  - actions: View live template, Copy prompt (a small client island whose label is server-rendered), Open prompt (Markdown) at `/copy/<slug>-prompt.md`, and Download HTML at `/downloads/<slug>.html` only when `hasDownload`. Download is a plain `download` link with `rel="nofollow"` (and `/downloads/*` sends `X-Robots-Tag: noindex, nofollow`).
   - the numbered "How to use this template with an AI coding agent" steps
   - a 4-question FAQ
   - related templates linking to their detail pages

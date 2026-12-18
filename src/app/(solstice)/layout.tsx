@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./solstice/solstice.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Solstice — Interactive Painted Desert",
   description: "A full-bleed 2.5D interactive painted desert background environment with dry-brush canyon strata, atmospheric haze, pointer parallax, and scroll-reactive depth.",
   openGraph: {

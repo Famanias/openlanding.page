@@ -8,6 +8,7 @@ const plus_Jakarta_Sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "KAIRO K-01 — Concept Mirrorless Camera",
   description: "See beyond the expected. An interactive cinematic product experience and optical exploration for the fictional KAIRO K-01 mirrorless camera concept.",
   openGraph: {

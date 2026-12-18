@@ -24,6 +24,7 @@ const mono = Share_Tech_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "BATHYS — Autonomous Hadal Exploration Vehicles",
   description:
     "Autonomous hadopelagic exploration vehicles engineered to endure 1,100 bar hydrostatic pressure in the Challenger Deep without umbilical tether.",

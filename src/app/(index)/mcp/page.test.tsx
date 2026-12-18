@@ -32,6 +32,7 @@ describe("/mcp page", () => {
     expect(html).toContain("get_wordpress_manifest");
     expect(html).toContain('href="/api/wordpress/calder/theme"');
     expect(html).toContain('href="/api/wordpress/calder/elementor?download=1"');
+    expect(html).toContain('rel="nofollow"');
     expect(html).toContain('href="/api/wordpress/calder/prompt"');
     expect(html).toContain("Shopify (Admin MCP)");
     expect(html).toContain("shopify-store-tools@latest");

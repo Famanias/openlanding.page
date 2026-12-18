@@ -63,6 +63,7 @@ describe("detail, dialog, and snippet conversion actions", () => {
       />,
     );
     expect(exportHtml).toContain('href="/api/wordpress/calder/theme"');
+    expect(exportHtml).toContain('rel="nofollow"');
     expect(exportHtml).toContain("Download WordPress Theme (.zip)");
 
     const dialogHtml = renderToStaticMarkup(
@@ -74,6 +75,7 @@ describe("detail, dialog, and snippet conversion actions", () => {
     expect(dialogHtml).toContain("Copy Shopify prompt");
     expect(dialogHtml).toContain('href="/api/shopify/calder/bundle"');
     expect(dialogHtml).toContain('download="openlanding-calder-shopify.zip"');
+    expect(dialogHtml).toContain('rel="nofollow"');
     expect(dialogHtml).toContain("Shopify OS 2.0 (.zip)");
 
     const snippetHtml = renderToStaticMarkup(<CopySnippet value="claude mcp add" label="Terminal" />);

@@ -22,6 +22,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "KINETIC — Megamarket drops, packed by robots, delivered by hand",
   description:
     "An autonomous mega-marketplace combining instant consumer flash drops with a real-time 3D delivery journey. Follow Unit 104 as it rolls from the origin fulfillment gate to your doorstep in 24 minutes flat.",

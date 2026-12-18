@@ -18,6 +18,7 @@ const plus_Jakarta_Sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Arc & Signal — Intelligence, in Sync.",
   description: "Connect models, agents, tools, and data in one orchestration layer built for clarity, control, and scale.",
   openGraph: {

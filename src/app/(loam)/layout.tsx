@@ -7,6 +7,7 @@ const sans = Host_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
 const mono = Sono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "LOAM — Grown, not made.",
   description: "What you see is the smallest part. High-craft interactive 3D macro experience exploring mycelium materials grown from living fungal networks.",
   openGraph: {

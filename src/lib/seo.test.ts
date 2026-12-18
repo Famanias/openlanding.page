@@ -13,7 +13,7 @@ describe("discovery surfaces", () => {
     const urls = entries.map(entry => entry.url);
     expect(urls[0]).toBe("https://www.openlanding.page/");
     for (const t of PUBLIC_TEMPLATES) {
-      expect(urls).toContain(`https://www.openlanding.page/templates/${t.slug}`);
+      expect(urls).not.toContain(`https://www.openlanding.page/templates/${t.slug}`);
       expect(urls).toContain(`https://www.openlanding.page/landing-page-templates/${t.slug}`);
     }
     const indexEntry = entries.find(e => e.url === `https://www.openlanding.page${catalogIndexPath()}`);
@@ -26,15 +26,42 @@ describe("discovery surfaces", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it("sitemap prioritizes detail pages (0.8) above live template demos (0.6)", () => {
+  it("sitemap prioritizes detail pages (0.8) and excludes live template demos", () => {
     const t = PUBLIC_TEMPLATES.find(x => x.slug === "calder")!;
     const entries = sitemap();
     const entry = entries.find(e => e.url === "https://www.openlanding.page/landing-page-templates/calder");
     const liveEntry = entries.find(e => e.url === "https://www.openlanding.page/templates/calder");
     expect(entry).toMatchObject({ priority: 0.8, lastModified: t.createdAt });
-    expect(liveEntry?.priority).toBe(0.6);
+    expect(liveEntry).toBeUndefined();
     expect(entry?.images).toEqual(["https://www.openlanding.page/gallery/calder.webp", "https://www.openlanding.page/templates/calder/preview-1600.webp"]);
   });
+
+  it("every non-(index) template layout declares metadataBase on the canonical origin", () => {
+    const appDir = path.join(process.cwd(), "src/app");
+    const layouts = fs
+      .readdirSync(appDir, { withFileTypes: true })
+      .filter(d => d.isDirectory() && d.name.startsWith("(") && d.name !== "(index)")
+      .map(d => path.join(appDir, d.name, "layout.tsx"))
+      .filter(p => fs.existsSync(p));
+    expect(layouts.length).toBe(116);
+    for (const layoutPath of layouts) {
+      const content = fs.readFileSync(layoutPath, "utf8");
+      expect(content, `${layoutPath} missing metadataBase`).toContain('metadataBase: new URL("https://www.openlanding.page")');
+    }
+  });
+
+  it("public/downloads/*.html files contain no off-origin canonical/og:url/og:image or JSON-LD", () => {
+    const downloadsDir = path.join(process.cwd(), "public/downloads");
+    const htmlFiles = fs.readdirSync(downloadsDir).filter(f => f.endsWith(".html"));
+    expect(htmlFiles.length).toBe(130);
+    for (const file of htmlFiles) {
+      const content = fs.readFileSync(path.join(downloadsDir, file), "utf8");
+      expect(content, `${file} has <link rel="canonical"`).not.toMatch(/<link[^>]+rel=["']canonical["']/i);
+      expect(content, `${file} has og:url`).not.toMatch(/<meta[^>]+property=["']og:url["']/i);
+      expect(content, `${file} has og:image`).not.toMatch(/<meta[^>]+property=["']og:image["']/i);
+      expect(content, `${file} has application/ld+json`).not.toMatch(/<script[^>]+type=["']application\/ld\+json["']/i);
+    }
+  }, 15000);
 
   it("robots allows AI crawlers and /api/mcp while disallowing private /api/ routes", () => {
     const result = robots();

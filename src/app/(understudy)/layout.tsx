@@ -8,6 +8,7 @@ const code = Google_Sans_Code({ subsets: ["latin"], variable: "--font-us-code", 
 const notes = Literata({ subsets: ["latin"], style: ["italic"], variable: "--font-us-literata", preload: false });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Understudy — Your first job, rehearsed.",
   description:
     "Rehearse a real job at a simulated company with a cast, a director and real briefs. Leave with a reel the 3,400 companies casting from the studio can open.",

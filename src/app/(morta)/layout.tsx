@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./morta/morta.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "MORTA ? Sculptural Sterling Silver",
   description: "Sculptural silver for the stories we carry. Small editions and bespoke commissions in 925 sterling silver.",
 };

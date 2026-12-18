@@ -13,6 +13,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "LUMEN — The AI Workflow Playbook",
   description:
     "Make repetitive work a thing of the past. Download the free AI Workflow Playbook with practical frameworks, real examples, and reusable prompts to design smarter workflows.",

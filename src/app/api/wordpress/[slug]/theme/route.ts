@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { buildDownloadGateResponse } from "../../../../../lib/auth/guard";
-import { getRequestSession } from "../../../../../lib/auth/session";
+import { getRequestSession, PRIVATE_AUTH_HEADERS } from "../../../../../lib/auth/session";
 import {
-  WORDPRESS_PRIVATE_EXPORT_HEADERS,
   loadGalleryScreenshotBytes,
   loadWordPressManifest,
 } from "../../../../../lib/wordpress/loader";
@@ -32,7 +31,7 @@ export async function GET(
   return new NextResponse(Buffer.from(zipBytes), {
     status: 200,
     headers: {
-      ...WORDPRESS_PRIVATE_EXPORT_HEADERS,
+      ...PRIVATE_AUTH_HEADERS,
       "content-type": "application/zip",
       "content-disposition": `attachment; filename="openlanding-${wpManifest.slug}-wp-theme.zip"`,
     },

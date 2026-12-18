@@ -18,6 +18,7 @@ const jetBrains_Mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Tidewell — Your CRM, finally handled.",
   description: "A small crew of human strategists and AI agents who clean, wire, and run your HubSpot, Salesforce, or Pipedrive CRM every week.",
   openGraph: {
