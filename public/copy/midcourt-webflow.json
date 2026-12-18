@@ -1,0 +1,299 @@
+{
+  "slug": "midcourt",
+  "title": "Midcourt Circuit",
+  "industry": "Sports & Basketball Tournaments",
+  "description": "Built for Arena Hardwood. Youth, high school, and adult basketball tournament command board with an interactive 8-team bracket, court schedule, team registration, and printable flyers.",
+  "stack": "Next.js 16 · Tailwind v4 · React 19",
+  "liveUrl": "https://www.openlanding.page/templates/midcourt",
+  "downloadUrl": "https://www.openlanding.page/downloads/midcourt.html",
+  "manifestUrl": "https://www.openlanding.page/copy/midcourt-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/midcourt-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Midcourt Circuit Tokens",
+    "colors": [
+      {
+        "name": "Color / Mc Arena",
+        "cssVar": "--color-mc-arena",
+        "value": "#0B1220",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Tunnel",
+        "cssVar": "--color-mc-tunnel",
+        "value": "#131E33",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Chalk",
+        "cssVar": "--color-mc-chalk",
+        "value": "#F2F4F7",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc White",
+        "cssVar": "--color-mc-white",
+        "value": "#FFFFFF",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Steel",
+        "cssVar": "--color-mc-steel",
+        "value": "#4E5D75",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Orange",
+        "cssVar": "--color-mc-orange",
+        "value": "#F07A1F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Open",
+        "cssVar": "--color-mc-open",
+        "value": "#157A4F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Error",
+        "cssVar": "--color-mc-error",
+        "value": "#C92A2A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Arena",
+        "cssVar": "--mc-arena",
+        "value": "#0B1220",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Tunnel",
+        "cssVar": "--mc-tunnel",
+        "value": "#131E33",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Chalk",
+        "cssVar": "--mc-chalk",
+        "value": "#F2F4F7",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc White",
+        "cssVar": "--mc-white",
+        "value": "#FFFFFF",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Steel",
+        "cssVar": "--mc-steel",
+        "value": "#4E5D75",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Orange",
+        "cssVar": "--mc-orange",
+        "value": "#F07A1F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Open",
+        "cssVar": "--mc-open",
+        "value": "#157A4F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Error",
+        "cssVar": "--mc-error",
+        "value": "#C92A2A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mc Border Light",
+        "cssVar": "--mc-border-light",
+        "value": "color-mix(in srgb, #0B1220 12%, transparent)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Mc Border Dark",
+        "cssVar": "--mc-border-dark",
+        "value": "color-mix(in srgb, #FFFFFF 14%, transparent)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Mc Muted Dark",
+        "cssVar": "--mc-muted-dark",
+        "value": "color-mix(in srgb, #FFFFFF 74%, #0B1220)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Mc Orange Tint",
+        "cssVar": "--mc-orange-tint",
+        "value": "color-mix(in srgb, #F07A1F 14%, #FFFFFF)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Mc Open Tint",
+        "cssVar": "--mc-open-tint",
+        "value": "color-mix(in srgb, #157A4F 12%, #FFFFFF)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Mc Error Tint",
+        "cssVar": "--mc-error-tint",
+        "value": "color-mix(in srgb, #C92A2A 10%, #FFFFFF)",
+        "isCustomExpression": true
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "Antonio",
+        "fallback": "Arial Narrow, sans-serif",
+        "googleFont": "Antonio"
+      },
+      {
+        "name": "Font / Body",
+        "cssVar": "--font-body",
+        "family": "Epilogue",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Epilogue"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "Kode Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "Kode Mono"
+      },
+      {
+        "name": "Font / Antonio",
+        "cssVar": "--font-mc-display",
+        "family": "Antonio",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Antonio"
+      },
+      {
+        "name": "Font / Epilogue",
+        "cssVar": "--font-mc-body",
+        "family": "Epilogue",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Epilogue"
+      },
+      {
+        "name": "Font / Kode Mono",
+        "cssVar": "--font-mc-mono",
+        "family": "Kode Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Kode Mono"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "midcourt.webp",
+      "publicPath": "https://www.openlanding.page/gallery/midcourt.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Hero & Upcoming Spotlight",
+      "summary": "Full-bleed dark arena hero with `MaskedLines` display headline, magnetic primary CTA to `#register`, court-blueprint hero visual, 3-card upcoming tournament spotlight strip that pre-selects the chosen event in registration, and an accessible paused-on-hover announcement marquee.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Upcoming Events, Flyer & Interactive Bracket",
+      "summary": "Filterable 2026 Alderport Metro tournament calendar (All, Youth, High School, Adult Open), native `<dialog>` Printable Tournament Flyer modal with browser print and offline `.txt` download, plus the Dark Tunnel Command Board featuring an interactive 8-team Championship Bracket (Quarterfinals -> Semifinals -> Final -> Champion with downstream cascade clearing) and a filterable Court Schedule (`CT-01`–`CT-04`, Saturday/Sunday).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Team & Coach Registration",
+      "summary": "Live Open/Closing-Soon/Closed status banner with a one-click switch from closed events to open events, full client-validated Team & Coach Registration form (team name, coach name/email/phone, age group, division tier, 1–4 teams, 5–15 roster size, optional add-ons, rules waiver), sticky live fee summary with automatic `$25` multi-team discount, and deterministic `MCT-2026-XXXX` confirmation receipt with `.txt` download.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Sponsorship Packages & Partner Showcase",
+      "summary": "Six Alderport Metro partner crests (`SponsorCrest`), four interactive `TiltCard` sponsorship tiers (`Title Court Partner`, `Bracket Board Partner`, `Bench & Hydration Partner`, `Community Supporter`), and an online Sponsorship Application form synced to the selected tier.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Past Tournaments & Media Gallery",
+      "summary": "Past champions recognition strip, category-filterable photo and video storyboard gallery, native `<dialog>` Media Lightbox with keyboard ArrowLeft/ArrowRight/Escape navigation, and an expandable Past Tournament Archives accordion.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "About Midcourt Circuit & Leadership",
+      "summary": "Alderport Metro operations overview, animated `CountUp` tournament metrics (`340+` teams hosted, `1120+` certified games, `28` metro districts, `4` hardwood courts), three community pillars, and a 3-column leadership grid.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Vendor Opportunities & Concourse Booths",
+      "summary": "Three concourse booth packages (`Food & Beverage Booth`, `Apparel & Gear Pop-Up`, `Recovery & Community Table`) synced to an online Vendor Booth Application form.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Contact Us & Arena Footer",
+      "summary": "Tournament headquarters details, direct inquiry form with client validation and confirmation state, and grounded arena footer with return-to-top and section anchors.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".mc-band-arena"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "midcourt-styles-1",
+      "location": "head",
+      "title": "Midcourt Circuit Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 9782,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme {\n  --color-mc-arena: #0B1220;\n  --color-mc-tunnel: #131E33;\n  --color-mc-chalk: #F2F4F7;\n  --color-mc-white: #FFFFFF;\n  --color-mc-steel: #4E5D75;\n  --color-mc-orange: #F07A1F;\n  --color-mc-open: #157A4F;\n  --color-mc-error: #C92A2A;\n\n  --font-display: var(--font-mc-display), \"Arial Narrow\", sans-serif;\n  --font-body: var(--font-mc-body), system-ui, sans-serif;\n  --font-mono: var(--font-mc-mono), ui-monospace, monospace;\n\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n  --ease-spring: linear(0, 0.35 8%, 0.82 20%, 1.06 30%, 1.02 42%, 0.99 58%, 1);\n\n  --dur-instant: 90ms;\n  --dur-fast: 180ms;\n  --dur-base: 420ms;\n  --dur-slow: 800ms;\n  --dur-hero: 1200ms;\n}\n\n:root {\n  --mc-arena: #0B1220;\n  --mc-tunnel: #131E33;\n  --mc-chalk: #F2F4F7;\n  --mc-white: #FFFFFF;\n  --mc-steel: #4E5D75;\n  --mc-orange: #F07A1F;\n  --mc-open: #157A4F;\n  --mc-error: #C92A2A;\n\n  --mc-border-light: color-mix(in srgb, #0B1220 12%, transparent);\n  --mc-border-dark: color-mix(in srgb, #FFFFFF 14%, transparent);\n  --mc-muted-dark: color-mix(in srgb, #FFFFFF 74%, #0B1220);\n  --mc-orange-tint: color-mix(in srgb, #F07A1F 14%, #FFFFFF);\n  --mc-open-tint: color-mix(in srgb, #157A4F 12%, #FFFFFF);\n  --mc-error-tint: color-mix(in srgb, #C92A2A 10%, #FFFFFF);\n  --mc-progress: 0;\n}\n\n@layer base {\n  html {\n    scroll-behavior: smooth;\n    overflow-x: clip;\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    html {\n      scroll-behavior: auto;\n    }\n  }\n\n  .mc-body {\n    margin: 0;\n    background-color: var(--mc-arena);\n    color: var(--mc-white);\n    font-family: var(--font-body);\n    font-size: clamp(0.95rem, 1.05vw, 1.0625rem);\n    line-height: 1.55;\n    overflow-x: clip;\n    -webkit-font-smoothing: antialiased;\n  }\n}\n\n@layer components {\n  .mc-display {\n    font-family: var(--font-display);\n    text-transform: uppercase;\n    letter-spacing: -0.015em;\n    line-height: 0.94;\n    --tw-leading: 0.94;\n  }\n\n  .mc-h1 {\n    font-size: clamp(2.75rem, 7.6vw, 6.25rem);\n    font-weight: 700;\n  }\n\n  .mc-h2 {\n    font-size: clamp(2rem, 4.4vw, 3.6rem);\n    font-weight: 700;\n  }\n\n  .mc-mono {\n    font-family: var(--font-mono);\n    font-variant-numeric: tabular-nums;\n    font-size: 0.78rem;\n    letter-spacing: 0.06em;\n  }\n\n  .mc-sr-only {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    padding: 0;\n    margin: -1px;\n    overflow: hidden;\n    clip: rect(0, 0, 0, 0);\n    white-space: nowrap;\n    border: 0;\n  }\n\n  .mc-container {\n    width: 100%;\n    max-width: 1280px;\n    margin-inline: auto;\n    padding-inline: clamp(1rem, 3vw, 2.25rem);\n  }\n\n  .mc-band-arena {\n    background-color: var(--mc-arena);\n    color: var(--mc-white);\n  }\n\n  .mc-band-tunnel {\n    background-color: var(--mc-tunnel);\n    color: var(--mc-white);\n  }\n\n  .mc-band-chalk {\n    background-color: var(--mc-chalk);\n    color: var(--mc-arena);\n  }\n\n  .mc-card-dark {\n    background-color: var(--mc-tunnel);\n    border: 1px solid var(--mc-border-dark);\n    color: var(--mc-white);\n  }\n\n  .mc-card-light {\n    background-color: var(--mc-white);\n    border: 1px solid var(--mc-border-light);\n    color: var(--mc-arena);\n  }\n\n  .mc-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 0.5rem;\n    min-height: 44px;\n    padding: 0.65rem 1.25rem;\n    font-family: var(--font-mono);\n    font-size: 0.8125rem;\n    font-weight: 600;\n    text-transform: uppercase;\n    letter-spacing: 0.06em;\n    border-radius: 0.375rem;\n    cursor: pointer;\n    transition:\n      transform var(--dur-instant) var(--ease-spring),\n      background-color var(--dur-fast) var(--ease-out),\n      border-color var(--dur-fast) var(--ease-out),\n      color var(--dur-fast) var(--ease-out);\n  }\n\n  .mc-btn:focus-visible,\n  .mc-focus:focus-visible {\n    outline: 2px solid var(--mc-orange);\n    outline-offset: 2px;\n  }\n\n  .mc-btn:active:not(:disabled) {\n    transform: scale(0.97);\n  }\n\n  .mc-btn:disabled {\n    opacity: 0.55;\n    cursor: not-allowed;\n  }\n\n  .mc-btn-primary {\n    background-color: var(--mc-orange);\n    color: var(--mc-arena);\n    border: 1px solid var(--mc-orange);\n  }\n\n  .mc-btn-secondary-dark {\n    background-color: transparent;\n    color: var(--mc-white);\n    border: 1px solid var(--mc-border-dark);\n  }\n\n  .mc-btn-secondary-light {\n    background-color: var(--mc-white);\n    color: var(--mc-arena);\n    border: 1px solid var(--mc-border-light);\n  }\n\n  @media (hover: hover) and (pointer: fine) {\n    .mc-btn-primary:hover:not(:disabled) {\n      background-color: color-mix(in srgb, #F07A1F 88%, #FFFFFF);\n    }\n    .mc-btn-secondary-dark:hover:not(:disabled) {\n      border-color: var(--mc-orange);\n      color: var(--mc-orange);\n    }\n    .mc-btn-secondary-light:hover:not(:disabled) {\n      border-color: var(--mc-arena);\n      background-color: var(--mc-chalk);\n    }\n    .mc-card-lift {\n      transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-fast) var(--ease-out);\n    }\n    .mc-card-lift:hover {\n      transform: translateY(-5px);\n      border-color: var(--mc-orange);\n    }\n  }\n\n  .mc-pill {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.375rem;\n    padding: 0.25rem 0.625rem;\n    border-radius: 9999px;\n    font-family: var(--font-mono);\n    font-size: 0.72rem;\n    font-weight: 600;\n    text-transform: uppercase;\n    letter-spacing: 0.08em;\n  }\n\n  .mc-pill-open {\n    background-color: var(--mc-open);\n    color: var(--mc-white);\n  }\n\n  .mc-pill-closing {\n    background-color: var(--mc-orange);\n    color: var(--mc-arena);\n  }\n\n  .mc-pill-closed {\n    background-color: var(--mc-error);\n    color: var(--mc-white);\n  }\n\n  .mc-blueprint-placeholder {\n    position: relative;\n    display: flex;\n    align-items: flex-end;\n    justify-content: flex-start;\n    width: 100%;\n    height: 100%;\n    min-height: 180px;\n    overflow: hidden;\n    background:\n      radial-gradient(circle at 80% 20%, color-mix(in srgb, #F07A1F 16%, transparent), transparent 60%),\n      linear-gradient(135deg, var(--mc-tunnel) 0%, var(--mc-arena) 100%);\n    color: var(--mc-white);\n  }\n\n  .mc-blueprint-svg {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    pointer-events: none;\n  }\n\n  .mc-blueprint-caption {\n    position: relative;\n    z-index: 1;\n    display: flex;\n    flex-direction: column;\n    gap: 0.2rem;\n    padding: 0.85rem 1rem;\n    background: linear-gradient(to top, color-mix(in srgb, #0B1220 88%, transparent), transparent);\n    width: 100%;\n  }\n\n  .mc-blueprint-label {\n    color: var(--mc-orange);\n  }\n\n  .mc-blueprint-sub {\n    font-size: 0.8rem;\n    color: var(--mc-muted-dark);\n  }\n\n  /* Native <dialog> styling */\n  .mc-dialog {\n    margin: auto;\n    padding: 0;\n    border: 1px solid var(--mc-border-dark);\n    border-radius: 0.75rem;\n    background-color: var(--mc-tunnel);\n    color: var(--mc-white);\n    max-width: min(92vw, 760px);\n    width: 100%;\n    box-shadow: 0 24px 64px color-mix(in srgb, #0B1220 75%, transparent);\n  }\n\n  .mc-dialog::backdrop {\n    background-color: color-mix(in srgb, #0B1220 80%, transparent);\n    backdrop-filter: blur(4px);\n  }\n\n  /* Quarter Rail */\n  .mc-quarter-rail {\n    position: fixed;\n    top: 0;\n    left: 0;\n    right: 0;\n    z-index: 60;\n    height: 3px;\n    background-color: color-mix(in srgb, #FFFFFF 10%, transparent);\n    pointer-events: none;\n  }\n\n  .mc-quarter-fill {\n    height: 100%;\n    width: 100%;\n    background-color: var(--mc-orange);\n    transform-origin: left center;\n    transform: scaleX(var(--mc-progress, 0));\n  }\n\n  /* Accordion */\n  .mc-accordion-panel {\n    display: grid;\n    grid-template-rows: 0fr;\n    transition: grid-template-rows var(--dur-base) var(--ease-out);\n  }\n\n  .mc-accordion-panel[data-open=\"true\"] {\n    grid-template-rows: 1fr;\n  }\n\n  .mc-accordion-inner {\n    overflow: hidden;\n  }\n\n  /* Marquee */\n  @keyframes mc-marquee-scroll {\n    from {\n      transform: translateX(0);\n    }\n    to {\n      transform: translateX(-50%);\n    }\n  }\n\n  .mc-marquee-track {\n    display: flex;\n    width: max-content;\n    animation: mc-marquee-scroll 28s linear infinite;\n  }\n\n  .mc-marquee:hover .mc-marquee-track,\n  .mc-marquee:focus-within .mc-marquee-track,\n  .mc-marquee[data-paused=\"true\"] .mc-marquee-track {\n    animation-play-state: paused;\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    .mc-marquee-track {\n      animation: none;\n    }\n  }\n\n  /* MaskedLines */\n  .mc-mask-line {\n    display: block;\n    overflow: hidden;\n  }\n\n  .mc-mask-line > span {\n    display: inline-block;\n  }\n}\n\n/* Scroll Reveals — strictly gated behind prefers-reduced-motion: no-preference */\n@media (prefers-reduced-motion: no-preference) {\n  [data-reveal] {\n    opacity: 0;\n    transition:\n      opacity var(--dur-base) var(--ease-out),\n      transform var(--dur-base) var(--ease-out),\n      clip-path var(--dur-slow) var(--ease-out-expo);\n    transition-delay: var(--reveal-delay, 0ms);\n  }\n\n  [data-reveal=\"rise\"] {\n    transform: translateY(28px);\n  }\n\n  [data-reveal=\"scale\"] {\n    transform: scale(0.96);\n  }\n\n  [data-reveal=\"slide-left\"] {\n    transform: translateX(-24px);\n  }\n\n  [data-reveal=\"wipe\"] {\n    clip-path: inset(0 0 100% 0);\n  }\n\n  [data-reveal=\"mask\"] {\n    transform: translateY(100%);\n  }\n\n  [data-reveal][data-in=\"true\"] {\n    opacity: 1;\n    transform: none;\n    clip-path: inset(0 0 0 0);\n  }\n}\n\n/* Print Stylesheet for 1-Page Tournament Flyer */\n@media print {\n  body * {\n    visibility: hidden;\n  }\n  .mc-dialog[open],\n  .mc-dialog[open] * {\n    visibility: visible;\n  }\n  .mc-dialog[open] {\n    position: fixed;\n    inset: 0;\n    margin: 0;\n    max-width: 100%;\n    border: none;\n    background: #FFFFFF;\n    color: #0B1220;\n    box-shadow: none;\n  }\n  .mc-no-print {\n    display: none !important;\n  }\n}"
+    },
+    {
+      "id": "midcourt-runtime-1",
+      "location": "footer",
+      "title": "Midcourt Circuit Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 353,
+      "description": "Loads lenis in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "lenis"
+      ],
+      "code": "// Midcourt Circuit — Webflow Custom Code Runtime Bridge\n// Dependencies: lenis\nimport Lenis from \"https://cdn.jsdelivr.net/npm/lenis@1.3.27/+esm\";\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  const lenis = new Lenis({ autoRaf: true });\n  window.__openlandingLenis = lenis;\n}"
+    }
+  ]
+}
