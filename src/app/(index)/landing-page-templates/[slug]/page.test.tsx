@@ -100,6 +100,7 @@ describe("template detail page", () => {
     expect(html).toContain('href="/copy/calder-prompt.md"');
     expect(html).toContain('href="/copy/calder-webflow-prompt.md"');
     expect(html).toContain('href="/downloads/calder.html"');
+    expect(html).toContain('rel="nofollow"');
     expect(html).toContain('href="/api/wordpress/calder/theme"');
     expect(html).toContain('download="openlanding-calder-wp-theme.zip"');
     expect(html).toContain('href="/api/wordpress/calder/elementor?download=1"');

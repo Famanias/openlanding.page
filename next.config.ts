@@ -4,6 +4,10 @@ import type { NextConfig } from "next";
 import { RAW_TEMPLATES } from "./src/app/(index)/data/templates";
 import { createTemplateRouting } from "./src/lib/template-routing";
 import { templateCanonicalHeaders } from "./src/lib/seo";
+import { SITE_URL } from "./src/lib/site";
+import { PRIVATE_AUTH_HEADERS } from "./src/lib/auth/session";
+
+const APEX_HOST_REGEX = new URL(SITE_URL).hostname.replace(/^www\./, "").replace(/\./g, "\\.");
 
 const templateRouting = createTemplateRouting(RAW_TEMPLATES.map(template => template.slug));
 
@@ -50,16 +54,17 @@ const nextConfig: NextConfig = {
       ...templateCanonicalHeaders(RAW_TEMPLATES.filter(template => !template.archived).map(template => template.slug)),
       {
         source: "/downloads/:path*",
-        headers: [
-          { key: "Cache-Control", value: "private, no-store" },
-          { key: "Vary", value: "Cookie" },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-        ],
+        headers: Object.entries(PRIVATE_AUTH_HEADERS).map(([key, value]) => ({ key, value })),
+      },
+      {
+        source: "/:prefix+/:og(opengraph-image.*|twitter-image.*)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
     ];
   },
   async redirects() {
     return [
+      { source: "/:path*", has: [{ type: "host", value: APEX_HOST_REGEX }], destination: `${SITE_URL}/:path*`, permanent: true },
       { source: "/templates", destination: "/landing-page-templates", permanent: true },
       ...templateRouting.redirects,
     ];

@@ -24,6 +24,7 @@ describe("src/proxy.ts", () => {
     expect(res.status).toBe(401);
     expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(res.headers.get("vary")).toBe("Cookie");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     const body = await res.json();
     expect(body.code).toBe("AUTH_REQUIRED");
   });
@@ -71,6 +72,7 @@ describe("src/proxy.ts", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(res.headers.get("vary")).toBe("Cookie");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
     expect(res.headers.get("content-disposition")).toBe(
       'attachment; filename="calder.html"',

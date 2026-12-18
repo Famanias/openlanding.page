@@ -7,6 +7,7 @@ const serif = Crimson_Pro({ subsets: ["latin"], weight: ["400", "600"], variable
 const mono = Anonymous_Pro({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-anonymous-pro", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "FRAME/ONE — Every frame has a story",
   description: "A fictional director and photographer portfolio, explored through a cinematic contact sheet.",
   openGraph: { title: "FRAME/ONE — Every frame has a story", description: "An independent practice in moving image and stills. A fictional portfolio." },

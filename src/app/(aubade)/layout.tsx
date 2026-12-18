@@ -22,6 +22,7 @@ const redHatMono = Red_Hat_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "AUBADE — the overnight sleeper, Paris to Venezia",
   description:
     "Leave at dusk. Wake somewhere else. A nine-carriage night train from Paris-Gare de Lyon at 19:12 to Venezia Santa Lucia at 09:48: thirty-eight cabins, one dining car, Thursdays and Sundays.",

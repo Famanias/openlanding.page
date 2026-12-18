@@ -18,6 +18,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "POSTMARK — Collect Places. Keep Stories.",
   description: "A tactile travel-memory journal for saving photos, locations, handwritten memories, and creating collectible digital postcards.",
   openGraph: {

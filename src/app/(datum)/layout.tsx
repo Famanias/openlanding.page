@@ -28,6 +28,7 @@ const DESCRIPTION =
   "Browser-native 3D scene-graph debugger and GPU render-pass profiler. Dissect geometry, normals, shadows, and post-FX frame budgets in real time.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "DATUM — Spatial Scene-Graph & GPU Frame Studio",
   description: DESCRIPTION,
   openGraph: {

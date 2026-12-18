@@ -15,6 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Halo Desk — Organize your work without losing your calm",
   description:
     "Halo Desk — A desktop productivity app for focused planning, clear priorities, and beautifully structured days.",

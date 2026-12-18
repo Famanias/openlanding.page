@@ -207,7 +207,7 @@ export default async function McpPage() {
                   href={endpoint.sampleHref}
                   download={"download" in endpoint ? endpoint.download : undefined}
                   target={"download" in endpoint ? undefined : "_blank"}
-                  rel={"download" in endpoint ? undefined : "noopener noreferrer"}
+                  rel={"download" in endpoint ? "nofollow" : "noopener noreferrer"}
                   className="category-link-pill"
                 >
                   {"download" in endpoint ? (

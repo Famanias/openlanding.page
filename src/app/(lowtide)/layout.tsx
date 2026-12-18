@@ -7,6 +7,7 @@ const body = Onest({ subsets: ["latin"], weight: ["400", "500", "600"], variable
 const mono = Xanh_Mono({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-lt-xanh", preload: false });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "LOWTIDE — a sleep ring that lets the tide go out",
   description: "A titanium sleep ring with an app that has no feed and no notifications. One night on a moonlit tidal flat, told in five low tides.",
   openGraph: { title: "LOWTIDE — Let the tide go out", description: "A sleep ring for people who can't put the phone down.", type: "website" },

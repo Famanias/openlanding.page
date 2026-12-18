@@ -54,6 +54,10 @@ export function Footer({ defaultProjectType = "free" }: { defaultProjectType?: "
             Compare
           </Link>{" "}
           ·{" "}
+          <Link href="/guides/claude-code-landing-page-prompts" className="community-credit-link">
+            Guides
+          </Link>{" "}
+          ·{" "}
           <Link href="/community-terms" className="community-credit-link">
             Community terms
           </Link>{" "}

@@ -6,13 +6,14 @@ import type { TemplateSlug } from "../../data/templates";
 import { trackDownload } from "../../lib/download";
 import { useAuth } from "../auth/AuthProvider";
 
-/** Small client island so the static CDN link stays server-rendered and crawlable while counting clicks. */
+/** Small client island so the download link stays server-rendered while counting clicks and keeping bots out with nofollow. */
 export function DownloadHtmlLink({ slug, href, className = "" }: { slug: TemplateSlug; href: string; className?: string }) {
   const { status, requireAuth } = useAuth();
   return (
     <a
       href={href}
       download={`${slug}.html`}
+      rel="nofollow"
       onClick={(e) => {
         if (status !== "authenticated") {
           e.preventDefault();

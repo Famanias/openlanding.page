@@ -154,6 +154,7 @@ describe("download gate guard", () => {
     expect(headRes.status).toBe(401);
     expect(headRes.headers.get("cache-control")).toBe("private, no-store");
     expect(headRes.headers.get("vary")).toBe("Cookie");
+    expect(headRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
 
     const curlReq = new Request("http://localhost:3000/downloads/calder.html", {
       method: "GET",
@@ -184,5 +185,6 @@ describe("download gate guard", () => {
     );
     expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(res.headers.get("vary")).toBe("Cookie");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
   });
 });

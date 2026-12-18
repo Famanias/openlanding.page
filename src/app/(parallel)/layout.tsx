@@ -21,6 +21,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "PARALLEL — The future isn't singular",
   description:
     "Every decision changes a system. PARALLEL helps organizations model complex systems, explore alternative scenarios, and see what happens next.",

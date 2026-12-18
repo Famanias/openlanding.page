@@ -14,6 +14,7 @@ export const PRIVATE_AUTH_HEADERS = {
   "cache-control": "private, no-store",
   vary: "Cookie",
   "x-content-type-options": "nosniff",
+  "x-robots-tag": "noindex, nofollow",
 } as const;
 
 const DEV_FALLBACK_SECRET = "openlanding-dev-auth-session-secret-32-bytes";

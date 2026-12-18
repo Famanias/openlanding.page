@@ -12,6 +12,7 @@ const body = Newsreader({
 const mono = Courier_Prime({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-courier-prime" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "WOWFLUTTER — Every record is an issue",
   description:
     "Independent records, each shipped with a 32-page zine. Issue 07, The Sound of Rooms: liner notes, three artists, the catalogue and the pressing plant.",

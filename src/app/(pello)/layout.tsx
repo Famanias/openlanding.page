@@ -5,6 +5,7 @@ import "./pello/pello.css";
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-pel-manrope", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], weight: "400", variable: "--font-pel-mono", display: "swap", preload: false });
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Pello — money for the life you want",
   description: "A little clearer. A little closer. Explore a calmer way to make room for everyday spending and someday plans with Pello.",
 };

@@ -20,12 +20,6 @@ export const SHOPIFY_RESPONSE_HEADERS = {
   "x-content-type-options": "nosniff",
 } as const;
 
-export const SHOPIFY_PRIVATE_EXPORT_HEADERS = {
-  "cache-control": "private, no-store",
-  vary: "Cookie",
-  "x-content-type-options": "nosniff",
-} as const;
-
 function dedupeHandle(base: string, used: Set<string>, maxLen = 36): string {
   if (!used.has(base)) {
     used.add(base);

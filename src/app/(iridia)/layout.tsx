@@ -24,6 +24,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "IRIDIA — Kinetic Gradient Studio & Prismatic Pavilion",
   description:
     "The spatial architecture of kinetic light. Architectural crystal pavilions and real-time Navier-Stokes shader gradients, calibrated to the nanometer.",

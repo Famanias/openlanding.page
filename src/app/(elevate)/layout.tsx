@@ -18,6 +18,7 @@ const jetBrains_Mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Elevate Web Studio Designs | Websites Built Directly With You",
   description: "Boutique web design studio building marketing websites, website redesigns, and conversion-focused landing pages with done-for-you launch and 100% client ownership.",
   openGraph: {

@@ -15,6 +15,7 @@ const body = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Xibalba — Night of the Jade Cenote",
   description:
     "An interactive vertical descent into the subterranean botanical reserve and nocturnal equinox ceremony of Xibalba.",

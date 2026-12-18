@@ -14,6 +14,7 @@ const iBM_Plex_Mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "weft — Deterministic AI Workflow Agents for Production Work",
   description: "AI workflow agent platform for building, governing, and running deterministic multi-step AI agents with scoped tool calls, idempotent retries, and human-in-the-loop approval gates.",
   openGraph: {

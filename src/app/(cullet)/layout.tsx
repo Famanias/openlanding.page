@@ -7,6 +7,7 @@ const display = Inter_Tight({ subsets: ["latin"], weight: ["500", "600"], variab
 const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-fc-mono", preload: false });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Cullet — Designed in glass.",
   description:
     "A real-time material studio. Author dispersion, transmission and refraction in the browser, preview them live, and export glass that renders the same in every glTF viewer.",

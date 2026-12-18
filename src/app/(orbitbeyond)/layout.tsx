@@ -15,6 +15,7 @@ const plus_Jakarta_Sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "ORBIT & BEYOND — 2045 Lunar Weekend Concept",
   description: "Standalone cinematic concept experience for ORBIT &amp; BEYOND, a speculative 2045 lunar weekend expedition company in the OpenLanding collection.",
   openGraph: {

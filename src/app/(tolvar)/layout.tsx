@@ -13,6 +13,7 @@ const DESCRIPTION =
   "Dig it right. Move it once. Family-run excavating since 2002: basements, building pads, ponds, water line, storm drain and trucking. Free estimates. A fictional company; details are illustrative.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: { title: TITLE, description: DESCRIPTION, type: "website" },

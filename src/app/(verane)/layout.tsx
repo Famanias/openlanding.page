@@ -20,6 +20,7 @@ const mono = Spline_Sans_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Maison Vérane — Composed slowly. Worn for hours.",
   description:
     "A Grasse perfume house that composes four fragrances a year. Every perfume unfolds across twelve hours on skin.",

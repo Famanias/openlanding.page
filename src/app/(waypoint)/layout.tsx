@@ -15,6 +15,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Waypoint — Direct Career Outreach & Pipeline Deck",
   description:
     "Waypoint turns unstructured job hunting into an intentional, visual career pipeline for senior software engineers and product designers.",

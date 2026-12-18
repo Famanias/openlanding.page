@@ -10,12 +10,6 @@ export const WORDPRESS_RESPONSE_HEADERS = {
   "x-content-type-options": "nosniff",
 } as const;
 
-export const WORDPRESS_PRIVATE_EXPORT_HEADERS = {
-  "cache-control": "private, no-store",
-  vary: "Cookie",
-  "x-content-type-options": "nosniff",
-} as const;
-
 /**
  * Load or build the WordPress template manifest for an allowlisted slug.
  */

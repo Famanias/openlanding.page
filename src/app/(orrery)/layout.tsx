@@ -12,6 +12,7 @@ const body = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight" })
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Orrery — the orchestration layer for teams of AI agents",
   description:
     "Orrery coordinates specialised AI agents the way a clockwork orrery moves its planets: each on its own orbit, all in time.",

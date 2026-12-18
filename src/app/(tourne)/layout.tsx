@@ -9,6 +9,7 @@ const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--
 const DESCRIPTION = "Shape your own vessel on a 3D wheel, pick the glaze, and our potters throw it by hand in Tacoma. Made to order, shipped in five weeks.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "TOURNE: hand-turned vessels, made to order",
   description: DESCRIPTION,
   openGraph: { title: "TOURNE: hand-turned vessels, made to order", description: DESCRIPTION, type: "website" },

@@ -25,6 +25,7 @@ const mono = Martian_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "FIXTURE — Shopify stores, fitted out properly",
   description: "A five-person Shopify studio in Rotterdam. Store setup, theme builds, app wiring, speed and care plans for independent merchants, at flat prices.",
   openGraph: {

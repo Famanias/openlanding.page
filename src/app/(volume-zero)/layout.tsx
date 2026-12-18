@@ -25,6 +25,7 @@ const mono = Azeret_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "VOLUME ZERO — Acoustic architecture for rooms that listen back",
   description: "A scroll-driven acoustic chamber for VOLUME ZERO, a fictional acoustic-architecture studio.",
   openGraph: {

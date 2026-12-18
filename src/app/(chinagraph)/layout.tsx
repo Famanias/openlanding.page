@@ -25,6 +25,7 @@ const mono = Overpass_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "CHINAGRAPH — Collection 07, Concrete Flash",
   description: "Tailoring and outerwear cut from deadstock cloth in London. One roll of film, six selects, six looks. Marked for keeps.",
   openGraph: {

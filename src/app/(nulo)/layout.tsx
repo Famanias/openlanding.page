@@ -8,6 +8,7 @@ const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" 
 const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "NULO — tune your view",
   description: "A modular optical lab that calibrates prescription frames for the way your day actually moves.",
 };
