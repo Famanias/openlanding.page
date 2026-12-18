@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { createSessionCookie } from "./auth.helpers";
 import { withTemplateBar } from "./template-bar.helpers";
 
 const imports = [
@@ -14,7 +15,8 @@ const imports = [
 
 for (const template of imports) {
   test.describe(template.title, () => {
-    test("gallery search, prompt, preview, live link, and HTML download work", async ({ page }) => {
+    test("gallery search, prompt, preview, live link, and HTML download work", async ({ page, context }) => {
+      await context.addCookies([await createSessionCookie()]);
       await page.goto("/");
       await page.getByRole("searchbox").fill(template.title);
       const card = page.locator("article").filter({ has: page.getByRole("heading", { name: template.title, exact: true }) });
@@ -22,7 +24,12 @@ for (const template of imports) {
       await expect(card.getByRole("link", { name: template.title, exact: true })).toHaveAttribute("href", `/templates/${template.slug}`);
       await expect.poll(() => card.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
       await card.getByRole("button", { name: "Copy prompt", exact: true }).click();
-      await expect(card.getByRole("button", { name: "Copied prompt", exact: true })).toBeVisible();
+      const promptDialog = page.getByRole("dialog", { name: new RegExp(`copy ${template.title} prompt`, "i") });
+      await expect(promptDialog).toBeVisible();
+      await promptDialog.getByRole("button", { name: /copy code prompt/i }).click();
+      await expect(promptDialog.getByRole("button", { name: /copied code prompt/i })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(promptDialog).toBeHidden();
       expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`# Rebuild ${template.title}`);
 
       const event = page.waitForEvent("download");
@@ -39,11 +46,15 @@ for (const template of imports) {
       await expect(popup.locator("h1")).toBeVisible();
     });
 
-    test("live route and download return the same original HTML without runtime errors", async ({ page, request }) => {
+    test("live route and download return the same original HTML without runtime errors", async ({ page, context, request }) => {
       const original = await readFile(path.join(process.cwd(), "public/downloads", `${template.slug}.html`), "utf8");
+      await context.addCookies([await createSessionCookie()]);
       // The live route only adds the openlanding.page info bar script; the download stays byte-identical.
-      for (const [url, expected] of [[`/templates/${template.slug}`, withTemplateBar(original)], [`/downloads/${template.slug}.html`, original]] as const) {
-        const response = await request.get(url);
+      for (const [url, expected, req] of [
+        [`/templates/${template.slug}`, withTemplateBar(original), request],
+        [`/downloads/${template.slug}.html`, original, context.request],
+      ] as const) {
+        const response = await req.get(url);
         expect(response.ok()).toBe(true);
         expect(response.headers()["content-type"]).toContain("text/html");
         expect(await response.text()).toBe(expected);
