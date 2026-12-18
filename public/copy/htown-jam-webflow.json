@@ -1,0 +1,299 @@
+{
+  "slug": "htown-jam",
+  "title": "H-Town Jam",
+  "industry": "Sports & Basketball Tournaments",
+  "description": "Built for Houston Hardwood. Youth, high school, and adult basketball tournament command board with an interactive 8-team bracket, court schedule, team registration, and printable flyers.",
+  "stack": "Next.js 16 · Tailwind v4 · React 19",
+  "liveUrl": "https://www.openlanding.page/templates/htown-jam",
+  "downloadUrl": "https://www.openlanding.page/downloads/htown-jam.html",
+  "manifestUrl": "https://www.openlanding.page/copy/htown-jam-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/htown-jam-webflow-prompt.md",
+  "variables": {
+    "collectionName": "H-Town Jam Tokens",
+    "colors": [
+      {
+        "name": "Color / Hj Arena",
+        "cssVar": "--color-hj-arena",
+        "value": "#0B1220",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Tunnel",
+        "cssVar": "--color-hj-tunnel",
+        "value": "#131E33",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Chalk",
+        "cssVar": "--color-hj-chalk",
+        "value": "#F2F4F7",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj White",
+        "cssVar": "--color-hj-white",
+        "value": "#FFFFFF",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Steel",
+        "cssVar": "--color-hj-steel",
+        "value": "#4E5D75",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Orange",
+        "cssVar": "--color-hj-orange",
+        "value": "#F07A1F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Open",
+        "cssVar": "--color-hj-open",
+        "value": "#157A4F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Error",
+        "cssVar": "--color-hj-error",
+        "value": "#C92A2A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Arena",
+        "cssVar": "--hj-arena",
+        "value": "#0B1220",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Tunnel",
+        "cssVar": "--hj-tunnel",
+        "value": "#131E33",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Chalk",
+        "cssVar": "--hj-chalk",
+        "value": "#F2F4F7",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj White",
+        "cssVar": "--hj-white",
+        "value": "#FFFFFF",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Steel",
+        "cssVar": "--hj-steel",
+        "value": "#4E5D75",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Orange",
+        "cssVar": "--hj-orange",
+        "value": "#F07A1F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Open",
+        "cssVar": "--hj-open",
+        "value": "#157A4F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Error",
+        "cssVar": "--hj-error",
+        "value": "#C92A2A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hj Border Light",
+        "cssVar": "--hj-border-light",
+        "value": "color-mix(in srgb, #0B1220 12%, transparent)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Hj Border Dark",
+        "cssVar": "--hj-border-dark",
+        "value": "color-mix(in srgb, #FFFFFF 14%, transparent)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Hj Muted Dark",
+        "cssVar": "--hj-muted-dark",
+        "value": "color-mix(in srgb, #FFFFFF 74%, #0B1220)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Hj Orange Tint",
+        "cssVar": "--hj-orange-tint",
+        "value": "color-mix(in srgb, #F07A1F 14%, #FFFFFF)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Hj Open Tint",
+        "cssVar": "--hj-open-tint",
+        "value": "color-mix(in srgb, #157A4F 12%, #FFFFFF)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Hj Error Tint",
+        "cssVar": "--hj-error-tint",
+        "value": "color-mix(in srgb, #C92A2A 10%, #FFFFFF)",
+        "isCustomExpression": true
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "Antonio",
+        "fallback": "Arial Narrow, sans-serif",
+        "googleFont": "Antonio"
+      },
+      {
+        "name": "Font / Body",
+        "cssVar": "--font-body",
+        "family": "Epilogue",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Epilogue"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "Kode Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "Kode Mono"
+      },
+      {
+        "name": "Font / Antonio",
+        "cssVar": "--font-hj-display",
+        "family": "Antonio",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Antonio"
+      },
+      {
+        "name": "Font / Epilogue",
+        "cssVar": "--font-hj-body",
+        "family": "Epilogue",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Epilogue"
+      },
+      {
+        "name": "Font / Kode Mono",
+        "cssVar": "--font-hj-mono",
+        "family": "Kode Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Kode Mono"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "htown-jam.webp",
+      "publicPath": "https://www.openlanding.page/gallery/htown-jam.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/htown-jam/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Hero & Upcoming Spotlight",
+      "summary": "Full-bleed dark arena hero with `MaskedLines` display headline, magnetic primary CTA to `#register`, court-blueprint hero visual, 3-card upcoming tournament spotlight strip that pre-selects the chosen event in registration, and an accessible paused-on-hover announcement marquee.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Upcoming Events, Flyer & Interactive Bracket",
+      "summary": "Filterable 2026 Houston tournament calendar (All, Youth, High School, Adult Open), native `<dialog>` Printable Tournament Flyer modal with browser print and offline `.txt` download, plus the Dark Tunnel Command Board featuring an interactive 8-team Championship Bracket (Quarterfinals -> Semifinals -> Final -> Champion with downstream cascade clearing) and a filterable Court Schedule (`CT-01`–`CT-04`, Saturday/Sunday).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Team & Coach Registration",
+      "summary": "Live Open/Closing-Soon/Closed status banner with a one-click switch from closed events to open events, full client-validated Team & Coach Registration form (team name, coach name/email/phone, age group, division tier, 1–4 teams, 5–15 roster size, optional add-ons, rules waiver), sticky live fee summary with automatic `$25` multi-team discount, and deterministic `HTJ-2026-XXXX` confirmation receipt with `.txt` download.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Sponsorship Packages & Partner Showcase",
+      "summary": "Six Houston local sponsor crests (`SponsorCrest`), four interactive `TiltCard` sponsorship tiers (`Title Court Partner`, `Bracket Board Partner`, `Bench & Hydration Partner`, `Community Supporter`), and an online Sponsorship Application form synced to the selected tier.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Past Tournaments & Media Gallery",
+      "summary": "Past champions recognition strip, category-filterable photo and video storyboard gallery, native `<dialog>` Media Lightbox with keyboard ArrowLeft/ArrowRight/Escape navigation, and an expandable Past Tournament Archives accordion.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "About H-Town Jam & Houston Leadership",
+      "summary": "Houston operations overview, animated `CountUp` tournament metrics (`340+` teams hosted, `1120+` certified games, `28` neighborhoods, `4` hardwood courts), three community pillars, and a 3-column leadership grid.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Vendor Opportunities & Concourse Booths",
+      "summary": "Three concourse booth packages (`Food & Beverage Booth`, `Apparel & Gear Pop-Up`, `Recovery & Community Table`) synced to an online Vendor Booth Application form.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Contact Us & Arena Footer",
+      "summary": "Houston tournament headquarters details, direct inquiry form with client validation and confirmation state, and grounded arena footer with return-to-top and section anchors.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hj-band-arena"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "htown-jam-styles-1",
+      "location": "head",
+      "title": "H-Town Jam Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 9353,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme {\n  --color-hj-arena: #0B1220;\n  --color-hj-tunnel: #131E33;\n  --color-hj-chalk: #F2F4F7;\n  --color-hj-white: #FFFFFF;\n  --color-hj-steel: #4E5D75;\n  --color-hj-orange: #F07A1F;\n  --color-hj-open: #157A4F;\n  --color-hj-error: #C92A2A;\n\n  --font-display: var(--font-hj-display), \"Arial Narrow\", sans-serif;\n  --font-body: var(--font-hj-body), system-ui, sans-serif;\n  --font-mono: var(--font-hj-mono), ui-monospace, monospace;\n\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n  --ease-spring: linear(0, 0.35 8%, 0.82 20%, 1.06 30%, 1.02 42%, 0.99 58%, 1);\n\n  --dur-instant: 90ms;\n  --dur-fast: 180ms;\n  --dur-base: 420ms;\n  --dur-slow: 800ms;\n  --dur-hero: 1200ms;\n}\n\n:root {\n  --hj-arena: #0B1220;\n  --hj-tunnel: #131E33;\n  --hj-chalk: #F2F4F7;\n  --hj-white: #FFFFFF;\n  --hj-steel: #4E5D75;\n  --hj-orange: #F07A1F;\n  --hj-open: #157A4F;\n  --hj-error: #C92A2A;\n\n  --hj-border-light: color-mix(in srgb, #0B1220 12%, transparent);\n  --hj-border-dark: color-mix(in srgb, #FFFFFF 14%, transparent);\n  --hj-muted-dark: color-mix(in srgb, #FFFFFF 74%, #0B1220);\n  --hj-orange-tint: color-mix(in srgb, #F07A1F 14%, #FFFFFF);\n  --hj-open-tint: color-mix(in srgb, #157A4F 12%, #FFFFFF);\n  --hj-error-tint: color-mix(in srgb, #C92A2A 10%, #FFFFFF);\n  --hj-progress: 0;\n}\n\nhtml {\n  scroll-behavior: smooth;\n  overflow-x: clip;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  html {\n    scroll-behavior: auto;\n  }\n}\n\n.hj-body {\n  margin: 0;\n  background-color: var(--hj-arena);\n  color: var(--hj-white);\n  font-family: var(--font-body);\n  font-size: clamp(0.95rem, 1.05vw, 1.0625rem);\n  line-height: 1.55;\n  overflow-x: clip;\n  -webkit-font-smoothing: antialiased;\n}\n\n.hj-display {\n  font-family: var(--font-display);\n  text-transform: uppercase;\n  letter-spacing: -0.015em;\n  line-height: 0.94;\n}\n\n.hj-h1 {\n  font-size: clamp(2.75rem, 7.6vw, 6.25rem);\n  font-weight: 700;\n}\n\n.hj-h2 {\n  font-size: clamp(2rem, 4.4vw, 3.6rem);\n  font-weight: 700;\n}\n\n.hj-mono {\n  font-family: var(--font-mono);\n  font-variant-numeric: tabular-nums;\n  font-size: 0.78rem;\n  letter-spacing: 0.06em;\n}\n\n.hj-sr-only {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.hj-container {\n  width: 100%;\n  max-width: 1280px;\n  margin-inline: auto;\n  padding-inline: clamp(1rem, 3vw, 2.25rem);\n}\n\n.hj-band-arena {\n  background-color: var(--hj-arena);\n  color: var(--hj-white);\n}\n\n.hj-band-tunnel {\n  background-color: var(--hj-tunnel);\n  color: var(--hj-white);\n}\n\n.hj-band-chalk {\n  background-color: var(--hj-chalk);\n  color: var(--hj-arena);\n}\n\n.hj-card-dark {\n  background-color: var(--hj-tunnel);\n  border: 1px solid var(--hj-border-dark);\n  color: var(--hj-white);\n}\n\n.hj-card-light {\n  background-color: var(--hj-white);\n  border: 1px solid var(--hj-border-light);\n  color: var(--hj-arena);\n}\n\n.hj-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 0.5rem;\n  min-height: 44px;\n  padding: 0.65rem 1.25rem;\n  font-family: var(--font-mono);\n  font-size: 0.8125rem;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  border-radius: 0.375rem;\n  cursor: pointer;\n  transition:\n    transform var(--dur-instant) var(--ease-spring),\n    background-color var(--dur-fast) var(--ease-out),\n    border-color var(--dur-fast) var(--ease-out),\n    color var(--dur-fast) var(--ease-out);\n}\n\n.hj-btn:focus-visible,\n.hj-focus:focus-visible {\n  outline: 2px solid var(--hj-orange);\n  outline-offset: 2px;\n}\n\n.hj-btn:active:not(:disabled) {\n  transform: scale(0.97);\n}\n\n.hj-btn:disabled {\n  opacity: 0.55;\n  cursor: not-allowed;\n}\n\n.hj-btn-primary {\n  background-color: var(--hj-orange);\n  color: var(--hj-arena);\n  border: 1px solid var(--hj-orange);\n}\n\n.hj-btn-secondary-dark {\n  background-color: transparent;\n  color: var(--hj-white);\n  border: 1px solid var(--hj-border-dark);\n}\n\n.hj-btn-secondary-light {\n  background-color: var(--hj-white);\n  color: var(--hj-arena);\n  border: 1px solid var(--hj-border-light);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .hj-btn-primary:hover:not(:disabled) {\n    background-color: color-mix(in srgb, #F07A1F 88%, #FFFFFF);\n  }\n  .hj-btn-secondary-dark:hover:not(:disabled) {\n    border-color: var(--hj-orange);\n    color: var(--hj-orange);\n  }\n  .hj-btn-secondary-light:hover:not(:disabled) {\n    border-color: var(--hj-arena);\n    background-color: var(--hj-chalk);\n  }\n  .hj-card-lift {\n    transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-fast) var(--ease-out);\n  }\n  .hj-card-lift:hover {\n    transform: translateY(-5px);\n    border-color: var(--hj-orange);\n  }\n}\n\n.hj-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.375rem;\n  padding: 0.25rem 0.625rem;\n  border-radius: 9999px;\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.08em;\n}\n\n.hj-pill-open {\n  background-color: var(--hj-open);\n  color: var(--hj-white);\n}\n\n.hj-pill-closing {\n  background-color: var(--hj-orange);\n  color: var(--hj-arena);\n}\n\n.hj-pill-closed {\n  background-color: var(--hj-error);\n  color: var(--hj-white);\n}\n\n.hj-blueprint-placeholder {\n  position: relative;\n  display: flex;\n  align-items: flex-end;\n  justify-content: flex-start;\n  width: 100%;\n  height: 100%;\n  min-height: 180px;\n  overflow: hidden;\n  background:\n    radial-gradient(circle at 80% 20%, color-mix(in srgb, #F07A1F 16%, transparent), transparent 60%),\n    linear-gradient(135deg, var(--hj-tunnel) 0%, var(--hj-arena) 100%);\n  color: var(--hj-white);\n}\n\n.hj-blueprint-svg {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n\n.hj-blueprint-caption {\n  position: relative;\n  z-index: 1;\n  display: flex;\n  flex-direction: column;\n  gap: 0.2rem;\n  padding: 0.85rem 1rem;\n  background: linear-gradient(to top, color-mix(in srgb, #0B1220 88%, transparent), transparent);\n  width: 100%;\n}\n\n.hj-blueprint-label {\n  color: var(--hj-orange);\n}\n\n.hj-blueprint-sub {\n  font-size: 0.8rem;\n  color: var(--hj-muted-dark);\n}\n\n/* Native <dialog> styling */\n.hj-dialog {\n  margin: auto;\n  padding: 0;\n  border: 1px solid var(--hj-border-dark);\n  border-radius: 0.75rem;\n  background-color: var(--hj-tunnel);\n  color: var(--hj-white);\n  max-width: min(92vw, 760px);\n  width: 100%;\n  box-shadow: 0 24px 64px color-mix(in srgb, #0B1220 75%, transparent);\n}\n\n.hj-dialog::backdrop {\n  background-color: color-mix(in srgb, #0B1220 80%, transparent);\n  backdrop-filter: blur(4px);\n}\n\n/* Quarter Rail */\n.hj-quarter-rail {\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  z-index: 60;\n  height: 3px;\n  background-color: color-mix(in srgb, #FFFFFF 10%, transparent);\n  pointer-events: none;\n}\n\n.hj-quarter-fill {\n  height: 100%;\n  width: 100%;\n  background-color: var(--hj-orange);\n  transform-origin: left center;\n  transform: scaleX(var(--hj-progress, 0));\n}\n\n/* Accordion */\n.hj-accordion-panel {\n  display: grid;\n  grid-template-rows: 0fr;\n  transition: grid-template-rows var(--dur-base) var(--ease-out);\n}\n\n.hj-accordion-panel[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n}\n\n.hj-accordion-inner {\n  overflow: hidden;\n}\n\n/* Marquee */\n@keyframes hj-marquee-scroll {\n  from {\n    transform: translateX(0);\n  }\n  to {\n    transform: translateX(-50%);\n  }\n}\n\n.hj-marquee-track {\n  display: flex;\n  width: max-content;\n  animation: hj-marquee-scroll 28s linear infinite;\n}\n\n.hj-marquee:hover .hj-marquee-track,\n.hj-marquee:focus-within .hj-marquee-track,\n.hj-marquee[data-paused=\"true\"] .hj-marquee-track {\n  animation-play-state: paused;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hj-marquee-track {\n    animation: none;\n  }\n}\n\n/* MaskedLines */\n.hj-mask-line {\n  display: block;\n  overflow: hidden;\n}\n\n.hj-mask-line > span {\n  display: inline-block;\n}\n\n@keyframes hj-shake {\n  0%, 100% { transform: translateX(0); }\n  25% { transform: translateX(-6px); }\n  75% { transform: translateX(6px); }\n}\n\n.hj-shake {\n  animation: hj-shake 280ms var(--ease-out);\n}\n\n/* Scroll Reveals — strictly gated behind prefers-reduced-motion: no-preference */\n@media (prefers-reduced-motion: no-preference) {\n  [data-reveal] {\n    opacity: 0;\n    transition:\n      opacity var(--dur-base) var(--ease-out),\n      transform var(--dur-base) var(--ease-out),\n      clip-path var(--dur-slow) var(--ease-out-expo);\n    transition-delay: var(--reveal-delay, 0ms);\n  }\n\n  [data-reveal=\"rise\"] {\n    transform: translateY(28px);\n  }\n\n  [data-reveal=\"scale\"] {\n    transform: scale(0.96);\n  }\n\n  [data-reveal=\"slide-left\"] {\n    transform: translateX(-24px);\n  }\n\n  [data-reveal=\"wipe\"] {\n    clip-path: inset(0 0 100% 0);\n  }\n\n  [data-reveal=\"mask\"] {\n    transform: translateY(100%);\n  }\n\n  [data-reveal][data-in=\"true\"] {\n    opacity: 1;\n    transform: none;\n    clip-path: inset(0 0 0 0);\n  }\n}\n\n/* Print Stylesheet for 1-Page Tournament Flyer */\n@media print {\n  body * {\n    visibility: hidden;\n  }\n  .hj-dialog[open],\n  .hj-dialog[open] * {\n    visibility: visible;\n  }\n  .hj-dialog[open] {\n    position: fixed;\n    inset: 0;\n    margin: 0;\n    max-width: 100%;\n    border: none;\n    background: #FFFFFF;\n    color: #0B1220;\n    box-shadow: none;\n  }\n  .hj-no-print {\n    display: none !important;\n  }\n}"
+    },
+    {
+      "id": "htown-jam-runtime-1",
+      "location": "footer",
+      "title": "H-Town Jam Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 347,
+      "description": "Loads lenis in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "lenis"
+      ],
+      "code": "// H-Town Jam — Webflow Custom Code Runtime Bridge\n// Dependencies: lenis\nimport Lenis from \"https://cdn.jsdelivr.net/npm/lenis@1.3.27/+esm\";\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  const lenis = new Lenis({ autoRaf: true });\n  window.__openlandingLenis = lenis;\n}"
+    }
+  ]
+}

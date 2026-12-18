@@ -238,6 +238,10 @@ tally: {
     name: "DATUM",
     dependencies: ["three", "lenis"],
   },
+  "htown-jam": {
+    name: "H-Town Jam",
+    dependencies: ["lenis"],
+  },
 };
 
 export const TEMPLATE_METADATA = Object.fromEntries(Object.entries(COPY_METADATA).map(([slug, meta]) => [slug, {
