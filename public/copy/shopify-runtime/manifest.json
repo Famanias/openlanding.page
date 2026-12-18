@@ -3201,6 +3201,31 @@
         "lenis": false,
         "canvas": false
       }
+    },
+    "htown-jam": {
+      "slug": "htown-jam",
+      "kind": "react-esm",
+      "entryFile": "ol-htown-jam.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-lenis-13.js"
+      ],
+      "entryBytes": 83873,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-react-19.js": 225349,
+        "ol-vendor-lenis-13.js": 19723
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": false,
+        "lenis": true,
+        "canvas": false
+      }
     }
   }
 }
