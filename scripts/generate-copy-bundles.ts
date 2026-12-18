@@ -238,8 +238,8 @@ tally: {
     name: "DATUM",
     dependencies: ["three", "lenis"],
   },
-  "htown-jam": {
-    name: "H-Town Jam",
+  "midcourt": {
+    name: "Midcourt Circuit",
     dependencies: ["lenis"],
   },
 };
