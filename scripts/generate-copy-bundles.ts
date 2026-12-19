@@ -14,6 +14,7 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[] }
 > = {
+  larkmoor: { name: "LARKMOOR", dependencies: ["lucide-react","motion"] },
   cairn: { name: "cairn", dependencies: ["lucide-react","motion"] },
   lylyalder: { name: "Löyly & Alder", dependencies: ["lucide-react","motion"] },
   axios: { name: "Axios Photography", dependencies: [] },

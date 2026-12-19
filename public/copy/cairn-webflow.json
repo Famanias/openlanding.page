@@ -484,10 +484,10 @@
       "location": "head",
       "title": "cairn Scoped Styles",
       "maxChars": 45000,
-      "charCount": 262,
+      "charCount": 258,
       "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
       "dependencies": [],
-      "code": "@theme inline {\r\n  --font-serif: var(--font-newsreader), Georgia, \"Times New Roman\", serif;\r\n  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}"
+      "code": "@theme inline {\n  --font-serif: var(--font-newsreader), Georgia, \"Times New Roman\", serif;\n  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\n}"
     },
     {
       "id": "cairn-runtime-1",
