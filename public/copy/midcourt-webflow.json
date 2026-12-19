@@ -198,6 +198,342 @@
       "role": "Gallery preview capture"
     },
     {
+      "fileName": "event-foundry-spring-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-foundry-spring-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-foundry-spring-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-foundry-spring-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-foundry-spring-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-foundry-spring-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-foundry-spring-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-foundry-spring-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-harborline-summer-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-harborline-summer-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-harborline-summer-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-harborline-summer-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-harborline-summer-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-harborline-summer-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-harborline-summer-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-harborline-summer-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-northspan-fall-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-northspan-fall-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-northspan-fall-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-northspan-fall-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-northspan-fall-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-northspan-fall-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-northspan-fall-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-northspan-fall-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-winter-invite-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-winter-invite-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-winter-invite-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-winter-invite-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-winter-invite-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-winter-invite-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "event-winter-invite-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/event-winter-invite-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-arena-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/hero-arena-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-arena-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/hero-arena-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-arena-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/hero-arena-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-arena-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/hero-arena-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-devon-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-devon-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-devon-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-devon-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-devon-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-devon-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-devon-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-devon-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-grant-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-grant-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-grant-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-grant-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-grant-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-grant-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-grant-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-grant-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-nadia-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-nadia-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-nadia-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-nadia-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-nadia-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-nadia-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "leader-nadia-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/leader-nadia-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-cubs-14u-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-cubs-14u-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-cubs-14u-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-cubs-14u-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-cubs-14u-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-cubs-14u-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-cubs-14u-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-cubs-14u-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-final-reel-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-final-reel-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-final-reel-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-final-reel-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-final-reel-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-final-reel-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-final-reel-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-final-reel-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-foundry-courts-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-foundry-courts-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-foundry-courts-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-foundry-courts-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-foundry-courts-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-foundry-courts-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-foundry-courts-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-foundry-courts-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-ot-buzzer-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-ot-buzzer-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-ot-buzzer-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-ot-buzzer-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-ot-buzzer-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-ot-buzzer-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-ot-buzzer-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-ot-buzzer-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-table-crew-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-table-crew-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-table-crew-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-table-crew-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-table-crew-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-table-crew-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-table-crew-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-table-crew-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-trophy-17u-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-trophy-17u-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-trophy-17u-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-trophy-17u-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-trophy-17u-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-trophy-17u-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "media-trophy-17u-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/midcourt/media-trophy-17u-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
       "fileName": "preview-1600.webp",
       "publicPath": "https://www.openlanding.page/templates/midcourt/preview-1600.webp",
       "contentType": "image/webp",
