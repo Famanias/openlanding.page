@@ -3,6 +3,7 @@ type TemplateRewrite = { source: string; destination: string };
 
 const TEMPLATE_PATH_OVERRIDES: Record<string, string> = {
   lylyalder: "/loyly-and-alder",
+  megacityhero: "/mega-city",
 };
 
 /** Public page URL; template source directories and media paths are independent. */
