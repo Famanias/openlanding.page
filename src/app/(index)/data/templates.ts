@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -3328,6 +3328,16 @@ Midcourt Circuit (\`MIDCOURT\`) is an Alderport Metro youth, high school, and ad
 - Verified with Vitest unit tests, \`bun run check\` (isolation, palette, media), \`bun run lint\`, \`npx tsc --noEmit\`, \`bun run verify:exports -- midcourt\`, and Playwright E2E tests.
 `;
 
+export const LYLYALDER_PROMPT = `# Löyly & Alder — Architectural Saunas & Contrast-Therapy Suites — Landing Page
+
+Build a complete, responsive, interaction-rich landing page for **Löyly & Alder** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+
+## Brand & Positioning
+- **Title:** Löyly & Alder — Architectural Saunas & Contrast-Therapy Suites
+- **Description:** Panoramic thermowood saunas, cast-stone steam stoves, and cold-plunge contrast-therapy suites crafted in Duluth, MN and Helsinki.
+- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
+`;
+
 export const RAW_TEMPLATES: Omit<TemplateItem, "registrationOrder">[] = [
   {
     slug: "amaoto",
@@ -5989,6 +5999,22 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
 3. **Concave-Cylinder Reel Wheel & 9:16 Modal:** Rounded trapezoidal cylinder carousel (\`clip-path: path(...)\`) with 1:1 drag, velocity-sampled fling momentum, arrow nudging, and a dedicated \`9:16\` click-to-load Reel player \`<dialog>\` shared across \`#home\` and \`#video\`.
 4. **Hairline Rate Ledger & Interactive Session Builder:** \`#home\` pairs a 5-row fine-print rate ledger with a synced optical-crossfade preview plate; \`#packages\` offers 3 category tabs, selectable hairline tier rows, interactive add-ons, and a sticky live estimate + 30% retainer card passing \`#contact?session=...&addons=...\` straight into the booking form.
 5. **Split Story Lightbox & Editorial Handoffs:** Native \`<dialog>\` lightbox with filmstrip thumbnails and \`01 / XX\` paging, reviews carousel, Instagram strip, angled booking ribbon, FAQ accordion, and validated inquiry form.`,
+    model: "Gemini 4 Neon xHigh",
+  }
+,
+  {
+    slug: "lylyalder",
+    createdAt: "2026-12-19",
+    hasDownload: false,
+    title: "Löyly & Alder",
+    description: "Panoramic thermowood saunas, cast-stone steam stoves, and cold-plunge contrast-therapy suites crafted in Duluth, MN and Helsinki.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/lylyalder/preview-1600.webp",
+    promptMarkdown: LYLYALDER_PROMPT,
     model: "Gemini 4 Neon xHigh",
   }
 );
