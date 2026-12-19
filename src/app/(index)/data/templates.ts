@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -3368,6 +3368,16 @@ Build a complete, responsive, interaction-rich landing page for **WINDWARD** usi
 - **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
 `;
 
+export const BARO_PROMPT = `# Baro — Model 01 Dual-Boiler Espresso System — Landing Page
+
+Build a complete, responsive, interaction-rich landing page for **Baro** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+
+## Brand & Positioning
+- **Title:** Baro — Model 01 Dual-Boiler Espresso System
+- **Description:** Hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan. 180-second thermal warmup, PID stability, and 60-day home trial.
+- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
+`;
+
 export const RAW_TEMPLATES: Omit<TemplateItem, "registrationOrder">[] = [
   {
     slug: "amaoto",
@@ -6109,6 +6119,22 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/windward/preview-1600.webp",
     promptMarkdown: WINDWARD_PROMPT,
+    model: "Gemini 4 Argon High",
+  }
+,
+  {
+    slug: "baro",
+    createdAt: "2026-12-19",
+    hasDownload: false,
+    title: "Baro",
+    description: "Hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan. 180-second thermal warmup, PID stability, and 60-day home trial.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/baro/preview-1600.webp",
+    promptMarkdown: BARO_PROMPT,
     model: "Gemini 4 Argon High",
   }
 );

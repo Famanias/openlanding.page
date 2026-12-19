@@ -66,12 +66,6 @@
       "publicPath": "https://www.openlanding.page/templates/windward/preview-1600.webp",
       "contentType": "image/webp",
       "role": "Template media asset"
-    },
-    {
-      "fileName": "image_1c2fa25d.png",
-      "publicPath": "https://www.openlanding.page/templates/windward/aistudio/image_1c2fa25d.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
     }
   ],
   "sections": [

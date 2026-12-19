@@ -1,0 +1,194 @@
+{
+  "slug": "baro",
+  "title": "Baro",
+  "industry": "Digital Experience & Technology",
+  "description": "Hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan. 180-second thermal warmup, PID stability, and 60-day home trial.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/baro",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/baro-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/baro-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Baro Tokens",
+    "colors": [
+      {
+        "name": "Color / Bg Limestone",
+        "cssVar": "--bg-limestone",
+        "value": "#F7F3EB",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Linen",
+        "cssVar": "--bg-linen",
+        "value": "#ECE6DA",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Oxblood",
+        "cssVar": "--bg-oxblood",
+        "value": "#2C0E16",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Espresso",
+        "cssVar": "--bg-espresso",
+        "value": "#171110",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Primary",
+        "cssVar": "--ink-primary",
+        "value": "#171110",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Cream",
+        "cssVar": "--ink-cream",
+        "value": "#FAF6EE",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Muted",
+        "cssVar": "--ink-muted",
+        "value": "#665B53",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Brass",
+        "cssVar": "--accent-brass",
+        "value": "#B98332",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Sage",
+        "cssVar": "--accent-sage",
+        "value": "#2A5E4B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Crimson",
+        "cssVar": "--accent-crimson",
+        "value": "#C23B2B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Hairline",
+        "cssVar": "--rule-hairline",
+        "value": "rgba(23, 18, 14, 0.13)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Hairline Dark",
+        "cssVar": "--rule-hairline-dark",
+        "value": "rgba(250, 246, 238, 0.14)",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "var(--font-display)",
+        "fallback": "DM Serif Display, Georgia, serif"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "var(--font-sans)",
+        "fallback": "Figtree, system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "var(--font-mono)",
+        "fallback": "Fragment Mono, ui-monospace, monospace"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "baro.webp",
+      "publicPath": "https://www.openlanding.page/gallery/baro.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "hero_baro_countertop.jpg",
+      "publicPath": "https://www.openlanding.page/templates/baro/hero_baro_countertop.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "owner_austin_onyx.jpg",
+      "publicPath": "https://www.openlanding.page/templates/baro/owner_austin_onyx.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "owner_chicago_inox.jpg",
+      "publicPath": "https://www.openlanding.page/templates/baro/owner_chicago_inox.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "owner_seattle_oxblood.jpg",
+      "publicPath": "https://www.openlanding.page/templates/baro/owner_seattle_oxblood.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/baro/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Main Landing Page",
+      "summary": "Hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan. 180-second thermal warmup, PID stability, and 60-day home trial.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".175",
+        ".tabular-nums",
+        ".bg-limestone-grain",
+        ".035",
+        ".vel-title",
+        ".baro-link",
+        ".baro-btn",
+        ".baro-btn-roll",
+        ".35em",
+        ".5rem",
+        ".addon-card",
+        ".addon-grid"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "baro-styles-1",
+      "location": "head",
+      "title": "Baro Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 12083,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme inline {\r\n  --font-display: var(--font-display), \"DM Serif Display\", Georgia, serif;\r\n  --font-sans: var(--font-sans), \"Figtree\", system-ui, sans-serif;\r\n  --font-mono: var(--font-mono), \"Fragment Mono\", ui-monospace, monospace;\r\n}\r\n\r\n:root {\r\n  /* Palette */\r\n  --bg-limestone: #F7F3EB;\r\n  --bg-linen: #ECE6DA;\r\n  --bg-oxblood: #2C0E16;\r\n  --bg-espresso: #171110;\r\n  --ink-primary: #171110;\r\n  --ink-cream: #FAF6EE;\r\n  --ink-muted: #665B53;\r\n  --accent-brass: #B98332;\r\n  --accent-sage: #2A5E4B;\r\n  --accent-crimson: #C23B2B;\r\n  --rule-hairline: rgba(23, 18, 14, 0.13);\r\n  --rule-hairline-dark: rgba(250, 246, 238, 0.14);\r\n\r\n  /* Pressurized-and-Poured Motion Tokens */\r\n  --ease-pressurize: cubic-bezier(0.16, 1, 0.3, 1);\r\n  --ease-pour: cubic-bezier(0.77, 0, 0.175, 1);\r\n  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);\r\n  --ease-detent: cubic-bezier(0.34, 1.45, 0.64, 1);\r\n\r\n  --dur-instant: 90ms;\r\n  --dur-fast: 180ms;\r\n  --dur-base: 420ms;\r\n  --dur-slow: 840ms;\r\n  --dur-hero: 1250ms;\r\n  --stagger: 60ms;\r\n\r\n  /* Live scroll CSS variables (updated by rAF ScrollEngine) */\r\n  --scroll-p: 0;\r\n  --hero-p: 0;\r\n  --bar-p: 0;\r\n  --scroll-vel: 0;\r\n}\r\n\r\nhtml {\r\n  scroll-behavior: smooth;\r\n  background-color: var(--bg-limestone);\r\n  color: var(--ink-primary);\r\n}\r\n\r\nsection[id] {\r\n  scroll-margin-top: 6rem;\r\n}\r\n\r\n/* Focus ring in Artisan Sage */\r\n:focus-visible {\r\n  outline: 2px solid var(--accent-sage);\r\n  outline-offset: 2px;\r\n}\r\n\r\n.tabular-nums {\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* Subtle mineral travertine grain texture */\r\n.bg-limestone-grain {\r\n  background-color: var(--bg-limestone);\r\n  background-image: radial-gradient(rgba(23, 18, 14, 0.035) 1px, transparent 0);\r\n  background-size: 24px 24px;\r\n}\r\n\r\n/* Scroll velocity subtle horizontal skew on display section titles */\r\n.vel-title {\r\n  transform: skewX(calc(var(--scroll-vel, 0) * 1deg));\r\n  transition: transform 240ms var(--ease-settle);\r\n  will-change: transform;\r\n}\r\n\r\n/* L -> R enter, R -> L exit link underline */\r\n.baro-link {\r\n  position: relative;\r\n  display: inline-flex;\r\n  align-items: center;\r\n}\r\n.baro-link::after {\r\n  content: \"\";\r\n  position: absolute;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: -2px;\r\n  height: 1px;\r\n  background-color: currentColor;\r\n  transform: scaleX(0);\r\n  transform-origin: right;\r\n  transition: transform var(--dur-base) var(--ease-pressurize);\r\n}\r\n.baro-link:hover::after,\r\n.baro-link:focus-visible::after {\r\n  transform: scaleX(1);\r\n  transform-origin: left;\r\n}\r\n\r\n/* Directional fill wipe + dual-label roll CTA */\r\n.baro-btn {\r\n  position: relative;\r\n  overflow: hidden;\r\n  isolation: isolate;\r\n  transition:\r\n    transform var(--dur-fast) var(--ease-detent),\r\n    border-color var(--dur-fast) var(--ease-settle);\r\n}\r\n.baro-btn::before {\r\n  content: \"\";\r\n  position: absolute;\r\n  inset: 0;\r\n  background-color: var(--btn-hover-bg, var(--accent-sage));\r\n  transform: scaleX(0);\r\n  transform-origin: left;\r\n  transition: transform var(--dur-base) var(--ease-pressurize);\r\n  z-index: -1;\r\n}\r\n.baro-btn:hover::before,\r\n.baro-btn:focus-visible::before {\r\n  transform: scaleX(1);\r\n}\r\n.baro-btn:active {\r\n  transform: scale(0.97);\r\n}\r\n\r\n.baro-btn-roll {\r\n  position: relative;\r\n  display: inline-flex;\r\n  flex-direction: column;\r\n  height: 1.35em;\r\n  overflow: hidden;\r\n  line-height: 1.35;\r\n}\r\n.baro-btn-roll > span {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 0.5rem;\r\n  transition: transform var(--dur-base) var(--ease-pressurize);\r\n}\r\n.baro-btn:hover .baro-btn-roll > span,\r\n.baro-btn:focus-visible .baro-btn-roll > span {\r\n  transform: translateY(-100%);\r\n}\r\n\r\n/* Pointer-tracked brass radial spotlight + sibling dimming */\r\n.addon-card {\r\n  position: relative;\r\n  transition:\r\n    transform var(--dur-base) var(--ease-settle),\r\n    opacity var(--dur-base) var(--ease-settle),\r\n    border-color var(--dur-fast) var(--ease-settle),\r\n    background-color var(--dur-fast) var(--ease-settle);\r\n}\r\n.addon-card::before {\r\n  content: \"\";\r\n  position: absolute;\r\n  inset: 0;\r\n  pointer-events: none;\r\n  opacity: 0;\r\n  background: radial-gradient(\r\n    280px circle at var(--mx, 50%) var(--my, 50%),\r\n    rgba(185, 131, 50, 0.14),\r\n    transparent 70%\r\n  );\r\n  transition: opacity var(--dur-base) var(--ease-settle);\r\n}\r\n.addon-card:hover {\r\n  transform: translateY(-4px);\r\n}\r\n.addon-card:hover::before {\r\n  opacity: 1;\r\n}\r\n.addon-grid:has(.addon-card:hover) .addon-card:not(:hover) {\r\n  opacity: 0.68;\r\n}\r\n\r\n/* Accordion grid-template-rows animation */\r\n.faq-panel {\r\n  display: grid;\r\n  grid-template-rows: 0fr;\r\n  transition: grid-template-rows var(--dur-base) var(--ease-pressurize);\r\n}\r\n.faq-panel[data-open=\"true\"] {\r\n  grid-template-rows: 1fr;\r\n}\r\n.faq-panel > div {\r\n  overflow: hidden;\r\n}\r\n\r\n/* Header reactive state transitions */\r\n.baro-header {\r\n  transition:\r\n    transform var(--dur-base) var(--ease-pressurize),\r\n    background-color var(--dur-base) var(--ease-settle),\r\n    color var(--dur-base) var(--ease-settle),\r\n    border-color var(--dur-base) var(--ease-settle);\r\n}\r\n.baro-header[data-state=\"hidden\"] {\r\n  transform: translateY(-100%);\r\n}\r\n\r\n/* Slide-over Bag Drawer clip-path transition */\r\n.bag-drawer-panel {\r\n  clip-path: inset(0 0 0 100%);\r\n  transition: clip-path var(--dur-base) var(--ease-pressurize);\r\n}\r\n.bag-drawer-panel[data-open=\"true\"] {\r\n  clip-path: inset(0 0 0 0);\r\n}\r\n\r\n/* Mobile menu circular clip-path reveal */\r\n.mobile-menu-overlay {\r\n  clip-path: circle(0% at calc(100% - 32px) 44px);\r\n  transition: clip-path var(--dur-slow) var(--ease-pressurize);\r\n}\r\n.mobile-menu-overlay[data-open=\"true\"] {\r\n  clip-path: circle(155% at calc(100% - 32px) 44px);\r\n}\r\n\r\n/* Custom architectural range slider */\r\ninput[type=\"range\"].baro-slider {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 100%;\r\n  height: 2px;\r\n  background: rgba(23, 18, 14, 0.18);\r\n  outline: none;\r\n  cursor: pointer;\r\n}\r\ninput[type=\"range\"].baro-slider::-webkit-slider-thumb {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 18px;\r\n  height: 18px;\r\n  border-radius: 9999px;\r\n  background: var(--bg-limestone);\r\n  border: 2px solid var(--accent-brass);\r\n  transition: transform var(--dur-fast) var(--ease-detent), background-color var(--dur-fast) ease;\r\n}\r\ninput[type=\"range\"].baro-slider:hover::-webkit-slider-thumb,\r\ninput[type=\"range\"].baro-slider:focus-visible::-webkit-slider-thumb {\r\n  transform: scale(1.2);\r\n  background: var(--accent-brass);\r\n}\r\ninput[type=\"range\"].baro-slider::-moz-range-thumb {\r\n  width: 18px;\r\n  height: 18px;\r\n  border-radius: 9999px;\r\n  background: var(--bg-limestone);\r\n  border: 2px solid var(--accent-brass);\r\n  transition: transform var(--dur-fast) var(--ease-detent), background-color var(--dur-fast) ease;\r\n}\r\n\r\n/* Choreographed Hero Load Sequence + Scroll Reveal Vocabularies\r\n   Strictly gated under prefers-reduced-motion: no-preference */\r\n@media (prefers-reduced-motion: no-preference) {\r\n  @keyframes heroShutter {\r\n    0% {\r\n      clip-path: inset(6% 0% 6% 0%);\r\n      transform: scale(1.06);\r\n    }\r\n    100% {\r\n      clip-path: inset(0% 0% 0% 0%);\r\n      transform: scale(1);\r\n    }\r\n  }\r\n\r\n  @keyframes headerDrop {\r\n    0% {\r\n      transform: translateY(-10px);\r\n      opacity: 0;\r\n    }\r\n    100% {\r\n      transform: translateY(0);\r\n      opacity: 1;\r\n    }\r\n  }\r\n\r\n  @keyframes heroLineRise {\r\n    0% {\r\n      transform: translateY(112%);\r\n    }\r\n    100% {\r\n      transform: translateY(0);\r\n    }\r\n  }\r\n\r\n  @keyframes heroGlideUp {\r\n    0% {\r\n      transform: translateY(16px);\r\n      opacity: 0;\r\n    }\r\n    100% {\r\n      transform: translateY(0);\r\n      opacity: 1;\r\n    }\r\n  }\r\n\r\n  @keyframes heroCtaWipe {\r\n    0% {\r\n      clip-path: inset(0 100% 0 0);\r\n    }\r\n    100% {\r\n      clip-path: inset(0 0 0 0);\r\n    }\r\n  }\r\n\r\n  @keyframes logoBezelDraw {\r\n    0% {\r\n      stroke-dashoffset: 100;\r\n    }\r\n    100% {\r\n      stroke-dashoffset: 0;\r\n    }\r\n  }\r\n\r\n  @keyframes steamDrift {\r\n    0% {\r\n      transform: translate3d(0, 8px, 0) scaleX(0.96);\r\n      opacity: 0;\r\n    }\r\n    25% {\r\n      opacity: 0.42;\r\n    }\r\n    75% {\r\n      opacity: 0.25;\r\n    }\r\n    100% {\r\n      transform: translate3d(6px, -36px, 0) scaleX(1.08);\r\n      opacity: 0;\r\n    }\r\n  }\r\n\r\n  @keyframes cremaShimmer {\r\n    0%, 100% {\r\n      transform: translateX(-18%) scaleY(1);\r\n      opacity: 0.25;\r\n    }\r\n    50% {\r\n      transform: translateX(18%) scaleY(1.04);\r\n      opacity: 0.55;\r\n    }\r\n  }\r\n\r\n  .hero-shutter {\r\n    animation: heroShutter var(--dur-hero) var(--ease-pressurize) both;\r\n  }\r\n\r\n  .hero-header-enter {\r\n    animation: headerDrop 520ms var(--ease-pressurize) 140ms both;\r\n  }\r\n\r\n  .logo-bezel-path {\r\n    stroke-dasharray: 100;\r\n    animation: logoBezelDraw 900ms var(--ease-pressurize) 180ms both;\r\n  }\r\n\r\n  .hero-line-inner {\r\n    display: inline-block;\r\n    animation: heroLineRise 780ms var(--ease-pressurize) calc(260ms + var(--line-i, 0) * 85ms) both;\r\n  }\r\n\r\n  .hero-glide {\r\n    animation: heroGlideUp 620ms var(--ease-pressurize) 560ms both;\r\n  }\r\n\r\n  .hero-cta-wipe {\r\n    animation: heroCtaWipe 680ms var(--ease-pour) 620ms both;\r\n  }\r\n\r\n  .hero-plinth-enter {\r\n    animation: heroGlideUp 680ms var(--ease-pressurize) 720ms both;\r\n  }\r\n\r\n  .ambient-steam {\r\n    animation: steamDrift 5.4s ease-in-out infinite;\r\n  }\r\n\r\n  .ambient-crema {\r\n    animation: cremaShimmer 4.2s ease-in-out infinite;\r\n  }\r\n\r\n  .hero-paused .ambient-steam,\r\n  .hero-paused .ambient-crema {\r\n    animation-play-state: paused;\r\n  }\r\n\r\n  /* 5 Scroll-Reveal Vocabularies */\r\n  [data-reveal=\"mask-rise\"] .reveal-line {\r\n    display: inline-block;\r\n    transform: translateY(112%);\r\n    transition: transform 760ms var(--ease-pressurize) calc(var(--i, 0) * 75ms);\r\n  }\r\n  [data-reveal=\"mask-rise\"][data-in=\"true\"] .reveal-line {\r\n    transform: translateY(0);\r\n  }\r\n\r\n  [data-reveal=\"clip-wipe\"] {\r\n    clip-path: inset(0 0 100% 0);\r\n    transition: clip-path var(--dur-slow) var(--ease-pour);\r\n  }\r\n  [data-reveal=\"clip-wipe\"][data-in=\"true\"] {\r\n    clip-path: inset(0 0 0 0);\r\n  }\r\n  [data-reveal=\"clip-wipe\"] .clip-media {\r\n    transform: scale(1.07);\r\n    transition: transform 1050ms var(--ease-pressurize);\r\n  }\r\n  [data-reveal=\"clip-wipe\"][data-in=\"true\"] .clip-media {\r\n    transform: scale(1);\r\n  }\r\n\r\n  [data-reveal=\"clip-wipe-x\"] {\r\n    clip-path: inset(0 100% 0 0);\r\n    transition: clip-path var(--dur-slow) var(--ease-pour) calc(var(--i, 0) * 90ms);\r\n  }\r\n  [data-reveal=\"clip-wipe-x\"][data-in=\"true\"] {\r\n    clip-path: inset(0 0 0 0);\r\n  }\r\n\r\n  [data-reveal=\"rule-draw\"] {\r\n    transform: scaleX(0);\r\n    transform-origin: left;\r\n    transition: transform 760ms var(--ease-settle) calc(var(--i, 0) * 70ms);\r\n  }\r\n  [data-reveal=\"rule-draw\"][data-in=\"true\"] {\r\n    transform: scaleX(1);\r\n  }\r\n\r\n  [data-reveal=\"cascade-stagger\"] {\r\n    transform: translateY(28px) scale(0.965);\r\n    opacity: 0;\r\n    transition:\r\n      transform 640ms var(--ease-pressurize) calc(var(--i, 0) * var(--stagger)),\r\n      opacity 520ms var(--ease-settle) calc(var(--i, 0) * var(--stagger));\r\n  }\r\n  [data-reveal=\"cascade-stagger\"][data-in=\"true\"] {\r\n    transform: translateY(0) scale(1);\r\n    opacity: 1;\r\n  }\r\n\r\n  /* Hero scroll exit handoff */\r\n  .hero-parallax-media {\r\n    transform: translate3d(0, calc(var(--hero-p, 0) * -5%), 0) scale(calc(1 + var(--hero-p, 0) * 0.03));\r\n    will-change: transform;\r\n  }\r\n  .hero-shell-compress {\r\n    transform: scale(calc(1 - var(--hero-p, 0) * 0.03));\r\n    transform-origin: center top;\r\n    will-change: transform;\r\n  }\r\n}\r\n\r\n/* Reduced motion & touch device overrides */\r\n@media (prefers-reduced-motion: reduce) {\r\n  html {\r\n    scroll-behavior: auto;\r\n  }\r\n  *, *::before, *::after {\r\n    animation-duration: 0.01ms !important;\r\n    animation-iteration-count: 1 !important;\r\n    transition-duration: 120ms !important;\r\n  }\r\n  .vel-title,\r\n  .hero-parallax-media,\r\n  .hero-shell-compress {\r\n    transform: none !important;\r\n  }\r\n  .ambient-steam,\r\n  .ambient-crema {\r\n    display: none;\r\n  }\r\n}\r\n\r\n@media (hover: none) {\r\n  .addon-card:hover {\r\n    transform: none;\r\n  }\r\n  .addon-grid:has(.addon-card:hover) .addon-card:not(:hover) {\r\n    opacity: 1;\r\n  }\r\n}"
+    },
+    {
+      "id": "baro-runtime-1",
+      "location": "footer",
+      "title": "Baro Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 268,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// Baro — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}

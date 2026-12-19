@@ -47,7 +47,6 @@ Create or select a Variable Collection named **`WINDWARD Tokens`**, then create 
 2. **Images & SVGs:** Create an asset folder named `WINDWARD` with `data_assets_tool` > `create_asset_folder`, upload the template's media assets via `create_asset`, and attach them to native Webflow `Image` elements so the user can double-click any image on the canvas to swap it:
 - `windward.webp` (image/webp) — https://www.openlanding.page/gallery/windward.webp (Gallery preview capture)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/windward/preview-1600.webp (Template media asset)
-- `image_1c2fa25d.png` (image/png) — https://www.openlanding.page/templates/windward/aistudio/image_1c2fa25d.png (Template media asset)
 
 ---
 
