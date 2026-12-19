@@ -29,6 +29,8 @@ export function createTemplateRouting(slugs: readonly string[]): {
     }
   }
   for (const [alias, slug] of [["kinetix", "synapxe"], ["cyberpunk", "synapxe"], ["cairn", "keytu"]]) {
+    // A real template slug takes precedence over a legacy alias with the same name.
+    if (uniqueSlugs.includes(alias)) continue;
     for (const prefix of ["", "/templates"]) {
       redirects.push(
         { source: `${prefix}/${alias}`, destination: templatePath(slug), permanent: true },

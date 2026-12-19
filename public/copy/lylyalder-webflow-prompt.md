@@ -2,7 +2,7 @@
 
 Import the **Löyly & Alder** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
-- **Live Reference:** https://www.openlanding.page/loyly-and-alder
+- **Live Reference:** https://www.openlanding.page/templates/lylyalder
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/lylyalder-webflow.json
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
@@ -23,36 +23,21 @@ Create or select a Variable Collection named **`Löyly & Alder Tokens`**, then c
 ### Color Variables (`create_color_variable`)
 | Variable Name | CSS Token | Value | Mode |
 |---|---|---|---|
-| `Color / Charred` | `--color-charred` | `#121110` | `static_value` |
-| `Color / Basalt` | `--color-basalt` | `#1C1A18` | `static_value` |
-| `Color / Aspen` | `--color-aspen` | `#F4EFE8` | `static_value` |
-| `Color / Frost` | `--color-frost` | `#E6ECF0` | `static_value` |
-| `Color / Cream` | `--color-cream` | `#F6F2EB` | `static_value` |
-| `Color / Slate Ink` | `--color-slate-ink` | `#171615` | `static_value` |
-| `Color / Ash` | `--color-ash` | `#85807A` | `static_value` |
-| `Color / Ember` | `--color-ember` | `#D45B2A` | `static_value` |
-| `Color / Glacial` | `--color-glacial` | `#2B7A8C` | `static_value` |
-| `Color / Bg Charred` | `--bg-charred` | `#121110` | `static_value` |
-| `Color / Bg Basalt` | `--bg-basalt` | `#1C1A18` | `static_value` |
-| `Color / Bg Aspen` | `--bg-aspen` | `#F4EFE8` | `static_value` |
-| `Color / Bg Frost` | `--bg-frost` | `#E6ECF0` | `static_value` |
-| `Color / Ink Cream` | `--ink-cream` | `#F6F2EB` | `static_value` |
-| `Color / Ink Slate` | `--ink-slate` | `#171615` | `static_value` |
-| `Color / Muted Ash` | `--muted-ash` | `#85807A` | `static_value` |
-| `Color / Accent Ember` | `--accent-ember` | `#D45B2A` | `static_value` |
-| `Color / Accent Glacial` | `--accent-glacial` | `#2B7A8C` | `static_value` |
-| `Color / Rule Dark` | `--rule-dark` | `rgba(246, 242, 235, 0.14)` | `static_value` |
-| `Color / Rule Light` | `--rule-light` | `rgba(23, 22, 21, 0.14)` | `static_value` |
+| `Color / Palette 1` | `--color-palette-1` | `#121110` | `static_value` |
+| `Color / Palette 2` | `--color-palette-2` | `#1C1A18` | `static_value` |
+| `Color / Palette 3` | `--color-palette-3` | `#F4EFE8` | `static_value` |
+| `Color / Palette 4` | `--color-palette-4` | `#E6ECF0` | `static_value` |
+| `Color / Palette 5` | `--color-palette-5` | `#F6F2EB` | `static_value` |
+| `Color / Palette 6` | `--color-palette-6` | `#171615` | `static_value` |
+| `Color / Palette 7` | `--color-palette-7` | `#85807A` | `static_value` |
+| `Color / Palette 8` | `--color-palette-8` | `#D45B2A` | `static_value` |
+| `Color / Palette 9` | `--color-palette-9` | `#2B7A8C` | `static_value` |
 | `Color / Palette 10` | `--color-palette-10` | `#C88A52` | `static_value` |
 
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-display)` | Fallback: `var(--font-crimson-pro), Crimson Pro, Georgia, serif` |
-| `Font / Sans` | `--font-sans` | `var(--font-sans)` | Fallback: `Sora, system-ui, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-mono)` | Fallback: `var(--font-inconsolata), Inconsolata, ui-monospace, monospace` |
-| `Font / Crimson Pro` | `--font-crimson-pro` | `Crimson Pro` | Google Font: `Crimson Pro` |
-| `Font / Inconsolata` | `--font-inconsolata` | `Inconsolata` | Google Font: `Inconsolata` |
+| `Font / Body` | `--font-body` | `system-ui` | System font stack |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -80,7 +65,7 @@ Create or select a Variable Collection named **`Löyly & Alder Tokens`**, then c
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): Panoramic thermowood saunas, cast-stone steam stoves, and cold-plunge contrast-therapy suites crafted in Duluth, MN and Helsinki.
+1. **Main Landing Page** (`section-1`, mode: `native-whtml`): Build a complete, responsive, interaction-rich landing page for **Löyly & Alder** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
 
 ---
 
@@ -96,5 +81,4 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Löyly & Alder Scoped Styles** (`lylyalder-styles-1`, placement: `head`, 12494 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **Löyly & Alder Interactive Runtime Bridge** (`lylyalder-runtime-1`, placement: `footer`, 277 / 45000 chars): Loads motion in page footer custom code with prefers-reduced-motion guard.
