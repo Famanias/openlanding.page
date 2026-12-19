@@ -1,0 +1,68 @@
+{
+  "slug": "herbanium",
+  "title": "Midnight Herbarium",
+  "industry": "Digital Experience & Technology",
+  "description": "A living, continuously animated 19th-century cyanotype botanical photogram.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/herbanium",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/herbanium-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/herbanium-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Midnight Herbarium Tokens",
+    "colors": [
+      {
+        "name": "Color / Palette 1",
+        "cssVar": "--color-palette-1",
+        "value": "#0D2744",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "herbanium.webp",
+      "publicPath": "https://www.openlanding.page/gallery/herbanium.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/herbanium/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "image_1e1075a1.png",
+      "publicPath": "https://www.openlanding.page/templates/herbanium/aistudio/image_1e1075a1.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Main Landing Page",
+      "summary": "A living, continuously animated 19th-century cyanotype botanical photogram.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "herbanium-runtime-1",
+      "location": "footer",
+      "title": "Midnight Herbarium Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 282,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// Midnight Herbarium — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}
