@@ -4,7 +4,7 @@ Import the **VALENCE** (B2B Lead Generation & Funnel Intelligence) landing page 
 
 - **Live Reference:** https://www.openlanding.page/templates/valence
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/valence-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/valence.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/valence
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

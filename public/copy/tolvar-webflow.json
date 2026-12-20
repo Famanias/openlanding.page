@@ -5,7 +5,7 @@
   "description": "Dig it right. Move it once. A family excavating outfit's site sorted by where the dirt goes: cut, fill, pipe and haul, with a real job log and a spirit-level scroll bar.",
   "stack": "Next.js 16 · React 19 · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/tolvar",
-  "downloadUrl": "https://www.openlanding.page/downloads/tolvar.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/tolvar",
   "manifestUrl": "https://www.openlanding.page/copy/tolvar-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/tolvar-webflow-prompt.md",
   "variables": {

@@ -5,7 +5,7 @@
   "description": "Record voice memories, ambient sounds, and fleeting thoughts in one beautifully organized personal sonic archive.",
   "stack": "HTML · CSS · Three.js · Canvas 2D",
   "liveUrl": "https://www.openlanding.page/templates/echolog",
-  "downloadUrl": "https://www.openlanding.page/downloads/echolog.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/echolog",
   "manifestUrl": "https://www.openlanding.page/copy/echolog-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/echolog-webflow-prompt.md",
   "variables": {

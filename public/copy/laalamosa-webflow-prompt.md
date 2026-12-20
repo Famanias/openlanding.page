@@ -4,7 +4,7 @@ Import the **La Alamosa** (Digital Experience & Technology) landing page templat
 
 - **Live Reference:** https://www.openlanding.page/templates/laalamosa
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/laalamosa-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/laalamosa.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/laalamosa
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

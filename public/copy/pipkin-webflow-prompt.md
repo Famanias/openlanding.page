@@ -4,7 +4,7 @@ Import the **Pipkin** (Small Shop & E-commerce) landing page template from OpenL
 
 - **Live Reference:** https://www.openlanding.page/templates/pipkin
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/pipkin-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/pipkin.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/pipkin
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -5,7 +5,7 @@
   "description": "Money for the life you want. An editorial finance experience with original lifestyle photography and a live balance-to-goals planner.",
   "stack": "Next.js 16 · React 19 · Tailwind v4 · Native Motion",
   "liveUrl": "https://www.openlanding.page/templates/pello",
-  "downloadUrl": "https://www.openlanding.page/downloads/pello.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/pello",
   "manifestUrl": "https://www.openlanding.page/copy/pello-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/pello-webflow-prompt.md",
   "variables": {

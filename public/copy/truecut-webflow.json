@@ -5,7 +5,7 @@
   "description": "Field engineering, shown clearly. An image-led conversion page with a survey-line field log, proof reels, and one site-visit action.",
   "stack": "Next.js 16 · Tailwind v4 · Local Form State · CSS Motion · Media Placeholders",
   "liveUrl": "https://www.openlanding.page/templates/truecut",
-  "downloadUrl": "https://www.openlanding.page/downloads/truecut.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/truecut",
   "manifestUrl": "https://www.openlanding.page/copy/truecut-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/truecut-webflow-prompt.md",
   "variables": {

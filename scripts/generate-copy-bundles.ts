@@ -243,7 +243,7 @@ tally: {
 export const TEMPLATE_METADATA = Object.fromEntries(Object.entries(COPY_METADATA).map(([slug, meta]) => [slug, {
   ...meta,
   createdAt: TEMPLATES[slug as TemplateSlug]?.createdAt ?? "",
-  downloadPath: TEMPLATES[slug as TemplateSlug]?.hasDownload ? `/downloads/${slug}.html` : null,
+  downloadPath: TEMPLATES[slug as TemplateSlug]?.hasDownload ? `/api/downloads/${slug}` : null,
 }])) as Record<TemplateSlug, { name: string; dependencies: string[]; createdAt: string; downloadPath: string | null }>;
 
 export function readTemplatePrompt(slug: string): string {

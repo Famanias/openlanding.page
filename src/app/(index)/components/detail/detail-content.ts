@@ -220,7 +220,7 @@ export function shopifyBundlePath(slug: string): string {
 }
 
 export function downloadPath(slug: string): string {
-  return `/downloads/${slug}.html`;
+  return `/api/downloads/${slug}`;
 }
 
 /** "2026-10-21" → "October 21, 2026", independent of the server's timezone. */

@@ -4,7 +4,7 @@ Import the **ROOTED** (Botanical & Plant Care) landing page template from OpenLa
 
 - **Live Reference:** https://www.openlanding.page/templates/rooted
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/rooted-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/rooted.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/rooted
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

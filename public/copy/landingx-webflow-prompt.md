@@ -4,7 +4,7 @@ Import the **Landing X** (Creative Tools & AI) landing page template from OpenLa
 
 - **Live Reference:** https://www.openlanding.page/templates/landingx
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/landingx-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/landingx.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/landingx
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

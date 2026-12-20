@@ -4,7 +4,7 @@ Import the **POSTMARK** (Digital Experience & Technology) landing page template 
 
 - **Live Reference:** https://www.openlanding.page/templates/postmark
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/postmark-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/postmark.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/postmark
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

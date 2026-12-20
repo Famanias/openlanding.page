@@ -4,7 +4,7 @@ Import the **GRANDSTAND** (Theatre & live performance) landing page template fro
 
 - **Live Reference:** https://www.openlanding.page/templates/grandstand
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/grandstand-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/grandstand.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/grandstand
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

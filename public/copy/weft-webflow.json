@@ -5,7 +5,7 @@
   "description": "AI workflow agent platform for building, governing, and running deterministic multi-step AI agents with scoped tool calls, idempotent retries, and human-in-the-loop approval gates.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/weft",
-  "downloadUrl": "https://www.openlanding.page/downloads/weft.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/weft",
   "manifestUrl": "https://www.openlanding.page/copy/weft-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/weft-webflow-prompt.md",
   "variables": {

@@ -4,7 +4,7 @@ Import the **里山日和 — Satoyama** (Culture & Rural Life) landing page tem
 
 - **Live Reference:** https://www.openlanding.page/templates/satoyama
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/satoyama-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/satoyama.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/satoyama
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

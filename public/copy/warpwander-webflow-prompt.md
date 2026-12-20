@@ -4,7 +4,7 @@ Import the **WARP & WANDER** (Gaming & Hardware) landing page template from Open
 
 - **Live Reference:** https://www.openlanding.page/templates/warpwander
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/warpwander-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/warpwander.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/warpwander
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

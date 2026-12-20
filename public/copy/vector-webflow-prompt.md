@@ -4,7 +4,7 @@ Import the **VECTOR/90** (Developer Tools) landing page template from OpenLandin
 
 - **Live Reference:** https://www.openlanding.page/templates/vector
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/vector-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/vector.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/vector
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

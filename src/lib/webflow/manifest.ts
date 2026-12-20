@@ -478,7 +478,7 @@ export function buildWebflowManifest(params: {
     description: template.description,
     stack: template.stack,
     liveUrl: `${SITE_URL}/templates/${template.slug}`,
-    downloadUrl: template.hasDownload ? `${SITE_URL}/downloads/${template.slug}.html` : null,
+    downloadUrl: template.hasDownload ? `${SITE_URL}/api/downloads/${template.slug}` : null,
     manifestUrl: `${SITE_URL}/copy/${template.slug}-webflow.json`,
     webflowPromptUrl: `${SITE_URL}/copy/${template.slug}-webflow-prompt.md`,
     variables,

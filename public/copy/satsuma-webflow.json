@@ -5,7 +5,7 @@
   "description": "Reels that land, made by hand. A short-reel marketplace whose hero is a curved video wheel: ten cards on the inside of a cylinder drift, can be flung with momentum, and each card's width, lean and edge height come from one pure function of its position.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · SVG · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/satsuma",
-  "downloadUrl": "https://www.openlanding.page/downloads/satsuma.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/satsuma",
   "manifestUrl": "https://www.openlanding.page/copy/satsuma-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/satsuma-webflow-prompt.md",
   "variables": {

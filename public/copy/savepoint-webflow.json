@@ -5,7 +5,7 @@
   "description": "Ten strange little universes. One console. A tactile cartridge archive with a physical insertion ritual.",
   "stack": "Next.js 16 · React 19 · Three.js · GSAP · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/savepoint",
-  "downloadUrl": "https://www.openlanding.page/downloads/savepoint.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/savepoint",
   "manifestUrl": "https://www.openlanding.page/copy/savepoint-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/savepoint-webflow-prompt.md",
   "variables": {

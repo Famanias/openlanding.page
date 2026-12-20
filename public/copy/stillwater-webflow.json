@@ -5,7 +5,7 @@
   "description": "A cinematic coastal retreat with original architectural photography, a villa gallery, and a local inquiry preview.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/stillwater",
-  "downloadUrl": "https://www.openlanding.page/downloads/stillwater.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/stillwater",
   "manifestUrl": "https://www.openlanding.page/copy/stillwater-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/stillwater-webflow-prompt.md",
   "variables": {

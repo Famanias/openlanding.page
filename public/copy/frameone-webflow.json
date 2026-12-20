@@ -5,7 +5,7 @@
   "description": "A fictional director portfolio navigated through an interactive film contact sheet.",
   "stack": "Next.js 16 · React 19 · TypeScript · CSS motion",
   "liveUrl": "https://www.openlanding.page/templates/frameone",
-  "downloadUrl": "https://www.openlanding.page/downloads/frameone.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/frameone",
   "manifestUrl": "https://www.openlanding.page/copy/frameone-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/frameone-webflow-prompt.md",
   "variables": {

@@ -5,7 +5,7 @@
   "description": "Designed in glass. A real-time material studio whose hero is a slab of frosted quartz cut into shards that tilt, lift and carry selectable text; scrolling cleaves it apart into a pinned glossary of five optical terms, a live WebGL glass sampler with a glTF readout, and a library of six cuts.",
   "stack": "Next.js 16 · React 19 · three.js WebGL · Scroll-Driven CSS · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/cullet",
-  "downloadUrl": "https://www.openlanding.page/downloads/cullet.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/cullet",
   "manifestUrl": "https://www.openlanding.page/copy/cullet-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/cullet-webflow-prompt.md",
   "variables": {

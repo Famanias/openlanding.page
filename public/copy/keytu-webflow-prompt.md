@@ -4,7 +4,7 @@ Import the **KEYTU** (Apparel & Goods) landing page template from OpenLandingPag
 
 - **Live Reference:** https://www.openlanding.page/templates/keytu
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/keytu-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/keytu.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/keytu
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

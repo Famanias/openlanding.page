@@ -5,7 +5,7 @@
   "description": "Sell your hours like your goods. A pastel shop-counter landing page for service-led small Shopify businesses, built around a perforated two-part claim ticket that stamps and detaches at checkout.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · Original SVG · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/tally",
-  "downloadUrl": "https://www.openlanding.page/downloads/tally.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/tally",
   "manifestUrl": "https://www.openlanding.page/copy/tally-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/tally-webflow-prompt.md",
   "variables": {

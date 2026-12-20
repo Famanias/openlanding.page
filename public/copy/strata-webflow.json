@@ -5,7 +5,7 @@
   "description": "Contemporary ceramic vessels. A study of earth, form, and considered living with interactive material finishes.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/strata",
-  "downloadUrl": "https://www.openlanding.page/downloads/strata.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/strata",
   "manifestUrl": "https://www.openlanding.page/copy/strata-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/strata-webflow-prompt.md",
   "variables": {

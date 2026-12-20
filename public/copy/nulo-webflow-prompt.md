@@ -4,7 +4,7 @@ Import the **NULO** (Optical Lab & Eyewear) landing page template from OpenLandi
 
 - **Live Reference:** https://www.openlanding.page/templates/nulo
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/nulo-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/nulo.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/nulo
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

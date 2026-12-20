@@ -5,7 +5,7 @@
   "description": "Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/flyleaf",
-  "downloadUrl": "https://www.openlanding.page/downloads/flyleaf.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/flyleaf",
   "manifestUrl": "https://www.openlanding.page/copy/flyleaf-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/flyleaf-webflow-prompt.md",
   "variables": {

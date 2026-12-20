@@ -5,7 +5,7 @@
   "description": "A warm, editorial AI landing page with a family of model personalities, an original coastal hero, and a rotating community orbit.",
   "stack": "Next.js 16 · React 19 · Native Motion",
   "liveUrl": "https://www.openlanding.page/templates/avel",
-  "downloadUrl": "https://www.openlanding.page/downloads/avel.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/avel",
   "manifestUrl": "https://www.openlanding.page/copy/avel-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/avel-webflow-prompt.md",
   "variables": {

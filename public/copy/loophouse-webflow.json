@@ -5,7 +5,7 @@
   "description": "Tools in circulation, work in common. A community workshop landing page with an interactive modular pegboard tool wall, magnetic dock unlatching, and live project tray staging.",
   "stack": "Next.js 16 · Tailwind v4 · Interactive Pegboard · Clockwork Motion",
   "liveUrl": "https://www.openlanding.page/templates/loophouse",
-  "downloadUrl": "https://www.openlanding.page/downloads/loophouse.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/loophouse",
   "manifestUrl": "https://www.openlanding.page/copy/loophouse-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/loophouse-webflow-prompt.md",
   "variables": {

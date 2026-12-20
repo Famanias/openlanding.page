@@ -5,7 +5,7 @@
   "description": "Your shop, fitted out properly. A Shopify studio for small merchants whose storefront fits itself out as you scroll: shell, fixtures, wiring, signage, then the sign flips to OPEN.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · DOM Storefront · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/fixture",
-  "downloadUrl": "https://www.openlanding.page/downloads/fixture.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/fixture",
   "manifestUrl": "https://www.openlanding.page/copy/fixture-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/fixture-webflow-prompt.md",
   "variables": {

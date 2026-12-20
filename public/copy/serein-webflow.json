@@ -5,7 +5,7 @@
   "description": "Small weather, closely observed. A fold-out atmospheric almanac with procedural isobars, a pressure trace and an accordion forecast strip.",
   "stack": "Next.js 16 · SVG/CSS · Accordion Physics · Local Form State",
   "liveUrl": "https://www.openlanding.page/templates/serein",
-  "downloadUrl": "https://www.openlanding.page/downloads/serein.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/serein",
   "manifestUrl": "https://www.openlanding.page/copy/serein-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/serein-webflow-prompt.md",
   "variables": {

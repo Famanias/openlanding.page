@@ -5,7 +5,7 @@
   "description": "Fermentation kitchen in Tokyo with 3D WebGPU dish showcase, brutalist aesthetics, and scroll-scrubbed video.",
   "stack": "Next.js 16 · Three.js (WebGPU/TSL) · Scroll-World",
   "liveUrl": "https://www.openlanding.page/templates/koji",
-  "downloadUrl": "https://www.openlanding.page/downloads/koji.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/koji",
   "manifestUrl": "https://www.openlanding.page/copy/koji-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/koji-webflow-prompt.md",
   "variables": {

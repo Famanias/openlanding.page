@@ -4,7 +4,7 @@ Import the **LUMEN** (AI & Productivity) landing page template from OpenLandingP
 
 - **Live Reference:** https://www.openlanding.page/templates/lumen
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/lumen-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/lumen.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/lumen
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
