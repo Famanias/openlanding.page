@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium" | "caleratileworks";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -3388,6 +3388,16 @@ Build a complete, responsive, interaction-rich landing page for **Midnight Herba
 - **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
 `;
 
+export const CALERATILEWORKS_PROMPT = `# Calera Tileworks — Landing Page
+
+Build a complete, responsive, interaction-rich landing page for **Calera Tileworks** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+
+## Brand & Positioning
+- **Title:** Calera Tileworks
+- **Description:** Aromas, California architectural ceramic tile storefront, V1 to V4 glaze variation and square-footage specifier bench, kiln tolerance ledger, and free architectural trade studio.
+- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
+`;
+
 export const RAW_TEMPLATES: Omit<TemplateItem, "registrationOrder">[] = [
   {
     slug: "amaoto",
@@ -6161,6 +6171,22 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/herbanium/preview-1600.webp",
     promptMarkdown: HERBANIUM_PROMPT,
+    model: "Gemini 4 Argon High",
+  }
+,
+  {
+    slug: "caleratileworks",
+    createdAt: "2026-12-20",
+    hasDownload: true,
+    title: "Calera Tileworks",
+    description: "Aromas, California architectural ceramic tile storefront, V1 to V4 glaze variation and square-footage specifier bench, kiln tolerance ledger, and free architectural trade studio.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/caleratileworks/preview-1600.webp",
+    promptMarkdown: CALERATILEWORKS_PROMPT,
     model: "Gemini 4 Argon High",
   }
 );

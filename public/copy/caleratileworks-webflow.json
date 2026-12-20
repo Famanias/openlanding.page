@@ -1,0 +1,489 @@
+{
+  "slug": "caleratileworks",
+  "title": "Calera Tileworks",
+  "industry": "Digital Experience & Technology",
+  "description": "Aromas, California architectural ceramic tile storefront, V1 to V4 glaze variation and square-footage specifier bench, kiln tolerance ledger, and free architectural trade studio.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/caleratileworks",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/caleratileworks-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/caleratileworks-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Calera Tileworks Tokens",
+    "colors": [
+      {
+        "name": "Color / Paper",
+        "cssVar": "--color-paper",
+        "value": "#F6F2EB",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Paper 2",
+        "cssVar": "--color-paper-2",
+        "value": "#EBE5D9",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Paper 3",
+        "cssVar": "--color-paper-3",
+        "value": "#DFD7C7",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink",
+        "cssVar": "--color-ink",
+        "value": "#181B1E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Secondary",
+        "cssVar": "--color-ink-secondary",
+        "value": "#38342F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Muted",
+        "cssVar": "--color-ink-muted",
+        "value": "#524C44",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark",
+        "cssVar": "--color-dark",
+        "value": "#15191C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark 2",
+        "cssVar": "--color-dark-2",
+        "value": "#1F252A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark Ink",
+        "cssVar": "--color-dark-ink",
+        "value": "#F6F2EB",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark Ink Secondary",
+        "cssVar": "--color-dark-ink-secondary",
+        "value": "#D1CBC0",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark Ink Muted",
+        "cssVar": "--color-dark-ink-muted",
+        "value": "#A49E94",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Light",
+        "cssVar": "--color-rule-light",
+        "value": "rgba(24, 27, 30, 0.14)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Dark",
+        "cssVar": "--color-rule-dark",
+        "value": "rgba(246, 242, 235, 0.16)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Scrim Light",
+        "cssVar": "--color-scrim-light",
+        "value": "rgba(21, 25, 28, 0.34)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Control",
+        "cssVar": "--color-border-control",
+        "value": "#70685E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Control Dark",
+        "cssVar": "--color-border-control-dark",
+        "value": "#858B92",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent",
+        "cssVar": "--color-accent",
+        "value": "#0D5663",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Hover",
+        "cssVar": "--color-accent-hover",
+        "value": "#09414B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Ink",
+        "cssVar": "--color-accent-ink",
+        "value": "#F6F2EB",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent On Dark",
+        "cssVar": "--color-accent-on-dark",
+        "value": "#6CC5D4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Focus",
+        "cssVar": "--color-focus",
+        "value": "#07353D",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Focus Dark",
+        "cssVar": "--color-focus-dark",
+        "value": "#99E0EC",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Celadon",
+        "cssVar": "--color-glaze-celadon",
+        "value": "#2B7A82",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Celadon Deep",
+        "cssVar": "--color-glaze-celadon-deep",
+        "value": "#1E5A61",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Celadon Light",
+        "cssVar": "--color-glaze-celadon-light",
+        "value": "#589CA1",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Cobalt",
+        "cssVar": "--color-glaze-cobalt",
+        "value": "#2B4B7D",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Cobalt Deep",
+        "cssVar": "--color-glaze-cobalt-deep",
+        "value": "#1C3257",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Cobalt Light",
+        "cssVar": "--color-glaze-cobalt-light",
+        "value": "#4A6FA6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Bisque",
+        "cssVar": "--color-glaze-bisque",
+        "value": "#E5DDD0",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Bisque Deep",
+        "cssVar": "--color-glaze-bisque-deep",
+        "value": "#CEC3B1",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Bisque Light",
+        "cssVar": "--color-glaze-bisque-light",
+        "value": "#F2ECE2",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Terracotta",
+        "cssVar": "--color-glaze-terracotta",
+        "value": "#B85633",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Terracotta Deep",
+        "cssVar": "--color-glaze-terracotta-deep",
+        "value": "#8E3F22",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Terracotta Light",
+        "cssVar": "--color-glaze-terracotta-light",
+        "value": "#D47A57",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Carbon",
+        "cssVar": "--color-glaze-carbon",
+        "value": "#2B3036",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Carbon Deep",
+        "cssVar": "--color-glaze-carbon-deep",
+        "value": "#1D2126",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Carbon Light",
+        "cssVar": "--color-glaze-carbon-light",
+        "value": "#424952",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Mist",
+        "cssVar": "--color-glaze-mist",
+        "value": "#D6D8D4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Mist Deep",
+        "cssVar": "--color-glaze-mist-deep",
+        "value": "#B5B8B1",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Mist Light",
+        "cssVar": "--color-glaze-mist-light",
+        "value": "#E8EAE6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Alabaster",
+        "cssVar": "--color-glaze-alabaster",
+        "value": "#EFEAE1",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Alabaster Deep",
+        "cssVar": "--color-glaze-alabaster-deep",
+        "value": "#DBD3C5",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Glaze Alabaster Light",
+        "cssVar": "--color-glaze-alabaster-light",
+        "value": "#F8F5EE",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Grout Alabaster",
+        "cssVar": "--color-grout-alabaster",
+        "value": "#EAE4DA",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Grout Sand",
+        "cssVar": "--color-grout-sand",
+        "value": "#C6BAA8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Grout Charcoal",
+        "cssVar": "--color-grout-charcoal",
+        "value": "#2A2D31",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bisque Edge",
+        "cssVar": "--color-bisque-edge",
+        "value": "#C7B6A0",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Kiln Amber",
+        "cssVar": "--color-kiln-amber",
+        "value": "#C96A2B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Kiln Timber",
+        "cssVar": "--color-kiln-timber",
+        "value": "#8A6B4E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Warning Ink",
+        "cssVar": "--color-warning-ink",
+        "value": "#8C3619",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Warning Dark",
+        "cssVar": "--color-warning-dark",
+        "value": "#F2A285",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Error",
+        "cssVar": "--color-error",
+        "value": "#9B241E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Error Dark",
+        "cssVar": "--color-error-dark",
+        "value": "#F59690",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "var(--font-literata)",
+        "fallback": "Georgia, serif"
+      },
+      {
+        "name": "Font / Body",
+        "cssVar": "--font-body",
+        "family": "var(--font-encode-sans)",
+        "fallback": "system-ui, -apple-system, sans-serif"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "var(--font-dm-mono)",
+        "fallback": "ui-monospace, SFMono-Regular, monospace"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "var(--font-body)",
+        "fallback": "system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Serif",
+        "cssVar": "--font-serif",
+        "family": "var(--font-display)",
+        "fallback": "system-ui, sans-serif"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Size / 3xs",
+        "cssVar": "--space-3xs",
+        "value": "0.125rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 2xs",
+        "cssVar": "--space-2xs",
+        "value": "0.25rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Xs",
+        "cssVar": "--space-xs",
+        "value": "0.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Sm",
+        "cssVar": "--space-sm",
+        "value": "0.75rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Md",
+        "cssVar": "--space-md",
+        "value": "1rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Lg",
+        "cssVar": "--space-lg",
+        "value": "1.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Xl",
+        "cssVar": "--space-xl",
+        "value": "2.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 2xl",
+        "cssVar": "--space-2xl",
+        "value": "4rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 3xl",
+        "cssVar": "--space-3xl",
+        "value": "6rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Nav Height",
+        "cssVar": "--nav-height",
+        "value": "4rem",
+        "isCustomExpression": false
+      }
+    ]
+  },
+  "assets": [
+    {
+      "fileName": "caleratileworks.webp",
+      "publicPath": "https://www.openlanding.page/gallery/caleratileworks.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Main Landing Page",
+      "summary": "Aromas, California architectural ceramic tile storefront, V1 to V4 glaze variation and square-footage specifier bench, kiln tolerance ledger, and free architectural trade studio.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".125rem",
+        ".25rem",
+        ".5rem",
+        ".75rem",
+        ".skip-link",
+        ".9375rem",
+        ".025em",
+        ".8vw",
+        ".625rem",
+        ".02em",
+        ".4vw",
+        ".375rem"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "caleratileworks-styles-1",
+      "location": "head",
+      "title": "Calera Tileworks Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 44948,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */\r\n/* Hallmark · macrostructure: Bento Grid · fold: compact-left-bias-into-F1 · F1 bento knobs: tiles=7, spans=mosaic, border=hairline-all · N13 nav knobs: pill-placement=centred, result-groups=grouped, footer-hints=shown, open-trigger=pill+cmdk · F3 ledger knobs: columns=4, rule-density=every-row, numbers=tabular · F4 kiln knobs: numbering=01/02/03/04, layout=horizontal-flow, connector=none · Ft3 footer knobs: columns=3, heading-style=sentence-case, bullet=none · genre: editorial · tone: quarry-vitreous-craft · anchor hue: 190deg-monterey-celadon-on-bisque · nav: N13 · footer: Ft3 · contrast: pass (40-41) · slop: pass (42-45) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50-57) */\r\n\n:root {\r\n  /* Fonts mapped from next/font variables */\r\n  --font-display: var(--font-literata), Georgia, serif;\r\n  --font-body: var(--font-encode-sans), system-ui, -apple-system, sans-serif;\r\n  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;\r\n\r\n  /* Dry Bisque Slip & Cone-5 Kiln Carbon Neutral Ramp */\r\n  --color-paper: #F6F2EB;\r\n  --color-paper-2: #EBE5D9;\r\n  --color-paper-3: #DFD7C7;\r\n  --color-ink: #181B1E;\r\n  --color-ink-secondary: #38342F;\r\n  --color-ink-muted: #524C44;\r\n  --color-dark: #15191C;\r\n  --color-dark-2: #1F252A;\r\n  --color-dark-ink: #F6F2EB;\r\n  --color-dark-ink-secondary: #D1CBC0;\r\n  --color-dark-ink-muted: #A49E94;\r\n  --color-rule-light: rgba(24, 27, 30, 0.14);\r\n  --color-rule-dark: rgba(246, 242, 235, 0.16);\r\n  --color-scrim-light: rgba(21, 25, 28, 0.34);\r\n  --color-border-control: #70685E;\r\n  --color-border-control-dark: #858B92;\r\n\r\n  /* Single UI Chrome Accent: Monterey Celadon Deep Ceramic Teal */\r\n  --color-accent: #0D5663;\r\n  --color-accent-hover: #09414B;\r\n  --color-accent-ink: #F6F2EB;\r\n  --color-accent-on-dark: #6CC5D4;\r\n  --color-focus: #07353D;\r\n  --color-focus-dark: #99E0EC;\r\n\r\n  /* Ceramic Glaze Specimen, Canvas & Semantic Validation Tokens */\r\n  --color-glaze-celadon: #2B7A82;\r\n  --color-glaze-celadon-deep: #1E5A61;\r\n  --color-glaze-celadon-light: #589CA1;\r\n  --color-glaze-cobalt: #2B4B7D;\r\n  --color-glaze-cobalt-deep: #1C3257;\r\n  --color-glaze-cobalt-light: #4A6FA6;\r\n  --color-glaze-bisque: #E5DDD0;\r\n  --color-glaze-bisque-deep: #CEC3B1;\r\n  --color-glaze-bisque-light: #F2ECE2;\r\n  --color-glaze-terracotta: #B85633;\r\n  --color-glaze-terracotta-deep: #8E3F22;\r\n  --color-glaze-terracotta-light: #D47A57;\r\n  --color-glaze-carbon: #2B3036;\r\n  --color-glaze-carbon-deep: #1D2126;\r\n  --color-glaze-carbon-light: #424952;\r\n  --color-glaze-mist: #D6D8D4;\r\n  --color-glaze-mist-deep: #B5B8B1;\r\n  --color-glaze-mist-light: #E8EAE6;\r\n  --color-glaze-alabaster: #EFEAE1;\r\n  --color-glaze-alabaster-deep: #DBD3C5;\r\n  --color-glaze-alabaster-light: #F8F5EE;\r\n  --color-grout-alabaster: #EAE4DA;\r\n  --color-grout-sand: #C6BAA8;\r\n  --color-grout-charcoal: #2A2D31;\r\n  --color-bisque-edge: #C7B6A0;\r\n  --color-kiln-amber: #C96A2B;\r\n  --color-kiln-timber: #8A6B4E;\r\n  --color-warning-ink: #8C3619;\r\n  --color-warning-dark: #F2A285;\r\n  --color-error: #9B241E;\r\n  --color-error-dark: #F59690;\r\n\r\n  /* 4px Spacing Scale & Layers */\r\n  --space-3xs: 0.125rem;\r\n  --space-2xs: 0.25rem;\r\n  --space-xs: 0.5rem;\r\n  --space-sm: 0.75rem;\r\n  --space-md: 1rem;\r\n  --space-lg: 1.5rem;\r\n  --space-xl: 2.5rem;\r\n  --space-2xl: 4rem;\r\n  --space-3xl: 6rem;\r\n  --nav-height: 4rem;\r\n  --z-sticky: 200;\r\n  --z-sticky-nav: 300;\r\n  --z-scrim: 400;\r\n  --z-drawer: 450;\r\n  --z-modal: 500;\r\n\r\n  /* Weighted Kiln Craft Motion Tokens */\r\n  --ease-kiln: cubic-bezier(0.22, 1, 0.36, 1);\r\n  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);\r\n  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);\r\n  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);\r\n  --dur-micro: 140ms;\r\n  --dur-short: 240ms;\r\n  --dur-long: 440ms;\r\n  --dur-reveal: 740ms;\r\n}\r\n\r\n@theme inline {\r\n  --font-sans: var(--font-body);\r\n  --font-serif: var(--font-display);\r\n  --font-mono: var(--font-mono);\r\n}\r\n\r\n*,\r\n*::before,\r\n*::after {\r\n  box-sizing: border-box;\r\n}\r\n\r\nhtml {\r\n  scroll-behavior: smooth;\r\n  overflow-x: clip;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  scrollbar-color: var(--color-ink-muted) var(--color-paper-2);\r\n}\r\n\r\nbody {\r\n  margin: 0;\r\n  overflow-x: clip;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 1rem;\r\n  font-weight: 400;\r\n  line-height: 1.6;\r\n  caret-color: var(--color-accent);\r\n  -webkit-font-smoothing: antialiased;\r\n}\r\n\r\n::selection {\r\n  background-color: var(--color-accent);\r\n  color: var(--color-accent-ink);\r\n}\r\n\r\n/* Skip link */\r\n.skip-link {\r\n  position: fixed;\r\n  top: -100%;\r\n  left: var(--space-md);\r\n  z-index: calc(var(--z-modal) + 10);\r\n  background-color: var(--color-accent);\r\n  color: var(--color-accent-ink);\r\n  padding: var(--space-xs) var(--space-md);\r\n  font-family: var(--font-body);\r\n  font-weight: 500;\r\n  font-size: 0.9375rem;\r\n  text-decoration: none;\r\n  border-radius: 0.25rem;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.skip-link:focus-visible {\r\n  top: var(--space-sm);\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n/* Typography base */\r\nh1,\r\nh2,\r\nh3,\r\nh4 {\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-style: normal;\r\n  text-wrap: balance;\r\n  overflow-wrap: anywhere;\r\n  min-width: 0;\r\n  margin: 0;\r\n}\r\n\r\nh1 {\r\n  font-size: clamp(2.125rem, 4vw, 3.75rem);\r\n  line-height: 1.05;\r\n  letter-spacing: -0.025em;\r\n}\r\n\r\nh2 {\r\n  font-size: clamp(1.75rem, 2.8vw, 2.625rem);\r\n  line-height: 1.1;\r\n  letter-spacing: -0.02em;\r\n}\r\n\r\nh3 {\r\n  font-size: clamp(1.125rem, 1.4vw, 1.375rem);\r\n  line-height: 1.24;\r\n  letter-spacing: -0.01em;\r\n}\r\n\r\np {\r\n  margin: 0;\r\n  text-wrap: pretty;\r\n}\r\n\r\n.prose-limit {\r\n  max-width: 62ch;\r\n}\r\n\r\n.tabular {\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.font-mono-tech {\r\n  font-family: var(--font-mono);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* Container */\r\n.container-calera {\r\n  width: 100%;\r\n  max-width: 85rem;\r\n  margin-inline: auto;\r\n  padding-inline: clamp(1rem, 4vw, 3.5rem);\r\n}\r\n\r\n/* Anchored scroll margin */\r\n.scroll-band {\r\n  scroll-margin-top: 5.5rem;\r\n}\r\n\r\n/* Surface helpers with mandatory dark-surface inheritance */\r\n.surface-paper {\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  --mark-accent: var(--color-accent);\r\n}\r\n\r\n.surface-paper-2 {\r\n  background-color: var(--color-paper-2);\r\n  color: var(--color-ink);\r\n  --mark-accent: var(--color-accent);\r\n}\r\n\r\n.surface-dark {\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n}\r\n\r\n.surface-dark-2 {\r\n  background-color: var(--color-dark-2);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n}\r\n\r\n/* Header N13 */\r\n.scroll-progress-rail {\r\n  position: fixed;\r\n  top: 0;\r\n  left: 0;\r\n  right: 0;\r\n  height: 2px;\r\n  background-color: var(--color-accent);\r\n  transform-origin: 0% 50%;\r\n  transform: scaleX(0);\r\n  z-index: calc(var(--z-sticky-nav) + 10);\r\n  pointer-events: none;\r\n  will-change: transform;\r\n}\r\n\r\n.calera-header {\r\n  position: sticky;\r\n  top: 0;\r\n  height: var(--nav-height);\r\n  z-index: var(--z-sticky-nav);\r\n  background-color: rgba(246, 242, 235, 0.94);\r\n  backdrop-filter: blur(8px);\r\n  -webkit-backdrop-filter: blur(8px);\r\n  color: var(--color-ink);\r\n  --mark-accent: var(--color-accent);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n  transition: background-color var(--dur-short) var(--ease-kiln),\r\n    border-color var(--dur-short) var(--ease-kiln),\r\n    box-shadow var(--dur-short) var(--ease-kiln);\r\n}\r\n\r\n.calera-header.is-scrolled {\r\n  background-color: rgba(246, 242, 235, 0.98);\r\n  border-bottom-color: rgba(24, 27, 30, 0.22);\r\n  box-shadow: 0 6px 20px -16px rgba(21, 25, 28, 0.35);\r\n}\r\n\r\n.calera-header-inner {\r\n  height: 100%;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-md);\r\n}\r\n\r\n.brand-link {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--space-xs);\r\n  color: var(--color-ink);\r\n  text-decoration: none;\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-style: normal;\r\n  font-size: 1rem;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  flex-shrink: 0;\r\n  border-radius: 0.25rem;\r\n  padding-block: var(--space-2xs);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.brand-link:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.calera-mark {\r\n  display: block;\r\n  flex-shrink: 0;\r\n  width: 1.25rem;\r\n  height: 1.25rem;\r\n  transition: transform var(--dur-short) var(--ease-kiln);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .brand-link:hover .calera-mark {\r\n    transform: rotate(-8deg) scale(1.06);\r\n  }\r\n}\r\n\r\n@media (min-width: 40rem) {\r\n  .brand-link {\r\n    font-size: 1.0625rem;\r\n  }\r\n}\r\n\r\n@media (min-width: 64rem) {\r\n  .brand-link {\r\n    font-size: 1.125rem;\r\n  }\r\n\r\n  .calera-mark {\r\n    width: 1.5rem;\r\n    height: 1.5rem;\r\n  }\r\n}\r\n\r\n/* N13 Search Pill */\r\n.search-pill-desktop {\r\n  display: none;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-lg);\r\n  min-width: 15.5rem;\r\n  max-width: 22rem;\r\n  width: 100%;\r\n  min-height: 2.5rem;\r\n  padding-inline: var(--space-sm) var(--space-xs);\r\n  background-color: var(--color-paper-2);\r\n  color: var(--color-ink-muted);\r\n  border: 1px solid var(--color-border-control);\r\n  border-radius: 999px;\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 400;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition: background-color var(--dur-micro) var(--ease-out),\r\n    border-color var(--dur-micro) var(--ease-out),\r\n    color var(--dur-micro) var(--ease-out);\r\n}\r\n\r\n@media (pointer: coarse) {\r\n  .search-pill-desktop {\r\n    min-height: 2.75rem;\r\n  }\r\n}\r\n\r\n.search-pill-desktop:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.search-pill-desktop:active {\r\n  transform: translateY(1px);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .search-pill-desktop:hover {\r\n    background-color: var(--color-paper-3);\r\n    color: var(--color-ink);\r\n  }\r\n}\r\n\r\n.kbd-chip {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  font-family: var(--font-mono);\r\n  font-size: 0.75rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  color: var(--color-ink-muted);\r\n  background-color: var(--color-paper);\r\n  border: 1px solid var(--color-border-control);\r\n  border-radius: 0.25rem;\r\n  padding: 0.25rem 0.375rem;\r\n  min-width: 1.5rem;\r\n  white-space: nowrap;\r\n}\r\n\r\n.nav-desktop-cluster {\r\n  display: none;\r\n  align-items: center;\r\n  gap: var(--space-md);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.nav-tablet-cluster {\r\n  display: none;\r\n  align-items: center;\r\n  gap: var(--space-xs);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.nav-mobile-cluster {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--space-xs);\r\n  flex-shrink: 0;\r\n}\r\n\r\n@media (min-width: 40rem) and (max-width: 63.99rem) {\r\n  .nav-mobile-cluster {\r\n    display: none;\r\n  }\r\n  .nav-tablet-cluster {\r\n    display: flex;\r\n  }\r\n}\r\n\r\n@media (min-width: 64rem) {\r\n  .nav-mobile-cluster {\r\n    display: none;\r\n  }\r\n  .nav-tablet-cluster {\r\n    display: none;\r\n  }\r\n  .search-pill-desktop {\r\n    display: inline-flex;\r\n  }\r\n  .nav-desktop-cluster {\r\n    display: flex;\r\n  }\r\n}\r\n\r\n.nav-link {\r\n  position: relative;\r\n  color: var(--color-ink);\r\n  text-decoration: none;\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  padding-block: var(--space-xs);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  border-radius: 0.125rem;\r\n  transition: color var(--dur-micro) var(--ease-kiln);\r\n}\r\n\r\n.nav-link::after {\r\n  content: \"\";\r\n  position: absolute;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: 0.125rem;\r\n  height: 1.5px;\r\n  background-color: var(--color-accent);\r\n  transform: scaleX(0);\r\n  transform-origin: 0% 50%;\r\n  transition: transform var(--dur-short) var(--ease-kiln);\r\n}\r\n\r\n.nav-link:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .nav-link:hover {\r\n    color: var(--color-accent);\r\n  }\r\n  .nav-link:hover::after {\r\n    transform: scaleX(1);\r\n  }\r\n}\r\n\r\n/* Unified Button System */\r\n.btn {\r\n  position: relative;\r\n  overflow: hidden;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-xs);\r\n  min-height: 2.5rem;\r\n  padding-inline: var(--space-md);\r\n  border-radius: 0.25rem;\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  letter-spacing: 0;\r\n  white-space: nowrap;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n  border: 1px solid transparent;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition: background-color var(--dur-micro) var(--ease-kiln),\r\n    border-color var(--dur-micro) var(--ease-kiln),\r\n    color var(--dur-micro) var(--ease-kiln),\r\n    box-shadow var(--dur-short) var(--ease-kiln),\r\n    transform var(--dur-micro) var(--ease-kiln);\r\n}\r\n\r\n.btn > * {\r\n  position: relative;\r\n  z-index: 1;\r\n}\r\n\r\n.btn-primary-light::before,\r\n.btn-primary-dark::before {\r\n  content: \"\";\r\n  position: absolute;\r\n  inset: 0;\r\n  background: linear-gradient(\r\n    112deg,\r\n    transparent 20%,\r\n    rgba(246, 242, 235, 0.24) 48%,\r\n    transparent 74%\r\n  );\r\n  transform: translateX(-125%);\r\n  transition: transform 520ms var(--ease-kiln);\r\n  pointer-events: none;\r\n  z-index: 0;\r\n}\r\n\r\n.btn-primary-dark::before {\r\n  background: linear-gradient(\r\n    112deg,\r\n    transparent 20%,\r\n    rgba(13, 86, 99, 0.14) 48%,\r\n    transparent 74%\r\n  );\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn:not(:disabled):hover {\r\n    transform: translateY(-1px);\r\n  }\r\n  .btn-primary-light:not(:disabled):hover::before,\r\n  .btn-primary-dark:not(:disabled):hover::before {\r\n    transform: translateX(125%);\r\n  }\r\n  .btn-primary-light:not(:disabled):hover {\r\n    box-shadow: 0 6px 16px -8px rgba(13, 86, 99, 0.55);\r\n  }\r\n  .btn-outline-light:not(:disabled):hover,\r\n  .btn-outline-dark:not(:disabled):hover {\r\n    box-shadow: 0 4px 12px -8px rgba(21, 25, 28, 0.35);\r\n  }\r\n}\r\n\r\n@media (pointer: coarse) {\r\n  .btn {\r\n    min-height: 2.75rem;\r\n  }\r\n}\r\n\r\n.btn:active:not(:disabled) {\r\n  transform: translateY(0) scale(0.97);\r\n}\r\n\r\n.btn:disabled {\r\n  opacity: 0.55;\r\n  cursor: not-allowed;\r\n}\r\n\r\n.btn-back-top svg {\r\n  transition: transform var(--dur-short) var(--ease-kiln);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-back-top:hover svg {\r\n    transform: translateY(-3px);\r\n  }\r\n}\r\n\r\n.btn-lg {\r\n  min-height: 2.75rem;\r\n  padding-inline: var(--space-lg);\r\n}\r\n\r\n.btn-sm {\r\n  min-height: 2.5rem;\r\n  padding-inline: var(--space-sm);\r\n  font-size: 0.875rem;\r\n}\r\n\r\n@media (pointer: coarse) {\r\n  .btn-sm {\r\n    min-height: 2.75rem;\r\n  }\r\n}\r\n\r\n.btn-icon-sq {\r\n  width: 2.75rem;\r\n  height: 2.75rem;\r\n  min-width: 2.75rem;\r\n  min-height: 2.75rem;\r\n  padding: 0;\r\n}\r\n\r\n.btn-primary-light {\r\n  background-color: var(--color-accent);\r\n  color: var(--color-accent-ink);\r\n  border-color: var(--color-accent);\r\n}\r\n\r\n.btn-primary-light:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-primary-light:hover:not(:disabled) {\r\n    background-color: var(--color-accent-hover);\r\n    border-color: var(--color-accent-hover);\r\n  }\r\n}\r\n\r\n.btn-outline-light {\r\n  background-color: transparent;\r\n  color: var(--color-ink);\r\n  border-color: var(--color-border-control);\r\n}\r\n\r\n.btn-outline-light:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-outline-light:hover:not(:disabled) {\r\n    background-color: var(--color-paper-3);\r\n  }\r\n}\r\n\r\n.btn-primary-dark {\r\n  background-color: var(--color-dark-ink);\r\n  color: var(--color-ink);\r\n  border-color: var(--color-dark-ink);\r\n  outline-offset: 3px;\r\n}\r\n\r\n.btn-primary-dark:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-primary-dark:hover:not(:disabled) {\r\n    background-color: var(--color-paper-2);\r\n    border-color: var(--color-paper-2);\r\n  }\r\n}\r\n\r\n.btn-outline-dark {\r\n  background-color: transparent;\r\n  color: var(--color-dark-ink);\r\n  border-color: var(--color-border-control-dark);\r\n}\r\n\r\n.btn-outline-dark:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-outline-dark:hover:not(:disabled) {\r\n    background-color: var(--color-dark-2);\r\n    border-color: var(--color-accent-on-dark);\r\n  }\r\n}\r\n\r\n.btn-text-light {\r\n  background-color: transparent;\r\n  color: var(--color-ink);\r\n  border-color: transparent;\r\n  padding-inline: var(--space-xs);\r\n}\r\n\r\n.btn-text-light:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-text-light:hover:not(:disabled) {\r\n    color: var(--color-accent);\r\n  }\r\n}\r\n\r\n/* Filter chips in Band 2 */\r\n.filter-bar {\r\n  position: relative;\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: var(--space-xs);\r\n}\r\n\r\n.filter-glider-standalone {\r\n  position: absolute;\r\n  top: 0;\r\n  left: 0;\r\n  background-color: var(--color-accent);\r\n  border: 1px solid var(--color-accent);\r\n  border-radius: 0.25rem;\r\n  pointer-events: none;\r\n  z-index: 0;\r\n  opacity: 0;\r\n  transition: transform 320ms var(--ease-kiln),\r\n    opacity var(--dur-micro) var(--ease-kiln);\r\n  will-change: transform;\r\n}\r\n\r\n.filter-btn {\r\n  position: relative;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  min-height: 2.5rem;\r\n  padding-inline: var(--space-sm);\r\n  border-radius: 0.25rem;\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  cursor: pointer;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-border-control);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition: background-color var(--dur-micro) var(--ease-kiln),\r\n    border-color var(--dur-micro) var(--ease-kiln),\r\n    color var(--dur-short) var(--ease-kiln),\r\n    transform var(--dur-micro) var(--ease-kiln);\r\n}\r\n\r\n.filter-btn > span:not(.filter-glider) {\r\n  position: relative;\r\n  z-index: 2;\r\n}\r\n\r\n.filter-glider {\r\n  position: absolute;\r\n  inset: -1px;\r\n  border-radius: 0.25rem;\r\n  background-color: var(--color-accent);\r\n  border: 1px solid var(--color-accent);\r\n  z-index: 1;\r\n  pointer-events: none;\r\n}\r\n\r\n@media (pointer: coarse) {\r\n  .filter-btn {\r\n    min-height: 2.75rem;\r\n  }\r\n}\r\n\r\n.filter-btn:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.filter-btn:active {\r\n  transform: scale(0.97);\r\n}\r\n\r\n.filter-btn[aria-pressed=\"true\"] {\r\n  background-color: transparent;\r\n  color: var(--color-accent-ink);\r\n  border-color: var(--color-accent);\r\n}\r\n\r\n.filter-btn.is-static-active[aria-pressed=\"true\"] {\r\n  background-color: var(--color-accent);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .filter-btn[aria-pressed=\"false\"]:hover {\r\n    background-color: var(--color-paper-3);\r\n    border-color: var(--color-ink);\r\n  }\r\n}\r\n\r\n/* Eight-state inputs */\r\n.field-group {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-2xs);\r\n}\r\n\r\n.field-label {\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  line-height: 1.3;\r\n  letter-spacing: 0;\r\n  color: var(--color-ink);\r\n}\r\n\r\n.field-label-dark {\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  line-height: 1.3;\r\n  letter-spacing: 0;\r\n  color: var(--color-dark-ink);\r\n}\r\n\r\n.field-input,\r\n.field-textarea,\r\n.field-select {\r\n  width: 100%;\r\n  min-height: 2.75rem;\r\n  padding: 0.625rem 0.75rem;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-border-control);\r\n  border-radius: 0.25rem;\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 400;\r\n  line-height: 1.4;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.field-textarea {\r\n  min-height: 6rem;\r\n  resize: vertical;\r\n}\r\n\r\n.field-input::placeholder,\r\n.field-textarea::placeholder {\r\n  color: var(--color-ink-muted);\r\n}\r\n\r\n.field-input:focus-visible,\r\n.field-textarea:focus-visible,\r\n.field-select:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.field-input:disabled,\r\n.field-textarea:disabled,\r\n.field-select:disabled {\r\n  opacity: 0.55;\r\n  cursor: not-allowed;\r\n}\r\n\r\n.field-input-dark,\r\n.field-select-dark {\r\n  width: 100%;\r\n  min-height: 2.75rem;\r\n  padding: 0.625rem 0.75rem;\r\n  background-color: var(--color-dark-2);\r\n  color: var(--color-dark-ink);\r\n  border: 1px solid var(--color-border-control-dark);\r\n  border-radius: 0.25rem;\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 400;\r\n  line-height: 1.4;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.field-input-dark::placeholder {\r\n  color: var(--color-dark-ink-muted);\r\n}\r\n\r\n.field-input-dark:focus-visible,\r\n.field-select-dark:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n.field-input-dark:disabled,\r\n.field-select-dark:disabled {\r\n  opacity: 0.55;\r\n  cursor: not-allowed;\r\n}\r\n\r\n.field-error-slot {\r\n  min-height: 1lh;\r\n  font-size: 0.8125rem;\r\n  line-height: 1.35;\r\n  color: var(--color-error);\r\n}\r\n\r\n.field-error-slot-dark {\r\n  min-height: 1lh;\r\n  font-size: 0.8125rem;\r\n  line-height: 1.35;\r\n  color: var(--color-error-dark);\r\n}\r\n\r\n.form-alert-light {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--space-xs);\r\n  padding: var(--space-sm) var(--space-md);\r\n  border: 1px solid var(--color-error);\r\n  background-color: var(--color-paper);\r\n  color: var(--color-error);\r\n  font-size: 0.875rem;\r\n  line-height: 1.45;\r\n  border-radius: 0.25rem;\r\n}\r\n\r\n.form-alert-dark {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--space-xs);\r\n  padding: var(--space-sm) var(--space-md);\r\n  border: 1px solid var(--color-error-dark);\r\n  background-color: var(--color-dark-2);\r\n  color: var(--color-error-dark);\r\n  font-size: 0.875rem;\r\n  line-height: 1.45;\r\n  border-radius: 0.25rem;\r\n}\r\n\r\n/* Band 1: Compact left-biased Bento fold with framed 16:9 studio banner */\r\n.bento-fold {\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n  padding-block-start: 1.75rem;\r\n  padding-block-end: 2.5rem;\r\n}\r\n\r\n.bento-fold-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-lg);\r\n  align-items: end;\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .bento-fold-grid {\r\n    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);\r\n    gap: var(--space-xl);\r\n  }\r\n}\r\n\r\n.hero-banner-frame {\r\n  width: 100%;\r\n  aspect-ratio: 16 / 9;\r\n  max-height: 36rem;\r\n  margin-top: var(--space-lg);\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: 0.25rem;\r\n  background-color: var(--color-paper-2);\r\n  overflow: hidden;\r\n}\r\n\r\n/* Band 2: F1 Asymmetric 7-Tile Ceramic Specimen Mosaic */\r\n.bento-section {\r\n  padding-block: var(--space-lg) var(--space-2xl);\r\n}\r\n\r\n.bento-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-md);\r\n}\r\n\r\n.bento-card {\r\n  display: flex;\r\n  flex-direction: column;\r\n  min-width: 0;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: 0.25rem;\r\n  overflow: hidden;\r\n  transition: border-color var(--dur-short) var(--ease-kiln),\r\n    transform var(--dur-short) var(--ease-kiln),\r\n    box-shadow var(--dur-short) var(--ease-kiln);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .bento-card:hover {\r\n    border-color: var(--color-border-control);\r\n    transform: translateY(-3px);\r\n    box-shadow: 0 12px 28px -20px rgba(21, 25, 28, 0.42);\r\n  }\r\n}\r\n\r\n.bento-plate-wrap,\r\n.lookbook-plate-wrap,\r\n.kiln-plate-wrap,\r\n.trade-plate-wrap {\r\n  position: relative;\r\n  overflow: hidden;\r\n  background-color: var(--color-paper-2);\r\n}\r\n\r\n.bento-plate-wrap {\r\n  width: 100%;\r\n  aspect-ratio: 4 / 3;\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.bento-plate-wrap::after,\r\n.lookbook-plate-wrap::after,\r\n.kiln-plate-wrap::after,\r\n.trade-plate-wrap::after {\r\n  content: \"\";\r\n  position: absolute;\r\n  inset: 0;\r\n  background: linear-gradient(\r\n    112deg,\r\n    transparent 24%,\r\n    rgba(246, 242, 235, 0.34) 48%,\r\n    rgba(246, 242, 235, 0.08) 54%,\r\n    transparent 74%\r\n  );\r\n  transform: translateX(-115%);\r\n  transition: transform 680ms var(--ease-kiln);\r\n  pointer-events: none;\r\n  z-index: 2;\r\n}\r\n\r\n.bento-plate-wrap .ceramic-plate,\r\n.lookbook-plate-wrap .ceramic-plate,\r\n.kiln-plate-wrap .ceramic-plate,\r\n.trade-plate-wrap .ceramic-plate,\r\n.bento-plate-wrap img,\r\n.lookbook-plate-wrap img,\r\n.kiln-plate-wrap img,\r\n.trade-plate-wrap img {\r\n  transition: transform 560ms var(--ease-kiln);\r\n  will-change: transform;\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .bento-card:hover .bento-plate-wrap::after,\r\n  .lookbook-card:hover .lookbook-plate-wrap::after,\r\n  .kiln-stage-card:hover .kiln-plate-wrap::after,\r\n  .trade-plate-wrap:hover::after {\r\n    transform: translateX(115%);\r\n  }\r\n\r\n  .bento-card:hover .bento-plate-wrap .ceramic-plate,\r\n  .bento-card:hover .bento-plate-wrap img,\r\n  .lookbook-card:hover .lookbook-plate-wrap .ceramic-plate,\r\n  .lookbook-card:hover .lookbook-plate-wrap img,\r\n  .kiln-stage-card:hover .kiln-plate-wrap .ceramic-plate,\r\n  .kiln-stage-card:hover .kiln-plate-wrap img,\r\n  .trade-plate-wrap:hover .ceramic-plate,\r\n  .trade-plate-wrap:hover img {\r\n    transform: scale(1.045);\r\n  }\r\n}\r\n\r\n@media (min-width: 40rem) and (max-width: 59.99rem) {\r\n  .bento-grid.is-all {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  }\r\n  .bento-grid.is-all .tile-span-anchor {\r\n    grid-column: span 2;\r\n  }\r\n  .bento-grid.is-all .tile-span-tall {\r\n    grid-row: span 2;\r\n  }\r\n  .bento-grid.is-all .tile-span-tall .bento-plate-wrap {\r\n    flex: 1 1 auto;\r\n    aspect-ratio: auto;\r\n    min-height: 18rem;\r\n  }\r\n  .bento-grid.is-all .tile-span-wide {\r\n    grid-column: span 2;\r\n  }\r\n  .bento-grid.is-filtered {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  }\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .bento-grid.is-all {\r\n    grid-template-columns: repeat(4, minmax(0, 1fr));\r\n    grid-auto-rows: minmax(0, auto);\r\n  }\r\n  .bento-grid.is-all .tile-span-anchor {\r\n    grid-column: span 2;\r\n    grid-row: span 2;\r\n  }\r\n  .bento-grid.is-all .tile-span-anchor .bento-plate-wrap {\r\n    flex: 1 1 auto;\r\n    aspect-ratio: auto;\r\n    min-height: 22rem;\r\n  }\r\n  .bento-grid.is-all .tile-span-tall {\r\n    grid-column: span 1;\r\n    grid-row: span 2;\r\n  }\r\n  .bento-grid.is-all .tile-span-tall .bento-plate-wrap {\r\n    flex: 1 1 auto;\r\n    aspect-ratio: auto;\r\n    min-height: 20rem;\r\n  }\r\n  .bento-grid.is-all .tile-span-wide {\r\n    grid-column: span 2;\r\n    grid-row: span 1;\r\n  }\r\n  .bento-grid.is-all .tile-span-wide .bento-plate-wrap {\r\n    aspect-ratio: 16 / 7;\r\n  }\r\n  .bento-grid.is-filtered {\r\n    grid-template-columns: repeat(3, minmax(0, 1fr));\r\n  }\r\n}\r\n\r\n.bento-card-body {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-sm);\r\n  padding: var(--space-md);\r\n  flex: 0 0 auto;\r\n}\r\n\r\n.bento-actions {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: var(--space-xs);\r\n  margin-top: var(--space-2xs);\r\n}\r\n\r\n/* Band 3: Interactive Specifier Bench (Dark) */\r\n.specifier-section {\r\n  padding-block: var(--space-3xl);\r\n  border-top: 1px solid var(--color-rule-dark);\r\n  border-bottom: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n.specifier-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xl);\r\n  align-items: start;\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .specifier-grid {\r\n    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);\r\n    gap: var(--space-xl);\r\n  }\r\n}\r\n\r\n.canvas-frame {\r\n  border: 1px solid var(--color-rule-dark);\r\n  background-color: var(--color-dark-2);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n  border-radius: 0.25rem;\r\n  overflow: hidden;\r\n}\r\n\r\n.specifier-canvas {\r\n  display: block;\r\n  width: 100%;\r\n  max-width: 100%;\r\n  height: auto;\r\n  aspect-ratio: 16 / 10;\r\n}\r\n\r\n.specifier-photo {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  aspect-ratio: 16 / 10;\r\n  object-fit: cover;\r\n}\r\n\r\n@keyframes calera-photo-swap {\r\n  from {\r\n    opacity: 0.35;\r\n  }\r\n  to {\r\n    opacity: 1;\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: no-preference) {\r\n  .specifier-photo {\r\n    animation: calera-photo-swap var(--dur-short) var(--ease-out) both;\r\n  }\r\n}\r\n\r\n.spec-choice-btn {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-xs);\r\n  min-height: 2.5rem;\r\n  padding-inline: var(--space-sm);\r\n  border-radius: 0.25rem;\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  cursor: pointer;\r\n  background-color: var(--color-dark-2);\r\n  color: var(--color-dark-ink);\r\n  border: 1px solid var(--color-border-control-dark);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition: border-color var(--dur-micro) var(--ease-kiln),\r\n    background-color var(--dur-micro) var(--ease-kiln),\r\n    color var(--dur-micro) var(--ease-kiln),\r\n    transform var(--dur-micro) var(--ease-kiln);\r\n}\r\n\r\n.spec-choice-btn:active {\r\n  transform: scale(0.96);\r\n}\r\n\r\n@media (pointer: coarse) {\r\n  .spec-choice-btn {\r\n    min-height: 2.75rem;\r\n  }\r\n}\r\n\r\n.spec-choice-btn:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n.spec-choice-btn[aria-pressed=\"true\"] {\r\n  border-color: var(--color-accent-on-dark);\r\n  color: var(--color-accent-on-dark);\r\n  background-color: rgba(108, 197, 212, 0.08);\r\n}\r\n\r\n.spec-choice-btn[aria-pressed=\"true\"] > span:first-child {\r\n  transform: scale(1.12);\r\n}\r\n\r\n.spec-choice-btn > span:first-child {\r\n  transition: transform var(--dur-short) var(--ease-kiln);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .spec-choice-btn[aria-pressed=\"false\"]:hover {\r\n    border-color: var(--color-dark-ink);\r\n    transform: translateY(-1px);\r\n  }\r\n}\r\n\r\n/* Range slider */\r\n.variation-range {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 100%;\r\n  height: 2.75rem;\r\n  background: transparent;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  border-radius: 0.25rem;\r\n}\r\n\r\n.variation-range:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n.variation-range::-webkit-slider-runnable-track {\r\n  width: 100%;\r\n  height: 0.25rem;\r\n  background: var(--color-border-control-dark);\r\n  border-radius: 999px;\r\n}\r\n\r\n.variation-range::-webkit-slider-thumb {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  height: 1.5rem;\r\n  width: 1.5rem;\r\n  margin-top: -0.625rem;\r\n  border-radius: 999px;\r\n  background: var(--color-dark-ink);\r\n  border: 2px solid var(--color-accent-on-dark);\r\n}\r\n\r\n@media (pointer: coarse) {\r\n  .variation-range::-webkit-slider-thumb {\r\n    height: 2.75rem;\r\n    width: 2.75rem;\r\n    margin-top: -1.25rem;\r\n  }\r\n}\r\n\r\n.variation-range::-moz-range-track {\r\n  width: 100%;\r\n  height: 0.25rem;\r\n  background: var(--color-border-control-dark);\r\n  border-radius: 999px;\r\n}\r\n\r\n.variation-range::-moz-range-thumb {\r\n  height: 1.5rem;\r\n  width: 1.5rem;\r\n  border-radius: 999px;\r\n  background: var(--color-dark-ink);\r\n  border: 2px solid var(--color-accent-on-dark);\r\n}\r\n\r\n/* Grout release warning */\r\n.grout-warning {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-sm);\r\n  padding: var(--space-md);\r\n  border: 1px solid var(--color-warning-dark);\r\n  background-color: var(--color-dark-2);\r\n  color: var(--color-warning-dark);\r\n  border-radius: 0.25rem;\r\n}\r\n\r\n/* Band 4: F4 Kiln Process & F3 Tolerance Ledger */\r\n.kiln-section {\r\n  padding-block: var(--space-3xl);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.kiln-steps-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-lg);\r\n}\r\n\r\n@media (min-width: 40rem) {\r\n  .kiln-steps-grid {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  }\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .kiln-steps-grid {\r\n    grid-template-columns: repeat(4, minmax(0, 1fr));\r\n  }\r\n}\r\n\r\n/* F3 Ledger table on desktop / tablet, stacked cards on mobile */\r\n.ledger-desktop {\r\n  display: none;\r\n  width: 100%;\r\n  border-collapse: collapse;\r\n}\r\n\r\n.ledger-desktop th {\r\n  text-align: left;\r\n  font-family: var(--font-body);\r\n  font-weight: 500;\r\n  font-size: 0.875rem;\r\n  letter-spacing: 0;\r\n  color: var(--color-ink-muted);\r\n  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;\r\n  border-bottom: 1px solid var(--color-border-control);\r\n}\r\n\r\n.ledger-desktop tbody tr {\r\n  transition: background-color var(--dur-short) var(--ease-kiln);\r\n}\r\n\r\n.ledger-desktop td {\r\n  position: relative;\r\n  vertical-align: top;\r\n  padding: var(--space-md) var(--space-md) var(--space-md) 0;\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n  font-size: 0.9375rem;\r\n  color: var(--color-ink-secondary);\r\n}\r\n\r\n.ledger-desktop tbody tr td:first-child {\r\n  padding-left: 0.5rem;\r\n}\r\n\r\n.ledger-desktop tbody tr td:first-child::before {\r\n  content: \"\";\r\n  position: absolute;\r\n  left: 0;\r\n  top: 0;\r\n  bottom: 0;\r\n  width: 2px;\r\n  background-color: var(--color-accent);\r\n  transform: scaleY(0);\r\n  transform-origin: 50% 0%;\r\n  transition: transform var(--dur-short) var(--ease-kiln);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .ledger-desktop tbody tr:hover {\r\n    background-color: rgba(235, 229, 217, 0.55);\r\n  }\r\n  .ledger-desktop tbody tr:hover td:first-child::before {\r\n    transform: scaleY(1);\r\n  }\r\n}\r\n\r\n.ledger-mobile {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-md);\r\n}\r\n\r\n@media (min-width: 40rem) {\r\n  .ledger-desktop {\r\n    display: table;\r\n  }\r\n  .ledger-mobile {\r\n    display: none;\r\n  }\r\n}\r\n\r\n/* Band 5: Representative Studio Specifications Lookbook */\r\n.lookbook-section {\r\n  padding-block: var(--space-3xl);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.lookbook-row-a,\r\n.lookbook-row-b {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-lg);\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .lookbook-row-a {\r\n    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);\r\n  }\r\n  .lookbook-row-b {\r\n    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);\r\n  }\r\n}\r\n\r\n.lookbook-card {\r\n  display: flex;\r\n  flex-direction: column;\r\n  width: 100%;\r\n  text-align: left;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: 0.25rem;\r\n  overflow: hidden;\r\n  padding: 0;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition: border-color var(--dur-short) var(--ease-kiln),\r\n    transform var(--dur-short) var(--ease-kiln),\r\n    box-shadow var(--dur-short) var(--ease-kiln);\r\n}\r\n\r\n.lookbook-card:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .lookbook-card:hover {\r\n    border-color: var(--color-accent);\r\n    transform: translateY(-3px);\r\n    box-shadow: 0 14px 32px -22px rgba(13, 86, 99, 0.42);\r\n  }\r\n}\r\n\r\n/* Band 6: 5/7 Aromas Factory & Trade Program */\r\n.trade-section {\r\n  padding-block: var(--space-3xl);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.trade-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xl);\r\n  align-items: start;\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .trade-grid {\r\n    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);\r\n    gap: var(--space-2xl);\r\n  }\r\n}\r\n\r\n/* Band 7: FAQ Accordion */\r\n.faq-section {\r\n  padding-block: var(--space-3xl);\r\n}\r\n\r\n.faq-item {\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.faq-trigger {\r\n  width: 100%;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-md);\r\n  min-height: 3.5rem;\r\n  padding-block: var(--space-md);\r\n  background: transparent;\r\n  border: 0;\r\n  color: var(--color-ink);\r\n  text-align: left;\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-style: normal;\r\n  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);\r\n  line-height: 1.3;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  border-radius: 0.125rem;\r\n}\r\n\r\n.faq-trigger:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.faq-panel {\r\n  display: grid;\r\n  grid-template-rows: 0fr;\r\n  transition: grid-template-rows var(--dur-short) var(--ease-in-out);\r\n}\r\n\r\n.faq-panel.is-open {\r\n  grid-template-rows: 1fr;\r\n}\r\n\r\n.faq-panel-inner {\r\n  overflow: hidden;\r\n}\r\n\r\n.faq-chevron {\r\n  transition: transform var(--dur-short) var(--ease-out);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.faq-chevron.is-open {\r\n  transform: rotate(180deg);\r\n}\r\n\r\n/* Band 8: Ft3 Footer */\r\n.calera-footer {\r\n  padding-block: var(--space-2xl) var(--space-lg);\r\n  border-top: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n.footer-top-strip {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xl);\r\n  padding-bottom: var(--space-xl);\r\n  border-bottom: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .footer-top-strip {\r\n    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);\r\n    align-items: end;\r\n  }\r\n}\r\n\r\n.footer-dir-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  gap: var(--space-xl);\r\n  padding-block: var(--space-xl);\r\n}\r\n\r\n@media (min-width: 40rem) and (max-width: 59.99rem) {\r\n  .footer-dir-grid {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  }\r\n}\r\n\r\n@media (min-width: 60rem) {\r\n  .footer-dir-grid {\r\n    grid-template-columns: repeat(3, minmax(0, 1fr));\r\n  }\r\n}\r\n\r\n.footer-link {\r\n  position: relative;\r\n  color: var(--color-dark-ink-secondary);\r\n  text-decoration: none;\r\n  font-size: 0.9375rem;\r\n  line-height: 1.5;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  min-height: 2rem;\r\n  background: transparent;\r\n  border: 0;\r\n  padding: 0;\r\n  cursor: pointer;\r\n  text-align: left;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  border-radius: 0.125rem;\r\n  transition: color var(--dur-micro) var(--ease-kiln);\r\n}\r\n\r\n.footer-link::after {\r\n  content: \"\";\r\n  position: absolute;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: 0.2rem;\r\n  height: 1px;\r\n  background-color: var(--color-accent-on-dark);\r\n  transform: scaleX(0);\r\n  transform-origin: 0% 50%;\r\n  transition: transform var(--dur-short) var(--ease-kiln);\r\n}\r\n\r\n.footer-link:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .footer-link:hover {\r\n    color: var(--color-accent-on-dark);\r\n  }\r\n  .footer-link:hover::after {\r\n    transform: scaleX(1);\r\n  }\r\n}\r\n\r\n.footer-bottom-strip {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-md);\r\n  padding-top: var(--space-lg);\r\n  border-top: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n/* Overlays, Scrims, Drawers & Modals */\r\n.overlay-scrim {\r\n  position: fixed;\r\n  inset: 0;\r\n  z-index: var(--z-scrim);\r\n  background-color: var(--color-scrim-light);\r\n}\r\n\r\n.modal-root {\r\n  position: fixed;\r\n  inset: 0;\r\n  z-index: var(--z-modal);\r\n  display: flex;\r\n  align-items: stretch;\r\n  justify-content: center;\r\n  pointer-events: none;\r\n}\r\n\r\n.spotlight-dialog {\r\n  pointer-events: auto;\r\n  display: flex;\r\n  flex-direction: column;\r\n  width: 100%;\r\n  height: 100dvh;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 0;\r\n  overflow: hidden;\r\n}\r\n\r\n@media (min-width: 40rem) {\r\n  .modal-root {\r\n    align-items: flex-start;\r\n    padding-top: 14vh;\r\n    padding-inline: var(--space-md);\r\n  }\r\n\r\n  .spotlight-dialog {\r\n    width: min(35rem, calc(100% - 2rem));\r\n    height: auto;\r\n    max-height: 72dvh;\r\n    border: 1px solid var(--color-border-control);\r\n    border-radius: 0.25rem;\r\n  }\r\n}\r\n\r\n.drawer-root {\r\n  position: fixed;\r\n  inset: 0;\r\n  z-index: var(--z-drawer);\r\n  display: flex;\r\n  justify-content: flex-end;\r\n  pointer-events: none;\r\n}\r\n\r\n.drawer-panel {\r\n  pointer-events: auto;\r\n  display: flex;\r\n  flex-direction: column;\r\n  width: 100%;\r\n  max-width: 30rem;\r\n  height: 100dvh;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border-left: 1px solid var(--color-border-control);\r\n  overflow: hidden;\r\n}\r\n\r\n.mobile-menu-panel {\r\n  pointer-events: auto;\r\n  display: flex;\r\n  flex-direction: column;\r\n  width: 100%;\r\n  max-width: 26rem;\r\n  height: 100dvh;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border-left: 1px solid var(--color-border-control);\r\n  overflow-y: auto;\r\n}\r\n\r\n/* Inline SVG Ceramic Plates */\r\n.ceramic-plate {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: cover;\r\n}\r\n\r\n/* Shared Aperture, Parallax & Digit Tick Utilities */\r\n.aperture-frame {\r\n  position: relative;\r\n  overflow: hidden;\r\n  width: 100%;\r\n  height: 100%;\r\n}\r\n\r\n.aperture-frame-inner {\r\n  width: 100%;\r\n  height: 100%;\r\n}\r\n\r\n.parallax-plate {\r\n  position: relative;\r\n  width: 100%;\r\n  height: 100%;\r\n  overflow: hidden;\r\n}\r\n\r\n.parallax-plate-inner {\r\n  width: 100%;\r\n  height: calc(100% + 2.5rem);\r\n  margin-top: -1.25rem;\r\n}\r\n\r\n.digit-tick-wrap {\r\n  display: inline-flex;\r\n  overflow: hidden;\r\n  vertical-align: bottom;\r\n}\r\n\r\n.digit-tick-val {\r\n  display: inline-block;\r\n  will-change: transform, opacity;\r\n}\r\n\r\n/* Standalone Progressive Reveal & Overlay Classes */\r\n.mask-reveal-line {\r\n  display: block;\r\n  overflow: hidden;\r\n  padding-bottom: 0.06em;\r\n  margin-bottom: -0.06em;\r\n}\r\n\r\n.mask-reveal-line > span {\r\n  display: block;\r\n  transform: translateY(108%);\r\n  opacity: 0.001;\r\n  transition: transform var(--dur-reveal) var(--ease-kiln),\r\n    opacity 460ms var(--ease-kiln);\r\n  will-change: transform, opacity;\r\n}\r\n\r\n.mask-reveal.is-revealed .mask-reveal-line > span,\r\n.mask-reveal-line.is-revealed > span {\r\n  transform: translateY(0%);\r\n  opacity: 1;\r\n}\r\n\r\n.aperture-reveal {\r\n  clip-path: inset(100% 0% 0% 0%);\r\n  opacity: 0.001;\r\n  transition: clip-path 820ms var(--ease-kiln),\r\n    opacity 500ms var(--ease-kiln);\r\n  will-change: clip-path, opacity;\r\n}\r\n\r\n.aperture-reveal[data-aperture=\"left\"] {\r\n  clip-path: inset(0% 100% 0% 0%);\r\n}\r\n\r\n.aperture-reveal > * {\r\n  transform: scale(1.07);\r\n  transition: transform 960ms var(--ease-kiln);\r\n}\r\n\r\n.aperture-reveal.is-revealed {\r\n  clip-path: inset(0% 0% 0% 0%);\r\n  opacity: 1;\r\n}\r\n\r\n.aperture-reveal.is-revealed > * {\r\n  transform: scale(1);\r\n}\r\n\r\n.standalone-scrim-anim {\r\n  animation: calera-scrim-in 260ms var(--ease-kiln) both;\r\n}\r\n\r\n.standalone-scrim-anim.is-closing {\r\n  animation: calera-scrim-out 200ms var(--ease-in) both;\r\n}\r\n\r\n.standalone-drawer-anim {\r\n  animation: calera-drawer-in 380ms var(--ease-kiln) both;\r\n}\r\n\r\n.standalone-drawer-anim.is-closing {\r\n  animation: calera-drawer-out 240ms var(--ease-in) both;\r\n}\r\n\r\n.standalone-modal-anim {\r\n  animation: calera-modal-in 280ms var(--ease-kiln) both;\r\n}\r\n\r\n.standalone-modal-anim.is-closing {\r\n  animation: calera-modal-out 180ms var(--ease-in) both;\r\n}\r\n\r\n@keyframes calera-scrim-in {\r\n  from { opacity: 0; }\r\n  to { opacity: 1; }\r\n}\r\n\r\n@keyframes calera-scrim-out {\r\n  from { opacity: 1; }\r\n  to { opacity: 0; }\r\n}\r\n\r\n@keyframes calera-drawer-in {\r\n  from { transform: translateX(100%); }\r\n  to { transform: translateX(0%); }\r\n}\r\n\r\n@keyframes calera-drawer-out {\r\n  from { transform: translateX(0%); }\r\n  to { transform: translateX(100%); }\r\n}\r\n\r\n@keyframes calera-modal-in {\r\n  from { opacity: 0; transform: translateY(-16px) scale(0.97); }\r\n  to { opacity: 1; transform: translateY(0) scale(1); }\r\n}\r\n\r\n@keyframes calera-modal-out {\r\n  from { opacity: 1; transform: translateY(0) scale(1); }\r\n  to { opacity: 0; transform: translateY(-10px) scale(0.98); }\r\n}\r\n\r\n@keyframes calera-digit-tick {\r\n  from { opacity: 0.3; transform: translateY(7px); }\r\n  to { opacity: 1; transform: translateY(0); }\r\n}\r\n\r\n.digit-tick-pulse {\r\n  animation: calera-digit-tick 240ms var(--ease-kiln) both;\r\n}\r\n\r\n/* Calm one-shot load entrance */\r\n@keyframes calera-enter {\r\n  from {\r\n    opacity: 0.01;\r\n    transform: translateY(8px);\r\n  }\r\n  to {\r\n    opacity: 1;\r\n    transform: none;\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  html {\r\n    scroll-behavior: auto;\r\n  }\r\n  .scroll-progress-rail {\r\n    display: none;\r\n  }\r\n  .mask-reveal-line > span,\r\n  .aperture-reveal,\r\n  .aperture-reveal > * {\r\n    transform: none !important;\r\n    clip-path: none !important;\r\n    opacity: 1 !important;\r\n  }\r\n  .parallax-plate-inner {\r\n    transform: none !important;\r\n    height: 100%;\r\n    margin-top: 0;\r\n  }\r\n  .bento-plate-wrap::after,\r\n  .lookbook-plate-wrap::after,\r\n  .kiln-plate-wrap::after,\r\n  .trade-plate-wrap::after,\r\n  .btn-primary-light::before,\r\n  .btn-primary-dark::before {\r\n    display: none !important;\r\n  }\r\n  *,\r\n  *::before,\r\n  *::after {\r\n    animation: none !important;\r\n    transition-duration: 120ms !important;\r\n  }\r\n}"
+    },
+    {
+      "id": "caleratileworks-runtime-1",
+      "location": "footer",
+      "title": "Calera Tileworks Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 280,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// Calera Tileworks — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}
