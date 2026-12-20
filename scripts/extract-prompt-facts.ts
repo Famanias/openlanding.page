@@ -3,6 +3,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import fg from "fast-glob";
 import { RAW_TEMPLATES } from "../src/app/(index)/data/templates";
+import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html";
+import { resolveLocalDownloadsDir } from "../src/lib/downloads/storage";
 import { normalizeHexColor } from "../src/lib/prompt-completeness";
 import { stripDataUrls } from "../src/lib/webflow/manifest";
 import { TEMPLATES, type TemplateSlug } from "./templates.config";
@@ -298,11 +300,16 @@ function readCodeAndStyleSources(slug: TemplateSlug): {
   );
 
   const hasRouteFile = codeAndStylePaths.some((p) => /(?:^|\/)route\.[cm]?[jt]s$/i.test(p));
-  const candidateHtml = `public/downloads/${slug}.html`;
-  const pathsToScan =
-    hasRouteFile && fs.existsSync(path.join(REPO_ROOT, candidateHtml))
-      ? [...codeAndStylePaths, candidateHtml]
-      : codeAndStylePaths;
+  const candidateHtmlAbs = hasRouteFile
+    ? [
+        path.join(resolveImportedHtmlCacheDir(REPO_ROOT), `${slug}.html`),
+        path.join(resolveLocalDownloadsDir(REPO_ROOT), `${slug}.html`),
+      ].find((candidate) => fs.existsSync(candidate))
+    : undefined;
+  const candidateHtml = candidateHtmlAbs
+    ? path.relative(REPO_ROOT, candidateHtmlAbs).replace(/\\/g, "/")
+    : null;
+  const pathsToScan = candidateHtml ? [...codeAndStylePaths, candidateHtml] : codeAndStylePaths;
 
   const scannedFiles = pathsToScan.map((relPath) => {
     const raw = fs.readFileSync(path.join(REPO_ROOT, relPath), "utf8");

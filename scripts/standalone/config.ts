@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { RAW_TEMPLATES } from "../../src/app/(index)/data/templates";
+import { resolveLocalDownloadsDir } from "../../src/lib/downloads/storage";
 
 export type StandaloneSlug = string;
 export type TemplateRegistration = {
@@ -50,7 +51,7 @@ export function resolveStandaloneTemplate(slug: string, root = process.cwd(), te
   const registration = templates.find(template => template.slug === slug);
   if (!registration) throw new Error(`Unknown template: ${slug}. Register it in the gallery before exporting.`);
   const template = componentTemplate(registration, root);
-  if (!template) throw new Error(`Template ${slug} has no component page at src/app/(${slug})/${slug}/page.{tsx,ts,jsx,js}. Imported HTML-only routes keep their canonical public/downloads/${slug}.html file.`);
+  if (!template) throw new Error(`Template ${slug} has no component page at src/app/(${slug})/${slug}/page.{tsx,ts,jsx,js}. Imported HTML-only routes keep their canonical HTML bundle in private R2 / .local-downloads/${slug}.html.`);
   return template;
 }
 
@@ -60,7 +61,7 @@ export const GRAPHICS_SLUGS = discoverStandaloneTemplates().filter(template => t
 
 export function selectSlugs(args: string[], options: { root?: string; outputDirectory?: string; templates?: readonly TemplateRegistration[] } = {}): string[] {
   const root = options.root ?? process.cwd();
-  const outputDirectory = options.outputDirectory ?? path.join(root, "public/downloads");
+  const outputDirectory = options.outputDirectory ?? resolveLocalDownloadsDir(root);
   const templates = options.templates ?? RAW_TEMPLATES;
   if (!args.length || args[0].startsWith("--")) {
     const selector = args[0] ?? "--all";

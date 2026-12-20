@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { PUBLIC_TEMPLATES } from "../src/lib/seo";
+import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html";
+import { resolveLocalDownloadsDir } from "../src/lib/downloads/storage";
 import { sanitizeCssDataUrls } from "../src/lib/shopify/css-scoper";
 import {
   extractFromHtmlDocument,
@@ -62,8 +64,11 @@ function loadFromStandaloneDownload(
   assets: WebflowAssets = [],
   cwd = process.cwd()
 ): ExtractedStandaloneTemplate | null {
-  const htmlPath = path.join(cwd, "public", "downloads", `${slug}.html`);
-  if (!fs.existsSync(htmlPath)) return null;
+  const htmlPath = [
+    path.join(resolveImportedHtmlCacheDir(cwd), `${slug}.html`),
+    path.join(resolveLocalDownloadsDir(cwd), `${slug}.html`),
+  ].find((candidate) => fs.existsSync(candidate));
+  if (!htmlPath) return null;
 
   let raw: string;
   try {
