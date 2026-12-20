@@ -30,9 +30,10 @@ Create or select a Variable Collection named **`Stillwater Tokens`**, then creat
 | `Color / Palette 4` | `--color-palette-4` | `#34332E` | `static_value` |
 | `Color / Palette 5` | `--color-palette-5` | `#253733` | `static_value` |
 | `Color / Palette 6` | `--color-palette-6` | `#182521` | `static_value` |
-| `Color / Palette 7` | `--color-palette-7` | `#AEBDAF` | `static_value` |
-| `Color / Palette 8` | `--color-palette-8` | `#C8AF98` | `static_value` |
-| `Color / Palette 9` | `--color-palette-9` | `#FAF8F1` | `static_value` |
+| `Color / Palette 7` | `--color-palette-7` | `#1D2A28` | `static_value` |
+| `Color / Palette 8` | `--color-palette-8` | `#AEBDAF` | `static_value` |
+| `Color / Palette 9` | `--color-palette-9` | `#C8AF98` | `static_value` |
+| `Color / Palette 10` | `--color-palette-10` | `#FAF8F1` | `static_value` |
 
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
