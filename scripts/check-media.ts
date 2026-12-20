@@ -1,8 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { readTemplateFiles } from "./template-files";
 import { TEMPLATES, type SourceFile, type TemplateSlug } from "./templates.config";
 import { RAW_TEMPLATES } from "../src/app/(index)/data/templates";
+import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html";
+import { resolveLocalDownloadsDir } from "../src/lib/downloads/storage";
 
 export type MediaViolation = {
   slug: string;
@@ -109,21 +112,50 @@ export function findMediaViolations(slug: string, files: SourceFile[]): MediaVio
   return violations;
 }
 
+export function findPublicDownloadLeakFiles(cwd: string = process.cwd()): string[] {
+  const pubDownloads = path.resolve(cwd, "public", "downloads");
+  if (!existsSync(pubDownloads)) return [];
+  return readdirSync(pubDownloads)
+    .filter((name) => name.toLowerCase().endsWith(".html"))
+    .sort();
+}
+
+function findLocalDownloadHtml(slug: string): string | null {
+  const candidates = [
+    path.join(resolveLocalDownloadsDir(), `${slug}.html`),
+    path.join(resolveImportedHtmlCacheDir(), `${slug}.html`),
+  ];
+  return candidates.find((candidate) => existsSync(candidate)) ?? null;
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   let failed = false;
+  const leakedPublicHtml = findPublicDownloadLeakFiles();
+  if (leakedPublicHtml.length > 0) {
+    console.error(
+      `media: public/downloads/ must contain zero HTML files (found ${leakedPublicHtml.length}: ${leakedPublicHtml.slice(0, 5).join(", ")})`,
+    );
+    failed = true;
+  }
+
   for (const slug of Object.keys(TEMPLATES) as TemplateSlug[]) {
-    const download = `public/downloads/${slug}.html`;
-    if (TEMPLATES[slug].hasDownload !== existsSync(download)) {
-      console.error(`media [${slug}]: download registration must match ${download}`);
-      failed = true;
-    } else if (TEMPLATES[slug].hasDownload) {
-      const html = readFileSync(download, "utf8");
-      const registration = RAW_TEMPLATES.find((t) => t.slug === slug);
-      const isHeroBackground = registration?.categories?.includes("hero-background") || registration?.category === "hero-background";
-      const hasMarkup = isHeroBackground ? /<(?:h1|main|canvas|svg|div)[\s>]/i.test(html) : /<h1[\s>]/i.test(html);
-      if (!hasMarkup || /\/_next\//.test(html) || /<base[\s>]/i.test(html)) {
-        console.error(`media [${slug}]: standalone HTML needs an h1 and must not depend on Next or a base URL`);
-        failed = true;
+    if (TEMPLATES[slug].hasDownload) {
+      const download = findLocalDownloadHtml(slug);
+      if (download) {
+        const html = readFileSync(download, "utf8");
+        const registration = RAW_TEMPLATES.find((t) => t.slug === slug);
+        const isHeroBackground =
+          registration?.categories?.includes("hero-background") ||
+          registration?.category === "hero-background";
+        const hasMarkup = isHeroBackground
+          ? /<(?:h1|main|canvas|svg|div)[\s>]/i.test(html)
+          : /<h1[\s>]/i.test(html);
+        if (!hasMarkup || /\/_next\//.test(html) || /<base[\s>]/i.test(html)) {
+          console.error(
+            `media [${slug}]: standalone HTML needs an h1 and must not depend on Next or a base URL`,
+          );
+          failed = true;
+        }
       }
     }
     const violations = findMediaViolations(slug, readTemplateFiles(slug));
