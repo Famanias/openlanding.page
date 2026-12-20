@@ -1,0 +1,212 @@
+import { createReadStream, existsSync, realpathSync, statSync } from "node:fs";
+import path from "node:path";
+import { Readable } from "node:stream";
+import { createR2Client, DOWNLOAD_SLUG_PATTERN, type R2Config } from "./r2-client";
+
+export const DOWNLOAD_SLUG_RE = DOWNLOAD_SLUG_PATTERN;
+
+export class DownloadsStorageConfigError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "DownloadsStorageConfigError";
+  }
+}
+
+export function resolveLocalDownloadsDir(
+  cwd: string = process.cwd(),
+  env: NodeJS.ProcessEnv = process.env,
+): string {
+  const configured = env.DOWNLOADS_LOCAL_DIR?.trim();
+  return configured ? path.resolve(cwd, configured) : path.resolve(cwd, ".local-downloads");
+}
+
+export function resolveR2ConfigFromEnv(
+  env: NodeJS.ProcessEnv = process.env,
+): R2Config | null {
+  const accountId = env.R2_ACCOUNT_ID?.trim();
+  const accessKeyId = env.R2_ACCESS_KEY_ID?.trim();
+  const secretAccessKey = env.R2_SECRET_ACCESS_KEY?.trim();
+  const bucket = env.R2_BUCKET?.trim();
+
+  if (!accountId || !accessKeyId || !secretAccessKey || !bucket) {
+    return null;
+  }
+
+  const rawTtl = env.R2_PRESIGN_TTL_SECONDS?.trim();
+  const parsedTtl = rawTtl ? Number(rawTtl) : undefined;
+
+  return {
+    accountId,
+    accessKeyId,
+    secretAccessKey,
+    bucket,
+    endpoint: env.R2_ENDPOINT?.trim() || undefined,
+    keyPrefix: env.R2_KEY_PREFIX?.trim() || "downloads",
+    presignTtlSeconds:
+      typeof parsedTtl === "number" && Number.isFinite(parsedTtl) ? parsedTtl : undefined,
+  };
+}
+
+export function resolveStorageMode(
+  env: NodeJS.ProcessEnv = process.env,
+): "r2" | "local" {
+  const isVercel = env.VERCEL === "1";
+  const explicit = env.DOWNLOADS_STORAGE_MODE?.trim().toLowerCase();
+  const r2Config = resolveR2ConfigFromEnv(env);
+
+  if (explicit && explicit !== "r2" && explicit !== "local") {
+    throw new DownloadsStorageConfigError("Invalid DOWNLOADS_STORAGE_MODE.");
+  }
+
+  if (isVercel) {
+    if (explicit === "local") {
+      throw new DownloadsStorageConfigError(
+        "Local download storage mode is not allowed on Vercel.",
+      );
+    }
+    if (!r2Config) {
+      throw new DownloadsStorageConfigError(
+        "Private R2 download storage is not configured.",
+      );
+    }
+    return "r2";
+  }
+
+  if (explicit === "local") {
+    return "local";
+  }
+
+  if (explicit === "r2") {
+    if (!r2Config) {
+      throw new DownloadsStorageConfigError(
+        "Private R2 download storage is not configured.",
+      );
+    }
+    return "r2";
+  }
+
+  if (r2Config) {
+    return "r2";
+  }
+
+  if (env.NODE_ENV === "production") {
+    throw new DownloadsStorageConfigError(
+      "Private R2 download storage is not configured.",
+    );
+  }
+
+  return "local";
+}
+
+export function resolveSafeLocalHtmlPath(slug: string, dir: string): string | null {
+  if (!DOWNLOAD_SLUG_RE.test(slug)) {
+    return null;
+  }
+
+  const resolvedDir = path.resolve(dir);
+  if (!existsSync(resolvedDir)) {
+    return null;
+  }
+
+  try {
+    const realRoot = realpathSync(resolvedDir);
+    const expectedFilename = `${slug}.html`;
+    const candidate = path.resolve(realRoot, expectedFilename);
+    const rel = path.relative(realRoot, candidate);
+    if (rel !== expectedFilename || path.isAbsolute(rel) || rel.startsWith("..")) {
+      return null;
+    }
+
+    const realCandidate = realpathSync(candidate);
+    const realRel = path.relative(realRoot, realCandidate);
+    if (!realRel || path.isAbsolute(realRel) || realRel.startsWith("..")) {
+      return null;
+    }
+
+    return statSync(realCandidate).isFile() ? realCandidate : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function headTemplateDownload(
+  slug: string,
+  options?: { env?: NodeJS.ProcessEnv; fetchImpl?: typeof fetch; cwd?: string },
+): Promise<{ exists: boolean; contentLength: number | null; etag: string | null }> {
+  if (!DOWNLOAD_SLUG_RE.test(slug)) {
+    return { exists: false, contentLength: null, etag: null };
+  }
+
+  const env = options?.env ?? process.env;
+  const mode = resolveStorageMode(env);
+
+  if (mode === "local") {
+    const dir = resolveLocalDownloadsDir(options?.cwd, env);
+    const filePath = resolveSafeLocalHtmlPath(slug, dir);
+    if (!filePath) {
+      return { exists: false, contentLength: null, etag: null };
+    }
+    const stat = statSync(filePath);
+    return { exists: true, contentLength: stat.size, etag: null };
+  }
+
+  const r2Config = resolveR2ConfigFromEnv(env);
+  if (!r2Config) {
+    throw new DownloadsStorageConfigError(
+      "Private R2 download storage is not configured.",
+    );
+  }
+
+  const head = await createR2Client(r2Config, options?.fetchImpl).headObject(slug);
+  return {
+    exists: head.exists,
+    contentLength: head.contentLength,
+    etag: head.etag,
+  };
+}
+
+export async function resolveTemplateDownloadResponse(
+  slug: string,
+  options?: {
+    env?: NodeJS.ProcessEnv;
+    fetchImpl?: typeof fetch;
+    now?: Date;
+    cwd?: string;
+  },
+): Promise<
+  | { kind: "redirect"; url: string }
+  | { kind: "stream"; stream: ReadableStream<Uint8Array>; contentLength: number }
+  | { kind: "not_found" }
+> {
+  if (!DOWNLOAD_SLUG_RE.test(slug)) {
+    return { kind: "not_found" };
+  }
+
+  const env = options?.env ?? process.env;
+  const mode = resolveStorageMode(env);
+
+  if (mode === "local") {
+    const dir = resolveLocalDownloadsDir(options?.cwd, env);
+    const filePath = resolveSafeLocalHtmlPath(slug, dir);
+    if (!filePath) {
+      return { kind: "not_found" };
+    }
+    const stat = statSync(filePath);
+    const stream = Readable.toWeb(createReadStream(filePath)) as ReadableStream<Uint8Array>;
+    return { kind: "stream", stream, contentLength: stat.size };
+  }
+
+  const r2Config = resolveR2ConfigFromEnv(env);
+  if (!r2Config) {
+    throw new DownloadsStorageConfigError(
+      "Private R2 download storage is not configured.",
+    );
+  }
+
+  const client = createR2Client(r2Config, options?.fetchImpl);
+  const head = await client.headObject(slug);
+  if (!head.exists) {
+    return { kind: "not_found" };
+  }
+  return { kind: "redirect", url: client.presignGetUrl(slug, options?.now) };
+}
