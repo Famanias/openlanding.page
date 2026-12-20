@@ -106,12 +106,12 @@ export function resolveSafeLocalHtmlPath(slug: string, dir: string): string | nu
   }
 
   const resolvedDir = path.resolve(dir);
-  if (!existsSync(resolvedDir)) {
+  if (!existsSync(/*turbopackIgnore: true*/ resolvedDir)) {
     return null;
   }
 
   try {
-    const realRoot = realpathSync(resolvedDir);
+    const realRoot = realpathSync(/*turbopackIgnore: true*/ resolvedDir);
     const expectedFilename = `${slug}.html`;
     const candidate = path.resolve(realRoot, expectedFilename);
     const rel = path.relative(realRoot, candidate);
@@ -119,13 +119,13 @@ export function resolveSafeLocalHtmlPath(slug: string, dir: string): string | nu
       return null;
     }
 
-    const realCandidate = realpathSync(candidate);
+    const realCandidate = realpathSync(/*turbopackIgnore: true*/ candidate);
     const realRel = path.relative(realRoot, realCandidate);
     if (!realRel || path.isAbsolute(realRel) || realRel.startsWith("..")) {
       return null;
     }
 
-    return statSync(realCandidate).isFile() ? realCandidate : null;
+    return statSync(/*turbopackIgnore: true*/ realCandidate).isFile() ? realCandidate : null;
   } catch {
     return null;
   }
@@ -148,7 +148,7 @@ export async function headTemplateDownload(
     if (!filePath) {
       return { exists: false, contentLength: null, etag: null };
     }
-    const stat = statSync(filePath);
+    const stat = statSync(/*turbopackIgnore: true*/ filePath);
     return { exists: true, contentLength: stat.size, etag: null };
   }
 
@@ -193,8 +193,10 @@ export async function resolveTemplateDownloadResponse(
     if (!filePath) {
       return { kind: "not_found" };
     }
-    const stat = statSync(filePath);
-    const stream = Readable.toWeb(createReadStream(filePath)) as ReadableStream<Uint8Array>;
+    const stat = statSync(/*turbopackIgnore: true*/ filePath);
+    const stream = Readable.toWeb(
+      createReadStream(/*turbopackIgnore: true*/ filePath),
+    ) as ReadableStream<Uint8Array>;
     return { kind: "stream", stream, contentLength: stat.size };
   }
 

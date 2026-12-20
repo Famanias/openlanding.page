@@ -50,18 +50,24 @@
       {
         "name": "Color / Palette 7",
         "cssVar": "--color-palette-7",
-        "value": "#AEBDAF",
+        "value": "#1D2A28",
         "isCustomExpression": false
       },
       {
         "name": "Color / Palette 8",
         "cssVar": "--color-palette-8",
-        "value": "#C8AF98",
+        "value": "#AEBDAF",
         "isCustomExpression": false
       },
       {
         "name": "Color / Palette 9",
         "cssVar": "--color-palette-9",
+        "value": "#C8AF98",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 10",
+        "cssVar": "--color-palette-10",
         "value": "#FAF8F1",
         "isCustomExpression": false
       }

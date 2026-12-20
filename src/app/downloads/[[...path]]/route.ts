@@ -1,4 +1,4 @@
-import { connection, NextResponse, type NextRequest } from "next/server";
+import { connection, NextResponse } from "next/server";
 
 const LEGACY_DOWNLOAD_404_HEADERS = {
   "cache-control": "private, no-store",
@@ -6,7 +6,7 @@ const LEGACY_DOWNLOAD_404_HEADERS = {
   "x-content-type-options": "nosniff",
 } as const;
 
-export async function GET(_request: NextRequest) {
+export async function GET() {
   await connection();
   return NextResponse.json(
     { error: "Not found." },
@@ -14,7 +14,7 @@ export async function GET(_request: NextRequest) {
   );
 }
 
-export async function HEAD(_request: NextRequest) {
+export async function HEAD() {
   await connection();
   return new NextResponse(null, {
     status: 404,
