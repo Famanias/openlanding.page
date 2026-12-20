@@ -204,6 +204,48 @@ describe("syncDownloadsToR2", () => {
     expect(ok.verified).toEqual(["calder"]);
     expect(ok.missing).toEqual([]);
   });
+
+  it("verifies when R2 omits Content-Length on HEAD but returns etag/sha256, and still rejects 0-byte objects", async () => {
+    const client: R2Client = {
+      headObject: vi.fn(async (slug) =>
+        slug === "albedo"
+          ? {
+              exists: true,
+              contentLength: null,
+              contentType: "text/html; charset=utf-8",
+              etag: 'W/"abc"',
+              sha256: "b".repeat(64),
+            }
+          : {
+              exists: true,
+              contentLength: 0,
+              contentType: "text/html; charset=utf-8",
+              etag: '"0"',
+              sha256: "c".repeat(64),
+            },
+      ),
+      getObjectText: vi.fn(),
+      putObjectHtml: vi.fn(),
+      presignGetUrl: vi.fn(),
+    };
+
+    const ok = await syncDownloadsToR2({
+      fromDir: ".",
+      slugs: ["albedo"],
+      verify: true,
+      client,
+    });
+    expect(ok.verified).toEqual(["albedo"]);
+
+    await expect(
+      syncDownloadsToR2({
+        fromDir: ".",
+        slugs: ["empty-slug"],
+        verify: true,
+        client,
+      }),
+    ).rejects.toThrow(/empty-slug/);
+  });
 });
 
 describe("fetchImportedHtmlFromR2", () => {

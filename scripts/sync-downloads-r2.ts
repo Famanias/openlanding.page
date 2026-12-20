@@ -73,7 +73,11 @@ export async function syncDownloadsToR2(
         return;
       }
       const head = await options.client.headObject(slug);
-      if (head.exists && (head.contentLength ?? 0) > 0) {
+      const isNonEmpty =
+        head.contentLength !== null
+          ? head.contentLength > 0
+          : Boolean(head.sha256 || head.etag);
+      if (head.exists && isNonEmpty) {
         verified.push(slug);
       } else {
         missing.push(slug);

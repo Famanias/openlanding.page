@@ -285,13 +285,17 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
         url.toString(),
         () => ({
           method: "HEAD",
-          headers: buildSignedHeaders({
-            config,
-            method: "HEAD",
-            host: url.host,
-            canonicalUri,
-            payloadHash: EMPTY_PAYLOAD_SHA256,
-          }),
+          headers: {
+            ...buildSignedHeaders({
+              config,
+              method: "HEAD",
+              host: url.host,
+              canonicalUri,
+              payloadHash: EMPTY_PAYLOAD_SHA256,
+            }),
+            // Request uncompressed metadata so Cloudflare R2 returns Content-Length on text/html.
+            "accept-encoding": "identity",
+          },
         }),
         HEAD_TIMEOUT_MS,
         signal,
