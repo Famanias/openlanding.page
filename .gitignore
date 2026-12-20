@@ -46,6 +46,8 @@ next-env.d.ts
 /playwright-report/
 /artifacts/
 /.openlanding-page/
+/public/downloads/
+/.local-downloads/
 open-*-session/
 *-session*/
 *-session*
