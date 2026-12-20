@@ -12,16 +12,18 @@ export class DownloadsStorageConfigError extends Error {
   }
 }
 
+export type DownloadsEnv = Readonly<Record<string, string | undefined>>;
+
 export function resolveLocalDownloadsDir(
   cwd: string = process.cwd(),
-  env: NodeJS.ProcessEnv = process.env,
+  env: DownloadsEnv = process.env,
 ): string {
   const configured = env.DOWNLOADS_LOCAL_DIR?.trim();
   return configured ? path.resolve(cwd, configured) : path.resolve(cwd, ".local-downloads");
 }
 
 export function resolveR2ConfigFromEnv(
-  env: NodeJS.ProcessEnv = process.env,
+  env: DownloadsEnv = process.env,
 ): R2Config | null {
   const accountId = env.R2_ACCOUNT_ID?.trim();
   const accessKeyId = env.R2_ACCESS_KEY_ID?.trim();
@@ -48,7 +50,7 @@ export function resolveR2ConfigFromEnv(
 }
 
 export function resolveStorageMode(
-  env: NodeJS.ProcessEnv = process.env,
+  env: DownloadsEnv = process.env,
 ): "r2" | "local" {
   const isVercel = env.VERCEL === "1";
   const explicit = env.DOWNLOADS_STORAGE_MODE?.trim().toLowerCase();
@@ -131,7 +133,7 @@ export function resolveSafeLocalHtmlPath(slug: string, dir: string): string | nu
 
 export async function headTemplateDownload(
   slug: string,
-  options?: { env?: NodeJS.ProcessEnv; fetchImpl?: typeof fetch; cwd?: string },
+  options?: { env?: DownloadsEnv; fetchImpl?: typeof fetch; cwd?: string },
 ): Promise<{ exists: boolean; contentLength: number | null; etag: string | null }> {
   if (!DOWNLOAD_SLUG_RE.test(slug)) {
     return { exists: false, contentLength: null, etag: null };
@@ -168,7 +170,7 @@ export async function headTemplateDownload(
 export async function resolveTemplateDownloadResponse(
   slug: string,
   options?: {
-    env?: NodeJS.ProcessEnv;
+    env?: DownloadsEnv;
     fetchImpl?: typeof fetch;
     now?: Date;
     cwd?: string;

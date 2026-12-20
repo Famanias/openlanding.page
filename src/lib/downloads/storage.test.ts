@@ -17,7 +17,7 @@ const R2_ENV = {
   R2_ACCESS_KEY_ID: "key1234",
   R2_SECRET_ACCESS_KEY: "secret1234",
   R2_BUCKET: "openlanding-downloads-private",
-} as NodeJS.ProcessEnv;
+};
 
 const tempDirs: string[] = [];
 

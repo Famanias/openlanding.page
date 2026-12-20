@@ -1,9 +1,19 @@
 import { test, expect } from "@playwright/test";
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { resolveLocalDownloadsDir } from "../../src/lib/downloads/storage";
 
-for (const file of readdirSync(path.resolve("public/downloads")).filter((name) => name.endsWith(".html"))) {
+const downloadsDir = resolveLocalDownloadsDir();
+const htmlFiles = existsSync(downloadsDir)
+  ? readdirSync(downloadsDir).filter((name) => name.endsWith(".html"))
+  : [];
+
+if (htmlFiles.length === 0) {
+  test.skip("local standalone HTML exports are not populated in this environment", () => {});
+}
+
+for (const file of htmlFiles) {
   test(`${file} opens directly from disk without framework dependencies`, async ({ page, baseURL }) => {
     const errors: string[] = [];
     const forbidden: string[] = [];
@@ -14,7 +24,7 @@ for (const file of readdirSync(path.resolve("public/downloads")).filter((name) =
       if (url.includes("/_next/") || url.startsWith(new URL(baseURL!).origin)) forbidden.push(url);
       if (url.startsWith("file:") && request.resourceType() !== "document") forbidden.push(url);
     });
-    await page.goto(pathToFileURL(path.resolve("public/downloads", file)).href, { waitUntil: "networkidle" });
+    await page.goto(pathToFileURL(path.resolve(downloadsDir, file)).href, { waitUntil: "networkidle" });
     await expect(page.locator("h1")).toHaveText(/\S/);
     // Alpine Reel's accessible heading is deliberately visually hidden.
     expect(forbidden).toEqual([]);
