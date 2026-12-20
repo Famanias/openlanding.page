@@ -5,7 +5,7 @@
   "description": "Spatial 3D scene-graph debugger and GPU render-pass profiler featuring a scroll-linked Z-axis pipeline dissection, live frame-budget lab, and schematic SVG fallback.",
   "stack": "Next.js 16 · React 19 · Three.js · Lenis · TypeScript",
   "liveUrl": "https://www.openlanding.page/templates/datum",
-  "downloadUrl": "https://www.openlanding.page/downloads/datum.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/datum",
   "manifestUrl": "https://www.openlanding.page/copy/datum-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/datum-webflow-prompt.md",
   "variables": {

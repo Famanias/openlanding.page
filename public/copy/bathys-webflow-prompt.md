@@ -4,7 +4,7 @@ Import the **BATHYS** (Oceanography & Robotics) landing page template from OpenL
 
 - **Live Reference:** https://www.openlanding.page/templates/bathys
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/bathys-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/bathys.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/bathys
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

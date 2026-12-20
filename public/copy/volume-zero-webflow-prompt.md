@@ -4,7 +4,7 @@ Import the **VOLUME ZERO** (Acoustic Architecture) landing page template from Op
 
 - **Live Reference:** https://www.openlanding.page/templates/volume-zero
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/volume-zero-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/volume-zero.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/volume-zero
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

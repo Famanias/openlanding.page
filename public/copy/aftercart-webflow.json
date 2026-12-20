@@ -5,7 +5,7 @@
   "description": "A pastel store-health console for small Shopify shops that need a calm partner after launch.",
   "stack": "Next.js 16 · React 19 · SVG UI · Local Form State · CSS Motion",
   "liveUrl": "https://www.openlanding.page/templates/aftercart",
-  "downloadUrl": "https://www.openlanding.page/downloads/aftercart.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/aftercart",
   "manifestUrl": "https://www.openlanding.page/copy/aftercart-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/aftercart-webflow-prompt.md",
   "variables": {

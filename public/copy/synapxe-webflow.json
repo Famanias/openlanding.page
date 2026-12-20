@@ -5,7 +5,7 @@
   "description": "Cyberpunk Technical Apparel Storefront — Engineered Urban Shell Systems, 3-Layer ePTFE Storm Shells, and Modular Techwear.",
   "stack": "Next.js 16 · React 19 · Three.js 3D · Tailwind v4 · Canvas Rain",
   "liveUrl": "https://www.openlanding.page/templates/synapxe",
-  "downloadUrl": "https://www.openlanding.page/downloads/synapxe.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/synapxe",
   "manifestUrl": "https://www.openlanding.page/copy/synapxe-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/synapxe-webflow-prompt.md",
   "variables": {

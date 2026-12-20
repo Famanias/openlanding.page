@@ -5,7 +5,7 @@
   "description": "Cooked Tuesday, at your door Friday. A pastel jam-shop page that follows one jar from order to doorstep through five illustrated scenes, then lets you build a box.",
   "stack": "Next.js 16 · React 19 · Original SVG · CSS Motion · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/pipkin",
-  "downloadUrl": "https://www.openlanding.page/downloads/pipkin.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/pipkin",
   "manifestUrl": "https://www.openlanding.page/copy/pipkin-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/pipkin-webflow-prompt.md",
   "variables": {

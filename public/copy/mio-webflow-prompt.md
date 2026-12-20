@@ -4,7 +4,7 @@ Import the **Mio Hazuki** (Digital Artist & Illustration) landing page template 
 
 - **Live Reference:** https://www.openlanding.page/templates/mio
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/mio-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/mio.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/mio
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

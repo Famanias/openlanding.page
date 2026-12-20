@@ -5,7 +5,7 @@
   "description": "A slower kind of day. A fully code-illustrated picture book about rural Japan, with living landscapes, six chapters and a little wandering.",
   "stack": "Next.js 16 · React 19 · SVG · CSS Animation",
   "liveUrl": "https://www.openlanding.page/templates/satoyama",
-  "downloadUrl": "https://www.openlanding.page/downloads/satoyama.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/satoyama",
   "manifestUrl": "https://www.openlanding.page/copy/satoyama-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/satoyama-webflow-prompt.md",
   "variables": {

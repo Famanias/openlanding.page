@@ -4,7 +4,7 @@ Import the **Pello** (Personal Finance) landing page template from OpenLandingPa
 
 - **Live Reference:** https://www.openlanding.page/templates/pello
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/pello-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/pello.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/pello
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

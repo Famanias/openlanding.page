@@ -4,7 +4,7 @@ Import the **IRIDIA** (Kinetic Light & Optics) landing page template from OpenLa
 
 - **Live Reference:** https://www.openlanding.page/templates/iridia
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/iridia-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/iridia.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/iridia
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

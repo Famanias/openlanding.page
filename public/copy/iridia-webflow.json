@@ -5,7 +5,7 @@
   "description": "The spatial architecture of kinetic light. The page is an orbital 3D prismatic pavilion with live Navier-Stokes shader gradients, real-time Cauchy dispersion and interactive synthesizer.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · WebGL2 · CSS 3D",
   "liveUrl": "https://www.openlanding.page/templates/iridia",
-  "downloadUrl": "https://www.openlanding.page/downloads/iridia.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/iridia",
   "manifestUrl": "https://www.openlanding.page/copy/iridia-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/iridia-webflow-prompt.md",
   "variables": {

@@ -5,7 +5,7 @@
   "description": "Leave at dusk. Wake somewhere else. An overnight-sleeper landing page where the page is the train window: scroll becomes lateral travel through five flat colour-field legs of the night, with the Simplon tunnel as the set piece.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · SVG · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/aubade",
-  "downloadUrl": "https://www.openlanding.page/downloads/aubade.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/aubade",
   "manifestUrl": "https://www.openlanding.page/copy/aubade-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/aubade-webflow-prompt.md",
   "variables": {

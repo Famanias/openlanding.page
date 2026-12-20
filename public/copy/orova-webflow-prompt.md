@@ -4,7 +4,7 @@ Import the **OROVA** (Creative Practice & Art Direction) landing page template f
 
 - **Live Reference:** https://www.openlanding.page/templates/orova
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/orova-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/orova.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/orova
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

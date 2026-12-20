@@ -5,7 +5,7 @@
   "description": "A fictional instant global money transfer app concept with interactive rates, sticky globe visual, and currency exchange calculator.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/velora",
-  "downloadUrl": "https://www.openlanding.page/downloads/velora.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/velora",
   "manifestUrl": "https://www.openlanding.page/copy/velora-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/velora-webflow-prompt.md",
   "variables": {

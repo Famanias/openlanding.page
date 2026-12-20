@@ -5,7 +5,7 @@
   "description": "See beyond the expected. An interactive cinematic product experience and optical exploration for the fictional KAIRO K-01 mirrorless camera concept.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/kairok",
-  "downloadUrl": "https://www.openlanding.page/downloads/kairok.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/kairok",
   "manifestUrl": "https://www.openlanding.page/copy/kairok-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/kairok-webflow-prompt.md",
   "variables": {

@@ -4,7 +4,7 @@ Import the **STRATA** (Ceramics & Contemporary Objects) landing page template fr
 
 - **Live Reference:** https://www.openlanding.page/templates/strata
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/strata-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/strata.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/strata
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -5,7 +5,7 @@
   "description": "An architectural sunlight study for a more thoughtful approach to residential solar.",
   "stack": "Next.js 16 · React 19 · TypeScript",
   "liveUrl": "https://www.openlanding.page/templates/daymark",
-  "downloadUrl": "https://www.openlanding.page/downloads/daymark.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/daymark",
   "manifestUrl": "https://www.openlanding.page/copy/daymark-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/daymark-webflow-prompt.md",
   "variables": {

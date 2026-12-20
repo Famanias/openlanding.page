@@ -5,7 +5,7 @@
   "description": "A farm-to-door grocery landing page with an interactive harvest stall, live crate builder, and sample receipt review.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/mesamarket",
-  "downloadUrl": "https://www.openlanding.page/downloads/mesamarket.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/mesamarket",
   "manifestUrl": "https://www.openlanding.page/copy/mesamarket-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/mesamarket-webflow-prompt.md",
   "variables": {

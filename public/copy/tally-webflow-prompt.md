@@ -4,7 +4,7 @@ Import the **TALLY** (Shopify & Service Commerce) landing page template from Ope
 
 - **Live Reference:** https://www.openlanding.page/templates/tally
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/tally-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/tally.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/tally
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

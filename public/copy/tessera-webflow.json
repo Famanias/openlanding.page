@@ -5,7 +5,7 @@
   "description": "Modular sculptural acoustic wall installations engineered for architectural interiors. Sound, shaped by design.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/tessera",
-  "downloadUrl": "https://www.openlanding.page/downloads/tessera.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/tessera",
   "manifestUrl": "https://www.openlanding.page/copy/tessera-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/tessera-webflow-prompt.md",
   "variables": {

@@ -4,7 +4,7 @@ Import the **Halo Desk** (Productivity & Desktop Software) landing page template
 
 - **Live Reference:** https://www.openlanding.page/templates/halodesk
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/halodesk-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/halodesk.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/halodesk
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

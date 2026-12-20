@@ -4,7 +4,7 @@ Import the **KŌJI** (Hospitality & Dining) landing page template from OpenLandi
 
 - **Live Reference:** https://www.openlanding.page/templates/koji
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/koji-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/koji.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/koji
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -5,7 +5,7 @@
   "description": "Historic John Gaw Meem adobe hacienda, 25-acre organic Grosso lavender farm, Campo dining, Hacienda Spa, and 1934 Dairy Barn Farm Shop in Los Ranchos de Albuquerque.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/laalamosa",
-  "downloadUrl": "https://www.openlanding.page/downloads/laalamosa.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/laalamosa",
   "manifestUrl": "https://www.openlanding.page/copy/laalamosa-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/laalamosa-webflow-prompt.md",
   "variables": {

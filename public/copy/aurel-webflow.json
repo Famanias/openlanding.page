@@ -5,7 +5,7 @@
   "description": "An exploration of precision, permanence, and the art of making time. Discover AUREL Collection 01 — The Origin.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/aurel",
-  "downloadUrl": "https://www.openlanding.page/downloads/aurel.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/aurel",
   "manifestUrl": "https://www.openlanding.page/copy/aurel-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/aurel-webflow-prompt.md",
   "variables": {

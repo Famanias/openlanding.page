@@ -5,7 +5,7 @@
   "description": "Runtime maps for systems in motion. A retro 90s wireframe developer-tool landing page powered by procedural Three.js geometry.",
   "stack": "Next.js 16 · Three.js · WebGL Wireframe · Scroll Motion",
   "liveUrl": "https://www.openlanding.page/templates/vector",
-  "downloadUrl": "https://www.openlanding.page/downloads/vector.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/vector",
   "manifestUrl": "https://www.openlanding.page/copy/vector-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/vector-webflow-prompt.md",
   "variables": {

@@ -5,7 +5,7 @@
   "description": "Every record is an issue. An independent label's site built as a magazine you turn by hand: drag a page corner and the leaf lifts on a real hinge.",
   "stack": "Next.js 16 · Tailwind v4 · CSS 3D Page-Turn · Pointer Events",
   "liveUrl": "https://www.openlanding.page/templates/wowflutter",
-  "downloadUrl": "https://www.openlanding.page/downloads/wowflutter.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/wowflutter",
   "manifestUrl": "https://www.openlanding.page/copy/wowflutter-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/wowflutter-webflow-prompt.md",
   "variables": {

@@ -5,7 +5,7 @@
   "description": "Little worlds, made just for you. A digital artist commission portfolio with an original coded twilight harbor, illustrated worlds, and a lantern-led invitation.",
   "stack": "Next.js 16 · Original 2D SVG · CSS Motion · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/mio",
-  "downloadUrl": "https://www.openlanding.page/downloads/mio.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/mio",
   "manifestUrl": "https://www.openlanding.page/copy/mio-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/mio-webflow-prompt.md",
   "variables": {

@@ -5,7 +5,7 @@
   "description": "A sculptural sterling-silver jewellery house with cinematic photography and interactive ring studies.",
   "stack": "Next.js 16 ? React 19 ? Three.js ? Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/morta",
-  "downloadUrl": "https://www.openlanding.page/downloads/morta.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/morta",
   "manifestUrl": "https://www.openlanding.page/copy/morta-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/morta-webflow-prompt.md",
   "variables": {

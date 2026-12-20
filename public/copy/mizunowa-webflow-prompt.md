@@ -4,7 +4,7 @@ Import the **MIZUNOWA** (Digital Experience & Technology) landing page template 
 
 - **Live Reference:** https://www.openlanding.page/templates/mizunowa
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/mizunowa-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/mizunowa.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/mizunowa
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

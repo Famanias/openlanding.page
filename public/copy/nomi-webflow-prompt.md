@@ -4,7 +4,7 @@ Import the **NOMI** (Tutoring & Education) landing page template from OpenLandin
 
 - **Live Reference:** https://www.openlanding.page/templates/nomi
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/nomi-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/nomi.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/nomi
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

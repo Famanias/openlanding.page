@@ -5,7 +5,7 @@
   "description": "Your sharpest analyst never sleeps. An alabaster-framed AI operations workspace where a real-time halftone dot-matrix cloudscape threads through six interactive channel modalities.",
   "stack": "Next.js 16 · React 19 · WebGL2 GLSL · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/sonde",
-  "downloadUrl": "https://www.openlanding.page/downloads/sonde.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/sonde",
   "manifestUrl": "https://www.openlanding.page/copy/sonde-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/sonde-webflow-prompt.md",
   "variables": {

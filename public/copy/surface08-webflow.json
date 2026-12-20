@@ -5,7 +5,7 @@
   "description": "An interactive material study and hero-background laboratory featuring eight real-time GPU-driven Three.js surfaces: Chroma Fluid, Fluted Light, Silk Atmosphere, Glass Lens, Aurora Field, Chromatic Ribbons, Bokeh Reactor, and Refraction Field.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/surface08",
-  "downloadUrl": "https://www.openlanding.page/downloads/surface08.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/surface08",
   "manifestUrl": "https://www.openlanding.page/copy/surface08-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/surface08-webflow-prompt.md",
   "variables": {

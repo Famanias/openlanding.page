@@ -5,7 +5,7 @@
   "description": "Autonomous 3D delivery journey and freight operations. Pinned 5-chapter route narrative with procedural electric truck Unit 104 travelling a 1,400-meter highway, live HUD telemetry tags, and interactive command center console.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · Three.js WebGL · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/kinetic",
-  "downloadUrl": "https://www.openlanding.page/downloads/kinetic.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/kinetic",
   "manifestUrl": "https://www.openlanding.page/copy/kinetic-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/kinetic-webflow-prompt.md",
   "variables": {

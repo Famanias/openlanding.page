@@ -4,7 +4,7 @@ Import the **SURFACE/08** (Digital Experience & Technology) landing page templat
 
 - **Live Reference:** https://www.openlanding.page/templates/surface08
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/surface08-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/surface08.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/surface08
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -5,7 +5,7 @@
   "description": "Connect models, agents, tools, and data in one orchestration layer built for clarity, control, and scale.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/arcsignal",
-  "downloadUrl": "https://www.openlanding.page/downloads/arcsignal.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/arcsignal",
   "manifestUrl": "https://www.openlanding.page/copy/arcsignal-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/arcsignal-webflow-prompt.md",
   "variables": {
