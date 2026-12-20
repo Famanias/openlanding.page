@@ -132,9 +132,20 @@ describe("redirect & download action sanitizers", () => {
   });
 
   it("maps download paths and resolves targets", () => {
+    expect(mapDownloadPathToAction("/api/downloads/calder")).toEqual({
+      dl: "html:calder",
+      fallbackNext: "/landing-page-templates/calder",
+    });
     expect(mapDownloadPathToAction("/downloads/calder.html")).toEqual({
       dl: "html:calder",
       fallbackNext: "/landing-page-templates/calder",
+    });
+    expect(
+      resolveDownloadTarget({ kind: "html", id: "calder" }),
+    ).toEqual({
+      href: "/api/downloads/calder",
+      filename: "calder.html",
+      label: "Standalone HTML",
     });
     expect(
       resolveDownloadTarget({ kind: "elementor", id: "calder" }),
@@ -147,7 +158,7 @@ describe("redirect & download action sanitizers", () => {
 
 describe("download gate guard", () => {
   it("returns 401 JSON for HEAD, curl, and cors fetch", async () => {
-    const headReq = new Request("http://localhost:3000/downloads/calder.html", {
+    const headReq = new Request("http://localhost:3000/api/downloads/calder", {
       method: "HEAD",
     });
     expect(isBrowserDocumentNavigation(headReq)).toBe(false);
@@ -155,14 +166,15 @@ describe("download gate guard", () => {
     expect(headRes.status).toBe(401);
     expect(headRes.headers.get("cache-control")).toBe("private, no-store");
     expect(headRes.headers.get("vary")).toBe("Cookie");
+    expect(headRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
 
-    const curlReq = new Request("http://localhost:3000/downloads/calder.html", {
+    const curlReq = new Request("http://localhost:3000/api/downloads/calder", {
       method: "GET",
       headers: { accept: "*/*" },
     });
     expect(buildDownloadGateResponse(curlReq).status).toBe(401);
 
-    const corsReq = new Request("http://localhost:3000/downloads/calder.html", {
+    const corsReq = new Request("http://localhost:3000/api/downloads/calder", {
       method: "GET",
       headers: { accept: "text/html", "sec-fetch-mode": "cors" },
     });
@@ -170,7 +182,7 @@ describe("download gate guard", () => {
   });
 
   it("returns 302 redirect to /login for browser document navigation", () => {
-    const navReq = new Request("http://localhost:3000/downloads/calder.html", {
+    const navReq = new Request("http://localhost:3000/api/downloads/calder", {
       method: "GET",
       headers: {
         accept: "text/html,application/xhtml+xml",
@@ -185,6 +197,7 @@ describe("download gate guard", () => {
     );
     expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(res.headers.get("vary")).toBe("Cookie");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
   });
 });
 

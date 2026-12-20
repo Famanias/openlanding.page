@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { SESSION_COOKIE_NAME, getAuthSessionSecret, signSessionToken } from "./auth/session";
@@ -24,7 +27,11 @@ vi.mock("./analytics/store", async (load) => {
 });
 vi.mock("next/server", async (load) => ({ ...await load<typeof import("next/server")>(), connection: vi.fn(async () => {}) }));
 import { GET as publicDownloads } from "../app/api/downloads/route";
-import { POST as trackDownloadRoute } from "../app/api/downloads/[slug]/route";
+import {
+  GET as getDownloadRoute,
+  HEAD as headDownloadRoute,
+  POST as trackDownloadRoute,
+} from "../app/api/downloads/[slug]/route";
 
 const downloadable = TEMPLATES.filter((t) => t.hasDownload);
 function postRequest(slug = "koji", origin: string | null = "https://gallery.test") {
@@ -190,5 +197,255 @@ describe("download tracking", () => {
     expect(await res.json()).toEqual({ slug: "cinder", count: 0, tracked: false });
     expect((await store.counts(["cinder"])).cinder).toBe(0);
     expect(analyticsStore.getSlugCount("cinder:html_download")).toBe(0);
+  });
+});
+
+describe("auth-gated GET/HEAD /api/downloads/[slug]", () => {
+  const tempDirs: string[] = [];
+
+  afterEach(() => {
+    while (tempDirs.length > 0) {
+      rmSync(tempDirs.pop()!, { recursive: true, force: true });
+    }
+  });
+
+  async function makeSessionCookie(userId = "google:dl-user-1") {
+    const token = await signSessionToken(
+      { id: userId, provider: "google", name: "Downloader", email: null, avatarUrl: null },
+      getAuthSessionSecret(),
+    );
+    return `${SESSION_COOKIE_NAME}=${token}`;
+  }
+
+  it("blocks unauthenticated HEAD and GET API requests with 401 and noindex headers", async () => {
+    const headReq = new NextRequest("https://gallery.test/api/downloads/calder", {
+      method: "HEAD",
+    });
+    const headRes = await headDownloadRoute(headReq, {
+      params: Promise.resolve({ slug: "calder" }),
+    });
+    expect(headRes.status).toBe(401);
+    expect(headRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    expect(headRes.headers.get("cache-control")).toBe("private, no-store");
+    expect(headRes.headers.get("vary")).toBe("Cookie");
+
+    const getReq = new NextRequest("https://gallery.test/api/downloads/calder", {
+      method: "GET",
+      headers: { accept: "*/*" },
+    });
+    const getRes = await getDownloadRoute(getReq, {
+      params: Promise.resolve({ slug: "calder" }),
+    });
+    expect(getRes.status).toBe(401);
+    expect(getRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    expect(getRes.headers.get("cache-control")).toBe("private, no-store");
+    expect(getRes.headers.get("vary")).toBe("Cookie");
+    expect(await getRes.json()).toMatchObject({
+      code: "AUTH_REQUIRED",
+      loginUrl: "/login?next=%2Flanding-page-templates%2Fcalder&dl=html%3Acalder",
+    });
+  });
+
+  it("redirects unauthenticated browser navigation to /login with next and dl params", async () => {
+    const navReq = new NextRequest("https://gallery.test/api/downloads/calder", {
+      method: "GET",
+      headers: {
+        accept: "text/html,application/xhtml+xml",
+        "sec-fetch-mode": "navigate",
+      },
+    });
+    const navRes = await getDownloadRoute(navReq, {
+      params: Promise.resolve({ slug: "calder" }),
+    });
+    expect(navRes.status).toBe(302);
+    expect(navRes.headers.get("location")).toBe(
+      "https://gallery.test/login?next=%2Flanding-page-templates%2Fcalder&dl=html%3Acalder",
+    );
+    expect(navRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+  });
+
+  it("returns 404 with noindex headers for invalid or unknown slugs when authenticated", async () => {
+    const cookie = await makeSessionCookie();
+    state.store = new MemoryDownloadStore();
+
+    for (const badSlug of ["../etc", "calder.html", "nonexistent-template"]) {
+      const req = new NextRequest(`http://localhost:3000/api/downloads/${encodeURIComponent(badSlug)}`, {
+        method: "GET",
+        headers: { cookie },
+      });
+      const res = await getDownloadRoute(req, {
+        params: Promise.resolve({ slug: badSlug }),
+      });
+      expect(res.status).toBe(404);
+      expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      expect(res.headers.get("cache-control")).toBe("private, no-store");
+
+      const headRes = await headDownloadRoute(
+        new NextRequest(`http://localhost:3000/api/downloads/${encodeURIComponent(badSlug)}`, {
+          method: "HEAD",
+          headers: { cookie },
+        }),
+        { params: Promise.resolve({ slug: badSlug }) },
+      );
+      expect(headRes.status).toBe(404);
+      expect(headRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    }
+  });
+
+  it("streams local HTML file in local mode for HEAD and GET with required headers", async () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "olp-route-local-"));
+    tempDirs.push(dir);
+    const html = "<!doctype html><html><body><h1>Calder Local</h1></body></html>";
+    writeFileSync(path.join(dir, "calder.html"), html, "utf8");
+
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("DOWNLOADS_STORAGE_MODE", "local");
+    vi.stubEnv("DOWNLOADS_LOCAL_DIR", dir);
+    state.store = new MemoryDownloadStore();
+    const cookie = await makeSessionCookie();
+
+    const headRes = await headDownloadRoute(
+      new NextRequest("http://localhost:3000/api/downloads/calder", {
+        method: "HEAD",
+        headers: { cookie },
+      }),
+      { params: Promise.resolve({ slug: "calder" }) },
+    );
+    expect(headRes.status).toBe(200);
+    expect(headRes.headers.get("content-length")).toBe(String(Buffer.byteLength(html)));
+    expect(headRes.headers.get("content-disposition")).toBe('attachment; filename="calder.html"');
+    expect(headRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    expect(headRes.headers.get("cache-control")).toBe("private, no-store");
+
+    const getRes = await getDownloadRoute(
+      new NextRequest("http://localhost:3000/api/downloads/calder", {
+        method: "GET",
+        headers: { cookie },
+      }),
+      { params: Promise.resolve({ slug: "calder" }) },
+    );
+    expect(getRes.status).toBe(200);
+    expect(getRes.headers.get("content-type")).toBe("text/html; charset=utf-8");
+    expect(getRes.headers.get("content-disposition")).toBe('attachment; filename="calder.html"');
+    expect(getRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    expect(await getRes.text()).toBe(html);
+  });
+
+  it("returns 200 on HEAD and 302 presigned redirect on GET in r2 mode", async () => {
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("DOWNLOADS_STORAGE_MODE", "r2");
+    vi.stubEnv("R2_ACCOUNT_ID", "acct999");
+    vi.stubEnv("R2_ACCESS_KEY_ID", "key999");
+    vi.stubEnv("R2_SECRET_ACCESS_KEY", "secret999");
+    vi.stubEnv("R2_BUCKET", "openlanding-downloads-private");
+
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(null, { status: 200, headers: { "content-length": "9001" } }),
+      )
+      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(
+        new Response(null, { status: 200, headers: { "content-length": "9001" } }),
+      );
+
+    state.store = new MemoryDownloadStore();
+    const cookie = await makeSessionCookie();
+
+    const headOk = await headDownloadRoute(
+      new NextRequest("https://gallery.test/api/downloads/calder", {
+        method: "HEAD",
+        headers: { cookie },
+      }),
+      { params: Promise.resolve({ slug: "calder" }) },
+    );
+    expect(headOk.status).toBe(200);
+    expect(headOk.headers.get("content-length")).toBe("9001");
+    expect(headOk.headers.get("location")).toBeNull();
+    expect(headOk.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+
+    const headMissing = await headDownloadRoute(
+      new NextRequest("https://gallery.test/api/downloads/calder", {
+        method: "HEAD",
+        headers: { cookie },
+      }),
+      { params: Promise.resolve({ slug: "calder" }) },
+    );
+    expect(headMissing.status).toBe(404);
+
+    const getRedirect = await getDownloadRoute(
+      new NextRequest("https://gallery.test/api/downloads/calder", {
+        method: "GET",
+        headers: { cookie },
+      }),
+      { params: Promise.resolve({ slug: "calder" }) },
+    );
+    expect(getRedirect.status).toBe(302);
+    const location = getRedirect.headers.get("location") ?? "";
+    expect(location).toContain("https://acct999.r2.cloudflarestorage.com/openlanding-downloads-private/downloads/calder.html");
+    expect(location).toContain("X-Amz-Signature=");
+    expect(getRedirect.headers.get("content-disposition")).toBe('attachment; filename="calder.html"');
+    expect(getRedirect.headers.get("referrer-policy")).toBe("no-referrer");
+    expect(getRedirect.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
+  });
+
+  it("enforces per-user 30/min burst rate limit on non-local GET", async () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "olp-rate-"));
+    tempDirs.push(dir);
+    writeFileSync(path.join(dir, "calder.html"), "<h1>Calder</h1>", "utf8");
+
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("DOWNLOADS_STORAGE_MODE", "local");
+    vi.stubEnv("DOWNLOADS_LOCAL_DIR", dir);
+    state.store = new MemoryDownloadStore();
+    const cookie = await makeSessionCookie("google:burst-user");
+
+    for (let i = 0; i < 30; i += 1) {
+      const res = await getDownloadRoute(
+        new NextRequest("https://gallery.test/api/downloads/calder", {
+          method: "GET",
+          headers: { cookie },
+        }),
+        { params: Promise.resolve({ slug: "calder" }) },
+      );
+      expect(res.status).toBe(200);
+    }
+
+    const limited = await getDownloadRoute(
+      new NextRequest("https://gallery.test/api/downloads/calder", {
+        method: "GET",
+        headers: { cookie },
+      }),
+      { params: Promise.resolve({ slug: "calder" }) },
+    );
+    expect(limited.status).toBe(429);
+    expect(limited.headers.get("retry-after")).toBeTruthy();
+    expect(limited.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+  });
+
+  it("fails closed with sanitized 503 on Vercel when R2 config is missing", async () => {
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("AUTH_SESSION_SECRET", "prod-test-secret-with-at-least-32-bytes");
+    vi.stubEnv("R2_ACCOUNT_ID", "");
+    vi.stubEnv("R2_ACCESS_KEY_ID", "");
+    vi.stubEnv("R2_SECRET_ACCESS_KEY", "");
+    vi.stubEnv("R2_BUCKET", "");
+    vi.stubEnv("DOWNLOADS_STORAGE_MODE", "");
+    state.store = new MemoryDownloadStore();
+
+    const cookie = await makeSessionCookie("google:prod-user");
+    const res = await getDownloadRoute(
+      new NextRequest("https://www.openlanding.page/api/downloads/calder", {
+        method: "GET",
+        headers: { cookie },
+      }),
+      { params: Promise.resolve({ slug: "calder" }) },
+    );
+    expect(res.status).toBe(503);
+    expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    const text = await res.text();
+    expect(text).toContain("temporarily unavailable");
+    expect(text).not.toContain("R2_");
   });
 });
