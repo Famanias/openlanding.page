@@ -304,6 +304,7 @@ function readCodeAndStyleSources(slug: TemplateSlug): {
     ? [
         path.join(resolveImportedHtmlCacheDir(REPO_ROOT), `${slug}.html`),
         path.join(resolveLocalDownloadsDir(REPO_ROOT), `${slug}.html`),
+        path.join(REPO_ROOT, "public", "copy", "shopify-ssr", `${slug}.json`),
       ].find((candidate) => fs.existsSync(candidate))
     : undefined;
   const candidateHtml = candidateHtmlAbs

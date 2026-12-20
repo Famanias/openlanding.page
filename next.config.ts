@@ -21,8 +21,8 @@ const nextConfig: NextConfig = {
   },
   partialPrefetching: true,
   outputFileTracingExcludes: {
-    "/api/**": ["./public/downloads/**"],
-    "/mcp": ["./public/downloads/**", "./public/copy/**", "./public/gallery/**"],
+    "/api/**": ["./public/downloads/**", "./.local-downloads/**", "./.openlanding-page/**"],
+    "/mcp": ["./public/downloads/**", "./.local-downloads/**", "./.openlanding-page/**", "./public/copy/**", "./public/gallery/**"],
     "/about.md": ["./public/**"],
     "/pricing.md": ["./public/**"],
     "/figma-plugin.md": ["./public/**"],
@@ -52,8 +52,14 @@ const nextConfig: NextConfig = {
         source: "/downloads/:path*",
         headers: [
           { key: "Cache-Control", value: "private, no-store" },
-          { key: "Vary", value: "Cookie" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
           { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+      {
+        source: "/api/downloads/:slug",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
     ];
