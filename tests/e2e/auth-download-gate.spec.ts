@@ -33,6 +33,7 @@ async function createSessionCookie() {
 }
 
 test.describe("Auth download gate", () => {
+  test.describe.configure({ mode: "serial" });
   const localDir = resolveLocalDownloadsDir();
   const calderFile = path.join(localDir, "calder.html");
   let createdFixture = false;
