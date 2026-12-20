@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { resolveLocalDownloadsDir, resolveSafeLocalHtmlPath } from "./storage";
+import {
+  resolveLocalDownloadsDir,
+  resolveSafeLocalHtmlPath,
+  type DownloadsEnv,
+} from "./storage";
 
 // Live-only "free template from openlanding.page" bar (docs/seo.md, "Live template info bar"),
 // added to the response only: stored download bundles are never modified.
@@ -46,7 +50,7 @@ function buildFixtureHtml(slug: ImportedHtmlSlug): string {
 
 export function readImportedTemplateHtml(
   slug: ImportedHtmlSlug,
-  options?: { cwd?: string; env?: NodeJS.ProcessEnv },
+  options?: { cwd?: string; env?: DownloadsEnv },
 ): string {
   const cwd = options?.cwd ?? process.cwd();
   const env = options?.env ?? process.env;
@@ -76,7 +80,7 @@ export function readImportedTemplateHtml(
 
 export function serveImportedTemplateHtml(
   slug: ImportedHtmlSlug,
-  options?: { cwd?: string; env?: NodeJS.ProcessEnv },
+  options?: { cwd?: string; env?: DownloadsEnv },
 ): Response {
   const html = readImportedTemplateHtml(slug, options);
   const end = html.lastIndexOf("</body>");

@@ -12,11 +12,12 @@ import {
   resolveLocalDownloadsDir,
   resolveR2ConfigFromEnv,
   resolveSafeLocalHtmlPath,
+  type DownloadsEnv,
 } from "../src/lib/downloads/storage";
 
 export interface FetchImportedHtmlOptions {
   cwd?: string;
-  env?: NodeJS.ProcessEnv;
+  env?: DownloadsEnv;
   strict?: boolean;
   force?: boolean;
   client?: R2Client | null;
@@ -30,7 +31,7 @@ export interface FetchImportedHtmlResult {
   fallbackUsed: boolean;
 }
 
-function hasLocalCopy(slug: ImportedHtmlSlug, cwd: string, env: NodeJS.ProcessEnv): boolean {
+function hasLocalCopy(slug: ImportedHtmlSlug, cwd: string, env: DownloadsEnv): boolean {
   const dirs = [
     ...(env.DOWNLOADS_LOCAL_DIR?.trim() ? [resolveLocalDownloadsDir(cwd, env)] : []),
     resolveImportedHtmlCacheDir(cwd),

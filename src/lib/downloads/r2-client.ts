@@ -353,10 +353,8 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
         throw new Error(`Invalid sha256 digest for "${slug}".`);
       }
       const { url, canonicalUri } = resolveObjectUrl(config, slug);
-      const payload =
-        typeof body === "string"
-          ? body
-          : new Uint8Array(body.buffer, body.byteOffset, body.byteLength);
+      const payload: BodyInit =
+        typeof body === "string" ? body : new Uint8Array(body);
 
       const response = await fetchWithRetry(
         fetchImpl,

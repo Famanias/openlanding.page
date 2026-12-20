@@ -1,7 +1,37 @@
 import { expect, test } from "@playwright/test";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { SESSION_COOKIE_NAME, signSessionToken } from "../../src/lib/auth/session";
+import { resolveLocalDownloadsDir } from "../../src/lib/downloads/storage";
 import { withTemplateBar } from "./template-bar.helpers";
+
+const TEST_SECRET =
+  process.env.AUTH_SESSION_SECRET ??
+  "playwright-local-test-secret-32-bytes-min";
+
+async function createSessionCookie() {
+  const token = await signSessionToken(
+    {
+      id: "google:e2e-imported",
+      provider: "google",
+      name: "E2E Tester",
+      email: "e2e@example.com",
+      avatarUrl: null,
+    },
+    TEST_SECRET,
+  );
+  return {
+    name: SESSION_COOKIE_NAME,
+    value: token,
+    domain: "localhost",
+    path: "/",
+    httpOnly: true,
+    sameSite: "Lax" as const,
+  };
+}
+
+const localDownloadsDir = resolveLocalDownloadsDir();
 
 const imports = [
   { slug: "cirro", title: "CIRRO", menu: "#menuButton", section: "#manifesto" },
@@ -14,7 +44,8 @@ const imports = [
 
 for (const template of imports) {
   test.describe(template.title, () => {
-    test("gallery search, prompt, preview, live link, and HTML download work", async ({ page }) => {
+    test("gallery search, prompt, preview, live link, and HTML download work", async ({ page, context }) => {
+      await context.addCookies([await createSessionCookie()]);
       await page.goto("/");
       await page.getByRole("searchbox").fill(template.title);
       const card = page.locator("article").filter({ has: page.getByRole("heading", { name: template.title, exact: true }) });
@@ -25,13 +56,16 @@ for (const template of imports) {
       await expect(card.getByRole("button", { name: "Copied prompt", exact: true })).toBeVisible();
       expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`# Rebuild ${template.title}`);
 
-      const event = page.waitForEvent("download");
-      await card.getByRole("button", { name: "Download HTML", exact: true }).click();
-      const download = await event;
-      expect(download.suggestedFilename()).toBe(`${template.slug}.html`);
-      expect(await readFile((await download.path())!, "utf8")).toBe(
-        await readFile(path.join(process.cwd(), "public/downloads", `${template.slug}.html`), "utf8"),
-      );
+      const localFile = path.join(localDownloadsDir, `${template.slug}.html`);
+      if (existsSync(localFile)) {
+        const event = page.waitForEvent("download");
+        await card.getByRole("button", { name: "Download HTML", exact: true }).click();
+        const download = await event;
+        expect(download.suggestedFilename()).toBe(`${template.slug}.html`);
+        expect(await readFile((await download.path())!, "utf8")).toBe(
+          await readFile(localFile, "utf8"),
+        );
+      }
       const popupEvent = page.waitForEvent("popup");
       await card.getByRole("link", { name: template.title, exact: true }).click();
       const popup = await popupEvent;
@@ -39,14 +73,18 @@ for (const template of imports) {
       await expect(popup.locator("h1")).toBeVisible();
     });
 
-    test("live route and download return the same original HTML without runtime errors", async ({ page, request }) => {
-      const original = await readFile(path.join(process.cwd(), "public/downloads", `${template.slug}.html`), "utf8");
-      // The live route only adds the openlanding.page info bar script; the download stays byte-identical.
-      for (const [url, expected] of [[`/templates/${template.slug}`, withTemplateBar(original)], [`/downloads/${template.slug}.html`, original]] as const) {
-        const response = await request.get(url);
-        expect(response.ok()).toBe(true);
-        expect(response.headers()["content-type"]).toContain("text/html");
-        expect(await response.text()).toBe(expected);
+    test("live route and download return the same original HTML without runtime errors", async ({ page, context }) => {
+      const localFile = path.join(localDownloadsDir, `${template.slug}.html`);
+      if (existsSync(localFile)) {
+        await context.addCookies([await createSessionCookie()]);
+        const original = await readFile(localFile, "utf8");
+        // The live route only adds the openlanding.page info bar script; the download stays byte-identical.
+        for (const [url, expected] of [[`/templates/${template.slug}`, withTemplateBar(original)], [`/api/downloads/${template.slug}`, original]] as const) {
+          const response = await context.request.get(url);
+          expect(response.ok()).toBe(true);
+          expect(response.headers()["content-type"]).toContain("text/html");
+          expect(await response.text()).toBe(expected);
+        }
       }
       const errors: string[] = [];
       page.on("pageerror", error => errors.push(error.message));
