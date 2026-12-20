@@ -1,0 +1,234 @@
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { TEMPLATES } from "../src/app/(index)/data/templates";
+import { createR2Client, type R2Client } from "../src/lib/downloads/r2-client";
+import {
+  DOWNLOAD_SLUG_RE,
+  resolveLocalDownloadsDir,
+  resolveR2ConfigFromEnv,
+  resolveSafeLocalHtmlPath,
+} from "../src/lib/downloads/storage";
+import { validateWatermarkedDocument } from "./standalone/watermark";
+
+export interface SyncDownloadsOptions {
+  fromDir: string;
+  slugs?: readonly string[];
+  dryRun?: boolean;
+  force?: boolean;
+  verify?: boolean;
+  concurrency?: number;
+  client: R2Client;
+  logger?: Pick<Console, "log" | "warn">;
+}
+
+export interface SyncDownloadsResult {
+  uploaded: string[];
+  skipped: string[];
+  verified: string[];
+  missing: string[];
+}
+
+function defaultDownloadableSlugs(): string[] {
+  return TEMPLATES.filter((t) => t.hasDownload).map((t) => t.slug);
+}
+
+async function runBounded<T>(
+  items: readonly T[],
+  concurrency: number,
+  worker: (item: T) => Promise<void>,
+): Promise<void> {
+  const limit = Math.min(8, Math.max(1, Math.floor(concurrency)));
+  let nextIndex = 0;
+  const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (nextIndex < items.length) {
+      const current = items[nextIndex];
+      nextIndex += 1;
+      await worker(current);
+    }
+  });
+  await Promise.all(runners);
+}
+
+export async function syncDownloadsToR2(
+  options: SyncDownloadsOptions,
+): Promise<SyncDownloadsResult> {
+  const logger = options.logger ?? console;
+  const concurrency = options.concurrency ?? 4;
+  const uploaded: string[] = [];
+  const skipped: string[] = [];
+  const verified: string[] = [];
+  const missing: string[] = [];
+
+  if (options.verify) {
+    const targetSlugs =
+      options.slugs && options.slugs.length > 0
+        ? [...options.slugs]
+        : defaultDownloadableSlugs();
+
+    await runBounded(targetSlugs, concurrency, async (slug) => {
+      if (!DOWNLOAD_SLUG_RE.test(slug)) {
+        missing.push(slug);
+        return;
+      }
+      const head = await options.client.headObject(slug);
+      if (head.exists && (head.contentLength ?? 0) > 0) {
+        verified.push(slug);
+      } else {
+        missing.push(slug);
+      }
+    });
+
+    verified.sort();
+    missing.sort();
+    if (missing.length > 0) {
+      throw new Error(
+        `R2 verification failed: ${missing.length} missing or empty template(s): ${missing.join(", ")}`,
+      );
+    }
+    return { uploaded, skipped, verified, missing };
+  }
+
+  const fromDir = path.resolve(options.fromDir);
+  if (!fs.existsSync(fromDir)) {
+    throw new Error(`Downloads source directory does not exist: ${fromDir}`);
+  }
+
+  const targetSlugs =
+    options.slugs && options.slugs.length > 0
+      ? [...options.slugs]
+      : fs
+          .readdirSync(fromDir)
+          .filter((entry) => entry.endsWith(".html"))
+          .map((entry) => entry.slice(0, -".html".length))
+          .sort();
+
+  const failures: string[] = [];
+
+  await runBounded(targetSlugs, concurrency, async (slug) => {
+    const filePath = resolveSafeLocalHtmlPath(slug, fromDir);
+    if (!filePath) {
+      failures.push(`${slug}: file not found in ${fromDir}`);
+      return;
+    }
+
+    const buffer = fs.readFileSync(filePath);
+    const html = buffer.toString("utf8");
+    const validation = validateWatermarkedDocument(html);
+    if (!validation.ok) {
+      failures.push(
+        `${slug}: invalid watermarked HTML (${validation.errors.join("; ")})`,
+      );
+      return;
+    }
+
+    const digest = createHash("sha256").update(buffer).digest("hex");
+    if (!options.force) {
+      const head = await options.client.headObject(slug);
+      if (head.exists && head.sha256?.toLowerCase() === digest) {
+        skipped.push(slug);
+        return;
+      }
+    }
+
+    if (options.dryRun) {
+      uploaded.push(slug);
+      logger.log(`[dry-run] would upload ${slug}.html (${buffer.byteLength} bytes)`);
+      return;
+    }
+
+    await options.client.putObjectHtml(slug, buffer, digest);
+    uploaded.push(slug);
+    logger.log(`uploaded ${slug}.html (${buffer.byteLength} bytes)`);
+  });
+
+  uploaded.sort();
+  skipped.sort();
+
+  if (failures.length > 0) {
+    throw new Error(`R2 sync aborted with ${failures.length} error(s):\n${failures.join("\n")}`);
+  }
+
+  return { uploaded, skipped, verified, missing };
+}
+
+function loadLocalEnv(): void {
+  if (fs.existsSync(".env.local") && typeof process.loadEnvFile === "function") {
+    process.loadEnvFile(".env.local");
+  }
+}
+
+function parseCliArgs(argv: string[]) {
+  let fromDir = resolveLocalDownloadsDir();
+  let dryRun = false;
+  let force = false;
+  let verify = false;
+  let concurrency = 4;
+  const slugs: string[] = [];
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--from") {
+      const value = argv[i + 1];
+      if (!value) throw new Error("--from requires a directory path.");
+      fromDir = path.resolve(value);
+      i += 1;
+    } else if (arg === "--dry-run") {
+      dryRun = true;
+    } else if (arg === "--force") {
+      force = true;
+    } else if (arg === "--verify") {
+      verify = true;
+    } else if (arg === "--concurrency") {
+      const value = Number(argv[i + 1]);
+      if (!Number.isFinite(value) || value < 1) {
+        throw new Error("--concurrency requires a positive integer.");
+      }
+      concurrency = value;
+      i += 1;
+    } else if (arg.startsWith("--")) {
+      throw new Error(`Unknown option: ${arg}`);
+    } else {
+      slugs.push(arg);
+    }
+  }
+
+  return { fromDir, dryRun, force, verify, concurrency, slugs };
+}
+
+async function main(): Promise<void> {
+  loadLocalEnv();
+  const parsed = parseCliArgs(process.argv.slice(2));
+  const r2Config = resolveR2ConfigFromEnv();
+  if (!r2Config) {
+    throw new Error(
+      "Missing required R2 environment variables (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET).",
+    );
+  }
+
+  const client = createR2Client(r2Config);
+  const result = await syncDownloadsToR2({
+    fromDir: parsed.fromDir,
+    slugs: parsed.slugs.length > 0 ? parsed.slugs : undefined,
+    dryRun: parsed.dryRun,
+    force: parsed.force,
+    verify: parsed.verify,
+    concurrency: parsed.concurrency,
+    client,
+  });
+
+  if (parsed.verify) {
+    console.log(`downloads:sync --verify ok (${result.verified.length} templates verified)`);
+  } else {
+    const prefix = parsed.dryRun ? "downloads:sync [dry-run]" : "downloads:sync";
+    console.log(`${prefix}: ${result.uploaded.length} uploaded, ${result.skipped.length} unchanged`);
+  }
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  main().catch((err) => {
+    console.error(err instanceof Error ? err.message : String(err));
+    process.exitCode = 1;
+  });
+}

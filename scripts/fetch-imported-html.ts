@@ -1,0 +1,157 @@
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import {
+  IMPORTED_HTML_SLUGS,
+  resolveImportedHtmlCacheDir,
+  type ImportedHtmlSlug,
+} from "../src/lib/downloads/imported-html";
+import { createR2Client, type R2Client } from "../src/lib/downloads/r2-client";
+import {
+  resolveLocalDownloadsDir,
+  resolveR2ConfigFromEnv,
+  resolveSafeLocalHtmlPath,
+} from "../src/lib/downloads/storage";
+
+export interface FetchImportedHtmlOptions {
+  cwd?: string;
+  env?: NodeJS.ProcessEnv;
+  strict?: boolean;
+  force?: boolean;
+  client?: R2Client | null;
+  slugs?: readonly ImportedHtmlSlug[];
+  logger?: Pick<Console, "log" | "warn">;
+}
+
+export interface FetchImportedHtmlResult {
+  downloaded: string[];
+  skipped: string[];
+  fallbackUsed: boolean;
+}
+
+function hasLocalCopy(slug: ImportedHtmlSlug, cwd: string, env: NodeJS.ProcessEnv): boolean {
+  const dirs = [
+    ...(env.DOWNLOADS_LOCAL_DIR?.trim() ? [resolveLocalDownloadsDir(cwd, env)] : []),
+    resolveImportedHtmlCacheDir(cwd),
+    path.resolve(cwd, ".local-downloads"),
+  ];
+  return dirs.some((dir) => resolveSafeLocalHtmlPath(slug, dir) !== null);
+}
+
+function writeAtomic(filePath: string, content: string): void {
+  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmpPath, content, "utf8");
+  fs.renameSync(tmpPath, filePath);
+}
+
+export async function fetchImportedHtmlFromR2(
+  options?: FetchImportedHtmlOptions,
+): Promise<FetchImportedHtmlResult> {
+  const cwd = options?.cwd ?? process.cwd();
+  const env = options?.env ?? process.env;
+  const logger = options?.logger ?? console;
+  const slugs = options?.slugs ?? IMPORTED_HTML_SLUGS;
+  const isVercel = env.VERCEL === "1";
+
+  let client: R2Client | null;
+  if (options?.client !== undefined) {
+    client = options.client;
+  } else {
+    const r2Config = resolveR2ConfigFromEnv(env);
+    client = r2Config ? createR2Client(r2Config) : null;
+  }
+
+  if (!client) {
+    const requireR2 =
+      isVercel ||
+      Boolean(options?.strict) ||
+      (env.NODE_ENV === "production" && env.DOWNLOADS_STORAGE_MODE !== "local");
+
+    if (requireR2) {
+      throw new Error(
+        "Private R2 credentials are required to fetch the 14 imported-HTML templates during production/strict builds.",
+      );
+    }
+
+    if (slugs.every((slug) => hasLocalCopy(slug, cwd, env))) {
+      return { downloaded: [], skipped: [...slugs], fallbackUsed: false };
+    }
+
+    if (env.DOWNLOADS_ALLOW_FIXTURE_FALLBACK === "1") {
+      logger.warn(
+        "[downloads] R2 credentials not set; using offline CI fixture fallback for missing imported-HTML templates.",
+      );
+      return { downloaded: [], skipped: [], fallbackUsed: true };
+    }
+
+    logger.warn(
+      "[downloads] R2 credentials not set and some imported-HTML templates are absent locally. Set R2_* env vars, populate .local-downloads/, or set DOWNLOADS_ALLOW_FIXTURE_FALLBACK=1.",
+    );
+    return { downloaded: [], skipped: [], fallbackUsed: false };
+  }
+
+  const cacheDir = resolveImportedHtmlCacheDir(cwd);
+  fs.mkdirSync(cacheDir, { recursive: true });
+
+  const downloaded: string[] = [];
+  const skipped: string[] = [];
+  const concurrency = 4;
+  let nextIndex = 0;
+
+  const workers = Array.from({ length: Math.min(concurrency, slugs.length) }, async () => {
+    while (nextIndex < slugs.length) {
+      const slug = slugs[nextIndex];
+      nextIndex += 1;
+
+      const targetPath = path.join(cacheDir, `${slug}.html`);
+      if (!options?.force && fs.existsSync(targetPath)) {
+        const localSha = createHash("sha256")
+          .update(fs.readFileSync(targetPath))
+          .digest("hex");
+        const head = await client.headObject(slug);
+        if (head.exists && head.sha256?.toLowerCase() === localSha) {
+          skipped.push(slug);
+          continue;
+        }
+      }
+
+      const html = await client.getObjectText(slug);
+      if (html === null) {
+        throw new Error(`Missing imported-HTML object "${slug}" in private R2 bucket.`);
+      }
+      writeAtomic(targetPath, html);
+      downloaded.push(slug);
+    }
+  });
+
+  await Promise.all(workers);
+  downloaded.sort();
+  skipped.sort();
+  return { downloaded, skipped, fallbackUsed: false };
+}
+
+function loadLocalEnv(): void {
+  if (fs.existsSync(".env.local") && typeof process.loadEnvFile === "function") {
+    process.loadEnvFile(".env.local");
+  }
+}
+
+async function main(): Promise<void> {
+  loadLocalEnv();
+  const args = new Set(process.argv.slice(2));
+  const result = await fetchImportedHtmlFromR2({
+    strict: args.has("--strict"),
+    force: args.has("--force"),
+  });
+  console.log(
+    `imported-html: ${result.downloaded.length} downloaded, ${result.skipped.length} cached${result.fallbackUsed ? " (fixture fallback enabled)" : ""}`,
+  );
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  main().catch((err) => {
+    console.error(err instanceof Error ? err.message : String(err));
+    process.exitCode = 1;
+  });
+}
