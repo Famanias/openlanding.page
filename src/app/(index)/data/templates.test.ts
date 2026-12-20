@@ -147,8 +147,8 @@ describe("gallery template data", () => {
   it("assigns the exact specified model tag to each template", () => {
     const opusSlugs = ["lowtide", "orrery", "keytu", "koji", "verane", "noctiluca", "kinetic", "fixture", "chinagraph", "understudy", "cullet"];
     const hydrogenSlugs = ["serraform", "mizunowa"];
-    const neonSlugs = ["lylyalder", "axios", "sabinepanco", "flyleaf", "headland", "elevate", "meridian", "laalamosa", "tidewell", "weft", "solway", "cinder", "coursegrade", "albedo", "corbel", "talus", "sonde", "dither-city", "asagiri", "kirigami", "bloom-decay", "thelastlight", "celestial-horizon", "solstice"];
-    const argonSlugs = ["caleratileworks", "herbanium", "baro", "windward", "megacityhero", "cairn", "rooted", "mesamarket", "echolog", "tessera", "cirro", "orova", "vyra", "auven", "nema", "velora", "orbitbeyond", "forum", "holloway", "glyphwork", "kairok", "aurel", "arcsignal", "penumbra", "zeno", "loam", "tally", "perigee", "valence", "ctrlroom", "noiseclub", "parallel", "warpwander", "lumen", "morta", "synapxe", "xibalba", "halodesk", "riff", "inesvale", "nicopark", "poppypatch", "razorline", "nexus", "starriot"];
+    const neonSlugs = ["lylyalder", "axios", "sabinepanco", "flyleaf", "headland", "elevate", "meridian", "laalamosa", "tidewell", "weft", "solway", "cinder", "coursegrade", "albedo", "corbel", "talus", "sonde", "dither-city", "asagiri", "kirigami", "bloom-decay", "thelastlight", "celestial-horizon", "solstice", "cairn", "megacityhero", "windward", "baro", "herbanium"];
+    const argonSlugs = ["rooted", "mesamarket", "echolog", "tessera", "cirro", "orova", "vyra", "auven", "nema", "velora", "orbitbeyond", "forum", "holloway", "glyphwork", "kairok", "aurel", "arcsignal", "penumbra", "zeno", "loam", "tally", "perigee", "valence", "ctrlroom", "noiseclub", "parallel", "warpwander", "lumen", "morta", "synapxe", "xibalba", "halodesk", "riff", "inesvale", "nicopark", "poppypatch", "razorline", "nexus", "starriot"];
     const terraSlugs = ["aerune", "frameone", "kinfield", "grandstand", "daymark", "radius", "pello", "avel", "landingx", "afterwalk"];
     for (const t of [...TEMPLATES, ...ARCHIVED_TEMPLATES]) {
       if (t.slug === "snoot") {
@@ -159,6 +159,8 @@ describe("gallery template data", () => {
         expect(t.model).toBe("Claude Fable 5.2 High");
       } else if (t.slug === "larkmoor") {
         expect(t.model).toBe("Gemini 4 Helium High");
+      } else if (t.slug === "caleratileworks") {
+        expect(t.model).toBe("Gemini 4 Helium xHigh");
       } else if (neonSlugs.includes(t.slug)) {
         expect(t.model).toBe("Gemini 4 Neon xHigh");
       } else if (t.slug === "midcourt") {

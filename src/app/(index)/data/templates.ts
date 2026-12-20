@@ -6091,7 +6091,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/cairn/preview-1600.webp",
     promptMarkdown: CAIRN_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
@@ -6123,7 +6123,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/megacityhero/preview-1600.webp",
     promptMarkdown: MEGACITYHERO_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
@@ -6139,7 +6139,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/windward/preview-1600.webp",
     promptMarkdown: WINDWARD_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
@@ -6155,7 +6155,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/baro/preview-1600.webp",
     promptMarkdown: BARO_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
@@ -6171,7 +6171,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/herbanium/preview-1600.webp",
     promptMarkdown: HERBANIUM_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Neon xHigh",
   }
 ,
   {
@@ -6187,7 +6187,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
     badges: ["Interactive Landing", "Responsive", "Accessible"],
     previewImage: "/templates/caleratileworks/preview-1600.webp",
     promptMarkdown: CALERATILEWORKS_PROMPT,
-    model: "Gemini 4 Argon High",
+    model: "Gemini 4 Helium xHigh",
   }
 );
 
