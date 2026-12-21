@@ -4,7 +4,7 @@ Import the **Waypoint** (Career & Recruiting) landing page template from OpenLan
 
 - **Live Reference:** https://www.openlanding.page/templates/waypoint
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/waypoint-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/waypoint.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/waypoint
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

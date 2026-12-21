@@ -4,7 +4,7 @@ Import the **FRAME/ONE** (Film & photography) landing page template from OpenLan
 
 - **Live Reference:** https://www.openlanding.page/templates/frameone
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/frameone-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/frameone.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/frameone
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

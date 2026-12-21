@@ -4,7 +4,7 @@ Import the **XIBALBA** (Botanical Reserve & Ceremony) landing page template from
 
 - **Live Reference:** https://www.openlanding.page/templates/xibalba
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/xibalba-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/xibalba.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/xibalba
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

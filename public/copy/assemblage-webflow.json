@@ -5,7 +5,7 @@
   "description": "Make the idea visible before you make it real. A mixed media material study for independent brands, built from paper, acetate, ink and one clear next step.",
   "stack": "Next.js 16 · Tailwind v4 · CSS Collage · Local Form State",
   "liveUrl": "https://www.openlanding.page/templates/assemblage",
-  "downloadUrl": "https://www.openlanding.page/downloads/assemblage.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/assemblage",
   "manifestUrl": "https://www.openlanding.page/copy/assemblage-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/assemblage-webflow-prompt.md",
   "variables": {

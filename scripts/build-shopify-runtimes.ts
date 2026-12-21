@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import * as esbuild from "esbuild";
 import { TEMPLATES } from "../src/app/(index)/data/templates";
+import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html";
+import { resolveLocalDownloadsDir } from "../src/lib/downloads/storage";
 import { SITE_URL } from "../src/lib/site";
 import { loadOrBuildWebflowManifest } from "../src/lib/webflow/loader";
 import { buildShopifyVendorChunks, VENDOR_CHUNKS, type VendorBuildMeta } from "./shopify-runtime/build-vendors";
@@ -194,9 +196,12 @@ export async function buildTemplateRuntime(
     }
   }
 
-  // Vanilla HTML template (14 templates in public/downloads/<slug>.html)
-  const htmlPath = path.join(process.cwd(), "public", "downloads", `${slug}.html`);
-  if (!fs.existsSync(htmlPath)) return null;
+  // Vanilla HTML template (14 imported-HTML templates in cache or local downloads)
+  const htmlPath = [
+    path.join(resolveImportedHtmlCacheDir(), `${slug}.html`),
+    path.join(resolveLocalDownloadsDir(), `${slug}.html`),
+  ].find((candidate) => fs.existsSync(candidate));
+  if (!htmlPath) return null;
 
   const html = fs.readFileSync(htmlPath, "utf8");
   const usesCdnGsap = /cdnjs\.cloudflare\.com\/ajax\/libs\/gsap/i.test(html);

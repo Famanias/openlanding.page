@@ -5,7 +5,7 @@
   "description": "Experimental Swiss-modernist independent type foundry and live variable typography laboratory.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/glyphwork",
-  "downloadUrl": "https://www.openlanding.page/downloads/glyphwork.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/glyphwork",
   "manifestUrl": "https://www.openlanding.page/copy/glyphwork-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/glyphwork-webflow-prompt.md",
   "variables": {

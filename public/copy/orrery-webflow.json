@@ -5,7 +5,7 @@
   "description": "The orchestration layer for teams of AI agents. A 10-slide keynote experience with clockwork motion.",
   "stack": "Next.js 16 · Tailwind v4 · GSAP Observer · Motion",
   "liveUrl": "https://www.openlanding.page/templates/orrery",
-  "downloadUrl": "https://www.openlanding.page/downloads/orrery.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/orrery",
   "manifestUrl": "https://www.openlanding.page/copy/orrery-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/orrery-webflow-prompt.md",
   "variables": {

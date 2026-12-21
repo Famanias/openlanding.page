@@ -4,7 +4,7 @@ Import the **albedo** (Digital Experience & Technology) landing page template fr
 
 - **Live Reference:** https://www.openlanding.page/templates/albedo
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/albedo-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/albedo.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/albedo
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

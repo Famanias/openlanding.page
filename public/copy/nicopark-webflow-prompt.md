@@ -4,7 +4,7 @@ Import the **Nico Park** (Industrial & Product Design) landing page template fro
 
 - **Live Reference:** https://www.openlanding.page/templates/nicopark
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/nicopark-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/nicopark.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/nicopark
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

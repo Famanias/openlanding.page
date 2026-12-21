@@ -23,7 +23,7 @@ export function findIsolationViolations(slug: string, files: SourceFile[]): Isol
     }
     for (const match of file.source.matchAll(SPECIFIER)) {
       const specifier = match[1] ?? match[2] ?? match[3];
-      if (isViolation(specifier, file.path, root)) violations.push({ path: file.path, specifier });
+      if (isViolation(specifier, file.path, root, slug)) violations.push({ path: file.path, specifier });
     }
   }
   return violations;
@@ -39,11 +39,22 @@ function isCssSourceViolation(sourceArg: string | undefined, filePath: string, r
   return resolved !== rootNoSlash && !resolved.startsWith(root);
 }
 
-function isViolation(specifier: string, filePath: string, root: string): boolean {
+const IMPORTED_HTML_HELPER_PATH = "src/lib/downloads/imported-html";
+
+function isViolation(specifier: string, filePath: string, root: string, slug: string): boolean {
   if (specifier.startsWith("@/") || specifier.startsWith("~/") || specifier.startsWith("/")) return true;
   if (!specifier.startsWith(".")) return false; // npm package
   const resolved = path.normalize(path.join(path.dirname(filePath), specifier));
-  return !resolved.startsWith(root);
+  if (resolved.startsWith(root)) return false;
+  // Imported-HTML live routes delegate to the single shared helper instead of reading public/downloads/.
+  const normalizedFilePath = filePath.replace(/\\/g, "/");
+  if (
+    normalizedFilePath === `src/app/(${slug})/${slug}/route.ts` &&
+    (resolved === IMPORTED_HTML_HELPER_PATH || resolved === `${IMPORTED_HTML_HELPER_PATH}.ts`)
+  ) {
+    return false;
+  }
+  return true;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

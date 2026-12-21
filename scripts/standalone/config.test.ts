@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { discoverStandaloneTemplates, resolveStandaloneTemplate, selectSlugs } from "./config";
+import { parseExportCliArgs } from "../export-templates";
 
 const roots: string[] = [];
 function fixture() {
@@ -45,10 +46,24 @@ describe("automatic standalone template discovery", () => {
     expect(selectSlugs(["--all"], options)).toEqual(selectSlugs([], options));
     expect(selectSlugs(["--3d"], options)).toEqual(["fresh-scene", "published"]);
     expect(selectSlugs(["--remaining"], options)).toEqual(["fresh-scene", "fresh-shop"]);
-    const downloads = path.join(root, "public/downloads");
+    const downloads = path.join(root, ".local-downloads");
     fs.mkdirSync(downloads, { recursive: true });
     fs.writeFileSync(path.join(downloads, "published.html"), "<!doctype html>");
     expect(selectSlugs(["--missing"], options)).toEqual(["missing-published"]);
+  });
+  it("defaults export-templates output to .local-downloads and rejects public/ unless --allow-public is passed", () => {
+    const root = fixture();
+    const def = parseExportCliArgs([], root);
+    expect(def.output).toBe(path.resolve(root, ".local-downloads"));
+    expect(def.upload).toBe(false);
+
+    expect(() => parseExportCliArgs(["--output", "public/downloads"], root)).toThrow(/public/i);
+    expect(() => parseExportCliArgs(["--output", path.join(root, "public", "downloads")], root)).toThrow(/public/i);
+
+    const allowed = parseExportCliArgs(["--output", "public/downloads", "--allow-public", "--upload", "calder"], root);
+    expect(allowed.output).toBe(path.resolve(root, "public/downloads"));
+    expect(allowed.upload).toBe(true);
+    expect(allowed.selectorArgs).toEqual(["calder"]);
   });
   it("leaves imported HTML route handlers out of component generation and explains explicit requests", () => {
     const root = fixture(); page(root, "provided-html", "route.ts");

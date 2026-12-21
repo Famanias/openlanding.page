@@ -5,7 +5,7 @@
   "description": "Interactive 3D urban simulation and decision intelligence platform exploring divergent futures, infrastructure disruptions, and explainable interventions.",
   "stack": "Next.js 16 · React 19 · Three.js · Zustand · Tailwind v4 · GSAP",
   "liveUrl": "https://www.openlanding.page/templates/parallel",
-  "downloadUrl": "https://www.openlanding.page/downloads/parallel.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/parallel",
   "manifestUrl": "https://www.openlanding.page/copy/parallel-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/parallel-webflow-prompt.md",
   "variables": {

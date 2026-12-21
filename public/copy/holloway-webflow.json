@@ -5,7 +5,7 @@
   "description": "Objects for the spaces we live in. Explore the HOLLOWAY modular furniture collection and interactive architectural room-design studio.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/holloway",
-  "downloadUrl": "https://www.openlanding.page/downloads/holloway.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/holloway",
   "manifestUrl": "https://www.openlanding.page/copy/holloway-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/holloway-webflow-prompt.md",
   "variables": {

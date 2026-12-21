@@ -5,7 +5,7 @@
   "description": "A desktop productivity app for focused planning, clear priorities, and beautifully structured days.",
   "stack": "Next.js 16 · React 19 · Tailwind v4 · Lucide",
   "liveUrl": "https://www.openlanding.page/templates/halodesk",
-  "downloadUrl": "https://www.openlanding.page/downloads/halodesk.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/halodesk",
   "manifestUrl": "https://www.openlanding.page/copy/halodesk-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/halodesk-webflow-prompt.md",
   "variables": {

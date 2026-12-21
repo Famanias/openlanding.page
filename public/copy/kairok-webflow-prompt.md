@@ -4,7 +4,7 @@ Import the **KAIRO K** (Digital Experience & Technology) landing page template f
 
 - **Live Reference:** https://www.openlanding.page/templates/kairok
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/kairok-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/kairok.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/kairok
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -4,7 +4,7 @@ Import the **VELORA** (Fintech & Global Payments) landing page template from Ope
 
 - **Live Reference:** https://www.openlanding.page/templates/velora
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/velora-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/velora.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/velora
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

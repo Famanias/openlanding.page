@@ -4,7 +4,7 @@ Import the **MESA MARKET** (Produce & Grocery) landing page template from OpenLa
 
 - **Live Reference:** https://www.openlanding.page/templates/mesamarket
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/mesamarket-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/mesamarket.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/mesamarket
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

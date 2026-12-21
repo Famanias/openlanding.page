@@ -4,7 +4,7 @@ Import the **Maison Vérane** (Haute Parfumerie) landing page template from Open
 
 - **Live Reference:** https://www.openlanding.page/templates/verane
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/verane-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/verane.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/verane
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

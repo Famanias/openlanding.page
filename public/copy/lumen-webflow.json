@@ -5,7 +5,7 @@
   "description": "The AI Workflow Playbook landing page featuring real-time optical glassmorphism, interactive workflow choreography, and custom shader studio.",
   "stack": "Next.js 16 · React 19 · Three.js · Tailwind v4 · GSAP",
   "liveUrl": "https://www.openlanding.page/templates/lumen",
-  "downloadUrl": "https://www.openlanding.page/downloads/lumen.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/lumen",
   "manifestUrl": "https://www.openlanding.page/copy/lumen-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/lumen-webflow-prompt.md",
   "variables": {

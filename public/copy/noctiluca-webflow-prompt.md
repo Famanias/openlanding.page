@@ -4,7 +4,7 @@ Import the **Noctiluca** (Light Museum) landing page template from OpenLandingPa
 
 - **Live Reference:** https://www.openlanding.page/templates/noctiluca
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/noctiluca-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/noctiluca.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/noctiluca
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

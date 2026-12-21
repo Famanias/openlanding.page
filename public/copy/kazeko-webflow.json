@@ -5,7 +5,7 @@
   "description": "A little wonder. A world of feeling. A Japanese-inspired animation studio with an original countryside illustration and a scroll-driven pencil-to-colour scene.",
   "stack": "Next.js 16 · SVG Illustration · CSS Motion · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/kazeko",
-  "downloadUrl": "https://www.openlanding.page/downloads/kazeko.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/kazeko",
   "manifestUrl": "https://www.openlanding.page/copy/kazeko-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/kazeko-webflow-prompt.md",
   "variables": {

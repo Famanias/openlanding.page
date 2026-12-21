@@ -4,7 +4,7 @@ Import the **RAZORLINE** (Performance Footwear & Athletics) landing page templat
 
 - **Live Reference:** https://www.openlanding.page/templates/razorline
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/razorline-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/razorline.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/razorline
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

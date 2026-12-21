@@ -5,7 +5,7 @@
   "description": "Warm, editorial photography and video portfolio for a Central New Jersey studio featuring a 5-scene rotating hero, 3D Z-axis photo tunnel, concave-cylinder reel wheel, hairline rate ledger with live photo preview, interactive session estimator, and split story lightbox.",
   "stack": "HTML · CSS · Vanilla JS",
   "liveUrl": "https://www.openlanding.page/templates/axios",
-  "downloadUrl": "https://www.openlanding.page/downloads/axios.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/axios",
   "manifestUrl": "https://www.openlanding.page/copy/axios-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/axios-webflow-prompt.md",
   "variables": {

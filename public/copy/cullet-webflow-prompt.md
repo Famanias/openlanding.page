@@ -4,7 +4,7 @@ Import the **Cullet** (3D & Design Tools) landing page template from OpenLanding
 
 - **Live Reference:** https://www.openlanding.page/templates/cullet
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/cullet-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/cullet.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/cullet
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

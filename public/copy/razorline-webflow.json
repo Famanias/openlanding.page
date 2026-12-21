@@ -5,7 +5,7 @@
   "description": "Uncompromising velocity. Engineered rebellion. Direct-to-consumer launch flagship for the RAZORLINE RL-01 performance running series.",
   "stack": "Next.js 16 · React 19 · Tailwind v4 · Lucide",
   "liveUrl": "https://www.openlanding.page/templates/razorline",
-  "downloadUrl": "https://www.openlanding.page/downloads/razorline.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/razorline",
   "manifestUrl": "https://www.openlanding.page/copy/razorline-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/razorline-webflow-prompt.md",
   "variables": {

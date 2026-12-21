@@ -4,7 +4,7 @@ Import the **AUREL** (Digital Experience & Technology) landing page template fro
 
 - **Live Reference:** https://www.openlanding.page/templates/aurel
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/aurel-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/aurel.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/aurel
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

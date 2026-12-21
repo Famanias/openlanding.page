@@ -9,7 +9,12 @@ export function openStandalone(page: Page, href: string, options?: Parameters<Pa
   if (href === "about:blank") return page.goto(href, options);
   const url = new URL(href, "http://localhost:3100");
   const [slug] = selectSlugs([url.pathname.replace(/^\/(?:templates\/)?/, "")]);
-  const file = pathToFileURL(path.resolve(process.env.STANDALONE_DIRECTORY ?? "public/downloads", `${slug}.html`));
+  const file = pathToFileURL(
+    path.resolve(
+      process.env.STANDALONE_DIRECTORY ?? process.env.DOWNLOADS_LOCAL_DIR ?? ".local-downloads",
+      `${slug}.html`,
+    ),
+  );
   file.search = url.search;
   file.hash = url.hash;
   return page.goto(file.href, options);

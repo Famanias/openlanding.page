@@ -4,7 +4,7 @@ Import the **NEMA** (Conversational AI & Creative Tools) landing page template f
 
 - **Live Reference:** https://www.openlanding.page/templates/nema
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/nema-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/nema.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/nema
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

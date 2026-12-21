@@ -4,7 +4,7 @@ Import the **FORUM** (Digital Experience & Technology) landing page template fro
 
 - **Live Reference:** https://www.openlanding.page/templates/forum
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/forum-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/forum.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/forum
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

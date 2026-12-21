@@ -5,7 +5,7 @@
   "description": "A pottery studio where you sculpt a vessel on a real-time 3D wheel: scroll to pull the clay, drag the profile, choose the glaze, then order it.",
   "stack": "Next.js 16 · React 19 · Three.js · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/tourne",
-  "downloadUrl": "https://www.openlanding.page/downloads/tourne.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/tourne",
   "manifestUrl": "https://www.openlanding.page/copy/tourne-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/tourne-webflow-prompt.md",
   "variables": {

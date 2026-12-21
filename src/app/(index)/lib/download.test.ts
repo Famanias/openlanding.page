@@ -13,8 +13,8 @@ describe("native standalone downloads",()=>{
     vi.stubGlobal("navigator",{sendBeacon});
     vi.stubGlobal("document",{createElement:()=>anchor,body:{appendChild:append}});
     await downloadStandalone("koji");
-    expect(fetcher).toHaveBeenCalledExactlyOnceWith("/downloads/koji.html",{method:"HEAD"});
-    expect(anchor.href).toBe("/downloads/koji.html");
+    expect(fetcher).toHaveBeenCalledExactlyOnceWith("/api/downloads/koji",{method:"HEAD"});
+    expect(anchor.href).toBe("/api/downloads/koji");
     expect(anchor.download).toBe("koji.html");
     expect(anchor.click).toHaveBeenCalledOnce();
     expect(anchor.remove).toHaveBeenCalledOnce();

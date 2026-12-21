@@ -5,7 +5,7 @@
   "description": "A tactile travel-memory journal for saving photos, locations, handwritten memories, and creating collectible digital postcards.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/postmark",
-  "downloadUrl": "https://www.openlanding.page/downloads/postmark.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/postmark",
   "manifestUrl": "https://www.openlanding.page/copy/postmark-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/postmark-webflow-prompt.md",
   "variables": {

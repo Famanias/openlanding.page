@@ -4,7 +4,7 @@ Import the **CTRL/ROOM** (Hardware & Productivity) landing page template from Op
 
 - **Live Reference:** https://www.openlanding.page/templates/ctrlroom
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/ctrlroom-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/ctrlroom.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/ctrlroom
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

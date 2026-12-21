@@ -5,7 +5,7 @@
   "description": "A neighborhood walking club with original photography, a draggable postcard reel, and a local walk-card maker.",
   "stack": "Next.js 16 · React 19 · TypeScript · Motion",
   "liveUrl": "https://www.openlanding.page/templates/afterwalk",
-  "downloadUrl": "https://www.openlanding.page/downloads/afterwalk.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/afterwalk",
   "manifestUrl": "https://www.openlanding.page/copy/afterwalk-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/afterwalk-webflow-prompt.md",
   "variables": {

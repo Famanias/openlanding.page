@@ -5,7 +5,7 @@
   "description": "A developer portfolio that re-routes itself. Plug into Web, Full-stack, AI, or UX/UI to re-compose the page around that discipline.",
   "stack": "Next.js 16 · React 19 · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/patchbay",
-  "downloadUrl": "https://www.openlanding.page/downloads/patchbay.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/patchbay",
   "manifestUrl": "https://www.openlanding.page/copy/patchbay-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/patchbay-webflow-prompt.md",
   "variables": {

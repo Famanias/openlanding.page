@@ -5,7 +5,7 @@
   "description": "A sound-design concept with sculptable frequency fields, interactive presets, and a visual studio for shaping ideas.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/vyra",
-  "downloadUrl": "https://www.openlanding.page/downloads/vyra.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/vyra",
   "manifestUrl": "https://www.openlanding.page/copy/vyra-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/vyra-webflow-prompt.md",
   "variables": {

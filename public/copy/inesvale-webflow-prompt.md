@@ -4,7 +4,7 @@ Import the **Ines Vale** (Fine Art & Editorial Photography) landing page templat
 
 - **Live Reference:** https://www.openlanding.page/templates/inesvale
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/inesvale-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/inesvale.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/inesvale
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

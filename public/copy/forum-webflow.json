@@ -5,7 +5,7 @@
   "description": "One intelligent system for your contacts, conversations, pipeline, and next move. An OpenLanding interactive product concept.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/forum",
-  "downloadUrl": "https://www.openlanding.page/downloads/forum.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/forum",
   "manifestUrl": "https://www.openlanding.page/copy/forum-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/forum-webflow-prompt.md",
   "variables": {

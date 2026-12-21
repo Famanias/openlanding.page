@@ -5,7 +5,7 @@
   "description": "An independent creative growth studio combining strategy, inventive creative, and a culture of experimentation.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/cirro",
-  "downloadUrl": "https://www.openlanding.page/downloads/cirro.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/cirro",
   "manifestUrl": "https://www.openlanding.page/copy/cirro-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/cirro-webflow-prompt.md",
   "variables": {

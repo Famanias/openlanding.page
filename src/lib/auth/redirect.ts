@@ -87,9 +87,12 @@ export function appendDownloadResumeParam(
 export function mapDownloadPathToAction(
   pathname: string,
 ): { dl: string; fallbackNext: string } | null {
-  const htmlMatch = /^\/downloads\/([a-z0-9-]+)\.html$/.exec(pathname);
+  const htmlMatch =
+    /^\/(?:api\/downloads\/([a-z0-9]+(?:-[a-z0-9]+)*)|downloads\/([a-z0-9]+(?:-[a-z0-9]+)*)\.html)$/.exec(
+      pathname,
+    );
   if (htmlMatch) {
-    const slug = htmlMatch[1];
+    const slug = htmlMatch[1] ?? htmlMatch[2];
     return {
       dl: `html:${slug}`,
       fallbackNext: `/landing-page-templates/${slug}`,
@@ -137,7 +140,7 @@ export function resolveDownloadTarget(
   switch (action.kind) {
     case "html":
       return {
-        href: `/downloads/${action.id}.html`,
+        href: `/api/downloads/${action.id}`,
         filename: `${action.id}.html`,
         label: "Standalone HTML",
       };

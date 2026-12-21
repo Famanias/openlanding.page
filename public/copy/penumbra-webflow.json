@@ -5,7 +5,7 @@
   "description": "Architecture, after dark. An independent architectural lighting design practice shaping how spaces are seen, felt, and remembered through light.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/penumbra",
-  "downloadUrl": "https://www.openlanding.page/downloads/penumbra.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/penumbra",
   "manifestUrl": "https://www.openlanding.page/copy/penumbra-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/penumbra-webflow-prompt.md",
   "variables": {
