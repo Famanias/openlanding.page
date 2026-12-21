@@ -4,7 +4,7 @@ Import the **ECHOLOG** (Audio & Sonic Archive) landing page template from OpenLa
 
 - **Live Reference:** https://www.openlanding.page/templates/echolog
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/echolog-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/echolog.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/echolog
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

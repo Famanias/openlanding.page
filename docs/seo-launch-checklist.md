@@ -46,7 +46,7 @@ What a human has to do, in order, for the SEO / GEO / AEO work on this branch to
 ## 5. Ongoing
 
 - [ ] **After deploys that add or change pages, run `bun run indexnow` again.** It always submits the current sitemap. To automate it, use the GitHub Actions example in [`seo.md`](seo.md#submitting-urls-via-indexnow) (not committed as a workflow).
-- [ ] **When adding a template:** give its layout a unique `title`/`description` (never the gallery's), and after `bun run build` run `bun run export:templates -- <slug>` as usual. The export watermarks the download automatically; `bun run watermark:downloads -- --check` confirms every download is watermarked. Detail page, sitemap, llms.txt, category pages and the live bar pick up new templates automatically.
+- [ ] **When adding a template:** give its layout a unique `title`/`description` (never the gallery's), and after `bun run build` run `bun run export:templates -- <slug> --upload` to export into `.local-downloads/` and upload to private R2 (see [`r2-downloads.md`](r2-downloads.md)). The export watermarks the download automatically; `bun run watermark:downloads -- --check` confirms local exports are watermarked. Detail page, sitemap, llms.txt, category pages and the live bar pick up new templates automatically.
 - [ ] **Keep the README's "100+" count and the hex colours** in `src/app/(index)/opengraph-image.tsx` and `src/app/manifest.ts` in step with reality and `tokens.css`.
 
 ## 6. Brand-name searches ("openlandingpage", "open landing page")

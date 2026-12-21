@@ -52,4 +52,43 @@ describe("findIsolationViolations", () => {
       { path: "src/app/(aerune)/aerune/escape.css", specifier: `@import "tailwindcss" source("../..")` },
     ]);
   });
+
+  test("allows only src/app/(<slug>)/<slug>/route.ts to import src/lib/downloads/imported-html", () => {
+    expect(
+      findIsolationViolations("auven", [
+        {
+          path: "src/app/(auven)/auven/route.ts",
+          source: `import { serveImportedTemplateHtml } from "../../../lib/downloads/imported-html";`,
+        },
+      ]),
+    ).toEqual([]);
+
+    expect(
+      findIsolationViolations("auven", [
+        {
+          path: "src/app/(auven)/auven/page.tsx",
+          source: `import { serveImportedTemplateHtml } from "../../../lib/downloads/imported-html";`,
+        },
+      ]),
+    ).toEqual([
+      {
+        path: "src/app/(auven)/auven/page.tsx",
+        specifier: "../../../lib/downloads/imported-html",
+      },
+    ]);
+
+    expect(
+      findIsolationViolations("auven", [
+        {
+          path: "src/app/(auven)/auven/route.ts",
+          source: `import { x } from "../../../lib/other";`,
+        },
+      ]),
+    ).toEqual([
+      {
+        path: "src/app/(auven)/auven/route.ts",
+        specifier: "../../../lib/other",
+      },
+    ]);
+  });
 });

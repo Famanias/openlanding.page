@@ -6,8 +6,8 @@ Imported templates open at `/templates/<slug>`, for example
 `http://localhost:3000/templates/orrery`. Registering a template automatically
 adds its public route at build time; legacy `/<slug>` links receive HTTP 308
 redirects. The source directory stays `src/app/(orrery)/orrery/`, and asset
-URLs under `/templates/orrery/` and downloads at `/downloads/orrery.html`
-remain unchanged.
+URLs under `/templates/orrery/` remain unchanged, and standalone HTML downloads
+are served through the auth-gated `/api/downloads/orrery` endpoint backed by private Cloudflare R2.
 
 ---
 
@@ -79,7 +79,7 @@ The importer handles all conversion steps in 2–3 seconds:
 7. **Updates All 6 Gallery Registration Points:**
    - Adds slug to `TemplateSlug` and palette to `PALETTES` in `scripts/templates.config.ts`.
    - Updates metadata in `scripts/generate-copy-bundles.ts` and writes `public/copy/<slug>-prompt.md`.
-   - Builds the site and exports `public/downloads/<slug>.html` (setting `hasDownload: true` when exported), unless `--no-export` is passed.
+   - Builds the site and exports `.local-downloads/<slug>.html` (setting `hasDownload: true` when exported), unless `--no-export` is passed; upload to private R2 with `bun run downloads:sync -- <slug>`.
    - Adds slug, prompt constant, and gallery record in `src/app/(index)/data/templates.ts`.
    - Updates template counts and slug lists in `src/app/(index)/data/templates.test.ts`.
    - Adds `/<slug>` route to `tests/e2e/templates.ts`.

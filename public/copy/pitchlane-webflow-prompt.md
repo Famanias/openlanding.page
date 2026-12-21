@@ -4,7 +4,7 @@ Import the **Pitchlane** (AI & Presentation Design) landing page template from O
 
 - **Live Reference:** https://www.openlanding.page/templates/pitchlane
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/pitchlane-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/pitchlane.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/pitchlane
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

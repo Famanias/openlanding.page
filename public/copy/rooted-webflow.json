@@ -5,7 +5,7 @@
   "description": "Keep track of watering, light, growth, and routines for every plant you love.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/rooted",
-  "downloadUrl": "https://www.openlanding.page/downloads/rooted.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/rooted",
   "manifestUrl": "https://www.openlanding.page/copy/rooted-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/rooted-webflow-prompt.md",
   "variables": {

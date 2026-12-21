@@ -5,7 +5,7 @@
   "description": "Autonomous hadal exploration vehicles engineered for the 11,000-metre breach. Pinned hydrostatic dive stage with live pressure gauge, water-column absorption, and procedural acoustic sonar.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · Canvas Sonar · Hydrostatic Physics",
   "liveUrl": "https://www.openlanding.page/templates/bathys",
-  "downloadUrl": "https://www.openlanding.page/downloads/bathys.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/bathys",
   "manifestUrl": "https://www.openlanding.page/copy/bathys-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/bathys-webflow-prompt.md",
   "variables": {

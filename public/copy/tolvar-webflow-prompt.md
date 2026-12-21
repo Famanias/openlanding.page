@@ -4,7 +4,7 @@ Import the **TOLVAR EARTHWORKS** (Excavation & Site Work) landing page template 
 
 - **Live Reference:** https://www.openlanding.page/templates/tolvar
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/tolvar-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/tolvar.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/tolvar
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

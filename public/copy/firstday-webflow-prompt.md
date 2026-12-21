@@ -4,7 +4,7 @@ Import the **FIRSTDAY** (Education & Career Exploration) landing page template f
 
 - **Live Reference:** https://www.openlanding.page/templates/firstday
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/firstday-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/firstday.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/firstday
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

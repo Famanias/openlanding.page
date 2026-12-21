@@ -4,7 +4,7 @@ Import the **LOOPHOUSE** (Workshop & Tool Library) landing page template from Op
 
 - **Live Reference:** https://www.openlanding.page/templates/loophouse
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/loophouse-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/loophouse.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/loophouse
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

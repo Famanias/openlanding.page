@@ -4,7 +4,7 @@ Import the **TRACE** (Urban Systems) landing page template from OpenLandingPage 
 
 - **Live Reference:** https://www.openlanding.page/templates/trace
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/trace-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/trace.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/trace
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

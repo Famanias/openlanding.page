@@ -5,7 +5,7 @@
   "description": "Grown, not made. An interactive 3D macro experience through living mycelium networks: scroll descends from the fruiting mushroom into the subterranean web that LOAM cultivates into custom molded packaging.",
   "stack": "Next.js 16 · React 19 · Three.js WebGL · GSAP · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/loam",
-  "downloadUrl": "https://www.openlanding.page/downloads/loam.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/loam",
   "manifestUrl": "https://www.openlanding.page/copy/loam-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/loam-webflow-prompt.md",
   "variables": {

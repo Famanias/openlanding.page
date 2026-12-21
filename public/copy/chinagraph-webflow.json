@@ -5,7 +5,7 @@
   "description": "Marked for keeps. A deadstock fashion label edited on a contact sheet: a loupe sweeps the roll, six frames get looped in grease pencil, and each enlarges to a full-screen look in a strobe flash.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · AI-generated stills · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/chinagraph",
-  "downloadUrl": "https://www.openlanding.page/downloads/chinagraph.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/chinagraph",
   "manifestUrl": "https://www.openlanding.page/copy/chinagraph-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/chinagraph-webflow-prompt.md",
   "variables": {

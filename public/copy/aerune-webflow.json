@@ -5,7 +5,7 @@
   "description": "A fictional workplace air intelligence platform explored through an interactive building day.",
   "stack": "Next.js 16 · React 19 · TypeScript · CSS motion",
   "liveUrl": "https://www.openlanding.page/templates/aerune",
-  "downloadUrl": "https://www.openlanding.page/downloads/aerune.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/aerune",
   "manifestUrl": "https://www.openlanding.page/copy/aerune-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/aerune-webflow-prompt.md",
   "variables": {

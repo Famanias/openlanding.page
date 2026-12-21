@@ -151,11 +151,11 @@ Nothing is server-rendered into template pages, so this is unaffected by `cacheC
 
 - `scripts/standalone/export.ts` re-renders each page from source and copies only styles, metadata and inline `document.documentElement` initialisation scripts from the prerendered HTML. Next `<script src>` chunks, instrumentation included, are not copied. The bar exists only in the live browser DOM, so exports cannot contain it.
 - The bar's host element and the injected `<script>` both carry `data-olp-chrome`, so the exporter's `[data-olp-chrome]` stripping (Task C) is a second line of defence.
-- Verified by exporting `orrery` after a build and grepping `public/downloads/orrery.html` for `olp-template-bar` and `data-olp-chrome` (no matches). The regenerated file was then restored with `git checkout`.
+- Verified by exporting `orrery` after a build into `.local-downloads/orrery.html` and grepping for `olp-template-bar` and `data-olp-chrome` (no matches).
 
 ### Static-HTML templates
 
-auven, cirro, echolog, khora, nema, orova, pitchlane, rooted, stillwater, strata, velora and vyra are `route.ts` handlers that return `public/downloads/<slug>.html` as-is, so Next's client instrumentation never runs there. Each handler now inserts `<script src="/olp-template-bar.js" defer data-olp-chrome></script>` before `</body>` in the response. That's a string constant, so isolation holds (no imports). The file on disk, which is also the download, is never modified, and the same shared script renders the bar. A new static template should copy those three lines.
+auven, axios, cirro, echolog, khora, meridian, nema, orova, pitchlane, rooted, stillwater, strata, velora and vyra are `route.ts` handlers that delegate to `serveImportedTemplateHtml("<slug>")` (`src/lib/downloads/imported-html.ts`), reading from `.openlanding-page/imported-html/<slug>.html` (fetched from private R2 during `prebuild`) or `.local-downloads/<slug>.html`. Because Next's client instrumentation never runs there, `serveImportedTemplateHtml` inserts `<script src="/olp-template-bar.js" defer data-olp-chrome></script>` before `</body>` in the response only; the stored R2 download bundle is never modified.
 
 ### Behaviour and robustness
 
@@ -169,7 +169,7 @@ Tests: `src/lib/template-bar.test.ts` (path matching, title map, runtime against
 
 Existing template e2e suites now see the bar after `load`. It is a small pill at the bottom of the viewport, so a test that clicks something underneath it can set `localStorage["olp:template-bar:dismissed"] = "1"` with `page.addInitScript` first.
 
-The static templates' "live route equals download" e2e checks (rooted, echolog, stillwater, `imported-html-templates`, `template-routing`) now expect `withTemplateBar(download)` from `tests/e2e/template-bar.helpers.ts` for `/templates/<slug>`, and still require `/downloads/<slug>.html` to be byte-identical.
+The static templates' "live route equals download" e2e checks (rooted, echolog, stillwater, `imported-html-templates`, `template-routing`) expect `withTemplateBar(download)` from `tests/e2e/template-bar.helpers.ts` for `/templates/<slug>`, and require authenticated `/api/downloads/<slug>` responses to remain byte-identical to the local bundle when `.local-downloads/` is populated.
 
 ## Template detail pages
 
@@ -186,7 +186,7 @@ The live template at `/templates/<slug>` is a fictional brand page (e.g. "CALDER
   - H1 `<Title> landing page template` and the summary
   - the gallery capture (1600×900 attributes, cropped 16:9 from the top like the cards) with descriptive alt text
   - a facts list: industry, stack, categories linking to `categoryHubPath(id)`, badges as "Features", created date, AI model, MIT license
-  - actions: View live template, Copy prompt (a small client island whose label is server-rendered), Open prompt (Markdown) at `/copy/<slug>-prompt.md`, and Download HTML at `/downloads/<slug>.html` only when `hasDownload`. Download is a plain `download` link with `rel="nofollow"` (and `/downloads/*` sends `X-Robots-Tag: noindex, nofollow`).
+  - actions: View live template, Copy prompt (a small client island whose label is server-rendered), Open prompt (Markdown) at `/copy/<slug>-prompt.md`, and Download HTML at `/api/downloads/<slug>` (`rel="nofollow"`, auth-gated) only when `hasDownload`.
   - the numbered "How to use this template with an AI coding agent" steps
   - a 4-question FAQ
   - related templates linking to their detail pages
@@ -208,13 +208,13 @@ The live template at `/templates/<slug>` is a fictional brand page (e.g. "CALDER
 
 ## Download watermark and attribution
 
-Standalone HTML files in `public/downloads/<slug>.html` are automatically watermarked by `scripts/standalone/watermark.ts` (`watermarkHtml`), invoked both during export (`scripts/standalone/export.ts`) and across all committed downloads via `bun run watermark:downloads` (`scripts/watermark-downloads.ts`):
+Standalone HTML files exported to `.local-downloads/<slug>.html` (and synced to private Cloudflare R2 via `bun run downloads:sync`) are automatically watermarked by `scripts/standalone/watermark.ts` (`watermarkHtml`), invoked both during export (`scripts/standalone/export.ts`) and via `bun run watermark:downloads` (`scripts/watermark-downloads.ts`):
 
 - **MIT license header:** Inserted immediately after `<!DOCTYPE html>` (above any existing generator comment) with the template title from `TEMPLATES` (falling back to `<title>`), canonical template URL (`https://www.openlanding.page/templates/<slug>`), `Copyright (c) 2026 Famanias`, and the full MIT permission text from `LICENSE`.
 - **Generator meta:** Ensures `<head>` contains exactly one `<meta name="generator" content="openlanding.page">`.
 - **Optional footer attribution:** Injects a small, centred, font- and color-inheriting `<p data-olp-credit>` right before `</body>` linking plainly (no `rel="nofollow"`) to `/templates/<slug>` and `https://www.openlanding.page/`, preceded by an HTML comment noting that attribution is optional under MIT and may be removed. The visible text is generic ("Built from a free landing page template on openlanding.page"); the template's name is only in the link's `title`, so the credit never duplicates a template's own link names or copy (that broke strict selectors such as synapxe's and warpwander's brand-link checks in `bun run verify:exports`).
 - **Gallery chrome stripping:** `stripOlpChrome` removes any element carrying `data-olp-chrome` (and its nested contents) while ignoring occurrences inside comments, `<script>`, `<style>`, or unrelated attributes, so live-page gallery bars never ship in downloaded HTML.
-- **Idempotency & download paths:** Markers (`openlanding.page:license`, `name="generator"`, `data-olp-credit`) update in place so running twice produces identical output. Gallery downloads in `src/app/(index)/lib/download.ts` stream `/downloads/<slug>.html` directly without producing zip or source bundles.
+- **Idempotency & download paths:** Markers (`openlanding.page:license`, `name="generator"`, `data-olp-credit`) update in place so running twice produces identical output. Gallery downloads in `src/app/(index)/lib/download.ts` verify availability via same-origin `HEAD /api/downloads/<slug>` and download via `/api/downloads/<slug>` (302 presigned private R2 redirect in production; streamed from `.local-downloads/` locally). See [`r2-downloads.md`](r2-downloads.md).
 
 
 ## Brand name and About page

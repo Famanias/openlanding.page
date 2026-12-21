@@ -5,7 +5,7 @@
   "description": "Guided eight-thousand-metre expeditions planned with precision. A live route room for peaks, camp rhythm, support and return.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · SVG Planner · Motion",
   "liveUrl": "https://www.openlanding.page/templates/hiyas",
-  "downloadUrl": "https://www.openlanding.page/downloads/hiyas.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/hiyas",
   "manifestUrl": "https://www.openlanding.page/copy/hiyas-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/hiyas-webflow-prompt.md",
   "variables": {

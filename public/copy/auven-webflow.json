@@ -5,7 +5,7 @@
   "description": "A premium outsourcing partner combining elite global talent with seamless operational integration.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/auven",
-  "downloadUrl": "https://www.openlanding.page/downloads/auven.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/auven",
   "manifestUrl": "https://www.openlanding.page/copy/auven-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/auven-webflow-prompt.md",
   "variables": {

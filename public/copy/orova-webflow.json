@@ -5,7 +5,7 @@
   "description": "An independent creative practice exploring identity, objects, imagery, and the spaces in between.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/orova",
-  "downloadUrl": "https://www.openlanding.page/downloads/orova.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/orova",
   "manifestUrl": "https://www.openlanding.page/copy/orova-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/orova-webflow-prompt.md",
   "variables": {

@@ -5,7 +5,6 @@ import { RAW_TEMPLATES } from "./src/app/(index)/data/templates";
 import { createTemplateRouting } from "./src/lib/template-routing";
 import { templateCanonicalHeaders } from "./src/lib/seo";
 import { SITE_URL } from "./src/lib/site";
-import { PRIVATE_AUTH_HEADERS } from "./src/lib/auth/session";
 
 const APEX_HOST_REGEX = new URL(SITE_URL).hostname.replace(/^www\./, "").replace(/\./g, "\\.");
 
@@ -25,8 +24,8 @@ const nextConfig: NextConfig = {
   },
   partialPrefetching: true,
   outputFileTracingExcludes: {
-    "/api/**": ["./public/downloads/**"],
-    "/mcp": ["./public/downloads/**", "./public/copy/**", "./public/gallery/**"],
+    "/api/**": ["./public/downloads/**", "./.local-downloads/**", "./.openlanding-page/**"],
+    "/mcp": ["./public/downloads/**", "./.local-downloads/**", "./.openlanding-page/**", "./public/copy/**", "./public/gallery/**"],
     "/about.md": ["./public/**"],
     "/pricing.md": ["./public/**"],
     "/figma-plugin.md": ["./public/**"],
@@ -54,11 +53,21 @@ const nextConfig: NextConfig = {
       ...templateCanonicalHeaders(RAW_TEMPLATES.filter(template => !template.archived).map(template => template.slug)),
       {
         source: "/downloads/:path*",
-        headers: Object.entries(PRIVATE_AUTH_HEADERS).map(([key, value]) => ({ key, value })),
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
       },
       {
         source: "/:prefix+/:og(opengraph-image.*|twitter-image.*)",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
+        source: "/api/downloads/:slug",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
       },
     ];
   },

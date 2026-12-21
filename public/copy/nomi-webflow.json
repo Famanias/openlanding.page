@@ -5,7 +5,7 @@
   "description": "A light, plastic-tinted mobile workspace landing page for tutoring studios, built around a pinned phone that unlocks four moments.",
   "stack": "Next.js 16 · Tailwind v4 · CSS/DOM Phone UI · Local Form State",
   "liveUrl": "https://www.openlanding.page/templates/nomi",
-  "downloadUrl": "https://www.openlanding.page/downloads/nomi.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/nomi",
   "manifestUrl": "https://www.openlanding.page/copy/nomi-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/nomi-webflow-prompt.md",
   "variables": {

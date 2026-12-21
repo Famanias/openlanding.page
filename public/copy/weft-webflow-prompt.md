@@ -4,7 +4,7 @@ Import the **weft** (Digital Experience & Technology) landing page template from
 
 - **Live Reference:** https://www.openlanding.page/templates/weft
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/weft-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/weft.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/weft
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -4,7 +4,7 @@ Import the **Jules Mercer** (Creative Development & 3D Web) landing page templat
 
 - **Live Reference:** https://www.openlanding.page/templates/mercer
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/mercer-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/mercer.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/mercer
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

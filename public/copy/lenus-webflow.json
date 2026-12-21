@@ -5,7 +5,7 @@
   "description": "Reality is just the start. A creative studio with a procedural optical lens, explodable assembly, focus controls and an accessible still preview.",
   "stack": "Next.js 16 · React 19 · Three.js · TypeScript · Tailwind CSS",
   "liveUrl": "https://www.openlanding.page/templates/lenus",
-  "downloadUrl": "https://www.openlanding.page/downloads/lenus.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/lenus",
   "manifestUrl": "https://www.openlanding.page/copy/lenus-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/lenus-webflow-prompt.md",
   "variables": {

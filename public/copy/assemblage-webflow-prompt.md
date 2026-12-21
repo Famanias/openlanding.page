@@ -4,7 +4,7 @@ Import the **ASSEMBLAGE** (Brand Direction & Creative Strategy) landing page tem
 
 - **Live Reference:** https://www.openlanding.page/templates/assemblage
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/assemblage-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/assemblage.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/assemblage
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

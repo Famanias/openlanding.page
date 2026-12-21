@@ -4,7 +4,7 @@ Import the **PARALLEL** (AI & Simulation) landing page template from OpenLanding
 
 - **Live Reference:** https://www.openlanding.page/templates/parallel
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/parallel-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/parallel.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/parallel
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

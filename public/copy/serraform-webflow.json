@@ -5,7 +5,7 @@
   "description": "Design Fold 16 in your browser: shape sixteen connected felt panels, mix custom colors with an interactive wheel, choose original prints or local artwork, and prepare a room brief.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/serraform",
-  "downloadUrl": "https://www.openlanding.page/downloads/serraform.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/serraform",
   "manifestUrl": "https://www.openlanding.page/copy/serraform-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/serraform-webflow-prompt.md",
   "variables": {

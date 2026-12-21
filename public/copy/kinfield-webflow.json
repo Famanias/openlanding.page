@@ -5,7 +5,7 @@
   "description": "A movement studio presented as a tactile portrait study, with an interactive atlas and illustrative session preview.",
   "stack": "Next.js 16 · React 19 · TypeScript · GSAP · Animate UI",
   "liveUrl": "https://www.openlanding.page/templates/kinfield",
-  "downloadUrl": "https://www.openlanding.page/downloads/kinfield.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/kinfield",
   "manifestUrl": "https://www.openlanding.page/copy/kinfield-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/kinfield-webflow-prompt.md",
   "variables": {

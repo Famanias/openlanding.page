@@ -5,7 +5,7 @@
   "description": "A European sleeper-train booking page where the window is the interface and scroll is the speed of the journey.",
   "stack": "Next.js 16 ? Raw WebGL2 ? CSS Motion ? Local Form State",
   "liveUrl": "https://www.openlanding.page/templates/nightline",
-  "downloadUrl": "https://www.openlanding.page/downloads/nightline.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/nightline",
   "manifestUrl": "https://www.openlanding.page/copy/nightline-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/nightline-webflow-prompt.md",
   "variables": {

@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { buildDownloadGateResponse, isBrowserDocumentNavigation } from "./guard";
+import { getCanonicalAuthRedirectUrl } from "./oauth";
 import {
   appendDownloadResumeParam,
   mapDownloadPathToAction,
@@ -131,9 +132,20 @@ describe("redirect & download action sanitizers", () => {
   });
 
   it("maps download paths and resolves targets", () => {
+    expect(mapDownloadPathToAction("/api/downloads/calder")).toEqual({
+      dl: "html:calder",
+      fallbackNext: "/landing-page-templates/calder",
+    });
     expect(mapDownloadPathToAction("/downloads/calder.html")).toEqual({
       dl: "html:calder",
       fallbackNext: "/landing-page-templates/calder",
+    });
+    expect(
+      resolveDownloadTarget({ kind: "html", id: "calder" }),
+    ).toEqual({
+      href: "/api/downloads/calder",
+      filename: "calder.html",
+      label: "Standalone HTML",
     });
     expect(
       resolveDownloadTarget({ kind: "elementor", id: "calder" }),
@@ -146,7 +158,7 @@ describe("redirect & download action sanitizers", () => {
 
 describe("download gate guard", () => {
   it("returns 401 JSON for HEAD, curl, and cors fetch", async () => {
-    const headReq = new Request("http://localhost:3000/downloads/calder.html", {
+    const headReq = new Request("http://localhost:3000/api/downloads/calder", {
       method: "HEAD",
     });
     expect(isBrowserDocumentNavigation(headReq)).toBe(false);
@@ -156,13 +168,13 @@ describe("download gate guard", () => {
     expect(headRes.headers.get("vary")).toBe("Cookie");
     expect(headRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
 
-    const curlReq = new Request("http://localhost:3000/downloads/calder.html", {
+    const curlReq = new Request("http://localhost:3000/api/downloads/calder", {
       method: "GET",
       headers: { accept: "*/*" },
     });
     expect(buildDownloadGateResponse(curlReq).status).toBe(401);
 
-    const corsReq = new Request("http://localhost:3000/downloads/calder.html", {
+    const corsReq = new Request("http://localhost:3000/api/downloads/calder", {
       method: "GET",
       headers: { accept: "text/html", "sec-fetch-mode": "cors" },
     });
@@ -170,7 +182,7 @@ describe("download gate guard", () => {
   });
 
   it("returns 302 redirect to /login for browser document navigation", () => {
-    const navReq = new Request("http://localhost:3000/downloads/calder.html", {
+    const navReq = new Request("http://localhost:3000/api/downloads/calder", {
       method: "GET",
       headers: {
         accept: "text/html,application/xhtml+xml",
@@ -186,5 +198,78 @@ describe("download gate guard", () => {
     expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(res.headers.get("vary")).toBe("Cookie");
     expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+  });
+});
+
+describe("getCanonicalAuthRedirectUrl", () => {
+  const originalAuthUrl = process.env.AUTH_URL;
+
+  afterEach(() => {
+    if (originalAuthUrl === undefined) {
+      delete process.env.AUTH_URL;
+    } else {
+      process.env.AUTH_URL = originalAuthUrl;
+    }
+  });
+
+  it("returns null when origins match or AUTH_URL is unset", () => {
+    delete process.env.AUTH_URL;
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request("https://openlanding.page/api/auth/google?next=/"),
+      ),
+    ).toBeNull();
+
+    process.env.AUTH_URL = "https://www.openlanding.page";
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request("https://www.openlanding.page/api/auth/google?next=/"),
+      ),
+    ).toBeNull();
+  });
+
+  it("returns canonical URL preserving query params on origin mismatch", () => {
+    process.env.AUTH_URL = "https://www.openlanding.page";
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request(
+          "https://openlanding.page/api/auth/google?next=%2Fpricing&dl=html%3Acalder",
+        ),
+      ),
+    ).toBe(
+      "https://www.openlanding.page/api/auth/google?next=%2Fpricing&dl=html%3Acalder",
+    );
+
+    process.env.AUTH_URL = "http://localhost:3000";
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request("http://127.0.0.1:3000/api/auth/github?next=%2F"),
+      ),
+    ).toBe("http://localhost:3000/api/auth/github?next=%2F");
+  });
+
+  it("respects x-forwarded-host and x-forwarded-proto", () => {
+    process.env.AUTH_URL = "https://www.openlanding.page";
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request("http://127.0.0.1:3000/api/auth/google?next=/", {
+          headers: {
+            "x-forwarded-host": "www.openlanding.page, proxy.internal",
+            "x-forwarded-proto": "https, http",
+          },
+        }),
+      ),
+    ).toBeNull();
+
+    expect(
+      getCanonicalAuthRedirectUrl(
+        new Request("http://127.0.0.1:3000/api/auth/google?next=/", {
+          headers: {
+            "x-forwarded-host": "openlanding.page",
+            "x-forwarded-proto": "https",
+          },
+        }),
+      ),
+    ).toBe("https://www.openlanding.page/api/auth/google?next=/");
   });
 });

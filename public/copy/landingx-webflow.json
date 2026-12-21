@@ -5,7 +5,7 @@
   "description": "An editorial showcase for a landing-page agent skill, with a filterable project index and six ready-to-fill 16:9 image slots.",
   "stack": "Next.js 16 · React 19 · Native Motion",
   "liveUrl": "https://www.openlanding.page/templates/landingx",
-  "downloadUrl": "https://www.openlanding.page/downloads/landingx.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/landingx",
   "manifestUrl": "https://www.openlanding.page/copy/landingx-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/landingx-webflow-prompt.md",
   "variables": {

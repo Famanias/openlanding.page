@@ -45,8 +45,9 @@ redirect with HTTP 308, preserving queries and browser fragments. Registered
 templates receive these routes automatically when the app is built.
 
 The source remains at `src/app/(orrery)/orrery/`. Media under
-`/templates/orrery/`, previews under `/gallery/`, copy bundles under `/copy/`,
-and `/downloads/orrery.html` keep their existing locations.
+`/templates/orrery/`, previews under `/gallery/`, and copy bundles under `/copy/`
+keep their existing locations; standalone HTML downloads are served via auth-gated
+`/api/downloads/<slug>` backed by private Cloudflare R2 (see [docs/r2-downloads.md](docs/r2-downloads.md)).
 
 - **Framework:** [Next.js 16](https://nextjs.org) (App Router, Server Components)
 - **Runtime &amp; Package Manager:** [Bun](https://bun.sh) (`1.3.11`+)
@@ -116,7 +117,7 @@ Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTIN
 
 ## License &amp; Community Scope
 
-Repository source code, built-in gallery templates (`src/app/(template_name)/` and `public/downloads/`), and optional standalone HTML templates explicitly contributed through the Community submission workflow are licensed under the [MIT License](LICENSE).
+Repository source code, built-in gallery templates (`src/app/(template_name)/` and their standalone HTML downloads), and optional standalone HTML templates explicitly contributed through the Community submission workflow are licensed under the [MIT License](LICENSE).
 
 - **Curated Templates &amp; Contributed HTML:** Licensed under the [MIT License](LICENSE) for personal and commercial use, modification, and redistribution with preserved copyright and permission notices.
 - **Community Website Listings:** External websites listed in the **Community** tab retain their own copyright, branding, and terms of service. Submitting or displaying a website link and preview screenshot in the Community gallery does **not** grant an MIT license over the linked website.

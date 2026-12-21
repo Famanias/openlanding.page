@@ -5,7 +5,7 @@
   "description": "An original 16-bit-inspired side-scrolling pixel adventure and interactive concept showcasing the Analogue Pocket multi-format handheld.",
   "stack": "Next.js 16 · React 19 · Canvas 2D · GSAP · Web Audio",
   "liveUrl": "https://www.openlanding.page/templates/warpwander",
-  "downloadUrl": "https://www.openlanding.page/downloads/warpwander.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/warpwander",
   "manifestUrl": "https://www.openlanding.page/copy/warpwander-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/warpwander-webflow-prompt.md",
   "variables": {

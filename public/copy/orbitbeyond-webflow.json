@@ -5,7 +5,7 @@
   "description": "Standalone cinematic concept experience for ORBIT &amp; BEYOND, a speculative 2045 lunar weekend expedition company in the OpenLanding collection.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/orbitbeyond",
-  "downloadUrl": "https://www.openlanding.page/downloads/orbitbeyond.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/orbitbeyond",
   "manifestUrl": "https://www.openlanding.page/copy/orbitbeyond-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/orbitbeyond-webflow-prompt.md",
   "variables": {

@@ -5,7 +5,7 @@
   "description": "ZENO is an independent creative practice building identities, campaigns, and digital experiences for brands ready to challenge convention.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/zeno",
-  "downloadUrl": "https://www.openlanding.page/downloads/zeno.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/zeno",
   "manifestUrl": "https://www.openlanding.page/copy/zeno-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/zeno-webflow-prompt.md",
   "variables": {
