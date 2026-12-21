@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { RAW_TEMPLATES } from "../../src/app/(index)/data/templates";
 import { resolveLocalDownloadsDir } from "../../src/lib/downloads/storage";
+import { resolveRouteDir } from "../template-files";
 
 export type StandaloneSlug = string;
 export type TemplateRegistration = {
@@ -27,7 +28,8 @@ function inside(file: string, directory: string) {
 }
 function componentTemplate(template: TemplateRegistration, root: string): StandaloneTemplate | undefined {
   validateSlug(template.slug);
-  const directory = path.resolve(root, "src/app", `(${template.slug})`, template.slug);
+  const routeDir = resolveRouteDir(template.slug);
+  const directory = path.resolve(root, "src/app", `(${routeDir})`, routeDir);
   const entry = PAGE_FILES.map(file => path.join(directory, file)).find(file => fs.existsSync(file) && fs.statSync(file).isFile());
   if (!entry) return undefined;
   const project = fs.realpathSync(root);

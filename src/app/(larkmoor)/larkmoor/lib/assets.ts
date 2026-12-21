@@ -1,6 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
-
 export interface AssetAvailability {
   images: Record<string, string>;
   videos: Record<string, string>;
@@ -44,47 +41,17 @@ const AISTUDIO_ASSET_PATHS: Partial<Record<(typeof IMAGE_FILES)[number], string>
   'inquire-gate.png': '/templates/larkmoor/aistudio/inquire-gate_1333c989.png',
 };
 
-const VIDEO_FILES = [
-  'clips/hero-dawn-loop.mp4',
-  'clips/course-flyover.mp4',
-  'clips/social-reel-vertical.mp4',
-] as const;
-
 /**
- * Inspects public/assets on the server so that:
- * - Any asset dropped into public/templates/larkmoor/<filename> (or mapped in public/templates/larkmoor/aistudio/)
- *   automatically renders as a real image/video.
- * - Missing assets render styled architectural placeholders without triggering browser 404 console errors.
+ * Returns the static asset availability map without Node built-ins
+ * so both Next.js and standalone browser bundles can import it directly.
  */
 export function resolveAvailableAssets(): AssetAvailability {
-  const publicDir = path.join(process.cwd(), 'public');
   const images: Record<string, string> = {};
-  const videos: Record<string, string> = {};
-
   for (const filename of IMAGE_FILES) {
-    const primaryDisk = path.join(publicDir, 'assets', filename);
-    const incomingDisk = path.join(publicDir, 'assets', 'incoming', 'larkmoor', filename);
     const studioRel = AISTUDIO_ASSET_PATHS[filename];
-    const studioDisk = studioRel ? path.join(publicDir, studioRel.replace(/^\//, '')) : null;
-
-    if (fs.existsSync(primaryDisk)) {
-      images[filename] = `/templates/larkmoor/${filename}`;
-    } else if (studioRel && studioDisk && fs.existsSync(studioDisk)) {
+    if (studioRel) {
       images[filename] = studioRel;
-    } else if (fs.existsSync(incomingDisk)) {
-      images[filename] = `/templates/larkmoor/incoming/larkmoor/${filename}`;
     }
   }
-
-  for (const relPath of VIDEO_FILES) {
-    const primaryDisk = path.join(publicDir, 'assets', relPath);
-    const rootDisk = path.join(publicDir, relPath);
-    if (fs.existsSync(primaryDisk)) {
-      videos[relPath] = `/templates/larkmoor/${relPath}`;
-    } else if (fs.existsSync(rootDisk)) {
-      videos[relPath] = `/${relPath}`;
-    }
-  }
-
-  return { images, videos };
+  return { images, videos: {} };
 }
