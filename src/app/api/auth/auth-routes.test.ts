@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as usersDownloads from "../../../lib/db/users-downloads";
 import {
   OAUTH_STATE_COOKIE_NAME,
   SESSION_COOKIE_NAME,
@@ -289,5 +290,145 @@ describe("auth API routes", () => {
     );
     expect(ghRes.headers.get("cache-control")).toBe("private, no-store");
     expect(ghRes.headers.get("set-cookie")).toBeNull();
+  });
+
+  it("drops unverified Google email and skips unverified GitHub primary email", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    const gState = await signOAuthStateToken(
+      {
+        v: 1,
+        provider: "google",
+        state: "g-unverified",
+        codeVerifier: "v1",
+        next: "/",
+        dl: null,
+        iat: now,
+        exp: now + 600,
+      },
+      TEST_SECRET,
+    );
+    const ghState = await signOAuthStateToken(
+      {
+        v: 1,
+        provider: "github",
+        state: "gh-unverified",
+        codeVerifier: "v2",
+        next: "/",
+        dl: null,
+        iat: now,
+        exp: now + 600,
+      },
+      TEST_SECRET,
+    );
+
+    globalThis.fetch = vi.fn(async (input) => {
+      const url = String(input);
+      if (url.includes("oauth2.googleapis.com/token")) {
+        return new Response(JSON.stringify({ access_token: "g-tok" }), { status: 200 });
+      }
+      if (url.includes("openidconnect.googleapis.com/v1/userinfo")) {
+        return new Response(
+          JSON.stringify({
+            sub: "u1",
+            name: "Unverified Google",
+            email: "spoof@example.com",
+            email_verified: false,
+          }),
+          { status: 200 },
+        );
+      }
+      if (url.includes("github.com/login/oauth/access_token")) {
+        return new Response(JSON.stringify({ access_token: "gh-tok" }), { status: 200 });
+      }
+      if (url === "https://api.github.com/user") {
+        return new Response(
+          JSON.stringify({ id: 888, login: "octo", name: "Octo", email: "public-unverified@example.com" }),
+          { status: 200 },
+        );
+      }
+      if (url === "https://api.github.com/user/emails") {
+        return new Response(
+          JSON.stringify([
+            { email: "unverified@example.com", primary: true, verified: false },
+            { email: "verified-secondary@example.com", primary: false, verified: true },
+          ]),
+          { status: 200 },
+        );
+      }
+      return new Response("Not Found", { status: 404 });
+    }) as typeof fetch;
+
+    const gRes = await googleCallback(
+      new Request("http://localhost:3000/api/auth/google/callback?code=c&state=g-unverified", {
+        headers: { cookie: `${OAUTH_STATE_COOKIE_NAME}=${gState}` },
+      }),
+    );
+    expect(gRes.status).toBe(302);
+    const gToken = /olp_session=([^;]+)/.exec(gRes.headers.get("set-cookie") ?? "")?.[1];
+    expect((await verifySessionToken(gToken, TEST_SECRET))?.email).toBeNull();
+
+    const ghRes = await githubCallback(
+      new Request("http://localhost:3000/api/auth/github/callback?code=c&state=gh-unverified", {
+        headers: { cookie: `${OAUTH_STATE_COOKIE_NAME}=${ghState}` },
+      }),
+    );
+    expect(ghRes.status).toBe(302);
+    const ghToken = /olp_session=([^;]+)/.exec(ghRes.headers.get("set-cookie") ?? "")?.[1];
+    expect((await verifySessionToken(ghToken, TEST_SECRET))?.email).toBe("verified-secondary@example.com");
+  });
+
+  it("does not lock out OAuth login when DB persistence throws", async () => {
+    vi.spyOn(usersDownloads, "persistOAuthCallbackSafe").mockRejectedValueOnce(new Error("neon down"));
+    const now = Math.floor(Date.now() / 1000);
+    const stateToken = await signOAuthStateToken(
+      {
+        v: 1,
+        provider: "google",
+        state: "state-db-fail",
+        codeVerifier: "verifier-db-fail",
+        next: "/",
+        dl: null,
+        iat: now,
+        exp: now + 600,
+      },
+      TEST_SECRET,
+    );
+    globalThis.fetch = vi.fn(async (input) => {
+      const url = String(input);
+      if (url.includes("oauth2.googleapis.com/token")) {
+        return new Response(JSON.stringify({ access_token: "g-tok" }), { status: 200 });
+      }
+      if (url.includes("openidconnect.googleapis.com/v1/userinfo")) {
+        return new Response(
+          JSON.stringify({ sub: "999", name: "User", email: "user@example.com", email_verified: true }),
+          { status: 200 },
+        );
+      }
+      return new Response("Not Found", { status: 404 });
+    }) as typeof fetch;
+
+    const res = await googleCallback(
+      new Request("http://localhost:3000/api/auth/google/callback?code=ok&state=state-db-fail", {
+        headers: { cookie: `${OAUTH_STATE_COOKIE_NAME}=${stateToken}` },
+      }),
+    );
+    expect(res.status).toBe(302);
+    expect(res.headers.get("location")).toBe("http://localhost:3000/");
+    const token = /olp_session=([^;]+)/.exec(res.headers.get("set-cookie") ?? "")?.[1];
+    expect((await verifySessionToken(token, TEST_SECRET))?.id).toBe("google:999");
+  });
+
+  it("keeps olp_oauth_state cookie under 3500 bytes even with 10KB query params", async () => {
+    const huge = "a".repeat(2500);
+    const res = await googleStart(
+      new Request(
+        `http://localhost:3000/api/auth/google?next=/templates/calder&utm_source=${huge}&utm_medium=${huge}&utm_campaign=${huge}&utm_term=${huge}`,
+      ),
+    );
+    expect(res.status).toBe(302);
+    const setCookie = res.headers.get("set-cookie") ?? "";
+    const match = new RegExp(`${OAUTH_STATE_COOKIE_NAME}=([^;]+)`).exec(setCookie);
+    expect(match).not.toBeNull();
+    expect(Buffer.byteLength(match![1], "utf8")).toBeLessThan(3500);
   });
 });

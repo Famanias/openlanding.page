@@ -1,5 +1,6 @@
 import JSZip from "jszip";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import * as usersDownloads from "../../../lib/db/users-downloads";
 import {
   SESSION_COOKIE_NAME,
   getAuthSessionSecret,
@@ -114,5 +115,35 @@ describe("/api/wordpress/[slug] routes", () => {
         expect(res.status, `${url}`).toBe(404);
       }
     }
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("records download persistence only on authenticated ?download=1/theme, not inline/401/404", async () => {
+    const persistSpy = vi
+      .spyOn(usersDownloads, "persistDownloadAndSyncSafe")
+      .mockResolvedValue(undefined);
+
+    // 401
+    expect((await getElementor(new Request("http://localhost/api/wordpress/calder/elementor?download=1"), ctx("calder"))).status).toBe(401);
+    expect((await getTheme(new Request("http://localhost/api/wordpress/calder/theme"), ctx("calder"))).status).toBe(401);
+    expect(persistSpy).not.toHaveBeenCalled();
+
+    const headers = await authHeaders();
+    // inline
+    expect((await getElementor(new Request("http://localhost/api/wordpress/calder/elementor", { headers }), ctx("calder"))).status).toBe(200);
+    // 404
+    expect((await getTheme(new Request("http://localhost/api/wordpress/nonexistent/theme", { headers }), ctx("nonexistent"))).status).toBe(404);
+    expect(persistSpy).not.toHaveBeenCalled();
+
+    // ?download=1
+    expect((await getElementor(new Request("http://localhost/api/wordpress/calder/elementor?download=1", { headers }), ctx("calder"))).status).toBe(200);
+    // theme download
+    expect((await getTheme(new Request("http://localhost/api/wordpress/calder/theme", { headers }), ctx("calder"))).status).toBe(200);
+    expect(persistSpy).toHaveBeenCalledTimes(2);
+    expect(persistSpy.mock.calls[0]?.[0]).toMatchObject({ templateSlug: "calder", kind: "elementor" });
+    expect(persistSpy.mock.calls[1]?.[0]).toMatchObject({ templateSlug: "calder", kind: "wp-theme" });
   });
 });

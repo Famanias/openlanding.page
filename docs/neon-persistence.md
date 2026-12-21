@@ -16,7 +16,7 @@ This creates:
 - `users` (with nullable `UNIQUE email_normalized` and atomic first/last UTM + AI attribution columns)
 - `user_identities` (composite PK `(provider, provider_user_id)`)
 - `download_events` (including `roas_synced_at`, `roas_sync_attempts`, and `roas_sync_error`)
-- 6 targeted indexes
+- 7 targeted indexes
 
 ## Environment Variables
 

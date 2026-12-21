@@ -6,6 +6,7 @@ import { NextRequest } from "next/server";
 import { SESSION_COOKIE_NAME, getAuthSessionSecret, signSessionToken } from "./auth/session";
 import { Redis } from "@upstash/redis";
 import { MemoryAnalyticsStore } from "./analytics/store";
+import * as usersDownloads from "./db/users-downloads";
 import { DOWNLOADS_KEY, MemoryDownloadStore, UpstashDownloadStore, handleDownloadTrack } from "./downloads";
 import { TEMPLATES } from "../app/(index)/data/templates";
 
@@ -447,5 +448,55 @@ describe("auth-gated GET/HEAD /api/downloads/[slug]", () => {
     const text = await res.text();
     expect(text).toContain("temporarily unavailable");
     expect(text).not.toContain("R2_");
+  });
+
+  it("records DB persistence on GET only (not HEAD/POST) and never blocks downloads on DB failure", async () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "olp-db-persist-"));
+    tempDirs.push(dir);
+    writeFileSync(path.join(dir, "calder.html"), "<h1>Calder</h1>", "utf8");
+
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("DOWNLOADS_STORAGE_MODE", "local");
+    vi.stubEnv("DOWNLOADS_LOCAL_DIR", dir);
+    state.store = new MemoryDownloadStore();
+    const persistSpy = vi
+      .spyOn(usersDownloads, "persistDownloadAndSyncSafe")
+      .mockResolvedValueOnce(undefined);
+
+    const cookie = await makeSessionCookie("google:db-user");
+
+    const headRes = await headDownloadRoute(
+      new NextRequest("http://localhost:3000/api/downloads/calder", {
+        method: "HEAD",
+        headers: { cookie },
+      }),
+      { params: Promise.resolve({ slug: "calder" }) },
+    );
+    expect(headRes.status).toBe(200);
+    expect(persistSpy).not.toHaveBeenCalled();
+
+    const postRes = await trackDownloadRoute(
+      new NextRequest("http://localhost:3000/api/downloads/calder", {
+        method: "POST",
+        headers: { origin: "http://localhost:3000", cookie },
+      }),
+      { params: Promise.resolve({ slug: "calder" }) },
+    );
+    expect(postRes.status).toBe(200);
+    expect(persistSpy).not.toHaveBeenCalled();
+
+    const getRes = await getDownloadRoute(
+      new NextRequest("http://localhost:3000/api/downloads/calder", {
+        method: "GET",
+        headers: { cookie },
+      }),
+      { params: Promise.resolve({ slug: "calder" }) },
+    );
+    expect(getRes.status).toBe(200);
+    expect(persistSpy).toHaveBeenCalledTimes(1);
+    expect(persistSpy.mock.calls[0]?.[0]).toMatchObject({
+      templateSlug: "calder",
+      kind: "html",
+    });
   });
 });

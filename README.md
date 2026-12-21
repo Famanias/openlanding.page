@@ -34,6 +34,7 @@
 - **Built-in accessibility:** Automatic fallbacks and adaptations for `prefers-reduced-motion` across every template.
 - **Agent Skill:** this repository also has an agent skill located in  `skills/create-landing-template`.
 - **Discoverable:** sitemap, robots, `llms.txt`, JSON-LD and canonical URLs are generated from the template registry. See [docs/seo.md](docs/seo.md).
+- **Neon Postgres persistence:** OAuth users, cross-provider identities, template download events, and UTM/AI referral attribution are persisted in Neon Serverless Postgres (optional; silent no-op without `DATABASE_URL`). See [docs/neon-persistence.md](docs/neon-persistence.md) for the migration runbook and Console SQL queries, including the power-downloaders query.
 
 ---
 
