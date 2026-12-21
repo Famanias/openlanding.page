@@ -1,6 +1,7 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import {
+  type GolfSimState,
   GOLF_HOLES,
   WATER_LEVEL,
   cancelSwingMeter,
@@ -107,11 +108,11 @@ test('soaring iron shot arcs through air, drifts with coastal wind, lands, and s
 
 test('water hazard triggers splash penalty and drops ball back to last safe lie', () => {
   const hole = GOLF_HOLES[0];
-  let sim = {
+  let sim: GolfSimState = {
     ...createInitialGolfState(0),
     ball: { x: 0, y: groundHeightAt(hole, 0, -40) + 0.085, z: -40 },
     lastSafeLie: { x: 0, z: -40 },
-    surface: 'rough' as const,
+    surface: 'rough',
   };
   sim = launchShot(sim, 0, 0.9, 'iron');
 
@@ -143,11 +144,11 @@ test('predictAimTrajectory generates elevated 3D arc for iron and ground line fo
 test('paced putt sinks cleanly into cup and updates par callout + local best scores', () => {
   const hole = GOLF_HOLES[0];
   const startZ = hole.cup.z + 2.4;
-  let sim = {
+  let sim: GolfSimState = {
     ...createInitialGolfState(0),
     ball: { x: hole.cup.x, y: groundHeightAt(hole, hole.cup.x, startZ) + 0.085, z: startZ },
-    surface: 'green' as const,
-    club: 'putter' as const,
+    surface: 'green',
+    club: 'putter',
     strokes: 1,
   };
   sim = launchShot(sim, 0, 0.14, 'putter');
