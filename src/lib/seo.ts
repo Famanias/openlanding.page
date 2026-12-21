@@ -50,7 +50,7 @@ const HEADER = [
   `- Figma plugin: ${absoluteUrl("/figma-plugin")}`,
   "- Markdown docs: /about.md, /pricing.md, /mcp.md, /skill.md, /figma-plugin.md",
   "- License: MIT for templates and contributed HTML; linked community websites keep their own terms.",
-  "- Template pages live at /templates/<slug>; each rebuild prompt is plain Markdown at /copy/<slug>-prompt.md.",
+  "- Template pages live at their public routes; each rebuild prompt is plain Markdown at /copy/<slug>-prompt.md.",
   "- Each template is described (stack, license, how to use it with an AI coding agent, FAQ) at /landing-page-templates/<slug>.",
   "- On-demand WordPress exports: Block Theme (.zip) at /api/wordpress/<slug>/theme, Elementor (.json) at /api/wordpress/<slug>/elementor, and Markdown playbooks at /api/wordpress/<slug>/prompt (?format=block-theme|elementor).",
   "- On-demand Shopify Online Store 2.0 exports: Scoped Overlay (.zip) at /api/shopify/<slug>/bundle and Markdown playbooks at /api/shopify/<slug>/prompt.",

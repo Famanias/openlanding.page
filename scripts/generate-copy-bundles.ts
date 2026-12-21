@@ -14,6 +14,14 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[] }
 > = {
+  caleratileworks: { name: "Calera Tileworks", dependencies: ["lucide-react","motion"] },
+  herbanium: { name: "Midnight Herbarium", dependencies: ["lucide-react","motion"] },
+  baro: { name: "Baro", dependencies: ["lucide-react","motion"] },
+  windward: { name: "WINDWARD", dependencies: ["lucide-react","motion"] },
+  megacityhero: { name: "Cyberpunk Megacity", dependencies: ["lucide-react","motion"] },
+  larkmoor: { name: "LARKMOOR", dependencies: ["lucide-react","motion"] },
+  cairn: { name: "cairn", dependencies: ["lucide-react","motion"] },
+  lylyalder: { name: "Löyly & Alder", dependencies: ["lucide-react","motion"] },
   axios: { name: "Axios Photography", dependencies: [] },
   sabinepanco: { name: "Sabine Pan Co.", dependencies: ["lucide-react","motion"] },
   flyleaf: { name: "flyleaf", dependencies: ["lucide-react","motion"] },
@@ -237,6 +245,10 @@ tally: {
   datum: {
     name: "DATUM",
     dependencies: ["three", "lenis"],
+  },
+  "midcourt": {
+    name: "Midcourt Circuit",
+    dependencies: ["lenis"],
   },
 };
 

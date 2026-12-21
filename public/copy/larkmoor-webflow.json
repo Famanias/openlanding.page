@@ -1,0 +1,287 @@
+{
+  "slug": "larkmoor",
+  "title": "LARKMOOR",
+  "industry": "Digital Experience & Technology",
+  "description": "Larkmoor — an 18-hole private coastal links golf course on Northmere Coast available for full-day tournaments, private rounds, and casual twilight outings.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/larkmoor",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/larkmoor-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/larkmoor-webflow-prompt.md",
+  "variables": {
+    "collectionName": "LARKMOOR Tokens",
+    "colors": [
+      {
+        "name": "Color / Bg Canvas",
+        "cssVar": "--bg-canvas",
+        "value": "#F5F2EA",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Surface",
+        "cssVar": "--bg-surface",
+        "value": "#FDFCF8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Deep",
+        "cssVar": "--bg-deep",
+        "value": "#0E241C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Deep Elevated",
+        "cssVar": "--bg-deep-elevated",
+        "value": "#163529",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Primary",
+        "cssVar": "--ink-primary",
+        "value": "#12231B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Muted",
+        "cssVar": "--ink-muted",
+        "value": "#475A50",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink On Dark",
+        "cssVar": "--ink-on-dark",
+        "value": "#F4F1E8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Muted Dark",
+        "cssVar": "--ink-muted-dark",
+        "value": "#A9BDB2",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Primary",
+        "cssVar": "--accent-primary",
+        "value": "#1F5C3F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Brass",
+        "cssVar": "--accent-brass",
+        "value": "#C99A3B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Brass Text",
+        "cssVar": "--accent-brass-text",
+        "value": "#7C5A14",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Light",
+        "cssVar": "--border-light",
+        "value": "#D7D2C4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Dark",
+        "cssVar": "--border-dark",
+        "value": "#244839",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Error Light",
+        "cssVar": "--error-light",
+        "value": "#B42318",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Error Dark",
+        "cssVar": "--error-dark",
+        "value": "#F97066",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Cormorant Garamond",
+        "cssVar": "--font-cormorant-garamond",
+        "family": "Cormorant Garamond",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Cormorant Garamond"
+      },
+      {
+        "name": "Font / Plus Jakarta Sans",
+        "cssVar": "--font-plus-jakarta-sans",
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / JetBrains Mono",
+        "cssVar": "--font-jetbrains-mono",
+        "family": "JetBrains Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "JetBrains Mono"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "larkmoor.webp",
+      "publicPath": "https://www.openlanding.page/gallery/larkmoor.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "amenity-caddie_1e4143ea.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/amenity-caddie_1e4143ea.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "amenity-clubhouse_7e983a8f.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/amenity-clubhouse_7e983a8f.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "amenity-range_86f26313.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/amenity-range_86f26313.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "amenity-terrace_c9d7aab5.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/amenity-terrace_c9d7aab5.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "format-casual_77e38a7c.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/format-casual_77e38a7c.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "format-private_3e397b8d.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/format-private_3e397b8d.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "format-tournament_5b21acde.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/format-tournament_5b21acde.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "gallery-bunker-detail_ada1fd01.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/gallery-bunker-detail_ada1fd01.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "gallery-clubhouse-dusk_c0cdf6a4.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/gallery-clubhouse-dusk_c0cdf6a4.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "gallery-dawn-mist_beed4378.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/gallery-dawn-mist_beed4378.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "gallery-tee-shot_68a27b5d.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/gallery-tee-shot_68a27b5d.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-fairway_2fb2bea0.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/hero-fairway_2fb2bea0.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hole-04-cliff_e82cfa61.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/hole-04-cliff_e82cfa61.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hole-11-dune_c16b581d.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/hole-11-dune_c16b581d.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hole-18-green_636d80fb.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/hole-18-green_636d80fb.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "inquire-gate_1333c989.png",
+      "publicPath": "https://www.openlanding.page/templates/larkmoor/aistudio/inquire-gate_1333c989.png",
+      "contentType": "image/png",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Main Landing Page",
+      "summary": "Larkmoor — an 18-hole private coastal links golf course on Northmere Coast available for full-day tournaments, private rounds, and casual twilight outings.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".font-display",
+        ".02em",
+        ".font-mono-telemetry",
+        ".14em",
+        ".larkmoor-h1",
+        ".25rem",
+        ".larkmoor-h2",
+        ".2vw",
+        ".75rem",
+        ".larkmoor-link",
+        ".larkmoor-cta",
+        ".cta-arrow"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "larkmoor-styles-1",
+      "location": "head",
+      "title": "LARKMOOR Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 11187,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": ":root {\n  /* Palette (WCAG AA Verified) */\n  --bg-canvas: #F5F2EA;\n  --bg-surface: #FDFCF8;\n  --bg-deep: #0E241C;\n  --bg-deep-elevated: #163529;\n  --ink-primary: #12231B;\n  --ink-muted: #475A50;\n  --ink-on-dark: #F4F1E8;\n  --ink-muted-dark: #A9BDB2;\n  --accent-primary: #1F5C3F;\n  --accent-brass: #C99A3B;\n  --accent-brass-text: #7C5A14;\n  --border-light: #D7D2C4;\n  --border-dark: #244839;\n  --error-light: #B42318;\n  --error-dark: #F97066;\n\n  /* Motion Curves */\n  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);\n  --ease-swing: cubic-bezier(0.34, 1.56, 0.64, 1);\n  --ease-exit: cubic-bezier(0.4, 0, 1, 1);\n\n  /* Durations */\n  --dur-tap: 120ms;\n  --dur-hover: 240ms;\n  --dur-pill: 320ms;\n  --dur-zoom: 520ms;\n  --dur-reveal: 620ms;\n  --dur-intro: 900ms;\n}\n\n@layer base {\n  html {\n    scroll-behavior: smooth;\n    background-color: var(--bg-deep);\n    color: var(--ink-primary);\n    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;\n    overflow-x: clip;\n  }\n\n  body {\n    background-color: var(--bg-canvas);\n    color: var(--ink-primary);\n    overflow-x: clip;\n    font-size: 16px;\n    line-height: 1.55;\n  }\n\n  h1,\n  h2,\n  .font-display {\n    font-family: var(--font-display), Georgia, serif;\n    letter-spacing: -0.02em;\n    text-wrap: balance;\n  }\n\n  .font-mono-telemetry {\n    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;\n    font-variant-numeric: tabular-nums;\n    text-transform: uppercase;\n    letter-spacing: 0.14em;\n  }\n\n  section[id],\n  footer[id] {\n    scroll-margin-top: 72px;\n  }\n\n  :focus-visible {\n    outline: 2px solid var(--accent-brass);\n    outline-offset: 3px;\n  }\n}\n\n/* Display scale */\n.larkmoor-h1 {\n  font-family: var(--font-display), Georgia, serif;\n  font-size: clamp(3rem, 7vw, 6.25rem);\n  line-height: 1.04;\n  font-weight: 500;\n  letter-spacing: -0.02em;\n}\n\n.larkmoor-h2 {\n  font-family: var(--font-display), Georgia, serif;\n  font-size: clamp(2rem, 4.2vw, 3.75rem);\n  line-height: 1.04;\n  font-weight: 500;\n  letter-spacing: -0.02em;\n}\n\n/* Editorial nav & text links: 1px brass underline drawing L->R, retracting right */\n.larkmoor-link {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n}\n\n.larkmoor-link::after {\n  content: '';\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: -3px;\n  height: 1px;\n  background-color: var(--accent-brass);\n  transform: scaleX(0);\n  transform-origin: right center;\n  transition: transform 220ms var(--ease-tactile);\n}\n\n.larkmoor-link:hover::after,\n.larkmoor-link:focus-visible::after {\n  transform: scaleX(1);\n  transform-origin: left center;\n}\n\n/* Primary CTA directional fill sweep */\n.larkmoor-cta {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n  transition:\n    transform 120ms var(--ease-tactile),\n    color 240ms var(--ease-tactile),\n    border-color 240ms var(--ease-tactile);\n}\n\n.larkmoor-cta::before {\n  content: '';\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  transform: translateX(-101%);\n  transition: transform 280ms var(--ease-tactile);\n}\n\n.larkmoor-cta:hover::before,\n.larkmoor-cta:focus-visible::before {\n  transform: translateX(0);\n}\n\n.larkmoor-cta:active {\n  transform: scale(0.97);\n}\n\n.larkmoor-cta .cta-arrow {\n  transition: transform 240ms var(--ease-tactile);\n}\n\n.larkmoor-cta:hover .cta-arrow,\n.larkmoor-cta:focus-visible .cta-arrow {\n  transform: translateX(4px);\n}\n\n/* Brass CTA on dark surfaces */\n.larkmoor-cta-brass {\n  background-color: var(--accent-brass);\n  color: var(--bg-deep);\n}\n\n.larkmoor-cta-brass::before {\n  background-color: #DFB55B;\n}\n\n/* Pine CTA on light surfaces */\n.larkmoor-cta-pine {\n  background-color: var(--accent-primary);\n  color: var(--bg-surface);\n}\n\n.larkmoor-cta-pine::before {\n  background-color: #16442E;\n}\n\n/* Ghost CTA on dark surfaces */\n.larkmoor-cta-ghost {\n  background-color: transparent;\n  color: var(--ink-on-dark);\n  border: 1px solid rgba(244, 241, 232, 0.36);\n}\n\n.larkmoor-cta-ghost::before {\n  background-color: rgba(244, 241, 232, 0.12);\n}\n\n/* Format & Gallery Card hover choreography */\n.larkmoor-card {\n  transition: transform 260ms var(--ease-tactile);\n}\n\n.larkmoor-card:hover,\n.larkmoor-card:focus-within {\n  transform: translate3d(0, -6px, 0);\n}\n\n.larkmoor-card .card-media-zoom {\n  transition: transform 520ms var(--ease-out-expo);\n}\n\n.larkmoor-card:hover .card-media-zoom,\n.larkmoor-card:focus-within .card-media-zoom {\n  transform: scale(1.05);\n}\n\n.larkmoor-card .card-top-rule {\n  opacity: 0;\n  transform: scaleX(0.4);\n  transform-origin: left center;\n  transition:\n    opacity 260ms var(--ease-tactile),\n    transform 360ms var(--ease-out-expo);\n}\n\n.larkmoor-card:hover .card-top-rule,\n.larkmoor-card:focus-within .card-top-rule {\n  opacity: 1;\n  transform: scaleX(1);\n}\n\n.larkmoor-card .card-arrow {\n  transition: transform 240ms var(--ease-tactile);\n}\n\n.larkmoor-card:hover .card-arrow,\n.larkmoor-card:focus-within .card-arrow {\n  transform: translateX(5px);\n}\n\n/* Rate row hover nudge + left brass bar reveal */\n.larkmoor-rate-row {\n  position: relative;\n  transition:\n    transform 220ms var(--ease-tactile),\n    background-color 220ms var(--ease-tactile);\n}\n\n.larkmoor-rate-row::before {\n  content: '';\n  position: absolute;\n  left: 0;\n  top: 0;\n  bottom: 0;\n  width: 2px;\n  background-color: var(--accent-brass);\n  transform: scaleY(0);\n  transform-origin: center;\n  transition: transform 220ms var(--ease-tactile);\n}\n\n.larkmoor-rate-row:hover,\n.larkmoor-rate-row:focus-visible,\n.larkmoor-rate-row[data-active='true'] {\n  transform: translateX(4px);\n}\n\n.larkmoor-rate-row:hover::before,\n.larkmoor-rate-row:focus-visible::before,\n.larkmoor-rate-row[data-active='true']::before {\n  transform: scaleY(1);\n}\n\n/* Secondary buttons & date pills */\n.larkmoor-tactile {\n  transition:\n    transform 220ms var(--ease-tactile),\n    background-color 220ms var(--ease-tactile),\n    border-color 220ms var(--ease-tactile),\n    color 220ms var(--ease-tactile);\n}\n\n.larkmoor-tactile:not(:disabled):hover {\n  transform: translateY(-2px);\n}\n\n.larkmoor-tactile:not(:disabled):active {\n  transform: scale(0.96);\n}\n\n/* Form input centered bottom focus bar */\n.larkmoor-field-wrap {\n  position: relative;\n}\n\n.larkmoor-field-wrap::after {\n  content: '';\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  height: 2px;\n  background-color: var(--accent-brass);\n  transform: scaleX(0);\n  transform-origin: center;\n  transition: transform 240ms var(--ease-tactile);\n  pointer-events: none;\n}\n\n.larkmoor-field-wrap:focus-within::after {\n  transform: scaleX(1);\n}\n\n.larkmoor-field-wrap:focus-within .larkmoor-field-label {\n  color: var(--accent-brass-text);\n}\n\n/* Hero intro keyframes */\n@keyframes heroPhotoSettle {\n  from {\n    transform: scale(1.06);\n  }\n  to {\n    transform: scale(1);\n  }\n}\n\n@keyframes heroScrimFade {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n\n@keyframes headerEnter {\n  from {\n    opacity: 0;\n    transform: translate3d(0, -12px, 0);\n  }\n  to {\n    opacity: 1;\n    transform: translate3d(0, 0, 0);\n  }\n}\n\n@keyframes maskedRise {\n  from {\n    transform: translate3d(0, 105%, 0);\n    opacity: 0;\n  }\n  to {\n    transform: translate3d(0, 0, 0);\n    opacity: 1;\n  }\n}\n\n@keyframes fadeRise {\n  from {\n    transform: translate3d(0, 20px, 0);\n    opacity: 0;\n  }\n  to {\n    transform: translate3d(0, 0, 0);\n    opacity: 1;\n  }\n}\n\n@keyframes teeBallDrop {\n  0% {\n    transform: translate3d(0, 0, 0);\n    opacity: 0;\n  }\n  18% {\n    transform: translate3d(0, 0, 0);\n    opacity: 1;\n  }\n  70% {\n    transform: translate3d(0, 22px, 0);\n    opacity: 1;\n  }\n  100% {\n    transform: translate3d(0, 26px, 0);\n    opacity: 0;\n  }\n}\n\n@keyframes formShake {\n  0%,\n  100% {\n    transform: translate3d(0, 0, 0);\n  }\n  20% {\n    transform: translate3d(-5px, 0, 0);\n  }\n  40% {\n    transform: translate3d(5px, 0, 0);\n  }\n  60% {\n    transform: translate3d(-4px, 0, 0);\n  }\n  80% {\n    transform: translate3d(4px, 0, 0);\n  }\n}\n\n@keyframes sheenSweep {\n  from {\n    transform: translateX(-120%) skewX(-18deg);\n  }\n  to {\n    transform: translateX(220%) skewX(-18deg);\n  }\n}\n\n@keyframes checkDraw {\n  from {\n    stroke-dashoffset: 36;\n  }\n  to {\n    stroke-dashoffset: 0;\n  }\n}\n\n@keyframes flagFlutter {\n  0%,\n  100% {\n    transform: rotate(0deg) scaleX(1);\n  }\n  25% {\n    transform: rotate(-7deg) scaleX(0.92);\n  }\n  50% {\n    transform: rotate(4deg) scaleX(1.04);\n  }\n  75% {\n    transform: rotate(-5deg) scaleX(0.95);\n  }\n}\n\n@keyframes holeCrossfade {\n  from {\n    opacity: 0;\n    transform: scale(1.04);\n  }\n  to {\n    opacity: 1;\n    transform: scale(1);\n  }\n}\n\n.animate-hero-photo {\n  animation: heroPhotoSettle 900ms var(--ease-out-expo) both;\n}\n\n.animate-hero-scrim {\n  animation: heroScrimFade 700ms var(--ease-out-expo) both;\n}\n\n.animate-header-enter {\n  animation: headerEnter 480ms var(--ease-out-expo) 120ms both;\n}\n\n.animate-masked-rise-1 {\n  animation: maskedRise 760ms var(--ease-out-expo) 220ms both;\n}\n\n.animate-masked-rise-2 {\n  animation: maskedRise 760ms var(--ease-out-expo) 310ms both;\n}\n\n.animate-fade-rise-eyebrow {\n  animation: fadeRise 620ms var(--ease-out-expo) 200ms both;\n}\n\n.animate-fade-rise-cta {\n  animation: fadeRise 620ms var(--ease-out-expo) 400ms both;\n}\n\n.animate-fade-rise-cue {\n  animation: fadeRise 620ms var(--ease-out-expo) 470ms both;\n}\n\n.animate-tee-ball {\n  animation: teeBallDrop 2200ms var(--ease-out-expo) infinite;\n}\n\n.animate-form-shake {\n  animation: formShake 260ms var(--ease-tactile);\n}\n\n.animate-sheen {\n  animation: sheenSweep 420ms var(--ease-out-expo) both;\n}\n\n.animate-check-draw {\n  stroke-dasharray: 36;\n  stroke-dashoffset: 36;\n  animation: checkDraw 360ms var(--ease-swing) forwards;\n}\n\n.animate-flag-flutter {\n  transform-origin: 10px 6px;\n  animation: flagFlutter 760ms var(--ease-swing) 2;\n}\n\n.animate-hole-crossfade {\n  animation: holeCrossfade 520ms var(--ease-out-expo) both;\n}\n\n/* Scroll reveal primitives */\n.reveal-item {\n  opacity: 0;\n  transform: translate3d(0, 24px, 0);\n  transition:\n    opacity 620ms var(--ease-out-expo),\n    transform 620ms var(--ease-out-expo);\n}\n\n.reveal-item[data-revealed='true'] {\n  opacity: 1;\n  transform: translate3d(0, 0, 0);\n}\n\n.contour-rule {\n  transform: scaleX(0);\n  transform-origin: left center;\n  transition: transform 700ms var(--ease-out-expo);\n}\n\n.contour-rule[data-revealed='true'] {\n  transform: scaleX(1);\n}\n\n/* Reduced motion compliance */\n@media (prefers-reduced-motion: reduce) {\n  html {\n    scroll-behavior: auto;\n  }\n\n  *,\n  *::before,\n  *::after {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n    transition-delay: 0ms !important;\n  }\n\n  .reveal-item {\n    opacity: 1 !important;\n    transform: none !important;\n  }\n\n  .contour-rule {\n    transform: scaleX(1) !important;\n  }\n\n  .larkmoor-card:hover,\n  .larkmoor-card:focus-within,\n  .larkmoor-card:hover .card-media-zoom,\n  .larkmoor-card:focus-within .card-media-zoom,\n  .larkmoor-tactile:not(:disabled):hover,\n  .larkmoor-tactile:not(:disabled):active,\n  .larkmoor-rate-row:hover,\n  .larkmoor-rate-row:focus-visible,\n  .larkmoor-rate-row[data-active='true'],\n  .larkmoor-cta:active {\n    transform: none !important;\n  }\n}"
+    },
+    {
+      "id": "larkmoor-runtime-1",
+      "location": "footer",
+      "title": "LARKMOOR Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 272,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// LARKMOOR — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}

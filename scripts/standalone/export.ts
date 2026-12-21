@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { build, type Plugin, type PluginBuild } from "esbuild";
-import { readTemplateFiles } from "../template-files";
+import { readTemplateFiles, resolveRouteDir } from "../template-files";
 import { AssetStore } from "./assets";
 import { extractDocument } from "./document";
 import { resolveStandaloneTemplate, type StandaloneSlug } from "./config";
@@ -91,8 +91,9 @@ export function jsxs(type,props,key){return originalJsxs(type,adapt(type,props),
 
 export async function exportTemplate(slug: StandaloneSlug, outputDirectory: string) {
   const root = process.cwd();
+  const routeDir = resolveRouteDir(slug);
   const template = resolveStandaloneTemplate(slug, root);
-  const routeFile = path.join(root, ".next/server/app", `${slug}.html`);
+  const routeFile = path.join(root, ".next/server/app", `${routeDir}.html`);
   if (!fs.existsSync(routeFile)) throw new Error(`Build the site before exporting ${slug}`);
   const sourceFiles = readTemplateFiles(slug, true);
   if (sourceFiles.some(file => fs.statSync(file.path).mtimeMs > fs.statSync(routeFile).mtimeMs)) throw new Error(`Stale production build for ${slug}; rebuild the site`);
@@ -109,7 +110,7 @@ export async function exportTemplate(slug: StandaloneSlug, outputDirectory: stri
     plugins: [jsxAdapter(slug, assets), nextAdapters(), {
       name: "standalone-javascript-assets",
       setup(builder: PluginBuild) {
-        const sourceRoot=path.resolve(root,`src/app/(${slug})`) + path.sep;
+        const sourceRoot=path.resolve(root,`src/app/(${routeDir})`) + path.sep;
         builder.onLoad({filter:/\.[jt]sx?$/}, async args => {
           if (!args.path.startsWith(sourceRoot)) return;
           const source=fs.readFileSync(args.path,"utf8");
@@ -136,7 +137,7 @@ export async function exportTemplate(slug: StandaloneSlug, outputDirectory: stri
     stdin: { contents: `import {createElement,useEffect} from "react";import {hydrateRoot} from "react-dom/client";import {enableRuntimeAssets} from "standalone:registry";import {installNavigation} from "./scripts/standalone/runtime";import Page from ${JSON.stringify(entry)};function ExportRoot(){useEffect(enableRuntimeAssets,[]);return createElement(Page)}installNavigation(${JSON.stringify(slug)});hydrateRoot(document.getElementById("standalone-root"),createElement(ExportRoot));`, resolveDir: root, loader: "tsx" },
   });
   const script = browser.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
-  const icon = path.join(root, `src/app/(${slug})/${slug}/icon.svg`);
+  const icon = path.join(root, `src/app/(${routeDir})/${routeDir}/icon.svg`);
   const favicon = fs.existsSync(icon) ? `<link rel="icon" href="data:image/svg+xml;base64,${fs.readFileSync(icon).toString("base64")}">` : "";
   const rawHtml = `<!DOCTYPE html>
 <!-- Generated from the current ${slug} components. Regenerate with npm run export:templates -- ${slug}. -->

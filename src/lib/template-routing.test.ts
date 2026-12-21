@@ -21,6 +21,18 @@ describe("createTemplateRouting", () => {
     expect(rewrites).toContainEqual({ source: "/templates/orrery/:path*", destination: "/orrery/:path*" });
   });
 
+  it("lets a registered cairn slug override the legacy cairn -> keytu alias", () => {
+    const { redirects, rewrites } = createTemplateRouting(["keytu", "cairn"]);
+    expect(redirects.filter((r) => r.source.startsWith("/templates/cairn"))).toEqual([]);
+    expect(redirects.filter((r) => r.source === "/cairn")).toEqual([
+      { source: "/cairn", destination: "/templates/cairn", permanent: true },
+    ]);
+    expect(redirects.filter((r) => r.source === "/cairn/:path*")).toEqual([
+      { source: "/cairn/:path*", destination: "/templates/cairn/:path*", permanent: true },
+    ]);
+    expect(rewrites).toContainEqual({ source: "/templates/cairn/:path*", destination: "/cairn/:path*" });
+  });
+
   it("ships a valid public/favicon.ico file", () => {
     const buf = fs.readFileSync("public/favicon.ico");
     expect(buf.subarray(0, 4)).toEqual(Buffer.from([0x00, 0x00, 0x01, 0x00]));

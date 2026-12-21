@@ -1,6 +1,6 @@
 import { RAW_TEMPLATES } from "../src/app/(index)/data/templates";
 
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium" | "caleratileworks";
 
 export type TemplateConfig = {
   createdAt: string;
@@ -13,6 +13,46 @@ export type TemplateConfig = {
 };
 
 const PALETTES: Record<TemplateSlug, Omit<TemplateConfig, "createdAt" | "hasDownload">> = {
+  caleratileworks: {
+    palette: ["#F6F2EB", "#EBE5D9", "#DFD7C7", "#181B1E", "#38342F", "#524C44", "#15191C", "#1F252A", "#D1CBC0", "#A49E94"],
+    paletteExempt: ["src/app/(caleratileworks)/"],
+    mediaExempt: true,
+  },
+  herbanium: {
+    palette: ["#0D2744"],
+    paletteExempt: ["src/app/(herbanium)/"],
+    mediaExempt: true,
+  },
+  baro: {
+    palette: ["#F7F3EB", "#ECE6DA", "#2C0E16", "#171110", "#FAF6EE", "#665B53", "#B98332", "#2A5E4B", "#C23B2B"],
+    paletteExempt: ["src/app/(baro)/"],
+    mediaExempt: true,
+  },
+  windward: {
+    palette: ["#FAF4E8", "#241E20", "#CA5A38", "#DF673C"],
+    paletteExempt: ["src/app/(windward)/"],
+    mediaExempt: true,
+  },
+  megacityhero: {
+    palette: ["#141312"],
+    paletteExempt: ["src/app/(mega-city)/"],
+    mediaExempt: true,
+  },
+  larkmoor: {
+    palette: ["#F5F2EA", "#FDFCF8", "#0E241C", "#163529", "#12231B", "#475A50", "#F4F1E8", "#A9BDB2", "#1F5C3F", "#C99A3B"],
+    paletteExempt: ["src/app/(larkmoor)/"],
+    mediaExempt: true,
+  },
+  cairn: {
+    palette: ["#111827", "#1D5BBF", "#132D54"],
+    paletteExempt: ["src/app/(cairn)/"],
+    mediaExempt: true,
+  },
+  lylyalder: {
+    palette: ["#121110", "#1C1A18", "#F4EFE8", "#E6ECF0", "#F6F2EB", "#171615", "#85807A", "#D45B2A", "#2B7A8C", "#C88A52"],
+    paletteExempt: ["src/app/(loyly-and-alder)/"],
+    mediaExempt: true,
+  },
   axios: {
     palette: ["#FFFCF7", "#F7F0E6", "#EBDFCD", "#2A221D", "#6A5A4E", "#9C6A2B", "#EDBE7A", "#EED8CB"],
     paletteExempt: ["src/app/(axios)/"],
@@ -660,6 +700,9 @@ const PALETTES: Record<TemplateSlug, Omit<TemplateConfig, "createdAt" | "hasDown
     // rule (drafting hairlines), emerald (AA light-mode action/focus), phosphor (signal on dark slab), amber (budget alert)
     palette: ["#F3F4F0", "#FFFFFF", "#111418", "#4A525C", "#D3D7CF", "#007A4D", "#10D98E", "#B35000"],
     mediaExempt: true,
+  },
+  "midcourt": {
+    palette: ["#0B1220", "#131E33", "#F2F4F7", "#FFFFFF", "#4E5D75", "#F07A1F", "#157A4F", "#C92A2A"],
   },
 };
 

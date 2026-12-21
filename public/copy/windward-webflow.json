@@ -1,0 +1,107 @@
+{
+  "slug": "windward",
+  "title": "WINDWARD",
+  "industry": "Digital Experience & Technology",
+  "description": "A living 2.5D Ligne Claire hero-background illustration of a sunlit sandstone windmill citadel rising above an endless sea of clouds.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/windward",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/windward-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/windward-webflow-prompt.md",
+  "variables": {
+    "collectionName": "WINDWARD Tokens",
+    "colors": [
+      {
+        "name": "Color / Palette 1",
+        "cssVar": "--color-palette-1",
+        "value": "#FAF4E8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 2",
+        "cssVar": "--color-palette-2",
+        "value": "#241E20",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 3",
+        "cssVar": "--color-palette-3",
+        "value": "#CA5A38",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 4",
+        "cssVar": "--color-palette-4",
+        "value": "#DF673C",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Plus Jakarta Sans",
+        "cssVar": "--font-plus-jakarta-sans",
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / JetBrains Mono",
+        "cssVar": "--font-jetbrains-mono",
+        "family": "JetBrains Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "JetBrains Mono"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "windward.webp",
+      "publicPath": "https://www.openlanding.page/gallery/windward.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/windward/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Main Landing Page",
+      "summary": "A living 2.5D Ligne Claire hero-background illustration of a sunlit sandstone windmill citadel rising above an endless sea of clouds.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".windward-slider"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "windward-styles-1",
+      "location": "head",
+      "title": "WINDWARD Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 1788,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@layer base {\r\n  html,\r\n  body {\r\n    margin: 0;\r\n    padding: 0;\r\n    background-color: #FAF4E8;\r\n    color: #241E20;\r\n    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;\r\n    overscroll-behavior-y: none;\r\n  }\r\n\r\n  * {\r\n    box-sizing: border-box;\r\n  }\r\n}\r\n\r\n/* Custom warm parchment-ink range slider styling */\r\ninput[type='range'].windward-slider {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 100%;\r\n  height: 4px;\r\n  border-radius: 9999px;\r\n  background: rgba(36, 30, 32, 0.16);\r\n  outline: none;\r\n  cursor: pointer;\r\n}\r\n\r\ninput[type='range'].windward-slider::-webkit-slider-thumb {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 14px;\r\n  height: 14px;\r\n  border-radius: 9999px;\r\n  background: #CA5A38;\r\n  border: 2px solid #FAF4E8;\r\n  box-shadow: 0 1px 3px rgba(36, 30, 32, 0.28);\r\n  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;\r\n}\r\n\r\ninput[type='range'].windward-slider::-webkit-slider-thumb:hover {\r\n  transform: scale(1.12);\r\n  background: #DF673C;\r\n}\r\n\r\ninput[type='range'].windward-slider::-moz-range-thumb {\r\n  width: 14px;\r\n  height: 14px;\r\n  border-radius: 9999px;\r\n  background: #CA5A38;\r\n  border: 2px solid #FAF4E8;\r\n  box-shadow: 0 1px 3px rgba(36, 30, 32, 0.28);\r\n  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;\r\n}\r\n\r\ninput[type='range'].windward-slider:focus-visible {\r\n  outline: 2px solid #CA5A38;\r\n  outline-offset: 4px;\r\n}\r\n\r\n/* Discreet scrollbar */\r\n::-webkit-scrollbar {\r\n  width: 6px;\r\n}\r\n\r\n::-webkit-scrollbar-track {\r\n  background: transparent;\r\n}\r\n\r\n::-webkit-scrollbar-thumb {\r\n  background: rgba(36, 30, 32, 0.2);\r\n  border-radius: 9999px;\r\n}\r\n\r\n::-webkit-scrollbar-thumb:hover {\r\n  background: rgba(36, 30, 32, 0.38);\r\n}"
+    },
+    {
+      "id": "windward-runtime-1",
+      "location": "footer",
+      "title": "WINDWARD Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 272,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// WINDWARD — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}
