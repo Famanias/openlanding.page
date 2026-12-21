@@ -238,6 +238,7 @@ export async function exchangeGoogleCode({
     sub?: unknown;
     name?: unknown;
     email?: unknown;
+    email_verified?: unknown;
     picture?: unknown;
   };
   if (typeof profile.sub !== "string" || !profile.sub) {
@@ -245,7 +246,11 @@ export async function exchangeGoogleCode({
   }
 
   const email =
-    typeof profile.email === "string" && profile.email ? profile.email : null;
+    profile.email_verified !== false &&
+    typeof profile.email === "string" &&
+    profile.email
+      ? profile.email
+      : null;
   const name =
     typeof profile.name === "string" && profile.name.trim()
       ? profile.name.trim()
@@ -327,33 +332,34 @@ export async function exchangeGitHubCode({
     throw new Error("GitHub user response missing id.");
   }
 
-  let email: string | null =
+  const rawUserEmail =
     typeof user.email === "string" && user.email ? user.email : null;
+  let email: string | null = null;
 
-  if (!email) {
-    const emailsRes = await fetchImpl("https://api.github.com/user/emails", {
-      headers: ghHeaders,
-    });
-    if (emailsRes.ok) {
-      const emails = (await emailsRes.json()) as Array<{
-        email?: unknown;
-        primary?: unknown;
-        verified?: unknown;
-      }>;
-      if (Array.isArray(emails)) {
-        const primaryVerified = emails.find(
-          (item) =>
-            item.primary === true &&
-            item.verified === true &&
-            typeof item.email === "string",
-        );
-        const firstVerified = emails.find(
-          (item) => item.verified === true && typeof item.email === "string",
-        );
-        const picked = primaryVerified ?? firstVerified;
-        email = typeof picked?.email === "string" ? picked.email : null;
-      }
+  const emailsRes = await fetchImpl("https://api.github.com/user/emails", {
+    headers: ghHeaders,
+  });
+  if (emailsRes.ok) {
+    const emails = (await emailsRes.json()) as Array<{
+      email?: unknown;
+      primary?: unknown;
+      verified?: unknown;
+    }>;
+    if (Array.isArray(emails)) {
+      const primaryVerified = emails.find(
+        (item) =>
+          item.primary === true &&
+          item.verified === true &&
+          typeof item.email === "string",
+      );
+      const firstVerified = emails.find(
+        (item) => item.verified === true && typeof item.email === "string",
+      );
+      const picked = primaryVerified ?? firstVerified;
+      email = typeof picked?.email === "string" ? picked.email : null;
     }
+  } else {
+    email = rawUserEmail;
   }
 
   const login =

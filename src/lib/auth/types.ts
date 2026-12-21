@@ -1,3 +1,5 @@
+import type { CompactAttributionSnapshot } from "../analytics/utm-attribution";
+
 export type AuthProviderId = "google" | "github";
 
 export interface AuthUser {
@@ -26,6 +28,7 @@ export interface OAuthStatePayload {
   codeVerifier: string;
   next: string;
   dl: string | null;
+  attr?: CompactAttributionSnapshot | null;
   iat: number;
   exp: number;
 }

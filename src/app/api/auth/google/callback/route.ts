@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { exchangeGoogleCode, getAuthBaseUrl } from "../../../../../lib/auth/oauth";
+import { persistOAuthCallbackSafe } from "../../../../../lib/db/users-downloads";
 import { appendDownloadResumeParam } from "../../../../../lib/auth/redirect";
 import {
   buildOAuthStateCookieOptions,
@@ -78,6 +79,11 @@ export async function GET(request: Request) {
       codeVerifier: oauthState.codeVerifier,
       redirectUri,
     });
+    try {
+      await persistOAuthCallbackSafe(request, user, oauthState.attr);
+    } catch {
+      // Defense-in-depth: persistence failures must never block OAuth login.
+    }
     const sessionToken = await signSessionToken(user, secret);
     const resumePath = appendDownloadResumeParam(oauthState.next, oauthState.dl);
     const response = NextResponse.redirect(

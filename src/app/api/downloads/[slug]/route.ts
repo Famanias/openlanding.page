@@ -1,9 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { TEMPLATES } from "../../../(index)/data/templates";
 import { isAiSourceId } from "../../../../lib/analytics/ai-attribution";
+import { extractDownloadRequestAttribution } from "../../../../lib/analytics/utm-attribution";
 import { getAnalyticsRuntime } from "../../../../lib/analytics/store";
 import { buildDownloadGateResponse } from "../../../../lib/auth/guard";
 import { getRequestSession, PRIVATE_AUTH_HEADERS } from "../../../../lib/auth/session";
+import { persistDownloadAndSyncSafe } from "../../../../lib/db/users-downloads";
 import { getDownloadRuntime, handleDownloadTrack, isLocalDownloadRequest } from "../../../../lib/downloads";
 import {
   DOWNLOAD_SLUG_RE,
@@ -103,6 +105,13 @@ export async function GET(
         { status: 404, headers: PRIVATE_AUTH_HEADERS },
       );
     }
+
+    await persistDownloadAndSyncSafe({
+      user,
+      templateSlug: slug,
+      kind: "html",
+      attribution: extractDownloadRequestAttribution(request),
+    });
 
     if (resolved.kind === "redirect") {
       return new NextResponse(null, {

@@ -97,8 +97,8 @@ export function LoginCard({ next, action, error }: LoginCardProps) {
       )}
 
       <p className="auth-modal-footer">
-        No spam, no paywalls. We only store your session cookie to unlock
-        downloads. <Link href="/community-privacy">Privacy</Link> ·{" "}
+        No spam, no paywalls. Signing in stores your basic profile and download
+        history to keep templates free. <Link href="/community-privacy">Privacy</Link> ·{" "}
         <Link href="/community-terms">Terms</Link>
       </p>
     </div>

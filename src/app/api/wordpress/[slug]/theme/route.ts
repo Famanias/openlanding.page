@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import { extractDownloadRequestAttribution } from "../../../../../lib/analytics/utm-attribution";
 import { buildDownloadGateResponse } from "../../../../../lib/auth/guard";
 import { getRequestSession, PRIVATE_AUTH_HEADERS } from "../../../../../lib/auth/session";
+import { persistDownloadAndSyncSafe } from "../../../../../lib/db/users-downloads";
 import {
   loadGalleryScreenshotBytes,
   loadWordPressManifest,
@@ -27,6 +29,13 @@ export async function GET(
 
   const screenshotBytes = loadGalleryScreenshotBytes(wpManifest.slug);
   const zipBytes = await buildWordPressThemeZip(wpManifest, { screenshotBytes });
+
+  await persistDownloadAndSyncSafe({
+    user,
+    templateSlug: wpManifest.slug,
+    kind: "wp-theme",
+    attribution: extractDownloadRequestAttribution(request),
+  });
 
   return new NextResponse(Buffer.from(zipBytes), {
     status: 200,
