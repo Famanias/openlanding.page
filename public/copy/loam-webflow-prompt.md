@@ -4,7 +4,7 @@ Import the **LOAM** (Biomaterials & Sustainable Packaging) landing page template
 
 - **Live Reference:** https://www.openlanding.page/templates/loam
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/loam-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/loam.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/loam
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

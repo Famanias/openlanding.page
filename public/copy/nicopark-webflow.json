@@ -5,7 +5,7 @@
   "description": "Playful, modular, tactile industrial and digital product design portfolio for independent product designer Nico Park, featuring LOOP personal audio hardware, FORMA workspace, and interactive design experiments.",
   "stack": "Next.js 16 · React 19 · Tailwind v4 · Lucide · Motion",
   "liveUrl": "https://www.openlanding.page/templates/nicopark",
-  "downloadUrl": "https://www.openlanding.page/downloads/nicopark.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/nicopark",
   "manifestUrl": "https://www.openlanding.page/copy/nicopark-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/nicopark-webflow-prompt.md",
   "variables": {

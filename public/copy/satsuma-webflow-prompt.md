@@ -4,7 +4,7 @@ Import the **Satsuma** (Creator Marketplace) landing page template from OpenLand
 
 - **Live Reference:** https://www.openlanding.page/templates/satsuma
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/satsuma-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/satsuma.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/satsuma
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

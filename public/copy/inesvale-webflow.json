@@ -5,7 +5,7 @@
   "description": "Photographs of fleeting places, quiet emotions, and everything we almost miss. Fine-art and editorial photography portfolio of Ines Vale.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/inesvale",
-  "downloadUrl": "https://www.openlanding.page/downloads/inesvale.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/inesvale",
   "manifestUrl": "https://www.openlanding.page/copy/inesvale-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/inesvale-webflow-prompt.md",
   "variables": {

@@ -5,7 +5,7 @@
   "description": "The sound of rain, kept dry. A wagasa atelier landing page with a scroll-driven procedural umbrella.",
   "stack": "Next.js 16 - Three.js WebGL - Procedural Model - CSS Motion",
   "liveUrl": "https://www.openlanding.page/templates/amaoto",
-  "downloadUrl": "https://www.openlanding.page/downloads/amaoto.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/amaoto",
   "manifestUrl": "https://www.openlanding.page/copy/amaoto-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/amaoto-webflow-prompt.md",
   "variables": {

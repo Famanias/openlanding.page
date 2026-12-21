@@ -5,7 +5,7 @@
   "description": "A fictional conversational AI workspace for questions that become ideas, research, and creative projects.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/nema",
-  "downloadUrl": "https://www.openlanding.page/downloads/nema.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/nema",
   "manifestUrl": "https://www.openlanding.page/copy/nema-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/nema-webflow-prompt.md",
   "variables": {

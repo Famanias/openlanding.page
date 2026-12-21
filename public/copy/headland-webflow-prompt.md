@@ -4,7 +4,7 @@ Import the **Headland** (Digital Experience & Technology) landing page template 
 
 - **Live Reference:** https://www.openlanding.page/templates/headland
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/headland-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/headland.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/headland
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -4,7 +4,7 @@ Import the **OPENHOUSE** (Small Business Services) landing page template from Op
 
 - **Live Reference:** https://www.openlanding.page/templates/openhouse
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/openhouse-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/openhouse.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/openhouse
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -4,7 +4,7 @@ Import the **SAVEPOINT.** (Independent Games) landing page template from OpenLan
 
 - **Live Reference:** https://www.openlanding.page/templates/savepoint
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/savepoint-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/savepoint.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/savepoint
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

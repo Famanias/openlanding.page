@@ -4,7 +4,7 @@ Import the **flyleaf** (Digital Experience & Technology) landing page template f
 
 - **Live Reference:** https://www.openlanding.page/templates/flyleaf
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/flyleaf-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/flyleaf.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/flyleaf
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

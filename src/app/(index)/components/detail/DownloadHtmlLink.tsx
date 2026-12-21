@@ -13,6 +13,7 @@ export function DownloadHtmlLink({ slug, href, className = "" }: { slug: Templat
     <a
       href={href}
       download={`${slug}.html`}
+      rel="nofollow"
       onClick={(e) => {
         if (status !== "authenticated") {
           e.preventDefault();

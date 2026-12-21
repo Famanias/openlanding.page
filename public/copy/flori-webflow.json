@@ -5,7 +5,7 @@
   "description": "A little bloom, a brighter day. A pastel flower club with original botanical postcards, a live bouquet composer, and a signup that remembers your flower feeling.",
   "stack": "Next.js 16 · React 19 · Original SVG · CSS Motion · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/flori",
-  "downloadUrl": "https://www.openlanding.page/downloads/flori.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/flori",
   "manifestUrl": "https://www.openlanding.page/copy/flori-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/flori-webflow-prompt.md",
   "variables": {

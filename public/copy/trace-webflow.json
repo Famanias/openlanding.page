@@ -5,7 +5,7 @@
   "description": "Spatial intelligence for the moving city. A parallax field guide with a scroll-reactive Three.js signal orb.",
   "stack": "Next.js 16 · Three.js · Scroll Parallax · IntersectionObserver",
   "liveUrl": "https://www.openlanding.page/templates/trace",
-  "downloadUrl": "https://www.openlanding.page/downloads/trace.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/trace",
   "manifestUrl": "https://www.openlanding.page/copy/trace-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/trace-webflow-prompt.md",
   "variables": {

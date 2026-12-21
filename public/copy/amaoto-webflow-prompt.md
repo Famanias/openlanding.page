@@ -4,7 +4,7 @@ Import the **AMAOTO** (Wagasa Atelier) landing page template from OpenLandingPag
 
 - **Live Reference:** https://www.openlanding.page/templates/amaoto
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/amaoto-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/amaoto.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/amaoto
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

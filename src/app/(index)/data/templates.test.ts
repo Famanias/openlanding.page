@@ -3,6 +3,7 @@ import { TEMPLATES, ARCHIVED_TEMPLATES, CATEGORIES } from "./templates";
 import fs from "node:fs";
 import path from "node:path";
 import { SHORT_PROMPT_SLUGS } from "../../../lib/prompt-completeness";
+import { DOWNLOAD_SLUG_RE } from "../../../lib/downloads/storage";
 
 describe("gallery template data", () => {
   it("has real ISO creation dates for active and archived templates", () => {
@@ -107,11 +108,18 @@ describe("gallery template data", () => {
     }
   });
 
-  it("verifies all active templates have standalone downloads that exist in public/downloads", () => {
+  it("verifies public/downloads contains zero HTML files", () => {
+    const dir = path.join(process.cwd(), "public", "downloads");
+    const htmlFiles = fs.existsSync(dir)
+      ? fs.readdirSync(dir).filter((file) => file.toLowerCase().endsWith(".html"))
+      : [];
+    expect(htmlFiles).toEqual([]);
+  });
+
+  it("verifies all downloadable templates have valid slugs", () => {
     for (const template of TEMPLATES) {
       if (!template.hasDownload) continue;
-      const downloadPath = path.join(process.cwd(), "public", "downloads", `${template.slug}.html`);
-      expect(fs.existsSync(downloadPath), `Missing download file for ${template.slug}`).toBe(true);
+      expect(DOWNLOAD_SLUG_RE.test(template.slug), template.slug).toBe(true);
     }
   });
 

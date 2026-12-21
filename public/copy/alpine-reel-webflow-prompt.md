@@ -4,7 +4,7 @@ Import the **ALPINE REEL** (Mountain Cinema) landing page template from OpenLand
 
 - **Live Reference:** https://www.openlanding.page/templates/alpine-reel
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/alpine-reel-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/alpine-reel.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/alpine-reel
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

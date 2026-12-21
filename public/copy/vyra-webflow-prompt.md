@@ -4,7 +4,7 @@ Import the **VYRA** (Music & Sound Design) landing page template from OpenLandin
 
 - **Live Reference:** https://www.openlanding.page/templates/vyra
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/vyra-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/vyra.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/vyra
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

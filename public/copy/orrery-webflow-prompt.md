@@ -4,7 +4,7 @@ Import the **Orrery** (AI & DevTools) landing page template from OpenLandingPage
 
 - **Live Reference:** https://www.openlanding.page/templates/orrery
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/orrery-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/orrery.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/orrery
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

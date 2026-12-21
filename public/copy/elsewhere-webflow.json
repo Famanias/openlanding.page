@@ -5,7 +5,7 @@
   "description": "One cabin past the last bar of signal. Scrolling walks the 1,900 m trail while the header loses signal, then the camera pushes through the glass door into the room.",
   "stack": "Next.js 16 · React 19 · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/elsewhere",
-  "downloadUrl": "https://www.openlanding.page/downloads/elsewhere.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/elsewhere",
   "manifestUrl": "https://www.openlanding.page/copy/elsewhere-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/elsewhere-webflow-prompt.md",
   "variables": {

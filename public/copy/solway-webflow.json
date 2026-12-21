@@ -5,7 +5,7 @@
   "description": "A curated collection of off-grid architectural sanctuaries and seasonal creative residencies across the Scottish Highlands, Faroe Islands, Outer Hebrides, and Western Norway.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/solway",
-  "downloadUrl": "https://www.openlanding.page/downloads/solway.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/solway",
   "manifestUrl": "https://www.openlanding.page/copy/solway-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/solway-webflow-prompt.md",
   "variables": {

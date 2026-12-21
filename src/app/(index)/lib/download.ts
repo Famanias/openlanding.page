@@ -14,7 +14,7 @@ export function isLocalDownloadClient(): boolean {
   return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location?.hostname ?? "");
 }
 
-// shortcut: client-side beacon only counts clicks from gallery/detail pages; direct URL fetches to /downloads/<slug>.html aren't counted unless routed through a redirect endpoint.
+// shortcut: client-side beacon only counts clicks from gallery/detail pages; direct URL fetches to /api/downloads/<slug> aren't counted unless tracked server-side.
 export function trackDownload(slug: TemplateSlug): void {
   if (isLocalDownloadClient()) return;
   const aiSource = getSessionAiSource();
@@ -40,7 +40,7 @@ export function trackDownload(slug: TemplateSlug): void {
 
 /** Let the browser stream large media exports to disk instead of buffering them in the app. */
 export async function downloadStandalone(slug: TemplateSlug): Promise<void> {
-  const url = `/downloads/${slug}.html`;
+  const url = `/api/downloads/${slug}`;
   const response = await fetch(url, { method: "HEAD" });
   if (response.status === 401) throw new AuthRequiredError();
   if (!response.ok) throw new Error("HTML unavailable");

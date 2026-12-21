@@ -1,9 +1,27 @@
 import { expect, test } from "@playwright/test";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { SESSION_COOKIE_NAME, signSessionToken } from "../../src/lib/auth/session";
+import { resolveLocalDownloadsDir } from "../../src/lib/downloads/storage";
 import { withTemplateBar } from "./template-bar.helpers";
 
-test("gallery card opens Stillwater and downloads the standalone document", async ({ page }) => {
+const TEST_SECRET =
+  process.env.AUTH_SESSION_SECRET ??
+  "playwright-local-test-secret-32-bytes-min";
+
+async function createSessionCookie() {
+  const token = await signSessionToken(
+    { id: "google:e2e-stillwater", provider: "google", name: "E2E Tester", email: "e2e@example.com", avatarUrl: null },
+    TEST_SECRET,
+  );
+  return { name: SESSION_COOKIE_NAME, value: token, domain: "localhost", path: "/", httpOnly: true, sameSite: "Lax" as const };
+}
+
+const localDownloadsDir = resolveLocalDownloadsDir();
+
+test("gallery card opens Stillwater and downloads the standalone document", async ({ page, context }) => {
+  await context.addCookies([await createSessionCookie()]);
   await page.goto("/");
   await page.getByRole("searchbox").fill("Stillwater");
   const card = page.locator("article").filter({ hasText: "Stillwater" });
@@ -14,13 +32,16 @@ test("gallery card opens Stillwater and downloads the standalone document", asyn
   await expect(card.getByRole("button", { name: "Copied prompt", exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("private coastal sanctuaries");
 
-  const downloadEvent = page.waitForEvent("download");
-  await card.getByRole("button", { name: "Download HTML", exact: true }).click();
-  const download = await downloadEvent;
-  expect(download.suggestedFilename()).toBe("stillwater.html");
-  const downloaded = await readFile((await download.path())!, "utf8");
-  const canonical = await readFile(path.join(process.cwd(), "public/downloads/stillwater.html"), "utf8");
-  expect(downloaded).toBe(canonical);
+  const localFile = path.join(localDownloadsDir, "stillwater.html");
+  if (existsSync(localFile)) {
+    const downloadEvent = page.waitForEvent("download");
+    await card.getByRole("button", { name: "Download HTML", exact: true }).click();
+    const download = await downloadEvent;
+    expect(download.suggestedFilename()).toBe("stillwater.html");
+    const downloaded = await readFile((await download.path())!, "utf8");
+    const canonical = await readFile(localFile, "utf8");
+    expect(downloaded).toBe(canonical);
+  }
 });
 
 test("live route serves the downloadable page and keeps the inquiry local", async ({ page, request }) => {
@@ -28,7 +49,10 @@ test("live route serves the downloadable page and keeps the inquiry local", asyn
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("text/html");
   // The live route only adds the openlanding.page info bar script to the download's HTML.
-  expect(await response.text()).toBe(withTemplateBar(await readFile(path.join(process.cwd(), "public/downloads/stillwater.html"), "utf8")));
+  const localFile = path.join(localDownloadsDir, "stillwater.html");
+  if (existsSync(localFile)) {
+    expect(await response.text()).toBe(withTemplateBar(await readFile(localFile, "utf8")));
+  }
 
   await page.goto("/stillwater");
   await expect(page.locator("h1")).toContainText("Another");

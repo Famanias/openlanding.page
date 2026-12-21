@@ -4,7 +4,7 @@ Import the **Sonde** (Autonomous Engineering Operations) landing page template f
 
 - **Live Reference:** https://www.openlanding.page/templates/sonde
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/sonde-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/sonde.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/sonde
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -5,7 +5,7 @@
   "description": "Technical mountaineering apparel told as an ascent of K2. Pinned altitude meter and tritone photography.",
   "stack": "Next.js 16 · Tailwind v4 · GSAP ScrollTrigger · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/keytu",
-  "downloadUrl": "https://www.openlanding.page/downloads/keytu.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/keytu",
   "manifestUrl": "https://www.openlanding.page/copy/keytu-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/keytu-webflow-prompt.md",
   "variables": {

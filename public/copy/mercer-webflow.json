@@ -5,7 +5,7 @@
   "description": "Creative developer portfolio featuring an interactive procedural (2,3) torus knot in Three.js, blueprint telemetry HUD, and interactive code experiments.",
   "stack": "Next.js 16 · React 19 · Three.js · Tailwind v4 · Lucide",
   "liveUrl": "https://www.openlanding.page/templates/mercer",
-  "downloadUrl": "https://www.openlanding.page/downloads/mercer.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/mercer",
   "manifestUrl": "https://www.openlanding.page/copy/mercer-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/mercer-webflow-prompt.md",
   "variables": {

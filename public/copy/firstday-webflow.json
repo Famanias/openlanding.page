@@ -5,7 +5,7 @@
   "description": "Big futures. Small first steps. An original miniature campus opens into an interactive learning world with project briefs, a sticky workspace story, and a local first-day preview.",
   "stack": "Next.js 16 · React 19 · Original Isometric Artwork · CSS Motion · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/firstday",
-  "downloadUrl": "https://www.openlanding.page/downloads/firstday.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/firstday",
   "manifestUrl": "https://www.openlanding.page/copy/firstday-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/firstday-webflow-prompt.md",
   "variables": {

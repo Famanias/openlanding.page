@@ -4,7 +4,7 @@ Import the **STAR RIOT** (Nightlife & Music) landing page template from OpenLand
 
 - **Live Reference:** https://www.openlanding.page/templates/starriot
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/starriot-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/starriot.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/starriot
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

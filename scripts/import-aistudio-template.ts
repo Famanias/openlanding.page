@@ -3,6 +3,8 @@ import path from "node:path";
 import { execFileSync, execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
+import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html";
+import { resolveLocalDownloadsDir } from "../src/lib/downloads/storage";
 import { templatePath } from "../src/lib/template-routing";
 import { AssetStore } from "./standalone/assets";
 import { watermarkHtml } from "./standalone/watermark";
@@ -621,19 +623,10 @@ export default function ${pascalSlug}Page() {
 }
 
 function generateHtmlRouteTs(slug: string): string {
-  return `import { readFileSync } from "node:fs";
-import path from "node:path";
+  return `import { serveImportedTemplateHtml } from "../../../lib/downloads/imported-html";
 
-// Live-only "free template from openlanding.page" bar (docs/seo.md, "Live template info bar"),
-// added to the response only: the download file on disk is never modified.
-const TEMPLATE_BAR = '<script src="/olp-template-bar.js" defer data-olp-chrome></script>';
-
-// The live route and download share the original self-contained document.
 export function GET() {
-  const html = readFileSync(path.join(process.cwd(), "public", "downloads", "${slug}.html"), "utf8");
-  const end = html.lastIndexOf("</body>");
-  const live = end < 0 ? html + TEMPLATE_BAR : html.slice(0, end) + TEMPLATE_BAR + html.slice(end);
-  return new Response(live, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  return serveImportedTemplateHtml("${slug}");
 }
 `;
 }
@@ -662,10 +655,14 @@ export async function exportHtmlDocument(htmlPath: string, slug: string, brandNa
 
   const inlined = rewritten.replace(assetUrlRegex, (url) => replacements.get(url) ?? url);
   const watermarked = watermarkHtml(inlined, { slug, title: brandName });
-  const downloadsDir = path.join(repoRoot, "public", "downloads");
-  fs.mkdirSync(downloadsDir, { recursive: true });
-  const outputFile = path.join(downloadsDir, `${slug}.html`);
+  const localDownloadsDir = resolveLocalDownloadsDir(repoRoot);
+  fs.mkdirSync(localDownloadsDir, { recursive: true });
+  const outputFile = path.join(localDownloadsDir, `${slug}.html`);
   fs.writeFileSync(outputFile, watermarked, "utf-8");
+
+  const importedCacheDir = resolveImportedHtmlCacheDir(repoRoot);
+  fs.mkdirSync(importedCacheDir, { recursive: true });
+  fs.writeFileSync(path.join(importedCacheDir, `${slug}.html`), watermarked, "utf-8");
   return outputFile;
 }
 
@@ -1267,18 +1264,25 @@ export async function importTemplate() {
   if (entrypoint.kind === "html") {
     await exportHtmlDocument(entrypoint.htmlPath, slug, meta.brandName, repoRoot);
     if (!noRegister && enableTemplateDownload(slug, repoRoot)) {
-      console.log(`[import] Generated public/downloads/${slug}.html and enabled hasDownload: true.`);
+      console.log(
+        `[import] Generated .local-downloads/${slug}.html + .openlanding-page/imported-html/${slug}.html and enabled hasDownload: true.`,
+      );
     }
+    console.log(`[import] Upload this bundle to private R2: bun run downloads:sync -- ${slug}`);
   } else if (!noRegister && !noExport) {
-    const downloadFile = path.join(repoRoot, "public", "downloads", `${slug}.html`);
+    const downloadFile = path.join(resolveLocalDownloadsDir(repoRoot), `${slug}.html`);
     try {
-      console.log(`[import] Building site and exporting standalone HTML to public/downloads/${slug}.html...`);
-      execSync("npm run build", { cwd: repoRoot, stdio: "inherit" });
+      console.log(`[import] Building site and exporting standalone HTML to .local-downloads/${slug}.html...`);
+      execSync(`npm run build && npm run export:templates -- ${slug}`, { cwd: repoRoot, stdio: "inherit" });
       if (fs.existsSync(downloadFile) && enableTemplateDownload(slug, repoRoot)) {
         console.log(`[import] Enabled hasDownload: true for ${slug}.`);
+        console.log(`[import] Upload to private R2: bun run downloads:sync -- ${slug}`);
       }
     } catch (err) {
-      console.warn(`[import] Note: Standalone HTML export skipped (build failed); fix any issues and run "npm run build" to generate public/downloads/${slug}.html:`, err);
+      console.warn(
+        `[import] Note: Standalone HTML export skipped (build failed); fix any issues and run "npm run build && npm run export:templates -- ${slug} --upload":`,
+        err,
+      );
     }
   }
 

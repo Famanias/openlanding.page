@@ -4,7 +4,7 @@ Import the **MORTA** (Jewellery & Craft) landing page template from OpenLandingP
 
 - **Live Reference:** https://www.openlanding.page/templates/morta
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/morta-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/morta.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/morta
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

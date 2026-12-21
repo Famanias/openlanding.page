@@ -99,7 +99,10 @@ describe("template detail page", () => {
     expect(html).toContain("Copy Shopify prompt");
     expect(html).toContain('href="/copy/calder-prompt.md"');
     expect(html).toContain('href="/copy/calder-webflow-prompt.md"');
-    expect(html).toContain('href="/downloads/calder.html"');
+    expect(html).toContain('href="/api/downloads/calder"');
+    expect(html).toContain('rel="nofollow"');
+    expect(html).toContain('download="calder.html"');
+    expect(html).not.toContain("/downloads/calder.html");
     expect(html).toContain('href="/api/wordpress/calder/theme"');
     expect(html).toContain('download="openlanding-calder-wp-theme.zip"');
     expect(html).toContain('href="/api/wordpress/calder/elementor?download=1"');
@@ -118,7 +121,7 @@ describe("template detail page", () => {
   it("omits Download HTML when the template has no standalone export", async () => {
     const t = PUBLIC_TEMPLATES.find(x => !x.hasDownload);
     if (!t) return;
-    expect(await render(t.slug)).not.toContain(`/downloads/${t.slug}.html`);
+    expect(await render(t.slug)).not.toContain(`/api/downloads/${t.slug}`);
   });
 
   it("emits one JSON-LD graph whose FAQ and HowTo match the visible copy", async () => {

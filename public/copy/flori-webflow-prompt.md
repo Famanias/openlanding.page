@@ -4,7 +4,7 @@ Import the **Flori** (Flowers & Lifestyle) landing page template from OpenLandin
 
 - **Live Reference:** https://www.openlanding.page/templates/flori
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/flori-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/flori.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/flori
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

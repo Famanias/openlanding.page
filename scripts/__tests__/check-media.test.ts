@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { findMediaViolations } from "../check-media";
+import { findMediaViolations, findPublicDownloadLeakFiles } from "../check-media";
 import type { SourceFile } from "../templates.config";
 
 describe("findMediaViolations", () => {
@@ -141,5 +141,12 @@ describe("findMediaViolations", () => {
       },
     ];
     expect(findMediaViolations("test", files)).toEqual([]);
+  });
+
+  test("flags any .html files left in public/downloads/", () => {
+    expect(findPublicDownloadLeakFiles()).toEqual([]);
+    mkdirSync("public/downloads", { recursive: true });
+    writeFileSync("public/downloads/calder.html", "<h1>Leaked</h1>");
+    expect(findPublicDownloadLeakFiles()).toEqual(["calder.html"]);
   });
 });

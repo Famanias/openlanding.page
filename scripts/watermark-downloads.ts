@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { resolveLocalDownloadsDir } from "../src/lib/downloads/storage";
 import { validateWatermarkedDocument, watermarkHtml } from "./standalone/watermark";
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -10,7 +11,7 @@ function parseArgs(argv: string[]): { directory: string; check: boolean; slugs: 
   const check = checkIndex !== -1;
   if (check) args.splice(checkIndex, 1);
 
-  let directory = path.resolve("public/downloads");
+  let directory = resolveLocalDownloadsDir();
   for (const flag of ["--output", "--dir"]) {
     const idx = args.indexOf(flag);
     if (idx !== -1) {

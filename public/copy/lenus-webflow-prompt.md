@@ -4,7 +4,7 @@ Import the **LENUS** (Creative Studio & Immersive Experiences) landing page temp
 
 - **Live Reference:** https://www.openlanding.page/templates/lenus
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/lenus-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/lenus.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/lenus
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
