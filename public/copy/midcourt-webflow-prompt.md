@@ -4,7 +4,7 @@ Import the **Midcourt Circuit** (Sports & Basketball Tournaments) landing page t
 
 - **Live Reference:** https://www.openlanding.page/templates/midcourt
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/midcourt-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/midcourt.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/midcourt
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

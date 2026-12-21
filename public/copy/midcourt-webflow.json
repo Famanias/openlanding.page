@@ -5,7 +5,7 @@
   "description": "Built for Arena Hardwood. Youth, high school, and adult basketball tournament command board with an interactive 8-team bracket, court schedule, team registration, and printable flyers.",
   "stack": "Next.js 16 · Tailwind v4 · React 19",
   "liveUrl": "https://www.openlanding.page/templates/midcourt",
-  "downloadUrl": "https://www.openlanding.page/downloads/midcourt.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/midcourt",
   "manifestUrl": "https://www.openlanding.page/copy/midcourt-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/midcourt-webflow-prompt.md",
   "variables": {

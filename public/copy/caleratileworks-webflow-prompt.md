@@ -4,6 +4,7 @@ Import the **Calera Tileworks** (Digital Experience & Technology) landing page t
 
 - **Live Reference:** https://www.openlanding.page/templates/caleratileworks
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/caleratileworks-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/caleratileworks
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
@@ -108,6 +109,29 @@ Create or select a Variable Collection named **`Calera Tileworks Tokens`**, then
 2. **Images & SVGs:** Create an asset folder named `Calera Tileworks` with `data_assets_tool` > `create_asset_folder`, upload the template's media assets via `create_asset`, and attach them to native Webflow `Image` elements so the user can double-click any image on the canvas to swap it:
 - `caleratileworks.webp` (image/webp) — https://www.openlanding.page/gallery/caleratileworks.webp (Gallery preview capture)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/caleratileworks/preview-1600.webp (Template media asset)
+- `hero-aromas-kiln-studio.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/hero-aromas-kiln-studio.jpg (Template media asset)
+- `kiln-clay.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/kiln-clay.jpg (Template media asset)
+- `kiln-extrude.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/kiln-extrude.jpg (Template media asset)
+- `kiln-fire.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/kiln-fire.jpg (Template media asset)
+- `kiln-spray.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/kiln-spray.jpg (Template media asset)
+- `spec-austin-bath.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/spec-austin-bath.jpg (Template media asset)
+- `spec-big-sur-hearth.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/spec-big-sur-hearth.jpg (Template media asset)
+- `spec-glaze-aromas-terracotta.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-aromas-terracotta.jpg (Template media asset)
+- `spec-glaze-dry-bisque-crackle.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-dry-bisque-crackle.jpg (Template media asset)
+- `spec-glaze-kiln-carbon-matte.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-kiln-carbon-matte.jpg (Template media asset)
+- `spec-glaze-monterey-celadon.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-monterey-celadon.jpg (Template media asset)
+- `spec-glaze-salinas-cobalt.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-salinas-cobalt.jpg (Template media asset)
+- `spec-glaze-warm-alabaster.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-warm-alabaster.jpg (Template media asset)
+- `spec-pac-heights.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/spec-pac-heights.jpg (Template media asset)
+- `spec-sf-tasting.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/spec-sf-tasting.jpg (Template media asset)
+- `studio-aromas-trade.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/studio-aromas-trade.jpg (Template media asset)
+- `tile-brick-mist.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/tile-brick-mist.jpg (Template media asset)
+- `tile-chaine-carbon.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/tile-chaine-carbon.jpg (Template media asset)
+- `tile-hex-crackle.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/tile-hex-crackle.jpg (Template media asset)
+- `tile-monterey-celadon-kiln.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/tile-monterey-celadon-kiln.jpg (Template media asset)
+- `tile-ogee-cobalt.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/tile-ogee-cobalt.jpg (Template media asset)
+- `tile-specialty-mural.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/tile-specialty-mural.jpg (Template media asset)
+- `tile-star-terracotta.jpg` (image/jpeg) — https://www.openlanding.page/templates/caleratileworks/images/tile-star-terracotta.jpg (Template media asset)
 
 ---
 

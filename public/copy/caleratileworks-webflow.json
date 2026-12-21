@@ -5,7 +5,7 @@
   "description": "Aromas, California architectural ceramic tile storefront, V1 to V4 glaze variation and square-footage specifier bench, kiln tolerance ledger, and free architectural trade studio.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/caleratileworks",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/caleratileworks",
   "manifestUrl": "https://www.openlanding.page/copy/caleratileworks-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/caleratileworks-webflow-prompt.md",
   "variables": {
@@ -436,6 +436,144 @@
       "fileName": "preview-1600.webp",
       "publicPath": "https://www.openlanding.page/templates/caleratileworks/preview-1600.webp",
       "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-aromas-kiln-studio.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/hero-aromas-kiln-studio.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "kiln-clay.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/kiln-clay.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "kiln-extrude.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/kiln-extrude.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "kiln-fire.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/kiln-fire.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "kiln-spray.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/kiln-spray.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "spec-austin-bath.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/spec-austin-bath.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "spec-big-sur-hearth.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/spec-big-sur-hearth.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "spec-glaze-aromas-terracotta.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-aromas-terracotta.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "spec-glaze-dry-bisque-crackle.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-dry-bisque-crackle.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "spec-glaze-kiln-carbon-matte.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-kiln-carbon-matte.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "spec-glaze-monterey-celadon.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-monterey-celadon.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "spec-glaze-salinas-cobalt.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-salinas-cobalt.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "spec-glaze-warm-alabaster.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/spec-glaze-warm-alabaster.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "spec-pac-heights.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/spec-pac-heights.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "spec-sf-tasting.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/spec-sf-tasting.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "studio-aromas-trade.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/studio-aromas-trade.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "tile-brick-mist.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/tile-brick-mist.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "tile-chaine-carbon.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/tile-chaine-carbon.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "tile-hex-crackle.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/tile-hex-crackle.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "tile-monterey-celadon-kiln.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/tile-monterey-celadon-kiln.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "tile-ogee-cobalt.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/tile-ogee-cobalt.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "tile-specialty-mural.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/tile-specialty-mural.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "tile-star-terracotta.jpg",
+      "publicPath": "https://www.openlanding.page/templates/caleratileworks/images/tile-star-terracotta.jpg",
+      "contentType": "image/jpeg",
       "role": "Template media asset"
     }
   ],
