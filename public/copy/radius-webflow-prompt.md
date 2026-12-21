@@ -4,7 +4,7 @@ Import the **RADIUS** (Urban Mobility & Cycling) landing page template from Open
 
 - **Live Reference:** https://www.openlanding.page/templates/radius
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/radius-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/radius.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/radius
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

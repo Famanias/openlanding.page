@@ -6,6 +6,7 @@ import { CopySnippet } from "../CopySnippet";
 import { McpSetupDialog, OPENLANDING_MCP_CONFIG_JSON, PROMPT_COPY_EVENT } from "../McpSetupDialog";
 import { CopyPromptButton } from "./CopyPromptButton";
 import { CopyWebflowPromptButton } from "./CopyWebflowPromptButton";
+import { DownloadHtmlLink } from "./DownloadHtmlLink";
 import { TrackedExportLink } from "./TrackedExportLink";
 
 describe("detail, dialog, and snippet conversion actions", () => {
@@ -80,5 +81,12 @@ describe("detail, dialog, and snippet conversion actions", () => {
 
     const snippetHtml = renderToStaticMarkup(<CopySnippet value="claude mcp add" label="Terminal" />);
     expect(snippetHtml).toContain("claude mcp add");
+
+    const downloadHtml = renderToStaticMarkup(
+      <DownloadHtmlLink slug="calder" href="/api/downloads/calder" />,
+    );
+    expect(downloadHtml).toContain('href="/api/downloads/calder"');
+    expect(downloadHtml).toContain('rel="nofollow"');
+    expect(downloadHtml).toContain('download="calder.html"');
   });
 });

@@ -5,7 +5,7 @@
   "description": "A repertory theatre season with a stage-inspired seat picker and illustrative ticket preview.",
   "stack": "Next.js 16 · React 19 · TypeScript",
   "liveUrl": "https://www.openlanding.page/templates/grandstand",
-  "downloadUrl": "https://www.openlanding.page/downloads/grandstand.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/grandstand",
   "manifestUrl": "https://www.openlanding.page/copy/grandstand-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/grandstand-webflow-prompt.md",
   "variables": {

@@ -4,7 +4,7 @@ Import the **Riff** (Music & Dating) landing page template from OpenLandingPage 
 
 - **Live Reference:** https://www.openlanding.page/templates/riff
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/riff-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/riff.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/riff
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

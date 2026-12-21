@@ -5,7 +5,7 @@
   "description": "High-contrast organic and highly creative marketing agency website with tactile clay sculptures, hand-drawn botanical illustrations, and editorial serif typography.",
   "stack": "Next.js 16 · React 19 · Motion",
   "liveUrl": "https://www.openlanding.page/templates/nexus",
-  "downloadUrl": "https://www.openlanding.page/downloads/nexus.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/nexus",
   "manifestUrl": "https://www.openlanding.page/copy/nexus-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/nexus-webflow-prompt.md",
   "variables": {

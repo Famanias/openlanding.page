@@ -4,7 +4,7 @@ Import the **TRUECUT Works** (Field Engineering & Commissioning) landing page te
 
 - **Live Reference:** https://www.openlanding.page/templates/truecut
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/truecut-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/truecut.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/truecut
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

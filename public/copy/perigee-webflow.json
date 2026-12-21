@@ -5,7 +5,7 @@
   "description": "At the edge of curved spacetime. A full-screen 3D relativistic Schwarzschild black hole scroll experience and geodesic telemetry observatory.",
   "stack": "Next.js 16 · React 19 · Three.js WebGL · GSAP · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/perigee",
-  "downloadUrl": "https://www.openlanding.page/downloads/perigee.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/perigee",
   "manifestUrl": "https://www.openlanding.page/copy/perigee-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/perigee-webflow-prompt.md",
   "variables": {

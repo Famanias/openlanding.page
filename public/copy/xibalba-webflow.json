@@ -5,7 +5,7 @@
   "description": "Night of the Jade Cenote. An interactive vertical descent scroll into the subterranean botanical reserve and nocturnal equinox ceremony of Xibalba.",
   "stack": "Next.js 16 · React 19 · Canvas Additive Physics · Black-Key Alpha",
   "liveUrl": "https://www.openlanding.page/templates/xibalba",
-  "downloadUrl": "https://www.openlanding.page/downloads/xibalba.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/xibalba",
   "manifestUrl": "https://www.openlanding.page/copy/xibalba-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/xibalba-webflow-prompt.md",
   "variables": {

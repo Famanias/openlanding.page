@@ -5,7 +5,7 @@
   "description": "Hard decisions, argued well. A small law firm's page that is a bound brief being drafted: a pinned memorandum writes itself word by word as you scroll, margin notes arrive in gold, and filing a matter presses the firm's seal onto a docket number.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · SVG · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/calder",
-  "downloadUrl": "https://www.openlanding.page/downloads/calder.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/calder",
   "manifestUrl": "https://www.openlanding.page/copy/calder-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/calder-webflow-prompt.md",
   "variables": {

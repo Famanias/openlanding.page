@@ -4,7 +4,7 @@ Import the **Snoot** (Veterinary Care) landing page template from OpenLandingPag
 
 - **Live Reference:** https://www.openlanding.page/templates/snoot
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/snoot-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/snoot.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/snoot
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

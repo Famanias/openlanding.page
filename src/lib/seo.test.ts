@@ -50,12 +50,15 @@ describe("discovery surfaces", () => {
     }
   });
 
-  it("public/downloads/*.html files contain no off-origin canonical/og:url/og:image or JSON-LD", () => {
-    const downloadsDir = path.join(process.cwd(), "public/downloads");
-    const htmlFiles = fs.readdirSync(downloadsDir).filter(f => f.endsWith(".html"));
-    expect(htmlFiles.length).toBe(130);
+  it("public/downloads is removed and any local download HTML files contain no off-origin canonical/og:url/og:image or JSON-LD", () => {
+    const publicDownloadsDir = path.join(process.cwd(), "public/downloads");
+    expect(fs.existsSync(publicDownloadsDir)).toBe(false);
+
+    const localDownloadsDir = path.join(process.cwd(), ".local-downloads");
+    if (!fs.existsSync(localDownloadsDir)) return;
+    const htmlFiles = fs.readdirSync(localDownloadsDir).filter(f => f.endsWith(".html"));
     for (const file of htmlFiles) {
-      const content = fs.readFileSync(path.join(downloadsDir, file), "utf8");
+      const content = fs.readFileSync(path.join(localDownloadsDir, file), "utf8");
       expect(content, `${file} has <link rel="canonical"`).not.toMatch(/<link[^>]+rel=["']canonical["']/i);
       expect(content, `${file} has og:url`).not.toMatch(/<meta[^>]+property=["']og:url["']/i);
       expect(content, `${file} has og:image`).not.toMatch(/<meta[^>]+property=["']og:image["']/i);

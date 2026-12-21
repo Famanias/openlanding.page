@@ -5,7 +5,7 @@
   "description": "Composed slowly, worn for hours. A Grasse haute perfumery landing page with an interactive twelve-hour dry-down clock and raw organ composer.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · External Store",
   "liveUrl": "https://www.openlanding.page/templates/verane",
-  "downloadUrl": "https://www.openlanding.page/downloads/verane.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/verane",
   "manifestUrl": "https://www.openlanding.page/copy/verane-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/verane-webflow-prompt.md",
   "variables": {

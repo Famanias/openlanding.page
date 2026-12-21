@@ -4,7 +4,7 @@ Import the **FIXTURE** (E-commerce Services) landing page template from OpenLand
 
 - **Live Reference:** https://www.openlanding.page/templates/fixture
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/fixture-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/fixture.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/fixture
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

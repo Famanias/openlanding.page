@@ -5,7 +5,7 @@
   "description": "Ask only for what the asset earns. A smooth pastel B2B lead-capture showcase where a 3D capsule dossier unseals across a Splash Gate, a 1-field Squeeze Page, and a 4-field Lead Capture configurator.",
   "stack": "Next.js 16 · Tailwind v4 · Three.js 3D · Pill UI · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/valence",
-  "downloadUrl": "https://www.openlanding.page/downloads/valence.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/valence",
   "manifestUrl": "https://www.openlanding.page/copy/valence-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/valence-webflow-prompt.md",
   "variables": {

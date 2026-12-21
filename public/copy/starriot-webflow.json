@@ -5,7 +5,7 @@
   "description": "Disco fever. Future sounds. Zero ordinary nights. Step into the place where the dance floor becomes the whole universe.",
   "stack": "Next.js 16 · React 19 · Motion · Lucide",
   "liveUrl": "https://www.openlanding.page/templates/starriot",
-  "downloadUrl": "https://www.openlanding.page/downloads/starriot.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/starriot",
   "manifestUrl": "https://www.openlanding.page/copy/starriot-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/starriot-webflow-prompt.md",
   "variables": {

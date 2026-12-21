@@ -5,7 +5,7 @@
   "description": "Your first job, rehearsed. A rehearsal studio for first jobs where the scroll pushes you through the logo's proscenium into the dark house, then runs the page like a show: an endless ring of parts, rehearsal, casting and a signed contract.",
   "stack": "Next.js 16 · React 19 · Scroll-Driven CSS · Original SVG · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/understudy",
-  "downloadUrl": "https://www.openlanding.page/downloads/understudy.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/understudy",
   "manifestUrl": "https://www.openlanding.page/copy/understudy-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/understudy-webflow-prompt.md",
   "variables": {

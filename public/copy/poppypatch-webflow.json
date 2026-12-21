@@ -5,7 +5,7 @@
   "description": "Playful, tactile starter kits for growing edible mushrooms at home. Easy to grow, impossible not to love.",
   "stack": "Next.js 16 · React 19 · Tailwind v4 · Motion",
   "liveUrl": "https://www.openlanding.page/templates/poppypatch",
-  "downloadUrl": "https://www.openlanding.page/downloads/poppypatch.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/poppypatch",
   "manifestUrl": "https://www.openlanding.page/copy/poppypatch-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/poppypatch-webflow-prompt.md",
   "variables": {

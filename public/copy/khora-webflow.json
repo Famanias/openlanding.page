@@ -5,7 +5,7 @@
   "description": "A subterranean geothermal sanctuary carved into volcanic basalt. Descend through chambers of stone, steam and water.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/khora",
-  "downloadUrl": "https://www.openlanding.page/downloads/khora.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/khora",
   "manifestUrl": "https://www.openlanding.page/copy/khora-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/khora-webflow-prompt.md",
   "variables": {

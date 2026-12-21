@@ -359,7 +359,7 @@ const PALETTES: Record<TemplateSlug, Omit<TemplateConfig, "createdAt" | "hasDown
     mediaExempt: true,
   },
 
-  stillwater: { palette: ["#EEE9E0", "#F4F0E8", "#DED7CA", "#34332E", "#253733", "#182521", "#AEBDAF", "#C8AF98", "#FAF8F1"] },
+  stillwater: { palette: ["#EEE9E0", "#F4F0E8", "#DED7CA", "#34332E", "#253733", "#182521", "#1D2A28", "#AEBDAF", "#C8AF98", "#FAF8F1"] },
   mercer: {
     palette: [
       "#0A0D10", "#E8ECEF", "#00E5FF", "#1E88E5", "#CCFF00", "#D2FF00",

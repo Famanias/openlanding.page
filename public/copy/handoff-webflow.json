@@ -5,7 +5,7 @@
   "description": "Good work, routed well. A builder-friendly conversion page for small teams that need reliable operators.",
   "stack": "Next.js 16 · Tailwind v4 · Local Form State · CSS Motion",
   "liveUrl": "https://www.openlanding.page/templates/handoff",
-  "downloadUrl": "https://www.openlanding.page/downloads/handoff.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/handoff",
   "manifestUrl": "https://www.openlanding.page/copy/handoff-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/handoff-webflow-prompt.md",
   "variables": {

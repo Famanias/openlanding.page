@@ -5,7 +5,7 @@
   "description": "An optical lab for moving days, built as a draggable focus dial that tunes frames through screen, street, and night.",
   "stack": "Next.js 16 · React 19 · SVG / CSS Geometry · Lenis",
   "liveUrl": "https://www.openlanding.page/templates/nulo",
-  "downloadUrl": "https://www.openlanding.page/downloads/nulo.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/nulo",
   "manifestUrl": "https://www.openlanding.page/copy/nulo-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/nulo-webflow-prompt.md",
   "variables": {

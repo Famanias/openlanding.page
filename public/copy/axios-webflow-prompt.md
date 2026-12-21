@@ -4,7 +4,7 @@ Import the **Axios Photography** (Photography & Videography) landing page templa
 
 - **Live Reference:** https://www.openlanding.page/templates/axios
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/axios-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/axios.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/axios
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

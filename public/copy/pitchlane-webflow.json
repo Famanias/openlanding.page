@@ -5,7 +5,7 @@
   "description": "From the first idea to the final slide. A richly interactive product concept for AI-powered presentation design.",
   "stack": "HTML · CSS · JavaScript",
   "liveUrl": "https://www.openlanding.page/templates/pitchlane",
-  "downloadUrl": "https://www.openlanding.page/downloads/pitchlane.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/pitchlane",
   "manifestUrl": "https://www.openlanding.page/copy/pitchlane-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/pitchlane-webflow-prompt.md",
   "variables": {

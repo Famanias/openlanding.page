@@ -4,7 +4,7 @@ Import the **NIGHTLINE** (Night Train Travel) landing page template from OpenLan
 
 - **Live Reference:** https://www.openlanding.page/templates/nightline
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/nightline-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/nightline.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/nightline
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -5,7 +5,7 @@
   "description": "Every check-up, nose to tail. A neighbourhood vet clinic where scrolling walks a stethoscope along Frank the dachshund, with a boopable nose, collar-tag plans and a 3D tennis ball that fetches your booking.",
   "stack": "Next.js 16 · React 19 · Three.js WebGPU + TSL · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/snoot",
-  "downloadUrl": "https://www.openlanding.page/downloads/snoot.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/snoot",
   "manifestUrl": "https://www.openlanding.page/copy/snoot-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/snoot-webflow-prompt.md",
   "variables": {

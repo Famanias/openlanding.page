@@ -4,7 +4,7 @@ Import the **solway** (Digital Experience & Technology) landing page template fr
 
 - **Live Reference:** https://www.openlanding.page/templates/solway
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/solway-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/solway.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/solway
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

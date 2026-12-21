@@ -4,7 +4,7 @@ Import the **GLYPHWORK** (Digital Experience & Technology) landing page template
 
 - **Live Reference:** https://www.openlanding.page/templates/glyphwork
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/glyphwork-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/glyphwork.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/glyphwork
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

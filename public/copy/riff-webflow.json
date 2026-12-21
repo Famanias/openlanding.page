@@ -5,7 +5,7 @@
   "description": "Fall for the sound before the selfie. A music-first 18+ dating app that matches people through playlists, genres, favorite artists, and listening chemistry.",
   "stack": "Next.js 16 · Tailwind v4 · Lucide · Motion",
   "liveUrl": "https://www.openlanding.page/templates/riff",
-  "downloadUrl": "https://www.openlanding.page/downloads/riff.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/riff",
   "manifestUrl": "https://www.openlanding.page/copy/riff-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/riff-webflow-prompt.md",
   "variables": {

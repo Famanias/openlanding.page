@@ -5,7 +5,7 @@
   "description": "Fourteen eight-thousanders as one moving film frame. A cold-blue horizontal reel with snap physics, parallax and a door-tilt peak dossier.",
   "stack": "Next.js 16 · React 19 · Horizontal Reel · Pointer Physics",
   "liveUrl": "https://www.openlanding.page/templates/alpine-reel",
-  "downloadUrl": "https://www.openlanding.page/downloads/alpine-reel.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/alpine-reel",
   "manifestUrl": "https://www.openlanding.page/copy/alpine-reel-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/alpine-reel-webflow-prompt.md",
   "variables": {

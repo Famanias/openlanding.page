@@ -27,6 +27,9 @@ export default defineConfig({
     reuseExistingServer: true,
     env: {
       VOTES_ALLOW_MEMORY: "1",
+      DOWNLOADS_STORAGE_MODE: process.env.DOWNLOADS_STORAGE_MODE ?? "local",
+      DOWNLOADS_LOCAL_DIR: process.env.DOWNLOADS_LOCAL_DIR ?? path.resolve(process.cwd(), ".local-downloads"),
+      DOWNLOADS_ALLOW_FIXTURE_FALLBACK: process.env.DOWNLOADS_ALLOW_FIXTURE_FALLBACK ?? "1",
       AUTH_SESSION_SECRET: process.env.AUTH_SESSION_SECRET ?? "playwright-local-test-secret-32-bytes-min",
       AUTH_URL: process.env.AUTH_URL ?? baseURL,
       GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID ?? "playwright-dummy-google-client-id",

@@ -5,7 +5,7 @@
   "description": "A house made of moving light. The page is a 3D corridor you walk through: scroll moves the camera room by room, and every wall is a live shader gradient.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · WebGL2 · CSS 3D",
   "liveUrl": "https://www.openlanding.page/templates/noctiluca",
-  "downloadUrl": "https://www.openlanding.page/downloads/noctiluca.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/noctiluca",
   "manifestUrl": "https://www.openlanding.page/copy/noctiluca-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/noctiluca-webflow-prompt.md",
   "variables": {

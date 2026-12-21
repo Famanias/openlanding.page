@@ -5,7 +5,7 @@
   "description": "Field hydrology for farms that keep water in the ground. An image-led watershed story with a live rain gauge and ecosystem footer.",
   "stack": "Next.js 16 · Tailwind v4 · React 19 · SVG Watershed · Motion",
   "liveUrl": "https://www.openlanding.page/templates/rill",
-  "downloadUrl": "https://www.openlanding.page/downloads/rill.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/rill",
   "manifestUrl": "https://www.openlanding.page/copy/rill-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/rill-webflow-prompt.md",
   "variables": {

@@ -4,7 +4,7 @@ Import the **AUBADE** (Night Train) landing page template from OpenLandingPage i
 
 - **Live Reference:** https://www.openlanding.page/templates/aubade
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/aubade-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/aubade.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/aubade
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

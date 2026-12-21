@@ -5,7 +5,7 @@
   "description": "An agentic development environment where developers orchestrate parallel AI coding agents across isolated git worktrees.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/meridian",
-  "downloadUrl": "https://www.openlanding.page/downloads/meridian.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/meridian",
   "manifestUrl": "https://www.openlanding.page/copy/meridian-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/meridian-webflow-prompt.md",
   "variables": {

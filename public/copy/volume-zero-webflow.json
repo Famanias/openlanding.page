@@ -5,7 +5,7 @@
   "description": "Acoustic architecture for rooms that listen back. A WebGPU chamber maps source, listener and reflection paths as you scroll.",
   "stack": "Next.js 16 · React 19 · Three.js WebGPU · TSL · SVG",
   "liveUrl": "https://www.openlanding.page/templates/volume-zero",
-  "downloadUrl": "https://www.openlanding.page/downloads/volume-zero.html",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/volume-zero",
   "manifestUrl": "https://www.openlanding.page/copy/volume-zero-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/volume-zero-webflow-prompt.md",
   "variables": {

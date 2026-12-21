@@ -4,7 +4,7 @@ Import the **TOURNE** (Ceramics & Pottery) landing page template from OpenLandin
 
 - **Live Reference:** https://www.openlanding.page/templates/tourne
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/tourne-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/tourne.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/tourne
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

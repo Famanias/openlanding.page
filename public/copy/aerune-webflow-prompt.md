@@ -4,7 +4,7 @@ Import the **AERUNE** (Workplace air intelligence) landing page template from Op
 
 - **Live Reference:** https://www.openlanding.page/templates/aerune
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/aerune-webflow.json
-- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/downloads/aerune.html
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/aerune
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
