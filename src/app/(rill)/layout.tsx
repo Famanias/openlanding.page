@@ -26,6 +26,7 @@ const mono = Fira_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "RILL — Field hydrology for farms that keep water in the ground",
   description: "Read the land, hold the rain, and design a field that keeps water where roots can use it.",
   openGraph: {

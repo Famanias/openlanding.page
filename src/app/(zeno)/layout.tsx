@@ -23,6 +23,7 @@ const playfair_Display = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "ZENO. — Independent Creative Practice",
   description: "ZENO is an independent creative practice building identities, campaigns, and digital experiences for brands ready to challenge convention.",
   openGraph: {

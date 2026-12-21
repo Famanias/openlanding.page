@@ -19,6 +19,7 @@ const pixel = Pixelify_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "WARP & WANDER — Every World Begins With Play | Featuring Analogue Pocket",
   description:
     "An original 16-bit-inspired side-scrolling pixel adventure and interactive concept showcasing the Analogue Pocket multi-format handheld.",

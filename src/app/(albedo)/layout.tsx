@@ -14,6 +14,7 @@ const iBM_Plex_Mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "albedo — Spatial World Models & Real-Time Physics",
   description: "Generate physically accurate 3D training environments for autonomous vehicles, robotic manipulation, and industrial digital twins at 120 Hz.",
   openGraph: {

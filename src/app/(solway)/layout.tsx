@@ -19,6 +19,7 @@ const iBM_Plex_Mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "solway — Off-Grid Architectural Sanctuaries",
   description: "A curated collection of off-grid architectural sanctuaries and seasonal creative residencies across the Scottish Highlands, Faroe Islands, Outer Hebrides, and Western Norway.",
   openGraph: {

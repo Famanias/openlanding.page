@@ -12,6 +12,7 @@ const DESCRIPTION =
   "One small cabin at the end of a 1,900-metre footpath. No road, no network, one lit window. Scroll to walk in. A fictional retreat; stays and rates are illustrative.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: { title: TITLE, description: DESCRIPTION, type: "website" },

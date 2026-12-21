@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./kirigami/kirigami.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "KIRIGAMI — The Living Paper World",
   description: "An interactive 2.5D handcrafted Japanese paper-cut landscape with layered cardstock depth, scroll-controlled pop-up unfolding, living wind animation, and pointer parallax.",
   openGraph: {

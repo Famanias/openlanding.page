@@ -24,6 +24,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "FORUM — Revenue Intelligence System",
   description: "One intelligent system for your contacts, conversations, pipeline, and next move. An OpenLanding interactive product concept.",
   openGraph: {

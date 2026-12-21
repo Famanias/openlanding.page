@@ -7,6 +7,7 @@ const body = Outfit({ subsets: ["latin"], weight: ["400", "500", "600"], variabl
 const mono = Roboto_Mono({ subsets: ["latin"], variable: "--font-roboto-mono", display: "swap", preload: false });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "HIYAS — Plan the line. Earn the summit.",
   description: "Guided eight-thousand-metre expeditions planned with precision and Sherpa partnership.",
   openGraph: { title: "HIYAS — Plan the line. Earn the summit.", description: "A route room for the fourteen highest mountains.", type: "website" },

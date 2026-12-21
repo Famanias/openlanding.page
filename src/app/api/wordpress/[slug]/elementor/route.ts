@@ -1,11 +1,8 @@
 import { NextResponse } from "next/server";
 import { buildDownloadGateResponse } from "../../../../../lib/auth/guard";
-import { getRequestSession } from "../../../../../lib/auth/session";
+import { getRequestSession, PRIVATE_AUTH_HEADERS } from "../../../../../lib/auth/session";
 import { buildElementorTemplateJson } from "../../../../../lib/wordpress/elementor";
-import {
-  WORDPRESS_PRIVATE_EXPORT_HEADERS,
-  loadWordPressManifest,
-} from "../../../../../lib/wordpress/loader";
+import { loadWordPressManifest } from "../../../../../lib/wordpress/loader";
 
 export async function GET(
   request: Request,
@@ -29,7 +26,7 @@ export async function GET(
   const download = new URL(request.url).searchParams.get("download") === "1";
 
   const headers: Record<string, string> = {
-    ...WORDPRESS_PRIVATE_EXPORT_HEADERS,
+    ...PRIVATE_AUTH_HEADERS,
     "content-type": "application/json; charset=utf-8",
   };
   if (download) {

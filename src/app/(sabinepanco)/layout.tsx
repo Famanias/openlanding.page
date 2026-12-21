@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./sabinepanco/sabinepanco.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Sabine Pan Co. — Gilmer, Texas Carbon Steel Cookware",
   description: "12-Gauge Domestic Carbon Steel Skillets, Hand-Set Copper Rivets & 500 °F Grapeseed Seasoning · Individually Serialized Lifetime Guarantee from Gilmer, East Texas.",
   openGraph: {

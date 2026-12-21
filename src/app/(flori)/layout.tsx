@@ -7,6 +7,7 @@ const body = Outfit({ subsets: ["latin"], weight: ["400", "500", "600"], variabl
 const handwritten = Caveat({ subsets: ["latin"], weight: "500", variable: "--font-flori-caveat" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Flori — A little bloom. A brighter day.",
   description: "A little flower club for everyday occasions. Seasonal bunches, beautifully gathered, from £24. Find your flower feeling.",
 };

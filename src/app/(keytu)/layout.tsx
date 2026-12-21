@@ -7,6 +7,7 @@ const body = Barlow({ weight: ["400", "500", "600"], subsets: ["latin"], variabl
 const mono = IBM_Plex_Mono({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-plex-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "KEYTU — Alpine equipment, tested on K2",
   description:
     "Technical mountaineering apparel built above the treeline. Shells, down suits, base and mid layers, tested on the Abruzzi Spur of K2.",

@@ -19,6 +19,7 @@ const space_Mono = Space_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Headland",
   description: "Waterproof 18 oz waxed-canvas travel packs with RF-welded 420D TPU liners, hydrostatic storm bench, and lifetime seam repair in Portland, Maine and Aberdeen, Scotland.",
   openGraph: {

@@ -49,6 +49,7 @@ describe("/api/wordpress/[slug] routes", () => {
     expect(anonInline.status).toBe(401);
     expect(anonInline.headers.get("cache-control")).toBe("private, no-store");
     expect(anonInline.headers.get("vary")).toBe("Cookie");
+    expect(anonInline.headers.get("x-robots-tag")).toBe("noindex, nofollow");
 
     const headers = await authHeaders();
     const inlineRes = await getElementor(new Request("http://localhost/api/wordpress/calder/elementor", { headers }), ctx("calder"));
@@ -57,6 +58,7 @@ describe("/api/wordpress/[slug] routes", () => {
     expect(inlineRes.headers.get("cache-control")).toBe("private, no-store");
     expect(inlineRes.headers.get("vary")).toBe("Cookie");
     expect(inlineRes.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(inlineRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     expect(inlineRes.headers.get("content-disposition")).toBeNull();
     const json = await inlineRes.json();
     expect(json.version).toBe("0.4");
@@ -69,6 +71,7 @@ describe("/api/wordpress/[slug] routes", () => {
     expect(dlRes.status).toBe(200);
     expect(dlRes.headers.get("cache-control")).toBe("private, no-store");
     expect(dlRes.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(dlRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     expect(dlRes.headers.get("content-disposition")).toBe('attachment; filename="calder-elementor.json"');
   });
 
@@ -86,6 +89,7 @@ describe("/api/wordpress/[slug] routes", () => {
     expect(res.headers.get("vary")).toBe("Cookie");
     expect(res.headers.get("content-disposition")).toBe('attachment; filename="openlanding-calder-wp-theme.zip"');
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
 
     const bytes = new Uint8Array(await res.arrayBuffer());
     expect(bytes.byteLength).toBeLessThan(1024 * 1024);

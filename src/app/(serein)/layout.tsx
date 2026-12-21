@@ -19,6 +19,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "SEREIN Bureau — Small weather, closely observed",
   description: "A fold-out weather almanac from SEREIN Bureau.",
 };

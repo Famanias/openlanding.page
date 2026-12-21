@@ -14,6 +14,7 @@ const DESCRIPTION =
   "A neighbourhood vet for dogs, cats, rabbits and the small and scaly. Scroll Frank the dachshund from nose to tail to see every part of a Snoot check-up. A fictional clinic; prices are illustrative.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: { title: TITLE, description: DESCRIPTION, type: "website" },

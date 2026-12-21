@@ -19,6 +19,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "flyleaf — Lifecycle Email & Retention Automation",
   description: "Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.",
   openGraph: {

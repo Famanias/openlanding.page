@@ -14,6 +14,7 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "FIRSTDAY — A little experience changes everything.",
   description:
     "Try the work. Find your people. Start becoming. Explore a fictional world of real-world learning with FIRSTDAY.",

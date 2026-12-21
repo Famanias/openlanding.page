@@ -37,7 +37,7 @@ What a human has to do, in order, for the SEO / GEO / AEO work on this branch to
 
 - [ ] **Google Search Console:** add a **Domain** property for `openlanding.page` (DNS TXT verification, preferred) or a URL-prefix property for `https://www.openlanding.page` verified with `GOOGLE_SITE_VERIFICATION`. Then **Sitemaps → submit `https://www.openlanding.page/sitemap.xml`**, and use **URL Inspection → Request indexing** on `/` and `/landing-page-templates`.
 - [ ] **Bing Webmaster Tools** (also feeds ChatGPT search and Copilot): **import the site from Google Search Console** (easiest), or verify with `BING_SITE_VERIFICATION`. Then submit the same sitemap.
-- [ ] **Ping IndexNow once** from your machine, after the deploy is live (Bing, Yandex and other IndexNow engines pick up all 236 URLs at once):
+- [ ] **Ping IndexNow once** from your machine, after the deploy is live (Bing, Yandex and other IndexNow engines pick up all 168 URLs at once):
   ```bash
   bun run indexnow --dry-run   # preview, no network
   bun run indexnow             # submit

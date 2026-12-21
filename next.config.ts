@@ -4,6 +4,9 @@ import type { NextConfig } from "next";
 import { RAW_TEMPLATES } from "./src/app/(index)/data/templates";
 import { createTemplateRouting } from "./src/lib/template-routing";
 import { templateCanonicalHeaders } from "./src/lib/seo";
+import { SITE_URL } from "./src/lib/site";
+
+const APEX_HOST_REGEX = new URL(SITE_URL).hostname.replace(/^www\./, "").replace(/\./g, "\\.");
 
 const templateRouting = createTemplateRouting(RAW_TEMPLATES.map(template => template.slug));
 
@@ -57,6 +60,10 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/:prefix+/:og(opengraph-image.*|twitter-image.*)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
         source: "/api/downloads/:slug",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
@@ -66,12 +73,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "openlanding.page" }],
-        destination: "https://www.openlanding.page/:path*",
-        permanent: true,
-      },
+      { source: "/:path*", has: [{ type: "host", value: APEX_HOST_REGEX }], destination: `${SITE_URL}/:path*`, permanent: true },
       { source: "/templates", destination: "/landing-page-templates", permanent: true },
       ...templateRouting.redirects,
     ];

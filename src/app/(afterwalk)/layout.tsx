@@ -7,6 +7,7 @@ const serif = Fraunces({ subsets: ["latin"], variable: "--aw-font-fraunces", dis
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--aw-font-mono", display: "swap", preload: false });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "AFTERWALK — A little more outside",
   description: "A fictional neighborhood walking club for good company and the long way home.",
 };

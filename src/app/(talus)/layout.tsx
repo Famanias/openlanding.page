@@ -21,6 +21,7 @@ const iBM_Plex_Mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "talus — On-Premise AI Model Foundry & Local Inference Appliances",
   description: "Turnkey, air-gapped hardware nodes running fine-tuned small models and local RAG pipelines inside your own network with zero cloud API leakage and sub-40ms latency.",
   openGraph: {

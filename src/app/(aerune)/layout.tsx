@@ -6,6 +6,7 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-aerune-geist", displ
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-aerune-mono", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "AERUNE — make room for better air",
   description: "A fictional indoor air intelligence platform, explored through an interactive building day.",
 };

@@ -34,6 +34,7 @@ export function TrackedExportLink({
     <a
       href={href}
       download={download}
+      rel="nofollow"
       onClick={(e) => {
         if (status !== "authenticated") {
           e.preventDefault();

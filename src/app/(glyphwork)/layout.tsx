@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./glyphwork/glyphwork.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "GLYPHWORK — Independent Type Foundry",
   description: "Experimental Swiss-modernist independent type foundry and live variable typography laboratory.",
   openGraph: {

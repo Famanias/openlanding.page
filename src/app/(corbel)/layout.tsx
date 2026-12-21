@@ -14,6 +14,7 @@ const iBM_Plex_Mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "corbel — Sovereign AI Compute & Direct-to-Chip Infrastructure",
   description: "Dedicated, region-locked, direct-to-chip liquid-cooled AI infrastructure engineered for finance, healthcare, and national research laboratories.",
   openGraph: {
