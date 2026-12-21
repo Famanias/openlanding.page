@@ -6065,7 +6065,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
   {
     slug: "lylyalder",
     createdAt: "2026-12-19",
-    hasDownload: false,
+    hasDownload: true,
     title: "Löyly & Alder",
     description: "Panoramic thermowood saunas, cast-stone steam stoves, and cold-plunge contrast-therapy suites crafted in Duluth, MN and Helsinki.",
     category: "studio" as TemplateCategory,
@@ -6081,7 +6081,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
   {
     slug: "cairn",
     createdAt: "2026-12-19",
-    hasDownload: false,
+    hasDownload: true,
     title: "cairn",
     description: "Autonomous legged and wheeled inspection fleets patrolling energy substations, hydroelectric dams, and remote coastal corridors.",
     category: "studio" as TemplateCategory,
@@ -6097,7 +6097,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
   {
     slug: "larkmoor",
     createdAt: "2026-12-19",
-    hasDownload: false,
+    hasDownload: true,
     title: "LARKMOOR",
     description: "Larkmoor — an 18-hole private coastal links golf course on Northmere Coast available for full-day tournaments, private rounds, and casual twilight outings.",
     category: "studio" as TemplateCategory,
@@ -6113,7 +6113,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
   {
     slug: "megacityhero",
     createdAt: "2026-12-19",
-    hasDownload: false,
+    hasDownload: true,
     title: "Cyberpunk Megacity",
     description: "A living retro-futuristic illustrated cyberpunk cityscape with sweeping elevated railways, articulated trains, and atmospheric motion.",
     category: "studio" as TemplateCategory,
@@ -6129,7 +6129,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
   {
     slug: "windward",
     createdAt: "2026-12-19",
-    hasDownload: false,
+    hasDownload: true,
     title: "WINDWARD",
     description: "A living 2.5D Ligne Claire hero-background illustration of a sunlit sandstone windmill citadel rising above an endless sea of clouds.",
     category: "studio" as TemplateCategory,
@@ -6145,7 +6145,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
   {
     slug: "baro",
     createdAt: "2026-12-19",
-    hasDownload: false,
+    hasDownload: true,
     title: "Baro",
     description: "Hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan. 180-second thermal warmup, PID stability, and 60-day home trial.",
     category: "studio" as TemplateCategory,
@@ -6161,7 +6161,7 @@ Recreate the **Axios Photography** experience as one complete, self-contained HT
   {
     slug: "herbanium",
     createdAt: "2026-12-19",
-    hasDownload: false,
+    hasDownload: true,
     title: "Midnight Herbarium",
     description: "A living, continuously animated 19th-century cyanotype botanical photogram.",
     category: "studio" as TemplateCategory,
