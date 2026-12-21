@@ -97,6 +97,30 @@ export default function CommunityPrivacyPage() {
             .
           </p>
         </section>
+
+        <section className="community-legal-section" aria-labelledby="privacy-oauth-heading">
+          <h2 id="privacy-oauth-heading">4. OAuth sign-in and template download records</h2>
+          <ul>
+            <li>
+              <strong>Account &amp; identity data:</strong> When you sign in with Google or GitHub
+              to download templates, we store your display name, verified email address (if provided
+              by the provider), avatar URL, and provider user ID.
+            </li>
+            <li>
+              <strong>Download history &amp; attribution:</strong> Each template download records
+              the template slug, download format (HTML, WordPress theme, Elementor JSON, or Shopify
+              bundle), timestamp, and campaign UTM or AI referral attribution.
+            </li>
+            <li>
+              <strong>Deletion requests:</strong> To request deletion of your OAuth profile or
+              download history, email{" "}
+              <a href="mailto:famianas.dev@gmail.com" className="community-credit-link">
+                famianas.dev@gmail.com
+              </a>{" "}
+              from the email address associated with your account.
+            </li>
+          </ul>
+        </section>
       </div>
     </main>
   );

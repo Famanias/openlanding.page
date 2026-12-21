@@ -1,5 +1,6 @@
 import JSZip from "jszip";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import * as usersDownloads from "../../../lib/db/users-downloads";
 import {
   SESSION_COOKIE_NAME,
   getAuthSessionSecret,
@@ -138,5 +139,29 @@ describe("Shopify API routes", () => {
     const md = await pRes.text();
     expect(md).toContain("ol-vendor-three-186.js");
     expect(md).toContain("enable_live_runtime");
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("records download persistence only on authenticated bundle GET, not prompt/401/404", async () => {
+    const persistSpy = vi
+      .spyOn(usersDownloads, "persistDownloadAndSyncSafe")
+      .mockResolvedValue(undefined);
+
+    // 401
+    expect((await getBundle(new Request("https://www.openlanding.page/api/shopify/calder/bundle"), routeContext("calder"))).status).toBe(401);
+    // prompt
+    expect((await getPrompt(new Request("https://www.openlanding.page/api/shopify/calder/prompt"), routeContext("calder"))).status).toBe(200);
+    // 404
+    const headers = await authHeaders();
+    expect((await getBundle(new Request("https://www.openlanding.page/api/shopify/nonexistent/bundle", { headers }), routeContext("nonexistent"))).status).toBe(404);
+    expect(persistSpy).not.toHaveBeenCalled();
+
+    // authenticated bundle download
+    expect((await getBundle(new Request("https://www.openlanding.page/api/shopify/calder/bundle", { headers }), routeContext("calder"))).status).toBe(200);
+    expect(persistSpy).toHaveBeenCalledTimes(1);
+    expect(persistSpy.mock.calls[0]?.[0]).toMatchObject({ templateSlug: "calder", kind: "shopify" });
   });
 });

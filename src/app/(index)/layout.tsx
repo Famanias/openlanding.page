@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME, SITE_NAME_SPACED, SITE_URL } from "@/lib/site";
 import { AuthProvider } from "./components/auth/AuthProvider";
+import { AttributionCapture } from "./components/AttributionCapture";
 import { HireMePopup } from "./components/HireMePopup";
 import "./index.css";
 import "./components/auth/auth.css";
@@ -67,6 +68,7 @@ export default function IndexLayout({ children }: { children: React.ReactNode })
         <AuthProvider>
           {children}
           <Suspense fallback={null}>
+            <AttributionCapture />
             <HireMePopup />
             <Analytics />
           </Suspense>

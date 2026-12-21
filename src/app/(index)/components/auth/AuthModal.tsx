@@ -148,8 +148,8 @@ export function AuthModal({
         <OAuthButtons next={next} dl={dl} providers={providers} />
 
         <p className="auth-modal-footer">
-          No spam, no paywalls. We only store your session cookie to unlock
-          downloads.{" "}
+          No spam, no paywalls. Signing in stores your basic profile and
+          download history to keep templates free.{" "}
           <Link href="/community-privacy" onClick={onClose}>
             Privacy
           </Link>{" "}

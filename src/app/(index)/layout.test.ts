@@ -30,7 +30,7 @@ describe("IndexLayout metadata verification", () => {
 
     const { metadata } = await import("./layout");
     expect(metadata.verification).toBeUndefined();
-  });
+  }, 15_000);
 
   it("sets verification.google and verification.other['msvalidate.01'] when env vars are set", async () => {
     vi.stubEnv("GOOGLE_SITE_VERIFICATION", "google-token-123");

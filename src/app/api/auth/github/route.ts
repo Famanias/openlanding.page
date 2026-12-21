@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { TEMPLATES } from "../../../(index)/data/templates";
+import { extractAttributionForOAuthStart } from "../../../../lib/analytics/utm-attribution";
 import {
   buildGitHubAuthorizeUrl,
   generateOAuthState,
@@ -61,6 +62,7 @@ export async function GET(request: Request) {
       codeVerifier,
       next,
       dl,
+      attr: extractAttributionForOAuthStart(request, next),
       iat: now,
       exp: now + OAUTH_STATE_TTL_SECONDS,
     },
