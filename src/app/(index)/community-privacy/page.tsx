@@ -100,24 +100,47 @@ export default function CommunityPrivacyPage() {
 
         <section className="community-legal-section" aria-labelledby="privacy-oauth-heading">
           <h2 id="privacy-oauth-heading">4. OAuth sign-in and template download records</h2>
+          <p>
+            When you sign in with Google or GitHub to download templates, our full site-wide{" "}
+            <Link href="/privacy" className="community-credit-link">
+              Privacy policy
+            </Link>{" "}
+            applies. In summary:
+          </p>
           <ul>
             <li>
-              <strong>Account &amp; identity data:</strong> When you sign in with Google or GitHub
-              to download templates, we store your display name, verified email address (if provided
-              by the provider), avatar URL, and provider user ID.
+              <strong>Account &amp; identity data:</strong> Display name, verified email (if
+              provided and verified), restricted avatar URL, provider, and provider user ID, stored
+              in <strong>Neon Serverless Postgres</strong>.
             </li>
             <li>
-              <strong>Download history &amp; attribution:</strong> Each template download records
-              the template slug, download format (HTML, WordPress theme, Elementor JSON, or Shopify
-              bundle), timestamp, and campaign UTM or AI referral attribution.
+              <strong>Download history &amp; attribution:</strong> <code>download_events</code>{" "}
+              records template slug, format (HTML, WordPress theme, Elementor JSON, Shopify bundle,
+              or community), timestamp, and UTM / AI referral attribution, alongside persistent{" "}
+              <code>first_*</code> and <code>last_*</code> attribution columns on{" "}
+              <code>users</code>.
             </li>
             <li>
-              <strong>Deletion requests:</strong> To request deletion of your OAuth profile or
-              download history, email{" "}
+              <strong>Cookies &amp; infrastructure:</strong> Uses <code>olp_session</code>,{" "}
+              <code>olp_oauth_state</code>, and <code>olp_utm</code> cookies; private{" "}
+              <strong>Cloudflare R2</strong> presigned downloads; <strong>Upstash Redis</strong>{" "}
+              rate limits and aggregate counters; and optional best-effort forwarding to{" "}
+              <code>whop-roas-tracker</code> when configured.
+            </li>
+            <li>
+              <strong>Deletion requests:</strong> Email{" "}
               <a href="mailto:famianas.dev@gmail.com" className="community-credit-link">
                 famianas.dev@gmail.com
               </a>{" "}
-              from the email address associated with your account.
+              from the email address associated with your account, or see the full{" "}
+              <Link href="/privacy" className="community-credit-link">
+                Privacy policy
+              </Link>{" "}
+              and{" "}
+              <Link href="/terms" className="community-credit-link">
+                Terms of use
+              </Link>
+              .
             </li>
           </ul>
         </section>

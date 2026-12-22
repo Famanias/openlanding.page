@@ -28,5 +28,9 @@ describe("/login page", () => {
     expect(html).toContain(
       "/api/auth/github?next=%2Flanding-page-templates%2Fcalder&amp;dl=html%3Acalder",
     );
+    expect(html).toContain('href="/privacy"');
+    expect(html).toContain('href="/terms"');
+    expect(html).not.toContain("/community-privacy");
+    expect(html).not.toContain("/community-terms");
   });
 });

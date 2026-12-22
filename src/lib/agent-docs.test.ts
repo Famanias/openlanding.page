@@ -34,8 +34,12 @@ describe("agent markdown docs", () => {
     expect(md).toContain("shopify-store-tools@latest");
     expect(md).toContain("SHOPIFY_STORE_DOMAIN");
     expect(md).toContain("SHOPIFY_ADMIN_ACCESS_TOKEN");
+    expect(md).toContain("/api/downloads/<slug>");
+    expect(md).toContain("olp_session");
+    expect(md).toContain("Google or GitHub sign-in");
     expect(md).toContain("/api/shopify/<slug>/bundle");
     expect(md).toContain("/api/shopify/<slug>/prompt");
+    expect(md).toContain("Public Markdown");
     expect(md).toContain('"method":"tools/list"');
     for (const tool of MCP_TOOLS) {
       expect(md).toContain(tool.name);
@@ -66,6 +70,10 @@ describe("agent markdown docs", () => {
     expect(aboutMd).toContain("MIT");
     expect(aboutMd).toContain("Shopify OS 2.0");
     expect(aboutMd).toContain("https://www.openlanding.page/mcp.md");
+    expect(aboutMd).not.toContain("with no login");
+    expect(aboutMd).toContain("free Google or GitHub sign-in");
+    expect(aboutMd).toContain("https://www.openlanding.page/privacy");
+    expect(aboutMd).toContain("https://www.openlanding.page/terms");
 
     for (const handler of [getSkillMd, getFigmaPluginMd, getAboutMd]) {
       const res = handler();

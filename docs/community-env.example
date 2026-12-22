@@ -5,10 +5,38 @@
 NEXT_PUBLIC_COMMUNITY_API_URL=https://community.example.com
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAA...
 
-# Existing gallery vote configuration remains unchanged:
+# Upstash Redis / Vercel KV (votes, rate limits, aggregate download/AEO counters):
 # UPSTASH_REDIS_REST_URL=
 # UPSTASH_REDIS_REST_TOKEN=
-# VOTES_HASH_SALT=
+# KV_REST_API_URL=
+# KV_REST_API_TOKEN=
+# VOTES_HMAC_SECRET=
+
+# OAuth & Sessions (src/lib/auth/):
+# AUTH_URL=https://www.openlanding.page
+# AUTH_SESSION_SECRET=  # 32+ UTF-8 bytes required in production
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
+# GITHUB_CLIENT_ID=
+# GITHUB_CLIENT_SECRET=
+# AUTH_ALLOW_DEV_SECRET=  # local development only; never set in production
+
+# Neon Serverless Postgres & optional ROAS forwarding (docs/neon-persistence.md):
+# DATABASE_URL=postgresql://...
+# ROAS_INGEST_URL=
+# ROAS_INGEST_KEY=
+
+# Private Cloudflare R2 downloads (docs/r2-downloads.md):
+# R2_ACCOUNT_ID=
+# R2_ACCESS_KEY_ID=
+# R2_SECRET_ACCESS_KEY=
+# R2_BUCKET=openlanding-downloads-private
+# R2_ENDPOINT=
+# R2_KEY_PREFIX=
+# R2_PRESIGN_TTL_SECONDS=60
+# DOWNLOADS_STORAGE_MODE=r2  # r2 | local
+# DOWNLOADS_LOCAL_DIR=.local-downloads
+# DOWNLOADS_ALLOW_FIXTURE_FALLBACK=  # 1 for offline local builds/tests only
 
 # Search console ownership verification meta tags (injected at build time if set):
 # GOOGLE_SITE_VERIFICATION=

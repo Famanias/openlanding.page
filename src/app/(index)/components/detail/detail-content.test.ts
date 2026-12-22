@@ -94,15 +94,18 @@ describe("how-to and FAQ", () => {
       "Can I use CALDER & ROWE in Shopify?",
     ]);
     expect(faq[0].answer.startsWith("Yes.")).toBe(true);
+    expect(faq[0].answer).toContain("Google or GitHub sign-in");
     expect(faq[1].answer).toContain(calder.model);
     expect(faq[4].answer).toContain("Copy Webflow prompt");
     expect(faq[4].answer).toContain("/api/mcp");
     expect(faq[5].answer).toContain(".zip");
     expect(faq[5].answer).toContain("Elementor");
     expect(faq[5].answer).toContain("/api/mcp");
+    expect(faq[5].answer).toContain("Google or GitHub");
     expect(faq[6].answer).toContain("Online Store 2.0");
     expect(faq[6].answer).toContain(".zip");
     expect(faq[6].answer).toContain("/api/mcp");
+    expect(faq[6].answer).toContain("Google or GitHub");
     expect(webflowPromptPath("snoot")).toBe("/copy/snoot-webflow-prompt.md");
     expect(webflowManifestPath("snoot")).toBe("/copy/snoot-webflow.json");
     expect(shopifyPromptPath("calder")).toBe("/api/shopify/calder/prompt");

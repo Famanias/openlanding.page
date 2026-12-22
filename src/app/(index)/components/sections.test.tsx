@@ -39,7 +39,7 @@ describe("landing page sections", () => {
   it("Hero renders centered title, subtitle with MIT License, and GitHub star CTA", () => {
     const html = renderToStaticMarkup(<Hero />);
     expect(html).toContain("Landing Pages, from Header to Footer.");
-    expect(html).toContain("Not Just A Hero Section. One Click Download, 100% Free, No Paywalls.");
+    expect(html).toContain("Not Just A Hero Section. 100% Free, No Paywalls — Sign In to Download.");
     expect(html).toContain("MIT License");
     expect(html).toContain("Give a star on GitHub");
     expect(html).toContain('href="#contact"');
@@ -106,8 +106,10 @@ describe("landing page sections", () => {
     expect(html).toContain('href="/pricing"');
     expect(html).toContain('href="/guides/claude-code-landing-page-prompts"');
     expect(html).toContain('href="/vs/cruip"');
-    expect(html).toContain("/community-terms");
-    expect(html).toContain("/community-privacy");
+    expect(html).toContain('href="/terms"');
+    expect(html).toContain('href="/privacy"');
+    expect(html).toContain('href="/community-terms"');
+    expect(html).toContain('href="/community-privacy"');
     expect(html).toContain("External community websites keep their own terms.");
 
     const licenseBytes = readFileSync(path.resolve(process.cwd(), "LICENSE"));

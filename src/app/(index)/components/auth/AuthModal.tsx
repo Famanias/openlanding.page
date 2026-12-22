@@ -150,11 +150,11 @@ export function AuthModal({
         <p className="auth-modal-footer">
           No spam, no paywalls. Signing in stores your basic profile and
           download history to keep templates free.{" "}
-          <Link href="/community-privacy" onClick={onClose}>
+          <Link href="/privacy" onClick={onClose}>
             Privacy
           </Link>{" "}
           ·{" "}
-          <Link href="/community-terms" onClick={onClose}>
+          <Link href="/terms" onClick={onClose}>
             Terms
           </Link>
         </p>

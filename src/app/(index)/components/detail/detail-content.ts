@@ -108,7 +108,7 @@ export function buildHowToSteps(t: Pick<TemplateItem, "title" | "slug" | "stack"
     {
       name: "Deploy",
       text: platform === "Next.js"
-        ? `Build and deploy it like any Next.js site, for example on Vercel, Netlify or your own server.${t.hasDownload ? " Prefer no build step? Download the standalone HTML instead." : ""}`
+        ? `Build and deploy it like any Next.js site, for example on Vercel, Netlify or your own server.${t.hasDownload ? " Prefer no build step? Sign in free with Google or GitHub to download the standalone HTML instead." : ""}`
         : "Upload the HTML file to any static host, such as Vercel, Netlify, GitHub Pages or your own server. No build step is needed.",
     },
   ];
@@ -125,7 +125,7 @@ export function buildTemplateFaq(t: Pick<TemplateItem, "title" | "stack" | "mode
   return [
     {
       question: `Is ${t.title} free?`,
-      answer: `Yes. ${t.title} is free and open source under the MIT License, with no paywall. You can open the live template, copy its AI rebuild prompt${t.hasDownload ? " or download the standalone HTML" : ""}.`,
+      answer: `Yes. ${t.title} is free and open source under the MIT License, with no paywall. You can open the live template or copy its AI rebuild prompt immediately${t.hasDownload ? ", and download the standalone HTML with a free Google or GitHub sign-in" : ""}.`,
     },
     {
       question: `What is ${t.title} built with?`,
@@ -145,11 +145,11 @@ export function buildTemplateFaq(t: Pick<TemplateItem, "title" | "stack" | "mode
     },
     {
       question: `Can I use ${t.title} in WordPress or Elementor?`,
-      answer: `Yes. Download the ready-to-upload WordPress Block Theme .zip (theme.json v3 and block patterns) or the Elementor Flexbox Container .json directly on this page, or copy the WordPress or Elementor prompt and connect OpenLanding MCP (/api/mcp) alongside the WordPress MCP Adapter in ${AI_AGENTS}.`,
+      answer: `Yes. Download the ready-to-upload WordPress Block Theme .zip (theme.json v3 and block patterns) or the Elementor Flexbox Container .json on this page with a free Google or GitHub sign-in, or copy the WordPress or Elementor prompt and connect OpenLanding MCP (/api/mcp) alongside the WordPress MCP Adapter in ${AI_AGENTS}.`,
     },
     {
       question: `Can I use ${t.title} in Shopify?`,
-      answer: `Yes. Download the ready-to-upload Shopify Online Store 2.0 overlay .zip (scoped sections, CSS, and page template JSON) directly on this page, or copy the Shopify prompt and connect OpenLanding MCP (/api/mcp) alongside a paired Shopify Admin MCP in ${AI_AGENTS}.`,
+      answer: `Yes. Download the ready-to-upload Shopify Online Store 2.0 overlay .zip (scoped sections, CSS, and page template JSON) on this page with a free Google or GitHub sign-in, or copy the Shopify prompt and connect OpenLanding MCP (/api/mcp) alongside a paired Shopify Admin MCP in ${AI_AGENTS}.`,
     },
   ];
 }

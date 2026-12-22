@@ -58,12 +58,20 @@ export function Footer({ defaultProjectType = "free" }: { defaultProjectType?: "
             Guides
           </Link>{" "}
           ·{" "}
+          <Link href="/terms" className="community-credit-link">
+            Terms
+          </Link>{" "}
+          ·{" "}
+          <Link href="/privacy" className="community-credit-link">
+            Privacy
+          </Link>{" "}
+          ·{" "}
           <Link href="/community-terms" className="community-credit-link">
             Community terms
           </Link>{" "}
           ·{" "}
           <Link href="/community-privacy" className="community-credit-link">
-            Privacy
+            Community privacy
           </Link>
         </p>
       </div>

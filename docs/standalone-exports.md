@@ -2,7 +2,7 @@
 
 The exporter discovers component-backed templates from the authoritative gallery registry (`RAW_TEMPLATES`) and their `src/app/(slug)/slug/page.tsx`, `.ts`, `.jsx` or `.js` files. New registered templates need no additional exporter allowlist entry. React, ReactDOM, motion/rendering libraries, CSS, fonts and local artwork are embedded in a single HTML file. No CDN, Next runtime, or site-origin asset requests are required by the generated document.
 
-Discovery makes a page eligible for export; missing assets, remote stylesheets and unsupported framework/server dependencies can still require an adapter or a source correction. Imported HTML-only route handlers retain their canonical `public/downloads/<slug>.html` files and are excluded from component regeneration. Exporting does not automatically enable gallery download flags or change copy-bundle metadata.
+Discovery makes a page eligible for export; missing assets, remote stylesheets and unsupported framework/server dependencies can still require an adapter or a source correction. Imported HTML-only route handlers retain their canonical bundles in private Cloudflare R2 (fetched into `.openlanding-page/imported-html/<slug>.html` by `prebuild`/`predev`, or read from `.local-downloads/<slug>.html` locally; see [`r2-downloads.md`](r2-downloads.md)) and are excluded from component regeneration. Exporting does not automatically enable gallery download flags or change copy-bundle metadata.
 
 ## Regeneration
 
@@ -11,6 +11,8 @@ Build the site, then export one template or the discovered set. In Windows Power
 ```sh
 npm run build
 npm run export:templates -- kairok tourne
+npm run export:templates -- kairok --upload
+npm run downloads:sync -- --verify
 npm run export:templates -- --list
 npm run export:templates -- --all
 npm run verify:exports -- --all
@@ -20,17 +22,17 @@ npm run export:templates -- --remaining
 npm run verify:exports -- --remaining
 ```
 
-`--all` (also the default without arguments) selects all discovered component pages. `--3d` uses current gallery categories; `--remaining` selects component pages not yet marked `hasDownload: true`; `--missing` selects discovered component pages marked `hasDownload: true` whose `public/downloads/<slug>.html` output does not yet exist on disk. `npm run build` automatically runs `postbuild` (`export:templates -- --missing`) so published component templates generate missing standalone HTML on build without creating orphan files for unpublished templates. `--list` prints the selection without building or writing HTML and can be combined with those selectors. In Windows PowerShell use `npm.cmd` when forwarding flags if the `npm.ps1` shim consumes them, for example `npm.cmd run export:templates -- --list --remaining`.
+`--all` (also the default without arguments) selects all discovered component pages. `--3d` uses current gallery categories; `--remaining` selects component pages not yet marked `hasDownload: true`; `--missing` selects discovered component pages marked `hasDownload: true` whose `.local-downloads/<slug>.html` output does not yet exist on disk. `postbuild` auto-export was retired in favor of explicit `--upload` / `bun run downloads:sync` publishing to private Cloudflare R2 (see [`r2-downloads.md`](r2-downloads.md)). `--list` prints the selection without building or writing HTML and can be combined with those selectors. In Windows PowerShell use `npm.cmd` when forwarding flags if the `npm.ps1` shim consumes them, for example `npm.cmd run export:templates -- --list --remaining`.
 
-The exporter rejects unregistered/invalid slugs, missing component pages, escaping source symlinks, stale production builds, missing media and assets outside `public/` or `.next/`. Outputs go to `public/downloads/<slug>.html`.
+The exporter rejects unregistered/invalid slugs, missing component pages, escaping source symlinks, stale production builds, missing media and assets outside `public/` or `.next/`. Default output goes to `.local-downloads/<slug>.html` (and the CLI refuses to write into `public/` without `--allow-public`).
 
-To verify a new generation before replacing public downloads:
+To verify a new generation before replacing local or R2 downloads:
 
 ```sh
 npm run export:templates -- --all --output .openlanding-page/standalone-exports/staging
 ```
 
-Set `STANDALONE_DIRECTORY=.openlanding-page/standalone-exports/staging` in the shell, then run `npm run verify:exports -- --all`. In PowerShell use `$env:STANDALONE_DIRECTORY='.openlanding-page/standalone-exports/staging'`. Remove that variable to test the public outputs.
+Set `STANDALONE_DIRECTORY=.openlanding-page/standalone-exports/staging` in the shell, then run `npm run verify:exports -- --all`. In PowerShell use `$env:STANDALONE_DIRECTORY='.openlanding-page/standalone-exports/staging'`. Remove that variable to test the default `.local-downloads/` outputs.
 
 ## Verification
 
@@ -57,7 +59,9 @@ All local demo forms retain their current behavior; an export does not add a sub
 
 Some supplied image files have misleading extensions; the exporter detects their actual MIME type. Large JPEG artwork in SAVEPOINT, Synapxe and Xibalba is encoded as high-quality WebP in the export without changing source files. Media-heavy exports can still be large (up to about 90 MB). The gallery checks file availability with HEAD and lets the browser stream the download directly, avoiding a full JavaScript text/Blob copy.
 
-After publishing newly verified files, set their `hasDownload` flags. `npm run check` ensures download flags match files on disk. Downloads are generated artifacts; update their source components and regenerate them rather than editing their HTML manually. Legacy `<slug>.md` bundles in `public/copy/` have been retired; `npm run prebuild` now generates only `public/copy/<slug>-prompt.md`.
+After publishing newly verified files, set their `hasDownload` flags. `bun run check` (`scripts/check-media.ts`) enforces zero HTML files in `public/downloads/` and validates markup of any local `.local-downloads/` HTML, while `bun run downloads:sync -- --verify` verifies every `hasDownload: true` template exists in private R2. Downloads are generated artifacts; update their source components and regenerate them rather than editing their HTML manually. Legacy `<slug>.md` bundles in `public/copy/` have been retired; `npm run prebuild` now generates only `public/copy/<slug>-prompt.md`.
+
+> **Historical note:** The three dated `2026-11-08` verification sections below are historical snapshots that predate the migration from `public/downloads/` to private Cloudflare R2 (see [`r2-downloads.md`](r2-downloads.md)).
 
 ## 3D rollout verification (2026-11-08)
 
