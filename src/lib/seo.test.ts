@@ -118,6 +118,8 @@ describe("brand and about discovery", () => {
   it("lists the About, Pricing, MCP, Skill, Figma plugin, comparison, and guide pages in the sitemap and llms.txt", () => {
     const urls = sitemap().map(entry => entry.url);
     expect(urls).toContain("https://www.openlanding.page/about");
+    expect(urls).toContain("https://www.openlanding.page/privacy");
+    expect(urls).toContain("https://www.openlanding.page/terms");
     expect(urls).toContain("https://www.openlanding.page/pricing");
     expect(urls).toContain("https://www.openlanding.page/mcp");
     expect(urls).toContain("https://www.openlanding.page/skill");
@@ -144,5 +146,14 @@ describe("brand and about discovery", () => {
     expect(txt).toContain("/api/wordpress/<slug>/elementor");
     expect(txt).toContain("/api/shopify/<slug>/bundle");
     expect(txt).toContain("/api/shopify/<slug>/prompt");
+    expect(txt).toContain("- Privacy: https://www.openlanding.page/privacy");
+    expect(txt).toContain("- Terms: https://www.openlanding.page/terms");
+    expect(txt).toContain("/api/downloads/<slug>");
+    expect(txt).toContain("olp_session");
+    const full = buildLlmsFullTxt();
+    expect(full).toContain("- Privacy: https://www.openlanding.page/privacy");
+    expect(full).toContain("- Terms: https://www.openlanding.page/terms");
+    expect(full).toContain("/api/downloads/<slug>");
+    expect(full).toContain("olp_session");
   });
 });
