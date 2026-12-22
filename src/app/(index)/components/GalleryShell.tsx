@@ -25,7 +25,10 @@ export function GalleryShell({ templates }: GalleryShellProps) {
   const view = useGalleryView();
   const slugs = useMemo(() => templates.map((template) => template.slug), [templates]);
   const votes = useGalleryVotes(slugs);
-  const downloads = useGalleryDownloads(slugs);
+  const downloads = useGalleryDownloads(
+    slugs,
+    view.tab !== "community" && filters.sort === "recent",
+  );
   const [keyboardInput, setKeyboardInput] = useState(false);
 
   useEffect(() => {

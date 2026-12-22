@@ -106,15 +106,22 @@ export function FilterBar({ activeCategory, onSelectCategory, totalCount, filter
         </div>
         <div className="filter-summary">
           <label className="gallery-sort">Sort by
-            <select value={`${sort}-${dir}`} onChange={(event) => {
-              const [key, direction] = event.target.value.split("-");
-              onSortChange?.(key as SortKey, direction as SortDirection);
-            }}>
+            <select
+              value={sort === "downloads" || sort === "recent" ? `${sort}-desc` : `${sort}-${dir}`}
+              onChange={(event) => {
+                const value = event.target.value;
+                const splitAt = value.lastIndexOf("-");
+                const key = value.slice(0, splitAt);
+                const direction = value.slice(splitAt + 1);
+                onSortChange?.(key as SortKey, direction as SortDirection);
+              }}
+            >
               <option value="date-desc">Latest added</option>
               <option value="date-asc">Oldest</option>
               <option value="likes-desc">Most liked</option>
               <option value="likes-asc">Least liked</option>
               <option value="downloads-desc">Most downloads</option>
+              <option value="recent-desc">Recently downloaded</option>
             </select>
           </label>
           <span aria-live="polite" aria-atomic="true" className="font-mono tabular-nums">Showing {filteredCount} of {totalCount} templates</span>
