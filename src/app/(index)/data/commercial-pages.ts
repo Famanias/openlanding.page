@@ -119,7 +119,7 @@ export function buildPricingPageData(templateCount: number = TEMPLATE_COUNT): Pr
         name: "Gallery Templates & Source",
         price: "$0",
         license: "MIT License (personal & commercial use)",
-        included: `All ${templateCount} complete header-to-footer templates, Next.js 16 / React 19 / Tailwind v4 source, live demos, standalone HTML downloads, and on-demand WordPress Block Theme (.zip) / Elementor (.json) exports`,
+        included: `All ${templateCount} complete header-to-footer templates, Next.js 16 / React 19 / Tailwind v4 source, live demos, standalone HTML downloads, and on-demand WordPress Block Theme (.zip) / Elementor (.json) exports (free Google/GitHub sign-in for file downloads)`,
         bestFor: "Developers, startups, and agencies customizing open-source designs",
       },
       {
@@ -201,7 +201,7 @@ export function buildPricingPageData(templateCount: number = TEMPLATE_COUNT): Pr
     faq: [
       {
         question: `How much does ${SITE_NAME} cost?`,
-        answer: `Every gallery template, standalone HTML file, AI rebuild prompt, MCP server tool, WordPress/Elementor export, agent skill, and Figma plugin costs $0 under the MIT License. Only optional private custom commissions are paid.`,
+        answer: `Every gallery template, standalone HTML file, AI rebuild prompt, MCP server tool, WordPress/Elementor export, agent skill, and Figma plugin costs $0 under the MIT License (free Google or GitHub sign-in is required for file downloads). Only optional private custom commissions are paid.`,
       },
       {
         question: "Can I use OpenLandingPage templates in commercial or client projects for $0?",
@@ -685,7 +685,7 @@ node figma-plugin/build.mjs`,
         id: "batch-convert",
         heading: "3. Queue standalone .html downloads and pick viewports",
         paragraphs: [
-          `Click Download HTML on any of our ${DOWNLOAD_COUNT} templates (or paste raw HTML directly), select 1920px, 1440px, 390px, or custom widths (200–4096px), and click Convert. Flex and grid containers map to Figma Auto Layout frames, colors and text become Local Styles, and embedded WebP/SVG assets transcode to PNG locally.`,
+          `Sign in free with Google or GitHub to click Download HTML on any of our ${DOWNLOAD_COUNT} templates (or paste raw HTML directly), select 1920px, 1440px, 390px, or custom widths (200–4096px), and click Convert. Flex and grid containers map to Figma Auto Layout frames, colors and text become Local Styles, and embedded WebP/SVG assets transcode to PNG locally.`,
         ],
         links: [
           { label: "Browse all templates", href: "/landing-page-templates" },

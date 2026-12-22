@@ -31,7 +31,7 @@ const siteVerification: Metadata["verification"] | undefined =
 
 // The spaced name is in the title so "open landing page" searches can match it; see docs/seo.md, "Brand name".
 const HOME_TITLE = `${SITE_NAME_SPACED} (${SITE_NAME}): Free Landing Page Templates`;
-const HOME_DESCRIPTION = `${SITE_NAME} (${SITE_NAME_SPACED}): free, MIT-licensed landing page templates from header to footer, not just a hero section. One-click download, AI rebuild prompts, no paywalls.`;
+const HOME_DESCRIPTION = `${SITE_NAME} (${SITE_NAME_SPACED}): free, MIT-licensed landing page templates from header to footer, not just a hero section. AI rebuild prompts, free sign-in downloads, no paywalls.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

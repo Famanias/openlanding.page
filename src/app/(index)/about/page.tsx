@@ -60,7 +60,7 @@ export default async function AboutPage() {
         <ul className="catalog-stats" aria-label="At a glance">
           <li>{facts.templateCount} templates</li>
           <li>{categories.length} categories</li>
-          <li>{facts.downloadCount} one-click HTML downloads</li>
+          <li>{facts.downloadCount} standalone HTML downloads</li>
           <li>MIT License</li>
         </ul>
       </header>

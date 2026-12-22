@@ -162,9 +162,9 @@ export default async function FigmaPluginPage() {
             <div className="tool-step-body">
               <h3>Download HTML templates &amp; convert</h3>
               <p>
-                Click the Download HTML button on any card in the{" "}
-                <Link href="/#gallery">OpenLandingPage gallery</Link> (or grab files from{" "}
-                <code>public/downloads/</code>), drop them into the <strong>HTML to Figma</strong>{" "}
+                Sign in free with Google or GitHub and click Download HTML on any card in the{" "}
+                <Link href="/#gallery">OpenLandingPage gallery</Link> (or paste raw HTML
+                directly), drop the file into the <strong>HTML to Figma</strong>{" "}
                 plugin, select your viewport widths (<code>1920px</code>, <code>1440px</code>,{" "}
                 <code>390px</code>, or custom), and click <strong>Convert</strong>.
               </p>

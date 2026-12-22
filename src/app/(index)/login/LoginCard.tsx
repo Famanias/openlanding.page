@@ -98,8 +98,8 @@ export function LoginCard({ next, action, error }: LoginCardProps) {
 
       <p className="auth-modal-footer">
         No spam, no paywalls. Signing in stores your basic profile and download
-        history to keep templates free. <Link href="/community-privacy">Privacy</Link> ·{" "}
-        <Link href="/community-terms">Terms</Link>
+        history to keep templates free. <Link href="/privacy">Privacy</Link> ·{" "}
+        <Link href="/terms">Terms</Link>
       </p>
     </div>
   );

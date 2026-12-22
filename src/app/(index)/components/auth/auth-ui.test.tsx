@@ -31,6 +31,10 @@ describe("auth UI components", () => {
     expect(html).toContain(
       "Your session expired. Sign in again to continue downloading.",
     );
+    expect(html).toContain('href="/privacy"');
+    expect(html).toContain('href="/terms"');
+    expect(html).not.toContain("/community-privacy");
+    expect(html).not.toContain("/community-terms");
   });
 
   it("AuthMenu renders Sign in safely outside AuthProvider", () => {

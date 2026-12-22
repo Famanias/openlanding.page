@@ -21,6 +21,7 @@ describe("commercial-pages data", () => {
     expect(pricing.tiers.some((t) => t.price === "$0")).toBe(true);
     expect(pricing.competitorRows.length).toBeGreaterThanOrEqual(5);
     expect(pricing.faq.length).toBeGreaterThanOrEqual(3);
+    expect(pricing.faq[0].answer).toContain("Google or GitHub sign-in");
 
     const md = buildPricingMarkdown(122);
     expect(md).toContain("# Pricing — OpenLandingPage");
@@ -59,6 +60,7 @@ describe("commercial-pages data", () => {
       expect(guide.sections.length).toBeGreaterThanOrEqual(3);
       expect(guide.faq.length).toBeGreaterThanOrEqual(2);
     }
+    expect(findGuidePage("free-html-to-figma")?.sections[2].paragraphs[0]).toContain("Google or GitHub");
     expect(findGuidePage("unknown")).toBeUndefined();
   });
 });

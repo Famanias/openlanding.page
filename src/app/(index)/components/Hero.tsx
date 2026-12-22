@@ -16,7 +16,7 @@ export function Hero() {
         </h1>
 
         <p className="hero-description">
-          Not Just A Hero Section. One Click Download, 100% Free, No Paywalls.
+          Not Just A Hero Section. 100% Free, No Paywalls — Sign In to Download.
         </p>
 
         <div className="hero-actions">

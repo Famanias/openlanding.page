@@ -16,7 +16,7 @@ export function buildFaq(templateCount: number): FaqEntry[] {
     },
     {
       question: "How do I use a template with an AI coding agent?",
-      answer: "Copy the template's rebuild prompt and paste it into an agent such as Claude Code, Cursor, Codex or Antigravity. Each prompt is also published as plain Markdown at /copy/<slug>-prompt.md, and many templates offer a one-click HTML download.",
+      answer: "Copy the template's rebuild prompt and paste it into an agent such as Claude Code, Cursor, Codex or Antigravity. Each prompt is also published as plain Markdown at /copy/<slug>-prompt.md, and downloadable standalone HTML files unlock after a free Google or GitHub sign-in.",
     },
     {
       question: "What stack are the templates built with?",

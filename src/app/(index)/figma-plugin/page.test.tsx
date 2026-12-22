@@ -22,5 +22,7 @@ describe("/figma-plugin page", () => {
     expect(html).toContain("figma-plugin/manifest.json");
     expect(html).toContain("Auto Layout");
     expect(html).toContain("1920px");
+    expect(html).not.toContain("public/downloads/");
+    expect(html).toContain("Google or GitHub");
   });
 });
