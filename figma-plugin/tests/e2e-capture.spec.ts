@@ -8,6 +8,7 @@ import { injectBridgeScript } from "../src/ui/inject";
 import type { SerializedDocument, SerializedFrameNode, SerializedNode } from "../src/shared/types";
 
 const repoRoot = path.resolve(__dirname, "../..");
+const downloadsDir = process.env.DOWNLOADS_LOCAL_DIR?.trim() || path.join(repoRoot, ".local-downloads");
 let bridgeBundle = "";
 
 function collectNodes(node: SerializedNode, out: SerializedNode[] = []): SerializedNode[] {
@@ -105,7 +106,7 @@ test.describe("DOM serializer bridge end-to-end capture", () => {
   test("unwraps #standalone-root display:contents, transcodes WebP/SVG assets to PNG, and builds via postMessage h2f:capture on aerune.html", async ({
     page,
   }) => {
-    const html = fs.readFileSync(path.join(repoRoot, "public/downloads/aerune.html"), "utf8");
+    const html = fs.readFileSync(path.join(downloadsDir, "aerune.html"), "utf8");
     const injectedHtml = injectBridgeScript(html, bridgeBundle);
     await page.setViewportSize({ width: 1920, height: 1080 });
     await page.setContent("<!DOCTYPE html><html><body style='margin:0'></body></html>");
@@ -195,7 +196,7 @@ test.describe("DOM serializer bridge end-to-end capture", () => {
   });
 
   test("culls offscreen horizontal reel cards on alpine-reel.html at 1920px", async ({ page }) => {
-    const html = fs.readFileSync(path.join(repoRoot, "public/downloads/alpine-reel.html"), "utf8");
+    const html = fs.readFileSync(path.join(downloadsDir, "alpine-reel.html"), "utf8");
     await page.setViewportSize({ width: 1920, height: 1080 });
     await page.setContent(html, { waitUntil: "domcontentloaded" });
     await page.addScriptTag({ content: bridgeBundle });
@@ -238,7 +239,7 @@ test.describe("DOM serializer bridge end-to-end capture", () => {
     page,
   }) => {
     const uiHtml = fs.readFileSync(path.join(repoRoot, "figma-plugin/dist/ui.html"), "utf8");
-    const synapxePath = path.join(repoRoot, "public/downloads/synapxe.html");
+    const synapxePath = path.join(downloadsDir, "synapxe.html");
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.setContent(
@@ -292,8 +293,8 @@ test.describe("DOM serializer bridge end-to-end capture", () => {
     page,
   }) => {
     const uiHtml = fs.readFileSync(path.join(repoRoot, "figma-plugin/dist/ui.html"), "utf8");
-    const aerunePath = path.join(repoRoot, "public/downloads/aerune.html");
-    const alpinePath = path.join(repoRoot, "public/downloads/alpine-reel.html");
+    const aerunePath = path.join(downloadsDir, "aerune.html");
+    const alpinePath = path.join(downloadsDir, "alpine-reel.html");
     const aeruneTitle =
       fs.readFileSync(aerunePath, "utf8").match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? "";
     expect(aeruneTitle.length).toBeGreaterThan(0);
@@ -373,7 +374,7 @@ test.describe("DOM serializer bridge end-to-end capture", () => {
     const uiHtml = fs.readFileSync(path.join(repoRoot, "figma-plugin/dist/ui.html"), "utf8");
 
     async function captureViaPluginUi(htmlFile: string): Promise<SerializedDocument> {
-      const filePath = path.join(repoRoot, "public/downloads", htmlFile);
+      const filePath = path.join(downloadsDir, htmlFile);
       await page.setViewportSize({ width: 380, height: 580 });
       await page.setContent(
         `<!DOCTYPE html><html><body style="margin:0;overflow:hidden"><iframe id="plugin-ui" sandbox="allow-scripts" style="width:380px;height:580px;border:0"></iframe></body></html>`
