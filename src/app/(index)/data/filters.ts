@@ -8,7 +8,7 @@ export const MODEL_FILTERS = [
   { id: "other", label: "Other" },
 ] as const;
 export type ModelFilter = (typeof MODEL_FILTERS)[number]["id"];
-export type SortKey = "date" | "likes" | "downloads";
+export type SortKey = "date" | "likes" | "downloads" | "recent";
 export type SortDirection = "desc" | "asc";
 export interface GalleryFilters { category: CategoryId; model: ModelFilter; query: string; sort: SortKey; dir: SortDirection }
 
@@ -22,13 +22,14 @@ export function modelFamily(model: string): Exclude<ModelFilter, "all"> {
 export function readFilters(search: string): GalleryFilters {
   const params = new URLSearchParams(search);
   const rawSort = params.get("sort");
-  const sort: SortKey = rawSort === "likes" || rawSort === "downloads" ? rawSort : "date";
+  const sort: SortKey =
+    rawSort === "likes" || rawSort === "downloads" || rawSort === "recent" ? rawSort : "date";
   return {
     category: CATEGORIES.find((item) => item.id === params.get("category"))?.id ?? "all",
     model: MODEL_FILTERS.find((item) => item.id === params.get("model"))?.id ?? "all",
     query: (params.get("q") ?? "").slice(0, 160),
     sort,
-    dir: params.get("dir") === "asc" ? "asc" : "desc",
+    dir: sort === "recent" ? "desc" : params.get("dir") === "asc" ? "asc" : "desc",
   };
 }
 
@@ -49,10 +50,31 @@ export function filterTemplates<T extends GalleryTemplate>(templates: readonly T
 
 export function sortTemplates<T extends GalleryTemplate>(templates: readonly T[], sort: SortKey, dir: SortDirection,
   counts?: Record<string, { up: number; down: number }>,
-  downloadCounts?: Record<string, number>): T[] {
+  downloadCounts?: Record<string, number>,
+  lastDownloadedAt?: Record<string, string>): T[] {
   const newest = (a: T, b: T) =>
     b.createdAt.localeCompare(a.createdAt) || b.registrationOrder - a.registrationOrder;
+  const recentMs =
+    sort === "recent" && lastDownloadedAt
+      ? (() => {
+          const map = new Map<string, number>();
+          for (const [slug, timestamp] of Object.entries(lastDownloadedAt)) {
+            if (typeof timestamp !== "string" || !timestamp.trim()) continue;
+            const ms = Date.parse(timestamp);
+            if (Number.isFinite(ms)) map.set(slug, ms);
+          }
+          return map;
+        })()
+      : null;
   return templates.slice().sort((a, b) => {
+    if (sort === "recent" && recentMs) {
+      const aTime = recentMs.get(a.slug);
+      const bTime = recentMs.get(b.slug);
+      if (aTime !== undefined && bTime !== undefined) return (bTime - aTime) || newest(a, b);
+      if (aTime !== undefined) return -1;
+      if (bTime !== undefined) return 1;
+      return newest(a, b);
+    }
     if (sort === "likes" && counts) {
       const delta = (counts[a.slug]?.up ?? 0) - (counts[b.slug]?.up ?? 0);
       return (dir === "asc" ? delta : -delta) || newest(a, b);

@@ -131,4 +131,37 @@ describe("gallery sorting", () => {
     expect(sortTemplates(items, "likes", "asc")).toEqual([latest, newer, older]);
     expect(sortTemplates(items, "likes", "desc", {})).toEqual([latest, newer, older]);
   });
+  it("normalizes recent sort URLs to desc", () => {
+    expect(readFilters("?sort=recent")).toMatchObject({ sort: "recent", dir: "desc" });
+    expect(readFilters("?sort=recent&dir=asc")).toMatchObject({ sort: "recent", dir: "desc" });
+  });
+  it("sorts recent downloads by epoch ms, ties by latest added, and degrades cleanly", () => {
+    // Fractional seconds verify numeric epoch-ms comparison (ASCII 'Z' > '.' would invert localeCompare).
+    expect(
+      sortTemplates(items, "recent", "desc", undefined, undefined, {
+        orrery: "2026-12-22T12:00:00.500Z",
+        koji: "2026-12-22T12:00:00Z",
+      }),
+    ).toEqual([older, newer, latest]);
+
+    // Exact timestamp ties break by latest added; invalid strings are treated as never-downloaded; epoch 0 beats never-downloaded.
+    expect(
+      sortTemplates(items, "recent", "desc", undefined, undefined, {
+        orrery: "2026-12-22T12:00:00.000Z",
+        koji: "2026-12-22T12:00:00Z",
+        keytu: "not-a-date",
+      }),
+    ).toEqual([newer, older, latest]);
+
+    expect(
+      sortTemplates(items, "recent", "desc", undefined, undefined, {
+        orrery: "1970-01-01T00:00:00.000Z",
+        koji: "",
+      }),
+    ).toEqual([older, latest, newer]);
+
+    expect(sortTemplates(items, "recent", "desc")).toEqual([latest, newer, older]);
+    expect(sortTemplates(items, "recent", "desc", undefined, undefined, {})).toEqual([latest, newer, older]);
+    expect(items).toEqual([newer, older, latest]);
+  });
 });
