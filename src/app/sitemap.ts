@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl("/"), lastModified: latest, changeFrequency: "daily", priority: 1 },
     ...detailEntries(),
+    { url: absoluteUrl("/privacy"), changeFrequency: "yearly", priority: 0.2 },
+    { url: absoluteUrl("/terms"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/community-terms"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/community-privacy"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/about"), lastModified: latest, changeFrequency: "monthly", priority: 0.5 },
