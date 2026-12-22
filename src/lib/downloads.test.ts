@@ -28,6 +28,7 @@ vi.mock("./analytics/store", async (load) => {
 });
 vi.mock("next/server", async (load) => ({ ...await load<typeof import("next/server")>(), connection: vi.fn(async () => {}) }));
 import { GET as publicDownloads } from "../app/api/downloads/route";
+import { GET as publicRecentDownloads } from "../app/api/downloads/recent/route";
 import {
   GET as getDownloadRoute,
   HEAD as headDownloadRoute,
@@ -498,5 +499,51 @@ describe("auth-gated GET/HEAD /api/downloads/[slug]", () => {
       templateSlug: "calder",
       kind: "html",
     });
+  });
+});
+
+describe("GET /api/downloads/recent", () => {
+  it("returns public cached ISO timestamps with nosniff and zero PII", async () => {
+    const spy = vi
+      .spyOn(usersDownloads, "getLastDownloadedBySlug")
+      .mockResolvedValueOnce({ orrery: "2026-12-22T10:15:30.000Z" });
+
+    const response = await publicRecentDownloads();
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe(
+      "public, s-maxage=30, stale-while-revalidate=60",
+    );
+    expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
+    expect(await response.json()).toEqual({ orrery: "2026-12-22T10:15:30.000Z" });
+
+    const passedSlugs = spy.mock.calls[0]?.[0];
+    expect(passedSlugs).toBeInstanceOf(Set);
+    expect(passedSlugs?.has("orrery")).toBe(true);
+  });
+
+  it("returns 200 {} with public cache headers when DATABASE_URL is unset", async () => {
+    vi.spyOn(usersDownloads, "getLastDownloadedBySlug").mockResolvedValueOnce({});
+
+    const response = await publicRecentDownloads();
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe(
+      "public, s-maxage=30, stale-while-revalidate=60",
+    );
+    expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
+    expect(await response.json()).toEqual({});
+  });
+
+  it("returns 503 with private no-store and sanitized message when Neon throws", async () => {
+    vi.spyOn(usersDownloads, "getLastDownloadedBySlug").mockRejectedValueOnce(
+      new Error("postgresql://secret:pass@db.example/main timeout"),
+    );
+
+    const response = await publicRecentDownloads();
+    expect(response.status).toBe(503);
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    const body = await response.text();
+    expect(body).toContain("Recent download times are temporarily unavailable.");
+    expect(body).not.toContain("postgresql://");
+    expect(body).not.toContain("secret:pass");
   });
 });

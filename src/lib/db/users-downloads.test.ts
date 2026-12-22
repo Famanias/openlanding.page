@@ -6,9 +6,11 @@ import type { AuthUser } from "../auth/types";
 import type { SqlClient, SqlRow } from "./neon";
 import { forwardDownloadToRoas, runBestEffortBackground } from "./roas-forward";
 import {
+  getLastDownloadedBySlug,
   persistDownloadAndSyncSafe,
   persistOAuthSignInSafe,
   recordDownloadEvent,
+  toIsoTimestamp,
   upsertOAuthUser,
 } from "./users-downloads";
 
@@ -135,6 +137,34 @@ function createFakeDb(opts?: {
 
     if (query.startsWith("UPDATE download_events")) {
       return [];
+    }
+
+    if (
+      query.startsWith(
+        "SELECT template_slug, MAX(created_at) AS last_downloaded_at FROM download_events WHERE kind <> 'community' GROUP BY template_slug",
+      )
+    ) {
+      const latestBySlug = new Map<string, string | Date | number>();
+      for (const row of events) {
+        if (row.kind === "community") continue;
+        const slug = row.template_slug;
+        const createdAt = row.created_at;
+        if (typeof slug !== "string" || createdAt == null) continue;
+        const prev = latestBySlug.get(slug);
+        if (prev === undefined) {
+          latestBySlug.set(slug, createdAt as string | Date | number);
+          continue;
+        }
+        const prevMs = prev instanceof Date ? prev.getTime() : Date.parse(String(prev));
+        const currMs = createdAt instanceof Date ? createdAt.getTime() : Date.parse(String(createdAt));
+        if (Number.isFinite(currMs) && (!Number.isFinite(prevMs) || currMs > prevMs)) {
+          latestBySlug.set(slug, createdAt as string | Date | number);
+        }
+      }
+      return Array.from(latestBySlug.entries()).map(([template_slug, last_downloaded_at]) => ({
+        template_slug,
+        last_downloaded_at,
+      }));
     }
 
     return [];
@@ -318,5 +348,58 @@ describe("users-downloads persistence", () => {
     expect(sqlText).toContain("idx_download_events_slug_created_at");
     expect(sqlText).toContain("idx_download_events_created_at");
     expect(sqlText).toContain("idx_download_events_roas_unsynced");
+  });
+
+  it("normalizes Date, ISO strings, and Postgres timestamps with toIsoTimestamp", () => {
+    expect(toIsoTimestamp(new Date("2026-12-22T10:15:30.123Z"))).toBe("2026-12-22T10:15:30.123Z");
+    expect(toIsoTimestamp("2026-12-22 10:15:30.123456+00")).toBe("2026-12-22T10:15:30.123Z");
+    expect(toIsoTimestamp(" 2026-12-22T10:15:30Z ")).toBe("2026-12-22T10:15:30.000Z");
+    expect(toIsoTimestamp(new Date("invalid"))).toBeNull();
+    expect(toIsoTimestamp("not-a-date")).toBeNull();
+    expect(toIsoTimestamp(12345)).toBeNull();
+    expect(toIsoTimestamp(null)).toBeNull();
+  });
+
+  it("getLastDownloadedBySlug returns latest non-community UTC ISO timestamps for known slugs", async () => {
+    const db = createFakeDb();
+    db.events.push(
+      { id: "e1", template_slug: "orrery", kind: "html", created_at: new Date("2026-12-20T09:00:00.000Z") },
+      { id: "e2", template_slug: "orrery", kind: "wp-theme", created_at: "2026-12-22 10:15:30.123456+00" },
+      { id: "e3", template_slug: "koji", kind: "elementor", created_at: "2026-12-21T08:00:00Z" },
+      { id: "e4", template_slug: "koji", kind: "shopify", created_at: "2026-12-22T08:30:00Z" },
+      { id: "e5", template_slug: "community-item", kind: "community", created_at: "2026-12-23T00:00:00Z" },
+      { id: "e6", template_slug: "koji", kind: "community", created_at: "2026-12-23T12:00:00Z" },
+      { id: "e7", template_slug: "unlisted", kind: "html", created_at: "2026-12-22T15:00:00Z" },
+    );
+
+    const recent = await getLastDownloadedBySlug(new Set(["orrery", "koji", "community-item"]), {
+      sql: db.sql,
+    });
+    expect(recent).toEqual({
+      orrery: "2026-12-22T10:15:30.123Z",
+      koji: "2026-12-22T08:30:00.000Z",
+    });
+
+    const invalidSql: SqlClient = async () => [
+      { template_slug: "orrery", last_downloaded_at: "not-a-timestamp" },
+      { template_slug: 42, last_downloaded_at: "2026-12-22T10:00:00Z" },
+      { template_slug: "koji", last_downloaded_at: null },
+    ];
+    expect(await getLastDownloadedBySlug(new Set(["orrery", "koji"]), { sql: invalidSql })).toEqual({});
+  });
+
+  it("getLastDownloadedBySlug returns {} when sql is null and rejects on DB error or timeout", async () => {
+    expect(await getLastDownloadedBySlug(new Set(["orrery"]), { sql: null })).toEqual({});
+    expect(await getLastDownloadedBySlug(new Set(), { sql: async () => { throw new Error("should not run"); } })).toEqual({});
+
+    const failingSql: SqlClient = async () => {
+      throw new Error("neon down");
+    };
+    await expect(getLastDownloadedBySlug(new Set(["orrery"]), { sql: failingSql })).rejects.toThrow("neon down");
+
+    const slowSql: SqlClient = () => new Promise(() => {});
+    await expect(getLastDownloadedBySlug(new Set(["orrery"]), { sql: slowSql, timeoutMs: 10 })).rejects.toThrow(
+      "recent-downloads-read",
+    );
   });
 });

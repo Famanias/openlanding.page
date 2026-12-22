@@ -614,6 +614,52 @@ export async function persistOAuthCallbackSafe(
   return persistOAuthSignInSafe(user, attribution, deps);
 }
 
+export function toIsoTimestamp(value: unknown): string | null {
+  if (value instanceof Date) {
+    return Number.isFinite(value.getTime()) ? value.toISOString() : null;
+  }
+  if (typeof value === "string") {
+    const normalized = value
+      .trim()
+      .replace(/^(\d{4}-\d{2}-\d{2}) /, "$1T")
+      .replace(/([+-]\d{2})$/, "$1:00");
+    if (!normalized) return null;
+    const ms = Date.parse(normalized);
+    return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
+  }
+  return null;
+}
+
+export async function getLastDownloadedBySlug(
+  knownSlugs: ReadonlySet<string>,
+  deps?: { sql?: SqlClient | null; timeoutMs?: number },
+): Promise<Record<string, string>> {
+  const sql = deps?.sql === undefined ? getSql() : deps.sql;
+  if (!sql || knownSlugs.size === 0) return {};
+
+  const rows = await withTimeout(
+    sql`
+      SELECT template_slug, MAX(created_at) AS last_downloaded_at
+      FROM download_events
+      WHERE kind <> 'community'
+      GROUP BY template_slug
+    `,
+    deps?.timeoutMs ?? DOWNLOAD_DB_TIMEOUT_MS,
+    "recent-downloads-read",
+  );
+
+  const result: Record<string, string> = {};
+  for (const row of rows) {
+    const slug = row.template_slug;
+    if (typeof slug !== "string" || !knownSlugs.has(slug)) continue;
+    const iso = toIsoTimestamp(row.last_downloaded_at);
+    if (iso !== null) {
+      result[slug] = iso;
+    }
+  }
+  return result;
+}
+
 export async function persistDownloadAndSyncSafe(
   input: RecordDownloadEventInput,
   deps?: {
