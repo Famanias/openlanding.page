@@ -156,3 +156,62 @@ test("vote removal synchronizes across tabs sharing the visitor cookie", async (
   await expect(second.getByRole("button", { name: /^Like KEYTU/ })).toBeEnabled();
   await second.close();
 });
+
+test("recently downloaded sort lazy-fetches timestamps, orders newest downloads first, round-trips URL, and survives filter reset", async ({ page }) => {
+  let recentRequests = 0;
+  await page.route("**/api/downloads/recent", (route) => {
+    recentRequests += 1;
+    return route.fulfill({
+      json: {
+        orrery: "2026-12-22T10:00:00.000Z",
+        koji: "2026-12-22T12:00:00.000Z",
+      },
+    });
+  });
+
+  await page.goto("/");
+  expect(recentRequests).toBe(0);
+
+  const sort = page.getByRole("combobox", { name: "Sort by" });
+  await sort.selectOption("recent-desc");
+  await expect(page).toHaveURL(/sort=recent/);
+  expect(new URL(page.url()).searchParams.has("dir")).toBe(false);
+  await expect.poll(() => recentRequests).toBe(1);
+  await expect(page.locator("article h3").nth(0)).toHaveText("KŌJI");
+  await expect(page.locator("article h3").nth(1)).toHaveText("Orrery");
+  await expect(page.locator("article h3").nth(2)).toHaveText(TEMPLATES[0].title);
+
+  await page.reload();
+  await expect(sort).toHaveValue("recent-desc");
+  await expect(page.locator("article h3").nth(0)).toHaveText("KŌJI");
+  await expect(page.locator("article h3").nth(1)).toHaveText("Orrery");
+
+  await page.getByRole("searchbox").fill("missing template");
+  await page.getByRole("button", { name: "Reset filters", exact: true }).click();
+  await expect(sort).toHaveValue("recent-desc");
+  await expect(page.locator("article h3").nth(0)).toHaveText("KŌJI");
+});
+
+test("recently downloaded degrades gracefully when timestamps are empty or endpoint returns 503", async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  await page.route("**/api/downloads/recent", (route) =>
+    route.fulfill({
+      status: 503,
+      json: { error: "Recent download times are temporarily unavailable." },
+    }),
+  );
+  await page.goto("/?sort=recent");
+  const sort = page.getByRole("combobox", { name: "Sort by" });
+  await expect(sort).toHaveValue("recent-desc");
+  await expect(page.locator("article h3").first()).toHaveText(TEMPLATES[0].title);
+  expect(pageErrors).toEqual([]);
+
+  await page.unroute("**/api/downloads/recent");
+  await page.route("**/api/downloads/recent", (route) => route.fulfill({ json: {} }));
+  await page.goto("/?sort=recent");
+  await expect(sort).toHaveValue("recent-desc");
+  await expect(page.locator("article h3").first()).toHaveText(TEMPLATES[0].title);
+  expect(pageErrors).toEqual([]);
+});

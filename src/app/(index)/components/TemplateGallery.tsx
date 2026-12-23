@@ -52,6 +52,7 @@ export function TemplateGallery({ templates, filters, keyboardInput, votes, down
     filters.dir,
     votes.counts,
     downloads?.counts,
+    downloads?.lastDownloadedAt,
   );
 
   const handleSelectCategory = (category: CategoryId) => updateGalleryFilters({ category });

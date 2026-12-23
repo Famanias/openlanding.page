@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export type DownloadCountsBySlug = Record<string, number>;
+export type LastDownloadedBySlug = Record<string, string>;
 
 export function sanitizeDownloadCounts(
   value: unknown,
@@ -18,9 +19,50 @@ export function sanitizeDownloadCounts(
   return result;
 }
 
-export function useGalleryDownloads(slugs: readonly string[]) {
+export function sanitizeLastDownloaded(
+  value: unknown,
+  knownSlugs: ReadonlySet<string>,
+): LastDownloadedBySlug {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const result: LastDownloadedBySlug = {};
+  for (const [slug, timestamp] of Object.entries(value)) {
+    if (!knownSlugs.has(slug) || typeof timestamp !== "string") continue;
+    const trimmed = timestamp.trim();
+    if (!trimmed) continue;
+    const ms = Date.parse(trimmed);
+    if (Number.isFinite(ms)) {
+      result[slug] = new Date(ms).toISOString();
+    }
+  }
+  return result;
+}
+
+export function mergeLastDownloaded(
+  server: LastDownloadedBySlug,
+  optimistic: LastDownloadedBySlug,
+): LastDownloadedBySlug {
+  const merged: LastDownloadedBySlug = { ...server };
+  for (const [slug, optIso] of Object.entries(optimistic)) {
+    const serverIso = merged[slug];
+    if (!serverIso) {
+      merged[slug] = optIso;
+      continue;
+    }
+    const serverMs = Date.parse(serverIso);
+    const optMs = Date.parse(optIso);
+    if (Number.isFinite(optMs) && (!Number.isFinite(serverMs) || optMs > serverMs)) {
+      merged[slug] = optIso;
+    }
+  }
+  return merged;
+}
+
+export function useGalleryDownloads(slugs: readonly string[], fetchRecent = false) {
   const knownSlugs = useMemo(() => new Set<string>(slugs), [slugs]);
   const [counts, setCounts] = useState<DownloadCountsBySlug | undefined>(undefined);
+  const [lastDownloadedAt, setLastDownloadedAt] = useState<LastDownloadedBySlug | undefined>(undefined);
+  const recentLoadedRef = useRef(false);
+  const optimisticRecentRef = useRef<LastDownloadedBySlug>({});
 
   useEffect(() => {
     const controller = new AbortController();
@@ -40,13 +82,41 @@ export function useGalleryDownloads(slugs: readonly string[]) {
     return () => controller.abort();
   }, [knownSlugs]);
 
+  useEffect(() => {
+    if (!fetchRecent || recentLoadedRef.current) return;
+    const controller = new AbortController();
+    fetch("/api/downloads/recent", { signal: controller.signal, cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Recent downloads unavailable");
+        return response.json();
+      })
+      .then((data: unknown) => {
+        if (!controller.signal.aborted) {
+          recentLoadedRef.current = true;
+          setLastDownloadedAt(
+            mergeLastDownloaded(
+              sanitizeLastDownloaded(data, knownSlugs),
+              optimisticRecentRef.current,
+            ),
+          );
+        }
+      })
+      .catch(() => {
+        // Leave recentLoadedRef false and lastDownloadedAt undefined so sort falls back and retries next time.
+      });
+    return () => controller.abort();
+  }, [fetchRecent, knownSlugs]);
+
   const increment = useCallback((slug: string) => {
     if (!knownSlugs.has(slug)) return;
     setCounts((prev) => ({
       ...prev,
       [slug]: (prev?.[slug] ?? 0) + 1,
     }));
+    const now = new Date().toISOString();
+    optimisticRecentRef.current[slug] = now;
+    setLastDownloadedAt((prev) => (prev ? { ...prev, [slug]: now } : prev));
   }, [knownSlugs]);
 
-  return { counts, increment };
+  return { counts, lastDownloadedAt, increment };
 }
