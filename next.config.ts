@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   partialPrefetching: true,
+  // Pages using "use cache" read only repo files, so a deploy refreshes them (the built-in default is 15 minutes).
+  // Any future "use cache" that reads live data must set its own cacheLife, as /api/github-stars does.
+  cacheLife: { default: { stale: 300, revalidate: 2592000, expire: 31536000 } },
   outputFileTracingExcludes: {
     "/api/**": ["./public/downloads/**", "./.local-downloads/**", "./.openlanding-page/**"],
     "/mcp": ["./public/downloads/**", "./.local-downloads/**", "./.openlanding-page/**", "./public/copy/**", "./public/gallery/**"],
