@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { exchangeGitHubCode, getAuthBaseUrl } from "../../../../../lib/auth/oauth";
+import { SIGNED_IN_HINT } from "../../../../../lib/auth/hint-cookies";
 import { persistOAuthCallbackSafe } from "../../../../../lib/db/users-downloads";
 import { appendDownloadResumeParam } from "../../../../../lib/auth/redirect";
 import {
@@ -96,6 +97,11 @@ export async function GET(request: Request) {
       sessionToken,
       buildSessionCookieOptions(request),
     );
+    // Also set by a next.config.ts header rule; repeated here so new sign-ins never depend on it.
+    response.cookies.set(SIGNED_IN_HINT, "1", {
+      ...buildSessionCookieOptions(request),
+      httpOnly: false,
+    });
     return response;
   } catch {
     return redirectToLoginError(

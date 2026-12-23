@@ -3,6 +3,7 @@ import path from "node:path";
 import type { NextConfig } from "next";
 import { RAW_TEMPLATES } from "./src/app/(index)/data/templates";
 import { createTemplateRouting } from "./src/lib/template-routing";
+import { hintCookieHeaders } from "./src/lib/auth/hint-cookies";
 import { templateCanonicalHeaders } from "./src/lib/seo";
 import { SITE_URL } from "./src/lib/site";
 
@@ -50,6 +51,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      ...hintCookieHeaders,
       ...templateCanonicalHeaders(RAW_TEMPLATES.filter(template => !template.archived).map(template => template.slug)),
       {
         source: "/downloads/:path*",

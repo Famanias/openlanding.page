@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { SIGNED_IN_HINT } from "../../../../lib/auth/hint-cookies";
 import {
-  isSecureCookieRequest,
+  buildSessionCookieOptions,
   PRIVATE_AUTH_HEADERS,
   SESSION_COOKIE_NAME,
 } from "../../../../lib/auth/session";
@@ -19,13 +20,9 @@ export async function POST(request: NextRequest) {
     { status: 200, headers: PRIVATE_AUTH_HEADERS },
   );
 
-  response.cookies.set(SESSION_COOKIE_NAME, "", {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: isSecureCookieRequest(request),
-    path: "/",
-    maxAge: 0,
-  });
+  for (const name of [SESSION_COOKIE_NAME, SIGNED_IN_HINT]) {
+    response.cookies.set(name, "", { ...buildSessionCookieOptions(request), maxAge: 0 });
+  }
 
   return response;
 }

@@ -11,6 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { CheckCircle, X } from "@phosphor-icons/react";
+import { hasHint, SIGNED_IN_HINT } from "../../../../lib/auth/hint-cookies";
 import {
   parseDownloadAction,
   resolveDownloadTarget,
@@ -111,6 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const inFlightSessionRef = useRef<Promise<AuthUser | null> | null>(null);
   const channelRef = useRef<BroadcastChannel | null>(null);
   const resumedRef = useRef(false);
+  const userShownRef = useRef(false);
 
   useEffect(() => {
     setMounted(true);
@@ -151,10 +153,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshSession();
+    userShownRef.current = user !== null;
+  }, [user]);
+
+  useEffect(() => {
+    if (hasHint(SIGNED_IN_HINT)) void refreshSession();
+    else setStatus("unauthenticated");
 
     const handleFocus = () => {
-      void refreshSession();
+      // Another tab signed in or out, or the last session call failed.
+      if (hasHint(SIGNED_IN_HINT) !== userShownRef.current) void refreshSession();
     };
     window.addEventListener("focus", handleFocus);
 
