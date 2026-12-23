@@ -124,7 +124,9 @@ test("a server replay reconciles a locally attempted switch", async ({ page }) =
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("olp-votes-v1")!))).toEqual({ orrery: "down" });
 });
 
-test("failed revocation restores the count and keeps the selected thumb available", async ({ page }) => {
+test("failed revocation restores the count and keeps the selected thumb available", async ({ page, context }) => {
+  // Every voter has this cookie; without it the page does not ask for its own votes.
+  await context.addCookies([{ name: "olp_vid", value: "a".repeat(32), domain: "localhost", path: "/", httpOnly: true, sameSite: "Lax" }]);
   await page.route("**/api/votes", (route) => route.fulfill({ json: { orrery: { up: 7, down: 3 } } }));
   await page.route("**/api/votes/me", (route) => route.fulfill({ json: { orrery: "up" } }));
   let release!: () => void;
