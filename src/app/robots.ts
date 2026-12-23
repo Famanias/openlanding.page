@@ -3,7 +3,6 @@ import { absoluteUrl, SITE_URL } from "../lib/site";
 
 /** AI crawlers are named explicitly so their access is a deliberate choice, not an accident of the wildcard. */
 const AI_CRAWLERS = [
-  "GPTBot",
   "OAI-SearchBot",
   "ChatGPT-User",
   "ClaudeBot",
@@ -12,16 +11,18 @@ const AI_CRAWLERS = [
   "PerplexityBot",
   "Perplexity-User",
   "Google-Extended",
-  "Applebot-Extended",
-  "CCBot",
   "meta-webindexer",
 ];
+
+/** Training only: they send no visitors or citations back. */
+const TRAINING_CRAWLERS = ["GPTBot", "CCBot", "Applebot-Extended"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: ["/", "/api/mcp"], disallow: ["/api/", "/login", "/downloads/"] },
       { userAgent: AI_CRAWLERS, allow: ["/", "/api/mcp"], disallow: ["/api/", "/login", "/downloads/"] },
+      { userAgent: TRAINING_CRAWLERS, disallow: "/" },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),
     host: SITE_URL,

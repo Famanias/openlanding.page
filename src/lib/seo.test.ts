@@ -33,7 +33,7 @@ describe("discovery surfaces", () => {
     const liveEntry = entries.find(e => e.url === "https://www.openlanding.page/templates/calder");
     expect(entry).toMatchObject({ priority: 0.8, lastModified: t.createdAt });
     expect(liveEntry).toBeUndefined();
-    expect(entry?.images).toEqual(["https://www.openlanding.page/gallery/calder.webp", "https://www.openlanding.page/templates/calder/preview-1600.webp"]);
+    expect(entry?.images).toEqual(["https://www.openlanding.page/gallery/calder.webp"]);
   });
 
   it("every non-(index) template layout declares metadataBase on the canonical origin", () => {
@@ -66,17 +66,20 @@ describe("discovery surfaces", () => {
     }
   }, 15000);
 
-  it("robots allows AI crawlers and /api/mcp while disallowing private /api/ routes", () => {
+  it("robots blocks training-only crawlers and allows the rest plus /api/mcp while disallowing private /api/ routes", () => {
     const result = robots();
     expect(result.sitemap).toBe("https://www.openlanding.page/sitemap.xml");
     const rules = [result.rules].flat();
-    const agents = rules.flatMap(rule => [rule.userAgent].flat());
-    for (const bot of ["GPTBot", "ClaudeBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "meta-webindexer"]) {
-      expect(agents).toContain(bot);
+    const rulesFor = (bot: string) => rules.filter(rule => [rule.userAgent].flat().includes(bot));
+    for (const bot of ["GPTBot", "CCBot", "Applebot-Extended"]) {
+      expect(rulesFor(bot), bot).toHaveLength(1);
+      expect(rulesFor(bot)[0].disallow, bot).toBe("/");
+      expect(rulesFor(bot)[0].allow, bot).toBeUndefined();
     }
-    for (const rule of rules) {
-      expect([rule.allow].flat()).toContain("/api/mcp");
-      expect([rule.disallow].flat()).toContain("/api/");
+    for (const bot of ["*", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "meta-webindexer"]) {
+      expect(rulesFor(bot), bot).toHaveLength(1);
+      expect([rulesFor(bot)[0].allow].flat(), bot).toContain("/api/mcp");
+      expect([rulesFor(bot)[0].disallow].flat(), bot).toContain("/api/");
     }
   });
 
