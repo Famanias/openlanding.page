@@ -124,6 +124,7 @@ describe("one active vote per visitor", () => {
     expect(response.headers.get("set-cookie")).toMatch(/Secure/);
     expect(response.headers.get("set-cookie")).toMatch(/SameSite=lax/i);
     expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(response.headers.getSetCookie().find((value) => value.startsWith("olp_fresh_votes="))).toMatch(/^olp_fresh_votes=orrery\.[a-f0-9]{16}; Path=\/; Expires=[^;]+; Max-Age=1200; Secure; SameSite=lax$/);
     const replay = await handleVote(request('{"dir":"down"}', cookie.value), "orrery", slugs, store, secret);
     expect(await replay.json()).toEqual({ up: 1, down: 0, myVote: "up", accepted: false });
     expect(await store.mine(slugs, voterHash(secret, cookie.value))).toEqual({ orrery: "up" });

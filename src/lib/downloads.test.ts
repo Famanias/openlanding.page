@@ -115,12 +115,14 @@ describe("download tracking", () => {
       const ok = await trackDownloadRoute(authPostRequest("koji"), { params: Promise.resolve({ slug: "koji" }) });
       expect(ok.status).toBe(200);
       expect(ok.headers.get("Cache-Control")).toBe("private, no-store");
+      expect(ok.headers.get("Set-Cookie")).toMatch(/^olp_fresh_downloads=koji\.[a-f0-9]{16}; Path=\/; Expires=[^;]+; Max-Age=1200; Secure; SameSite=lax$/);
       expect(await ok.json()).toEqual({ slug: "koji", count: i });
     }
 
     const limited = await trackDownloadRoute(authPostRequest("koji"), { params: Promise.resolve({ slug: "koji" }) });
     expect(limited.status).toBe(429);
     expect(limited.headers.get("Retry-After")).toBeTruthy();
+    expect(limited.headers.get("Set-Cookie")).toBeNull();
     expect((await store.counts(["koji"])).koji).toBe(3);
   });
 

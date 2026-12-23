@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { freshUrl } from "../lib/fresh-url";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { freshUrl, readPending, setPending, whenConfirmed } from "../lib/fresh-url";
 
 export type DownloadCountsBySlug = Record<string, number>;
 export type LastDownloadedBySlug = Record<string, string>;
@@ -61,12 +61,18 @@ export function mergeLastDownloaded(
 export function useGalleryDownloads(slugs: readonly string[], fetchRecent = false) {
   const knownSlugs = useMemo(() => new Set<string>(slugs), [slugs]);
   const [counts, setCounts] = useState<DownloadCountsBySlug | undefined>(undefined);
+  const [reload, refetch] = useReducer((n: number) => n + 1, 0);
+  const countsRef = useRef(counts);
   const [lastDownloadedAt, setLastDownloadedAt] = useState<LastDownloadedBySlug | undefined>(undefined);
   const recentLoadedRef = useRef(false);
   const optimisticRecentRef = useRef<LastDownloadedBySlug>({});
 
+  useEffect(() => { countsRef.current = counts; }, [counts]);
+
   useEffect(() => {
     const controller = new AbortController();
+    const expected = sanitizeDownloadCounts(readPending("downloads"), knownSlugs);
+    const stop = whenConfirmed("downloads", refetch);
     fetch(freshUrl("/api/downloads", "downloads"), { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Download counts unavailable");
@@ -74,14 +80,16 @@ export function useGalleryDownloads(slugs: readonly string[], fetchRecent = fals
       })
       .then((data: unknown) => {
         if (!controller.signal.aborted) {
-          setCounts(sanitizeDownloadCounts(data, knownSlugs));
+          const next = sanitizeDownloadCounts(data, knownSlugs);
+          for (const [slug, count] of Object.entries(expected)) next[slug] = Math.max(next[slug] ?? 0, count);
+          setCounts(next);
         }
       })
       .catch(() => {
         // Leave counts undefined if unavailable; cards fall back to 0 and sort falls back to latest.
       });
-    return () => controller.abort();
-  }, [knownSlugs]);
+    return () => { controller.abort(); stop(); };
+  }, [reload, knownSlugs]);
 
   useEffect(() => {
     if (!fetchRecent || recentLoadedRef.current) return;
@@ -110,6 +118,7 @@ export function useGalleryDownloads(slugs: readonly string[], fetchRecent = fals
 
   const increment = useCallback((slug: string) => {
     if (!knownSlugs.has(slug)) return;
+    setPending("downloads", slug, (countsRef.current?.[slug] ?? 0) + 1);
     setCounts((prev) => ({
       ...prev,
       [slug]: (prev?.[slug] ?? 0) + 1,

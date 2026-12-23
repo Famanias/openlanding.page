@@ -1,5 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { FRESH_SECONDS, freshCookie, type FreshKind } from "../../app/(index)/lib/fresh-url";
+import { isSecureCookieRequest } from "../auth/session";
 import { extractClientIp, isSameOrigin, retryAfterHeader } from "../upstash-runtime";
 import { dailyIpHash, voterHash } from "./runtime";
 import type { VoteStore } from "./types";
@@ -8,6 +10,12 @@ export const privateHeaders = { "Cache-Control": "private, no-store" };
 export const publicCountsHeaders = { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" };
 export function voteError(message: string, status: number, extra: Record<string, string> = {}) {
   return NextResponse.json({ error: message }, { status, headers: { ...privateHeaders, ...extra } });
+}
+/** Call only after the count has changed: it gives this browser its own copy of the public counts. */
+export function markFresh(request: Request, response: NextResponse, kind: FreshKind, slug: string) {
+  response.cookies.set(freshCookie(kind), `${slug}.${randomBytes(8).toString("hex")}`, {
+    path: "/", maxAge: FRESH_SECONDS, sameSite: "lax", secure: isSecureCookieRequest(request),
+  });
 }
 export function readVisitor(request: NextRequest) {
   const value = request.cookies.get("olp_vid")?.value;
@@ -60,5 +68,6 @@ export async function handleVote(request: NextRequest, slug: string, slugs: stri
   const result = revoking ? await store.revoke(slug, voter, dir) : await store.vote(slug, voter, dir);
   const response = NextResponse.json(result, { headers: privateHeaders });
   response.cookies.set("olp_vid", vid, { httpOnly: true, secure: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 730, path: "/" });
+  markFresh(request, response, "votes", slug);
   return response;
 }

@@ -132,6 +132,12 @@ export default function PrivacyPage() {
               votes.
             </li>
             <li>
+              <strong><code>olp_fresh_votes</code> and <code>olp_fresh_downloads</code>:</strong>{" "}
+              First-party, <code>SameSite=Lax</code>, <code>Secure</code> (on HTTPS), 20-minute
+              cookies set when you vote or download. They hold that template&apos;s name and a
+              random code, so the page can show you up-to-date counts.
+            </li>
+            <li>
               <strong>Browser storage:</strong> <code>olp:ai-source</code> in{" "}
               <code>localStorage</code> / <code>sessionStorage</code> (7-day AI referral
               classification) and <code>olp:template-bar:dismissed</code> in{" "}
