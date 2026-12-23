@@ -14,6 +14,7 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[] }
 > = {
+  largo: { name: "Largo", dependencies: ["lenis"] },
   credence: { name: "Credence", dependencies: ["lucide-react"] },
   caleratileworks: { name: "Calera Tileworks", dependencies: ["lucide-react","motion"] },
   herbanium: { name: "Midnight Herbarium", dependencies: ["lucide-react","motion"] },
