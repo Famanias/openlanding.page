@@ -46,11 +46,14 @@ describe("native standalone downloads",()=>{
     trackDownload("koji");
     expect(sendBeacon).toHaveBeenCalledExactlyOnceWith("/api/downloads/koji?ai_source=chatgpt");
   });
-  it("skips download tracking on localhost",()=>{
+  it("skips download tracking on localhost but still marks the counts as changed",()=>{
     const sendBeacon=vi.fn(()=>true);
+    const setItem=vi.fn();
+    vi.stubGlobal("localStorage",{getItem:()=>null,setItem});
     vi.stubGlobal("navigator",{sendBeacon});
     vi.stubGlobal("window",{location:{hostname:"localhost"}});
     trackDownload("cinder");
     expect(sendBeacon).not.toHaveBeenCalled();
+    expect(setItem).toHaveBeenCalledExactlyOnceWith("olp-fresh-downloads",expect.stringMatching(/^\d+$/));
   });
 });

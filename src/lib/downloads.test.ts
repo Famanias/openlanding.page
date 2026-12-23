@@ -72,7 +72,7 @@ describe("download tracking", () => {
     await store.increment("koji");
 
     const response = await publicDownloads();
-    expect(response.headers.get("Cache-Control")).toBe("public, s-maxage=30, stale-while-revalidate=60");
+    expect(response.headers.get("Cache-Control")).toBe("public, max-age=60, s-maxage=300, stale-while-revalidate=600");
     const body = await response.json();
     expect(Object.keys(body)).toHaveLength(downloadable.length);
     expect(body.koji).toBe(1);
@@ -511,7 +511,7 @@ describe("GET /api/downloads/recent", () => {
     const response = await publicRecentDownloads();
     expect(response.status).toBe(200);
     expect(response.headers.get("Cache-Control")).toBe(
-      "public, s-maxage=30, stale-while-revalidate=60",
+      "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
     );
     expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
     expect(await response.json()).toEqual({ orrery: "2026-12-22T10:15:30.000Z" });
@@ -527,7 +527,7 @@ describe("GET /api/downloads/recent", () => {
     const response = await publicRecentDownloads();
     expect(response.status).toBe(200);
     expect(response.headers.get("Cache-Control")).toBe(
-      "public, s-maxage=30, stale-while-revalidate=60",
+      "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
     );
     expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
     expect(await response.json()).toEqual({});

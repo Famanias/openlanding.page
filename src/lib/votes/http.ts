@@ -5,6 +5,7 @@ import { dailyIpHash, voterHash } from "./runtime";
 import type { VoteStore } from "./types";
 
 export const privateHeaders = { "Cache-Control": "private, no-store" };
+export const publicCountsHeaders = { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" };
 export function voteError(message: string, status: number, extra: Record<string, string> = {}) {
   return NextResponse.json({ error: message }, { status, headers: { ...privateHeaders, ...extra } });
 }
