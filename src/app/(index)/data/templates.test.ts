@@ -18,9 +18,9 @@ describe("gallery template data", () => {
     }
   });
   it("contains all templates with required metadata", () => {
-    expect(TEMPLATES).toHaveLength(141);
+    expect(TEMPLATES).toHaveLength(142);
     const slugs = TEMPLATES.map((t) => t.slug);
-    expect(slugs).toEqual(["largo", "credence", "caleratileworks", "herbanium", "baro", "windward", "megacityhero", "larkmoor", "cairn", "lylyalder", "midcourt", "axios", "sabinepanco", "flyleaf", "headland", "elevate", "meridian", "laalamosa", "tidewell", "weft", "solway", "cinder", "coursegrade", "albedo", "corbel", "talus", "sonde", "dither-city", "asagiri", "kirigami", "bloom-decay", "thelastlight", "celestial-horizon", "solstice", "snoot", "tolvar", "elsewhere", "serraform", "mizunowa", "afterwalk", "datum", "surface08", "tessera", "mesamarket", "postmark", "rooted", "echolog", "aerune", "orbitbeyond", "forum", "frameone", "kinfield", "grandstand", "daymark", "holloway", "glyphwork", "radius", "patchbay", "kairok", "tourne", "velora", "nema", "auven", "vyra", "orova", "cirro", "aurel", "arcsignal", "waypoint", "khora", "pitchlane", "strata", "savepoint", "lenus", "penumbra", "zeno", "starriot","nexus","razorline","poppypatch","nicopark","inesvale","riff","halodesk","stillwater","mercer","landingx","avel","pello","ctrlroom","noiseclub","parallel","warpwander","lumen","morta","synapxe","xibalba","perigee","loam","lowtide","firstday","assemblage","cullet","nightline","understudy","flori","amaoto","nulo","serein","pipkin","valence","chinagraph","fixture","aftercart","tally","satoyama","mio","hiyas","rill","alpine-reel","kazeko","nomi","truecut","handoff","openhouse","volume-zero","kinetic","satsuma","aubade","bathys","iridia","noctiluca","verane","wowflutter","loophouse","vector","calder","trace","keytu","koji","orrery"]);
+    expect(slugs).toEqual(["allhands", "largo", "credence", "caleratileworks", "herbanium", "baro", "windward", "megacityhero", "larkmoor", "cairn", "lylyalder", "midcourt", "axios", "sabinepanco", "flyleaf", "headland", "elevate", "meridian", "laalamosa", "tidewell", "weft", "solway", "cinder", "coursegrade", "albedo", "corbel", "talus", "sonde", "dither-city", "asagiri", "kirigami", "bloom-decay", "thelastlight", "celestial-horizon", "solstice", "snoot", "tolvar", "elsewhere", "serraform", "mizunowa", "afterwalk", "datum", "surface08", "tessera", "mesamarket", "postmark", "rooted", "echolog", "aerune", "orbitbeyond", "forum", "frameone", "kinfield", "grandstand", "daymark", "holloway", "glyphwork", "radius", "patchbay", "kairok", "tourne", "velora", "nema", "auven", "vyra", "orova", "cirro", "aurel", "arcsignal", "waypoint", "khora", "pitchlane", "strata", "savepoint", "lenus", "penumbra", "zeno", "starriot","nexus","razorline","poppypatch","nicopark","inesvale","riff","halodesk","stillwater","mercer","landingx","avel","pello","ctrlroom","noiseclub","parallel","warpwander","lumen","morta","synapxe","xibalba","perigee","loam","lowtide","firstday","assemblage","cullet","nightline","understudy","flori","amaoto","nulo","serein","pipkin","valence","chinagraph","fixture","aftercart","tally","satoyama","mio","hiyas","rill","alpine-reel","kazeko","nomi","truecut","handoff","openhouse","volume-zero","kinetic","satsuma","aubade","bathys","iridia","noctiluca","verane","wowflutter","loophouse","vector","calder","trace","keytu","koji","orrery"]);
   });
 
   it("archives the specified templates and hides them from the gallery", () => {
@@ -159,7 +159,7 @@ describe("gallery template data", () => {
         expect(t.model).toBe("Claude Fable 5.2 High");
       } else if (t.slug === "larkmoor") {
         expect(t.model).toBe("Gemini 4 Helium High");
-      } else if (t.slug === "largo") {
+      } else if (t.slug === "largo" || t.slug === "allhands") {
         expect(t.model).toBe("Claude Opus 5.6");
       } else if (t.slug === "credence") {
         expect(t.model).toBe("Claude Opus 5.6 High");
@@ -354,6 +354,14 @@ describe("gallery template data", () => {
     expect(sonde?.category).toBe("ai");
     expect(sonde?.promptMarkdown.trim()).toBe(
       fs.readFileSync(path.join(process.cwd(), "src/app/(sonde)/sonde/PROMPT.md"), "utf8").replace(/\r\n/g, "\n").trim(),
+    );
+  });
+
+  it("files All Hands under Portfolio with its rebuild prompt inlined", () => {
+    const allhands = TEMPLATES.find((t) => t.slug === "allhands");
+    expect(allhands?.category).toBe("portfolio");
+    expect(allhands?.promptMarkdown.trim()).toBe(
+      fs.readFileSync(path.join(process.cwd(), "src/app/(allhands)/allhands/PROMPT.md"), "utf8").replace(/\r\n/g, "\n").trim(),
     );
   });
 
