@@ -5,7 +5,7 @@
   "description": "A living retro-futuristic illustrated cyberpunk cityscape with sweeping elevated railways, articulated trains, and atmospheric motion.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/megacityhero",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/megacityhero",
   "manifestUrl": "https://www.openlanding.page/copy/megacityhero-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/megacityhero-webflow-prompt.md",
   "variables": {

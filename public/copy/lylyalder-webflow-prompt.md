@@ -4,6 +4,7 @@ Import the **Löyly & Alder** (Digital Experience & Technology) landing page tem
 
 - **Live Reference:** https://www.openlanding.page/templates/lylyalder
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/lylyalder-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/lylyalder
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

@@ -4,6 +4,7 @@ Import the **Midnight Herbarium** (Digital Experience & Technology) landing page
 
 - **Live Reference:** https://www.openlanding.page/templates/herbanium
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/herbanium-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/herbanium
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

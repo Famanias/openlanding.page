@@ -4,6 +4,7 @@ Import the **WINDWARD** (Digital Experience & Technology) landing page template 
 
 - **Live Reference:** https://www.openlanding.page/templates/windward
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/windward-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/windward
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

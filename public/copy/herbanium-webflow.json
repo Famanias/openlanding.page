@@ -5,7 +5,7 @@
   "description": "A living, continuously animated 19th-century cyanotype botanical photogram.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/herbanium",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/herbanium",
   "manifestUrl": "https://www.openlanding.page/copy/herbanium-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/herbanium-webflow-prompt.md",
   "variables": {

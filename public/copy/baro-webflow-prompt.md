@@ -4,6 +4,7 @@ Import the **Baro** (Digital Experience & Technology) landing page template from
 
 - **Live Reference:** https://www.openlanding.page/templates/baro
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/baro-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/baro
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

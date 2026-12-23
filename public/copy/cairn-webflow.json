@@ -5,7 +5,7 @@
   "description": "Autonomous legged and wheeled inspection fleets patrolling energy substations, hydroelectric dams, and remote coastal corridors.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/cairn",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/cairn",
   "manifestUrl": "https://www.openlanding.page/copy/cairn-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/cairn-webflow-prompt.md",
   "variables": {

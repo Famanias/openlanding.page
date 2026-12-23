@@ -5,7 +5,7 @@
   "description": "Panoramic thermowood saunas, cast-stone steam stoves, and cold-plunge contrast-therapy suites crafted in Duluth, MN and Helsinki.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/lylyalder",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/lylyalder",
   "manifestUrl": "https://www.openlanding.page/copy/lylyalder-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/lylyalder-webflow-prompt.md",
   "variables": {
