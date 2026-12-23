@@ -65,6 +65,10 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/gallery/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
+      {
         source: "/:prefix+/:og(opengraph-image.*|twitter-image.*)",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
