@@ -81,6 +81,8 @@ test.describe("Fleck on desktop", () => {
     await expect(tag).toHaveAttribute("data-shown", "true");
     await expect(tag).toHaveText(/^\d+¢, .+/);
     const place = () => tag.evaluate((el) => el.style.getPropertyValue("--x") + el.style.getPropertyValue("--y"));
+    // Clicking while the words still drop in makes Playwright scroll the section away.
+    await expect(page.locator(".fk-dots-copy")).toHaveCSS("transform", "none");
     const first = await place();
     await page.getByRole("button", { name: "Pick a dot" }).click();
     await expect.poll(place).not.toBe(first);
