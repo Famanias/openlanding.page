@@ -15,9 +15,8 @@ export function isLocalDownloadClient(): boolean {
   return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location?.hostname ?? "");
 }
 
-// shortcut: client-side beacon only counts clicks from gallery/detail pages; direct URL fetches to /api/downloads/<slug> aren't counted unless tracked server-side.
+// shortcut: client-side tracking only counts clicks from gallery/detail pages; direct URL fetches to /api/downloads/<slug> aren't counted unless tracked server-side.
 export function trackDownload(slug: TemplateSlug): void {
-  markFresh("downloads");
   if (isLocalDownloadClient()) return;
   const aiSource = getSessionAiSource();
   const url = aiSource
@@ -27,14 +26,10 @@ export function trackDownload(slug: TemplateSlug): void {
     if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
       window.dispatchEvent(new Event("olp:hire-trigger"));
     }
-    if (
-      typeof navigator !== "undefined" &&
-      typeof navigator.sendBeacon === "function" &&
-      navigator.sendBeacon(url)
-    ) {
-      return;
-    }
-    void fetch(url, { method: "POST", keepalive: true }).catch(() => {});
+    // Not sendBeacon: it cannot tell whether the server counted the download.
+    void fetch(url, { method: "POST", keepalive: true })
+      .then((response) => { if (response.ok) markFresh("downloads"); })
+      .catch(() => {});
   } catch {
     // Tracking must never block or fail a file download.
   }

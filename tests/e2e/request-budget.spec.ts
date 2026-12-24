@@ -1,7 +1,13 @@
-import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { randomBytes } from "node:crypto";
+import { expect, test, type BrowserContext, type Locator, type Page } from "@playwright/test";
 import { createSessionCookie } from "./auth.helpers";
+import { startSharedCache } from "./shared-cache.helpers";
 
-test.use({ viewport: { width: 1440, height: 900 } });
+test.use({
+  viewport: { width: 1440, height: 900 },
+  // A name other than localhost, because the app does not count downloads there.
+  launchOptions: { args: ["--host-resolver-rules=MAP gallery.test 127.0.0.1"] },
+});
 
 const cookie = (name: string, value: string) => ({ name, value, domain: "localhost", path: "/", sameSite: "Lax" as const });
 const signInButton = (page: Page) => page.getByRole("button", { name: "Sign in", exact: true });
@@ -113,6 +119,124 @@ test("a person's own vote is still counted after a reload", async ({ page }) => 
   await expect(mine).toBeEnabled();
   await expect(mine).toHaveAttribute("aria-pressed", "true");
   expect(calls.some((call) => call.startsWith("/api/votes?v="))).toBe(true);
+});
+
+test.describe("acting while the CDN still holds the old counts", () => {
+  type Edge = Awaited<ReturnType<typeof startSharedCache>>;
+  let edge: Edge;
+  test.beforeEach(async ({ baseURL }) => { edge = await startSharedCache(baseURL!, "calder"); });
+  test.afterEach(() => edge.close());
+
+  const cardFor = (page: Page, slug: string) => page.locator(`article:has(h3 a[href="/templates/${slug}"])`);
+  const answered = async (page: Page, path: string) => {
+    const response = await page.waitForResponse((item) => item.request().method() === "POST" && new URL(item.url()).pathname === path);
+    await response.finished();
+  };
+  /** Six minutes later: neither the CDN nor the browser still holds the old copy. */
+  const copiesExpire = async (page: Page) => {
+    edge.expire();
+    await (await page.context().newCDPSession(page)).send("Network.clearBrowserCache");
+  };
+
+  /** Signed in, with two earlier downloads, so that the old count cannot be mistaken for the "0" shown while loading. */
+  async function openForDownload(page: Page) {
+    await edge.downloads.increment("calder");
+    await edge.downloads.increment("calder");
+    await page.context().addCookies([await createSessionCookie(), cookie("olp_signed_in", "1")].map((item) => ({ ...item, domain: "gallery.test" })));
+    await page.goto(`http://gallery.test:${edge.port}/?q=calder`);
+    const count = cardFor(page, "calder").locator(".download-count-badge");
+    await expect(count).toHaveText("2");
+    return { count, download: () => cardFor(page, "calder").getByRole("button", { name: /^Download/ }).click() };
+  }
+  /** A returning voter, as every real one has this cookie. */
+  async function openForVotes(page: Page) {
+    await page.context().addCookies([{ ...cookie("olp_vid", randomBytes(16).toString("hex")), httpOnly: true }]);
+    await page.goto(`http://localhost:${edge.port}/`);
+  }
+  const like = (page: Page, slug: string) => cardFor(page, slug).getByRole("button", { name: /^Like / });
+  const myLike = (page: Page, slug: string) => cardFor(page, slug).getByRole("button", { name: /^Remove your like / });
+  const total = async (button: Locator) => {
+    await expect(button).toBeEnabled();
+    return Number(/\((\d+)\)$/.exec((await button.getAttribute("aria-label")) ?? "")?.[1]);
+  };
+
+  test("a confirmed download is counted after a reload", async ({ page }) => {
+    const { count, download } = await openForDownload(page);
+    const answer = answered(page, "/api/downloads/calder");
+    await download();
+    await answer;
+    await page.reload();
+    await expect(count).toHaveText("3");
+    expect(edge.freshCopies()).toEqual([{ calder: 3 }]);
+  });
+
+  test("a confirmed vote is counted after a reload", async ({ page }) => {
+    await openForVotes(page);
+    const before = await total(like(page, "koji"));
+    const answer = answered(page, "/api/votes/koji");
+    await like(page, "koji").click();
+    await answer;
+    await page.reload();
+    expect(await total(myLike(page, "koji"))).toBe(before + 1);
+  });
+
+  test("a download still unanswered at the reload is right once the old copies expire", async ({ page }) => {
+    const { count, download } = await openForDownload(page);
+    edge.state.delay = 1500;
+    await download();
+    await expect(count).toHaveText("3");
+    await page.reload();
+    await expect(count).toHaveText(/^[23]$/);
+    await expect.poll(async () => (await edge.downloads.counts(["calder"])).calder).toBe(3);
+    await copiesExpire(page);
+    await page.reload();
+    await expect(count).toHaveText("3");
+  });
+
+  for (const fail of ["refused", "dropped"] as const) {
+    test(`a ${fail} download is not shown as counted after a reload`, async ({ page }) => {
+      const { count, download } = await openForDownload(page);
+      edge.state.fail = fail;
+      const sent = page.waitForRequest((item) => item.method() === "POST" && item.url().endsWith("/api/downloads/calder"));
+      await download();
+      await sent;
+      await page.waitForTimeout(500);
+      await page.reload();
+      await expect(count).toHaveText("2");
+    });
+
+    test(`a ${fail} vote is not shown as counted after a reload, and voting stays on`, async ({ page }) => {
+      await openForVotes(page);
+      const before = await total(like(page, "orbitbeyond"));
+      edge.state.fail = fail;
+      await like(page, "orbitbeyond").click();
+      await expect(cardFor(page, "orbitbeyond").getByRole("alert")).toBeVisible();
+      await page.reload();
+      expect(await total(like(page, "orbitbeyond"))).toBe(before);
+    });
+  }
+
+  test("two good votes with an early reload between them leave voting on for every card", async ({ page }) => {
+    await openForVotes(page);
+    await expect(like(page, "larkmoor")).toBeEnabled();
+    edge.state.delay = 2000;
+    const first = page.waitForRequest((item) => item.method() === "POST" && item.url().endsWith("/api/votes/larkmoor"));
+    await like(page, "larkmoor").click();
+    await first;
+    await page.reload();
+    await page.waitForTimeout(2500); // The first vote has reached the server by now.
+    edge.state.delay = 0;
+    const answer = answered(page, "/api/votes/keytu");
+    await like(page, "keytu").click();
+    await answer;
+    await page.reload();
+    await expect(myLike(page, "keytu")).toBeEnabled();
+    await expect(like(page, "calder")).toBeEnabled();
+    // Each card keeps its two buttons, and only the opposite of an existing vote is off.
+    const off = await page.locator(".card-vote-btn:disabled").count();
+    const votes = await page.locator('.card-vote-btn[aria-pressed="true"]').count();
+    expect(off).toBe(votes);
+  });
 });
 
 test("a second visit takes every gallery thumbnail from the browser cache", async ({ page, context }) => {
