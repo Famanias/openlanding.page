@@ -134,8 +134,11 @@ export default function PrivacyPage() {
             <li>
               <strong>Browser storage:</strong> <code>olp:ai-source</code> in{" "}
               <code>localStorage</code> / <code>sessionStorage</code> (7-day AI referral
-              classification) and <code>olp:template-bar:dismissed</code> in{" "}
-              <code>localStorage</code> (live-demo info bar dismissal).
+              classification), <code>olp:template-bar:dismissed</code> in{" "}
+              <code>localStorage</code> (live-demo info bar dismissal), and{" "}
+              <code>olp-fresh-votes</code> and <code>olp-fresh-downloads</code> in{" "}
+              <code>localStorage</code> (only the time of your last vote or download, so your next
+              visit loads up-to-date counts).
             </li>
             <li>
               <strong>Analytics &amp; rate-limit counters:</strong> Pageviews use cookieless Vercel
