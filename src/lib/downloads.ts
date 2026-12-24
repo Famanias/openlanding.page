@@ -10,7 +10,7 @@ import {
   type RateLimiterFn,
 } from "./upstash-runtime";
 import { dailyIpHash } from "./votes/runtime";
-import { markFresh, privateHeaders, voteError } from "./votes/http";
+import { privateHeaders, voteError } from "./votes/http";
 
 export const DOWNLOADS_KEY = "downloads:counts";
 
@@ -126,7 +126,5 @@ export async function handleDownloadTrack(
   }
 
   const count = await store.increment(slug);
-  const response = NextResponse.json({ slug, count }, { headers: privateHeaders });
-  markFresh(request, response, "downloads", slug);
-  return response;
+  return NextResponse.json({ slug, count }, { headers: privateHeaders });
 }

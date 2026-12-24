@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { hasHint, SIGNED_IN_HINT, VOTED_HINT } from "../../../lib/auth/hint-cookies";
 import type { CountsBySlug, VoteCounts, VoteDirection, VoteResult, VotesBySlug } from "../../../lib/votes/types";
-import { clearPending, freshUrl, readPending, setPending, whenConfirmed } from "../lib/fresh-url";
+import { freshUrl, markFresh } from "../lib/fresh-url";
 
 const storageKey = "olp-votes-v1";
 export function isVotesStorageEvent(event: Pick<StorageEvent, "key">): boolean {
@@ -27,14 +27,14 @@ function saveVote(slug: string, dir: VoteDirection | null, knownSlugs: ReadonlyS
 }
 type State = { counts?: CountsBySlug; mine: VotesBySlug; pending?: string; errors: Record<string, string>; ready: boolean; unavailable: boolean };
 type Action =
-  | { type: "load"; counts: CountsBySlug; mine: VotesBySlug; pending?: string }
+  | { type: "load"; counts: CountsBySlug; mine: VotesBySlug }
   | { type: "local"; mine: VotesBySlug }
   | { type: "unavailable" }
   | { type: "start"; slug: string; dir: VoteDirection; revoking: boolean }
   | { type: "finish"; slug: string; result: VoteResult }
   | { type: "error"; slug: string; previous: VoteCounts; message: string };
 function reducer(state: State, action: Action): State {
-  if (action.type === "load") return { ...state, counts: action.counts, mine: action.mine, pending: action.pending, ready: true, unavailable: false };
+  if (action.type === "load") return { ...state, counts: action.counts, mine: action.mine, ready: true, unavailable: false };
   if (action.type === "local") return { ...state, mine: action.mine, ready: false };
   if (action.type === "unavailable") return { ...state, ready: false, unavailable: true };
   const counts = { ...state.counts };
@@ -73,29 +73,19 @@ export function useGalleryVotes(slugs: readonly string[]) {
       if (!response.ok) throw new Error("Voting unavailable");
       return response.json();
     };
-    // A vote sent just before a reload: show it as still in progress until the server confirms it.
-    const sent = Object.entries(readPending("votes") as Record<string, Omit<VoteResult, "accepted">>);
-    const stop = whenConfirmed("votes", retry);
-    const countsUrl = freshUrl("/api/votes", "votes");
     // The local check still finds a voter's own votes if the hint header rule ever fails.
-    // A first vote has no hint until the next page load, but it does have a fresh URL.
-    const mayHaveVoted = hasHint(VOTED_HINT) || hasHint(SIGNED_IN_HINT) || Object.keys(local).length > 0 || countsUrl !== "/api/votes";
+    const mayHaveVoted = hasHint(VOTED_HINT) || hasHint(SIGNED_IN_HINT) || Object.keys(local).length > 0;
     Promise.all([
-      get(countsUrl),
+      get(freshUrl("/api/votes", "votes")),
       mayHaveVoted ? get("/api/votes/me", "no-store") : {},
     ]).then(([counts, mine]) => {
       if (!controller.signal.aborted) {
         const restored = validVotes(mine, knownSlugs);
-        for (const [slug, { up, down, myVote }] of sent) {
-          counts[slug] = { up, down };
-          if (myVote) restored[slug] = myVote;
-          else delete restored[slug];
-        }
         saveVotes(restored);
-        dispatch({ type: "load", counts, mine: restored, pending: sent[0]?.[0] });
+        dispatch({ type: "load", counts, mine: restored });
       }
     }).catch(() => { if (!controller.signal.aborted) dispatch({ type: "unavailable" }); });
-    return () => { controller.abort(); stop(); window.removeEventListener("storage", syncStorage); };
+    return () => { controller.abort(); window.removeEventListener("storage", syncStorage); };
   }, [reload, knownSlugs]);
 
   const vote = useCallback(async (slug: string, dir: VoteDirection) => {
@@ -104,15 +94,13 @@ export function useGalleryVotes(slugs: readonly string[]) {
     const previous = state.counts?.[slug] ?? { up: 0, down: 0 };
     inFlight.current = true;
     dispatch({ type: "start", slug, dir, revoking });
-    setPending("votes", slug, { ...previous, [dir]: Math.max(0, previous[dir] + (revoking ? -1 : 1)), myVote: revoking ? null : dir });
     try {
-      // keepalive: a reload must not drop the answer, which carries the voter's cookies.
-      const response = await fetch(`/api/votes/${slug}`, { keepalive: true, method: revoking ? "DELETE" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dir }) });
-      // Only once answered: a reload also makes fetch throw, and the next page needs the entry.
-      clearPending("votes", slug);
+      const response = await fetch(`/api/votes/${slug}`, { method: revoking ? "DELETE" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dir }) });
       const result = await response.json();
       if (!response.ok) throw new Error(typeof result.error === "string" ? result.error : "Couldn't vote. Please try again.");
       if ((result.myVote !== "up" && result.myVote !== "down" && result.myVote !== null) || !Number.isSafeInteger(result.up) || !Number.isSafeInteger(result.down) || result.up < 0 || result.down < 0) throw new Error("Couldn't confirm your vote. Please try again.");
+      // Before saveVote, which tells other tabs to reload.
+      markFresh("votes");
       saveVote(slug, result.myVote, knownSlugs);
       dispatch({ type: "finish", slug, result });
     } catch (error) {

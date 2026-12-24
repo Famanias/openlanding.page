@@ -1,12 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { createSessionCookie } from "./auth.helpers";
-import { startSharedCache } from "./shared-cache.helpers";
 
-test.use({
-  viewport: { width: 1440, height: 900 },
-  // A name other than localhost, because the app does not count downloads there.
-  launchOptions: { args: ["--host-resolver-rules=MAP gallery.test 127.0.0.1"] },
-});
+test.use({ viewport: { width: 1440, height: 900 } });
 
 const cookie = (name: string, value: string) => ({ name, value, domain: "localhost", path: "/", sameSite: "Lax" as const });
 const signInButton = (page: Page) => page.getByRole("button", { name: "Sign in", exact: true });
@@ -119,55 +114,6 @@ test("a person's own vote is still counted after a reload", async ({ page }) => 
   await expect(mine).toHaveAttribute("aria-pressed", "true");
   expect(calls.some((call) => call.startsWith("/api/votes?v="))).toBe(true);
 });
-
-// 0 ms finishes before the reload, 300 ms around it, 2000 ms well after it.
-for (const delay of [0, 300, 2000]) {
-  test.describe(`reloading straight after acting, with a ${delay} ms answer`, () => {
-    test("keeps the person's own download counted", async ({ page, context, baseURL }) => {
-      const edge = await startSharedCache(baseURL!, "calder");
-      try {
-        const home = `http://gallery.test:${edge.port}/?q=calder`;
-        await context.addCookies([await createSessionCookie(), cookie("olp_signed_in", "1")].map((item) => ({ ...item, domain: "gallery.test" })));
-        const card = page.locator('article:has(h3 a[href="/templates/calder"])');
-        const count = card.locator(".download-count-badge");
-        await page.goto(home, { waitUntil: "networkidle" });
-        await expect(count).toHaveText("0");
-        await edge.downloads.increment("calder"); // Someone else downloads; the shared copy still says 0.
-
-        edge.state.delay = delay;
-        await card.getByRole("button", { name: /^Download/ }).click();
-        await expect(count).toHaveText("1");
-        await page.reload();
-        await expect(count).toHaveText(/^[12]$/);
-        await expect(count).toHaveText("2");
-        await page.reload({ waitUntil: "networkidle" });
-        await expect(count).toHaveText("2");
-        expect(edge.freshCopies()).toEqual([{ calder: 2 }]);
-      } finally { edge.close(); }
-    });
-
-    test("keeps the person's own vote counted", async ({ page, baseURL }) => {
-      const edge = await startSharedCache(baseURL!, "calder");
-      try {
-        const slug = { 0: "koji", 300: "orbitbeyond", 2000: "larkmoor" }[delay]!;
-        const card = page.locator(`article:has(h3 a[href="/templates/${slug}"])`);
-        const mine = card.getByRole("button", { name: /^Remove your like .*\(1\)$/ });
-        await page.goto(`http://localhost:${edge.port}/`, { waitUntil: "networkidle" });
-
-        edge.state.delay = delay;
-        await card.getByRole("button", { name: /^Like .*\(0\)$/ }).click();
-        await page.reload();
-        await expect(mine).toBeVisible();
-        await expect(mine).toBeEnabled();
-        await page.reload({ waitUntil: "networkidle" });
-        await expect(mine).toBeEnabled();
-        const copies = edge.freshCopies();
-        expect(copies).toHaveLength(1);
-        expect(copies[0][slug]).toEqual({ up: 1, down: 0 });
-      } finally { edge.close(); }
-    });
-  });
-}
 
 test("a second visit takes every gallery thumbnail from the browser cache", async ({ page, context }) => {
   const loaded = new Set<string>();

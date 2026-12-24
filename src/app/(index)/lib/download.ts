@@ -1,6 +1,6 @@
 import { getSessionAiSource } from "../../../lib/analytics/ai-attribution";
 import type { TemplateSlug } from "../data/templates";
-import { setPending } from "./fresh-url";
+import { markFresh } from "./fresh-url";
 
 export class AuthRequiredError extends Error {
   constructor(message = "Sign in required to download.") {
@@ -17,9 +17,8 @@ export function isLocalDownloadClient(): boolean {
 
 // shortcut: client-side beacon only counts clicks from gallery/detail pages; direct URL fetches to /api/downloads/<slug> aren't counted unless tracked server-side.
 export function trackDownload(slug: TemplateSlug): void {
+  markFresh("downloads");
   if (isLocalDownloadClient()) return;
-  // 0: no expected count known here. The gallery adds it, because only the gallery shows counts.
-  setPending("downloads", slug, 0);
   const aiSource = getSessionAiSource();
   const url = aiSource
     ? `/api/downloads/${slug}?ai_source=${encodeURIComponent(aiSource)}`
