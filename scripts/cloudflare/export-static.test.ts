@@ -85,6 +85,7 @@ describe("exportStatic", () => {
     run();
     expect(read("robots.txt")).toBe("Allow: /");
     expect(read("_headers")).not.toMatch(/^\/\*$/m);
+    expect(read("_headers")).toContain("/*.txt\n  Content-Type: text/plain; charset=utf-8\n");
     run(true);
     expect(read("robots.txt")).toBe("User-agent: *\nDisallow: /\n");
     expect(read("_headers")).toContain("\n/*\n  X-Robots-Tag: noindex, nofollow\n");

@@ -97,6 +97,10 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
   const headers = [
     rule("/_next/static/*", "Cache-Control: public, max-age=31536000, immutable"),
     rule("/gallery/*", "Cache-Control: public, max-age=86400"),
+    // Cloudflare sends no charset (wrangler dev does), and browsers then garble symbols such as an en dash.
+    rule("/*.txt", "Content-Type: text/plain; charset=utf-8"),
+    rule("/*.md", "Content-Type: text/markdown; charset=utf-8"),
+    rule("/templates/:slug", "Content-Type: text/html; charset=utf-8"),
     ...["/templates/:slug", "/loyly-and-alder", "/mega-city"].flatMap(page => [
       rule(page, `Link: <${SITE_URL}${page}>; rel="canonical"`),
       rule(`${page}/opengraph-image-*`, "X-Robots-Tag: noindex"),
