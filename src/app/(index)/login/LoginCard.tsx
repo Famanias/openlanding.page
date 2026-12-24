@@ -14,6 +14,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   access_denied: "Sign-in was cancelled. Choose a provider below to continue.",
   invalid_state: "Your sign-in session expired or did not match. Please try again.",
   oauth_failed: "We couldn't complete sign-in with that provider. Please try again.",
+  unavailable: "Sign-in and downloads are temporarily unavailable. Templates and prompts still work.",
   provider_unconfigured: "This sign-in provider is not configured in this environment.",
 };
 

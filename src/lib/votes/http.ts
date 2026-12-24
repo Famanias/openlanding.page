@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { VOTED_HINT } from "../auth/hint-cookies";
 import { extractClientIp, isSameOrigin, retryAfterHeader } from "../upstash-runtime";
 import { dailyIpHash, voterHash } from "./runtime";
 import type { VoteStore } from "./types";
@@ -60,5 +61,7 @@ export async function handleVote(request: NextRequest, slug: string, slugs: stri
   const result = revoking ? await store.revoke(slug, voter, dir) : await store.vote(slug, voter, dir);
   const response = NextResponse.json(result, { headers: privateHeaders });
   response.cookies.set("olp_vid", vid, { httpOnly: true, secure: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 730, path: "/" });
+  // Also set by a next.config.ts header rule, which static hosting cannot run.
+  response.cookies.set(VOTED_HINT, "1", { secure: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 30, path: "/" });
   return response;
 }

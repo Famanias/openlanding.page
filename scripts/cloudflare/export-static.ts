@@ -1,0 +1,134 @@
+import { execSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { IMPORTED_HTML_SLUGS } from "../../src/lib/downloads/imported-html";
+import { SITE_URL } from "../../src/lib/site";
+import type { RedirectRule } from "../../cloudflare/redirect";
+
+interface NextRedirect { source: string; destination: string; regex: string; statusCode: number; has?: unknown }
+interface Meta { postponed?: string; headers?: Record<string, string> }
+
+export interface ExportOptions {
+  nextDir: string;
+  publicDir: string;
+  outDir: string;
+  generatedDir: string;
+  /** Blocks every address from search engines, for a copy that is not the real site. */
+  testCopy?: boolean;
+}
+
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+const TEXT_PROMPT = [
+  "Content-Type: text/markdown; charset=utf-8",
+  "X-Content-Type-Options: nosniff",
+  "Cache-Control: public, max-age=3600, s-maxage=86400",
+];
+
+/** Turns a finished `next build` into plain files that Cloudflare serves without running the Worker. */
+export function exportStatic(options: ExportOptions): { files: number; redirects: number } {
+  const { nextDir, publicDir, outDir, generatedDir, testCopy = false } = options;
+  const readJson = <T>(file: string): T => JSON.parse(fs.readFileSync(file, "utf8")) as T;
+  const { routes } = readJson<{ routes: Record<string, unknown> }>(path.join(nextDir, "prerender-manifest.json"));
+  const routing = readJson<{ redirects: NextRedirect[]; rewrites: { afterFiles: { destination: string }[] } }>(
+    path.join(nextDir, "routes-manifest.json"),
+  );
+
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.cpSync(publicDir, outDir, {
+    recursive: true,
+    filter: source => path.relative(publicDir, source).split(path.sep)[0] !== "downloads",
+  });
+  fs.cpSync(path.join(nextDir, "static"), path.join(outDir, "_next", "static"), { recursive: true });
+
+  const write = (file: string, content: string | Buffer) => {
+    const target = path.join(outDir, file);
+    if (fs.existsSync(target) && !fs.readFileSync(target).equals(Buffer.from(content))) {
+      throw new Error(`Two sources want the same address: ${file}`);
+    }
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, content);
+  };
+
+  // `/templates/<slug>/...` is a rewrite to `/<slug>/...`, so finished files move to their public address.
+  const mounted = new Set(routing.rewrites.afterFiles.map(rule => rule.destination.split("/")[1]));
+  const exact: string[] = [];
+  const written = new Set<string>();
+  for (const route of Object.keys(routes)) {
+    if (route.startsWith("/api/") || route === "/_global-error") continue;
+    const source = path.join(nextDir, "server", "app", route === "/" ? "index" : route);
+    const meta = readJson<Meta>(`${source}.meta`);
+    if (meta.postponed) throw new Error(`${route} needs a server at request time, so it cannot be a static file.`);
+
+    const type = meta.headers?.["content-type"] ?? "text/html";
+    const isPage = type.startsWith("text/html");
+    const body = fs.readFileSync(fs.existsSync(`${source}.html`) ? `${source}.html` : `${source}.body`);
+    if (isPage && body.includes("Offline CI fixture")) throw new Error(`${route} is placeholder text, not the real template.`);
+    if (isPage && body.includes("/_next/image?url=")) {
+      throw new Error(`${route} needs the image optimiser. Build with DEPLOY_PLATFORM=cloudflare.`);
+    }
+
+    const address = route === "/_not-found" ? "/404" : route === "/" ? "/index"
+      : mounted.has(route.split("/")[1]) ? `/templates${route}` : route;
+    const file = isPage ? `${address}.html` : type === "image/png" && !address.endsWith(".png") ? `${address}.png` : address;
+    write(file, route === "/robots.txt" && testCopy ? "User-agent: *\nDisallow: /\n" : body);
+    written.add(address);
+    // Pages link icons and share images at these older addresses; exact rules keep them off the Worker.
+    if (!isPage) for (const old of new Set([route, address])) if (old !== file) exact.push(`${old} ${file} 308`);
+  }
+  for (const slug of IMPORTED_HTML_SLUGS) {
+    if (!written.has(`/templates/${slug}`)) throw new Error(`Imported template "${slug}" is missing from the build.`);
+  }
+
+  // Cloudflare allows 2,000 exact rules but only 100 patterns, so the Worker owns the patterns.
+  const patterns: RedirectRule[] = [];
+  for (const rule of routing.redirects) {
+    if (rule.has) continue; // Bare domain to www: a Cloudflare zone rule, so it costs no Worker request.
+    const keys = [...rule.source.matchAll(/:(\w+)/g)].map(match => match[1]);
+    if (keys.length === 0) exact.push(`${rule.source} ${rule.destination} ${rule.statusCode}`);
+    else patterns.push({ source: rule.source, regex: rule.regex, keys, destination: rule.destination, status: rule.statusCode });
+  }
+  fs.mkdirSync(generatedDir, { recursive: true });
+  fs.writeFileSync(path.join(generatedDir, "redirects.json"), JSON.stringify(patterns));
+  write("_redirects", `${exact.join("\n")}\n`);
+
+  const rule = (source: string, ...headers: string[]) => [source, ...headers.map(header => `  ${header}`)].join("\n");
+  const noindex = "X-Robots-Tag: noindex, nofollow";
+  const headers = [
+    rule("/_next/static/*", "Cache-Control: public, max-age=31536000, immutable"),
+    rule("/gallery/*", "Cache-Control: public, max-age=86400"),
+    ...["/templates/:slug", "/loyly-and-alder", "/mega-city"].flatMap(page => [
+      rule(page, `Link: <${SITE_URL}${page}>; rel="canonical"`),
+      rule(`${page}/opengraph-image-*`, "X-Robots-Tag: noindex"),
+    ]),
+    rule("/api/shopify/:slug/prompt", ...TEXT_PROMPT),
+    rule("/api/wordpress/:slug/prompt", ...TEXT_PROMPT),
+    // Preview hosts only: search engines must never list a second copy of the site.
+    rule("https://:worker.:account.workers.dev/*", noindex),
+    rule("https://preview.openlanding.page/*", noindex),
+    ...(testCopy ? [rule("/*", noindex)] : []),
+  ];
+  write("_headers", `${headers.join("\n")}\n`);
+
+  const files = fs.readdirSync(outDir, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile());
+  const tooBig = files.filter(file => fs.statSync(path.join(file.parentPath, file.name)).size > MAX_FILE_BYTES);
+  if (files.length > 20_000 || tooBig.length > 0 || exact.length > 2_000 || headers.length > 100) {
+    throw new Error(
+      `Over a Cloudflare limit: ${files.length} files, ${tooBig.length} over 25 MiB, ` +
+      `${exact.length} exact redirects, ${headers.length} header rules.`,
+    );
+  }
+  return { files: files.length, redirects: exact.length + patterns.length };
+}
+
+// cf:build builds the site first; add --test-copy for a copy that search engines must not list.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv.includes("--build")) {
+    execSync("bun run build", { stdio: "inherit", env: { ...process.env, DEPLOY_PLATFORM: "cloudflare" } });
+  }
+  const testCopy = process.argv.includes("--test-copy");
+  const result = exportStatic({
+    nextDir: ".next", publicDir: "public", outDir: "dist-cloudflare", generatedDir: "cloudflare/generated", testCopy,
+  });
+  console.log(`${testCopy ? "TEST COPY (noindex)" : "REAL SITE"}: ${result.files} files, ${result.redirects} redirects.`);
+}

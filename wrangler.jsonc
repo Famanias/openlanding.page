@@ -1,12 +1,20 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "openlanding-trial-test",
-  "main": ".open-next/worker.js",
-  "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "name": "openlanding-site",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-24",
+  // Without the assets flag, a browser opening an old pattern-redirect address gets a 404 instead of the Worker.
+  "compatibility_flags": ["nodejs_compat", "assets_navigation_has_no_effect"],
   "workers_dev": true,
   "preview_urls": false,
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "openlanding-trial-test" }],
-  "observability": { "enabled": false }
+  "assets": {
+    "directory": "dist-cloudflare",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "env": {
+    // Throwaway copy: build with `bun run cf:build --test-copy`, deploy with `wrangler deploy --env test`.
+    "test": { "name": "openlanding-trial-test" }
+  }
 }

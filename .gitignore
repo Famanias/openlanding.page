@@ -69,3 +69,8 @@ aeo/
 openlanding.page/*
 
 taste/*
+
+# Cloudflare build output
+/dist-cloudflare/
+/cloudflare/generated/
+/.wrangler/

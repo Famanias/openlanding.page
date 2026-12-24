@@ -58,7 +58,7 @@ describe("auth API routes", () => {
     const token = await signSessionToken(user, TEST_SECRET);
     const authRes = await sessionGet(
       new Request("http://localhost:3000/api/auth/session", {
-        headers: { cookie: `${SESSION_COOKIE_NAME}=${token}` },
+        headers: { cookie: `${SESSION_COOKIE_NAME}=${token}; olp_signed_in=1` },
       }),
     );
     expect(authRes.status).toBe(200);
@@ -68,6 +68,19 @@ describe("auth API routes", () => {
       user,
       providers: { google: true, github: true },
     });
+  });
+
+  it("GET /api/auth/session gives a signed-in browser its missing hint", async () => {
+    const token = await signSessionToken(
+      { id: "google:1", provider: "google", name: "Ada", email: null, avatarUrl: null },
+      TEST_SECRET,
+    );
+    const hints = async (cookie: string) =>
+      (await sessionGet(new Request("https://localhost/api/auth/session", { headers: { cookie } }))).headers.getSetCookie();
+    const [hint] = await hints(`olp_session=${token}`);
+    expect(hint).toMatch(/^olp_signed_in=1;/);
+    expect(hint).not.toMatch(/HttpOnly/i);
+    expect(await hints(`olp_session=${token}; olp_signed_in=1`)).toEqual([]);
   });
 
   it("GET /api/auth/session clears only the stale cookies the request carried", async () => {

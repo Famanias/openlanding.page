@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import { MemoryVoteStore, UpstashVoteStore, VOTE_SCRIPT, REVOKE_SCRIPT } from "./store";
 import { handleVote } from "./http";
 import { dailyIpHash, voterHash } from "./runtime";
+import { extractClientIp } from "../upstash-runtime";
 import { Redis } from "@upstash/redis";
 
 const secret = "test-secret-at-least-thirty-two-bytes";
@@ -193,5 +194,19 @@ describe("one active vote per visitor", () => {
       body: '{"dir":"up"}',
     });
     expect((await handleVote(badReq, "orrery", slugs, store, secret)).status).toBe(503);
+  });
+  it("trusts cf-connecting-ip only on Cloudflare", () => {
+    const ip = (headers: Record<string, string>) =>
+      extractClientIp(new NextRequest("https://gallery.test/", { headers }));
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("DEPLOY_PLATFORM", "cloudflare");
+    expect(ip({ "cf-connecting-ip": "203.0.113.7", "x-vercel-forwarded-for": "198.51.100.2" })).toBe("203.0.113.7");
+    expect(ip({ "x-vercel-forwarded-for": "198.51.100.2" })).toBeNull();
+    expect(ip({ "cf-connecting-ip": "not-an-ip" })).toBeNull();
+
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("DEPLOY_PLATFORM", "");
+    expect(ip({ "cf-connecting-ip": "203.0.113.7" })).toBeNull();
+    expect(ip({ "cf-connecting-ip": "203.0.113.7", "x-vercel-forwarded-for": "198.51.100.2" })).toBe("198.51.100.2");
   });
 });
