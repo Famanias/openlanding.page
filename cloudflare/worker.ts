@@ -187,7 +187,8 @@ async function handle(request: Request, env: Env, context: Context): Promise<Res
   const url = new URL(request.url);
   if (/^\/+_gated(\/|$)/i.test(url.pathname)) return notFound(url, env);
   if (Object.hasOwn(VIDEO_SIZES, url.pathname)) {
-    return applyRange(request, await env.ASSETS.fetch(request), VIDEO_SIZES[url.pathname]);
+    return applyRange(request, await env.ASSETS.fetch(request), VIDEO_SIZES[url.pathname], index =>
+      env.ASSETS.fetch(new URL(`/_video${url.pathname}/${index}`, url)));
   }
   if (url.pathname.startsWith("/api/")) {
     try {

@@ -67,8 +67,9 @@ describe("exportStatic", () => {
     expect(all.filter(file => /rsc|meta|segments|_global-error|session|secret|^downloads/.test(file))).toEqual([]);
   });
 
-  it("notes the size of every video for the Worker", () => {
+  it("notes the size of every video for the Worker and stores it in pieces", () => {
     run();
+    expect(read("_video/templates/aerune/a clip.mp4/0")).toBe("12345");
     expect(JSON.parse(fs.readFileSync(path.join(root, "generated/videos.json"), "utf8"))).toEqual({ "/templates/aerune/a%20clip.mp4": 5 });
   });
 

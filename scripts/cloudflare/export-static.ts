@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { IMPORTED_HTML_SLUGS } from "../../src/lib/downloads/imported-html";
 import { SITE_URL } from "../../src/lib/site";
 import { exportGated } from "./export-gated";
+import { PIECE_BYTES } from "../../cloudflare/range";
 import type { RedirectRule } from "../../cloudflare/redirect";
 
 interface NextRedirect { source: string; destination: string; regex: string; statusCode: number; has?: unknown }
@@ -116,6 +117,7 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
     rule("/api/wordpress/:slug/prompt", ...TEXT_PROMPT),
     rule("/api/wordpress/:slug/prompt-elementor", ...TEXT_PROMPT),
     rule("/_mcp/*", noindex),
+    rule("/_video/*", noindex),
     // Preview hosts only: search engines must never list a second copy of the site.
     rule("https://:worker.:account.workers.dev/*", noindex),
     rule("https://preview.openlanding.page/*", noindex),
@@ -128,14 +130,23 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
   fs.writeFileSync(path.join(generatedDir, "videos.json"), JSON.stringify(Object.fromEntries(videos.map(file => [
     new URL(path.relative(outDir, file).replaceAll("\\", "/"), "https://x/").pathname, fs.statSync(file).size,
   ]))));
+  let count = files.length;
+  for (const video of videos) {
+    const bytes = fs.readFileSync(video);
+    const folder = path.join(outDir, "_video", path.relative(outDir, video));
+    fs.mkdirSync(folder, { recursive: true });
+    for (let index = 0; index * PIECE_BYTES < bytes.length; index += 1, count += 1) {
+      fs.writeFileSync(path.join(folder, String(index)), bytes.subarray(index * PIECE_BYTES, (index + 1) * PIECE_BYTES));
+    }
+  }
   const tooBig = files.filter(file => fs.statSync(path.join(file.parentPath, file.name)).size > MAX_FILE_BYTES);
-  if (files.length > MAX_FILES || tooBig.length > 0 || exact.length > 2_000 || headers.length > 100) {
+  if (count > MAX_FILES || tooBig.length > 0 || exact.length > 2_000 || headers.length > 100) {
     throw new Error(
-      `Over a Cloudflare limit: ${files.length} files, ${tooBig.length} over 25 MiB, ` +
+      `Over a Cloudflare limit: ${count} files, ${tooBig.length} over 25 MiB, ` +
       `${exact.length} exact redirects, ${headers.length} header rules.`,
     );
   }
-  return { files: files.length, redirects: exact.length + patterns.length };
+  return { files: count, redirects: exact.length + patterns.length };
 }
 
 /** Page text of the Meridian template, which shows a made-up app running on the visitor's own computer. */
