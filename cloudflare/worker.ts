@@ -1,34 +1,179 @@
+import { NextRequest } from "next/server";
+import * as analytics from "../src/app/api/analytics/event/route";
+import * as githubCallback from "../src/app/api/auth/github/callback/route";
+import * as github from "../src/app/api/auth/github/route";
+import * as googleCallback from "../src/app/api/auth/google/callback/route";
+import * as google from "../src/app/api/auth/google/route";
+import * as logout from "../src/app/api/auth/logout/route";
+import * as session from "../src/app/api/auth/session/route";
+import * as download from "../src/app/api/downloads/[slug]/route";
+import * as recentDownloads from "../src/app/api/downloads/recent/route";
+import * as downloads from "../src/app/api/downloads/route";
+import * as githubStars from "../src/app/api/github-stars/route";
+import * as mcp from "../src/app/api/mcp/route";
+import * as vote from "../src/app/api/votes/[slug]/route";
+import * as myVotes from "../src/app/api/votes/me/route";
+import * as votes from "../src/app/api/votes/route";
+import * as oldDownloads from "../src/app/downloads/[[...path]]/route";
+import { setDownloadsBucket, type DownloadsBucket } from "../src/lib/downloads/storage";
+import { readOnlyBucket } from "./downloads-bucket";
+import { withFiles, type LoadedFiles } from "./fs-shim";
+import { serveGated, type Assets, type GatedKind } from "./gated";
+import gated from "./generated/gated.json";
 import redirects from "./generated/redirects.json";
+import { applyRange } from "./range";
 import { matchRedirect } from "./redirect";
 
 interface Env {
-  ASSETS: { fetch(input: Request | URL): Promise<Response> };
+  ASSETS: Assets;
+  /** Private template downloads. The test copy has no such binding, so its downloads answer 503. */
+  DOWNLOADS?: DownloadsBucket;
 }
+interface Context { waitUntil(promise: Promise<unknown>): void }
+type Handler = (request: NextRequest, context: { params: Promise<{ slug: string }> }) => Promise<Response> | Response;
+type Route = Partial<Record<string, unknown>>;
 
 const LIVE_HOST = "www.openlanding.page";
+const MAX_MCP_BYTES = 64 * 1024;
 
-// Runs only for addresses that are not static files: the API, pattern redirects and unknown pages.
-async function handle(request: Request, env: Env): Promise<Response> {
-  const url = new URL(request.url);
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/downloads/")) {
-    // A clicked link must land on a page, not on raw JSON.
-    if (request.headers.get("sec-fetch-mode") === "navigate") {
-      return new Response(null, { status: 302, headers: { Location: "/login?error=unavailable", "Cache-Control": "no-store" } });
-    }
+const ROUTES: Record<string, Route> = {
+  "/api/analytics/event": analytics,
+  "/api/auth/github": github,
+  "/api/auth/github/callback": githubCallback,
+  "/api/auth/google": google,
+  "/api/auth/google/callback": googleCallback,
+  "/api/auth/logout": logout,
+  "/api/auth/session": session,
+  "/api/mcp": mcp,
+  "/api/votes/me": myVotes,
+};
+/** The same answer for everyone, so one visitor's request can serve the next ones. */
+const PUBLIC_ROUTES: Record<string, Route> = {
+  "/api/downloads": downloads,
+  "/api/downloads/recent": recentDownloads,
+  "/api/github-stars": githubStars,
+  "/api/votes": votes,
+};
+const GATED: Record<string, GatedKind> = { "shopify/bundle": "shopify", "wordpress/theme": "wp-theme", "wordpress/elementor": "elementor" };
+
+async function call(route: Route, request: Request, slug = ""): Promise<Response> {
+  const head = request.method === "HEAD" && !route.HEAD;
+  const handler = route[head ? "GET" : request.method] as Handler | undefined;
+  if (!handler) {
+    const allow = ["GET", "HEAD", "POST", "DELETE", "OPTIONS"].filter(method => route[method]).join(", ");
+    return new Response(null, { status: 405, headers: { Allow: allow } });
+  }
+  const response = await handler(new NextRequest(request), { params: Promise.resolve({ slug }) });
+  return head ? new Response(null, response) : response;
+}
+
+async function cached(route: Route, request: Request, context: Context): Promise<Response> {
+  if (request.method !== "GET") return call(route, request);
+  const cache = (caches as unknown as { default: Cache }).default;
+  const key = new Request(request.url);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const response = await call(route, request);
+  // Each route's own s-maxage=300 decides how long the copy lives.
+  if (response.status === 200) context.waitUntil(cache.put(key, response.clone()));
+  return response;
+}
+
+/** Loads the files the MCP tools read from disk, for the templates named in this request. */
+async function callMcp(request: Request, assets: Assets): Promise<Response> {
+  if (request.method !== "POST" || Number(request.headers.get("content-length") ?? 0) > MAX_MCP_BYTES) return call(mcp, request);
+  const reader = request.clone().body?.getReader();
+  const decoder = new TextDecoder();
+  let text = "";
+  for (let part = await reader?.read(); part && !part.done && text.length <= MAX_MCP_BYTES; part = await reader?.read()) {
+    text += decoder.decode(part.value, { stream: true });
+  }
+  void reader?.cancel();
+
+  const files: LoadedFiles = new Map();
+  if (text.length <= MAX_MCP_BYTES) {
+    const slugs = new Set([...text.matchAll(/"slug"\s*:\s*"\s*([A-Za-z0-9-]+)\s*"/g)].map(match => match[1].toLowerCase()));
+    const names = [...slugs].slice(0, 10).flatMap(slug => [
+      `${slug}-prompt.md`, `${slug}-webflow-prompt.md`, `${slug}-webflow.json`, `shopify-ssr/${slug}.json`,
+    ]);
+    if (names.length > 0) names.push("shopify-runtime/manifest.json");
+    await Promise.all(names.map(async name => {
+      const asset = await assets.fetch(new URL(`/copy/${name}`, request.url));
+      if (!asset.ok && asset.status !== 404) throw new Error(`Could not load /copy/${name}: ${asset.status}`);
+      files.set(`copy/${name}`, asset.ok ? await asset.text() : null);
+    }));
+  }
+  return withFiles(files, () => call(mcp, request));
+}
+
+async function wordpressPrompt(request: Request, url: URL, slug: string, assets: Assets): Promise<Response> {
+  const format = url.searchParams.get("format");
+  if (format !== null && format !== "block-theme" && format !== "elementor") {
     return Response.json(
-      { error: "Sign-in, voting and downloads are temporarily unavailable. Templates and prompts still work." },
-      { status: 503, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } },
+      { error: "Invalid format. Expected 'block-theme' or 'elementor'." },
+      { status: 400, headers: { "x-content-type-options": "nosniff" } },
     );
   }
-  const moved = matchRedirect(url, redirects);
-  if (moved) return moved;
+  const asset = await assets.fetch(new URL(`/api/wordpress/${slug.toLowerCase()}/prompt${format === "elementor" ? "-elementor" : ""}`, url));
+  return asset.ok ? asset : unknownSlug();
+}
+
+const unknownSlug = () =>
+  Response.json({ error: "Unknown template slug" }, { status: 404, headers: { "x-content-type-options": "nosniff" } });
+
+async function api(request: Request, url: URL, env: Env, context: Context): Promise<Response> {
+  const path = url.pathname;
+  if (path === "/api/mcp") return callMcp(request, env.ASSETS);
+  if (Object.hasOwn(PUBLIC_ROUTES, path)) return cached(PUBLIC_ROUTES[path], request, context);
+  if (Object.hasOwn(ROUTES, path)) return call(ROUTES[path], request);
+
+  const [, , group, slug = "", action, extra] = path.split("/");
+  if (group === "votes" && slug && !action) return call(vote, request, slug);
+  if (group === "downloads" && slug && !action) return call(download, request, slug);
+  if ((group === "shopify" || group === "wordpress") && action && extra === undefined) {
+    const kind = GATED[`${group}/${action}`];
+    if (kind || action === "prompt") {
+      if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+      if (kind) return serveGated(request, kind, slug, env.ASSETS, gated.folder);
+      return group === "wordpress" ? wordpressPrompt(request, url, slug, env.ASSETS) : unknownSlug();
+    }
+  }
+  return Response.json({ error: "Not found." }, { status: 404, headers: { "Cache-Control": "no-store" } });
+}
+
+async function notFound(url: URL, env: Env): Promise<Response> {
   const page = await env.ASSETS.fetch(new URL("/404", url));
   return new Response(page.body, { status: 404, headers: page.headers });
 }
 
+// Runs only for addresses that are not static files, plus videos and signed-in files (run_worker_first in wrangler.jsonc).
+async function handle(request: Request, env: Env, context: Context): Promise<Response> {
+  const url = new URL(request.url);
+  if (/^\/+_gated(\/|$)/i.test(url.pathname)) return notFound(url, env);
+  if (/\.(mp4|webm)$/.test(url.pathname)) {
+    const asset = await env.ASSETS.fetch(request);
+    if (asset.status !== 404) return applyRange(request, asset);
+  }
+  if (url.pathname.startsWith("/api/")) {
+    try {
+      return await api(request, url, env, context);
+    } catch (error) {
+      console.error("API request failed", url.pathname, error instanceof Error ? error.message : "unknown error");
+      // A clicked link, such as a sign-in button, must land on a page and not on raw JSON.
+      if (request.headers.get("sec-fetch-mode") === "navigate") {
+        return new Response(null, { status: 302, headers: { Location: "/login?error=unavailable", "Cache-Control": "no-store" } });
+      }
+      return Response.json({ error: "This is temporarily unavailable. Please try again." }, { status: 503, headers: { "Cache-Control": "no-store" } });
+    }
+  }
+  if (url.pathname === "/downloads" || url.pathname.startsWith("/downloads/")) return call(oldDownloads, request);
+  return matchRedirect(url, redirects) ?? notFound(url, env);
+}
+
 const worker = {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const response = await handle(request, env);
+  async fetch(request: Request, env: Env, context: Context): Promise<Response> {
+    setDownloadsBucket(env.DOWNLOADS && readOnlyBucket(env.DOWNLOADS));
+    const response = await handle(request, env, context);
     if (new URL(request.url).hostname === LIVE_HOST) return response;
     const copy = new Response(response.body, response);
     copy.headers.set("X-Robots-Tag", "noindex, nofollow");

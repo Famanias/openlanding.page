@@ -5,16 +5,31 @@
   "compatibility_date": "2026-12-24",
   // Without the assets flag, a browser opening an old pattern-redirect address gets a 404 instead of the Worker.
   "compatibility_flags": ["nodejs_compat", "assets_navigation_has_no_effect"],
-  "workers_dev": true,
+  // The live site. It gets its address from a zone route, never from workers.dev.
+  "workers_dev": false,
+  // Keep variables added in the dashboard. Without this a deploy deletes them. Secrets are always kept.
+  "keep_vars": true,
   "preview_urls": false,
   "assets": {
     "directory": "dist-cloudflare",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    "not_found_handling": "none",
+    // Everything else that exists as a file is served free, without running the Worker.
+    "run_worker_first": ["/_gated/*", "/*.mp4", "/*.webm", "/api/wordpress/*/prompt"]
   },
+  "alias": {
+    "next/server": "./cloudflare/next-server-shim.ts",
+    "next/cache": "./cloudflare/next-cache-shim.ts",
+    "node:fs": "./cloudflare/fs-shim.ts"
+  },
+  "define": { "process.env.NODE_ENV": "\"production\"" },
+  "vars": { "DEPLOY_PLATFORM": "cloudflare", "AUTH_URL": "https://www.openlanding.page" },
+  // Read only: see cloudflare/downloads-bucket.ts.
+  "r2_buckets": [{ "binding": "DOWNLOADS", "bucket_name": "openlanding-downloads-private" }],
   "env": {
     // Throwaway copy: build with `bun run cf:build --test-copy`, deploy with `wrangler deploy --env test`.
-    "test": { "name": "openlanding-trial-test" }
+    // It has no private downloads and no live data.
+    "test": { "name": "openlanding-trial-test", "workers_dev": true, "vars": { "DEPLOY_PLATFORM": "cloudflare" } }
   }
 }

@@ -4,6 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { IMPORTED_HTML_SLUGS } from "../../src/lib/downloads/imported-html";
 import { SITE_URL } from "../../src/lib/site";
+import { exportGated } from "./export-gated";
 import type { RedirectRule } from "../../cloudflare/redirect";
 
 interface NextRedirect { source: string; destination: string; regex: string; statusCode: number; has?: unknown }
@@ -107,6 +108,7 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
     ]),
     rule("/api/shopify/:slug/prompt", ...TEXT_PROMPT),
     rule("/api/wordpress/:slug/prompt", ...TEXT_PROMPT),
+    rule("/api/wordpress/:slug/prompt-elementor", ...TEXT_PROMPT),
     // Preview hosts only: search engines must never list a second copy of the site.
     rule("https://:worker.:account.workers.dev/*", noindex),
     rule("https://preview.openlanding.page/*", noindex),
@@ -131,8 +133,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     execSync("bun run build", { stdio: "inherit", env: { ...process.env, DEPLOY_PLATFORM: "cloudflare" } });
   }
   const testCopy = process.argv.includes("--test-copy");
-  const result = exportStatic({
-    nextDir: ".next", publicDir: "public", outDir: "dist-cloudflare", generatedDir: "cloudflare/generated", testCopy,
+  const target = { outDir: "dist-cloudflare", generatedDir: "cloudflare/generated" };
+  const result = exportStatic({ nextDir: ".next", publicDir: "public", ...target, testCopy });
+  void exportGated(target).then(exports => {
+    console.log(
+      `${testCopy ? "TEST COPY (noindex)" : "REAL SITE"}: ${result.files + exports} files, ${result.redirects} redirects.`,
+    );
   });
-  console.log(`${testCopy ? "TEST COPY (noindex)" : "REAL SITE"}: ${result.files} files, ${result.redirects} redirects.`);
 }
