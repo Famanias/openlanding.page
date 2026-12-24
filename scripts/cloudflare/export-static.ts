@@ -101,6 +101,8 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
     rule("/api/github-stars", "Content-Type: application/json", "Cache-Control: public, max-age=3600"),
     rule("/_next/static/*", "Cache-Control: public, max-age=31536000, immutable"),
     rule("/gallery/*", "Cache-Control: public, max-age=86400"),
+    // Each video request runs the Worker, so repeat visits should use the browser's copy.
+    ...["/*.mp4", "/*.webm"].map(files => rule(files, "Cache-Control: public, max-age=86400")),
     // Cloudflare sends no charset (wrangler dev does), and browsers then garble symbols such as an en dash.
     rule("/*.txt", "Content-Type: text/plain; charset=utf-8"),
     rule("/*.md", "Content-Type: text/markdown; charset=utf-8"),

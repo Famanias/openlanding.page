@@ -72,7 +72,12 @@ async function cached(route: Route, request: Request, context: Context): Promise
   const cache = (caches as unknown as { default: Cache }).default;
   const key = new Request(request.url);
   const hit = await cache.match(key);
-  if (hit) return hit;
+  if (hit) {
+    // With the stored copy's age the browser would call its own 60-second copy expired and ask again.
+    const copy = new Response(hit.body, hit);
+    copy.headers.delete("Age");
+    return copy;
+  }
   const response = await call(route, request);
   // Each route's own s-maxage=300 decides how long the copy lives.
   if (response.status === 200) context.waitUntil(cache.put(key, response.clone()));
