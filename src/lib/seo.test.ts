@@ -51,7 +51,17 @@ describe("discovery surfaces", () => {
     }
   });
 
-  it("public/downloads is removed and any local download HTML files contain no off-origin canonical/og:url/og:image or JSON-LD", () => {
+  // A template may describe itself in JSON-LD, but a copied page must not claim to be openlanding.page.
+  const siteJsonLd = (html: string) =>
+    [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(json => /openlanding\.page/i.test(json));
+
+  it("tells a template's own JSON-LD from JSON-LD that points to openlanding.page", () => {
+    const page = (url: string) => `<a href="https://www.openlanding.page/">Credit</a><script type="application/ld+json">{"@type":"Person","url":"${url}"}</script>`;
+    expect(siteJsonLd(page("https://sam.example"))).toEqual([]);
+    expect(siteJsonLd(page("https://sam.example") + page("https://www.openlanding.page/templates/allhands"))).toHaveLength(1);
+  });
+
+  it("public/downloads is removed and any local download HTML files contain no off-origin canonical/og:url/og:image or openlanding.page JSON-LD", () => {
     const publicDownloadsDir = path.join(process.cwd(), "public/downloads");
     expect(fs.existsSync(publicDownloadsDir)).toBe(false);
 
@@ -63,7 +73,7 @@ describe("discovery surfaces", () => {
       expect(content, `${file} has <link rel="canonical"`).not.toMatch(/<link[^>]+rel=["']canonical["']/i);
       expect(content, `${file} has og:url`).not.toMatch(/<meta[^>]+property=["']og:url["']/i);
       expect(content, `${file} has og:image`).not.toMatch(/<meta[^>]+property=["']og:image["']/i);
-      expect(content, `${file} has application/ld+json`).not.toMatch(/<script[^>]+type=["']application\/ld\+json["']/i);
+      expect(siteJsonLd(content), `${file} has JSON-LD that points to openlanding.page`).toEqual([]);
     }
   }, 15000);
 
