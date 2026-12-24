@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { TEMPLATES } from "../../src/app/(index)/data/templates";
-import { prebuiltCall } from "../../cloudflare/mcp";
+import { prebuiltCall, type McpData } from "../../cloudflare/mcp";
 import { handleJsonRpcPayload } from "../../src/lib/mcp/openlanding-mcp";
 import { loadOrBuildWebflowManifest } from "../../src/lib/webflow/loader";
 import { buildShopifyBundleZip } from "../../src/lib/shopify/bundle-zip";
@@ -13,15 +13,19 @@ import { loadGalleryScreenshotBytes, loadWordPressManifest } from "../../src/lib
 import { buildWordPressPromptMarkdown } from "../../src/lib/wordpress/manifest";
 import { buildWordPressThemeZip } from "../../src/lib/wordpress/theme-zip";
 
-type Sections = { sections: readonly { id: string }[] };
+async function mcpResult(name: string, args: Record<string, unknown>) {
+  const message = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } };
+  const { result } = (await handleJsonRpcPayload(JSON.stringify(message))).body as { result: { isError?: boolean; content: { text: string }[] } };
+  if (result.isError) throw new Error(`MCP cannot answer ${name} for "${args.slug}".`);
+  return { message, result };
+}
 
-function mcpCalls(slug: string, webflow: Sections, wordpress: Sections, shopify: Sections): [string, Record<string, string>][] {
+function mcpCalls(slug: string, sections: Record<string, string[]>): [string, Record<string, string>][] {
   return [
     ...["get_template_prompt", "get_webflow_manifest", "get_webflow_prompt", "get_wordpress_manifest",
       "get_elementor_template", "get_shopify_manifest", "get_shopify_prompt"].map((name): [string, Record<string, string>] => [name, { slug }]),
     ...["block-theme", "elementor"].map((builder): [string, Record<string, string>] => ["get_wordpress_prompt", { slug, builder }]),
-    ...Object.entries({ get_webflow_section: webflow, get_wordpress_section: wordpress, get_shopify_section: shopify })
-      .flatMap(([name, manifest]) => manifest.sections.map((section): [string, Record<string, string>] => [name, { slug, sectionId: section.id }])),
+    ...Object.entries(sections).flatMap(([name, ids]) => ids.map((sectionId): [string, Record<string, string>] => [name, { slug, sectionId }])),
   ];
 }
 
@@ -42,7 +46,14 @@ export async function exportGated(
     files += 1;
   };
 
+  const { result: list } = await mcpResult("list_templates", { limit: 200 });
+  const mcp: McpData = { sections: {}, rows: {} };
+  for (const item of JSON.parse(list.content[0].text) as { slug: string }[]) {
+    mcp.rows[item.slug] = JSON.stringify(JSON.stringify([item], null, 2).slice(2, -2)).slice(1, -1);
+  }
+
   for (const slug of slugs) {
+    if (!mcp.rows[slug]) throw new Error(`"${slug}" is missing from list_templates.`);
     const shopify = loadShopifyManifest(slug);
     const wordpress = loadWordPressManifest(slug);
     const screenshotBytes = loadGalleryScreenshotBytes(slug);
@@ -51,11 +62,13 @@ export async function exportGated(
     write(`_gated/${folder}/shopify/${slug}.zip`, await buildShopifyBundleZip(shopify));
     write(`_gated/${folder}/wordpress/${slug}.zip`, await buildWordPressThemeZip(wordpress, { screenshotBytes }));
     write(`_gated/${folder}/elementor/${slug}.json`, JSON.stringify(buildElementorTemplateJson(wordpress), null, 2));
-    for (const [name, args] of mcpCalls(slug, loadOrBuildWebflowManifest(slug)!, wordpress, shopify)) {
-      const message = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } };
-      const { result } = (await handleJsonRpcPayload(JSON.stringify(message))).body as { result: { isError?: boolean } };
-      if (result.isError) throw new Error(`MCP cannot answer ${name} for "${slug}".`);
-      write(prebuiltCall(message)!.file, JSON.stringify(result));
+    const ids = (manifest: { sections: readonly { id: string }[] }) => manifest.sections.map(section => section.id);
+    mcp.sections[slug] = {
+      get_webflow_section: ids(loadOrBuildWebflowManifest(slug)!), get_wordpress_section: ids(wordpress), get_shopify_section: ids(shopify),
+    };
+    for (const [name, args] of mcpCalls(slug, mcp.sections[slug])) {
+      const { message, result } = await mcpResult(name, args);
+      write((prebuiltCall(message, mcp) as { file: string }).file, JSON.stringify(result));
     }
     write(`api/shopify/${slug}/prompt`, buildShopifyPromptMarkdown(shopify));
     write(`api/wordpress/${slug}/prompt`, buildWordPressPromptMarkdown(wordpress));
@@ -64,5 +77,6 @@ export async function exportGated(
   }
   fs.mkdirSync(generatedDir, { recursive: true });
   fs.writeFileSync(path.join(generatedDir, "gated.json"), JSON.stringify({ folder }));
+  fs.writeFileSync(path.join(generatedDir, "mcp.json"), JSON.stringify(mcp));
   return files;
 }

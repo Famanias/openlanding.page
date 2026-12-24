@@ -7,7 +7,7 @@ import { GET as shopifyPrompt } from "../../src/app/api/shopify/[slug]/prompt/ro
 import { GET as wordpressPrompt } from "../../src/app/api/wordpress/[slug]/prompt/route";
 import { buildShopifyBundleFiles } from "../../src/lib/shopify/bundle-zip";
 import { loadShopifyManifest } from "../../src/lib/shopify/loader";
-import { prebuiltCall } from "../../cloudflare/mcp";
+import { prebuiltCall, type McpData } from "../../cloudflare/mcp";
 import { handleJsonRpcPayload } from "../../src/lib/mcp/openlanding-mcp";
 import { exportGated } from "./export-gated";
 
@@ -32,6 +32,7 @@ describe("exportGated", () => {
       .toBe(await (await wordpressPrompt(ask("?format=elementor"), params)).text());
   });
   it("prebuilds every MCP answer exactly as the handler gives it", async () => {
+    const mcp = JSON.parse(fs.readFileSync(path.join(root, "gen/mcp.json"), "utf8")) as McpData;
     for (const params of [
       { name: "get_shopify_manifest", arguments: { slug: "calder" } },
       { name: "get_webflow_section", arguments: { slug: "calder", sectionId: "section-1" } },
@@ -39,7 +40,7 @@ describe("exportGated", () => {
     ]) {
       const message = { jsonrpc: "2.0", id: 1, method: "tools/call", params };
       const { body } = await handleJsonRpcPayload(JSON.stringify(message));
-      expect(read(prebuiltCall(message)!.file).toString()).toBe(JSON.stringify((body as { result: unknown }).result));
+      expect(read((prebuiltCall(message, mcp) as { file: string }).file).toString()).toBe(JSON.stringify((body as { result: unknown }).result));
     }
   });
   it("builds complete ZIPs in a folder nobody can guess", async () => {

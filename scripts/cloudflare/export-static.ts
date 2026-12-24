@@ -84,16 +84,17 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
     if (!written.has(`/templates/${slug}`)) throw new Error(`Imported template "${slug}" is missing from the build.`);
   }
 
-  // Cloudflare allows 2,000 exact rules but only 100 patterns, so the Worker owns the patterns.
-  const patterns: RedirectRule[] = [];
+  // Cloudflare allows 2,000 exact rules but only 100 patterns, and its rules are case-sensitive while Next.js's are not.
+  // So the Worker gets every rule, for patterns and for addresses typed with capitals.
+  const rules: RedirectRule[] = [];
   for (const rule of routing.redirects) {
     if (rule.has) continue; // Bare domain to www: a Cloudflare zone rule, so it costs no Worker request.
     const keys = [...rule.source.matchAll(/:(\w+)/g)].map(match => match[1]);
     if (keys.length === 0) exact.push(`${rule.source} ${rule.destination} ${rule.statusCode}`);
-    else patterns.push({ source: rule.source, regex: rule.regex, keys, destination: rule.destination, status: rule.statusCode });
+    rules.push({ source: rule.source, regex: rule.regex, keys, destination: rule.destination, status: rule.statusCode });
   }
   fs.mkdirSync(generatedDir, { recursive: true });
-  fs.writeFileSync(path.join(generatedDir, "redirects.json"), JSON.stringify(patterns));
+  fs.writeFileSync(path.join(generatedDir, "redirects.json"), JSON.stringify(rules));
   write("_redirects", `${exact.join("\n")}\n`);
 
   const rule = (source: string, ...headers: string[]) => [source, ...headers.map(header => `  ${header}`)].join("\n");
@@ -146,7 +147,7 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
       `${exact.length} exact redirects, ${headers.length} header rules.`,
     );
   }
-  return { files: count, redirects: exact.length + patterns.length };
+  return { files: count, redirects: exact.length + rules.filter(rule => rule.keys.length > 0).length };
 }
 
 /** Page text of the Meridian template, which shows a made-up app running on the visitor's own computer. */

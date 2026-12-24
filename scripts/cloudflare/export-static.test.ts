@@ -84,6 +84,7 @@ describe("exportStatic", () => {
       "/templates /landing-page-templates 308",
     ]);
     expect(JSON.parse(fs.readFileSync(path.join(root, "generated/redirects.json"), "utf8"))).toEqual([
+      { source: "/templates", regex: "x", keys: [], destination: "/landing-page-templates", status: 308 },
       { source: "/aerune/:path*", regex: "^/aerune/(.*)$", keys: ["path"], destination: "/templates/aerune/:path*", status: 308 },
     ]);
   });

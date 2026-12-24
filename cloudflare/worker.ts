@@ -17,12 +17,12 @@ import * as votes from "../src/app/api/votes/route";
 import * as oldDownloads from "../src/app/downloads/[[...path]]/route";
 import { setDownloadsBucket, type DownloadsBucket } from "../src/lib/downloads/storage";
 import { readOnlyBucket } from "./downloads-bucket";
-import { withFiles, type LoadedFiles } from "./fs-shim";
 import { serveGated, type Assets, type GatedKind } from "./gated";
 import gated from "./generated/gated.json";
+import mcpData from "./generated/mcp.json";
 import redirects from "./generated/redirects.json";
 import videos from "./generated/videos.json";
-import { prebuiltCall } from "./mcp";
+import { answerMcp } from "./mcp";
 import { nativePipe } from "./pipe";
 import { applyRange } from "./range";
 import { matchRedirect } from "./redirect";
@@ -88,58 +88,39 @@ async function cached(route: Route, request: Request, context: Context): Promise
   return response;
 }
 
-/** Answers one call from its prebuilt file, streamed around the caller's id. */
-async function prebuiltMcp(request: Request, text: string, assets: Assets, context: Context): Promise<Response | null> {
-  let message: unknown;
-  try { message = JSON.parse(text); } catch { return null; }
-  const call = prebuiltCall(message);
-  const asset = call && await assets.fetch(new URL(`/${call.file}`, request.url));
-  if (!asset?.ok || !asset.body) return null;
-
-  const { readable, writable } = nativePipe();
-  const send = async (part: string) => {
-    const writer = writable.getWriter();
-    await writer.write(new TextEncoder().encode(part));
-    writer.releaseLock();
-  };
-  context.waitUntil((async () => {
-    await send(`{"jsonrpc":"2.0","id":${JSON.stringify(call!.id)},"result":`);
-    await asset.body!.pipeTo(writable, { preventClose: true });
-    await send("}");
-    await writable.close();
-  })());
-  const headers = new Headers((await mcp.OPTIONS()).headers);
-  headers.set("Content-Type", "application/json");
-  return new Response(readable, { status: 200, headers });
-}
-
-/** Loads the files the MCP tools read from disk, for the templates named in this request. */
+/** Answers from prebuilt files, streamed. The normal handler answers what needs no file. */
 async function callMcp(request: Request, assets: Assets, context: Context): Promise<Response> {
   if (request.method !== "POST" || Number(request.headers.get("content-length") ?? 0) > MAX_MCP_BYTES) return call(mcp, request);
   const reader = request.clone().body?.getReader();
-  const decoder = new TextDecoder();
+  const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
   let text = "";
-  for (let part = await reader?.read(); part && !part.done && text.length <= MAX_MCP_BYTES; part = await reader?.read()) {
+  let size = 0;
+  for (let part = await reader?.read(); part && !part.done && size <= MAX_MCP_BYTES; part = await reader?.read()) {
+    size += part.value.byteLength;
     text += decoder.decode(part.value, { stream: true });
   }
   void reader?.cancel();
 
-  const files: LoadedFiles = new Map();
-  if (text.length <= MAX_MCP_BYTES) {
-    const answer = await prebuiltMcp(request, text, assets, context);
-    if (answer) return answer;
-    const slugs = new Set([...text.matchAll(/"slug"\s*:\s*"\s*([A-Za-z0-9-]+)\s*"/g)].map(match => match[1].toLowerCase()));
-    const names = [...slugs].slice(0, 10).flatMap(slug => [
-      `${slug}-prompt.md`, `${slug}-webflow-prompt.md`, `${slug}-webflow.json`, `shopify-ssr/${slug}.json`,
-    ]);
-    if (names.length > 0) names.push("shopify-runtime/manifest.json");
-    await Promise.all(names.map(async name => {
-      const asset = await assets.fetch(new URL(`/copy/${name}`, request.url));
-      if (!asset.ok && asset.status !== 404) throw new Error(`Could not load /copy/${name}: ${asset.status}`);
-      files.set(`copy/${name}`, asset.ok ? await asset.text() : null);
-    }));
-  }
-  return withFiles(files, () => call(mcp, request));
+  const answer = size > MAX_MCP_BYTES ? null : await answerMcp(text, async file => {
+    const asset = await assets.fetch(new URL(`/${file}`, request.url));
+    if (!asset.ok || !asset.body) throw new Error(`Could not load /${file}: ${asset.status}`);
+    return asset.body;
+  }, mcpData);
+  if (!answer) return call(mcp, request);
+
+  const { readable, writable } = nativePipe();
+  context.waitUntil((async () => {
+    for (const part of answer.parts) {
+      if (part instanceof ReadableStream) { await part.pipeTo(writable, { preventClose: true }); continue; }
+      const writer = writable.getWriter();
+      await writer.write(typeof part === "string" ? new TextEncoder().encode(part) : part);
+      writer.releaseLock();
+    }
+    await writable.close();
+  })());
+  const headers = new Headers((await mcp.OPTIONS()).headers);
+  headers.set("Content-Type", "application/json");
+  return new Response(readable, { status: answer.status, headers });
 }
 
 async function wordpressPrompt(request: Request, url: URL, slug: string, assets: Assets): Promise<Response> {

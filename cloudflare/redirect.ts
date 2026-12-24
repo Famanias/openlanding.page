@@ -7,10 +7,10 @@ export interface RedirectRule {
   status: number;
 }
 
-/** First matching rule wins, as in Next.js. */
+/** First matching rule wins and capitals do not matter, as in Next.js. */
 export function matchRedirect(url: URL, rules: readonly RedirectRule[]): Response | null {
   for (const rule of rules) {
-    const match = new RegExp(rule.regex).exec(url.pathname);
+    const match = new RegExp(rule.regex, "i").exec(url.pathname);
     if (!match) continue;
     const target = rule.keys.reduce(
       (path, key, index) => path.replace(new RegExp(`/:${key}[*+]?`), () => (match[index + 1] ? `/${match[index + 1]}` : "")),

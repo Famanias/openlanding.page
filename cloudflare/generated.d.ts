@@ -7,6 +7,10 @@ declare module "*/generated/gated.json" {
   const gated: { folder: string };
   export default gated;
 }
+declare module "*/generated/mcp.json" {
+  const mcp: import("./mcp").McpData;
+  export default mcp;
+}
 declare module "*/generated/videos.json" {
   /** Size in bytes by address. */
   const videos: Record<string, number>;

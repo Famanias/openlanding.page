@@ -1,18 +1,6 @@
-import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync, withFiles } from "./fs-shim";
+import { expect, it } from "vitest";
+import fs, { existsSync, readFileSync } from "./fs-shim";
 
-const file = (name: string) => path.join(process.cwd(), "public", "copy", name);
-
-describe("fs-shim", () => {
-  it("answers only for files loaded by this request", () => {
-    withFiles(new Map([["copy/a.md", "hello"], ["copy/missing.md", null]]), () => {
-      expect(existsSync(file("a.md"))).toBe(true);
-      expect(readFileSync(file("a.md"))).toBe("hello");
-      expect(existsSync(file("missing.md"))).toBe(false);
-      expect(() => readFileSync(file("missing.md"))).toThrow(/ENOENT/);
-      expect(() => existsSync(file("never-loaded.md"))).toThrow(/not loaded/);
-    });
-    expect(() => existsSync(file("a.md"))).toThrow(/not loaded/);
-  });
+it("never pretends that a file is missing", () => {
+  for (const read of [existsSync, readFileSync, fs.existsSync, fs.readFileSync]) expect(() => read("copy/a.md")).toThrow(/no disk: copy\/a\.md/);
 });
