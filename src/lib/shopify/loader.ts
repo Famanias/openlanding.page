@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { loadOrBuildWebflowManifest } from "../webflow/loader";
 import { scopeShopifyCss } from "./css-scoper";
 import {
@@ -45,6 +47,11 @@ function dedupeHandle(base: string, used: Set<string>, maxLen = 36): string {
 export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | null {
   const webflow = loadOrBuildWebflowManifest(slug);
   if (!webflow) return null;
+
+  // Only the Cloudflare build writes these: scoping the CSS on request takes longer than a Free Worker may run.
+  const prebuilt = path.join(process.cwd(), "public", "copy", "shopify-manifest", `${webflow.slug}.json`);
+  if (fs.existsSync(prebuilt)) return JSON.parse(fs.readFileSync(prebuilt, "utf8")) as ShopifyTemplateManifest;
+
   const manifest = buildShopifyManifest(webflow);
 
   const standalone = loadStandaloneTemplateHtml(manifest.slug, manifest.assets);

@@ -16,7 +16,7 @@ const read = (file: string) => fs.readFileSync(path.join(root, "out", file));
 const names = async (file: string) => Object.keys((await JSZip.loadAsync(read(file))).files);
 
 beforeAll(async () => {
-  expect(await exportGated({ outDir: path.join(root, "out"), generatedDir: path.join(root, "gen"), slugs: ["calder"] })).toBe(6);
+  expect(await exportGated({ outDir: path.join(root, "out"), generatedDir: path.join(root, "gen"), slugs: ["calder"] })).toBe(7);
   folder = JSON.parse(fs.readFileSync(path.join(root, "gen/gated.json"), "utf8")).folder;
 });
 afterAll(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -28,6 +28,9 @@ describe("exportGated", () => {
     expect(read("api/wordpress/calder/prompt").toString()).toBe(await (await wordpressPrompt(ask(), params)).text());
     expect(read("api/wordpress/calder/prompt-elementor").toString())
       .toBe(await (await wordpressPrompt(ask("?format=elementor"), params)).text());
+  });
+  it("prebuilds the Shopify manifest the MCP tools answer with", () => {
+    expect(JSON.parse(read("copy/shopify-manifest/calder.json").toString())).toEqual(JSON.parse(JSON.stringify(loadShopifyManifest("calder"))));
   });
   it("builds complete ZIPs in a folder nobody can guess", async () => {
     expect(folder).toMatch(/^[a-f0-9]{32}$/);

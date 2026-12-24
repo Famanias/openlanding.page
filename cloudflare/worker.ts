@@ -93,10 +93,13 @@ async function callMcp(request: Request, assets: Assets): Promise<Response> {
   const files: LoadedFiles = new Map();
   if (text.length <= MAX_MCP_BYTES) {
     const slugs = new Set([...text.matchAll(/"slug"\s*:\s*"\s*([A-Za-z0-9-]+)\s*"/g)].map(match => match[1].toLowerCase()));
+    // Only what the named tools read: decoding unused files would cost CPU time.
     const names = [...slugs].slice(0, 10).flatMap(slug => [
-      `${slug}-prompt.md`, `${slug}-webflow-prompt.md`, `${slug}-webflow.json`, `shopify-ssr/${slug}.json`,
+      `${slug}-webflow.json`,
+      ...(text.includes("get_template_prompt") ? [`${slug}-prompt.md`] : []),
+      ...(text.includes("get_webflow_prompt") ? [`${slug}-webflow-prompt.md`] : []),
+      ...(text.includes("get_shopify_") ? [`shopify-manifest/${slug}.json`] : []),
     ]);
-    if (names.length > 0) names.push("shopify-runtime/manifest.json");
     await Promise.all(names.map(async name => {
       const asset = await assets.fetch(new URL(`/copy/${name}`, request.url));
       if (!asset.ok && asset.status !== 404) throw new Error(`Could not load /copy/${name}: ${asset.status}`);

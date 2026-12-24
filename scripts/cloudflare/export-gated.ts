@@ -36,6 +36,7 @@ export async function exportGated(
     write(`_gated/${folder}/shopify/${slug}.zip`, await buildShopifyBundleZip(shopify));
     write(`_gated/${folder}/wordpress/${slug}.zip`, await buildWordPressThemeZip(wordpress, { screenshotBytes }));
     write(`_gated/${folder}/elementor/${slug}.json`, JSON.stringify(buildElementorTemplateJson(wordpress), null, 2));
+    write(`copy/shopify-manifest/${slug}.json`, JSON.stringify(shopify));
     write(`api/shopify/${slug}/prompt`, buildShopifyPromptMarkdown(shopify));
     write(`api/wordpress/${slug}/prompt`, buildWordPressPromptMarkdown(wordpress));
     // The Worker serves this one for `prompt?format=elementor`, because static files ignore the query.
