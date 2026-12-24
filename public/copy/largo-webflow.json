@@ -5,7 +5,7 @@
   "description": "We move pianos. Slowly. Scrolling hoists a concert grand up the front of a pink London townhouse, past the neighbours, in through the top window and down onto the floor. Scroll too fast and it swings.",
   "stack": "Next.js 16 · React 19 · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/largo",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/largo",
   "manifestUrl": "https://www.openlanding.page/copy/largo-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/largo-webflow-prompt.md",
   "variables": {

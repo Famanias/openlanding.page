@@ -6237,6 +6237,7 @@ Never promise a point increase, deletion or approval. State that accurate, curre
 RAW_TEMPLATES.push({
   slug: "credence",
   createdAt: "2026-12-23",
+  hasDownload: true,
   title: "Credence",
   description: "Credit report errors, found and disputed. Three bureau reports slide into register as you scroll, and the lines that won't match become the case, with a four-step quiz and a live cost-of-bad-credit calculator.",
   category: "marketing",
@@ -6305,6 +6306,7 @@ One photo shoot: medium-format film look, hard early-afternoon sun from the uppe
 RAW_TEMPLATES.push({
   slug: "largo",
   createdAt: "2026-12-24",
+  hasDownload: true,
   title: "Largo",
   description: "We move pianos. Slowly. Scrolling hoists a concert grand up the front of a pink London townhouse, past the neighbours, in through the top window and down onto the floor. Scroll too fast and it swings.",
   category: "marketing",
@@ -6314,7 +6316,7 @@ RAW_TEMPLATES.push({
   badges: ["Scroll-Driven Hoist", "Playable Keyboard", "Live Price"],
   previewImage: "/templates/largo/preview-1600.webp",
   promptMarkdown: LARGO_PROMPT,
-  model: "Claude Opus 5.6",
+  model: "Claude Opus 5.6 High",
 });
 
 export const ALLHANDS_PROMPT = `# All Hands: meet the team. It's one guy.
@@ -6372,6 +6374,7 @@ One studio shoot: medium-format look, soft key light from the upper left, straig
 RAW_TEMPLATES.push({
   slug: "allhands",
   createdAt: "2026-12-24",
+  hasDownload: true,
   title: "All Hands",
   description: "Meet the team. It's one guy. A portfolio for a developer who does everything, told as a staff photo: six identical colleagues file into one man as you scroll, then six arms fan out from behind him, each holding a different trade.",
   category: "portfolio",
@@ -6381,7 +6384,7 @@ RAW_TEMPLATES.push({
   badges: ["Staff Photo Scroll", "Hand-Held Projects", "One-Man Org Chart"],
   previewImage: "/templates/allhands/preview-1600.webp",
   promptMarkdown: ALLHANDS_PROMPT,
-  model: "Claude Opus 5.6",
+  model: "Claude Opus 5.6 High",
 });
 
 export const FLECK_PROMPT = `# Fleck: small change, big picture
@@ -6438,6 +6441,7 @@ Unit-test the grid, story, scene changes, purchases and savings plan. In a brows
 RAW_TEMPLATES.push({
   slug: "fleck",
   createdAt: "2026-12-24",
+  hasDownload: true,
   title: "Fleck",
   description: "Small change, big picture. A round-up savings app printed in live halftone, where every dot is a bit of saved change: scroll into a single 35¢ dot, then watch thousands more rain down until the boat is paid for.",
   category: "app",
@@ -6447,7 +6451,7 @@ RAW_TEMPLATES.push({
   badges: ["Live Halftone", "Dot-by-Dot Scroll", "Savings Planner"],
   previewImage: "/templates/fleck/preview-1600.webp",
   promptMarkdown: FLECK_PROMPT,
-  model: "Claude Opus 5.6",
+  model: "Claude Opus 5.6 High",
 });
 
 const registeredTemplates: TemplateItem[] = RAW_TEMPLATES.map((template, registrationOrder) => ({

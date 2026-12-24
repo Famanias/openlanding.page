@@ -4,6 +4,7 @@ Import the **All Hands** (Full-Stack Developer Portfolio) landing page template 
 
 - **Live Reference:** https://www.openlanding.page/templates/allhands
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/allhands-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/allhands
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

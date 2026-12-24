@@ -4,6 +4,7 @@ Import the **Credence** (Credit Repair & Consumer Finance) landing page template
 
 - **Live Reference:** https://www.openlanding.page/templates/credence
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/credence-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/credence
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

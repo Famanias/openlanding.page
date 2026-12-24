@@ -5,7 +5,7 @@
   "description": "Meet the team. It's one guy. A portfolio for a developer who does everything, told as a staff photo: six identical colleagues file into one man as you scroll, then six arms fan out from behind him, each holding a different trade.",
   "stack": "Next.js 16 · React 19 · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/allhands",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/allhands",
   "manifestUrl": "https://www.openlanding.page/copy/allhands-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/allhands-webflow-prompt.md",
   "variables": {

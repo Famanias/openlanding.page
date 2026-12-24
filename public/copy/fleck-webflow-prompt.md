@@ -4,6 +4,7 @@ Import the **Fleck** (Fintech & Round-Up Savings) landing page template from Ope
 
 - **Live Reference:** https://www.openlanding.page/templates/fleck
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/fleck-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/fleck
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 

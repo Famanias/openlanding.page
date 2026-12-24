@@ -159,9 +159,7 @@ describe("gallery template data", () => {
         expect(t.model).toBe("Claude Fable 5.2 High");
       } else if (t.slug === "larkmoor") {
         expect(t.model).toBe("Gemini 4 Helium High");
-      } else if (t.slug === "largo" || t.slug === "allhands" || t.slug === "fleck") {
-        expect(t.model).toBe("Claude Opus 5.6");
-      } else if (t.slug === "credence") {
+      } else if (t.slug === "largo" || t.slug === "allhands" || t.slug === "fleck" || t.slug === "credence") {
         expect(t.model).toBe("Claude Opus 5.6 High");
       } else if (t.slug === "caleratileworks") {
         expect(t.model).toBe("Gemini 4 Helium xHigh");

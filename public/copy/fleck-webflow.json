@@ -5,7 +5,7 @@
   "description": "Small change, big picture. A round-up savings app printed in live halftone, where every dot is a bit of saved change: scroll into a single 35¢ dot, then watch thousands more rain down until the boat is paid for.",
   "stack": "Next.js 16 · React 19 · WebGL2 · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/fleck",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/fleck",
   "manifestUrl": "https://www.openlanding.page/copy/fleck-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/fleck-webflow-prompt.md",
   "variables": {

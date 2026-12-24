@@ -5,7 +5,7 @@
   "description": "Credit report errors, found and disputed. Three bureau reports slide into register as you scroll, and the lines that won't match become the case, with a four-step quiz and a live cost-of-bad-credit calculator.",
   "stack": "Next.js 16 · React 19 · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/credence",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/credence",
   "manifestUrl": "https://www.openlanding.page/copy/credence-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/credence-webflow-prompt.md",
   "variables": {
