@@ -25,6 +25,13 @@
   },
   "define": { "process.env.NODE_ENV": "\"production\"" },
   "vars": { "DEPLOY_PLATFORM": "cloudflare", "AUTH_URL": "https://www.openlanding.page" },
+  // Names only. An upload stops if one of these is not set on the Worker.
+  "secrets": {
+    "required": [
+      "DATABASE_URL", "AUTH_SESSION_SECRET", "VOTES_HMAC_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET",
+      "GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"
+    ]
+  },
   // Read only: see cloudflare/downloads-bucket.ts.
   "r2_buckets": [{ "binding": "DOWNLOADS", "bucket_name": "openlanding-downloads-private" }],
   "env": {
