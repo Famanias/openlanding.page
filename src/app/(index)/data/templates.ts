@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium" | "caleratileworks" | "credence";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium" | "caleratileworks" | "credence" | "largo" | "allhands" | "fleck";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -6247,6 +6247,207 @@ RAW_TEMPLATES.push({
   previewImage: "/templates/credence/preview-1600.webp",
   promptMarkdown: CREDENCE_PROMPT,
   model: "Claude Opus 5.6 High",
+});
+
+export const LARGO_PROMPT = `# Largo: we move pianos. Slowly.
+
+Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing page at \`/templates/largo\` for **Largo**, a fictional London piano-moving firm. The only runtime dependency beyond React is \`lenis\`. All code stays inside \`src/app/(largo)/\`, all images inside \`public/templates/largo/\`. No video, no external requests.
+
+## Central idea
+
+The scroll is the crane. A concert grand hangs in red slings in the middle of the screen while the front of a pink townhouse slides down behind it, five storeys, until it reaches an open window, goes through, and is set down on the floor. "Largo" is both the slowest tempo in music and the word for broad, so the page reads scroll speed as a tempo: slow is Largo and the lettering is as broad as it goes; fast is Presto, the lettering is squeezed narrow and the piano swings.
+
+## Brand and tokens
+
+- **Voice:** deadpan, five words or fewer wherever possible. "We move pianos. Slowly." "Nobody runs." "Down."
+- **Palette:** stucco pink \`#DE9A97\`, ink \`#1B1012\`, ivory \`#F6EFE4\`, sling red \`#C4271C\` (every action), oxblood \`#7D150F\` (its shadow), lacquer \`#0D0A0B\`, brass \`#C9A25B\` (the fallboard lettering only), dusk \`#3A3445\`.
+- **Type:** Roboto Serif only, using its \`wdth\` (50 to 150), \`wght\` and \`opsz\` axes. The wordmark is weight 900. Width is the expressive axis: chosen things get broader.
+- **Shape:** 3px corners. Buttons have a solid 6px underside, like a piano key, and lose it when pressed. The header button hangs from the top of the screen on a red strap.
+
+## Layout and architecture
+
+- \`hoist/stage.ts\` holds the geometry: where the windows are on the wall photograph, how far the wall travels, and the four beats (rise, open, lower, release). Everything is a pure function of scroll position.
+- The wall photograph is 1:4, as wide as the screen on desktop and at least 205vw on portrait screens, cut into four square tiles. The pinned track is \`wall width * 3.296 + 345svh\`.
+- On portrait screens the wall leans sideways towards each neighbour so nobody is cropped out, and the painted words move the other way.
+
+## Sections
+
+1. **The pavement (hero).** LARGO painted across the wall in ivory. The piano hangs in front of it, its slings crossing the letters, with a real cast shadow on the stucco. Headline and "Price my piano" at the left; two movers in ivory overalls look up at the right, one holding the red guide rope, which runs out of the top of the screen. Where the logo would be, a small ivory plate shows the tempo, so at rest it reads "♩ = 40 Largo"; the plain logo replaces it indoors.
+2. **The climb.** Five storeys, each with a line painted on the wall level with a neighbour: Nobody runs. Nobody shouts (a cat). Nobody waves (a man with a teacup). Nobody plays (a girl with a trumpet). Nearly there (a woman watering geraniums).
+3. **The room.** The open window grows into the whole screen. The piano is lowered onto a herringbone floor, the page thuds, "Down." drops in, and the slings unhook and fly out of the top. "Level. In tune. Tea's on."
+4. **The price.** A red quilted removal blanket is drawn over the room. Pick Upright, Grand, Harp or Harpsichord and the old one is hoisted away while the new one is lowered in. Pick a floor on the lift buttons and the instrument rises with it. The price rolls on number drums, with the crew, hours and route. "Book this lift" opens a day and email form.
+5. **The keyboard.** A black fallboard with brass lettering swings open on a full-width octave. Plain ivory keys; press one and it widens to hold a photograph and one line, and plays its note. "Play us."
+6. **Dusk.** The same house in blue light, the movers on the tail of an ivory van. The wordmark spreads from its narrowest to its broadest as you arrive. "Take your time." "Then get a price."
+
+## Interactive mechanics and logic
+
+- \`hoist/tempo.ts\`: scroll speed to 40 to 200 bpm, tempo name, and letter width.
+- \`hoist/swing.ts\`: a damped pendulum in fixed 1/120 s steps, driven by changes in scroll speed, clamped at 7 degrees. Clicking the piano pushes it and the plate says "Hands off."
+- \`quote/price.ts\`: base price, price per floor, door / stairs / window route (heavy instruments go through the window from floor 3), crew, hours, and form validation. The form sends nothing and says so.
+- \`keyboard/keys.ts\`: seven white keys, five black, arrow keys with wrapping. Notes are synthesised with Web Audio and only ever start from a click or key press. There is a sound switch.
+
+## Motion
+
+- One \`requestAnimationFrame\` loop drives the hoist and stops when it is off screen. It writes \`transform\`, \`opacity\` and \`clip-path\`; React state changes only when the tempo name or the landing changes.
+- Lenis smooths the wheel on desktop. Touch scrolling is native.
+- Hover: buttons sway from their strap and fill from the top; instrument names broaden; white keys lift a corner of their photograph. Press: buttons and keys go down.
+- **Reduced motion and no JavaScript:** nothing is pinned. The hero is a still, the room follows with the piano already standing in it, the keyboard is open, and every control works.
+
+## Assets and verification
+
+One photo shoot: medium-format film look, hard early-afternoon sun from the upper left, crisp shadows to the lower right. Generate the slung piano (transparent, straight side elevation) and the 1:4 house front first, then use them as reference images for everything else, so the slings, the two movers and the house stay the same.
+
+- \`facade-0..3\`, \`grand-bare\`, \`grand-slings\` and \`grand-shadow\` (split from one cutout so the slings can leave), \`grand\`, \`upright\`, \`harp\`, \`harpsichord\` (one shared crop with the lifting ring at the top centre), \`crew\`, \`room-wide\` / \`room-tall\`, \`blanket\`, \`dusk-wide\` / \`dusk-tall\`, and seven lift photographs in 4:3 and 9:16.
+- Ship AVIF with a WebP fallback, in the sizes displayed.
+- Unit-test the pure modules. In a browser, check 375px and 1440px, a fast fling, reduced motion, no JavaScript, keyboard use, no sideways scrolling and a clean console.
+`;
+
+RAW_TEMPLATES.push({
+  slug: "largo",
+  createdAt: "2026-12-24",
+  title: "Largo",
+  description: "We move pianos. Slowly. Scrolling hoists a concert grand up the front of a pink London townhouse, past the neighbours, in through the top window and down onto the floor. Scroll too fast and it swings.",
+  category: "marketing",
+  categories: ["marketing"],
+  industry: "Piano Moving & Specialist Removals",
+  stack: "Next.js 16 · React 19 · Lenis · Tailwind v4",
+  badges: ["Scroll-Driven Hoist", "Playable Keyboard", "Live Price"],
+  previewImage: "/templates/largo/preview-1600.webp",
+  promptMarkdown: LARGO_PROMPT,
+  model: "Claude Opus 5.6",
+});
+
+export const ALLHANDS_PROMPT = `# All Hands: meet the team. It's one guy.
+
+Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 portfolio at \`/templates/allhands\` for **Sam Avila**, a fictional full-stack developer who also does design, automation, search (SEO, AEO, GEO), AI and video. It is a template: name, email, city, time zone and code link all come from \`profile.ts\`. The only runtime dependency beyond React is \`lenis\`. All code stays inside \`src/app/(allhands)/\`, all images inside \`public/templates/allhands/\`. No video.
+
+## Central idea
+
+A company staff photo where all six colleagues are the same man. Each one's face is hidden behind the tool of his trade. As you scroll they file in behind each other until one man is left, holding a card with his name on it, and then six arms fan out from behind him, each with a different tool. The claim "jack of all trades" becomes a joke you get in one second.
+
+## Brand and tokens
+
+- **Voice:** deadpan company language, very few words. "Meet the team." "It's one guy." "Everyone reports to Sam." "Seven jobs. Same guy." "Hire one. Get six."
+- **Palette:** studio green \`#2FB457\`, lilac \`#C9B2FF\`, ink \`#0E120E\`, paper \`#F6F7F1\`, white \`#FFFFFF\`. Flat colour only, one ground per section.
+- **Type:** Special Gothic only. Weight 700 at 75% width for headlines, normal width for everything else.
+- **Shape:** square corners. White cards, like the one he holds, carry the header, the tags and the tool lists.
+
+## Layout and architecture
+
+- \`lineup/geometry.ts\` is the staff photo as pure functions of scroll: where everyone stands, how they file in, the head count, and the arm angles. Desktop is one row; portrait screens get two rows, like a class photo.
+- Every figure is cut to the same 950 x 2510 box, so they stack exactly and the swap to the man with the card is invisible.
+- \`team.ts\` is the one list of departments that the photo, the arms, the org chart and the structured data all read.
+
+## Sections
+
+1. **The staff photo.** "Meet the team." across the full width, six men standing in front of it. Hovering one makes him hop and shows his department. A header card reads "Sam Avila, Staff: 6".
+2. **One guy.** They shuffle in, the count drops to 1, "It's one guy." rises either side of him, and the arms swing out with their department names.
+3. **Work.** On lilac, two hands hold up a board with a product screenshot; each new board lands in front of the last. Beside it: the project, one line, and a credit list where every name is Sam. Then four smaller projects.
+4. **Org chart.** "Everyone reports to Sam." Lines draw down to six portraits, all him. Point at or press one for its tools.
+5. **Record.** "Seven jobs. Same guy." Seven rows of dates, titles and employers. The man at the side changes tools to match the row you point at. One line of schooling and a button to ask for the full record.
+6. **Contact.** Six hands reach in from the edges for a handshake around "Hire one. Get six." and the email address, with the current time where Sam lives.
+
+## Interactive mechanics and logic
+
+- \`lineup/geometry.ts\`: slots, stagger, head count that never goes back up, arms that only appear once there is one man.
+- \`work/projects.ts\`: which board is up, with the next landing before the last drops so the stage is never empty. A project without a \`url\` has no button.
+- \`contact/clock.ts\`: the developer's local time, whatever the visitor's zone.
+- Every button label rolls over on hover to admit who will do the job: "Hire the team" becomes "It's just Sam".
+
+## Motion
+
+- One \`requestAnimationFrame\` loop per scene, running only near the screen, writing \`transform\` and custom properties. React state changes only when the board, head count or open portrait changes.
+- Men shuffle with a small bob and tilt. Arms overshoot and settle. Section edges are six strips, one per colleague.
+- **Reduced motion:** the same pictures with straight cuts between them. **No JavaScript:** the staff photo, then every project in a list.
+
+## Assets and verification
+
+One studio shoot: medium-format look, soft key light from the upper left, straight-on, transparent backgrounds. Generate the man with the laptop first and use him as the reference for every other picture.
+
+- \`man-design\`, \`man-dev\`, \`man-auto\`, \`man-search\`, \`man-ai\`, \`man-tv\`, \`man-front\` (blank card; the name is live text), six matching \`arm-*\` cutouts, \`arm-shake\`, \`board\`, and six \`work-*\` screens of invented products, designed in HTML and captured at 1300 x 929, each with its own typeface and colours.
+- Ship AVIF with a WebP fallback at the sizes displayed.
+- Unit-test the geometry. In a browser, check 375px and 1440px, reduced motion, no JavaScript, keyboard use, no sideways scrolling and a clean console.
+`;
+
+RAW_TEMPLATES.push({
+  slug: "allhands",
+  createdAt: "2026-12-24",
+  title: "All Hands",
+  description: "Meet the team. It's one guy. A portfolio for a developer who does everything, told as a staff photo: six identical colleagues file into one man as you scroll, then six arms fan out from behind him, each holding a different trade.",
+  category: "portfolio",
+  categories: ["portfolio"],
+  industry: "Full-Stack Developer Portfolio",
+  stack: "Next.js 16 · React 19 · Lenis · Tailwind v4",
+  badges: ["Staff Photo Scroll", "Hand-Held Projects", "One-Man Org Chart"],
+  previewImage: "/templates/allhands/preview-1600.webp",
+  promptMarkdown: ALLHANDS_PROMPT,
+  model: "Claude Opus 5.6",
+});
+
+export const FLECK_PROMPT = `# Fleck: small change, big picture
+
+Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing page at \`/templates/fleck\` for **Fleck**, a fictional savings app that rounds up what you spend and keeps the difference. The only runtime dependency beyond React is \`lenis\`; the halftone is plain WebGL2. All code stays inside \`src/app/(fleck)/\`, all images inside \`public/templates/fleck/\`. No video, no external requests.
+
+## Central idea
+
+A halftone picture is made of tiny dots, and savings are made of tiny amounts, so every dot on the page is a bit of saved change. How much of the picture is printed is exactly how much has been saved. The whole site is one sheet of paper: a single fixed canvas prints every section, and the dots leave one picture and regroup into the next as you scroll.
+
+## Brand and tokens
+
+- **Voice:** plain and dry, a few words at a time. "Small change, big picture." "Paid for." "Every dot is something you bought."
+- **Palette:** two inks on coloured paper. Paper \`#FFF1A6\`, tangerine \`#FF5A1F\`, cobalt \`#1C3FE0\`, and navy \`#14144A\`, which is what the two inks make where they overlap. Text is always navy; actions are cobalt. Nothing else, and no smooth gradients: every fade is made of dots.
+- **Type:** Mona Sans only, using its \`wdth\` axis. Display is weight 860 at 116% width with very tight tracking. Unchosen options go narrow and are printed as a light screen of dots.
+- **Mark:** four dots growing into a picture.
+
+## The press
+
+- \`print/lattice.ts\`: each ink has its own tilted dot grid (orange 15°, blue 45°). Finds the nearest dot to a point and lists the cells that touch the screen.
+- \`print/press.ts\` and \`print/shaders.ts\`: one instanced quad per dot. The vertex shader reads how much ink the picture wants there and sets the radius to \`pitch * 0.74 * sqrt(ink)\`. The fragment shader also checks the picture inside each dot, so a mast stays sharp. Both inks are drawn into an offscreen texture with MAX blending, then coloured in one pass so an overlap is exactly navy.
+- \`print/openPress.ts\` runs the press in a worker with an \`OffscreenCanvas\`, because starting WebGL can block a page for a quarter of a second. Browsers that can't do that print on the page instead. If frames keep coming late, the print gets slightly softer rather than jerky.
+- Pictures ship as small greyscale strips of three plates stacked vertically: orange ink, blue ink, and the order the dots arrive in. The order is equalised by ink, so \`reveal = 0.4\` prints 40% of the picture.
+- Dots swell and step aside under the pointer, every press sends a ripple through the paper, the sea has a slow swell, and dots shrink away from any words they would cross.
+- \`print/director.ts\`: which two sections the paper is between. \`print/story.ts\`: the opening scroll as pure functions of one number.
+
+## Sections
+
+1. **The picture (hero).** A small sailing boat in front of a huge sun. The sky is empty paper with the headline on it. One dot in the sun's glow is labelled "35¢, coffee". "Start saving".
+2. **One dot.** Scrolling dives through the print into that dot until it is the only thing left, filling the middle of the screen: "Coffee is $4.65", "35¢ saved", "You pay $5".
+3. **The rain.** The paper is blank again. Dots fall and land: the sea first, then the sun, then the boat. A large counter climbs from $0 to $1,240 with the month and the latest purchase. "Paid for. One boat, 2,480 dots, 27 months."
+4. **Goals.** Boat, Greenhouse or Piano; the dots break apart and become the new one. "Round up to the nearest" $1, $2, $5 or $10 makes the dots bigger and the wait shorter. "Yours in 2 years, 3 months."
+5. **Every dot.** A coffee, bread, oranges and milk in coarse dots. Point at, tap or ask for a dot to see what it was: "62¢, stamps".
+6. **The small print.** A halftone gradient climbs the page until it is solid tangerine. Free. Yours. Apart.
+7. **First dot.** An email form on blank paper above the wordmark, printed in both inks. Submitting drops one dot down the page; when it lands the wordmark is printed again.
+
+## Motion
+
+- One \`requestAnimationFrame\` loop describes each sheet to the press and writes custom properties. The picture on screen loads first; the rest follow one at a time when the page is idle. Scrolling and pointer moves never re-render React.
+- Load: headline lines rise while the picture prints outwards from the sun.
+- Buttons fill with growing CSS dots (a registered \`--fk-dot\` length) until they are solid tangerine, and press to 95%. Link underlines are rows of dots that swell. Goal names widen. Values roll over when they change.
+- Lenis smooths the wheel on desktop. Touch scrolling is native.
+- **Reduced motion, no JavaScript or no WebGL2:** nothing is pinned. Each section shows its finished halftone as an image, and the planner and form still work.
+
+## Images
+
+Generate one tall picture first and use it as the reference for the rest: smooth, continuous airbrushed tone in the four colours, no dots, no texture, no outlines, no text, no people, with the empty paper left where the words go. Seven pictures: \`sea-wide\`, \`sea-tall\`, \`goal-boat\`, \`goal-greenhouse\`, \`goal-piano\`, \`shop-wide\`, \`shop-tall\`. Separate each into its two inks, and also print a finished \`*-still\` version as AVIF and WebP for the still page.
+
+## Verification
+
+Unit-test the grid, story, scene changes, purchases and savings plan. In a browser, check 375px and 1440px, reduced motion, no JavaScript, keyboard use of the goals and slider, no sideways scrolling and a clean console.
+`;
+
+RAW_TEMPLATES.push({
+  slug: "fleck",
+  createdAt: "2026-12-24",
+  title: "Fleck",
+  description: "Small change, big picture. A round-up savings app printed in live halftone, where every dot is a bit of saved change: scroll into a single 35¢ dot, then watch thousands more rain down until the boat is paid for.",
+  category: "app",
+  categories: ["app", "gradient"],
+  industry: "Fintech & Round-Up Savings",
+  stack: "Next.js 16 · React 19 · WebGL2 · Lenis · Tailwind v4",
+  badges: ["Live Halftone", "Dot-by-Dot Scroll", "Savings Planner"],
+  previewImage: "/templates/fleck/preview-1600.webp",
+  promptMarkdown: FLECK_PROMPT,
+  model: "Claude Opus 5.6",
 });
 
 const registeredTemplates: TemplateItem[] = RAW_TEMPLATES.map((template, registrationOrder) => ({

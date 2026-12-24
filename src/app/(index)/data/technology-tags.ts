@@ -82,6 +82,7 @@ export const TECHNOLOGY_TAGS = {
     "parallel",
     "mercer",
     "surface08",
-    "sonde"
+    "sonde",
+    "fleck"
   ]
 } as const;
