@@ -56,8 +56,8 @@ const MOVED_MEDIA = [
 ] as const;
 
 const nextConfig: NextConfig = {
-  // Static hosting has no image optimiser and cannot turn HttpOnly cookies into hints (see hint-cookies.ts).
-  ...(process.env.DEPLOY_PLATFORM === "cloudflare" && { images: { unoptimized: true }, env: { NEXT_PUBLIC_STATIC_HOST: "1" } }),
+  // Static hosting has no image optimiser.
+  ...(process.env.DEPLOY_PLATFORM === "cloudflare" && { images: { unoptimized: true } }),
   cacheComponents: true,
   enablePrerenderSourceMaps: false,
   productionBrowserSourceMaps: false,

@@ -174,8 +174,9 @@ const worker = {
   async fetch(request: Request, env: Env, context: Context): Promise<Response> {
     setDownloadsBucket(env.DOWNLOADS && readOnlyBucket(env.DOWNLOADS));
     const response = await handle(request, env, context);
-    if (new URL(request.url).hostname === LIVE_HOST) return response;
     const copy = new Response(response.body, response);
+    copy.headers.set("Strict-Transport-Security", "max-age=63072000"); // _headers covers static files only.
+    if (new URL(request.url).hostname === LIVE_HOST) return copy;
     copy.headers.set("X-Robots-Tag", "noindex, nofollow");
     copy.headers.set("X-Served-By", "worker"); // Lets tests see which responses ran code.
     return copy;

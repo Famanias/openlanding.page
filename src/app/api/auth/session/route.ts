@@ -34,9 +34,6 @@ export async function GET(request: Request) {
     status: 200,
     headers: PRIVATE_AUTH_HEADERS,
   });
-  if (user && readCookieFromHeader(request.headers.get("cookie"), SIGNED_IN_HINT) === undefined) {
-    response.cookies.set(SIGNED_IN_HINT, "1", { ...buildSessionCookieOptions(request), httpOnly: false });
-  }
   for (const name of stale) {
     response.cookies.set(name, "", { ...buildSessionCookieOptions(request), maxAge: 0 });
   }

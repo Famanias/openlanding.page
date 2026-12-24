@@ -43,7 +43,8 @@ describe("discovery surfaces", () => {
       .filter(d => d.isDirectory() && d.name.startsWith("(") && d.name !== "(index)")
       .map(d => path.join(appDir, d.name, "layout.tsx"))
       .filter(p => fs.existsSync(p));
-    expect(layouts.length).toBe(116);
+    // Not an exact number: an outdated count once hid layouts without the line below.
+    expect(layouts.length).toBeGreaterThan(100);
     for (const layoutPath of layouts) {
       const content = fs.readFileSync(layoutPath, "utf8");
       expect(content, `${layoutPath} missing metadataBase`).toContain('metadataBase: new URL("https://www.openlanding.page")');

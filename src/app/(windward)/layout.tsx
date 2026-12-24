@@ -13,6 +13,7 @@ const jetBrains_Mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "WINDWARD — Ligne Claire Cloud-Sea Citadel",
   description: "A living 2.5D Ligne Claire hero-background illustration of a sunlit sandstone windmill citadel rising above an endless sea of clouds.",
   openGraph: {

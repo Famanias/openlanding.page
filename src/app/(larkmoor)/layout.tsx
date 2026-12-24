@@ -18,6 +18,7 @@ const jetBrains_Mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "LARKMOOR — The whole course. Yours for the day.",
   description: "Larkmoor — an 18-hole private coastal links golf course on Northmere Coast available for full-day tournaments, private rounds, and casual twilight outings.",
   openGraph: {

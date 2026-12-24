@@ -20,6 +20,7 @@ export interface ExportOptions {
 }
 
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
+const HSTS = "Strict-Transport-Security: max-age=63072000"; // Same as the live site on Vercel.
 const TEXT_PROMPT = [
   "Content-Type: text/markdown; charset=utf-8",
   "X-Content-Type-Options: nosniff",
@@ -96,6 +97,8 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
   const rule = (source: string, ...headers: string[]) => [source, ...headers.map(header => `  ${header}`)].join("\n");
   const noindex = "X-Robots-Tag: noindex, nofollow";
   const headers = [
+    rule("/*", HSTS),
+    rule("/api/github-stars", "Content-Type: application/json", "Cache-Control: public, max-age=3600"),
     rule("/_next/static/*", "Cache-Control: public, max-age=31536000, immutable"),
     rule("/gallery/*", "Cache-Control: public, max-age=86400"),
     // Cloudflare sends no charset (wrangler dev does), and browsers then garble symbols such as an en dash.
@@ -127,6 +130,33 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
   return { files: files.length, redirects: exact.length + patterns.length };
 }
 
+/** Page text of the Meridian template, which shows a made-up app running on the visitor's own computer. */
+const SHOWN_LOCAL_ADDRESS = /127\.0\.0\.1 · local|<strong>127\.0\.0\.1<\/strong>|Bind address: 127\.0\.0\.1/g;
+
+/** A build address in a finished page breaks share images and links for everyone. */
+export function assertNoBuildAddresses(outDir: string): void {
+  const bad: string[] = [];
+  for (const entry of fs.readdirSync(outDir, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !/\.(html|xml|txt|md|webmanifest)$|^prompt(-elementor)?$|^_redirects$/.test(entry.name)) continue;
+    const file = path.join(entry.parentPath, entry.name);
+    const found = fs.readFileSync(file, "utf8").replace(SHOWN_LOCAL_ADDRESS, "").match(/.{0,30}(localhost|127\.0\.0\.1|workers\.dev).{0,30}/);
+    if (found) bad.push(`${path.relative(outDir, file)}: ${found[0]}`);
+  }
+  if (bad.length > 0) throw new Error(`Build addresses in ${bad.length} exported files:\n${bad.slice(0, 20).join("\n")}`);
+}
+
+/** GitHub refuses most calls from Cloudflare's shared addresses, so the star count is read once per build. */
+async function exportStars(outDir: string): Promise<void> {
+  const reply = await fetch("https://api.github.com/repos/Famanias/openlanding.page", {
+    headers: { Accept: "application/vnd.github+json", "User-Agent": "openlandingpage" },
+  }).then(response => response.json() as Promise<{ stargazers_count?: number }>, () => null);
+  if (!Number.isSafeInteger(reply?.stargazers_count)) {
+    return console.warn("GitHub did not answer: the star count will show as unavailable.");
+  }
+  fs.mkdirSync(path.join(outDir, "api"), { recursive: true });
+  fs.writeFileSync(path.join(outDir, "api", "github-stars"), JSON.stringify({ stars: reply!.stargazers_count }));
+}
+
 // cf:build builds the site first; add --test-copy for a copy that search engines must not list.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes("--build")) {
@@ -135,7 +165,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const testCopy = process.argv.includes("--test-copy");
   const target = { outDir: "dist-cloudflare", generatedDir: "cloudflare/generated" };
   const result = exportStatic({ nextDir: ".next", publicDir: "public", ...target, testCopy });
-  void exportGated(target).then(exports => {
+  void exportGated(target).then(async exports => {
+    await exportStars(target.outDir);
+    assertNoBuildAddresses(target.outDir);
     console.log(
       `${testCopy ? "TEST COPY (noindex)" : "REAL SITE"}: ${result.files + exports} files, ${result.redirects} redirects.`,
     );

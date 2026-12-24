@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./mega-city/megacityhero.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Cyberpunk Megacity",
   description: "A living retro-futuristic illustrated cyberpunk cityscape with sweeping elevated railways, articulated trains, and atmospheric motion.",
   openGraph: {

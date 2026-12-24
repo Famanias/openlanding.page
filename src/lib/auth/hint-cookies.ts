@@ -6,20 +6,6 @@ export function hasHint(name: string): boolean {
   return typeof document !== "undefined" && document.cookie.split("; ").includes(`${name}=1`);
 }
 
-const SESSION_CHECKED_KEY = "olp_hint_checked";
-
-/**
- * Static hosting cannot run the header rules below, so someone who signed in before hints existed has none.
- * There, ask the server once per browser; its session reply sets the hint.
- */
-export function needsSessionCheck(): boolean {
-  if (process.env.NEXT_PUBLIC_STATIC_HOST !== "1") return false;
-  try { return localStorage.getItem(SESSION_CHECKED_KEY) !== "1"; } catch { return false; }
-}
-export function markSessionChecked(): void {
-  try { localStorage.setItem(SESSION_CHECKED_KEY, "1"); } catch { /* Private mode may block storage. */ }
-}
-
 const cookie = (key: string) => ({ type: "cookie" as const, key });
 const hintRule = (has: string, missing: string[], hint: string) => ({
   source: "/((?!_next/|api/|.*\\..*).*)",

@@ -11,7 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { CheckCircle, X } from "@phosphor-icons/react";
-import { hasHint, markSessionChecked, needsSessionCheck, SIGNED_IN_HINT } from "../../../../lib/auth/hint-cookies";
+import { hasHint, SIGNED_IN_HINT } from "../../../../lib/auth/hint-cookies";
 import {
   parseDownloadAction,
   resolveDownloadTarget,
@@ -131,7 +131,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           return null;
         }
         const data = (await res.json()) as SessionResponse;
-        markSessionChecked();
         setProviders(data.providers);
         if (data.authenticated && data.user) {
           setStatus("authenticated");
@@ -158,7 +157,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user]);
 
   useEffect(() => {
-    if (hasHint(SIGNED_IN_HINT) || needsSessionCheck()) void refreshSession();
+    if (hasHint(SIGNED_IN_HINT)) void refreshSession();
     else setStatus("unauthenticated");
 
     const handleFocus = () => {

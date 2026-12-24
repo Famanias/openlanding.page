@@ -32,12 +32,22 @@ describe("TemplateCard", () => {
   });
   it("renders the download count circle inside the Download HTML button", () => {
     const template = TEMPLATES.find(t => t.slug === "orrery")!;
-    const zeroHtml = renderToStaticMarkup(<TemplateCard template={template} />);
+    const zeroHtml = renderToStaticMarkup(<TemplateCard template={template} downloadCount={0} />);
     expect(zeroHtml).toContain('class="download-count-badge" data-has-downloads="false" aria-hidden="true">0</span>');
 
     const countHtml = renderToStaticMarkup(<TemplateCard template={template} downloadCount={7} />);
     expect(countHtml).toContain('class="download-count-badge" data-has-downloads="true" aria-hidden="true">7</span>');
     expect(countHtml).toContain('title="Download HTML (7)"');
+  });
+  it("shows a dash while counts are unknown and a real zero as 0", () => {
+    const template = TEMPLATES.find(t => t.slug === "orrery")!;
+    const unknown = renderToStaticMarkup(<TemplateCard template={template} />);
+    expect(unknown).toContain('data-has-downloads="false" aria-hidden="true">–</span>');
+    expect(unknown.match(/aria-atomic="true">–<\/span>/g)).toHaveLength(2);
+    expect(unknown).toContain('aria-label="Like Orrery"');
+    const zero = renderToStaticMarkup(<TemplateCard template={template} counts={{ up: 0, down: 0 }} votesReady />);
+    expect(zero.match(/aria-atomic="true">0<\/span>/g)).toHaveLength(2);
+    expect(zero).toContain('aria-label="Like Orrery (0)"');
   });
   it("keeps the selected thumb available for revocation and disables the opposite thumb", () => {
     const template = TEMPLATES.find(t => t.slug === "orrery")!;

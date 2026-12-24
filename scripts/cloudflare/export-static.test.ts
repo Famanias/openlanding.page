@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { IMPORTED_HTML_SLUGS } from "../../src/lib/downloads/imported-html";
-import { exportStatic } from "./export-static";
+import { assertNoBuildAddresses, exportStatic } from "./export-static";
 
 let root: string;
 const put = (file: string, content: string) => {
@@ -81,10 +81,29 @@ describe("exportStatic", () => {
     ]);
   });
 
+  it("sends the live site's HTTPS header with every file", () => {
+    run();
+    expect(read("_headers")).toMatch(/^\/\*\n  Strict-Transport-Security: max-age=63072000\n/);
+  });
+
+  it.each([
+    ["templates/baro.html", '<meta property="og:image" content="http://localhost:3000/baro/opengraph-image">'],
+    ["sitemap.xml", "<loc>https://x.workers.dev/</loc>"],
+    ["llms.txt", "http://127.0.0.1:3000"],
+    ["api/shopify/baro/prompt", "see http://localhost:3000"],
+  ])("refuses a build address in %s", (file, content) => {
+    run();
+    const out = path.join(root, "out");
+    put("out/templates/meridian.html", "<span>Bind address</span><strong>127.0.0.1</strong><span>127.0.0.1 · local</span>");
+    expect(() => assertNoBuildAddresses(out)).not.toThrow();
+    put(`out/${file}`, content);
+    expect(() => assertNoBuildAddresses(out)).toThrow(/Build addresses in 1 exported files/);
+  });
+
   it("blocks search engines everywhere only for a test copy", () => {
     run();
     expect(read("robots.txt")).toBe("Allow: /");
-    expect(read("_headers")).not.toMatch(/^\/\*$/m);
+    expect(read("_headers")).not.toMatch(/^\/\*\n  X-Robots-Tag/m);
     expect(read("_headers")).toContain("/*.txt\n  Content-Type: text/plain; charset=utf-8\n");
     run(true);
     expect(read("robots.txt")).toBe("User-agent: *\nDisallow: /\n");
