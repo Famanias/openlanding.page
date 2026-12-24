@@ -21,6 +21,9 @@ import { withFiles, type LoadedFiles } from "./fs-shim";
 import { serveGated, type Assets, type GatedKind } from "./gated";
 import gated from "./generated/gated.json";
 import redirects from "./generated/redirects.json";
+import videos from "./generated/videos.json";
+import { prebuiltCall } from "./mcp";
+import { nativePipe } from "./pipe";
 import { applyRange } from "./range";
 import { matchRedirect } from "./redirect";
 
@@ -35,6 +38,7 @@ type Route = Partial<Record<string, unknown>>;
 
 const LIVE_HOST = "www.openlanding.page";
 const MAX_MCP_BYTES = 64 * 1024;
+const VIDEO_SIZES: Record<string, number> = videos;
 
 const ROUTES: Record<string, Route> = {
   "/api/analytics/event": analytics,
@@ -84,8 +88,33 @@ async function cached(route: Route, request: Request, context: Context): Promise
   return response;
 }
 
+/** Answers one call from its prebuilt file, streamed around the caller's id. */
+async function prebuiltMcp(request: Request, text: string, assets: Assets, context: Context): Promise<Response | null> {
+  let message: unknown;
+  try { message = JSON.parse(text); } catch { return null; }
+  const call = prebuiltCall(message);
+  const asset = call && await assets.fetch(new URL(`/${call.file}`, request.url));
+  if (!asset?.ok || !asset.body) return null;
+
+  const { readable, writable } = nativePipe();
+  const send = async (part: string) => {
+    const writer = writable.getWriter();
+    await writer.write(new TextEncoder().encode(part));
+    writer.releaseLock();
+  };
+  context.waitUntil((async () => {
+    await send(`{"jsonrpc":"2.0","id":${JSON.stringify(call!.id)},"result":`);
+    await asset.body!.pipeTo(writable, { preventClose: true });
+    await send("}");
+    await writable.close();
+  })());
+  const headers = new Headers((await mcp.OPTIONS()).headers);
+  headers.set("Content-Type", "application/json");
+  return new Response(readable, { status: 200, headers });
+}
+
 /** Loads the files the MCP tools read from disk, for the templates named in this request. */
-async function callMcp(request: Request, assets: Assets): Promise<Response> {
+async function callMcp(request: Request, assets: Assets, context: Context): Promise<Response> {
   if (request.method !== "POST" || Number(request.headers.get("content-length") ?? 0) > MAX_MCP_BYTES) return call(mcp, request);
   const reader = request.clone().body?.getReader();
   const decoder = new TextDecoder();
@@ -97,14 +126,13 @@ async function callMcp(request: Request, assets: Assets): Promise<Response> {
 
   const files: LoadedFiles = new Map();
   if (text.length <= MAX_MCP_BYTES) {
+    const answer = await prebuiltMcp(request, text, assets, context);
+    if (answer) return answer;
     const slugs = new Set([...text.matchAll(/"slug"\s*:\s*"\s*([A-Za-z0-9-]+)\s*"/g)].map(match => match[1].toLowerCase()));
-    // Only what the named tools read: decoding unused files would cost CPU time.
     const names = [...slugs].slice(0, 10).flatMap(slug => [
-      `${slug}-webflow.json`,
-      ...(text.includes("get_template_prompt") ? [`${slug}-prompt.md`] : []),
-      ...(text.includes("get_webflow_prompt") ? [`${slug}-webflow-prompt.md`] : []),
-      ...(text.includes("get_shopify_") ? [`shopify-manifest/${slug}.json`] : []),
+      `${slug}-prompt.md`, `${slug}-webflow-prompt.md`, `${slug}-webflow.json`, `shopify-ssr/${slug}.json`,
     ]);
+    if (names.length > 0) names.push("shopify-runtime/manifest.json");
     await Promise.all(names.map(async name => {
       const asset = await assets.fetch(new URL(`/copy/${name}`, request.url));
       if (!asset.ok && asset.status !== 404) throw new Error(`Could not load /copy/${name}: ${asset.status}`);
@@ -131,7 +159,7 @@ const unknownSlug = () =>
 
 async function api(request: Request, url: URL, env: Env, context: Context): Promise<Response> {
   const path = url.pathname;
-  if (path === "/api/mcp") return callMcp(request, env.ASSETS);
+  if (path === "/api/mcp") return callMcp(request, env.ASSETS, context);
   if (Object.hasOwn(PUBLIC_ROUTES, path)) return cached(PUBLIC_ROUTES[path], request, context);
   if (Object.hasOwn(ROUTES, path)) return call(ROUTES[path], request);
 
@@ -158,9 +186,8 @@ async function notFound(url: URL, env: Env): Promise<Response> {
 async function handle(request: Request, env: Env, context: Context): Promise<Response> {
   const url = new URL(request.url);
   if (/^\/+_gated(\/|$)/i.test(url.pathname)) return notFound(url, env);
-  if (/\.(mp4|webm)$/.test(url.pathname)) {
-    const asset = await env.ASSETS.fetch(request);
-    if (asset.status !== 404) return applyRange(request, asset);
+  if (Object.hasOwn(VIDEO_SIZES, url.pathname)) {
+    return applyRange(request, await env.ASSETS.fetch(request), VIDEO_SIZES[url.pathname]);
   }
   if (url.pathname.startsWith("/api/")) {
     try {

@@ -20,6 +20,7 @@ export interface ExportOptions {
 }
 
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
+const MAX_FILES = 20_000;
 const HSTS = "Strict-Transport-Security: max-age=63072000"; // Same as the live site on Vercel.
 const TEXT_PROMPT = [
   "Content-Type: text/markdown; charset=utf-8",
@@ -114,6 +115,7 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
     rule("/api/shopify/:slug/prompt", ...TEXT_PROMPT),
     rule("/api/wordpress/:slug/prompt", ...TEXT_PROMPT),
     rule("/api/wordpress/:slug/prompt-elementor", ...TEXT_PROMPT),
+    rule("/_mcp/*", noindex),
     // Preview hosts only: search engines must never list a second copy of the site.
     rule("https://:worker.:account.workers.dev/*", noindex),
     rule("https://preview.openlanding.page/*", noindex),
@@ -122,8 +124,12 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
   write("_headers", `${headers.join("\n")}\n`);
 
   const files = fs.readdirSync(outDir, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile());
+  const videos = files.filter(file => /\.(mp4|webm)$/.test(file.name)).map(file => path.join(file.parentPath, file.name));
+  fs.writeFileSync(path.join(generatedDir, "videos.json"), JSON.stringify(Object.fromEntries(videos.map(file => [
+    new URL(path.relative(outDir, file).replaceAll("\\", "/"), "https://x/").pathname, fs.statSync(file).size,
+  ]))));
   const tooBig = files.filter(file => fs.statSync(path.join(file.parentPath, file.name)).size > MAX_FILE_BYTES);
-  if (files.length > 20_000 || tooBig.length > 0 || exact.length > 2_000 || headers.length > 100) {
+  if (files.length > MAX_FILES || tooBig.length > 0 || exact.length > 2_000 || headers.length > 100) {
     throw new Error(
       `Over a Cloudflare limit: ${files.length} files, ${tooBig.length} over 25 MiB, ` +
       `${exact.length} exact redirects, ${headers.length} header rules.`,
@@ -170,6 +176,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   void exportGated(target).then(async exports => {
     await exportStars(target.outDir);
     assertNoBuildAddresses(target.outDir);
+    if (result.files + exports >= MAX_FILES) throw new Error(`Over the Cloudflare limit: ${result.files + exports} files.`);
     console.log(
       `${testCopy ? "TEST COPY (noindex)" : "REAL SITE"}: ${result.files + exports} files, ${result.redirects} redirects.`,
     );

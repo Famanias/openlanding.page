@@ -7,6 +7,11 @@ declare module "*/generated/gated.json" {
   const gated: { folder: string };
   export default gated;
 }
+declare module "*/generated/videos.json" {
+  /** Size in bytes by address. */
+  const videos: Record<string, number>;
+  export default videos;
+}
 // Provided by the Workers runtime.
 declare module "cloudflare:workers" {
   export function waitUntil(promise: Promise<unknown>): void;

@@ -5,6 +5,7 @@ const body = Uint8Array.from({ length: 200 }, (_, i) => i);
 const ask = (range?: string, extra: Record<string, string> = {}) => applyRange(
   new Request("https://x.test/a.mp4", { headers: { ...(range ? { range } : {}), ...extra } }),
   new Response(body, { headers: { "content-type": "video/mp4", etag: '"v1"' } }),
+  200,
 );
 
 describe("applyRange", () => {
@@ -13,6 +14,8 @@ describe("applyRange", () => {
     ["bytes=100-", 100, 199],
     ["bytes=-50", 150, 199],
     ["bytes=190-999", 190, 199],
+    ["bytes=50-149", 50, 149],
+    ["bytes=0-", 0, 199],
   ])("serves %s as a partial response", async (range, start, end) => {
     const response = await ask(range);
     expect(response.status).toBe(206);

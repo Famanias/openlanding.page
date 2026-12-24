@@ -33,6 +33,7 @@ beforeEach(() => {
   put("next/static/chunks/a.js", "js");
   put("public/gallery/aerune.webp", "img");
   put("public/downloads/secret.html", "private");
+  put("public/templates/aerune/a clip.mp4", "12345");
   page("/index", "home"); page("/_not-found", "missing", { status: 404 }); page("/_global-error", "error");
   page("/api/auth/session", "{}", typed("application/json"), "body");
   page("/robots.txt", "Allow: /", typed("text/plain"), "body");
@@ -64,6 +65,11 @@ describe("exportStatic", () => {
     expect(read("_next/static/chunks/a.js")).toBe("js");
     const all = fs.readdirSync(path.join(root, "out"), { recursive: true }).map(String);
     expect(all.filter(file => /rsc|meta|segments|_global-error|session|secret|^downloads/.test(file))).toEqual([]);
+  });
+
+  it("notes the size of every video for the Worker", () => {
+    run();
+    expect(JSON.parse(fs.readFileSync(path.join(root, "generated/videos.json"), "utf8"))).toEqual({ "/templates/aerune/a%20clip.mp4": 5 });
   });
 
   it("gives share images a .png name and keeps their older addresses off the Worker", () => {

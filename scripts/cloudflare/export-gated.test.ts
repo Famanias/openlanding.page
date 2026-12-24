@@ -7,6 +7,8 @@ import { GET as shopifyPrompt } from "../../src/app/api/shopify/[slug]/prompt/ro
 import { GET as wordpressPrompt } from "../../src/app/api/wordpress/[slug]/prompt/route";
 import { buildShopifyBundleFiles } from "../../src/lib/shopify/bundle-zip";
 import { loadShopifyManifest } from "../../src/lib/shopify/loader";
+import { prebuiltCall } from "../../cloudflare/mcp";
+import { handleJsonRpcPayload } from "../../src/lib/mcp/openlanding-mcp";
 import { exportGated } from "./export-gated";
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "export-gated-"));
@@ -16,7 +18,7 @@ const read = (file: string) => fs.readFileSync(path.join(root, "out", file));
 const names = async (file: string) => Object.keys((await JSZip.loadAsync(read(file))).files);
 
 beforeAll(async () => {
-  expect(await exportGated({ outDir: path.join(root, "out"), generatedDir: path.join(root, "gen"), slugs: ["calder"] })).toBe(7);
+  expect(await exportGated({ outDir: path.join(root, "out"), generatedDir: path.join(root, "gen"), slugs: ["calder"] })).toBeGreaterThan(6 + 9);
   folder = JSON.parse(fs.readFileSync(path.join(root, "gen/gated.json"), "utf8")).folder;
 });
 afterAll(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -29,8 +31,16 @@ describe("exportGated", () => {
     expect(read("api/wordpress/calder/prompt-elementor").toString())
       .toBe(await (await wordpressPrompt(ask("?format=elementor"), params)).text());
   });
-  it("prebuilds the Shopify manifest the MCP tools answer with", () => {
-    expect(JSON.parse(read("copy/shopify-manifest/calder.json").toString())).toEqual(JSON.parse(JSON.stringify(loadShopifyManifest("calder"))));
+  it("prebuilds every MCP answer exactly as the handler gives it", async () => {
+    for (const params of [
+      { name: "get_shopify_manifest", arguments: { slug: "calder" } },
+      { name: "get_webflow_section", arguments: { slug: "calder", sectionId: "section-1" } },
+      { name: "get_wordpress_prompt", arguments: { slug: "calder", builder: "elementor" } },
+    ]) {
+      const message = { jsonrpc: "2.0", id: 1, method: "tools/call", params };
+      const { body } = await handleJsonRpcPayload(JSON.stringify(message));
+      expect(read(prebuiltCall(message)!.file).toString()).toBe(JSON.stringify((body as { result: unknown }).result));
+    }
   });
   it("builds complete ZIPs in a folder nobody can guess", async () => {
     expect(folder).toMatch(/^[a-f0-9]{32}$/);
