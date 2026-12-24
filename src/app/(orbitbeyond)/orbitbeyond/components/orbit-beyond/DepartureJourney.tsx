@@ -16,7 +16,6 @@ export function DepartureJourney() {
   const userInteractedRef = useRef<boolean>(false);
 
   const [activeStageId, setActiveStageId] = useState<DepartureStage['id']>('launch');
-  const [imageSrc, setImageSrc] = useState<string>(ORBIT_ASSETS.orbitalTransit);
   const [imageFailed, setImageFailed] = useState<boolean>(false);
 
   const activeStage =
@@ -55,10 +54,6 @@ export function DepartureJourney() {
   };
 
   const handleImageError = () => {
-    if (imageSrc === ORBIT_ASSETS.orbitalTransit) {
-      setImageSrc(ORBIT_ASSETS.orbitalTransitAltPath);
-      return;
-    }
     setImageFailed(true);
   };
 
@@ -142,7 +137,7 @@ export function DepartureJourney() {
           <div className="lg:col-span-8 relative min-h-[380px] sm:min-h-[460px] rounded-[28px] sm:rounded-[36px] overflow-hidden border border-white/12 bg-[#091525] flex flex-col justify-between p-6 sm:p-8">
             {!imageFailed && (
               <img
-                src={imageSrc}
+                src={ORBIT_ASSETS.orbitalTransit}
                 alt="Curved spacecraft observation window looking out over Earth's glowing blue atmospheric limb in deep space."
                 loading="lazy"
                 decoding="async"

@@ -945,10 +945,10 @@
         "ol-vendor-motion-14.js",
         "ol-vendor-gsap-315.js"
       ],
-      "entryBytes": 74467,
+      "entryBytes": 73387,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6308,
-        "ol-vendor-react-19.js": 224034,
+        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142,
         "ol-vendor-gsap-315.js": 116446
       },
@@ -973,7 +973,7 @@
         "ol-vendor-motion-14.js",
         "ol-vendor-three-186.js"
       ],
-      "entryBytes": 96040,
+      "entryBytes": 95986,
       "vendorBytes": {
         "ol-vendor-host-v1.js": 6308,
         "ol-vendor-react-19.js": 224034,

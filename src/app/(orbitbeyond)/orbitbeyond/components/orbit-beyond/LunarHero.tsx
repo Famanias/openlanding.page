@@ -24,7 +24,6 @@ export function LunarHero({ onReserveClick, onExploreJourneyClick }: LunarHeroPr
 
   const [teaserModalOpen, setTeaserModalOpen] = useState(false);
   const [videoUnavailable, setVideoUnavailable] = useState(false);
-  const [modalVideoSrc, setModalVideoSrc] = useState<string>(ORBIT_ASSETS.heroVideo);
 
   const teaserTriggerRef = useRef<HTMLButtonElement | null>(null);
   const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -95,10 +94,6 @@ export function LunarHero({ onReserveClick, onExploreJourneyClick }: LunarHeroPr
   };
 
   const handleModalVideoError = () => {
-    if (modalVideoSrc === ORBIT_ASSETS.heroVideo) {
-      setModalVideoSrc(ORBIT_ASSETS.heroVideoAltPath);
-      return;
-    }
     setVideoUnavailable(true);
     setTeaserModalOpen(false);
   };
@@ -262,7 +257,7 @@ export function LunarHero({ onReserveClick, onExploreJourneyClick }: LunarHeroPr
               <div className="relative aspect-video w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-[#030812] border border-white/10">
                 <video
                   ref={modalVideoRef}
-                  src={modalVideoSrc}
+                  src={ORBIT_ASSETS.heroVideo}
                   poster={ORBIT_ASSETS.heroPoster}
                   controls
                   autoPlay

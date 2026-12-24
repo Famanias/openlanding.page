@@ -71,18 +71,6 @@ Create or select a Variable Collection named **`Poppy Patch Tokens`**, then crea
 - `logo-mushroom.png` (image/png) — https://www.openlanding.page/templates/poppypatch/logo-mushroom.png (Template media asset)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/poppypatch/preview-1600.webp (Template media asset)
 - `stamp-grow-happy.png` (image/png) — https://www.openlanding.page/templates/poppypatch/stamp-grow-happy.png (Template media asset)
-- `cutout-coral-oysters.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/cutout-coral-oysters.png (Template media asset)
-- `cutout-cream-mushrooms.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/cutout-cream-mushrooms.png (Template media asset)
-- `cutout-gardener.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/cutout-gardener.png (Template media asset)
-- `cutout-lilac-mushrooms.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/cutout-lilac-mushrooms.png (Template media asset)
-- `cutout-lower-coral.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/cutout-lower-coral.png (Template media asset)
-- `cutout-side-oysters.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/cutout-side-oysters.png (Template media asset)
-- `hero-kit-main.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/hero-kit-main.png (Template media asset)
-- `kit-first-sprout.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/kit-first-sprout.png (Template media asset)
-- `kit-kitchen-garden.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/kit-kitchen-garden.png (Template media asset)
-- `kit-oyster-party.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/kit-oyster-party.png (Template media asset)
-- `logo-mushroom.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/logo-mushroom.png (Template media asset)
-- `stamp-grow-happy.png` (image/png) — https://www.openlanding.page/templates/poppypatch/cutouts/stamp-grow-happy.png (Template media asset)
 
 ---
 

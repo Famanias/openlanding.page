@@ -84,6 +84,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", has: [{ type: "host", value: APEX_HOST_REGEX }], destination: `${SITE_URL}/:path*`, permanent: true },
       { source: "/templates", destination: "/landing-page-templates", permanent: true },
+      // Duplicate folders removed from public/; live pages and copied prompts still link to them.
+      { source: "/templates/forum/forum/:file", destination: "/templates/forum/:file", permanent: true },
+      { source: "/templates/orbitbeyond/orbit-beyond/:file", destination: "/templates/orbitbeyond/:file", permanent: true },
       ...templateRouting.redirects,
     ];
   },

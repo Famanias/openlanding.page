@@ -149,12 +149,6 @@
       "role": "Template media asset"
     },
     {
-      "fileName": "aurel-hero-reference.png",
-      "publicPath": "https://www.openlanding.page/templates/aurel/aurel-hero-reference.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
       "fileName": "aurel-hero-watch.png",
       "publicPath": "https://www.openlanding.page/templates/aurel/aurel-hero-watch.png",
       "contentType": "image/png",
@@ -187,12 +181,6 @@
     {
       "fileName": "media_1793742781241_b8720c27.png",
       "publicPath": "https://www.openlanding.page/templates/aurel/media_1793742781241_b8720c27.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "media_1793742903182_8e1cad45.png",
-      "publicPath": "https://www.openlanding.page/templates/aurel/media_1793742903182_8e1cad45.png",
       "contentType": "image/png",
       "role": "Template media asset"
     },

@@ -51,8 +51,8 @@ test('formatMissionBriefText includes mandatory concept demo disclaimer and sele
 });
 
 test('Asset paths and scene data structures are complete and valid', () => {
-  assert.equal(ORBIT_ASSETS.heroPoster, '/templates/orbitbeyond/orbit-beyond/01-hero-lunar-clean.webp');
-  assert.equal(ORBIT_ASSETS.heroVideo, '/templates/orbitbeyond/orbit-beyond/02-hero-lunar-loop.mp4');
+  assert.equal(ORBIT_ASSETS.heroPoster, '/templates/orbitbeyond/01-hero-lunar-clean.webp');
+  assert.equal(ORBIT_ASSETS.heroVideo, '/templates/orbitbeyond/02-hero-lunar-loop.mp4');
   assert.equal(DEPARTURE_STAGES.length, 3);
   assert.equal(HABITAT_HOTSPOTS.length, 3);
   assert.equal(ITINERARY_DAYS.length, 3);

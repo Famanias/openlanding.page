@@ -92,18 +92,6 @@
       "role": "Gallery preview capture"
     },
     {
-      "fileName": "media_1794194592847_a9b4e794.jpg",
-      "publicPath": "https://www.openlanding.page/templates/holloway/media_1794194592847_a9b4e794.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "media_1794194594829_37ab8701.jpg",
-      "publicPath": "https://www.openlanding.page/templates/holloway/media_1794194594829_37ab8701.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
       "fileName": "media_1794194704917_4d1b5c9a.jpg",
       "publicPath": "https://www.openlanding.page/templates/holloway/media_1794194704917_4d1b5c9a.jpg",
       "contentType": "image/jpeg",
@@ -170,12 +158,6 @@
       "role": "Template media asset"
     },
     {
-      "fileName": "media_1794195490262_2df90160.jpg",
-      "publicPath": "https://www.openlanding.page/templates/holloway/media_1794195490262_2df90160.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
       "fileName": "preview-1600.webp",
       "publicPath": "https://www.openlanding.page/templates/holloway/preview-1600.webp",
       "contentType": "image/webp",
@@ -184,12 +166,6 @@
     {
       "fileName": "r1-footer.png",
       "publicPath": "https://www.openlanding.page/templates/holloway/r1-footer.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "r1-hero.png",
-      "publicPath": "https://www.openlanding.page/templates/holloway/r1-hero.png",
       "contentType": "image/png",
       "role": "Template media asset"
     },

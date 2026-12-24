@@ -78,12 +78,6 @@
       "role": "Template media asset"
     },
     {
-      "fileName": "distilled-hero.png",
-      "publicPath": "https://www.openlanding.page/templates/glyphwork/distilled-hero.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
       "fileName": "distilled-inspector.png",
       "publicPath": "https://www.openlanding.page/templates/glyphwork/distilled-inspector.png",
       "contentType": "image/png",
@@ -200,18 +194,6 @@
     {
       "fileName": "header-reference.webp",
       "publicPath": "https://www.openlanding.page/templates/glyphwork/glyphwork/header-reference.webp",
-      "contentType": "image/webp",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "02-application-poster.webp",
-      "publicPath": "https://www.openlanding.page/assets/glyphwork/02-application-poster.webp",
-      "contentType": "image/webp",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "03-application-packaging.webp",
-      "publicPath": "https://www.openlanding.page/assets/glyphwork/03-application-packaging.webp",
       "contentType": "image/webp",
       "role": "Template media asset"
     },

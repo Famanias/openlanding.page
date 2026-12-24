@@ -71,7 +71,6 @@ Create or select a Variable Collection named **`nexus Tokens`**, then create the
 - `image_a2e09f4a.png` (image/png) — https://www.openlanding.page/templates/nexus/image_a2e09f4a.png (Template media asset)
 - `marketer.webp` (image/webp) — https://www.openlanding.page/templates/nexus/marketer.webp (Template media asset)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/nexus/preview-1600.webp (Template media asset)
-- `preview-source.png` (image/png) — https://www.openlanding.page/templates/nexus/preview-source.png (Template media asset)
 
 ---
 

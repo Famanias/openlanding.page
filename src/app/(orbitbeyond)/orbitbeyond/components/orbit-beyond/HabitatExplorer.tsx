@@ -16,7 +16,6 @@ export function HabitatExplorer() {
   const frameRef = useRef<HTMLDivElement | null>(null);
 
   const [activeHotspotId, setActiveHotspotId] = useState<HabitatHotspot['id']>('lounge');
-  const [imageSrc, setImageSrc] = useState<string>(ORBIT_ASSETS.habitatInterior);
   const [imageFailed, setImageFailed] = useState<boolean>(false);
 
   const activeHotspot =
@@ -49,10 +48,6 @@ export function HabitatExplorer() {
   }, [prefersReducedMotion]);
 
   const handleImageError = () => {
-    if (imageSrc === ORBIT_ASSETS.habitatInterior) {
-      setImageSrc(ORBIT_ASSETS.habitatInteriorAltPath);
-      return;
-    }
     setImageFailed(true);
   };
 
@@ -120,7 +115,7 @@ export function HabitatExplorer() {
           <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden">
             {!imageFailed ? (
               <img
-                src={imageSrc}
+                src={ORBIT_ASSETS.habitatInterior}
                 alt="Interior of the Orbit & Beyond lunar habitat showing the warm amber Earthrise Lounge on the left, central dual-tier Sleep Pod berths, and right-side Observation Deck window looking out at the Moon and Earth."
                 loading="lazy"
                 decoding="async"

@@ -46,6 +46,8 @@ describe("template URL routing", () => {
     });
     expect(redirects.slice(1)).toEqual([
       { source: "/templates", destination: "/landing-page-templates", permanent: true },
+      { source: "/templates/forum/forum/:file", destination: "/templates/forum/:file", permanent: true },
+      { source: "/templates/orbitbeyond/orbit-beyond/:file", destination: "/templates/orbitbeyond/:file", permanent: true },
       ...rules.redirects,
     ]);
     expect(await nextConfig.rewrites!()).toEqual({ beforeFiles: [], afterFiles: rules.rewrites, fallback: [] });
