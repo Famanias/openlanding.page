@@ -66,17 +66,13 @@ describe("discovery surfaces", () => {
     }
   }, 15000);
 
-  it("robots blocks training-only crawlers and allows the rest plus /api/mcp while disallowing private /api/ routes", () => {
+  it("robots allows every crawler, including AI training ones, plus /api/mcp while disallowing private /api/ routes", () => {
     const result = robots();
     expect(result.sitemap).toBe("https://www.openlanding.page/sitemap.xml");
     const rules = [result.rules].flat();
     const rulesFor = (bot: string) => rules.filter(rule => [rule.userAgent].flat().includes(bot));
-    for (const bot of ["GPTBot", "CCBot", "Applebot-Extended"]) {
-      expect(rulesFor(bot), bot).toHaveLength(1);
-      expect(rulesFor(bot)[0].disallow, bot).toBe("/");
-      expect(rulesFor(bot)[0].allow, bot).toBeUndefined();
-    }
-    for (const bot of ["*", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "meta-webindexer"]) {
+    expect(rules.flatMap(rule => rule.disallow ?? [])).not.toContain("/");
+    for (const bot of ["*", "GPTBot", "CCBot", "Applebot-Extended", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "meta-webindexer"]) {
       expect(rulesFor(bot), bot).toHaveLength(1);
       expect([rulesFor(bot)[0].allow].flat(), bot).toContain("/api/mcp");
       expect([rulesFor(bot)[0].disallow].flat(), bot).toContain("/api/");
