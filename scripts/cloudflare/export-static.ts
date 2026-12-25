@@ -21,7 +21,7 @@ export interface ExportOptions {
 }
 
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
-const MAX_FILES = 20_000;
+export const MAX_FILES = 20_000;
 const HSTS = "Strict-Transport-Security: max-age=63072000"; // Same as the live site on Vercel.
 const TEXT_PROMPT = [
   "Content-Type: text/markdown; charset=utf-8",

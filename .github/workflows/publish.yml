@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # To see which branches may use the environment.
 
 # One run at a time. A newer run replaces a waiting one and never stops a running one.
 concurrency:
@@ -25,6 +26,16 @@ jobs:
     # The secrets live in this environment, which only lets master use them.
     environment: cloudflare
     steps:
+      # GitHub creates a missing environment without limits. Then every branch could use the secrets.
+      - name: Check that only master can use the secrets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rule="repos/$GITHUB_REPOSITORY/environments/cloudflare"
+          if [ "$(gh api "$rule" --jq .deployment_branch_policy.custom_branch_policies)" != true ] ||
+            [ "$(gh api "$rule/deployment-branch-policies" --jq '[.branch_policies[] | "\(.type) \(.name)"] | join(",")')" != "branch master" ]; then
+            echo "::error::The environment cloudflare is not limited to the branch master. See docs/publishing.md."; exit 1
+          fi
       - name: Check that every secret is set
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

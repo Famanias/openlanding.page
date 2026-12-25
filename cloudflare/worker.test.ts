@@ -71,3 +71,10 @@ it("redirects an old address typed with capitals, and nothing else", async () =>
   expect([response.status, response.headers.get("location")]).toEqual([308, "/mega-city?utm_source=x"]);
   expect((await ask("/Mega-City")).status).toBe(404);
 });
+
+it("marks every answer with the release it belongs to", async () => {
+  for (const address of ["/api/auth/session", "/no-such-page"]) {
+    const answer = await worker.fetch(new Request(`https://www.openlanding.page${address}`), { ASSETS, RELEASE: "r1" }, { waitUntil: () => {} });
+    expect(answer.headers.get("X-Release")).toBe("r1");
+  }
+});

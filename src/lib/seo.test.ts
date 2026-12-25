@@ -103,6 +103,8 @@ describe("discovery surfaces", () => {
       expect(txt).toContain(`Details: https://www.openlanding.page/landing-page-templates/${t.slug}`);
       expect(fs.existsSync(path.join("public/copy", `${t.slug}-prompt.md`)), t.slug).toBe(true);
     }
+    // Written out: templatePath itself could be wrong.
+    for (const address of ["/mega-city)", "/loyly-and-alder)"]) expect(txt).toContain(address);
     const full = buildLlmsFullTxt();
     expect(full.length).toBeGreaterThan(txt.length);
     for (const t of PUBLIC_TEMPLATES) expect(full).toContain(`- Details: https://www.openlanding.page/landing-page-templates/${t.slug}`);

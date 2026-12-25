@@ -31,6 +31,8 @@ interface Env {
   ASSETS: Assets;
   /** Private template downloads. The test copy has no such binding, so its downloads answer 503. */
   DOWNLOADS?: DownloadsBucket;
+  /** Set by scripts/cloudflare/publish.ts, which must be able to tell which version answered. */
+  RELEASE?: string;
 }
 interface Context { waitUntil(promise: Promise<unknown>): void }
 type Handler = (request: NextRequest, context: { params: Promise<{ slug: string }> }) => Promise<Response> | Response;
@@ -193,6 +195,7 @@ const worker = {
     const response = await handle(request, env, context);
     const copy = new Response(response.body, response);
     copy.headers.set("Strict-Transport-Security", "max-age=63072000"); // _headers covers static files only.
+    if (env.RELEASE) copy.headers.set("X-Release", env.RELEASE);
     if (new URL(request.url).hostname === LIVE_HOST) return copy;
     copy.headers.set("X-Robots-Tag", "noindex, nofollow");
     copy.headers.set("X-Served-By", "worker"); // Lets tests see which responses ran code.
