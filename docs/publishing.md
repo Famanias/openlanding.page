@@ -8,7 +8,7 @@ A push to `master` on GitHub publishes the site to Cloudflare by itself. The ste
 1. Merge or push to `master`.
 2. On GitHub, open **Actions > Publish**. A green run means the new version is live and was checked.
 
-Pull requests, forks and other branches never publish and never get the secrets.
+Pull requests, forks and other branches never publish. Forks never get the secrets. Other branches are kept from them only while the environment `cloudflare` allows just the branch `master`.
 
 The new version first gets 0% of the visitors. The run checks it there, and only then gives it to everyone. After that it checks once more.
 
@@ -27,7 +27,7 @@ In almost every case visitors still get the version from before. Open the failed
 | `live pages are missing from this build` | Restore the pages. If you removed them on purpose, add a redirect for each in `next.config.ts`. |
 | `Build addresses in ... exported files` | A page or share image points to localhost. Give that template's layout the right `metadataBase`. |
 | `The following required secrets have not been set` | Set that secret on the Worker `openlanding-site` in Cloudflare. |
-| `... in this build is blank` or `has noindex` | The page is empty or hidden from search engines. Fix the page. Nothing was uploaded. |
+| `... in this build is blank` or `have noindex` | A page is empty, or hidden from search engines. Only `/404` and `/login` may be hidden. Fix the page. Nothing was uploaded. |
 | `Not published. The previous version is active.` | The new version failed its check and was taken back. The line above says which address failed. |
 | `Not published. Visitors still get the previous version` | The same, but Cloudflare may still list the new version at 0%. That harms nobody, and the next publish replaces it. |
 | `Visitors are split between versions` | Someone gave two versions a share. In Cloudflare, give one of them 100%, then re-run. |
@@ -61,4 +61,4 @@ The secrets are in the GitHub environment `cloudflare`, which only `master` can 
 | `CLOUDFLARE_API_TOKEN` | Workers **Editor**, only for the Worker `openlanding-site` |
 | `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | **Object Read only**, only for the bucket `openlanding-downloads-private` |
 
-The cache does not need clearing: Cloudflare keeps each version's files apart.
+The cache does not need clearing: Cloudflare keeps each version's files apart. Vote and download counts are the exception: they can be up to 2 hours old.

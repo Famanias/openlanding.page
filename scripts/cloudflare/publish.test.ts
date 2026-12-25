@@ -19,6 +19,8 @@ let alter: Alter;
 let onDeploy: (next: Share, apply: () => void) => void;
 let ignoreHeader: boolean;
 let waits: number;
+/** Good counts by full address, shared by all versions, as in the Worker's cached(). Off unless a test sets it. */
+let stored: Map<string, string> | undefined;
 
 const TEXT = "Words that visitors can read. ".repeat(50);
 const HOME = `<link href="/_next/static/home.css"><script src="/_next/static/shared.js"></script>${TEXT}`;
@@ -62,10 +64,12 @@ const run = (commit: string) => publish({
   },
   fetch: (async (input: string, init?: RequestInit) => {
     const { pathname } = new URL(input);
+    const counts = pathname === "/api/votes" || pathname === "/api/downloads";
     const wanted = /^openlanding-site="(.+)"$/.exec(new Headers(init?.headers).get("Cloudflare-Workers-Version-Overrides") ?? "")?.[1];
     const id = wanted && wanted in share && !ignoreHeader ? wanted : live();
     const site = sites[id];
-    const answer = alter(pathname, id === commit) ?? ({
+    const kept = stored?.get(input);
+    const answer = kept ? reply(kept) : alter(pathname, id === commit) ?? ({
       "/api/votes": () => reply(json({ calder: { up: 1, down: 0 } })),
       "/api/downloads": () => reply(json({ calder: 3 })),
       "/api/downloads/calder": () => reply("", 401),
@@ -76,6 +80,7 @@ const run = (commit: string) => publish({
       const body = site[pathname] ?? site[`${pathname === "/" ? "/index" : pathname}.html`];
       return reply(body ?? "", body === undefined ? 404 : 200);
     })();
+    if (counts && answer.status === 200) stored?.set(input, await answer.clone().text());
     // The mark comes from _headers for files and from the Worker's variable for the rest. Both must be the uploaded one.
     const mark = pathname.startsWith("/api/") ? site.mark : /X-Release: (.+)/.exec(site["/_headers"] ?? "")?.[1];
     if (mark && !answer.headers.has("x-release")) answer.headers.set("x-release", mark);
@@ -100,6 +105,7 @@ beforeEach(() => {
   onDeploy = () => {};
   ignoreHeader = false;
   waits = 0;
+  stored = undefined;
   for (const method of ["log", "warn", "error"] as const) vi.spyOn(console, method).mockImplementation(() => {});
 });
 afterEach(() => {
@@ -130,8 +136,9 @@ describe("publish", () => {
   it.each([
     ["a blank home page", "index", "<script>x</script>", "index.html in this build is blank or nearly blank."],
     ["an error text as home page", "index", "Application error", "index.html in this build is blank or nearly blank."],
-    ["noindex on the home page", "index", `<meta name="robots" content="noindex"/>${TEXT}`, "index.html in this build has noindex"],
-    ["noindex on a gallery page", "landing-page-templates/calder", `<meta content="none" name="googlebot">${TEXT}`, "calder.html in this build has noindex"],
+    ["noindex on the home page", "index", `<meta name="robots" content="noindex"/>${TEXT}`, "1 pages in this build have noindex, which hides them from search engines: index.html"],
+    ["noindex on a gallery page", "landing-page-templates/calder", `<meta content="none" name="googlebot">${TEXT}`, "noindex, which hides them from search engines: landing-page-templates/calder.html"],
+    ["noindex on a page that is not checked live", "about", `<meta name="robots" content="noindex, nofollow">${TEXT}`, "noindex, which hides them from search engines: about.html"],
   ])("refuses a build with %s before uploading", async (_name, page, html, message) => {
     build("b");
     put(`out/${page}.html`, html);
@@ -176,6 +183,22 @@ describe("publish", () => {
     await expect(run("b")).rejects.toThrow("The previous version is active.");
     expect(problem()).toContain("was not answered by the new version");
     expect(share).toEqual({ old: 100 });
+  });
+
+  it("allows noindex on the login and 404 pages only", async () => {
+    build("b", [...PAGES, "login", "404"]);
+    for (const page of ["login", "404"]) put(`out/${page}.html`, '<meta name="robots" content="noindex"/>');
+    await run("b");
+    expect(share).toEqual({ b: 100 });
+  });
+
+  it.each(["/api/votes", "/api/downloads"])("does not take a stored answer of the old version for the new one's: %s", async address => {
+    build("b");
+    stored = new Map();
+    alter = (asked, isNew) => (isNew && asked === address ? reply("", 503) : undefined);
+    await expect(run("b")).rejects.toThrow("Not published. The previous version is active.");
+    expect(problem()).toContain(`failed at 0% of the visitors: ${address} gives no counts`);
+    expect(commands).toEqual(["upload b", "old@100% b@0%", "old@100%"]);
   });
 
   it("waits for a slow location before it judges", async () => {

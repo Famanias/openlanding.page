@@ -30,12 +30,19 @@ const GO_BACK_TRIES = 5;
 /** Home, a gallery page, a template and an imported template. */
 const CHECKED_PAGES = { "/": "index.html", "/landing-page-templates/calder": "landing-page-templates/calder.html", "/templates/calder": "templates/calder.html", "/templates/velora": "templates/velora.html" };
 
-/** Says why visitors or search engines could not use a finished page. A comparison with the build cannot see a fault in the build. */
-function pageFault(html: string): string | null {
-  const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>|<[^>]+>/gi, " ").replace(/\s+/g, " ");
-  if (text.length < 1000) return "is blank or nearly blank";
-  const hidden = (html.match(/<meta\b[^>]*>/gi) ?? []).some(tag => /\bname=["']?(robots|googlebot)\b/i.test(tag) && /\b(noindex|none)\b/i.test(tag));
-  return hidden ? "has noindex, which hides it from search engines" : null;
+/** The only pages that search engines should not list. */
+const HIDDEN_PAGES = ["404.html", "login.html"];
+
+/** Refuses a build with a blank main page, or with any page hidden from search engines by mistake. A comparison with the build cannot see that. */
+export function assertGoodPages(outDir: string): void {
+  const read = (file: string) => fs.readFileSync(path.join(outDir, file), "utf8");
+  for (const file of Object.values(CHECKED_PAGES)) {
+    const text = read(file).replace(/<(script|style)\b[\s\S]*?<\/\1>|<[^>]+>/gi, " ").replace(/\s+/g, " ");
+    if (text.length < 1000) throw new Error(`${file} in this build is blank or nearly blank.`);
+  }
+  const hidden = listFiles(outDir).filter(file => file.endsWith(".html") && !HIDDEN_PAGES.includes(file) && (read(file).match(/<meta\b[^>]*>/gi) ?? [])
+    .some(tag => /\bname=["']?(robots|googlebot)\b/i.test(tag) && /\b(noindex|none)\b/i.test(tag)));
+  if (hidden.length > 0) throw new Error(`${hidden.length} pages in this build have noindex, which hides them from search engines: ${hidden.slice(0, 20).join(", ")}`);
 }
 
 type Counts = Record<string, unknown> | null;
@@ -66,10 +73,7 @@ export async function publish({ outDir, generatedDir, commit, wrangler, upload, 
   };
   const built = (file: string) => fs.readFileSync(path.join(outDir, file));
 
-  for (const file of Object.values(CHECKED_PAGES)) {
-    const fault = pageFault(built(file).toString());
-    if (fault) throw new Error(`${file} in this build ${fault}.`);
-  }
+  assertGoodPages(outDir);
 
   const reply = await getOld(`/release.json?${commit}`);
   // 404: the live version was published by hand, before this file existed.
@@ -135,7 +139,7 @@ export async function publish({ outDir, generatedDir, commit, wrangler, upload, 
     return answer;
   };
   const countsWork = async (address: string, init?: RequestInit) => {
-    const answer = await (init ? ask : get)(`${address}?${mark}`, init); // The mark keeps older stored copies out.
+    const answer = await (init ? ask : get)(`${address}?${randomUUID()}`, init); // The Worker stores answers per address, for all versions.
     return answer.status === 200 && COUNTS[address](await answer.json().catch(() => null) as Counts);
   };
   const downBefore = new Set<string>();
