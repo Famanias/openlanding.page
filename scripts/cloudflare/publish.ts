@@ -103,8 +103,9 @@ export async function publish({ outDir, generatedDir, commit, wrangler, upload, 
   console.log(`Live: ${commit}, version ${version}. To go back: version ${previous.join(" ")}.`);
 }
 
-/** Build logs are public. Wrangler lists new files, and the signed-in files' folder name must stay unknown. */
-export const publicLog = (output: string) => output.split("\n").filter(line => !line.includes("_gated")).join("\n");
+/** Build logs are public. Wrangler can list the signed-in files' secret folder and, on errors, the account's email address. */
+export const publicLog = (output: string) => output.split("\n").filter(line => !line.includes("_gated")).join("\n")
+  .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "(email hidden)");
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const outputFile = path.join(os.tmpdir(), `wrangler-${process.pid}.ndjson`);

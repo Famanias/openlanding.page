@@ -124,8 +124,9 @@ describe("publish", () => {
     await expect(run("b")).rejects.toThrow(`live has ${firstRelease.pages.length}`);
   });
 
-  it("keeps the signed-in files' folder name out of public logs", () => {
+  it("keeps the signed-in files' folder name and email addresses out of public logs", () => {
     expect(publicLog("+ /_gated/0123abcd/shopify/calder.zip\nWorker Version ID: x")).toBe("Worker Version ID: x");
+    expect(publicLog("Account: Some.One@example.com's Account")).toBe("Account: (email hidden)'s Account");
   });
 });
 
