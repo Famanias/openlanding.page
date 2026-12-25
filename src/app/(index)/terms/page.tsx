@@ -74,8 +74,8 @@ export default function TermsPage() {
             Authenticated downloads on <code>/api/downloads/[slug]</code> enforce per-user burst
             rate limits (<strong>30 requests per minute</strong> on non-local traffic; separate
             minute and daily limits apply to aggregate tracking and voting endpoints). You must not
-            bypass authentication gates, share or mirror short-lived presigned Cloudflare R2 URLs,
-            bulk-scrape download endpoints, or interfere with service availability.
+            bypass authentication gates, share authenticated session cookies or temporary download
+            links, bulk-scrape download endpoints, or interfere with service availability.
           </p>
         </section>
 
