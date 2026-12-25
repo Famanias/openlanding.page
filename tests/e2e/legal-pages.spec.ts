@@ -6,9 +6,6 @@ const SCREENSHOT_DIR = path.resolve(process.cwd(), ".openlanding-page/legal-qa")
 
 function trackErrors(page: Page) {
   const errors: string[] = [];
-  page.route("**/_vercel/insights/script.js", (route) =>
-    route.fulfill({ status: 200, contentType: "application/javascript", body: "" }),
-  );
   page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
   page.on("console", (msg) => {
     if (msg.type() === "error") errors.push(`console.error: ${msg.text()}`);

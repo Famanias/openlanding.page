@@ -34,7 +34,7 @@ export default function PrivacyPage() {
             require no account. Downloading template files uses free Google or GitHub sign-in, and
             this policy explains what we collect, store, and share.
           </p>
-          <p className="community-snapshot-meta">Last updated: December 2026</p>
+          <p className="community-snapshot-meta">Last updated: December 25, 2026</p>
         </header>
 
         <section className="community-legal-section" aria-labelledby="privacy-oauth-account-heading">
@@ -42,8 +42,8 @@ export default function PrivacyPage() {
           <ul>
             <li>
               <strong>Google OAuth:</strong> Requests <code>openid email profile</code> scopes,
-              rejects accounts where <code>email_verified</code> is false, and only stores avatar
-              URLs served from <code>googleusercontent.com</code>.
+              ignores your email address if <code>email_verified</code> is false, and only stores
+              avatar URLs served from <code>googleusercontent.com</code>.
             </li>
             <li>
               <strong>GitHub OAuth:</strong> Requests <code>read:user user:email</code> scopes,
@@ -118,7 +118,8 @@ export default function PrivacyPage() {
             <li>
               <strong><code>olp_utm</code>:</strong> First-party, <code>SameSite=Lax</code>,{" "}
               <code>Secure</code> (on HTTPS), 30-day attribution cookie capped at 2 KB storing
-              compact first-touch and last-touch UTM and AI referral parameters.
+              compact first-touch and last-touch UTM, Meta campaign, <code>fbclid</code>, landing
+              path, and AI referral values.
             </li>
             <li>
               <strong><code>olp_vid</code>:</strong> HttpOnly, <code>SameSite=Lax</code>,{" "}
@@ -135,15 +136,24 @@ export default function PrivacyPage() {
               <strong>Browser storage:</strong> <code>olp:ai-source</code> in{" "}
               <code>localStorage</code> / <code>sessionStorage</code> (7-day AI referral
               classification), <code>olp:template-bar:dismissed</code> in{" "}
-              <code>localStorage</code> (live-demo info bar dismissal), and{" "}
+              <code>localStorage</code> (live-demo info bar dismissal),{" "}
+              <code>olp:hire-popup-dismissed</code> in <code>sessionStorage</code> (popup
+              dismissal), <code>olp-votes-v1</code> in <code>localStorage</code> (your votes), and{" "}
               <code>olp-fresh-votes</code> and <code>olp-fresh-downloads</code> in{" "}
               <code>localStorage</code> (only the time of your last vote or download, so your next
-              visit loads up-to-date counts).
+              visit loads up-to-date counts). Some live template demos also keep their own demo data
+              in your browser.
             </li>
             <li>
-              <strong>Analytics &amp; rate-limit counters:</strong> Pageviews use cookieless Vercel
-              Web Analytics. Aggregate download counters and rate limits in Redis use daily rotating
-              keyed IP hashes and never store raw IP addresses.
+              <strong>Visitor analytics:</strong> Every page except the live template demos uses
+              Cloudflare Web Analytics. It sets no cookies and stores nothing in your browser. Your
+              browser sends Cloudflare the page address (without search text or campaign tags), the
+              page you came from, page speed measurements, and your browser and operating system
+              versions.
+            </li>
+            <li>
+              <strong>Rate limits:</strong> Rate limits in Redis use daily rotating keyed IP hashes,
+              or your account ID for signed-in HTML downloads, and never store raw IP addresses.
             </li>
           </ul>
         </section>
@@ -156,15 +166,18 @@ export default function PrivacyPage() {
               <code>user_identities</code>, and <code>download_events</code>.
             </li>
             <li>
-              <strong>Cloudflare R2:</strong> Private object storage bucket serving 60-second
-              presigned HTML download URLs after authentication checks.
+              <strong>Cloudflare:</strong> Hosts this website and its API, delivers its pages and
+              files, and provides cookieless visitor analytics (Cloudflare Web Analytics) and the
+              Turnstile spam check on the community submission form. HTML downloads are kept in a
+              private Cloudflare R2 storage bucket and sent to you after authentication checks.
             </li>
             <li>
               <strong>Upstash Redis:</strong> Stores rate-limit windows, community votes, and
               PII-free aggregate download and event counters.
             </li>
             <li>
-              <strong>Vercel:</strong> Application hosting and cookieless Web Analytics.
+              <strong>Vercel:</strong> Only redirects visits from <code>openlanding.page</code>{" "}
+              to <code>www.openlanding.page</code>.
             </li>
             <li>
               <strong>FormSubmit:</strong> Delivers optional footer template request and private

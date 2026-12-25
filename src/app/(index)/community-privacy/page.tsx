@@ -123,7 +123,7 @@ export default function CommunityPrivacyPage() {
             <li>
               <strong>Cookies &amp; infrastructure:</strong> Uses <code>olp_session</code>,{" "}
               <code>olp_oauth_state</code>, and <code>olp_utm</code> cookies; private{" "}
-              <strong>Cloudflare R2</strong> presigned downloads; <strong>Upstash Redis</strong>{" "}
+              <strong>Cloudflare R2</strong> download storage; <strong>Upstash Redis</strong>{" "}
               rate limits and aggregate counters; and optional best-effort forwarding to{" "}
               <code>whop-roas-tracker</code> when configured.
             </li>
