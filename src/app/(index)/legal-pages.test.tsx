@@ -63,6 +63,14 @@ describe("site-wide legal pages", () => {
     }
   });
 
+  it("TermsPage Section 3 prohibits sharing session cookies or temporary download links without presigned R2 wording", () => {
+    const html = renderToStaticMarkup(<TermsPage />);
+    expect(html).toContain(
+      "You must not bypass authentication gates, share authenticated session cookies or temporary download links, bulk-scrape download endpoints, or interfere with service availability.",
+    );
+    expect(html).not.toContain("presigned Cloudflare R2 URLs");
+  });
+
   it("CommunityPrivacyPage Section 4 aligns with site-wide /privacy disclosures", () => {
     const html = renderToStaticMarkup(<CommunityPrivacyPage />);
     for (const token of [
