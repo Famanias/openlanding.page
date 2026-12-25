@@ -52,7 +52,11 @@ Create or select a Variable Collection named **`Cyberpunk Megacity Tokens`**, th
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): Build a complete, responsive, interaction-rich landing page for **Cyberpunk Megacity** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+1. **Cityscape Canvas (`CyberpunkCityscape.tsx`)** (`section-1`, mode: `hybrid-embed`): Full-bleed responsive canvas driving the intro sequence (`scene/introTimeline.ts`), subtle pointer parallax, and continuous 60fps simulation.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+2. **Layered Architectural Skyline (`scene/cityLayers.ts` & `scene/textures.ts`)** (`section-2`, mode: `native-whtml`): Depth-sorted parallax tiers of brutalist megastructures, rooftop antennas, illuminated window grids, and procedural surface grain.
+3. **Elevated Railway & Articulated Trains (`scene/railwayMath.ts` & `scene/railwayRenderer.ts`)** (`section-3`, mode: `native-whtml`): Pure curve mathematics (`railwayMath.ts`) guiding multi-car articulated commuter trains smoothly along sweeping elevated tracks with synchronized headlamp cones and window glows.
+4. **Atmosphere & Dynamic Effects (`scene/atmosphereShader.ts` & `scene/dynamicEffects.ts`)** (`section-4`, mode: `native-whtml`): Layered aerial perspective, drifting mist bands, beacon blinks, and distant transit lights creating living depth.
 
 ---
 

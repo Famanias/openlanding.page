@@ -112,8 +112,32 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Autonomous legged and wheeled inspection fleets patrolling energy substations, hydroelectric dams, and remote coastal corridors.",
+      "title": "Top bar",
+      "summary": "(fixed, 68px, solid black): logo, section links, outline \"Expedition list\" button.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero",
+      "summary": "(100svh): K2 photo under a black gradient. Bottom-left: mono kicker, display h1 \"Built above the treeline.\", lead paragraph, buttons \"Begin the ascent\" (solid white) and \"Expedition lookbook\" (outline).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "The ascent",
+      "summary": "- **Desktop:** two columns. The left is a `position: sticky` stage (100svh under the bar). The right holds 7 chapters, each at least 100svh.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Footer",
+      "summary": "## The stage",
       "deliveryMode": "native-whtml",
       "cssSelectors": []
     }

@@ -241,23 +241,62 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Larkmoor — an 18-hole private coastal links golf course on Northmere Coast available for full-day tournaments, private rounds, and casual twilight outings.",
+      "title": "Header & Hero (`Header.tsx`, `LarkmoorLogo.tsx`, `HeroSection.tsx`)",
+      "summary": "Refined sticky header with custom `LarkmoorLogo` and full-bleed coastal links hero establishing the private full-day buyout proposition.",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".font-display",
-        ".02em",
-        ".font-mono-telemetry",
-        ".14em",
+        ".animate-hero-photo",
+        ".animate-hero-scrim",
+        ".animate-header-enter"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "The Course & Formats (`CourseSection.tsx`, `FormatsSection.tsx`, `lib/larkmoor-data.ts`)",
+      "summary": "Hole-by-hole coastal links highlights, wind/yardage notes, and three distinct outing formats (Full-Day Tournament, Private Foursome Buyout, Twilight Outing).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
         ".larkmoor-h1",
-        ".25rem",
         ".larkmoor-h2",
-        ".2vw",
-        ".75rem",
         ".larkmoor-link",
         ".larkmoor-cta",
-        ".cta-arrow"
+        ".larkmoor-cta-brass",
+        ".larkmoor-cta-pine",
+        ".larkmoor-cta-ghost",
+        ".larkmoor-card",
+        ".larkmoor-rate-row",
+        ".larkmoor-tactile",
+        ".larkmoor-field-wrap",
+        ".larkmoor-field-label"
       ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Amenities, Gallery & Rates (`AmenitiesSection.tsx`, `GallerySection.tsx`, `RatesSection.tsx`, `AssetFrame.tsx`)",
+      "summary": "Clubhouse dining, caddie program, photographic gallery plates, and transparent seasonal buyout rate ledger.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Inquiry Form (`InquireSection.tsx`)",
+      "summary": "Accessible client-validated private-day inquiry form with clear demo confirmation state and zero network requests.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".animate-form-shake"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Interactive Footer Golf Mini-Game (`FooterGolfGame.tsx`, `lib/golf-engine.ts`, `lib/golf-scene-builders.ts`, `lib/golf-audio.ts`, `FooterSection.tsx`)",
+      "summary": "Playable coastal putting/chipping mini-game built with pure, unit-tested physics (`golf-engine.ts`) and optional synthesized Web Audio feedback.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
     }
   ],
   "customCodeBlocks": [

@@ -61,7 +61,10 @@ Create or select a Variable Collection named **`cairn Tokens`**, then create the
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): Autonomous legged and wheeled inspection fleets patrolling energy substations, hydroelectric dams, and remote coastal corridors.
+1. **Top bar** (`section-1`, mode: `native-whtml`): (fixed, 68px, solid black): logo, section links, outline "Expedition list" button.
+2. **Hero** (`section-2`, mode: `native-whtml`): (100svh): K2 photo under a black gradient. Bottom-left: mono kicker, display h1 "Built above the treeline.", lead paragraph, buttons "Begin the ascent" (solid white) and "Expedition lookbook" (outline).
+3. **The ascent** (`section-3`, mode: `native-whtml`): - **Desktop:** two columns. The left is a `position: sticky` stage (100svh under the bar). The right holds 7 chapters, each at least 100svh.
+4. **Footer** (`section-4`, mode: `native-whtml`): ## The stage
 
 ---
 

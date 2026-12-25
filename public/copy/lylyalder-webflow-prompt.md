@@ -66,7 +66,11 @@ Create or select a Variable Collection named **`Löyly & Alder Tokens`**, then c
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): Build a complete, responsive, interaction-rich landing page for **Löyly & Alder** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+1. **Header & Hero (`Header.tsx`, `Logo.tsx`, `HeroSection.tsx`, `MagneticButton.tsx`)** (`section-1`, mode: `native-whtml`): Minimal sticky header with custom `Logo` and full-bleed architectural sauna hero paired with scroll-linked thermal atmosphere (`hooks/use-thermal-scroll.ts`).
+2. **Thermal Lab (`ThermalLabSection.tsx`, `CountUpMetric.tsx`)** (`section-2`, mode: `native-whtml`): Interactive contrast-therapy study exploring sauna heat (`90 °C`), cold plunge (`4 °C`), and recovery cycles with animated numeric readouts.
+3. **Cabin Series & Material Tour (`CabinSeriesSection.tsx`, `MaterialTourSection.tsx`, `SiteImage.tsx`)** (`section-3`, mode: `native-whtml`): Curated architectural sauna models (panoramic glass, barrel, and courtyard suites) paired with tactile material studies of Nordic thermowood, olivine diabase stones, and cedar joinery.
+4. **Interactive Suite Configurator & Drawers (`ConfiguratorSection.tsx`, `Drawers.tsx`, `lib/thermal-config.ts`)** (`section-4`, mode: `native-whtml`): Pure, unit-tested configurator (`thermal-config.ts`) for selecting cabin size, stove type, glazing, and cold-plunge pairing with live pricing, footprint specs, and slide-over inquiry/spec drawers.
+5. **Installations & Footer (`InstallationsSection.tsx`, `CodedFooter.tsx`)** (`section-5`, mode: `native-whtml`): Lakeside and Nordic architectural installations above a clean colophon footer.
 
 ---
 

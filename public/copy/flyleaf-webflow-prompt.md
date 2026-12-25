@@ -72,7 +72,11 @@ Create or select a Variable Collection named **`flyleaf Tokens`**, then create t
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.
+1. **Navbar & Hero (`Navbar.tsx`, `BrandLogo.tsx`, `HeroSection.tsx`, `BrandStrip.tsx`)** (`section-1`, mode: `native-whtml`): Clean editorial navigation with `BrandLogo`, primary trial modal trigger, high-contrast serif hero, and customer brand strip.
+2. **Interactive Journey Orchestrator (`JourneyOrchestrator.tsx`, `lib/flyleaf-logic.ts`, `lib/flyleaf-data.ts`)** (`section-2`, mode: `native-whtml`): Interactive lifecycle flow builder letting visitors inspect and switch behavioral email journeys (onboarding, activation, win-back) with live branch logic, timing delays, and conversion projections.
+3. **Deliverability & Domain Warm-Up (`DeliverabilitySection.tsx`)** (`section-3`, mode: `native-whtml`): Visual breakdown of SPF/DKIM/DMARC alignment, automated IP/domain warm-up schedules, and primary-inbox placement telemetry.
+4. **Template Studio & Editorial Interlude (`TemplateStudio.tsx`, `EditorialInterlude.tsx`, `ScenicMedia.tsx`)** (`section-4`, mode: `native-whtml`): Interactive email layout previewer contrasting clean editorial typography against cluttered marketing blasts.
+5. **Customer Outcomes, Pricing & Trial Modal (`CustomerOutcomes.tsx`, `PricingSection.tsx`, `TrialModal.tsx`, `FooterSection.tsx`)** (`section-5`, mode: `native-whtml`): Quantitative retention outcomes, transparent volume-based pricing tiers, accessible client-validated trial modal (no network calls), and quiet footer.
 
 ---
 

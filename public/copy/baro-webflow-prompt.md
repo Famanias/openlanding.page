@@ -68,7 +68,12 @@ Create or select a Variable Collection named **`Baro Tokens`**, then create thes
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): Hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan. 180-second thermal warmup, PID stability, and 60-day home trial.
+1. **Header & Brand (`Header.tsx` & `BaroLogo.tsx`)** (`section-1`, mode: `native-whtml`): Sticky minimal navigation with custom `BaroLogo`, anchor links, and live Bag Drawer trigger with item badge.
+2. **Flagship Hero (`HeroSection.tsx` & `MagneticButton.tsx`)** (`section-2`, mode: `native-whtml`): Editorial product showcase highlighting the Model 01 silhouette, 180-second heat-up, 9-bar rotary pump, and magnetic primary configurator CTA.
+3. **Dual-Boiler Architecture (`DualBoilerSection.tsx` & `ScrollEngine.tsx`)** (`section-3`, mode: `native-whtml`): Scroll-choreographed breakdown of independent brew and steam boilers, PID thermal stability, and brass group-head engineering.
+4. **Interactive Shot Profiler (`ShotProfilerSection.tsx` & `lib/extraction.ts`)** (`section-4`, mode: `native-whtml`): Pure, unit-tested extraction curve simulator (`extraction.ts`) letting visitors adjust pre-infusion, brew temperature, and pressure profile to inspect flow rate, yield, and extraction balance live.
+5. **Model 01 Configurator & Bag Drawer (`ConfiguratorSection.tsx`, `BagDrawer.tsx`, `lib/cart.ts`)** (`section-5`, mode: `native-whtml`): Interactive colorway, trim, and accessory configurator wired to a client-side shopping bag drawer with live subtotal calculation and demo checkout state (`cart.ts`).
+6. **Comparison, Reviews, Care FAQ & Footer (`ComparisonSection.tsx`, `ReviewsSection.tsx`, `CareFaqSection.tsx`, `FooterSection.tsx`)** (`section-6`, mode: `native-whtml`): Spec comparison matrix, owner reviews, descaling/warranty FAQ accordion, and quiet footer.
 
 ---
 

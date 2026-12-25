@@ -83,7 +83,12 @@ Create or select a Variable Collection named **`LARKMOOR Tokens`**, then create 
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): Larkmoor — an 18-hole private coastal links golf course on Northmere Coast available for full-day tournaments, private rounds, and casual twilight outings.
+1. **Header & Hero (`Header.tsx`, `LarkmoorLogo.tsx`, `HeroSection.tsx`)** (`section-1`, mode: `native-whtml`): Refined sticky header with custom `LarkmoorLogo` and full-bleed coastal links hero establishing the private full-day buyout proposition.
+2. **The Course & Formats (`CourseSection.tsx`, `FormatsSection.tsx`, `lib/larkmoor-data.ts`)** (`section-2`, mode: `native-whtml`): Hole-by-hole coastal links highlights, wind/yardage notes, and three distinct outing formats (Full-Day Tournament, Private Foursome Buyout, Twilight Outing).
+3. **Amenities, Gallery & Rates (`AmenitiesSection.tsx`, `GallerySection.tsx`, `RatesSection.tsx`, `AssetFrame.tsx`)** (`section-3`, mode: `native-whtml`): Clubhouse dining, caddie program, photographic gallery plates, and transparent seasonal buyout rate ledger.
+4. **Inquiry Form (`InquireSection.tsx`)** (`section-4`, mode: `native-whtml`): Accessible client-validated private-day inquiry form with clear demo confirmation state and zero network requests.
+5. **Interactive Footer Golf Mini-Game (`FooterGolfGame.tsx`, `lib/golf-engine.ts`, `lib/golf-scene-builders.ts`, `lib/golf-audio.ts`, `FooterSection.tsx`)** (`section-5`, mode: `hybrid-embed`): Playable coastal putting/chipping mini-game built with pure, unit-tested physics (`golf-engine.ts`) and optional synthesized Web Audio feedback.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
 
 ---
 

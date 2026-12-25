@@ -1,0 +1,191 @@
+{
+  "slug": "clearwater",
+  "title": "Clearwater Plumbing",
+  "industry": "Local Plumbing & Home Services",
+  "description": "Good people. Great plumbing. A warm, conversion-focused neighborhood plumbing service landing page with 24/7 emergency positioning, six core service cards, customer reviews, and an accessible appointment booking modal.",
+  "stack": "Next.js 16 · React 19 · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/clearwater",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/clearwater",
+  "manifestUrl": "https://www.openlanding.page/copy/clearwater-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/clearwater-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Clearwater Plumbing Tokens",
+    "colors": [
+      {
+        "name": "Color / Navy",
+        "cssVar": "--navy",
+        "value": "#092c3a",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Deep",
+        "cssVar": "--deep",
+        "value": "#071d29",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Blue",
+        "cssVar": "--blue",
+        "value": "#187da2",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Sky",
+        "cssVar": "--sky",
+        "value": "#bce7ee",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Cream",
+        "cssVar": "--cream",
+        "value": "#f7f8f4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink",
+        "cssVar": "--ink",
+        "value": "#183540",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Muted",
+        "cssVar": "--muted",
+        "value": "#64777c",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Orange",
+        "cssVar": "--orange",
+        "value": "#ffb763",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / DM Sans",
+        "cssVar": "--font-cw-sans",
+        "family": "DM Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "DM Sans"
+      },
+      {
+        "name": "Font / Manrope",
+        "cssVar": "--font-cw-display",
+        "family": "Manrope",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Manrope"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Size / Radius",
+        "cssVar": "--radius",
+        "value": "22px",
+        "isCustomExpression": false
+      }
+    ]
+  },
+  "assets": [
+    {
+      "fileName": "clearwater.webp",
+      "publicPath": "https://www.openlanding.page/gallery/clearwater.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/clearwater/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Header",
+      "summary": "Transparent overlay navigation with rotated aqua wave mark (`≈`), section anchors (`About`, `Services`, `Reviews`, `Contact`), rounded white booking CTA, and responsive mobile drawer toggle.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".header"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero",
+      "summary": "Full-viewport photographic hero with dark navy gradient scrim, oversized display headline (`Good people. Great plumbing.`), primary amber CTA opening the booking modal, service jump link, and trust metrics (`24/7`, `5.0 ★`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hero",
+        ".hero-content",
+        ".hero-bottom",
+        ".hero-trust"
+      ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "About / Intro",
+      "summary": "Two-column overview with key stats (`10+`, `1,000+`, `100%`) and rounded technician photo with floating callout card.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".intro",
+        ".intro-grid",
+        ".intro-visual"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Services",
+      "summary": "6-card grid (`Leak detection & repair`, `Drain cleaning`, `Water heaters`, `Fixture installation`, `Pipe replacement`, `Emergency plumbing`) with inline SVG icons and direct booking triggers.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".services"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "The Clearwater Difference",
+      "summary": "Dark navy two-column section with four numbered pillars (`01`–`04`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Reviews & Closing CTA",
+      "summary": "Three 5-star testimonial cards, full-bleed photographic CTA banner, and three-column midnight footer.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".nav-cta",
+        ".cta"
+      ]
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Accessible Booking Modal",
+      "summary": "Focus-trapped dialog with Escape/backdrop dismissal, service selector, date picker (`min` set to today), and demo-only confirmation state without network calls.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".modal",
+        ".modal-panel"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "clearwater-styles-1",
+      "location": "head",
+      "title": "Clearwater Plumbing Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 13145,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": ":root {\n  --navy: #092c3a;\n  --deep: #071d29;\n  --blue: #187da2;\n  --sky: #bce7ee;\n  --cream: #f7f8f4;\n  --ink: #183540;\n  --muted: #64777c;\n  --orange: #ffb763;\n  --radius: 22px;\n}\n\n.cw-body * {\n  box-sizing: border-box;\n}\n\nhtml {\n  scroll-behavior: smooth;\n}\n\n.cw-body {\n  margin: 0;\n  background: var(--cream);\n  color: var(--ink);\n  font-family: var(--font-cw-sans), \"DM Sans\", Arial, sans-serif;\n  overflow-x: clip;\n}\n\n.cw-body button,\n.cw-body input,\n.cw-body select,\n.cw-body textarea {\n  font: inherit;\n}\n\n.cw-body a {\n  text-decoration: none;\n  color: inherit;\n}\n\n.cw-body button {\n  cursor: pointer;\n}\n\n.cw-body img {\n  max-width: 100%;\n}\n\n.container {\n  width: min(1180px, calc(100% - 64px));\n  margin: auto;\n}\n\n.header {\n  position: absolute;\n  z-index: 20;\n  top: 0;\n  left: 0;\n  right: 0;\n  color: white;\n}\n\n.nav {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  height: 92px;\n  gap: 25px;\n}\n\n.logo {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  font-weight: 800;\n  font-family: var(--font-cw-display), Manrope, sans-serif;\n  font-size: 22px;\n  letter-spacing: -1px;\n}\n\n.logo-mark {\n  display: grid;\n  place-items: center;\n  width: 36px;\n  height: 36px;\n  border-radius: 12px;\n  background: #c3f4f0;\n  color: #073647;\n  font-size: 24px;\n  transform: rotate(-8deg);\n}\n\n.nav-links {\n  display: flex;\n  align-items: center;\n  gap: 34px;\n  font-size: 13px;\n  font-weight: 700;\n}\n\n.nav-links a {\n  opacity: 0.9;\n  transition: opacity 0.2s;\n}\n\n.nav-links a:hover {\n  opacity: 0.6;\n}\n\n.cw-body .nav-cta {\n  background: white;\n  color: var(--navy);\n  padding: 14px 20px;\n  border-radius: 100px;\n  font-size: 13px;\n  font-weight: 800;\n  white-space: nowrap;\n}\n\n.menu-toggle {\n  display: none;\n  background: none;\n  border: 0;\n  color: white;\n  font-size: 27px;\n}\n\n.hero {\n  position: relative;\n  min-height: 790px;\n  height: min(900px, 100svh);\n  display: flex;\n  align-items: center;\n  color: white;\n  background: #234d58;\n  overflow: hidden;\n}\n\n.hero::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background:\n    linear-gradient(90deg, rgba(4, 29, 40, 0.93) 0%, rgba(5, 37, 49, 0.82) 32%, rgba(5, 35, 47, 0.24) 69%, rgba(5, 35, 47, 0.05) 100%),\n    linear-gradient(0deg, rgba(2, 25, 36, 0.5), transparent 35%),\n    url(\"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2400&q=85\") center / cover;\n  transform: scale(1.04);\n  animation: herozoom 1.5s ease-out forwards;\n}\n\n@keyframes herozoom {\n  to {\n    transform: scale(1);\n  }\n}\n\n.hero-content {\n  position: relative;\n  z-index: 2;\n  padding-top: 75px;\n}\n\n.eyebrow {\n  display: inline-flex;\n  gap: 10px;\n  align-items: center;\n  text-transform: uppercase;\n  font-size: 11px;\n  letter-spacing: 2px;\n  font-weight: 800;\n}\n\n.eyebrow::before {\n  content: \"\";\n  width: 25px;\n  height: 2px;\n  background: var(--orange);\n}\n\n.hero h1 {\n  font: 800 clamp(56px, 6.4vw, 105px) / 0.99 var(--font-cw-display), Manrope, sans-serif;\n  letter-spacing: -6px;\n  max-width: 760px;\n  margin: 27px 0 25px;\n}\n\n.hero h1 em {\n  font-style: normal;\n  color: #bce9e9;\n}\n\n.hero p {\n  font-size: 17px;\n  line-height: 1.85;\n  max-width: 465px;\n  color: #e3f1f1;\n}\n\n.buttons {\n  display: flex;\n  gap: 12px;\n  flex-wrap: wrap;\n  margin-top: 32px;\n}\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 15px;\n  border: 0;\n  border-radius: 100px;\n  padding: 18px 26px;\n  font-weight: 800;\n  font-size: 13px;\n  transition: transform 0.2s, background 0.2s;\n}\n\n.btn:hover {\n  transform: translateY(-3px);\n}\n\n.btn-primary {\n  background: var(--orange);\n  color: #112e39;\n}\n\n.btn-outline {\n  border: 1px solid #ffffff70;\n  color: white;\n  background: #ffffff10;\n}\n\n.btn-dark {\n  background: var(--navy);\n  color: white;\n}\n\n.hero-bottom {\n  position: absolute;\n  bottom: 38px;\n  left: 0;\n  right: 0;\n  z-index: 2;\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-end;\n  font-size: 12px;\n  color: #e0f0f0;\n}\n\n.hero-bottom strong {\n  display: block;\n  font-size: 21px;\n  color: white;\n  margin-bottom: 5px;\n}\n\n.hero-trust {\n  display: flex;\n  gap: 32px;\n}\n\n.scroll-hint {\n  letter-spacing: 2px;\n  text-transform: uppercase;\n  font-size: 10px;\n}\n\n.cw-body section {\n  padding: 110px 0;\n}\n\n.section-head {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 35px;\n  margin-bottom: 43px;\n}\n\n.kicker {\n  color: #1883a1;\n  font-size: 11px;\n  font-weight: 800;\n  letter-spacing: 2px;\n  text-transform: uppercase;\n}\n\n.section-head h2,\n.intro h2,\n.cta h2 {\n  font: 800 clamp(35px, 4vw, 57px) / 1.12 var(--font-cw-display), Manrope, sans-serif;\n  letter-spacing: -2.5px;\n  margin: 15px 0 0;\n}\n\n.section-head p {\n  max-width: 365px;\n  color: var(--muted);\n  line-height: 1.8;\n  margin: 0;\n}\n\n.intro {\n  padding: 85px 0;\n  background: white;\n}\n\n.intro-grid {\n  display: grid;\n  grid-template-columns: 1.1fr 0.9fr;\n  gap: 90px;\n  align-items: center;\n}\n\n.intro p {\n  color: var(--muted);\n  line-height: 1.9;\n  max-width: 560px;\n}\n\n.statline {\n  display: flex;\n  gap: 45px;\n  margin-top: 32px;\n}\n\n.statline strong {\n  display: block;\n  font: 800 34px var(--font-cw-display), Manrope, sans-serif;\n  letter-spacing: -2px;\n}\n\n.statline span {\n  font-size: 12px;\n  color: var(--muted);\n}\n\n.intro-visual {\n  min-height: 370px;\n  border-radius: var(--radius);\n  background:\n    linear-gradient(0deg, #06293644, #06293611),\n    url(\"https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1100&q=85\") center / cover;\n  position: relative;\n}\n\n.floating-note {\n  position: absolute;\n  bottom: 22px;\n  left: -25px;\n  background: white;\n  padding: 18px 22px;\n  border-radius: 15px;\n  box-shadow: 0 12px 40px #0002;\n  font-size: 13px;\n  font-weight: 700;\n}\n\n.floating-note span {\n  color: #1b8a89;\n  margin-right: 8px;\n}\n\n.services {\n  background: #f1f5f3;\n}\n\n.service-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n\n.service-card {\n  background: white;\n  padding: 34px;\n  border-radius: 18px;\n  min-height: 265px;\n  transition: transform 0.25s, box-shadow 0.25s;\n}\n\n.service-card:hover {\n  transform: translateY(-7px);\n  box-shadow: 0 16px 40px #0c394014;\n}\n\n.service-icon {\n  color: #167b98;\n  background: #e9f7f7;\n  border-radius: 13px;\n  width: 57px;\n  height: 57px;\n  display: grid;\n  place-items: center;\n}\n\n.service-icon svg {\n  width: 29px;\n  height: 29px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.service-card h3 {\n  font: 800 21px var(--font-cw-display), Manrope, sans-serif;\n  margin: 24px 0 10px;\n}\n\n.service-card p {\n  font-size: 14px;\n  color: var(--muted);\n  line-height: 1.75;\n  margin: 0;\n}\n\n.service-card a {\n  display: inline-block;\n  margin-top: 18px;\n  color: #167b98;\n  font-weight: 800;\n  font-size: 12px;\n}\n\n.why {\n  background: var(--navy);\n  color: white;\n}\n\n.why-grid {\n  display: grid;\n  grid-template-columns: 0.9fr 1.1fr;\n  gap: 100px;\n  align-items: center;\n}\n\n.why .kicker {\n  color: var(--sky);\n}\n\n.why h2 {\n  font: 800 clamp(37px, 4vw, 59px) / 1.12 var(--font-cw-display), Manrope, sans-serif;\n  letter-spacing: -2.5px;\n}\n\n.why p {\n  color: #b8cfd3;\n  line-height: 1.8;\n}\n\n.why-points {\n  display: grid;\n  gap: 15px;\n}\n\n.why-point {\n  border-bottom: 1px solid #ffffff2a;\n  padding: 22px 0;\n  display: flex;\n  gap: 22px;\n}\n\n.why-point b {\n  color: var(--orange);\n  font-size: 13px;\n}\n\n.why-point strong {\n  font-size: 18px;\n}\n\n.why-point p {\n  margin: 7px 0 0;\n  font-size: 14px;\n}\n\n.testimonials {\n  background: white;\n}\n\n.quote-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 18px;\n}\n\n.quote {\n  padding: 32px;\n  background: #f5f8f6;\n  border-radius: 18px;\n}\n\n.stars {\n  color: #e7a53e;\n  letter-spacing: 4px;\n}\n\n.quote blockquote {\n  font-size: 17px;\n  line-height: 1.7;\n  margin: 22px 0 30px;\n}\n\n.quote strong {\n  font-size: 13px;\n}\n\n.quote small {\n  display: block;\n  color: var(--muted);\n  margin-top: 5px;\n}\n\n.cta {\n  position: relative;\n  background: #0c3b4a;\n  color: white;\n  overflow: hidden;\n  padding: 125px 0;\n}\n\n.cta::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background:\n    linear-gradient(90deg, #072c3be8 0%, #072c3bbf 49%, #072c3b45 100%),\n    url(\"https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=2200&q=85\") center / cover;\n}\n\n.cta .container {\n  position: relative;\n}\n\n.cta h2 {\n  max-width: 710px;\n  font-size: clamp(45px, 5.7vw, 83px);\n  letter-spacing: -4px;\n}\n\n.cta p {\n  max-width: 440px;\n  color: #d4e6e9;\n  line-height: 1.8;\n}\n\n.cta .kicker {\n  color: #bce9e9;\n}\n\n.footer {\n  background: var(--deep);\n  color: #c3d6d9;\n  padding: 62px 0 25px;\n}\n\n.footer-grid {\n  display: grid;\n  grid-template-columns: 2fr 1fr 1fr;\n  gap: 40px;\n}\n\n.footer .logo {\n  color: white;\n}\n\n.footer p {\n  max-width: 340px;\n  line-height: 1.8;\n  font-size: 13px;\n}\n\n.footer h4 {\n  color: white;\n  margin: 0 0 20px;\n}\n\n.footer a {\n  display: block;\n  font-size: 13px;\n  margin: 12px 0;\n}\n\n.footer-bottom {\n  border-top: 1px solid #ffffff20;\n  margin-top: 50px;\n  padding-top: 25px;\n  display: flex;\n  justify-content: space-between;\n  font-size: 11px;\n  color: #8ca5aa;\n}\n\n.modal {\n  position: fixed;\n  inset: 0;\n  z-index: 50;\n  background: #031923b8;\n  display: none;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  backdrop-filter: blur(8px);\n}\n\n.modal.open {\n  display: flex;\n}\n\n.modal-panel {\n  background: white;\n  border-radius: 22px;\n  width: min(520px, 100%);\n  padding: 32px;\n  max-height: 90vh;\n  overflow: auto;\n  position: relative;\n  box-shadow: 0 30px 90px #0004;\n}\n\n.modal-panel h2 {\n  font: 800 28px var(--font-cw-display), Manrope, sans-serif;\n  letter-spacing: -1px;\n  margin: 5px 0;\n}\n\n.modal-panel p {\n  color: var(--muted);\n  font-size: 13px;\n  line-height: 1.7;\n}\n\n.close {\n  position: absolute;\n  right: 20px;\n  top: 18px;\n  border: 0;\n  background: #edf3f2;\n  border-radius: 50%;\n  width: 34px;\n  height: 34px;\n  font-size: 22px;\n}\n\n.field {\n  display: grid;\n  gap: 7px;\n  margin-top: 15px;\n}\n\n.field label {\n  font-size: 12px;\n  font-weight: 800;\n}\n\n.field input,\n.field select,\n.field textarea {\n  border: 1px solid #d8e3e1;\n  background: #f9fbfa;\n  border-radius: 10px;\n  padding: 12px;\n  width: 100%;\n  color: var(--ink);\n}\n\n.form-row {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\n\n.modal .btn {\n  width: 100%;\n  margin-top: 22px;\n}\n\n.notice {\n  font-size: 11px;\n  color: #667c80;\n  margin-top: 12px;\n}\n\n.success {\n  padding: 20px;\n  background: #e7f6f0;\n  border-radius: 12px;\n  color: #145842;\n  margin-top: 20px;\n}\n\n.reveal {\n  opacity: 0;\n  transform: translateY(24px);\n  transition: opacity 0.7s ease, transform 0.7s ease;\n}\n\n.reveal.visible {\n  opacity: 1;\n  transform: none;\n}\n\n@media (max-width: 850px) {\n  .nav-links {\n    display: none;\n    position: absolute;\n    top: 80px;\n    left: 24px;\n    right: 24px;\n    background: #0c3947;\n    border-radius: 15px;\n    padding: 20px;\n    flex-direction: column;\n    align-items: flex-start;\n  }\n\n  .nav-links.open {\n    display: flex;\n  }\n\n  .menu-toggle {\n    display: block;\n  }\n\n  .hero {\n    min-height: 720px;\n    height: 90svh;\n  }\n\n  .hero h1 {\n    letter-spacing: -3px;\n  }\n\n  .hero::before {\n    background:\n      linear-gradient(90deg, #04212eea 0%, #04212eb8 50%, #04212e55 100%),\n      url(\"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1600&q=85\") 65% center / cover;\n  }\n\n  .intro-grid,\n  .why-grid {\n    grid-template-columns: 1fr;\n    gap: 38px;\n  }\n\n  .service-grid,\n  .quote-grid {\n    grid-template-columns: repeat(2, 1fr);\n  }\n\n  .footer-grid {\n    grid-template-columns: 1fr 1fr;\n  }\n\n  .section-head {\n    display: block;\n  }\n\n  .section-head p {\n    margin-top: 20px;\n  }\n\n  .floating-note {\n    left: 15px;\n  }\n\n  .hero-trust {\n    gap: 15px;\n  }\n}\n\n@media (max-width: 580px) {\n  .container {\n    width: min(100% - 36px, 1180px);\n  }\n\n  .nav {\n    height: 75px;\n  }\n\n  .logo {\n    font-size: 18px;\n  }\n\n  .nav-cta {\n    display: none;\n  }\n\n  .hero {\n    min-height: 700px;\n    height: 94svh;\n  }\n\n  .hero-content {\n    padding-top: 40px;\n  }\n\n  .hero h1 {\n    font-size: clamp(49px, 12vw, 72px);\n    letter-spacing: -3px;\n  }\n\n  .hero p {\n    font-size: 14px;\n  }\n\n  .hero-bottom {\n    bottom: 22px;\n  }\n\n  .hero-trust {\n    gap: 24px;\n  }\n\n  .hero-trust strong {\n    font-size: 16px;\n  }\n\n  .scroll-hint {\n    display: none;\n  }\n\n  .cw-body section {\n    padding: 75px 0;\n  }\n\n  .intro {\n    padding: 70px 0;\n  }\n\n  .service-grid,\n  .quote-grid,\n  .footer-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .statline {\n    gap: 24px;\n  }\n\n  .intro-visual {\n    min-height: 290px;\n  }\n\n  .cta {\n    padding: 90px 0;\n  }\n\n  .cta h2 {\n    letter-spacing: -2px;\n  }\n\n  .form-row {\n    grid-template-columns: 1fr;\n  }\n\n  .footer-bottom {\n    display: block;\n    line-height: 2;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .cw-body *,\n  .cw-body *::before,\n  .cw-body *::after {\n    animation: none !important;\n    scroll-behavior: auto !important;\n    transition: none !important;\n  }\n\n  .reveal {\n    opacity: 1;\n    transform: none;\n  }\n}"
+    }
+  ]
+}

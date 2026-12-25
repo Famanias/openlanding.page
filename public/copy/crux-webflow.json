@@ -1,0 +1,390 @@
+{
+  "slug": "crux",
+  "title": "CRUX",
+  "industry": "Indoor Bouldering & Climbing Gym",
+  "description": "Find your crux. A sunlit Baltic birch bouldering gym where scrolling climbs Problem 14 hold by hold from floor pad to 4.5 m, pops a chalk ring at the vermilion crux, and spotlights four color-coded route circuits on a live interactive wall.",
+  "stack": "Next.js 16 · React 19 · Lenis · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/crux",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/crux",
+  "manifestUrl": "https://www.openlanding.page/copy/crux-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/crux-webflow-prompt.md",
+  "variables": {
+    "collectionName": "CRUX Tokens",
+    "colors": [
+      {
+        "name": "Color / Birch",
+        "cssVar": "--color-birch",
+        "value": "#dfd4c3",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ply",
+        "cssVar": "--color-ply",
+        "value": "#ede6da",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Chalk",
+        "cssVar": "--color-chalk",
+        "value": "#faf9f6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink",
+        "cssVar": "--color-ink",
+        "value": "#16181a",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Slate",
+        "cssVar": "--color-slate",
+        "value": "#50555c",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Cobalt",
+        "cssVar": "--color-cobalt",
+        "value": "#1d56d1",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vermilion",
+        "cssVar": "--color-vermilion",
+        "value": "#df3d26",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vermilion Ink",
+        "cssVar": "--color-vermilion-ink",
+        "value": "#b32b17",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pine",
+        "cssVar": "--color-pine",
+        "value": "#1f7a4f",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ochre",
+        "cssVar": "--color-ochre",
+        "value": "#d69618",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "Bricolage Grotesque",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Bricolage Grotesque"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "Space Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "Space Mono"
+      },
+      {
+        "name": "Font / Bricolage Grotesque",
+        "cssVar": "--font-cx-sans",
+        "family": "Bricolage Grotesque",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Bricolage Grotesque"
+      },
+      {
+        "name": "Font / Space Mono",
+        "cssVar": "--font-cx-mono",
+        "family": "Space Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Space Mono"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "crux.webp",
+      "publicPath": "https://www.openlanding.page/gallery/crux.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "chalk-bag-400.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/chalk-bag-400.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "chalk-bag-400.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/chalk-bag-400.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "chalk-bag-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/chalk-bag-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "chalk-bag-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/chalk-bag-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "gym-floor-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/gym-floor-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "gym-floor-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/gym-floor-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "gym-floor-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/gym-floor-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "gym-floor-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/gym-floor-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-cobalt-240.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-cobalt-240.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-cobalt-240.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-cobalt-240.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-cobalt-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-cobalt-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-cobalt-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-cobalt-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-green-240.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-green-240.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-green-240.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-green-240.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-green-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-green-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-green-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-green-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-ochre-240.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-ochre-240.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-ochre-240.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-ochre-240.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-ochre-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-ochre-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-ochre-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-ochre-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-vermilion-240.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-vermilion-240.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-vermilion-240.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-vermilion-240.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-vermilion-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-vermilion-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hold-vermilion-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/hold-vermilion-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "wall-slab-1400.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/wall-slab-1400.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "wall-slab-1400.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/wall-slab-1400.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "wall-slab-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/crux/wall-slab-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "wall-slab-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/crux/wall-slab-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Header",
+      "summary": "Fixed blurred birch bar with the inline SVG climbing-hold mark + `CRUX` lockup (flips cobalt → pine green on send), a live route-progress pill (`V4 · 0.9 M` → `TOP · SENT`), rolling mono nav links, and a `First climb` CTA.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".cx-header",
+        ".cx-header-inner"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Problem 14 Climb (hero + pinned 400svh scroll track)",
+      "summary": "Display headline and active move beta tape card beside the towering birch climbing wall. Scroll drives `climb/route.ts` (`wallShiftPct`, `wallScale`, `traceLength`, `cruxBurst`, `heightMeters`, `sent`). Clicking any hold fires a tactile chalk-puff ring and micro-jiggle.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".cx-track",
+        ".cx-hero-copy",
+        ".cx-hero-actions",
+        ".cx-scroll-cue",
+        ".cx-scroll-line"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Interactive Problem Board (`Four circuits. Fifty-two lines.`)",
+      "summary": "Switch between four real color-coded circuits (`V0–V1 Easy Ladder`, `V2–V3 Balance Slab`, `V4–V5 North Arete`, `V6–V7 Redline Dyno`). All 18 photographed holds sit on the same birch wall; selecting a tab spotlights that color's holds, dims the others to `0.24`, draws the route curve, and updates the beta dossier (setter, angle, moves, character).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".cx-board-section",
+        ".cx-board-grid",
+        ".cx-board-frame",
+        ".cx-board-photo",
+        ".cx-board-svg",
+        ".cx-board-line",
+        ".cx-board-hold",
+        ".cx-board-tag"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Chalk & Passes (`Show up. Chalk up.`)",
+      "summary": "Minimalist waxed-canvas chalk bag cutout beside an interactive pass ledger (`Day Pass`, `10-Climb Card`, `Monthly`) with animated total price and rental toggles (`passes/pricing.ts`).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".cx-chalk-burst",
+        ".cx-passes",
+        ".cx-passes-grid",
+        ".cx-chalk-stage",
+        ".cx-chalk-pedestal",
+        ".cx-chalk-photo",
+        ".cx-chalk-caption"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "First-Climb Booking & Footer (`Grab a pad.`)",
+      "summary": "Full-bleed sunlit gym interior photograph with calm plaster wall space on the left for session slot selection (`Morning 07:00`, `Midday 12:30`, `Evening 18:30`) and client-validated email booking that stamps a local demo pass code (`CX-PM-XXXX`) with zero network calls, above a dark charcoal footer with oversized `CRUX` wordmark.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".cx-footer",
+        ".cx-footer-inner",
+        ".cx-footer-top",
+        ".cx-footer-nav",
+        ".cx-footer-word",
+        ".cx-footer-meta"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "crux-styles-1",
+      "location": "head",
+      "title": "CRUX Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 32256,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme {\n  --color-birch: #dfd4c3;\n  --color-ply: #ede6da;\n  --color-chalk: #faf9f6;\n  --color-ink: #16181a;\n  --color-slate: #50555c;\n  --color-cobalt: #1d56d1;\n  --color-vermilion: #df3d26;\n  --color-vermilion-ink: #b32b17;\n  --color-pine: #1f7a4f;\n  --color-ochre: #d69618;\n\n  --font-sans: var(--font-cx-sans), system-ui, sans-serif;\n  --font-mono: var(--font-cx-mono), ui-monospace, monospace;\n\n  --ease-stick: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);\n  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);\n}\n\n/* ---------- base ---------- */\n.cx-body {\n  background: var(--color-birch);\n  color: var(--color-ink);\n  font-family: var(--font-sans);\n  font-variation-settings: \"wdth\" 96;\n  -webkit-font-smoothing: antialiased;\n  overflow-x: clip;\n  margin: 0;\n}\n\n.cx-body main {\n  position: relative;\n  z-index: 1;\n}\n\n.cx-body :focus-visible {\n  outline: 3px solid var(--color-cobalt);\n  outline-offset: 3px;\n}\n\n.cx-body ::selection {\n  background: var(--color-cobalt);\n  color: var(--color-chalk);\n}\n\n.cx-body picture {\n  display: block;\n}\n\n.cx-body img {\n  display: block;\n  width: 100%;\n  height: auto;\n  max-width: none;\n  user-select: none;\n}\n\n.cx-sr-only {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.cx-skip {\n  position: fixed;\n  z-index: 90;\n  top: 12px;\n  left: 12px;\n  padding: 10px 16px;\n  background: var(--color-ink);\n  color: var(--color-chalk);\n  font-family: var(--font-mono);\n  font-size: 12px;\n  text-transform: uppercase;\n  text-decoration: none;\n  border-radius: 4px;\n  transform: translateY(-150%);\n  transition: transform 180ms var(--ease-snap);\n}\n\n.cx-skip:focus-visible {\n  transform: translateY(0);\n}\n\n.cx-container {\n  width: min(1280px, 100% - 48px);\n  margin-inline: auto;\n}\n\n/* ---------- shared hold-tactile buttons ---------- */\n.cx-btn {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 13px 22px;\n  border: 2px solid var(--color-ink);\n  border-radius: 6px;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  font-weight: 700;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  text-decoration: none;\n  cursor: pointer;\n  overflow: hidden;\n  background: var(--color-chalk);\n  color: var(--color-ink);\n  box-shadow: 0 4px 0 var(--color-ink);\n  transition:\n    transform 150ms var(--ease-pop),\n    box-shadow 150ms var(--ease-snap),\n    color 180ms var(--ease-snap),\n    border-color 180ms var(--ease-snap);\n}\n\n.cx-btn::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: var(--color-cobalt);\n  transform: translateY(104%);\n  transition: transform 230ms var(--ease-stick);\n  z-index: 0;\n}\n\n.cx-btn-label {\n  position: relative;\n  z-index: 1;\n}\n\n.cx-btn-sm {\n  padding: 9px 14px;\n  font-size: 11px;\n  box-shadow: 0 3px 0 var(--color-ink);\n}\n\n.cx-btn-primary {\n  background: var(--color-ink);\n  color: var(--color-chalk);\n}\n\n.cx-btn-ghost {\n  background: color-mix(in srgb, var(--color-chalk) 65%, transparent);\n  color: var(--color-ink);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .cx-btn:hover::before {\n    transform: translateY(0);\n  }\n  .cx-btn:hover {\n    color: var(--color-chalk);\n    transform: translateY(-2px);\n    box-shadow: 0 6px 0 var(--color-ink);\n  }\n  .cx-btn-sm:hover {\n    box-shadow: 0 4px 0 var(--color-ink);\n  }\n}\n\n.cx-btn:active {\n  transform: translateY(3px) scale(0.98);\n  box-shadow: 0 1px 0 var(--color-ink);\n}\n\n/* ---------- header ---------- */\n.cx-header {\n  position: fixed;\n  top: 0;\n  inset-inline: 0;\n  z-index: 50;\n  padding: 14px 24px;\n  border-bottom: 1px solid transparent;\n  background: color-mix(in srgb, var(--color-birch) 76%, transparent);\n  backdrop-filter: blur(10px);\n  transition:\n    background-color 240ms var(--ease-snap),\n    border-color 240ms var(--ease-snap),\n    padding 240ms var(--ease-snap);\n}\n\n.cx-header[data-scrolled=\"true\"] {\n  padding-block: 10px;\n  background: color-mix(in srgb, var(--color-birch) 94%, transparent);\n  border-bottom-color: color-mix(in srgb, var(--color-ink) 14%, transparent);\n}\n\n.cx-header-inner {\n  width: min(1280px, 100%);\n  margin-inline: auto;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 18px;\n}\n\n.cx-brand-link {\n  color: var(--color-ink);\n  text-decoration: none;\n}\n\n.cx-lockup {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n}\n\n.cx-mark {\n  display: block;\n  transition: transform 240ms var(--ease-pop);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .cx-brand-link:hover .cx-mark {\n    transform: rotate(-10deg) scale(1.08);\n  }\n}\n\n.cx-wordmark {\n  font-size: 19px;\n  font-weight: 800;\n  letter-spacing: -0.02em;\n  font-variation-settings: \"wdth\" 100;\n}\n\n.cx-route-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 12px;\n  border: 1.5px solid color-mix(in srgb, var(--color-ink) 22%, transparent);\n  border-radius: 999px;\n  background: var(--color-chalk);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.06em;\n  font-variant-numeric: tabular-nums;\n  transition: background-color 220ms var(--ease-snap), border-color 220ms var(--ease-snap), color 220ms var(--ease-snap);\n}\n\n.cx-route-pill[data-sent=\"true\"] {\n  background: var(--color-pine);\n  border-color: var(--color-pine);\n  color: var(--color-chalk);\n}\n\n.cx-tape-dot {\n  width: 8px;\n  height: 8px;\n  border-radius: 999px;\n  background: var(--color-cobalt);\n  transition: background-color 220ms var(--ease-snap);\n}\n\n.cx-route-pill[data-sent=\"true\"] .cx-tape-dot {\n  background: var(--color-chalk);\n}\n\n.cx-dot-pine {\n  background: var(--color-pine);\n}\n\n.cx-pill-sep {\n  opacity: 0.45;\n}\n\n.cx-nav {\n  display: flex;\n  align-items: center;\n  gap: 20px;\n}\n\n.cx-nav-link {\n  color: var(--color-ink);\n  text-decoration: none;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  overflow: hidden;\n  line-height: 1.25;\n}\n\n.cx-roll {\n  display: inline-block;\n  position: relative;\n  transition: transform 200ms var(--ease-stick);\n}\n\n.cx-roll::after {\n  content: attr(data-label);\n  position: absolute;\n  left: 0;\n  top: 115%;\n  color: var(--color-cobalt);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .cx-nav-link:hover .cx-roll {\n    transform: translateY(-115%);\n  }\n}\n\n/* ---------- signature climbing scroll track ---------- */\n.cx-track {\n  position: relative;\n  height: 400svh;\n}\n\n.cx-top-anchor {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 1px;\n  height: 1px;\n}\n\n.cx-stage {\n  position: sticky;\n  top: 0;\n  height: 100svh;\n  overflow: clip;\n  display: flex;\n  align-items: center;\n  padding-top: 66px;\n}\n\n.cx-stage-grid {\n  width: min(1280px, 100% - 48px);\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);\n  align-items: center;\n  gap: clamp(28px, 4.5vw, 72px);\n}\n\n.cx-hero-copy {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n}\n\n.cx-eyebrow-row {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.cx-grade-tape {\n  display: inline-flex;\n  align-items: center;\n  padding: 5px 11px;\n  border-radius: 3px;\n  border: 1.5px solid var(--color-ink);\n  background: var(--color-cobalt);\n  color: var(--color-chalk);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  transform: rotate(-1.4deg);\n  transition: background-color 240ms var(--ease-snap), transform 260ms var(--ease-pop);\n}\n\n.cx-grade-tape[data-sent=\"true\"] {\n  background: var(--color-pine);\n  transform: rotate(0.8deg);\n}\n\n.cx-mono-readout {\n  font-family: var(--font-mono);\n  font-size: 12px;\n  color: var(--color-slate);\n  font-variant-numeric: tabular-nums;\n}\n\n.cx-h1 {\n  margin: 0;\n  font-size: clamp(50px, 6.2vw, 96px);\n  font-weight: 800;\n  line-height: 0.9;\n  letter-spacing: -0.04em;\n  font-variation-settings: \"wdth\" 94, \"opsz\" 72;\n  color: var(--color-ink);\n}\n\n.cx-mask-line {\n  display: block;\n  overflow: hidden;\n  padding-bottom: 0.05em;\n}\n\n.cx-mask-line > span {\n  display: block;\n  animation: cx-rise 680ms var(--ease-stick) both;\n}\n\n.cx-mask-line:nth-child(2) > span {\n  animation-delay: 85ms;\n}\n\n.cx-lead {\n  margin: 0;\n  max-width: 34ch;\n  font-size: clamp(17px, 1.35vw, 20px);\n  line-height: 1.45;\n  color: var(--color-slate);\n  animation: cx-fade 620ms var(--ease-stick) 160ms both;\n}\n\n.cx-hero-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  animation: cx-fade 620ms var(--ease-stick) 220ms both;\n}\n\n.cx-move-card {\n  margin-top: 8px;\n  padding: 16px 18px;\n  border-radius: 6px;\n  background: var(--color-chalk);\n  border: 2px solid var(--color-ink);\n  box-shadow: 0 5px 0 color-mix(in srgb, var(--color-ink) 14%, transparent);\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  border-left: 5px solid var(--color-cobalt);\n  transition: border-left-color 240ms var(--ease-snap);\n}\n\n.cx-move-card[data-crux=\"true\"] {\n  border-left-color: var(--color-vermilion);\n}\n\n.cx-stage[data-sent=\"true\"] .cx-move-card {\n  border-left-color: var(--color-pine);\n}\n\n.cx-move-meta {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n\n.cx-mono-kicker {\n  font-family: var(--font-mono);\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--color-slate);\n}\n\n.cx-hold-type {\n  font-family: var(--font-mono);\n  font-size: 11px;\n  color: var(--color-ink);\n}\n\n.cx-move-note {\n  margin: 0;\n  font-size: 15px;\n  line-height: 1.4;\n  color: var(--color-ink);\n}\n\n.cx-pip-row {\n  display: grid;\n  grid-template-columns: repeat(5, minmax(0, 1fr));\n  gap: 6px;\n  margin-top: 2px;\n}\n\n.cx-pip {\n  height: 5px;\n  border-radius: 99px;\n  background: color-mix(in srgb, var(--color-ink) 14%, transparent);\n  transition: background-color 220ms var(--ease-snap), transform 220ms var(--ease-pop);\n}\n\n.cx-pip[data-reached=\"true\"] {\n  background: var(--color-cobalt);\n}\n\n.cx-pip[data-reached=\"true\"][data-crux=\"true\"] {\n  background: var(--color-vermilion);\n}\n\n.cx-pip[data-reached=\"true\"][data-top=\"true\"] {\n  background: var(--color-pine);\n}\n\n.cx-step-btn {\n  align-self: flex-start;\n  margin-top: 6px;\n}\n\n/* ---------- photographed Baltic birch climbing wall ---------- */\n.cx-wall-wrap {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 12px;\n}\n\n.cx-wall-viewport {\n  position: relative;\n  width: min(100%, 500px);\n  aspect-ratio: 4 / 5;\n  border-radius: 8px;\n  overflow: hidden;\n  border: 2.5px solid var(--color-ink);\n  background: var(--color-birch);\n  box-shadow:\n    0 24px 52px color-mix(in srgb, var(--color-ink) 20%, transparent),\n    0 6px 0 var(--color-ink);\n}\n\n.cx-wall-canvas {\n  position: absolute;\n  inset: -11% -2%;\n  width: 104%;\n  height: 122%;\n  transform-origin: center center;\n  will-change: transform;\n}\n\n.cx-wall-photo {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n\n.cx-wall-photo img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.cx-route-svg {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n  z-index: 2;\n}\n\n.cx-route-ghost {\n  fill: none;\n  stroke: color-mix(in srgb, var(--color-chalk) 52%, transparent);\n  stroke-width: 0.7;\n  stroke-dasharray: 1.6 1.8;\n  stroke-linecap: round;\n}\n\n.cx-route-progress {\n  fill: none;\n  stroke: var(--color-cobalt);\n  stroke-width: 1.05;\n  stroke-linecap: round;\n  transition: stroke 260ms var(--ease-snap);\n}\n\n.cx-stage[data-sent=\"true\"] .cx-route-progress {\n  stroke: var(--color-pine);\n}\n\n.cx-chalk-burst {\n  position: absolute;\n  width: 34%;\n  aspect-ratio: 1;\n  border-radius: 999px;\n  border: 10px solid color-mix(in srgb, var(--color-chalk) 70%, transparent);\n  background: radial-gradient(\n    circle,\n    color-mix(in srgb, var(--color-chalk) 68%, transparent) 0%,\n    color-mix(in srgb, var(--color-chalk) 18%, transparent) 48%,\n    transparent 74%\n  );\n  pointer-events: none;\n  z-index: 3;\n  opacity: 0;\n  transform: translate(-50%, -50%) scale(0.6);\n  will-change: transform, opacity;\n}\n\n/* Transparent studio-photographed climbing holds */\n.cx-hold-btn {\n  position: absolute;\n  width: 21%;\n  aspect-ratio: 1;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  cursor: pointer;\n  z-index: 4;\n  transform: translate(-50%, -50%) scale(var(--cx-scale, 1));\n  transition: transform 240ms var(--ease-pop), filter 240ms var(--ease-snap);\n  filter: drop-shadow(8px 12px 10px color-mix(in srgb, var(--color-ink) 38%, transparent));\n}\n\n.cx-hold-btn[data-active=\"true\"] {\n  z-index: 6;\n  transform: translate(-50%, -50%) scale(calc(var(--cx-scale, 1) * 1.1));\n  filter: drop-shadow(10px 16px 14px color-mix(in srgb, var(--color-ink) 48%, transparent));\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .cx-hold-btn:hover {\n    transform: translate(-50%, -50%) scale(calc(var(--cx-scale, 1) * 1.14));\n  }\n}\n\n.cx-hold-btn[data-pop=\"0\"] {\n  animation: cx-jiggle-a 320ms var(--ease-pop);\n}\n\n.cx-hold-btn[data-pop=\"1\"] {\n  animation: cx-jiggle-b 320ms var(--ease-pop);\n}\n\n.cx-hold-photo {\n  width: 100%;\n  height: 100%;\n  transform: rotate(var(--cx-rot, 0deg));\n}\n\n.cx-hold-photo img {\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n}\n\n.cx-hold-tape {\n  position: absolute;\n  left: 50%;\n  bottom: -10%;\n  transform: translateX(-50%) rotate(-2deg);\n  padding: 2px 6px;\n  border-radius: 2px;\n  background: var(--color-ink);\n  color: var(--color-chalk);\n  font-family: var(--font-mono);\n  font-size: 9px;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  white-space: nowrap;\n  border: 1px solid var(--color-chalk);\n  transition: background-color 200ms var(--ease-snap), transform 200ms var(--ease-pop);\n}\n\n.cx-hold-btn[data-reached=\"true\"] .cx-hold-tape {\n  background: var(--color-cobalt);\n}\n\n.cx-hold-btn[data-reached=\"true\"] .cx-hold-tape[data-crux=\"true\"] {\n  background: var(--color-vermilion);\n}\n\n.cx-hold-btn[data-reached=\"true\"] .cx-hold-tape[data-top=\"true\"] {\n  background: var(--color-pine);\n}\n\n.cx-tap-ring {\n  position: absolute;\n  inset: -14%;\n  border-radius: 999px;\n  border: 3px solid color-mix(in srgb, var(--color-chalk) 82%, transparent);\n  opacity: 0;\n  pointer-events: none;\n}\n\n.cx-hold-btn[data-pop=\"0\"] .cx-tap-ring {\n  animation: cx-puff-a 480ms var(--ease-stick);\n}\n\n.cx-hold-btn[data-pop=\"1\"] .cx-tap-ring {\n  animation: cx-puff-b 480ms var(--ease-stick);\n}\n\n.cx-sent-stamp {\n  position: absolute;\n  top: 14px;\n  right: 14px;\n  z-index: 8;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 7px 12px;\n  border-radius: 4px;\n  background: var(--color-pine);\n  color: var(--color-chalk);\n  border: 2px solid var(--color-ink);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  letter-spacing: 0.08em;\n  opacity: 0;\n  transform: translate3d(0, 10px, 0) scale(0.94);\n  transition: opacity 240ms var(--ease-snap), transform 260ms var(--ease-pop);\n}\n\n.cx-scroll-cue {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  font-family: var(--font-mono);\n  font-size: 11px;\n  letter-spacing: 0.1em;\n  color: var(--color-slate);\n}\n\n.cx-scroll-line {\n  width: 28px;\n  height: 2px;\n  background: var(--color-ink);\n  transform-origin: left center;\n  animation: cx-cue 2s var(--ease-stick) infinite;\n}\n\n/* ---------- shared sections ---------- */\n.cx-section {\n  padding-block: clamp(72px, 9vw, 124px);\n  border-top: 2px solid var(--color-ink);\n  scroll-margin-top: 64px;\n}\n\n.cx-section-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 20px;\n  margin-bottom: clamp(32px, 4vw, 48px);\n}\n\n.cx-h2 {\n  margin: 8px 0 0;\n  font-size: clamp(34px, 4.2vw, 58px);\n  font-weight: 800;\n  line-height: 0.96;\n  letter-spacing: -0.035em;\n  color: var(--color-ink);\n}\n\n/* ---------- interactive problem board ---------- */\n.cx-board-section {\n  background: var(--color-ply);\n}\n\n.cx-circuit-tabs {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.cx-circuit-tab {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 9px 14px;\n  border-radius: 5px;\n  border: 2px solid var(--color-ink);\n  background: var(--color-chalk);\n  color: var(--color-ink);\n  font-family: var(--font-mono);\n  font-size: 12px;\n  font-weight: 700;\n  cursor: pointer;\n  transition: transform 150ms var(--ease-pop), background-color 180ms var(--ease-snap), color 180ms var(--ease-snap);\n}\n\n.cx-circuit-tab[data-selected=\"true\"] {\n  background: var(--color-ink);\n  color: var(--color-chalk);\n  transform: translateY(-2px);\n}\n\n.cx-tab-swatch {\n  width: 11px;\n  height: 11px;\n  border-radius: 999px;\n  background: var(--color-cobalt);\n}\n\n.cx-circuit-tab[data-color=\"green\"] .cx-tab-swatch {\n  background: var(--color-pine);\n}\n\n.cx-circuit-tab[data-color=\"ochre\"] .cx-tab-swatch {\n  background: var(--color-ochre);\n}\n\n.cx-circuit-tab[data-color=\"vermilion\"] .cx-tab-swatch {\n  background: var(--color-vermilion);\n}\n\n.cx-board-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);\n  gap: clamp(24px, 4vw, 56px);\n  align-items: center;\n}\n\n.cx-board-frame {\n  position: relative;\n  width: min(100%, 540px);\n  margin-inline: auto;\n  aspect-ratio: 4 / 5;\n  border-radius: 8px;\n  overflow: hidden;\n  border: 2.5px solid var(--color-ink);\n  box-shadow: 0 18px 40px color-mix(in srgb, var(--color-ink) 16%, transparent);\n}\n\n.cx-board-photo {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n\n.cx-board-photo img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.cx-board-svg {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n  z-index: 2;\n}\n\n.cx-board-line {\n  fill: none;\n  stroke-width: 0.95;\n  stroke-dasharray: 2 1.8;\n  stroke-linecap: round;\n  stroke: var(--color-cobalt);\n}\n\n.cx-board-line[data-color=\"green\"] {\n  stroke: var(--color-pine);\n}\n\n.cx-board-line[data-color=\"ochre\"] {\n  stroke: var(--color-ochre);\n}\n\n.cx-board-line[data-color=\"vermilion\"] {\n  stroke: var(--color-vermilion);\n}\n\n.cx-board-hold {\n  position: absolute;\n  width: 16.5%;\n  aspect-ratio: 1;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  cursor: pointer;\n  z-index: 3;\n  opacity: 0.24;\n  transform: translate(-50%, -50%) scale(calc(var(--cx-scale, 1) * 0.9));\n  filter: grayscale(0.45);\n  transition:\n    opacity 260ms var(--ease-snap),\n    transform 280ms var(--ease-pop),\n    filter 260ms var(--ease-snap);\n}\n\n.cx-board-hold[data-lit=\"true\"] {\n  opacity: 1;\n  z-index: 5;\n  transform: translate(-50%, -50%) scale(calc(var(--cx-scale, 1) * 1.08));\n  filter: drop-shadow(7px 11px 10px color-mix(in srgb, var(--color-ink) 40%, transparent));\n}\n\n.cx-board-tag {\n  position: absolute;\n  left: 50%;\n  bottom: -14%;\n  transform: translateX(-50%);\n  padding: 2px 6px;\n  border-radius: 2px;\n  font-family: var(--font-mono);\n  font-size: 8.5px;\n  font-weight: 700;\n  color: var(--color-chalk);\n  background: var(--color-cobalt);\n  border: 1px solid var(--color-ink);\n  white-space: nowrap;\n}\n\n.cx-board-tag[data-color=\"green\"] {\n  background: var(--color-pine);\n}\n\n.cx-board-tag[data-color=\"ochre\"] {\n  background: var(--color-ochre);\n  color: var(--color-ink);\n}\n\n.cx-board-tag[data-color=\"vermilion\"] {\n  background: var(--color-vermilion);\n}\n\n/* Route beta dossier card */\n.cx-beta-card {\n  padding: clamp(24px, 3vw, 36px);\n  border-radius: 8px;\n  background: var(--color-chalk);\n  border: 2px solid var(--color-ink);\n  box-shadow: 0 6px 0 var(--color-ink);\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 18px;\n}\n\n.cx-beta-head {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n\n.cx-beta-grade {\n  padding: 5px 11px;\n  border-radius: 3px;\n  font-family: var(--font-mono);\n  font-size: 13px;\n  font-weight: 700;\n  color: var(--color-chalk);\n  background: var(--color-cobalt);\n}\n\n.cx-beta-grade[data-color=\"green\"] {\n  background: var(--color-pine);\n}\n\n.cx-beta-grade[data-color=\"ochre\"] {\n  background: var(--color-ochre);\n  color: var(--color-ink);\n}\n\n.cx-beta-grade[data-color=\"vermilion\"] {\n  background: var(--color-vermilion);\n}\n\n.cx-beta-angle {\n  font-family: var(--font-mono);\n  font-size: 12px;\n  color: var(--color-slate);\n}\n\n.cx-beta-title {\n  margin: 0;\n  font-size: clamp(28px, 3.2vw, 42px);\n  font-weight: 800;\n  letter-spacing: -0.03em;\n  line-height: 1;\n}\n\n.cx-beta-copy {\n  margin: 0;\n  font-size: 17px;\n  line-height: 1.5;\n  color: var(--color-slate);\n  max-width: 40ch;\n}\n\n.cx-beta-stats {\n  width: 100%;\n  margin: 0;\n  padding-top: 16px;\n  border-top: 1.5px solid color-mix(in srgb, var(--color-ink) 16%, transparent);\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 14px;\n}\n\n.cx-beta-stats dt {\n  font-family: var(--font-mono);\n  font-size: 10px;\n  text-transform: uppercase;\n  letter-spacing: 0.08em;\n  color: var(--color-slate);\n  margin-bottom: 4px;\n}\n\n.cx-beta-stats dd {\n  margin: 0;\n  font-weight: 700;\n  font-size: 14px;\n  color: var(--color-ink);\n}\n\n/* ---------- chalk bag & pass ledger ---------- */\n.cx-passes {\n  background: var(--color-birch);\n}\n\n.cx-passes-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);\n  gap: clamp(32px, 5vw, 80px);\n  align-items: center;\n}\n\n.cx-chalk-stage {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 18px;\n}\n\n.cx-chalk-pedestal {\n  width: min(100%, 380px);\n  aspect-ratio: 1;\n  border-radius: 12px;\n  background: var(--color-ply);\n  border: 2px solid var(--color-ink);\n  display: grid;\n  place-items: center;\n  padding: 28px;\n  transition: transform 280ms var(--ease-pop);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .cx-chalk-pedestal:hover {\n    transform: translateY(-6px) rotate(-1.5deg);\n  }\n}\n\n.cx-chalk-photo {\n  width: 92%;\n  filter: drop-shadow(10px 16px 20px color-mix(in srgb, var(--color-ink) 28%, transparent));\n}\n\n.cx-chalk-caption {\n  margin: 0;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  color: var(--color-slate);\n  text-align: center;\n}\n\n.cx-pass-panel {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 18px;\n}\n\n.cx-tier-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.cx-tier-pill {\n  padding: 10px 16px;\n  border-radius: 5px;\n  border: 2px solid var(--color-ink);\n  background: var(--color-ply);\n  color: var(--color-ink);\n  font-family: var(--font-mono);\n  font-size: 12px;\n  font-weight: 700;\n  cursor: pointer;\n  transition: background-color 160ms var(--ease-snap), color 160ms var(--ease-snap), transform 140ms var(--ease-pop);\n}\n\n.cx-tier-pill[data-active=\"true\"] {\n  background: var(--color-ink);\n  color: var(--color-chalk);\n}\n\n.cx-price-readout {\n  display: flex;\n  align-items: baseline;\n  gap: 14px;\n}\n\n.cx-price-num {\n  font-size: clamp(52px, 6vw, 76px);\n  font-weight: 800;\n  line-height: 0.95;\n  letter-spacing: -0.04em;\n  font-variant-numeric: tabular-nums;\n}\n\n.cx-price-unit {\n  font-family: var(--font-mono);\n  font-size: 13px;\n  color: var(--color-slate);\n}\n\n.cx-price-summary {\n  margin: -6px 0 0;\n  font-size: 17px;\n  color: var(--color-slate);\n}\n\n.cx-addons {\n  width: 100%;\n  max-width: 460px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.cx-toggle-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 12px 14px;\n  border-radius: 6px;\n  border: 1.5px solid var(--color-ink);\n  background: var(--color-chalk);\n  cursor: pointer;\n  font-size: 14px;\n  font-weight: 600;\n}\n\n.cx-toggle-row strong {\n  margin-left: auto;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  color: var(--color-slate);\n}\n\n.cx-toggle-row input {\n  position: absolute;\n  opacity: 0;\n  width: 1px;\n  height: 1px;\n}\n\n.cx-switch {\n  position: relative;\n  width: 38px;\n  height: 22px;\n  border-radius: 999px;\n  border: 1.5px solid var(--color-ink);\n  background: var(--color-ply);\n  flex-shrink: 0;\n  transition: background-color 180ms var(--ease-snap);\n}\n\n.cx-switch::after {\n  content: \"\";\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 15px;\n  height: 15px;\n  border-radius: 999px;\n  background: var(--color-ink);\n  transition: transform 180ms var(--ease-pop), background-color 180ms var(--ease-snap);\n}\n\n.cx-toggle-row input:checked + .cx-switch {\n  background: var(--color-pine);\n}\n\n.cx-toggle-row input:checked + .cx-switch::after {\n  transform: translateX(16px);\n  background: var(--color-chalk);\n}\n\n.cx-toggle-row input:focus-visible + .cx-switch {\n  outline: 3px solid var(--color-cobalt);\n  outline-offset: 2px;\n}\n\n.cx-perk-list {\n  margin: 0;\n  padding: 0;\n  list-style: none;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px 22px;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  color: var(--color-ink);\n}\n\n.cx-perk-list li::before {\n  content: \"● \";\n  color: var(--color-pine);\n}\n\n/* ---------- booking sunlit floor & footer ---------- */\n.cx-book {\n  position: relative;\n  min-height: clamp(560px, 72svh, 760px);\n  display: flex;\n  align-items: center;\n  border-top: 2px solid var(--color-ink);\n  overflow: hidden;\n  background: var(--color-ply);\n  scroll-margin-top: 64px;\n}\n\n.cx-book-photo {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n\n.cx-book-photo img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  object-position: 60% center;\n}\n\n.cx-book-inner {\n  position: relative;\n  z-index: 2;\n  padding-block: 64px;\n}\n\n.cx-book-card {\n  max-width: 490px;\n  padding: clamp(24px, 3.2vw, 36px);\n  border-radius: 8px;\n  background: color-mix(in srgb, var(--color-chalk) 94%, transparent);\n  border: 2px solid var(--color-ink);\n  box-shadow: 0 18px 40px color-mix(in srgb, var(--color-ink) 16%, transparent);\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n}\n\n.cx-book-lead {\n  margin: 0;\n  font-size: 16px;\n  line-height: 1.45;\n  color: var(--color-slate);\n}\n\n.cx-form {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.cx-slot-group {\n  border: 0;\n  padding: 0;\n  margin: 0;\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 8px;\n}\n\n.cx-slot-pill {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 2px;\n  padding: 10px 12px;\n  border-radius: 5px;\n  border: 1.5px solid var(--color-ink);\n  background: var(--color-ply);\n  color: var(--color-ink);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  cursor: pointer;\n  transition: background-color 150ms var(--ease-snap), color 150ms var(--ease-snap), transform 140ms var(--ease-pop);\n}\n\n.cx-slot-pill strong {\n  font-size: 13px;\n}\n\n.cx-slot-pill[data-active=\"true\"] {\n  background: var(--color-ink);\n  color: var(--color-chalk);\n}\n\n.cx-field-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  gap: 10px;\n}\n\n.cx-field-row[data-shake=\"0\"] {\n  animation: cx-shake-a 320ms var(--ease-snap);\n}\n\n.cx-field-row[data-shake=\"1\"] {\n  animation: cx-shake-b 320ms var(--ease-snap);\n}\n\n.cx-input {\n  width: 100%;\n  min-width: 0;\n  padding: 12px 14px;\n  border: 2px solid var(--color-ink);\n  border-radius: 5px;\n  background: var(--color-chalk);\n  color: var(--color-ink);\n  font-family: var(--font-mono);\n  font-size: 13px;\n}\n\n.cx-input::placeholder {\n  color: var(--color-slate);\n}\n\n.cx-error {\n  margin: 0;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  font-weight: 700;\n  color: var(--color-vermilion-ink);\n}\n\n.cx-ticket {\n  padding: 18px;\n  border-radius: 6px;\n  border: 2px solid var(--color-pine);\n  background: var(--color-ply);\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 10px;\n}\n\n.cx-ticket-head {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-family: var(--font-mono);\n  font-size: 13px;\n}\n\n.cx-ticket p {\n  margin: 0;\n  font-size: 14px;\n  color: var(--color-slate);\n}\n\n.cx-footer {\n  background: var(--color-ink);\n  color: var(--color-chalk);\n  padding-top: 56px;\n  padding-bottom: 36px;\n}\n\n.cx-footer-inner {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n}\n\n.cx-footer-top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 20px;\n}\n\n.cx-footer-nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 22px;\n}\n\n.cx-footer-nav a {\n  color: color-mix(in srgb, var(--color-chalk) 78%, transparent);\n  text-decoration: none;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  transition: color 160ms var(--ease-snap);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .cx-footer-nav a:hover {\n    color: var(--color-ochre);\n  }\n}\n\n.cx-footer-word {\n  font-size: clamp(72px, 19vw, 240px);\n  font-weight: 800;\n  line-height: 0.82;\n  letter-spacing: -0.05em;\n  color: color-mix(in srgb, var(--color-chalk) 12%, var(--color-ink));\n  user-select: none;\n}\n\n.cx-footer-meta {\n  display: flex;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding-top: 20px;\n  border-top: 1px solid color-mix(in srgb, var(--color-chalk) 16%, transparent);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  color: color-mix(in srgb, var(--color-chalk) 64%, transparent);\n}\n\n/* ---------- keyframes ---------- */\n@keyframes cx-rise {\n  from { transform: translateY(105%); }\n  to { transform: translateY(0); }\n}\n\n@keyframes cx-fade {\n  from { opacity: 0; transform: translateY(12px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n@keyframes cx-cue {\n  0%, 100% { transform: scaleX(0.25); }\n  50% { transform: scaleX(1); }\n}\n\n@keyframes cx-jiggle-a {\n  0% { transform: translate(-50%, -50%) scale(calc(var(--cx-scale, 1) * 0.94)); }\n  45% { transform: translate(-50%, -50%) scale(calc(var(--cx-scale, 1) * 1.16)); }\n  100% { transform: translate(-50%, -50%) scale(calc(var(--cx-scale, 1) * 1.08)); }\n}\n\n@keyframes cx-jiggle-b {\n  0% { transform: translate(-50%, -50%) scale(calc(var(--cx-scale, 1) * 0.94)); }\n  45% { transform: translate(-50%, -50%) scale(calc(var(--cx-scale, 1) * 1.16)); }\n  100% { transform: translate(-50%, -50%) scale(calc(var(--cx-scale, 1) * 1.08)); }\n}\n\n@keyframes cx-puff-a {\n  0% { opacity: 0.9; transform: scale(0.7); }\n  100% { opacity: 0; transform: scale(1.65); }\n}\n\n@keyframes cx-puff-b {\n  0% { opacity: 0.9; transform: scale(0.7); }\n  100% { opacity: 0; transform: scale(1.65); }\n}\n\n@keyframes cx-shake-a {\n  0%, 100% { transform: translateX(0); }\n  25% { transform: translateX(-6px); }\n  75% { transform: translateX(6px); }\n}\n\n@keyframes cx-shake-b {\n  0%, 100% { transform: translateX(0); }\n  25% { transform: translateX(-6px); }\n  75% { transform: translateX(6px); }\n}\n\n/* ---------- responsive ---------- */\n@media (max-width: 1024px) {\n  .cx-route-pill {\n    display: none;\n  }\n\n  .cx-stage-grid,\n  .cx-board-grid,\n  .cx-passes-grid {\n    grid-template-columns: 1fr;\n    gap: 28px;\n  }\n\n  .cx-wall-viewport {\n    width: min(100%, 410px);\n  }\n}\n\n@media (max-width: 680px) {\n  .cx-container,\n  .cx-stage-grid {\n    width: min(100% - 32px, 1280px);\n  }\n\n  .cx-header {\n    padding: 10px 16px;\n  }\n\n  .cx-nav-link {\n    display: none;\n  }\n\n  .cx-track {\n    height: 300svh;\n  }\n\n  .cx-stage {\n    align-items: flex-start;\n    padding-top: 70px;\n  }\n\n  .cx-hero-copy {\n    gap: 12px;\n  }\n\n  .cx-h1 {\n    font-size: clamp(44px, 13vw, 62px);\n  }\n\n  .cx-lead {\n    font-size: 15px;\n  }\n\n  .cx-move-card {\n    padding: 11px 13px;\n    gap: 6px;\n  }\n\n  .cx-move-note {\n    font-size: 13px;\n  }\n\n  .cx-wall-viewport {\n    width: min(100%, 320px);\n    aspect-ratio: 4 / 4.8;\n  }\n\n  .cx-hold-tape {\n    font-size: 7.5px;\n    padding: 1px 4px;\n  }\n\n  .cx-beta-stats {\n    grid-template-columns: 1fr;\n  }\n\n  .cx-slot-group,\n  .cx-field-row {\n    grid-template-columns: 1fr;\n  }\n\n  .cx-book-photo img {\n    object-position: 82% center;\n  }\n}\n\n/* ---------- reduced motion ---------- */\n@media (prefers-reduced-motion: reduce) {\n  .cx-track {\n    height: auto;\n  }\n\n  .cx-stage {\n    position: static;\n    height: auto;\n    min-height: 100svh;\n    overflow: visible;\n    padding-top: 96px;\n    padding-bottom: 56px;\n  }\n\n  .cx-wall-canvas {\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    transform: none !important;\n  }\n\n  .cx-route-progress {\n    stroke-dashoffset: 0 !important;\n  }\n\n  .cx-scroll-cue {\n    display: none;\n  }\n\n  .cx-mask-line > span,\n  .cx-lead,\n  .cx-hero-actions,\n  .cx-scroll-line,\n  .cx-hold-btn,\n  .cx-tap-ring,\n  .cx-field-row {\n    animation: none !important;\n  }\n\n  .cx-body *,\n  .cx-body *::before,\n  .cx-body *::after {\n    transition-duration: 0.01ms !important;\n  }\n}"
+    },
+    {
+      "id": "crux-runtime-1",
+      "location": "footer",
+      "title": "CRUX Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 341,
+      "description": "Loads lenis in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "lenis"
+      ],
+      "code": "// CRUX — Webflow Custom Code Runtime Bridge\n// Dependencies: lenis\nimport Lenis from \"https://cdn.jsdelivr.net/npm/lenis@1.3.27/+esm\";\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  const lenis = new Lenis({ autoRaf: true });\n  window.__openlandingLenis = lenis;\n}"
+    }
+  ]
+}
