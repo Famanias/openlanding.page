@@ -14,6 +14,7 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[] }
 > = {
+  ferrule: { name: "FERRULE", dependencies: ["lenis"] },
   crux: { name: "CRUX", dependencies: ["lenis"] },
   clearwater: { name: "Clearwater Plumbing", dependencies: [] },
   breaker: { name: "Breaker", dependencies: ["lenis"] },
