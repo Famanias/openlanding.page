@@ -50,13 +50,13 @@ function hubEntries(latest?: string): MetadataRoute.Sitemap {
   ];
 }
 
-/** One indexable detail page per public template (/landing-page-templates/<slug>), with the capture it shows and the preview image. */
+/** One indexable detail page per public template (/landing-page-templates/<slug>), with the capture it shows. */
 function detailEntries(): MetadataRoute.Sitemap {
   return PUBLIC_TEMPLATES.map(t => ({
     url: templateDetailUrl(t.slug),
     lastModified: t.createdAt,
     changeFrequency: "monthly" as const,
     priority: 0.8,
-    images: [galleryCapturePath(t.slug), ...(t.previewImage.endsWith(".svg") ? [] : [t.previewImage])].map(path => absoluteUrl(path)),
+    images: [absoluteUrl(galleryCapturePath(t.slug))],
   }));
 }

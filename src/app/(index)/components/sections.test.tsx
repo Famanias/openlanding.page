@@ -36,6 +36,14 @@ describe("landing page sections", () => {
     expect(subpageHtml).toContain('aria-current="page"');
   });
 
+  it("Header and Footer links never prefetch", () => {
+    for (const [file, links] of [["Header.tsx", 4], ["Footer.tsx", 13]] as const) {
+      const tags = readFileSync(path.join(__dirname, file), "utf8").match(/<Link\b[^>]*>/g) ?? [];
+      expect(tags, file).toHaveLength(links);
+      for (const tag of tags) expect(tag, file).toContain("prefetch={false}");
+    }
+  });
+
   it("Hero renders centered title, subtitle with MIT License, and GitHub star CTA", () => {
     const html = renderToStaticMarkup(<Hero />);
     expect(html).toContain("Landing Pages, from Header to Footer.");

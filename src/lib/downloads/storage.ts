@@ -1,7 +1,7 @@
 import { createReadStream, existsSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { createR2Client, DOWNLOAD_SLUG_PATTERN, type R2Config } from "./r2-client";
+import { buildObjectKey, createR2Client, DOWNLOAD_SLUG_PATTERN, type R2Config } from "./r2-client";
 
 export const DOWNLOAD_SLUG_RE = DOWNLOAD_SLUG_PATTERN;
 
@@ -13,6 +13,22 @@ export class DownloadsStorageConfigError extends Error {
 }
 
 export type DownloadsEnv = Readonly<Record<string, string | undefined>>;
+
+/** The two reads the site needs from the private bucket. Method names match a Cloudflare R2 binding. */
+export interface DownloadsBucket {
+  head(key: string): Promise<{ size: number } | null>;
+  get(key: string): Promise<{ size: number; body: ReadableStream<Uint8Array> } | null>;
+}
+let downloadsBucket: DownloadsBucket | undefined;
+
+/** Called only by the Cloudflare Worker, which reads the bucket directly and has no R2 keys. */
+export function setDownloadsBucket(bucket: DownloadsBucket | undefined): void {
+  downloadsBucket = bucket;
+}
+
+function bucketKey(slug: string, env: DownloadsEnv): string {
+  return buildObjectKey(slug, env.R2_KEY_PREFIX?.trim() || "downloads");
+}
 
 export function resolveLocalDownloadsDir(
   cwd: string = process.cwd(),
@@ -140,6 +156,10 @@ export async function headTemplateDownload(
   }
 
   const env = options?.env ?? process.env;
+  if (downloadsBucket) {
+    const object = await downloadsBucket.head(bucketKey(slug, env));
+    return { exists: Boolean(object?.size), contentLength: object?.size || null, etag: null };
+  }
   const mode = resolveStorageMode(env);
 
   if (mode === "local") {
@@ -185,6 +205,10 @@ export async function resolveTemplateDownloadResponse(
   }
 
   const env = options?.env ?? process.env;
+  if (downloadsBucket) {
+    const object = await downloadsBucket.get(bucketKey(slug, env));
+    return object?.size ? { kind: "stream", stream: object.body, contentLength: object.size } : { kind: "not_found" };
+  }
   const mode = resolveStorageMode(env);
 
   if (mode === "local") {

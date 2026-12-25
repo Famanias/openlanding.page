@@ -23,7 +23,7 @@ Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailw
 ## Layout & Architecture
 
 - **Root Shell (`ForumPage.tsx` inside `ForumApp.tsx`):** Tracks `activeSection` across `['top', 'about', 'platform', 'intelligence', 'demo', 'vision', 'final']` via `useSectionSpy`, shares `demoCategory` (`SignalFilterCategory`) from `FeatureGallery` into `SignalBoardDemo`, and increments `resetTriggerCount` from `ForumFooter`.
-- **Resilient Media & Accessible Dialogs (`ResilientImage.tsx`, `AccessibleDialog.tsx`, `MagneticButton.tsx`, `PointerTiltPlate.tsx`):** `FORUM_ASSETS` (`lib/forum/assets.ts`) maps production plates under `/templates/forum/forum/` (`02-hero-monolith-clean.webp`, `03-card-signal-observatory.webp`, `04-card-network-field.webp`, `05-card-command-interface.webp`, `06-card-orbital-archive.webp`, `07-card-alignment-engine.webp`, `08-divider-wide.webp`) with root `/templates/forum/` fallbacks.
+- **Resilient Media & Accessible Dialogs (`ResilientImage.tsx`, `AccessibleDialog.tsx`, `MagneticButton.tsx`, `PointerTiltPlate.tsx`):** `FORUM_ASSETS` (`lib/forum/assets.ts`) maps production plates under `/templates/forum/` (`02-hero-monolith-clean.webp`, `03-card-signal-observatory.webp`, `04-card-network-field.webp`, `05-card-command-interface.webp`, `06-card-orbital-archive.webp`, `07-card-alignment-engine.webp`, `08-divider-wide.webp`) with root `/templates/forum/` fallbacks.
 
 ## Sections
 

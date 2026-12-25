@@ -17,7 +17,7 @@ describe("vote route contracts", () => {
     const store = new MemoryVoteStore(); state.store = store;
     await store.vote("orrery", "visitor", "up");
     const response = await publicCounts();
-    expect(response.headers.get("Cache-Control")).toBe("public, s-maxage=30, stale-while-revalidate=60");
+    expect(response.headers.get("Cache-Control")).toBe("public, max-age=60, s-maxage=300, stale-while-revalidate=60");
     expect(response.headers.get("Set-Cookie")).toBeNull();
     const counts = await response.json();
     expect(Object.keys(counts)).toHaveLength(TEMPLATES.length);

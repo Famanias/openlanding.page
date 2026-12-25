@@ -9,6 +9,8 @@
     "dev": "next dev",
     "prebuild": "tsx scripts/generate-copy-bundles.ts && tsx scripts/fetch-imported-html.ts",
     "build": "next build",
+    "cf:build": "tsx scripts/cloudflare/export-static.ts --build",
+    "cf:deploy": "wrangler deploy",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
@@ -73,6 +75,7 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "wrangler": "4.177.0"
   }
 }

@@ -52,8 +52,6 @@ Create or select a Variable Collection named **`HOLLOWAY Tokens`**, then create 
 1. **Fonts:** Load the Google Fonts listed above in the page/site `<head>` (or upload custom `.woff2` files via `data_fonts_tool` > `create_font`) and bind the font family variables to your base `Body`, heading, and mono classes.
 2. **Images & SVGs:** Create an asset folder named `HOLLOWAY` with `data_assets_tool` > `create_asset_folder`, upload the template's media assets via `create_asset`, and attach them to native Webflow `Image` elements so the user can double-click any image on the canvas to swap it:
 - `holloway.webp` (image/webp) — https://www.openlanding.page/gallery/holloway.webp (Gallery preview capture)
-- `media_1794194592847_a9b4e794.jpg` (image/jpeg) — https://www.openlanding.page/templates/holloway/media_1794194592847_a9b4e794.jpg (Template media asset)
-- `media_1794194594829_37ab8701.jpg` (image/jpeg) — https://www.openlanding.page/templates/holloway/media_1794194594829_37ab8701.jpg (Template media asset)
 - `media_1794194704917_4d1b5c9a.jpg` (image/jpeg) — https://www.openlanding.page/templates/holloway/media_1794194704917_4d1b5c9a.jpg (Template media asset)
 - `media_1794194708206_6fb211e9.jpg` (image/jpeg) — https://www.openlanding.page/templates/holloway/media_1794194708206_6fb211e9.jpg (Template media asset)
 - `media_1794194749952_956cc08d.jpg` (image/jpeg) — https://www.openlanding.page/templates/holloway/media_1794194749952_956cc08d.jpg (Template media asset)
@@ -65,10 +63,8 @@ Create or select a Variable Collection named **`HOLLOWAY Tokens`**, then create 
 - `media_1794194785348_d59ceb3a.jpg` (image/jpeg) — https://www.openlanding.page/templates/holloway/media_1794194785348_d59ceb3a.jpg (Template media asset)
 - `media_1794194788018_d5d7ded4.jpg` (image/jpeg) — https://www.openlanding.page/templates/holloway/media_1794194788018_d5d7ded4.jpg (Template media asset)
 - `media_1794194790806_e9f9329a.jpg` (image/jpeg) — https://www.openlanding.page/templates/holloway/media_1794194790806_e9f9329a.jpg (Template media asset)
-- `media_1794195490262_2df90160.jpg` (image/jpeg) — https://www.openlanding.page/templates/holloway/media_1794195490262_2df90160.jpg (Template media asset)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/holloway/preview-1600.webp (Template media asset)
 - `r1-footer.png` (image/png) — https://www.openlanding.page/templates/holloway/r1-footer.png (Template media asset)
-- `r1-hero.png` (image/png) — https://www.openlanding.page/templates/holloway/r1-hero.png (Template media asset)
 - `r1-mobile.png` (image/png) — https://www.openlanding.page/templates/holloway/r1-mobile.png (Template media asset)
 - `r1-studio.png` (image/png) — https://www.openlanding.page/templates/holloway/r1-studio.png (Template media asset)
 - `r2-footer.png` (image/png) — https://www.openlanding.page/templates/holloway/r2-footer.png (Template media asset)

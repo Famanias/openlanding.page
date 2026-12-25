@@ -104,6 +104,16 @@ export async function exportTemplate(slug: StandaloneSlug, outputDirectory: stri
   const shell = extractDocument(fs.readFileSync(routeFile, "utf8"), root, assets, fontPreloadHeader);
   await collectAssets(slug, root, assets);
   const entry = template.entry;
+  // A download has no second file to load, so a worker's bundled code travels inside the script as a Blob.
+  // Browsers refuse module workers from a file:// page, so the module option goes too.
+  const inlineWorkers = async (source: string, directory: string): Promise<string> => {
+    let output = source;
+    for (const [match, start, , file] of source.matchAll(/(new Worker\(\s*)new URL\(\s*(["'])(\.{1,2}\/[^"']+)\2\s*,\s*import\.meta\.url\s*\)(?:\s*,\s*\{\s*type:\s*["']module["']\s*\})?/g)) {
+      const worker = await build({ ...common, entryPoints: [path.resolve(directory, file)], platform: "browser", format: "iife", target: "es2020", minify: true, write: false });
+      output = output.replace(match, () => `${start}URL.createObjectURL(new Blob([${JSON.stringify(worker.outputFiles[0].text)}],{type:"text/javascript"}))`);
+    }
+    return output;
+  };
   const common = {
     bundle: true,
     jsx: "automatic" as const,
@@ -115,7 +125,7 @@ export async function exportTemplate(slug: StandaloneSlug, outputDirectory: stri
           if (!args.path.startsWith(sourceRoot)) return;
           const source=fs.readFileSync(args.path,"utf8");
           const loader = /\.jsx?$/.test(args.path) ? "jsx" : path.extname(args.path).slice(1) as "ts" | "tsx";
-          return {contents:rewriteAssetConsumers(source,args.path),loader,resolveDir:path.dirname(args.path)};
+          return {contents:await inlineWorkers(rewriteAssetConsumers(source,args.path),path.dirname(args.path)),loader,resolveDir:path.dirname(args.path)};
         });
       },
     }],

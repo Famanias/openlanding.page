@@ -90,6 +90,7 @@ export function Header({ isHome = true, currentNav }: HeaderProps = {}) {
         </a>
         <div className="page-container header-inner">
           <Link
+            prefetch={false}
             href="/"
             className="wordmark"
             aria-label="openlandingpage home"
@@ -137,6 +138,7 @@ export function Header({ isHome = true, currentNav }: HeaderProps = {}) {
               Gallery
             </a>
             <Link
+              prefetch={false}
               href={catalogIndexPath()}
               aria-current={currentNav === "index" ? "page" : undefined}
               className="nav-link"
@@ -144,6 +146,7 @@ export function Header({ isHome = true, currentNav }: HeaderProps = {}) {
               All templates
             </Link>
             <Link
+              prefetch={false}
               href="/mcp"
               aria-current={currentNav === "mcp" ? "page" : undefined}
               className="nav-link"
@@ -154,6 +157,7 @@ export function Header({ isHome = true, currentNav }: HeaderProps = {}) {
               FAQ
             </a>
             <Link
+              prefetch={false}
               href="/about"
               aria-current={currentNav === "about" ? "page" : undefined}
               className="nav-link"

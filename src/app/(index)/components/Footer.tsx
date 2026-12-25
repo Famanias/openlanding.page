@@ -22,55 +22,55 @@ export function Footer({ defaultProjectType = "free" }: { defaultProjectType?: "
         </p>
         <p className="footer-meta-links">
           <span>Curated with craft for modern AI pair programming.</span>{" "}
-          <Link href={catalogIndexPath()} className="community-credit-link">
+          <Link prefetch={false} href={catalogIndexPath()} className="community-credit-link">
             All templates
           </Link>{" "}
           ·{" "}
-          <Link href="/mcp" className="community-credit-link">
+          <Link prefetch={false} href="/mcp" className="community-credit-link">
             MCP
           </Link>{" "}
           ·{" "}
-          <Link href="/skill" className="community-credit-link">
+          <Link prefetch={false} href="/skill" className="community-credit-link">
             Skill
           </Link>{" "}
           ·{" "}
-          <Link href="/figma-plugin" className="community-credit-link">
+          <Link prefetch={false} href="/figma-plugin" className="community-credit-link">
             Figma plugin
           </Link>{" "}
           ·{" "}
-          <Link href="/about" className="community-credit-link">
+          <Link prefetch={false} href="/about" className="community-credit-link">
             About
           </Link>{" "}
           ·{" "}
-          <Link href="/pricing" className="community-credit-link">
+          <Link prefetch={false} href="/pricing" className="community-credit-link">
             Pricing
           </Link>{" "}
           ·{" "}
-          <Link href="/hire-me" className="community-credit-link">
+          <Link prefetch={false} href="/hire-me" className="community-credit-link">
             Hire me
           </Link>{" "}
           ·{" "}
-          <Link href="/vs/cruip" className="community-credit-link">
+          <Link prefetch={false} href="/vs/cruip" className="community-credit-link">
             Compare
           </Link>{" "}
           ·{" "}
-          <Link href="/guides/claude-code-landing-page-prompts" className="community-credit-link">
+          <Link prefetch={false} href="/guides/claude-code-landing-page-prompts" className="community-credit-link">
             Guides
           </Link>{" "}
           ·{" "}
-          <Link href="/terms" className="community-credit-link">
+          <Link prefetch={false} href="/terms" className="community-credit-link">
             Terms
           </Link>{" "}
           ·{" "}
-          <Link href="/privacy" className="community-credit-link">
+          <Link prefetch={false} href="/privacy" className="community-credit-link">
             Privacy
           </Link>{" "}
           ·{" "}
-          <Link href="/community-terms" className="community-credit-link">
+          <Link prefetch={false} href="/community-terms" className="community-credit-link">
             Community terms
           </Link>{" "}
           ·{" "}
-          <Link href="/community-privacy" className="community-credit-link">
+          <Link prefetch={false} href="/community-privacy" className="community-credit-link">
             Community privacy
           </Link>
         </p>

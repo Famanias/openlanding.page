@@ -60,16 +60,12 @@ Create or select a Variable Collection named **`XIBALBA Tokens`**, then create t
 - `scene5.png` (image/png) — https://www.openlanding.page/templates/xibalba/scene5.png (Template media asset)
 - `seam1-keyed.webp` (image/webp) — https://www.openlanding.page/templates/xibalba/seam1-keyed.webp (Template media asset)
 - `seam1.jpg` (image/jpeg) — https://www.openlanding.page/templates/xibalba/seam1.jpg (Template media asset)
-- `seam1.png` (image/png) — https://www.openlanding.page/templates/xibalba/seam1.png (Template media asset)
 - `seam2-keyed.webp` (image/webp) — https://www.openlanding.page/templates/xibalba/seam2-keyed.webp (Template media asset)
 - `seam2.jpg` (image/jpeg) — https://www.openlanding.page/templates/xibalba/seam2.jpg (Template media asset)
-- `seam2.png` (image/png) — https://www.openlanding.page/templates/xibalba/seam2.png (Template media asset)
 - `seam3-keyed.webp` (image/webp) — https://www.openlanding.page/templates/xibalba/seam3-keyed.webp (Template media asset)
 - `seam3.jpg` (image/jpeg) — https://www.openlanding.page/templates/xibalba/seam3.jpg (Template media asset)
-- `seam3.png` (image/png) — https://www.openlanding.page/templates/xibalba/seam3.png (Template media asset)
 - `seam4-keyed.webp` (image/webp) — https://www.openlanding.page/templates/xibalba/seam4-keyed.webp (Template media asset)
 - `seam4.jpg` (image/jpeg) — https://www.openlanding.page/templates/xibalba/seam4.jpg (Template media asset)
-- `seam4.png` (image/png) — https://www.openlanding.page/templates/xibalba/seam4.png (Template media asset)
 
 ---
 

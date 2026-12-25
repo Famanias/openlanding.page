@@ -1,0 +1,1082 @@
+@import "tailwindcss" source("..");
+
+@theme {
+  --color-green: #2fb457;
+  --color-ink: #0e120e;
+  --color-paper: #f6f7f1;
+  --color-lilac: #c9b2ff;
+  --color-white: #ffffff;
+
+  --font-gothic: var(--font-ah-gothic), "Arial Narrow", sans-serif;
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-swing: cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+
+/* ---------- base ---------- */
+.ah-body {
+  --rev: 5;
+  --pad: clamp(16px, 2.4vw, 44px);
+  background: var(--color-green);
+  color: var(--color-ink);
+  font-family: var(--font-gothic);
+  font-size: clamp(1.0625rem, 0.78rem + 0.42vw, 1.5rem);
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.ah-body picture,
+.ah-body img {
+  display: block;
+}
+.ah-body img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  user-select: none;
+}
+.ah-body :is(h1, h2, h3),
+.ah-honour {
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: -0.025em;
+  line-height: 0.86;
+}
+.ah-body :focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.ah-staff :focus-visible {
+  outline-color: var(--color-lilac);
+}
+.ah-body ::selection {
+  background: var(--color-ink);
+  color: var(--color-lilac);
+}
+.ah-skip {
+  position: fixed;
+  z-index: 60;
+  top: 10px;
+  left: 10px;
+  padding: 12px 18px;
+  background: var(--color-ink);
+  color: var(--color-white);
+  transform: translateY(-200%);
+}
+.ah-skip:focus {
+  transform: none;
+}
+.ah-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.1em 0.04em 0.16em 0;
+  margin: -0.1em -0.04em -0.16em 0;
+  vertical-align: top;
+}
+.ah-mask > span {
+  display: inline-block;
+}
+
+/* ---------- buttons ---------- */
+.ah-btn {
+  display: inline-block;
+  padding: 0.95em 1.35em;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 0.35s var(--ease-swing), background 0.3s, color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ah-btn--lilac {
+  background: var(--color-lilac);
+  color: var(--color-ink);
+}
+.ah-roll {
+  display: grid;
+  height: 1.2em;
+  overflow: hidden;
+}
+.ah-roll > span {
+  transition: transform 0.5s var(--ease-snap);
+}
+@media (hover: hover) {
+  .ah-btn:hover {
+    transform: rotate(-2deg) scale(1.04);
+  }
+  .ah-btn:hover .ah-roll > span {
+    transform: translateY(-100%);
+  }
+  .ah-btn--ink:hover {
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+  .ah-btn--lilac:hover {
+    background: var(--color-ink);
+    color: var(--color-lilac);
+  }
+}
+.ah-btn:active {
+  transform: scale(0.95);
+}
+
+/* ---------- header: a staff card ---------- */
+.ah-header {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px var(--pad);
+  pointer-events: none;
+}
+.ah-header > * {
+  pointer-events: auto;
+  background: var(--color-white);
+}
+.ah-badge {
+  display: flex;
+  gap: 1.1em;
+  padding: 0.86em 1.1em;
+  border: 2px solid var(--color-white);
+  line-height: 1.2;
+}
+.ah-count {
+  display: flex;
+  gap: 0.3em;
+}
+.ah-reel {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  font-weight: 700;
+}
+.ah-reel > span {
+  display: block;
+  transition: transform 0.45s var(--ease-swing);
+}
+.ah-reel i {
+  display: block;
+  height: 1.2em;
+  font-style: normal;
+}
+.ah-header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  padding-left: 1.2em;
+}
+.ah-header nav a:not(.ah-btn) {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.4s var(--ease-snap);
+}
+.ah-header nav a:not(.ah-btn):hover {
+  background-size: 100% 2px;
+}
+.ah-header .ah-btn {
+  padding: 0.86em 1.1em;
+  border: 2px solid var(--color-white);
+}
+
+/* ---------- section edge: six strips ---------- */
+.ah-shutter {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: 30svh;
+  pointer-events: none;
+}
+.ah-shutter i {
+  margin-right: -1px;
+  background: var(--ground);
+  transform-origin: 50% 100%;
+  transform: scaleY(clamp(0, (var(--p, 0) - var(--o) * 0.1) * 2, 1));
+}
+.ah-shutter i:last-child {
+  margin-right: 0;
+}
+
+/* ---------- the staff photo ---------- */
+.ah-track {
+  height: 470svh;
+}
+.ah-stage {
+  --hf: min(69svh, 60vw);
+  --w: calc(var(--hf) * 0.3785);
+  --aw: calc(var(--w) * 1.44);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  /* seamless studio paper: a flat wall that turns into floor */
+  background:
+    radial-gradient(60% 26% at 50% 101%, rgb(14 18 14 / 0.16), transparent),
+    linear-gradient(rgb(255 255 255 / 0.1), transparent 40%),
+    var(--color-green);
+}
+.ah-h1 {
+  position: absolute;
+  inset: 0;
+}
+.ah-h1-team {
+  position: absolute;
+  top: calc(66px + 1.5svh);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  font-size: min(18vw, 40svh);
+  white-space: nowrap;
+}
+.ah-h1-team .ah-mask > span {
+  animation: ah-rise 1s var(--ease-snap) backwards;
+}
+.ah-h1-team .ah-mask:nth-child(2) > span { animation-delay: 0.08s; }
+@keyframes ah-rise {
+  from { transform: translateY(105%); }
+}
+.ah-h1 .ah-mask > span {
+  transition: transform 0.7s var(--ease-snap);
+}
+.ah-stage:not([data-scene="team"]) .ah-h1-team .ah-mask > span {
+  transform: translateY(-112%);
+  transition-timing-function: cubic-bezier(0.7, 0, 0.84, 0);
+  transition-duration: 0.45s;
+}
+.ah-h1-one {
+  font-size: min(15.4vw, 38svh);
+}
+.ah-h1-one .ah-mask {
+  position: absolute;
+  bottom: 6svh;
+  left: var(--pad);
+}
+.ah-h1-one .ah-mask + .ah-mask {
+  left: 60.5vw;
+}
+.ah-h1-one .ah-mask > span {
+  transform: translateY(115%);
+}
+.ah-stage:is([data-scene="one"], [data-scene="hands"]) .ah-h1-one .ah-mask > span {
+  transform: none;
+}
+
+.ah-group {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4.5svh;
+  height: var(--hf);
+  transform-origin: 50% 100%;
+}
+.ah-man {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--w);
+  height: var(--hf);
+  margin-left: calc(var(--w) / -2);
+  transform-origin: 50% 100%;
+  transform: translateX(calc((var(--i) - 2.5) * min(var(--w) * 0.95, (96.5vw - var(--w)) / 5)));
+  z-index: 8;
+}
+.ah-man::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 2%;
+  right: -8%;
+  bottom: -1.2%;
+  height: 4.4%;
+  background: radial-gradient(closest-side, rgb(14 18 14 / 0.5), transparent);
+}
+.ah-man-in {
+  animation: ah-step-in 0.9s calc(0.25s + var(--i) * 0.07s) var(--ease-swing) backwards;
+}
+.ah-tag {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  padding: 0.35em 0.6em;
+  background: var(--color-white);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 12px) rotate(-5deg) scale(0.9);
+  transition: opacity 0.15s, transform 0.4s var(--ease-swing);
+}
+@media (hover: hover) {
+  .ah-stage[data-scene="team"] .ah-man:hover picture {
+    transform: translateY(-2.6%);
+  }
+  .ah-stage[data-scene="team"] .ah-man:hover .ah-tag {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(-2deg);
+  }
+}
+.ah-man picture {
+  transition: transform 0.45s var(--ease-swing);
+}
+@keyframes ah-step-in {
+  from { transform: translateY(116%); }
+}
+.ah-man--front {
+  z-index: 20;
+  visibility: hidden;
+  transform: none;
+}
+.ah-stage:is([data-scene="one"], [data-scene="hands"]) .ah-man--front {
+  visibility: visible;
+}
+.ah-card {
+  position: absolute;
+  left: 25.05%;
+  top: 4.02%;
+  width: 49.8%;
+  height: 13.67%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1;
+}
+.ah-card strong {
+  font-size: calc(var(--w) * 0.2);
+  font-stretch: 75%;
+  letter-spacing: -0.03em;
+  line-height: 0.86;
+}
+.ah-card span {
+  font-size: calc(var(--w) * 0.044);
+  font-weight: 500;
+}
+
+.ah-arm {
+  position: absolute;
+  z-index: 1;
+  width: var(--aw);
+  height: calc(var(--aw) / 2.333);
+  top: calc(var(--hf) * 0.215 - var(--ay) * var(--aw) / 2.333);
+  left: calc(50% + var(--w) * 0.13 - var(--ax) * var(--aw));
+  transform-origin: calc(var(--ax) * 100%) calc(var(--ay) * 100%);
+  visibility: hidden;
+}
+.ah-arm[data-side="left"] {
+  left: calc(50% - var(--w) * 0.13 - var(--ax) * var(--aw));
+}
+.ah-arm-wave {
+  transform-origin: inherit;
+}
+.ah-arm[data-side="left"] picture {
+  transform: scaleX(-1);
+}
+.ah-arm:hover .ah-arm-wave {
+  animation: ah-wave 0.9s ease-in-out;
+}
+@keyframes ah-wave {
+  20% { rotate: -6deg; }
+  45% { rotate: 5deg; }
+  70% { rotate: -3deg; }
+}
+.ah-arm-label {
+  position: absolute;
+  top: calc(var(--ay) * 100% - 1em);
+  left: 96%;
+  padding: 0.3em 0.5em;
+  font-size: calc(clamp(1.2rem, 1.7vw, 1.9rem) / 1.62);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0;
+  transform: rotate(var(--level, 0deg));
+  transform-origin: 0 50%;
+  transition: opacity 0.4s, background 0.2s;
+}
+.ah-arm[data-side="left"] .ah-arm-label {
+  left: auto;
+  right: 96%;
+  transform-origin: 100% 50%;
+}
+.ah-stage[data-scene="hands"] .ah-arm-label {
+  opacity: 1;
+}
+.ah-arm-label:hover {
+  background: var(--color-white);
+}
+.ah-duties {
+  display: none;
+}
+.ah-hire {
+  position: absolute;
+  z-index: 30;
+  right: var(--pad);
+  bottom: 8.5svh;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 20px;
+  transition: opacity 0.4s, translate 0.6s var(--ease-snap), visibility 0s 0.4s;
+}
+.ah-stage[data-scene="hands"] .ah-hire {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0.1s, 0.1s, 0s;
+}
+
+/* ---------- work: boards held up ---------- */
+.ah-work {
+  --ground: var(--color-lilac);
+  position: relative;
+  z-index: 2;
+  background: var(--color-lilac);
+}
+.ah-work-track {
+  height: 640svh;
+}
+.ah-work-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.ah-project {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ah-project[data-on="true"] {
+  pointer-events: auto;
+}
+.ah-project-text {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  top: 17svh;
+  width: 32vw;
+}
+.ah-project-text > *,
+.ah-credits > div {
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.ah-project[data-on="true"] :is(.ah-project-text > *, .ah-credits > div) {
+  opacity: 1;
+  transition: opacity 0.45s 0.12s;
+}
+.ah-kind {
+  font-weight: 500;
+}
+.ah-project h3 {
+  margin: 0.14em 0 0.22em;
+  font-size: min(5.5vw, 11svh);
+}
+.ah-project h3 .ah-mask > span {
+  transform: translateY(105%);
+}
+.ah-project[data-on="true"] h3 .ah-mask > span {
+  transform: none;
+  transition: transform 0.7s 0.06s var(--ease-snap);
+}
+.ah-line {
+  max-width: 21em;
+  font-size: clamp(1.2rem, 1.6vw, 1.8rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ah-credits {
+  margin: clamp(18px, 4svh, 44px) 0 clamp(18px, 3.6svh, 36px);
+  max-width: 21em;
+}
+.ah-credits > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.46em 0;
+  border-top: 2px solid var(--color-ink);
+  transform: translateX(-16px);
+}
+.ah-project[data-on="true"] .ah-credits > div {
+  transform: none;
+  transition: opacity 0.4s, transform 0.6s var(--ease-snap);
+}
+.ah-credits dd {
+  font-weight: 700;
+}
+.ah-board {
+  --bw: min(66vw, 110svh);
+  position: absolute;
+  right: -1.5vw;
+  top: calc(13svh - var(--bw) * 1.25 * 0.173);
+  width: var(--bw);
+  visibility: hidden;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.ah-project:first-child .ah-board {
+  visibility: visible;
+}
+.ah-screen {
+  position: absolute;
+  left: 13.4%;
+  top: 19.2%;
+  width: 73.3%;
+  height: 41%;
+  overflow: hidden;
+  background: var(--color-ink);
+}
+.ah-screen img {
+  height: auto;
+  scale: 1.02;
+  transform-origin: 50% 0;
+  translate: 0 calc(var(--pan, 0) * -1.6%);
+}
+.ah-also {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 var(--pad);
+  padding: 5svh var(--pad) 34svh;
+}
+.ah-also li {
+  padding-top: 0.7em;
+  border-top: 2px solid var(--color-ink);
+}
+.ah-also :is(a, strong) {
+  display: block;
+  width: fit-content;
+  font-size: clamp(1.8rem, 3.2vw, 3.4rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.ah-also a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 3px no-repeat;
+  transition: background-size 0.4s var(--ease-snap);
+}
+.ah-also a:hover {
+  background-size: 0 3px;
+  background-position: 100% 100%;
+}
+
+/* ---------- org chart ---------- */
+.ah-staff {
+  --ground: var(--color-ink);
+  position: relative;
+  z-index: 3;
+  padding: 13svh var(--pad) 36svh;
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+.ah-chart {
+  --p: 0;
+}
+.ah-boss h2 {
+  font-size: 10.55vw;
+  white-space: nowrap;
+}
+.ah-boss-photo {
+  position: relative;
+  width: clamp(110px, 11vw, 180px);
+  aspect-ratio: 1;
+  margin: 4.5svh auto 0;
+  overflow: hidden;
+  background: var(--color-lilac);
+}
+.ah-boss-photo strong {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 27%;
+  color: var(--color-ink);
+  font-size: clamp(1.7rem, 3vw, 3.1rem);
+  font-stretch: 75%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-align: center;
+}
+.ah-boss-photo picture {
+  position: absolute;
+  left: -14%;
+  width: 128%;
+  top: 6%;
+}
+.ah-lines {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: 74px;
+}
+.ah-lines :is(i, b) {
+  background: var(--color-white);
+}
+.ah-lines i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 36px;
+  transform-origin: 0 0;
+  transform: scaleY(clamp(0, (var(--p) - 0.15) * 5, 1));
+}
+.ah-lines i + i {
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  top: 35px;
+  width: auto;
+  height: 2px;
+  transform-origin: 50% 0;
+  transform: scaleX(clamp(0, (var(--p) - 0.35) * 3.4, 1));
+}
+.ah-lines b {
+  justify-self: center;
+  width: 2px;
+  height: 39px;
+  margin-top: 35px;
+  transform-origin: 0 0;
+  transform: scaleY(clamp(0, (var(--p) - 0.62) * 5, 1));
+}
+.ah-reports {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+.ah-reports > li {
+  position: relative;
+  opacity: clamp(0, (var(--p) - 0.6 - var(--n) * 0.02) * 6, 1);
+  transform: translateY(calc((1 - clamp(0, (var(--p) - 0.6 - var(--n) * 0.02) * 3.6, 1)) * 60px));
+}
+.ah-reports button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.ah-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4.4;
+  overflow: hidden;
+  background: var(--color-green);
+  transition: background 0.35s;
+}
+.ah-photo picture {
+  position: absolute;
+  left: -20%;
+  top: 5%;
+  width: 140%;
+  transition: transform 0.7s var(--ease-snap);
+}
+button[aria-expanded="true"] .ah-photo {
+  background: var(--color-lilac);
+}
+button[aria-expanded="true"] .ah-photo picture {
+  transform: translateY(-3.5%);
+}
+.ah-role {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7em 0;
+}
+.ah-tools {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 56px;
+  padding: 0.8em 0.9em;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.25;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(30px) rotate(3deg);
+  transition: transform 0.5s var(--ease-swing), opacity 0.2s, visibility 0s 0.2s;
+  pointer-events: none;
+}
+.ah-tools[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: transform 0.5s var(--ease-swing), opacity 0.2s;
+}
+.ah-tools li + li {
+  margin-top: 0.35em;
+}
+
+/* ---------- employment record ---------- */
+.ah-record {
+  --ground: var(--color-paper);
+  position: relative;
+  z-index: 4;
+  padding: 11svh var(--pad) 36svh;
+  background: var(--color-paper);
+}
+.ah-record-grid {
+  display: grid;
+  grid-template-columns: 1fr 25vw;
+  gap: 5vw;
+}
+.ah-record h2 {
+  margin-bottom: 6svh;
+  font-size: 7.7vw;
+}
+.ah-jobs li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 13em 1.1fr 1.25fr;
+  gap: 1em;
+  align-items: baseline;
+  padding: 0.85em 0;
+  border-top: 2px solid var(--color-ink);
+  isolation: isolate;
+  transition: padding 0.5s var(--ease-snap);
+}
+.ah-jobs li::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--color-lilac);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--ease-snap);
+}
+@media (hover: hover) {
+  .ah-jobs li:hover {
+    padding-left: 0.8em;
+  }
+  .ah-jobs li:hover::before {
+    transform: none;
+  }
+}
+.ah-jobs strong {
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+.ah-school {
+  display: grid;
+  gap: 1.3rem;
+  justify-items: start;
+  padding-top: 5svh;
+  border-top: 2px solid var(--color-ink);
+}
+.ah-honour {
+  font-size: 5vw;
+}
+.ah-costume {
+  position: sticky;
+  top: 11svh;
+  height: 82svh;
+}
+.ah-costume > div {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(82svh * 0.3785);
+  margin-left: calc(82svh * -0.189);
+  visibility: hidden;
+}
+.ah-costume > div[data-on="true"] {
+  visibility: visible;
+  animation: ah-change 0.45s var(--ease-swing);
+}
+@keyframes ah-change {
+  from { transform: scaleX(0.72) rotate(-1.5deg); }
+}
+
+/* ---------- contact: six handshakes ---------- */
+.ah-contact {
+  --ground: var(--color-green);
+  --p: 0;
+  position: relative;
+  z-index: 5;
+  height: 100svh;
+  min-height: 560px;
+  background: var(--color-green);
+}
+.ah-hands {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ah-hand {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.ah-hand > div {
+  --hw: min(46vw, 92svh);
+  position: absolute;
+  left: 0;
+  top: calc(var(--hw) / -4.666);
+  width: var(--hw);
+  transform: translateX(calc(-100% + clamp(0, (var(--p) - var(--late)) * 1.5, var(--reach)) * 58%));
+  will-change: transform;
+}
+.ah-hand > div picture {
+  animation: ah-eager 2.6s calc(var(--n) * -0.43s) ease-in-out infinite;
+}
+.ah-hand .ah-upright {
+  scale: 1 -1;
+}
+@keyframes ah-eager {
+  50% { transform: translateX(3.5%); }
+}
+.ah-ask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4svh;
+  padding-bottom: 4svh;
+  text-align: center;
+}
+.ah-ask h2 {
+  font-size: min(13.4vw, 27svh);
+}
+.ah-ask h2 span {
+  display: block;
+}
+.ah-ask .ah-btn {
+  font-size: clamp(1.1rem, 1.7vw, 1.7rem);
+}
+.ah-foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3em 2em;
+  padding: 0 var(--pad) 18px;
+}
+.ah-foot a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- portrait screens ---------- */
+@media (max-aspect-ratio: 4/5) {
+  .ah-stage {
+    --hf: min(42svh, 90vw);
+    --aw: calc(var(--w) * 1.12);
+  }
+  .ah-h1-team {
+    top: 90px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0 0.16em;
+    font-size: min(28.6vw, 15.5svh);
+  }
+  .ah-h1-one {
+    font-size: min(21.6vw, 13svh);
+  }
+  .ah-h1-one .ah-mask,
+  .ah-h1-one .ah-mask + .ah-mask {
+    bottom: auto;
+    top: 84px;
+    left: var(--pad);
+  }
+  .ah-h1-one .ah-mask + .ah-mask {
+    left: auto;
+    right: var(--pad);
+  }
+  .ah-group {
+    bottom: 13svh;
+  }
+  /* two rows, like a class photo (lineup/lineup.ts takes over once scripts run) */
+  .ah-man {
+    --col: calc((100vw - var(--w) * 0.98) / 2.5);
+    --back: 0;
+    transform: translate(calc((var(--c) + (var(--back) * 0.5 - 0.25)) * var(--col)), calc(var(--back) * var(--hf) * -0.3)) scale(calc(1 - var(--back) * 0.08));
+  }
+  .ah-man:nth-child(7), .ah-man:nth-child(8) { --c: -1; }
+  .ah-man:nth-child(9), .ah-man:nth-child(10) { --c: 0; }
+  .ah-man:nth-child(11), .ah-man:nth-child(12) { --c: 1; }
+  .ah-man:nth-child(even) { --back: 1; z-index: 4; }
+  .ah-man--front { transform: none; z-index: 20; }
+  .ah-arm-label {
+    display: none;
+  }
+  .ah-duties {
+    position: absolute;
+    z-index: 30;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: calc(3svh + 74px);
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .ah-stage[data-scene="hands"] .ah-duties {
+    opacity: 1;
+  }
+  .ah-hire {
+    left: 0;
+    right: 0;
+    bottom: 3svh;
+    text-align: center;
+  }
+  .ah-project-text {
+    top: 84px;
+    width: auto;
+    right: var(--pad);
+  }
+  .ah-project h3 {
+    font-size: min(12.6vw, 7svh);
+  }
+  .ah-line {
+    font-size: 1.15rem;
+  }
+  .ah-credits {
+    max-width: none;
+    margin: 14px 0;
+  }
+  .ah-credits > div {
+    padding: 0.28em 0;
+  }
+  .ah-board {
+    --bw: min(116vw, 66svh);
+    right: calc(50vw - var(--bw) / 2);
+    top: calc(56svh - var(--bw) * 1.25 * 0.173);
+  }
+}
+@media (max-width: 899px) {
+  .ah-header {
+    padding-top: 12px;
+  }
+  .ah-header nav a:not(.ah-btn) {
+    display: none;
+  }
+  .ah-header nav {
+    padding: 0;
+  }
+  .ah-badge {
+    display: grid;
+    gap: 0;
+    padding: 0.5em 0.8em;
+    font-size: 0.9375rem;
+  }
+  .ah-header .ah-btn {
+    padding: 0.95em 1em;
+    font-size: 0.9375rem;
+  }
+  .ah-also {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+  }
+  .ah-boss h2 {
+    font-size: 19vw;
+    white-space: normal;
+  }
+  .ah-reports {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .ah-lines {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ah-lines b:nth-of-type(n + 3) {
+    display: none;
+  }
+  .ah-lines i + i {
+    left: 25%;
+    right: 25%;
+  }
+  .ah-tools {
+    font-size: 0.9375rem;
+  }
+  .ah-record-grid {
+    grid-template-columns: 1fr;
+  }
+  .ah-record h2 {
+    font-size: 17vw;
+  }
+  .ah-jobs li {
+    grid-template-columns: 1fr;
+    gap: 0.15em;
+  }
+  .ah-honour {
+    font-size: 13vw;
+  }
+  .ah-costume {
+    display: none;
+  }
+  .ah-hand > div {
+    --hw: min(74vw, 100svh, 400px);
+  }
+  .ah-ask h2 {
+    font-size: min(23vw, 25svh);
+  }
+  .ah-foot {
+    flex-direction: column;
+  }
+}
+
+/* ---------- phones on their side ---------- */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .ah-project-text {
+    top: 70px;
+  }
+  .ah-line {
+    font-size: 1rem;
+  }
+  .ah-credits {
+    margin: 8px 0;
+    font-size: 0.875rem;
+  }
+  .ah-credits > div {
+    padding: 0.12em 0;
+  }
+  .ah-contact {
+    min-height: 0;
+  }
+  /* No room beside the headline: "Say hello" in the header does the same job. */
+  .ah-hire {
+    display: none;
+  }
+  .ah-header .ah-badge {
+    display: flex;
+    gap: 1em;
+  }
+  .ah-hand > div {
+    --hw: 34vw;
+  }
+  .ah-foot {
+    flex-direction: row;
+    padding-bottom: 10px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-body *,
+  .ah-body *::before,
+  .ah-body *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .ah-track {
+    height: 240svh;
+  }
+  .ah-work-track {
+    height: 500svh;
+  }
+  .ah-shutter {
+    display: none;
+  }
+  .ah-screen img {
+    translate: 0 0;
+  }
+}

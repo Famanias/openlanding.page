@@ -5,7 +5,7 @@
   "description": "Larkmoor — an 18-hole private coastal links golf course on Northmere Coast available for full-day tournaments, private rounds, and casual twilight outings.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/larkmoor",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/larkmoor",
   "manifestUrl": "https://www.openlanding.page/copy/larkmoor-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/larkmoor-webflow-prompt.md",
   "variables": {

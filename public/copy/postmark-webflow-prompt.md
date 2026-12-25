@@ -73,7 +73,6 @@ Create or select a Variable Collection named **`POSTMARK Tokens`**, then create 
 - `media_1794363281963_ecc22863.webm` (video/webm) — https://www.openlanding.page/templates/postmark/media_1794363281963_ecc22863.webm (Template media asset)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/postmark/preview-1600.webp (Template media asset)
 - `r1-final-cta-desktop.png` (image/png) — https://www.openlanding.page/templates/postmark/r1-final-cta-desktop.png (Template media asset)
-- `r1-hero-desktop.png` (image/png) — https://www.openlanding.page/templates/postmark/r1-hero-desktop.png (Template media asset)
 - `r1-hero-mobile.png` (image/png) — https://www.openlanding.page/templates/postmark/r1-hero-mobile.png (Template media asset)
 - `r1-intro-and-scroll.webm` (video/webm) — https://www.openlanding.page/templates/postmark/r1-intro-and-scroll.webm (Template media asset)
 - `01-hero-postmark-approved.webp` (image/webp) — https://www.openlanding.page/templates/postmark/postmark/01-hero-postmark-approved.webp (Template media asset)

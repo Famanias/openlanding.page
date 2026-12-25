@@ -62,11 +62,32 @@ describe("auth API routes", () => {
       }),
     );
     expect(authRes.status).toBe(200);
+    expect(authRes.headers.getSetCookie()).toEqual([]);
     expect(await authRes.json()).toEqual({
       authenticated: true,
       user,
       providers: { google: true, github: true },
     });
+  });
+
+  it("GET /api/auth/session clears only the stale cookies the request carried", async () => {
+    const clearedBy = async (cookie: string) => {
+      const res = await sessionGet(
+        new Request("http://localhost:3000/api/auth/session", { headers: { cookie } }),
+      );
+      expect((await res.json()).authenticated).toBe(false);
+      const cookies = res.headers.getSetCookie();
+      for (const value of cookies) expect(value).toMatch(/^\w+=;.*Max-Age=0/);
+      return cookies.map((value) => value.split("=")[0]);
+    };
+    expect(await clearedBy("other=1")).toEqual([]);
+    expect(await clearedBy("olp_session=invalid")).toEqual(["olp_session"]);
+    expect(await clearedBy("olp_signed_in=1")).toEqual(["olp_signed_in"]);
+    expect(await clearedBy("olp_session=invalid; olp_signed_in=1")).toEqual(["olp_session", "olp_signed_in"]);
+
+    // A server fault is not a verdict on the session, so it must not sign anyone out.
+    process.env.AUTH_SESSION_SECRET = "too-short";
+    expect(await clearedBy("olp_session=invalid; olp_signed_in=1")).toEqual([]);
   });
 
   it("POST /api/auth/logout rejects cross-origin and clears cookie on same-origin", async () => {
@@ -89,6 +110,7 @@ describe("auth API routes", () => {
       `${SESSION_COOKIE_NAME}=;`,
     );
     expect(okRes.headers.get("set-cookie")).toContain("Max-Age=0");
+    expect(okRes.headers.getSetCookie().find((value) => value.startsWith("olp_signed_in=;"))).toContain("Max-Age=0");
   });
 
   it("GET /api/auth/google and /api/auth/github redirect with PKCE and sanitize next/dl", async () => {
@@ -191,6 +213,9 @@ describe("auth API routes", () => {
     expect(match).not.toBeNull();
     const verified = await verifySessionToken(match![1], TEST_SECRET);
     expect(verified?.id).toBe("google:999");
+    const hint = okRes.headers.getSetCookie().find((value) => value.startsWith("olp_signed_in=1;"));
+    expect(hint).toContain("Max-Age=2592000");
+    expect(hint).not.toContain("HttpOnly");
   });
 
   it("GET /api/auth/github/callback falls back to /user/emails for private email", async () => {
@@ -262,6 +287,9 @@ describe("auth API routes", () => {
       email: "primary@example.com",
       avatarUrl: "https://avatars.githubusercontent.com/u/777",
     });
+    const hint = okRes.headers.getSetCookie().find((value) => value.startsWith("olp_signed_in=1;"));
+    expect(hint).toContain("Max-Age=2592000");
+    expect(hint).not.toContain("HttpOnly");
   });
 
   it("GET /api/auth/google and /api/auth/github redirect to canonical AUTH_URL origin without setting cookies", async () => {

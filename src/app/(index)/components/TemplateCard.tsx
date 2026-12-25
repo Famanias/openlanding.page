@@ -27,8 +27,8 @@ export interface TemplateCardProps {
   downloadCount?: number; onDownloaded?: () => void;
 }
 export function TemplateCard({ template, isEager = false, instantMotion = false,
-  counts = { up: 0, down: 0 }, myVote, votesReady = false, votePending = false, voteError, onVote,
-  downloadCount = 0, onDownloaded }: TemplateCardProps) {
+  counts, myVote, votesReady = false, votePending = false, voteError, onVote,
+  downloadCount, onDownloaded }: TemplateCardProps) {
   const [copiedAction, setCopiedAction] = useState<PromptCopyKind | "template" | null>(null);
   const [copyError, setCopyError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -110,7 +110,7 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
             </div>
             <button type="button" onClick={handleDownloadTemplate} aria-live="polite" aria-label={copiedAction === "template" ? "Downloaded HTML" : "Download HTML"}
               aria-description={template.hasDownload ? undefined : "The standalone HTML export is coming soon."}
-              title={!template.hasDownload ? "HTML coming soon" : copiedAction === "template" ? "Downloaded HTML" : downloadCount > 0 ? `Download HTML (${downloadCount})` : "Download HTML"}
+              title={!template.hasDownload ? "HTML coming soon" : copiedAction === "template" ? "Downloaded HTML" : downloadCount ? `Download HTML (${downloadCount})` : "Download HTML"}
               disabled={busy || !template.hasDownload} aria-busy={busy} data-copied={copiedAction === "template"} className="card-action-btn">
               <span className="copy-icon-stack" aria-hidden="true">
                 <DownloadSimple className="copy-icon-default" size={16} />
@@ -118,8 +118,8 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
                 <span className="copy-spinner" />
               </span>
               {template.hasDownload && (
-                <span className="download-count-badge" data-has-downloads={downloadCount > 0} aria-hidden="true">
-                  {downloadCount}
+                <span className="download-count-badge" data-has-downloads={Boolean(downloadCount)} aria-hidden="true">
+                  {downloadCount ?? "–"}
                 </span>
               )}
             </button>
@@ -129,14 +129,16 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
               const selected = myVote === dir;
               const Icon = dir === "up" ? ThumbsUp : ThumbsDown;
               const action = dir === "up" ? "Like" : "Dislike";
+              // Unknown is not zero: show a dash until the counts have loaded.
+              const total = counts ? ` (${counts[dir]})` : "";
               const disabled = Boolean(myVote && !selected) || votePending || !votesReady;
               return <button key={dir} type="button" className="card-vote-btn"
                 disabled={disabled} aria-disabled={disabled}
                 aria-pressed={selected} onClick={() => onVote?.(dir)}
-                aria-label={selected ? `Remove your ${dir === "up" ? "like" : "dislike"} for ${template.title} (${counts[dir]})` : `${action} ${template.title} (${counts[dir]})`}
+                aria-label={selected ? `Remove your ${dir === "up" ? "like" : "dislike"} for ${template.title}${total}` : `${action} ${template.title}${total}`}
                 title={selected ? `Remove your ${dir === "up" ? "like" : "dislike"}` : myVote ? "Remove your current vote to choose again" : `${action} this template`}>
                 <Icon size={16} weight={selected ? "fill" : "regular"} aria-hidden="true" />
-                <span aria-live="polite" aria-atomic="true">{counts[dir]}</span>
+                <span aria-live="polite" aria-atomic="true">{counts?.[dir] ?? "–"}</span>
               </button>;
             })}
             {myVote && <span className="vote-final">Click again to remove</span>}

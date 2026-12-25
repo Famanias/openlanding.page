@@ -200,7 +200,7 @@ The live template at `/templates/<slug>` is a fictional brand page (e.g. "CALDER
 - **Homepage ItemList**: `galleryJsonLd` items now point their `ListItem.url` at the detail pages, because those describe the template. The live page is still reachable from each item through `workExample`.
 - **Internal links**: each `TemplateCard` has a small, crawlable "Details" link (`<a href="/landing-page-templates/<slug>">`, same tab) next to the title. The title and preview still open the live template in a new tab.
 - **Discovery**:
-  - `sitemap.ts` adds one `...detailEntries()` line (helper at the bottom): priority `0.8`, `lastModified` = `createdAt`, and as images the gallery capture shown on the page plus the preview when it isn't an SVG.
+  - `sitemap.ts` adds one `...detailEntries()` line (helper at the bottom): priority `0.8`, `lastModified` = `createdAt`, and as its only image the gallery capture shown on the page.
   - `buildLlmsTxt` appends `Details: <detail URL>` to each template line.
   - `buildLlmsFullTxt` adds a `- Details:` line to each section.
   - The llms header explains the `/landing-page-templates/<slug>` pages.

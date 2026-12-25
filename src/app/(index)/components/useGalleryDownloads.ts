@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { freshUrl } from "../lib/fresh-url";
 
 export type DownloadCountsBySlug = Record<string, number>;
 export type LastDownloadedBySlug = Record<string, string>;
@@ -66,7 +67,7 @@ export function useGalleryDownloads(slugs: readonly string[], fetchRecent = fals
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/downloads", { signal: controller.signal, cache: "no-store" })
+    fetch(freshUrl("/api/downloads", "downloads"), { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Download counts unavailable");
         return response.json();
@@ -77,7 +78,7 @@ export function useGalleryDownloads(slugs: readonly string[], fetchRecent = fals
         }
       })
       .catch(() => {
-        // Leave counts undefined if unavailable; cards fall back to 0 and sort falls back to latest.
+        // Leave counts undefined if unavailable; cards show a dash and sort falls back to latest.
       });
     return () => controller.abort();
   }, [knownSlugs]);
@@ -85,7 +86,7 @@ export function useGalleryDownloads(slugs: readonly string[], fetchRecent = fals
   useEffect(() => {
     if (!fetchRecent || recentLoadedRef.current) return;
     const controller = new AbortController();
-    fetch("/api/downloads/recent", { signal: controller.signal, cache: "no-store" })
+    fetch(freshUrl("/api/downloads/recent", "downloads"), { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Recent downloads unavailable");
         return response.json();
@@ -109,10 +110,8 @@ export function useGalleryDownloads(slugs: readonly string[], fetchRecent = fals
 
   const increment = useCallback((slug: string) => {
     if (!knownSlugs.has(slug)) return;
-    setCounts((prev) => ({
-      ...prev,
-      [slug]: (prev?.[slug] ?? 0) + 1,
-    }));
+    // Without a loaded total there is nothing true to add to.
+    setCounts((prev) => prev && { ...prev, [slug]: (prev[slug] ?? 0) + 1 });
     const now = new Date().toISOString();
     optimisticRecentRef.current[slug] = now;
     setLastDownloadedAt((prev) => (prev ? { ...prev, [slug]: now } : prev));

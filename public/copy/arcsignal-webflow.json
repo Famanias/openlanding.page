@@ -153,12 +153,6 @@
       "role": "Gallery preview capture"
     },
     {
-      "fileName": "ambient-01-hero.png",
-      "publicPath": "https://www.openlanding.page/templates/arcsignal/ambient-01-hero.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
       "fileName": "ambient-02-capabilities.png",
       "publicPath": "https://www.openlanding.page/templates/arcsignal/ambient-02-capabilities.png",
       "contentType": "image/png",
@@ -345,20 +339,8 @@
       "role": "Template media asset"
     },
     {
-      "fileName": "media_1793701855503_897a7c4f.jpg",
-      "publicPath": "https://www.openlanding.page/templates/arcsignal/media_1793701855503_897a7c4f.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
       "fileName": "media_1793705776413_dc7ba697.jpg",
       "publicPath": "https://www.openlanding.page/templates/arcsignal/media_1793705776413_dc7ba697.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "media_1793705789875_4c2f5781.jpg",
-      "publicPath": "https://www.openlanding.page/templates/arcsignal/media_1793705789875_4c2f5781.jpg",
       "contentType": "image/jpeg",
       "role": "Template media asset"
     },
@@ -417,51 +399,9 @@
       "role": "Template media asset"
     },
     {
-      "fileName": "media_1793897864615_28380280.jpg",
-      "publicPath": "https://www.openlanding.page/templates/arcsignal/media_1793897864615_28380280.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "media_1793897866265_6ec43bf4.jpg",
-      "publicPath": "https://www.openlanding.page/templates/arcsignal/media_1793897866265_6ec43bf4.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "media_1793899140411_36bce402.jpg",
-      "publicPath": "https://www.openlanding.page/templates/arcsignal/media_1793899140411_36bce402.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "media_1793899143621_216e09fd.jpg",
-      "publicPath": "https://www.openlanding.page/templates/arcsignal/media_1793899143621_216e09fd.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "media_1793899145111_77875128.jpg",
-      "publicPath": "https://www.openlanding.page/templates/arcsignal/media_1793899145111_77875128.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "media_1793899147288_e1f89eb3.jpg",
-      "publicPath": "https://www.openlanding.page/templates/arcsignal/media_1793899147288_e1f89eb3.jpg",
-      "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
       "fileName": "preview-1600.webp",
       "publicPath": "https://www.openlanding.page/templates/arcsignal/preview-1600.webp",
       "contentType": "image/webp",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "scene02-capabilities-desktop.png",
-      "publicPath": "https://www.openlanding.page/templates/arcsignal/scene02-capabilities-desktop.png",
-      "contentType": "image/png",
       "role": "Template media asset"
     },
     {

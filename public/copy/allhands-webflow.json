@@ -1,0 +1,715 @@
+{
+  "slug": "allhands",
+  "title": "All Hands",
+  "industry": "Full-Stack Developer Portfolio",
+  "description": "Meet the team. It's one guy. A portfolio for a developer who does everything, told as a staff photo: six identical colleagues file into one man as you scroll, then six arms fan out from behind him, each holding a different trade.",
+  "stack": "Next.js 16 · React 19 · Lenis · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/allhands",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/allhands",
+  "manifestUrl": "https://www.openlanding.page/copy/allhands-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/allhands-webflow-prompt.md",
+  "variables": {
+    "collectionName": "All Hands Tokens",
+    "colors": [
+      {
+        "name": "Color / Green",
+        "cssVar": "--color-green",
+        "value": "#2fb457",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink",
+        "cssVar": "--color-ink",
+        "value": "#0e120e",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Paper",
+        "cssVar": "--color-paper",
+        "value": "#f6f7f1",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Lilac",
+        "cssVar": "--color-lilac",
+        "value": "#c9b2ff",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / White",
+        "cssVar": "--color-white",
+        "value": "#ffffff",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Gothic",
+        "cssVar": "--font-gothic",
+        "family": "Special Gothic",
+        "fallback": "Arial Narrow, sans-serif",
+        "googleFont": "Special Gothic"
+      },
+      {
+        "name": "Font / Special Gothic",
+        "cssVar": "--font-ah-gothic",
+        "family": "Special Gothic",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Special Gothic"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Size / Pad",
+        "cssVar": "--pad",
+        "value": "clamp(16px, 2.4vw, 44px)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Size / Hf",
+        "cssVar": "--hf",
+        "value": "min(69svh, 60vw)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Size / W",
+        "cssVar": "--w",
+        "value": "calc(var(--hf) * 0.3785)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Size / Aw",
+        "cssVar": "--aw",
+        "value": "calc(var(--w) * 1.44)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Size / Bw",
+        "cssVar": "--bw",
+        "value": "min(66vw, 110svh)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Size / Hw",
+        "cssVar": "--hw",
+        "value": "min(46vw, 92svh)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Size / Col",
+        "cssVar": "--col",
+        "value": "calc((100vw - var(--w) * 0.98) / 2.5)",
+        "isCustomExpression": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "fileName": "allhands.webp",
+      "publicPath": "https://www.openlanding.page/gallery/allhands.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "arm-ai-1500.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-ai-1500.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-ai-1500.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-ai-1500.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-ai-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-ai-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-ai-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-ai-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-auto-1500.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-auto-1500.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-auto-1500.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-auto-1500.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-auto-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-auto-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-auto-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-auto-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-design-1500.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-design-1500.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-design-1500.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-design-1500.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-design-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-design-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-design-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-design-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-dev-1500.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-dev-1500.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-dev-1500.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-dev-1500.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-dev-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-dev-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-dev-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-dev-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-search-1500.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-search-1500.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-search-1500.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-search-1500.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-search-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-search-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-search-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-search-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-shake-1500.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-shake-1500.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-shake-1500.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-shake-1500.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-shake-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-shake-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-shake-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-shake-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-tv-1500.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-tv-1500.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-tv-1500.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-tv-1500.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-tv-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-tv-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "arm-tv-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/arm-tv-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "board-1400.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/board-1400.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "board-1400.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/board-1400.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "board-700.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/board-700.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "board-700.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/board-700.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-ai-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-ai-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-ai-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-ai-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-ai-950.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-ai-950.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-ai-950.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-ai-950.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-auto-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-auto-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-auto-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-auto-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-auto-950.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-auto-950.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-auto-950.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-auto-950.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-design-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-design-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-design-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-design-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-design-950.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-design-950.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-design-950.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-design-950.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-dev-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-dev-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-dev-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-dev-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-dev-950.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-dev-950.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-dev-950.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-dev-950.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-front-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-front-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-front-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-front-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-front-950.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-front-950.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-front-950.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-front-950.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-search-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-search-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-search-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-search-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-search-950.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-search-950.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-search-950.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-search-950.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-tv-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-tv-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-tv-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-tv-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-tv-950.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-tv-950.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "man-tv-950.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/man-tv-950.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-fernlens-1300.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-fernlens-1300.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-fernlens-1300.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-fernlens-1300.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-fernlens-700.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-fernlens-700.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-fernlens-700.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-fernlens-700.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-hushnote-1300.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-hushnote-1300.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-hushnote-1300.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-hushnote-1300.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-hushnote-700.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-hushnote-700.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-hushnote-700.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-hushnote-700.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-loosesorts-1300.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-loosesorts-1300.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-loosesorts-1300.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-loosesorts-1300.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-loosesorts-700.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-loosesorts-700.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-loosesorts-700.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-loosesorts-700.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-paychaser-1300.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-paychaser-1300.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-paychaser-1300.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-paychaser-1300.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-paychaser-700.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-paychaser-700.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-paychaser-700.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-paychaser-700.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-plotwise-1300.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-plotwise-1300.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-plotwise-1300.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-plotwise-1300.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-plotwise-700.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-plotwise-700.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-plotwise-700.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-plotwise-700.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-tidewright-1300.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-tidewright-1300.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-tidewright-1300.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-tidewright-1300.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-tidewright-700.avif",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-tidewright-700.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "work-tidewright-700.webp",
+      "publicPath": "https://www.openlanding.page/templates/allhands/work-tidewright-700.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "The staff photo",
+      "summary": "\"Meet the team.\" across the full width, six men standing in front of it. Hovering one makes him hop and shows his department. A header card reads \"Sam Avila, Staff: 6\".",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".ah-staff",
+        ".ah-boss-photo",
+        ".ah-photo"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "One guy",
+      "summary": "They shuffle in, the count drops to 1, \"It's one guy.\" rises either side of him, and the arms swing out with their department names.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".ah-h1-one"
+      ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Work",
+      "summary": "On lilac, two hands hold up a board with a product screenshot; each new board lands in front of the last. Beside it: the project, one line, and a credit list where every name is Sam. Then four smaller projects.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".ah-work",
+        ".ah-work-track",
+        ".ah-work-stage"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Org chart",
+      "summary": "\"Everyone reports to Sam.\" Lines draw down to six portraits, all him. Point at or press one for its tools.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".ah-chart"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Record",
+      "summary": "\"Seven jobs. Same guy.\" Seven rows of dates, titles and employers. The man at the side changes tools to match the row you point at. One line of schooling and a button to ask for the full record.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".ah-record",
+        ".ah-record-grid"
+      ]
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Contact",
+      "summary": "Six hands reach in from the edges for a handshake around \"Hire one. Get six.\" and the email address, with the current time where Sam lives.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".ah-contact"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "allhands-styles-1",
+      "location": "head",
+      "title": "All Hands Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 22513,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme {\n  --color-green: #2fb457;\n  --color-ink: #0e120e;\n  --color-paper: #f6f7f1;\n  --color-lilac: #c9b2ff;\n  --color-white: #ffffff;\n\n  --font-gothic: var(--font-ah-gothic), \"Arial Narrow\", sans-serif;\n  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-swing: cubic-bezier(0.34, 1.5, 0.5, 1);\n}\n\n/* ---------- base ---------- */\n.ah-body {\n  --rev: 5;\n  --pad: clamp(16px, 2.4vw, 44px);\n  background: var(--color-green);\n  color: var(--color-ink);\n  font-family: var(--font-gothic);\n  font-size: clamp(1.0625rem, 0.78rem + 0.42vw, 1.5rem);\n  line-height: 1.35;\n  -webkit-font-smoothing: antialiased;\n  overflow-x: clip;\n}\n.ah-body picture,\n.ah-body img {\n  display: block;\n}\n.ah-body img {\n  width: 100%;\n  height: auto;\n  max-width: none;\n  user-select: none;\n}\n.ah-body :is(h1, h2, h3),\n.ah-honour {\n  font-weight: 700;\n  font-stretch: 75%;\n  letter-spacing: -0.025em;\n  line-height: 0.86;\n}\n.ah-body :focus-visible {\n  outline: 3px solid var(--color-ink);\n  outline-offset: 3px;\n}\n.ah-staff :focus-visible {\n  outline-color: var(--color-lilac);\n}\n.ah-body ::selection {\n  background: var(--color-ink);\n  color: var(--color-lilac);\n}\n.ah-skip {\n  position: fixed;\n  z-index: 60;\n  top: 10px;\n  left: 10px;\n  padding: 12px 18px;\n  background: var(--color-ink);\n  color: var(--color-white);\n  transform: translateY(-200%);\n}\n.ah-skip:focus {\n  transform: none;\n}\n.ah-mask {\n  display: inline-block;\n  overflow: hidden;\n  padding: 0.1em 0.04em 0.16em 0;\n  margin: -0.1em -0.04em -0.16em 0;\n  vertical-align: top;\n}\n.ah-mask > span {\n  display: inline-block;\n}\n\n/* ---------- buttons ---------- */\n.ah-btn {\n  display: inline-block;\n  padding: 0.95em 1.35em;\n  background: var(--color-ink);\n  color: var(--color-white);\n  font-weight: 700;\n  line-height: 1.2;\n  white-space: nowrap;\n  transition: transform 0.35s var(--ease-swing), background 0.3s, color 0.3s;\n  -webkit-tap-highlight-color: transparent;\n}\n.ah-btn--lilac {\n  background: var(--color-lilac);\n  color: var(--color-ink);\n}\n.ah-roll {\n  display: grid;\n  height: 1.2em;\n  overflow: hidden;\n}\n.ah-roll > span {\n  transition: transform 0.5s var(--ease-snap);\n}\n@media (hover: hover) {\n  .ah-btn:hover {\n    transform: rotate(-2deg) scale(1.04);\n  }\n  .ah-btn:hover .ah-roll > span {\n    transform: translateY(-100%);\n  }\n  .ah-btn--ink:hover {\n    background: var(--color-white);\n    color: var(--color-ink);\n  }\n  .ah-btn--lilac:hover {\n    background: var(--color-ink);\n    color: var(--color-lilac);\n  }\n}\n.ah-btn:active {\n  transform: scale(0.95);\n}\n\n/* ---------- header: a staff card ---------- */\n.ah-header {\n  position: fixed;\n  z-index: 50;\n  inset: 0 0 auto;\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-start;\n  padding: 14px var(--pad);\n  pointer-events: none;\n}\n.ah-header > * {\n  pointer-events: auto;\n  background: var(--color-white);\n}\n.ah-badge {\n  display: flex;\n  gap: 1.1em;\n  padding: 0.86em 1.1em;\n  border: 2px solid var(--color-white);\n  line-height: 1.2;\n}\n.ah-count {\n  display: flex;\n  gap: 0.3em;\n}\n.ah-reel {\n  display: inline-block;\n  height: 1.2em;\n  overflow: hidden;\n  font-weight: 700;\n}\n.ah-reel > span {\n  display: block;\n  transition: transform 0.45s var(--ease-swing);\n}\n.ah-reel i {\n  display: block;\n  height: 1.2em;\n  font-style: normal;\n}\n.ah-header nav {\n  display: flex;\n  align-items: center;\n  gap: 1.3em;\n  padding-left: 1.2em;\n}\n.ah-header nav a:not(.ah-btn) {\n  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;\n  transition: background-size 0.4s var(--ease-snap);\n}\n.ah-header nav a:not(.ah-btn):hover {\n  background-size: 100% 2px;\n}\n.ah-header .ah-btn {\n  padding: 0.86em 1.1em;\n  border: 2px solid var(--color-white);\n}\n\n/* ---------- section edge: six strips ---------- */\n.ah-shutter {\n  position: absolute;\n  z-index: 4;\n  left: 0;\n  right: 0;\n  bottom: calc(100% - 1px);\n  display: grid;\n  grid-template-columns: repeat(6, 1fr);\n  height: 30svh;\n  pointer-events: none;\n}\n.ah-shutter i {\n  margin-right: -1px;\n  background: var(--ground);\n  transform-origin: 50% 100%;\n  transform: scaleY(clamp(0, (var(--p, 0) - var(--o) * 0.1) * 2, 1));\n}\n.ah-shutter i:last-child {\n  margin-right: 0;\n}\n\n/* ---------- the staff photo ---------- */\n.ah-track {\n  height: 470svh;\n}\n.ah-stage {\n  --hf: min(69svh, 60vw);\n  --w: calc(var(--hf) * 0.3785);\n  --aw: calc(var(--w) * 1.44);\n  position: sticky;\n  top: 0;\n  height: 100svh;\n  overflow: hidden;\n  /* seamless studio paper: a flat wall that turns into floor */\n  background:\n    radial-gradient(60% 26% at 50% 101%, rgb(14 18 14 / 0.16), transparent),\n    linear-gradient(rgb(255 255 255 / 0.1), transparent 40%),\n    var(--color-green);\n}\n.ah-h1 {\n  position: absolute;\n  inset: 0;\n}\n.ah-h1-team {\n  position: absolute;\n  top: calc(66px + 1.5svh);\n  left: 0;\n  right: 0;\n  display: flex;\n  justify-content: space-between;\n  padding: 0 var(--pad);\n  font-size: min(18vw, 40svh);\n  white-space: nowrap;\n}\n.ah-h1-team .ah-mask > span {\n  animation: ah-rise 1s var(--ease-snap) backwards;\n}\n.ah-h1-team .ah-mask:nth-child(2) > span { animation-delay: 0.08s; }\n@keyframes ah-rise {\n  from { transform: translateY(105%); }\n}\n.ah-h1 .ah-mask > span {\n  transition: transform 0.7s var(--ease-snap);\n}\n.ah-stage:not([data-scene=\"team\"]) .ah-h1-team .ah-mask > span {\n  transform: translateY(-112%);\n  transition-timing-function: cubic-bezier(0.7, 0, 0.84, 0);\n  transition-duration: 0.45s;\n}\n.ah-h1-one {\n  font-size: min(15.4vw, 38svh);\n}\n.ah-h1-one .ah-mask {\n  position: absolute;\n  bottom: 6svh;\n  left: var(--pad);\n}\n.ah-h1-one .ah-mask + .ah-mask {\n  left: 60.5vw;\n}\n.ah-h1-one .ah-mask > span {\n  transform: translateY(115%);\n}\n.ah-stage:is([data-scene=\"one\"], [data-scene=\"hands\"]) .ah-h1-one .ah-mask > span {\n  transform: none;\n}\n\n.ah-group {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 4.5svh;\n  height: var(--hf);\n  transform-origin: 50% 100%;\n}\n.ah-man {\n  position: absolute;\n  left: 50%;\n  bottom: 0;\n  width: var(--w);\n  height: var(--hf);\n  margin-left: calc(var(--w) / -2);\n  transform-origin: 50% 100%;\n  transform: translateX(calc((var(--i) - 2.5) * min(var(--w) * 0.95, (96.5vw - var(--w)) / 5)));\n  z-index: 8;\n}\n.ah-man::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  left: 2%;\n  right: -8%;\n  bottom: -1.2%;\n  height: 4.4%;\n  background: radial-gradient(closest-side, rgb(14 18 14 / 0.5), transparent);\n}\n.ah-man-in {\n  animation: ah-step-in 0.9s calc(0.25s + var(--i) * 0.07s) var(--ease-swing) backwards;\n}\n.ah-tag {\n  position: absolute;\n  left: 50%;\n  top: 41%;\n  padding: 0.35em 0.6em;\n  background: var(--color-white);\n  font-weight: 700;\n  line-height: 1.1;\n  white-space: nowrap;\n  opacity: 0;\n  transform: translate(-50%, 12px) rotate(-5deg) scale(0.9);\n  transition: opacity 0.15s, transform 0.4s var(--ease-swing);\n}\n@media (hover: hover) {\n  .ah-stage[data-scene=\"team\"] .ah-man:hover picture {\n    transform: translateY(-2.6%);\n  }\n  .ah-stage[data-scene=\"team\"] .ah-man:hover .ah-tag {\n    opacity: 1;\n    transform: translate(-50%, 0) rotate(-2deg);\n  }\n}\n.ah-man picture {\n  transition: transform 0.45s var(--ease-swing);\n}\n@keyframes ah-step-in {\n  from { transform: translateY(116%); }\n}\n.ah-man--front {\n  z-index: 20;\n  visibility: hidden;\n  transform: none;\n}\n.ah-stage:is([data-scene=\"one\"], [data-scene=\"hands\"]) .ah-man--front {\n  visibility: visible;\n}\n.ah-card {\n  position: absolute;\n  left: 25.05%;\n  top: 4.02%;\n  width: 49.8%;\n  height: 13.67%;\n  display: grid;\n  place-content: center;\n  text-align: center;\n  line-height: 1;\n}\n.ah-card strong {\n  font-size: calc(var(--w) * 0.2);\n  font-stretch: 75%;\n  letter-spacing: -0.03em;\n  line-height: 0.86;\n}\n.ah-card span {\n  font-size: calc(var(--w) * 0.044);\n  font-weight: 500;\n}\n\n.ah-arm {\n  position: absolute;\n  z-index: 1;\n  width: var(--aw);\n  height: calc(var(--aw) / 2.333);\n  top: calc(var(--hf) * 0.215 - var(--ay) * var(--aw) / 2.333);\n  left: calc(50% + var(--w) * 0.13 - var(--ax) * var(--aw));\n  transform-origin: calc(var(--ax) * 100%) calc(var(--ay) * 100%);\n  visibility: hidden;\n}\n.ah-arm[data-side=\"left\"] {\n  left: calc(50% - var(--w) * 0.13 - var(--ax) * var(--aw));\n}\n.ah-arm-wave {\n  transform-origin: inherit;\n}\n.ah-arm[data-side=\"left\"] picture {\n  transform: scaleX(-1);\n}\n.ah-arm:hover .ah-arm-wave {\n  animation: ah-wave 0.9s ease-in-out;\n}\n@keyframes ah-wave {\n  20% { rotate: -6deg; }\n  45% { rotate: 5deg; }\n  70% { rotate: -3deg; }\n}\n.ah-arm-label {\n  position: absolute;\n  top: calc(var(--ay) * 100% - 1em);\n  left: 96%;\n  padding: 0.3em 0.5em;\n  font-size: calc(clamp(1.2rem, 1.7vw, 1.9rem) / 1.62);\n  font-weight: 700;\n  line-height: 1.1;\n  white-space: nowrap;\n  opacity: 0;\n  transform: rotate(var(--level, 0deg));\n  transform-origin: 0 50%;\n  transition: opacity 0.4s, background 0.2s;\n}\n.ah-arm[data-side=\"left\"] .ah-arm-label {\n  left: auto;\n  right: 96%;\n  transform-origin: 100% 50%;\n}\n.ah-stage[data-scene=\"hands\"] .ah-arm-label {\n  opacity: 1;\n}\n.ah-arm-label:hover {\n  background: var(--color-white);\n}\n.ah-duties {\n  display: none;\n}\n.ah-hire {\n  position: absolute;\n  z-index: 30;\n  right: var(--pad);\n  bottom: 8.5svh;\n  opacity: 0;\n  visibility: hidden;\n  translate: 0 20px;\n  transition: opacity 0.4s, translate 0.6s var(--ease-snap), visibility 0s 0.4s;\n}\n.ah-stage[data-scene=\"hands\"] .ah-hire {\n  opacity: 1;\n  visibility: visible;\n  translate: 0 0;\n  transition-delay: 0.1s, 0.1s, 0s;\n}\n\n/* ---------- work: boards held up ---------- */\n.ah-work {\n  --ground: var(--color-lilac);\n  position: relative;\n  z-index: 2;\n  background: var(--color-lilac);\n}\n.ah-work-track {\n  height: 640svh;\n}\n.ah-work-stage {\n  position: sticky;\n  top: 0;\n  height: 100svh;\n  overflow: hidden;\n}\n.ah-project {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n}\n.ah-project[data-on=\"true\"] {\n  pointer-events: auto;\n}\n.ah-project-text {\n  position: absolute;\n  z-index: 2;\n  left: var(--pad);\n  top: 17svh;\n  width: 32vw;\n}\n.ah-project-text > *,\n.ah-credits > div {\n  opacity: 0;\n  transition: opacity 0.18s;\n}\n.ah-project[data-on=\"true\"] :is(.ah-project-text > *, .ah-credits > div) {\n  opacity: 1;\n  transition: opacity 0.45s 0.12s;\n}\n.ah-kind {\n  font-weight: 500;\n}\n.ah-project h3 {\n  margin: 0.14em 0 0.22em;\n  font-size: min(5.5vw, 11svh);\n}\n.ah-project h3 .ah-mask > span {\n  transform: translateY(105%);\n}\n.ah-project[data-on=\"true\"] h3 .ah-mask > span {\n  transform: none;\n  transition: transform 0.7s 0.06s var(--ease-snap);\n}\n.ah-line {\n  max-width: 21em;\n  font-size: clamp(1.2rem, 1.6vw, 1.8rem);\n  line-height: 1.2;\n  text-wrap: balance;\n}\n.ah-credits {\n  margin: clamp(18px, 4svh, 44px) 0 clamp(18px, 3.6svh, 36px);\n  max-width: 21em;\n}\n.ah-credits > div {\n  display: flex;\n  justify-content: space-between;\n  padding: 0.46em 0;\n  border-top: 2px solid var(--color-ink);\n  transform: translateX(-16px);\n}\n.ah-project[data-on=\"true\"] .ah-credits > div {\n  transform: none;\n  transition: opacity 0.4s, transform 0.6s var(--ease-snap);\n}\n.ah-credits dd {\n  font-weight: 700;\n}\n.ah-board {\n  --bw: min(66vw, 110svh);\n  position: absolute;\n  right: -1.5vw;\n  top: calc(13svh - var(--bw) * 1.25 * 0.173);\n  width: var(--bw);\n  visibility: hidden;\n  transform-origin: 50% 100%;\n  will-change: transform;\n}\n.ah-project:first-child .ah-board {\n  visibility: visible;\n}\n.ah-screen {\n  position: absolute;\n  left: 13.4%;\n  top: 19.2%;\n  width: 73.3%;\n  height: 41%;\n  overflow: hidden;\n  background: var(--color-ink);\n}\n.ah-screen img {\n  height: auto;\n  scale: 1.02;\n  transform-origin: 50% 0;\n  translate: 0 calc(var(--pan, 0) * -1.6%);\n}\n.ah-also {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 0 var(--pad);\n  padding: 5svh var(--pad) 34svh;\n}\n.ah-also li {\n  padding-top: 0.7em;\n  border-top: 2px solid var(--color-ink);\n}\n.ah-also :is(a, strong) {\n  display: block;\n  width: fit-content;\n  font-size: clamp(1.8rem, 3.2vw, 3.4rem);\n  font-weight: 700;\n  font-stretch: 75%;\n  letter-spacing: -0.02em;\n  line-height: 1;\n}\n.ah-also a {\n  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 3px no-repeat;\n  transition: background-size 0.4s var(--ease-snap);\n}\n.ah-also a:hover {\n  background-size: 0 3px;\n  background-position: 100% 100%;\n}\n\n/* ---------- org chart ---------- */\n.ah-staff {\n  --ground: var(--color-ink);\n  position: relative;\n  z-index: 3;\n  padding: 13svh var(--pad) 36svh;\n  background: var(--color-ink);\n  color: var(--color-white);\n}\n.ah-chart {\n  --p: 0;\n}\n.ah-boss h2 {\n  font-size: 10.55vw;\n  white-space: nowrap;\n}\n.ah-boss-photo {\n  position: relative;\n  width: clamp(110px, 11vw, 180px);\n  aspect-ratio: 1;\n  margin: 4.5svh auto 0;\n  overflow: hidden;\n  background: var(--color-lilac);\n}\n.ah-boss-photo strong {\n  position: absolute;\n  left: 0;\n  right: 0;\n  top: 27%;\n  color: var(--color-ink);\n  font-size: clamp(1.7rem, 3vw, 3.1rem);\n  font-stretch: 75%;\n  letter-spacing: -0.03em;\n  line-height: 1;\n  text-align: center;\n}\n.ah-boss-photo picture {\n  position: absolute;\n  left: -14%;\n  width: 128%;\n  top: 6%;\n}\n.ah-lines {\n  position: relative;\n  display: grid;\n  grid-template-columns: repeat(6, 1fr);\n  height: 74px;\n}\n.ah-lines :is(i, b) {\n  background: var(--color-white);\n}\n.ah-lines i {\n  position: absolute;\n  left: 50%;\n  top: 0;\n  width: 2px;\n  height: 36px;\n  transform-origin: 0 0;\n  transform: scaleY(clamp(0, (var(--p) - 0.15) * 5, 1));\n}\n.ah-lines i + i {\n  left: calc(100% / 12);\n  right: calc(100% / 12);\n  top: 35px;\n  width: auto;\n  height: 2px;\n  transform-origin: 50% 0;\n  transform: scaleX(clamp(0, (var(--p) - 0.35) * 3.4, 1));\n}\n.ah-lines b {\n  justify-self: center;\n  width: 2px;\n  height: 39px;\n  margin-top: 35px;\n  transform-origin: 0 0;\n  transform: scaleY(clamp(0, (var(--p) - 0.62) * 5, 1));\n}\n.ah-reports {\n  display: grid;\n  grid-template-columns: repeat(6, 1fr);\n  gap: 14px;\n}\n.ah-reports > li {\n  position: relative;\n  opacity: clamp(0, (var(--p) - 0.6 - var(--n) * 0.02) * 6, 1);\n  transform: translateY(calc((1 - clamp(0, (var(--p) - 0.6 - var(--n) * 0.02) * 3.6, 1)) * 60px));\n}\n.ah-reports button {\n  display: block;\n  width: 100%;\n  text-align: left;\n  cursor: pointer;\n}\n.ah-photo {\n  position: relative;\n  display: block;\n  aspect-ratio: 3 / 4.4;\n  overflow: hidden;\n  background: var(--color-green);\n  transition: background 0.35s;\n}\n.ah-photo picture {\n  position: absolute;\n  left: -20%;\n  top: 5%;\n  width: 140%;\n  transition: transform 0.7s var(--ease-snap);\n}\nbutton[aria-expanded=\"true\"] .ah-photo {\n  background: var(--color-lilac);\n}\nbutton[aria-expanded=\"true\"] .ah-photo picture {\n  transform: translateY(-3.5%);\n}\n.ah-role {\n  display: flex;\n  justify-content: space-between;\n  padding: 0.7em 0;\n}\n.ah-tools {\n  position: absolute;\n  left: 8px;\n  right: 8px;\n  bottom: 56px;\n  padding: 0.8em 0.9em;\n  background: var(--color-white);\n  color: var(--color-ink);\n  font-size: 1rem;\n  line-height: 1.25;\n  visibility: hidden;\n  opacity: 0;\n  transform: translateY(30px) rotate(3deg);\n  transition: transform 0.5s var(--ease-swing), opacity 0.2s, visibility 0s 0.2s;\n  pointer-events: none;\n}\n.ah-tools[data-open=\"true\"] {\n  visibility: visible;\n  opacity: 1;\n  transform: none;\n  transition: transform 0.5s var(--ease-swing), opacity 0.2s;\n}\n.ah-tools li + li {\n  margin-top: 0.35em;\n}\n\n/* ---------- employment record ---------- */\n.ah-record {\n  --ground: var(--color-paper);\n  position: relative;\n  z-index: 4;\n  padding: 11svh var(--pad) 36svh;\n  background: var(--color-paper);\n}\n.ah-record-grid {\n  display: grid;\n  grid-template-columns: 1fr 25vw;\n  gap: 5vw;\n}\n.ah-record h2 {\n  margin-bottom: 6svh;\n  font-size: 7.7vw;\n}\n.ah-jobs li {\n  position: relative;\n  display: grid;\n  grid-template-columns: 13em 1.1fr 1.25fr;\n  gap: 1em;\n  align-items: baseline;\n  padding: 0.85em 0;\n  border-top: 2px solid var(--color-ink);\n  isolation: isolate;\n  transition: padding 0.5s var(--ease-snap);\n}\n.ah-jobs li::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  inset: 0;\n  background: var(--color-lilac);\n  transform: scaleX(0);\n  transform-origin: 0 50%;\n  transition: transform 0.5s var(--ease-snap);\n}\n@media (hover: hover) {\n  .ah-jobs li:hover {\n    padding-left: 0.8em;\n  }\n  .ah-jobs li:hover::before {\n    transform: none;\n  }\n}\n.ah-jobs strong {\n  font-size: 1.3rem;\n  line-height: 1.15;\n}\n.ah-school {\n  display: grid;\n  gap: 1.3rem;\n  justify-items: start;\n  padding-top: 5svh;\n  border-top: 2px solid var(--color-ink);\n}\n.ah-honour {\n  font-size: 5vw;\n}\n.ah-costume {\n  position: sticky;\n  top: 11svh;\n  height: 82svh;\n}\n.ah-costume > div {\n  position: absolute;\n  left: 50%;\n  bottom: 0;\n  width: calc(82svh * 0.3785);\n  margin-left: calc(82svh * -0.189);\n  visibility: hidden;\n}\n.ah-costume > div[data-on=\"true\"] {\n  visibility: visible;\n  animation: ah-change 0.45s var(--ease-swing);\n}\n@keyframes ah-change {\n  from { transform: scaleX(0.72) rotate(-1.5deg); }\n}\n\n/* ---------- contact: six handshakes ---------- */\n.ah-contact {\n  --ground: var(--color-green);\n  --p: 0;\n  position: relative;\n  z-index: 5;\n  height: 100svh;\n  min-height: 560px;\n  background: var(--color-green);\n}\n.ah-hands {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n}\n.ah-hand {\n  position: absolute;\n  width: 0;\n  height: 0;\n}\n.ah-hand > div {\n  --hw: min(46vw, 92svh);\n  position: absolute;\n  left: 0;\n  top: calc(var(--hw) / -4.666);\n  width: var(--hw);\n  transform: translateX(calc(-100% + clamp(0, (var(--p) - var(--late)) * 1.5, var(--reach)) * 58%));\n  will-change: transform;\n}\n.ah-hand > div picture {\n  animation: ah-eager 2.6s calc(var(--n) * -0.43s) ease-in-out infinite;\n}\n.ah-hand .ah-upright {\n  scale: 1 -1;\n}\n@keyframes ah-eager {\n  50% { transform: translateX(3.5%); }\n}\n.ah-ask {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-content: center;\n  justify-items: center;\n  gap: 4svh;\n  padding-bottom: 4svh;\n  text-align: center;\n}\n.ah-ask h2 {\n  font-size: min(13.4vw, 27svh);\n}\n.ah-ask h2 span {\n  display: block;\n}\n.ah-ask .ah-btn {\n  font-size: clamp(1.1rem, 1.7vw, 1.7rem);\n}\n.ah-foot {\n  position: absolute;\n  inset: auto 0 0;\n  display: flex;\n  justify-content: space-between;\n  gap: 0.3em 2em;\n  padding: 0 var(--pad) 18px;\n}\n.ah-foot a {\n  font-weight: 700;\n  text-decoration: underline;\n  text-underline-offset: 0.2em;\n}\n\n/* ---------- portrait screens ---------- */\n@media (max-aspect-ratio: 4/5) {\n  .ah-stage {\n    --hf: min(42svh, 90vw);\n    --aw: calc(var(--w) * 1.12);\n  }\n  .ah-h1-team {\n    top: 90px;\n    flex-wrap: wrap;\n    justify-content: flex-start;\n    gap: 0 0.16em;\n    font-size: min(28.6vw, 15.5svh);\n  }\n  .ah-h1-one {\n    font-size: min(21.6vw, 13svh);\n  }\n  .ah-h1-one .ah-mask,\n  .ah-h1-one .ah-mask + .ah-mask {\n    bottom: auto;\n    top: 84px;\n    left: var(--pad);\n  }\n  .ah-h1-one .ah-mask + .ah-mask {\n    left: auto;\n    right: var(--pad);\n  }\n  .ah-group {\n    bottom: 13svh;\n  }\n  /* two rows, like a class photo (lineup/lineup.ts takes over once scripts run) */\n  .ah-man {\n    --col: calc((100vw - var(--w) * 0.98) / 2.5);\n    --back: 0;\n    transform: translate(calc((var(--c) + (var(--back) * 0.5 - 0.25)) * var(--col)), calc(var(--back) * var(--hf) * -0.3)) scale(calc(1 - var(--back) * 0.08));\n  }\n  .ah-man:nth-child(7), .ah-man:nth-child(8) { --c: -1; }\n  .ah-man:nth-child(9), .ah-man:nth-child(10) { --c: 0; }\n  .ah-man:nth-child(11), .ah-man:nth-child(12) { --c: 1; }\n  .ah-man:nth-child(even) { --back: 1; z-index: 4; }\n  .ah-man--front { transform: none; z-index: 20; }\n  .ah-arm-label {\n    display: none;\n  }\n  .ah-duties {\n    position: absolute;\n    z-index: 30;\n    left: var(--pad);\n    right: var(--pad);\n    bottom: calc(3svh + 74px);\n    display: block;\n    font-size: 1.25rem;\n    font-weight: 700;\n    line-height: 1.15;\n    text-align: center;\n    text-wrap: balance;\n    opacity: 0;\n    transition: opacity 0.4s;\n  }\n  .ah-stage[data-scene=\"hands\"] .ah-duties {\n    opacity: 1;\n  }\n  .ah-hire {\n    left: 0;\n    right: 0;\n    bottom: 3svh;\n    text-align: center;\n  }\n  .ah-project-text {\n    top: 84px;\n    width: auto;\n    right: var(--pad);\n  }\n  .ah-project h3 {\n    font-size: min(12.6vw, 7svh);\n  }\n  .ah-line {\n    font-size: 1.15rem;\n  }\n  .ah-credits {\n    max-width: none;\n    margin: 14px 0;\n  }\n  .ah-credits > div {\n    padding: 0.28em 0;\n  }\n  .ah-board {\n    --bw: min(116vw, 66svh);\n    right: calc(50vw - var(--bw) / 2);\n    top: calc(56svh - var(--bw) * 1.25 * 0.173);\n  }\n}\n@media (max-width: 899px) {\n  .ah-header {\n    padding-top: 12px;\n  }\n  .ah-header nav a:not(.ah-btn) {\n    display: none;\n  }\n  .ah-header nav {\n    padding: 0;\n  }\n  .ah-badge {\n    display: grid;\n    gap: 0;\n    padding: 0.5em 0.8em;\n    font-size: 0.9375rem;\n  }\n  .ah-header .ah-btn {\n    padding: 0.95em 1em;\n    font-size: 0.9375rem;\n  }\n  .ah-also {\n    grid-template-columns: 1fr 1fr;\n    gap: 22px 16px;\n  }\n  .ah-boss h2 {\n    font-size: 19vw;\n    white-space: normal;\n  }\n  .ah-reports {\n    grid-template-columns: 1fr 1fr;\n    gap: 12px;\n  }\n  .ah-lines {\n    grid-template-columns: 1fr 1fr;\n  }\n  .ah-lines b:nth-of-type(n + 3) {\n    display: none;\n  }\n  .ah-lines i + i {\n    left: 25%;\n    right: 25%;\n  }\n  .ah-tools {\n    font-size: 0.9375rem;\n  }\n  .ah-record-grid {\n    grid-template-columns: 1fr;\n  }\n  .ah-record h2 {\n    font-size: 17vw;\n  }\n  .ah-jobs li {\n    grid-template-columns: 1fr;\n    gap: 0.15em;\n  }\n  .ah-honour {\n    font-size: 13vw;\n  }\n  .ah-costume {\n    display: none;\n  }\n  .ah-hand > div {\n    --hw: min(74vw, 100svh, 400px);\n  }\n  .ah-ask h2 {\n    font-size: min(23vw, 25svh);\n  }\n  .ah-foot {\n    flex-direction: column;\n  }\n}\n\n/* ---------- phones on their side ---------- */\n@media (max-height: 520px) and (min-aspect-ratio: 1/1) {\n  .ah-project-text {\n    top: 70px;\n  }\n  .ah-line {\n    font-size: 1rem;\n  }\n  .ah-credits {\n    margin: 8px 0;\n    font-size: 0.875rem;\n  }\n  .ah-credits > div {\n    padding: 0.12em 0;\n  }\n  .ah-contact {\n    min-height: 0;\n  }\n  /* No room beside the headline: \"Say hello\" in the header does the same job. */\n  .ah-hire {\n    display: none;\n  }\n  .ah-header .ah-badge {\n    display: flex;\n    gap: 1em;\n  }\n  .ah-hand > div {\n    --hw: 34vw;\n  }\n  .ah-foot {\n    flex-direction: row;\n    padding-bottom: 10px;\n    font-size: 0.875rem;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ah-body *,\n  .ah-body *::before,\n  .ah-body *::after {\n    animation: none !important;\n    transition-duration: 0.01ms !important;\n    transition-delay: 0s !important;\n  }\n  .ah-track {\n    height: 240svh;\n  }\n  .ah-work-track {\n    height: 500svh;\n  }\n  .ah-shutter {\n    display: none;\n  }\n  .ah-screen img {\n    translate: 0 0;\n  }\n}"
+    },
+    {
+      "id": "allhands-runtime-1",
+      "location": "footer",
+      "title": "All Hands Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 346,
+      "description": "Loads lenis in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "lenis"
+      ],
+      "code": "// All Hands — Webflow Custom Code Runtime Bridge\n// Dependencies: lenis\nimport Lenis from \"https://cdn.jsdelivr.net/npm/lenis@1.3.27/+esm\";\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  const lenis = new Lenis({ autoRaf: true });\n  window.__openlandingLenis = lenis;\n}"
+    }
+  ]
+}

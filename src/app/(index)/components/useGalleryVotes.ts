@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
+import { hasHint, SIGNED_IN_HINT, VOTED_HINT } from "../../../lib/auth/hint-cookies";
 import type { CountsBySlug, VoteCounts, VoteDirection, VoteResult, VotesBySlug } from "../../../lib/votes/types";
+import { freshUrl, markFresh } from "../lib/fresh-url";
 
 const storageKey = "olp-votes-v1";
 export function isVotesStorageEvent(event: Pick<StorageEvent, "key">): boolean {
@@ -60,17 +62,23 @@ export function useGalleryVotes(slugs: readonly string[]) {
   const [reload, retry] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
     const controller = new AbortController();
-    dispatch({ type: "local", mine: readLocalVotes(knownSlugs) });
+    const local = readLocalVotes(knownSlugs);
+    dispatch({ type: "local", mine: local });
     const syncStorage = (event: StorageEvent) => {
       if (!inFlight.current && isVotesStorageEvent(event)) retry();
     };
     window.addEventListener("storage", syncStorage);
-    const get = async (url: string) => {
-      const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
+    const get = async (url: string, cache?: RequestCache) => {
+      const response = await fetch(url, { signal: controller.signal, cache });
       if (!response.ok) throw new Error("Voting unavailable");
       return response.json();
     };
-    Promise.all([get("/api/votes"), get("/api/votes/me")]).then(([counts, mine]) => {
+    // The local check still finds a voter's own votes if the hint header rule ever fails.
+    const mayHaveVoted = hasHint(VOTED_HINT) || hasHint(SIGNED_IN_HINT) || Object.keys(local).length > 0;
+    Promise.all([
+      get(freshUrl("/api/votes", "votes")),
+      mayHaveVoted ? get("/api/votes/me", "no-store") : {},
+    ]).then(([counts, mine]) => {
       if (!controller.signal.aborted) {
         const restored = validVotes(mine, knownSlugs);
         saveVotes(restored);
@@ -91,6 +99,8 @@ export function useGalleryVotes(slugs: readonly string[]) {
       const result = await response.json();
       if (!response.ok) throw new Error(typeof result.error === "string" ? result.error : "Couldn't vote. Please try again.");
       if ((result.myVote !== "up" && result.myVote !== "down" && result.myVote !== null) || !Number.isSafeInteger(result.up) || !Number.isSafeInteger(result.down) || result.up < 0 || result.down < 0) throw new Error("Couldn't confirm your vote. Please try again.");
+      // Before saveVote, which tells other tabs to reload.
+      markFresh("votes");
       saveVote(slug, result.myVote, knownSlugs);
       dispatch({ type: "finish", slug, result });
     } catch (error) {

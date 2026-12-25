@@ -62,8 +62,10 @@ export function isSameOrigin(request: NextRequest): boolean {
 }
 
 export function extractClientIp(request: NextRequest): string | null {
-  // Vercel overwrites this header. Never accept arbitrary forwarded IPs off-platform.
-  const ip = process.env.VERCEL ? request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() : "127.0.0.1";
+  // Each platform overwrites its own header. Never accept the other one, or any forwarded IP elsewhere: visitors can fake it.
+  const ip = process.env.VERCEL ? request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim()
+    : process.env.DEPLOY_PLATFORM === "cloudflare" ? request.headers.get("cf-connecting-ip")?.trim()
+    : "127.0.0.1";
   return ip && isIP(ip) ? ip : null;
 }
 

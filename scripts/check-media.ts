@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { readTemplateFiles } from "./template-files";
@@ -120,6 +120,23 @@ export function findPublicDownloadLeakFiles(cwd: string = process.cwd()): string
     .sort();
 }
 
+/** Imported templates can carry JPEG or PNG bytes under a .webp name, several times larger than real WebP. */
+export function findMislabelledWebp(): string[] {
+  const header = Buffer.alloc(12);
+  return ["public/assets", "public/templates"].filter((dir) => existsSync(dir)).flatMap((dir) =>
+    readdirSync(dir, { recursive: true, encoding: "utf8" })
+      .filter((name) => name.toLowerCase().endsWith(".webp"))
+      .map((name) => `${dir}/${name.replaceAll("\\", "/")}`)
+      .filter((file) => {
+        const fd = openSync(file, "r");
+        header.fill(0);
+        try { readSync(fd, header, 0, 12, 0); } finally { closeSync(fd); }
+        return header.toString("latin1", 0, 4) !== "RIFF" || header.toString("latin1", 8) !== "WEBP";
+      })
+      .sort(),
+  );
+}
+
 function findLocalDownloadHtml(slug: string): string | null {
   const candidates = [
     path.join(resolveLocalDownloadsDir(), `${slug}.html`),
@@ -135,6 +152,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     console.error(
       `media: public/downloads/ must contain zero HTML files (found ${leakedPublicHtml.length}: ${leakedPublicHtml.slice(0, 5).join(", ")})`,
     );
+    failed = true;
+  }
+
+  for (const file of findMislabelledWebp()) {
+    console.error(`media: ${file} is not WebP; re-encode it as WebP`);
     failed = true;
   }
 

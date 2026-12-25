@@ -1,0 +1,1131 @@
+@import "tailwindcss" source("..");
+
+@theme {
+  --color-paper: #FFF1A6; /* the sheet everything is printed on */
+  --color-orange: #FF5A1F; /* first ink: sun, single dots, hover fill */
+  --color-blue: #1C3FE0; /* second ink: sea, every action */
+  --color-navy: #14144A; /* where both inks overlap: all text */
+  --font-mona: var(--font-fk-mona), "Arial Black", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-land: linear(0, 0.42 9%, 0.86 21%, 1.07 32%, 1.03 44%, 0.99 60%, 1);
+  --dur-press: 90ms;
+  --dur-fast: 200ms;
+  --dur-base: 420ms;
+  --dur-slow: 850ms;
+  --stagger: 80ms;
+}
+
+/* The size of a CSS halftone dot, registered so it can grow. */
+@property --fk-dot {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+.fk-body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-navy);
+  font-family: var(--font-mona);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  --pad: clamp(1.25rem, 2.6vw, 2.75rem);
+}
+
+.fk-body ::selection {
+  background: var(--color-orange);
+  color: var(--color-navy);
+}
+
+.fk-body :focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.fk-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fk-skip {
+  position: fixed;
+  z-index: 10;
+  top: 0.75rem;
+  left: 50%;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-navy);
+  color: var(--color-paper);
+  border-radius: 99px;
+  transform: translate(-50%, -200%);
+}
+.fk-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Type ---------- */
+
+.fk-display {
+  margin: 0;
+  font-stretch: 116%;
+  font-weight: 860;
+  /* The second value stops the longest line short of the mast on squarer screens. */
+  font-size: clamp(3rem, min(8vw, 14vw - 8.6svh - 3px), 9.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.052em;
+}
+
+.fk-title {
+  margin: 0;
+  font-stretch: 110%;
+  font-weight: 840;
+  font-size: clamp(2.6rem, 5.6vw, 6.25rem);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.fk-lead {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.7vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.fk-line {
+  display: block;
+  overflow: clip;
+  /* Room for the comma and the g, which hang below the line. */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.fk-line > span {
+  display: block;
+}
+
+.fk-roll {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.fk-roll > span {
+  display: inline-block;
+}
+
+/* ---------- Buttons and links ---------- */
+
+.fk-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.75rem;
+  padding: 0 1.9rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--color-blue);
+  color: var(--color-paper);
+  font: inherit;
+  font-weight: 750;
+  font-size: 1.1875rem;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: manipulation;
+  transition:
+    color var(--dur-fast) linear 80ms,
+    transform var(--dur-base) var(--ease-land);
+}
+.fk-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  --fk-dot: 0px;
+  background: radial-gradient(circle at center, var(--color-orange) calc(var(--fk-dot) - 0.6px), transparent var(--fk-dot)) center / 11px 11px;
+  transition: --fk-dot var(--dur-base) var(--ease-out);
+}
+.fk-btn .fk-roll {
+  vertical-align: baseline;
+}
+.fk-btn:active {
+  transform: scale(0.95);
+  transition-duration: var(--dur-press);
+}
+.fk-btn[data-busy="true"] {
+  cursor: progress;
+}
+.fk-btn[data-busy="true"]::before {
+  --fk-dot: 4px;
+}
+.fk-btn--small {
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  font-size: 1rem;
+}
+
+.fk-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.6rem 0;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+.fk-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.3rem;
+  height: 6px;
+  --fk-dot: 1px;
+  background: radial-gradient(circle at center, currentColor calc(var(--fk-dot) - 0.4px), transparent var(--fk-dot)) left center / 6px 6px;
+  transition: --fk-dot var(--dur-fast) var(--ease-out);
+}
+.fk-link:active::after {
+  --fk-dot: 4.4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fk-btn:hover {
+    color: var(--color-navy);
+  }
+  .fk-btn:hover::before {
+    --fk-dot: 8.6px;
+  }
+  .fk-link:hover::after {
+    --fk-dot: 2.9px;
+  }
+}
+
+/* ---------- The print ---------- */
+
+.fk-print {
+  position: fixed;
+  z-index: 0;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100lvh;
+  display: none;
+  pointer-events: none;
+}
+html[data-print="live"] .fk-print {
+  display: block;
+}
+.fk-print canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-print="live"] .fk-still,
+html:not([data-print="live"]) .fk-live-only {
+  display: none;
+}
+
+.fk-main {
+  position: relative;
+  z-index: 1;
+}
+
+.fk-still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 92% 100%;
+}
+
+/* ---------- Header ---------- */
+
+.fk-header {
+  position: fixed;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--pad);
+  pointer-events: none;
+}
+.fk-header > * {
+  pointer-events: auto;
+}
+.fk-header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.9rem;
+}
+.fk-header[data-at="goals"] [data-for="goals"]::after,
+.fk-header[data-at="dots"] [data-for="dots"]::after {
+  --fk-dot: 2.9px;
+}
+.fk-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: inherit;
+  font-stretch: 112%;
+  font-weight: 850;
+  font-size: 1.5rem;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+.fk-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: var(--color-orange);
+}
+.fk-mark {
+  transition: fill var(--dur-base) linear;
+}
+.fk-header[data-at="terms"] .fk-mark {
+  fill: var(--color-navy);
+}
+.fk-mark circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-base) var(--ease-land);
+}
+.fk-logo:active .fk-mark circle {
+  transform: scale(0.7);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fk-logo:hover circle:nth-child(1) {
+    transform: scale(2);
+  }
+  .fk-logo:hover circle:nth-child(2) {
+    transform: scale(1.35);
+  }
+  .fk-logo:hover circle:nth-child(3) {
+    transform: scale(1.45);
+  }
+  .fk-logo:hover circle:nth-child(4) {
+    transform: scale(0.72);
+  }
+}
+.fk-header .fk-btn {
+  transition:
+    color var(--dur-fast) linear 80ms,
+    transform var(--dur-base) var(--ease-land),
+    opacity var(--dur-fast) linear,
+    visibility 0s linear;
+}
+.fk-header[data-cta="false"] .fk-btn {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.4);
+  transition-delay: 0s, 0s, 0s, var(--dur-fast);
+}
+@media (min-width: 701px) {
+  /* The links slide over to make room, rather than leaving a gap. */
+  .fk-header .fk-link {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .fk-header[data-cta="false"] .fk-link {
+    transform: translateX(10.4rem);
+  }
+}
+@media (max-width: 700px) {
+  .fk-header .fk-link {
+    display: none;
+  }
+}
+
+/* ---------- Story: the still version first ---------- */
+
+.fk-stage {
+  position: relative;
+  min-height: 100svh;
+}
+.fk-still--sea {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+}
+.fk-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 100svh;
+  padding: clamp(5.5rem, 12svh, 8rem) var(--pad) clamp(1.5rem, 4svh, 2.75rem);
+  pointer-events: none;
+}
+.fk-hero a {
+  pointer-events: auto;
+}
+.fk-pitch p {
+  margin: 0 0 1.4rem;
+  max-width: 17em;
+  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+@media (min-aspect-ratio: 4/5) {
+  .fk-pitch {
+    /* Clear of the sea. */
+    margin-bottom: 23svh;
+  }
+}
+.fk-tag,
+.fk-count {
+  display: none;
+}
+.fk-sum {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  justify-items: center;
+  padding: clamp(4rem, 12vw, 9rem) var(--pad);
+  text-align: center;
+}
+.fk-sum p {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  font-weight: 650;
+}
+.fk-sum b {
+  display: block;
+  font-stretch: 114%;
+  font-weight: 860;
+  font-size: clamp(3.4rem, 8vw, 8.5rem);
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+.fk-sum-dot {
+  display: grid;
+  place-content: center;
+  width: clamp(12rem, 28vw, 26rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-orange);
+}
+@media (min-width: 900px) {
+  .fk-sum {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+.fk-paid {
+  padding: 0 var(--pad) clamp(4rem, 10vw, 8rem);
+}
+.fk-paid p {
+  margin: 1.1rem 0 0.2rem;
+  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  font-weight: 600;
+}
+
+/* ---------- Story: live ---------- */
+
+html[data-print="live"] {
+  .fk-story {
+    height: 640svh;
+  }
+  .fk-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .fk-hero {
+    position: absolute;
+    inset: 0;
+    opacity: var(--hero, 1);
+    /* The view dives through the headline on its way to the dot. */
+    transform: scale(calc(1 + (1 - var(--hero, 1)) * 0.5));
+    transform-origin: var(--dx, 36%) var(--dy, 62%);
+  }
+  .fk-stage:not([data-beat="hero"]) .fk-hero {
+    visibility: hidden;
+  }
+
+  .fk-tag {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    font-weight: 650;
+    white-space: nowrap;
+    opacity: var(--tag, 1);
+    animation: fk-appear var(--dur-base) linear 1100ms backwards;
+    transform: translate(calc(var(--dx, -99rem) + 1.1rem), calc(var(--dy, 0px) - 50%));
+  }
+  .fk-stage[data-tag="above"] .fk-tag {
+    font-size: 0.9375rem;
+    transform: translate(calc(var(--dx, -99rem) - 100% + 0.7rem), calc(var(--dy, 0px) - 2.2rem));
+  }
+  .fk-stage[data-tag="left"] .fk-tag {
+    transform: translate(calc(var(--dx, -99rem) - 100% - 0.9rem), calc(var(--dy, 0px) - 50%));
+  }
+
+  .fk-sum {
+    position: absolute;
+    inset: 0;
+    height: calc(var(--cy, 50svh) * 2);
+    padding-block: 0;
+    box-sizing: border-box;
+    gap: 0;
+    opacity: var(--sum, 0);
+    pointer-events: none;
+    grid-template-columns: 1fr calc(var(--big, 12rem) * 2) 1fr;
+  }
+  .fk-sum-dot {
+    width: auto;
+    background: none;
+    transform: scale(calc(0.6 + var(--sum, 0) * 0.4));
+  }
+  .fk-sum p:first-child {
+    transform: translateX(calc((1 - var(--sum, 0)) * -4rem));
+  }
+  .fk-sum p:last-child {
+    transform: translateX(calc((1 - var(--sum, 0)) * 4rem));
+  }
+
+  .fk-count {
+    display: block;
+    position: absolute;
+    left: var(--pad);
+    top: clamp(5.5rem, 12svh, 8rem);
+    opacity: var(--count, 0);
+  }
+  .fk-count .fk-display {
+    display: block;
+  }
+  .fk-count p {
+    display: flex;
+    gap: 1.6rem;
+    margin: 1rem 0 0;
+    font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+    font-weight: 650;
+  }
+  .fk-count p span:first-child {
+    min-width: 5.2em;
+  }
+
+  .fk-paid {
+    position: absolute;
+    left: var(--pad);
+    top: clamp(5.5rem, 12svh, 8rem);
+    padding: 0;
+    visibility: hidden;
+    transition: visibility 0s linear var(--dur-base);
+  }
+  .fk-paid .fk-line > span {
+    transform: translateY(115%);
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+  .fk-paid > p,
+  .fk-paid > a {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity var(--dur-base) linear,
+      transform var(--dur-slow) var(--ease-out);
+  }
+  .fk-stage[data-beat="paid"] .fk-paid {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .fk-stage[data-beat="paid"] .fk-paid .fk-line > span {
+    transform: none;
+  }
+  .fk-stage[data-beat="paid"] .fk-paid > :is(p, a) {
+    opacity: 1;
+    transform: none;
+    transition-delay: 220ms;
+  }
+
+  /* Load: the words rise while the picture prints. */
+  .fk-hero .fk-line > span {
+    animation: fk-lift var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+  .fk-hero .fk-pitch {
+    animation: fk-settle var(--dur-slow) var(--ease-out) 420ms both;
+  }
+  .fk-header {
+    animation: fk-settle var(--dur-slow) var(--ease-out) 200ms backwards;
+  }
+
+  /* ---------- Pinned sections ---------- */
+  .fk-goals,
+  .fk-dots {
+    height: 190svh;
+  }
+  .fk-terms {
+    height: 230svh;
+  }
+  .fk-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  [data-reveal] {
+    transition:
+      opacity var(--dur-base) linear,
+      transform var(--dur-slow) var(--ease-out),
+      clip-path var(--dur-slow) var(--ease-in-out);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+  [data-reveal="rise"]:not([data-in="true"]) {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  [data-reveal="drop"]:not([data-in="true"]) {
+    opacity: 0;
+    transform: translateY(-3rem);
+  }
+  /* The clip sits on the children: a fully clipped element never counts as in view. */
+  [data-reveal="wipe"] > * {
+    clip-path: inset(-10% -5% -10% -5%);
+    transition:
+      clip-path var(--dur-slow) var(--ease-in-out),
+      transform var(--dur-slow) var(--ease-out),
+      font-stretch var(--dur-base) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--stagger)), calc(var(--i, 0) * var(--stagger)), 0s;
+  }
+  [data-reveal="wipe"]:not([data-in="true"]) > * {
+    clip-path: inset(-10% 105% -10% -5%);
+    transform: translateX(-1.5rem);
+  }
+
+  /* Outgoing words clear off before the next picture forms. */
+  .fk-paid,
+  .fk-pin > :not(.fk-still, .fk-picked) {
+    opacity: calc(1 - var(--leave, 0));
+  }
+  .fk-roll > span {
+    animation: fk-rise var(--dur-base) var(--ease-out);
+  }
+}
+
+@keyframes fk-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+/* The headline starts part-way up, so there is something to read on the very first frame. */
+@keyframes fk-lift {
+  from {
+    transform: translateY(62%);
+  }
+}
+@keyframes fk-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fk-settle {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+/* ---------- Goals ---------- */
+
+.fk-goals .fk-pin {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  align-items: center;
+  padding: 6rem var(--pad) 2.5rem;
+  box-sizing: border-box;
+}
+.fk-planner {
+  position: relative;
+  width: fit-content;
+  max-width: 46vw;
+}
+.fk-choices {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.fk-choice {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  cursor: pointer;
+}
+.fk-choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.fk-choice-name {
+  font-size: clamp(2.6rem, min(6vw, 10.5svh), 6.75rem);
+  font-weight: 860;
+  font-stretch: 84%;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: transparent;
+  /* Unchosen names are printed lighter, as a screen of dots. */
+  --fk-dot: 1.75px;
+  background: radial-gradient(circle at center, var(--color-navy) calc(var(--fk-dot) - 0.5px), transparent var(--fk-dot)) 0 0 / 3.6px 3.6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition:
+    --fk-dot var(--dur-base) var(--ease-out),
+    font-stretch var(--dur-base) var(--ease-out);
+}
+.fk-choice input:checked + .fk-choice-name {
+  --fk-dot: 4.6px;
+  font-stretch: 112%;
+}
+.fk-choice:active .fk-choice-name {
+  --fk-dot: 3px;
+}
+.fk-choice input:focus-visible + .fk-choice-name {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.fk-choice-price {
+  font-weight: 650;
+  font-size: 1.125rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fk-choice:hover input:not(:checked) + .fk-choice-name {
+    --fk-dot: 2.5px;
+    font-stretch: 92%;
+  }
+}
+
+.fk-step {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  max-width: 27rem;
+  margin-top: clamp(1.2rem, 3.6svh, 2.2rem);
+  font-weight: 650;
+  font-size: 1.125rem;
+}
+.fk-step output {
+  font-stretch: 112%;
+  font-weight: 850;
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.fk-step input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 3rem;
+  margin: 0;
+  cursor: grab;
+  background:
+    radial-gradient(circle at center, var(--color-navy) 2.5px, transparent 3px) 0.5rem center / 6px 100% no-repeat,
+    radial-gradient(circle at center, var(--color-navy) 4px, transparent 4.5px) calc(33.33% + 0.1rem) center / 9px 100% no-repeat,
+    radial-gradient(circle at center, var(--color-navy) 6px, transparent 6.5px) calc(66.66% - 0.35rem) center / 13px 100% no-repeat,
+    radial-gradient(circle at center, var(--color-navy) 8.5px, transparent 9px) calc(100% - 0.55rem) center / 18px 100% no-repeat;
+}
+.fk-step input:active {
+  cursor: grabbing;
+}
+.fk-step input:focus-visible {
+  outline-offset: -3px;
+  border-radius: 99px;
+}
+.fk-step input::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-orange);
+  transform: scale(calc(0.6 + var(--step) * 0.13));
+  transition: transform var(--dur-base) var(--ease-land);
+}
+.fk-step input::-moz-range-thumb {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-orange);
+  transform: scale(calc(0.6 + var(--step) * 0.13));
+}
+.fk-step input:active::-webkit-slider-thumb {
+  transform: scale(calc(0.75 + var(--step) * 0.15));
+}
+
+.fk-result {
+  margin: clamp(0.8rem, 2.4svh, 1.6rem) 0 clamp(1rem, 3svh, 1.8rem);
+  font-size: clamp(1.5rem, 2.3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.fk-result small {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.0625rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+.fk-still--goal {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  width: min(52vw, 90svh);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+}
+
+/* ---------- Dots ---------- */
+
+.fk-dots .fk-pin {
+  position: relative;
+  min-height: 100svh;
+  padding: clamp(5.5rem, 12svh, 8rem) var(--pad) 2.5rem;
+  box-sizing: border-box;
+}
+.fk-dots-copy {
+  position: relative;
+  width: fit-content;
+}
+.fk-dots-copy h2 {
+  max-width: 5.9em;
+}
+.fk-dots-copy .fk-btn {
+  margin-top: 1.8rem;
+}
+.fk-still--shop {
+  position: absolute;
+  inset: 0;
+}
+.fk-picked {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0.55rem 1rem 0.6rem;
+  border-radius: 99px;
+  background: var(--color-navy);
+  color: var(--color-paper);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(calc(var(--x, 0px) + 1.7rem), calc(var(--y, 0px) - 50%)) scale(0.6);
+  transform-origin: left center;
+  transition:
+    opacity var(--dur-press) linear,
+    transform 130ms var(--ease-out);
+}
+.fk-picked[data-side="left"] {
+  transform: translate(calc(var(--x, 0px) - 100% - 1.7rem), calc(var(--y, 0px) - 50%)) scale(0.6);
+  transform-origin: right center;
+}
+.fk-picked[data-shown="true"] {
+  opacity: 1;
+  transform: translate(calc(var(--x, 0px) + 1.7rem), calc(var(--y, 0px) - 50%));
+}
+.fk-picked[data-shown="true"][data-side="left"] {
+  transform: translate(calc(var(--x, 0px) - 100% - 1.7rem), calc(var(--y, 0px) - 50%));
+}
+
+/* ---------- Terms ---------- */
+
+.fk-terms .fk-pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 6rem var(--pad) clamp(2rem, 6svh, 4rem);
+  box-sizing: border-box;
+}
+html:not([data-print="live"]) .fk-terms {
+  background:
+    radial-gradient(circle at center, var(--color-orange) 2px, transparent 2.6px) 0 0 / 14px 14px repeat-x,
+    radial-gradient(circle at center, var(--color-orange) 3.6px, transparent 4.2px) 0 14px / 14px 14px repeat-x,
+    radial-gradient(circle at center, var(--color-orange) 5.4px, transparent 6px) 0 28px / 14px 14px repeat-x,
+    radial-gradient(circle at center, var(--color-orange) 7.6px, transparent 8.2px) 0 42px / 14px 14px repeat-x,
+    linear-gradient(var(--color-orange), var(--color-orange)) 0 54px / 100% 100% no-repeat;
+}
+.fk-terms ul {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fk-terms li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 0.4rem 2rem;
+  padding-block: clamp(0.2rem, 1.2svh, 0.8rem);
+}
+.fk-terms li .fk-display {
+  font-size: clamp(3.6rem, min(12vw, 20svh), 13rem);
+  transition: font-stretch var(--dur-base) var(--ease-out);
+}
+.fk-terms li > :last-child {
+  max-width: 19em;
+  padding-bottom: 0.7rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fk-terms li:hover .fk-display {
+    font-stretch: 78%;
+  }
+}
+
+/* ---------- Close ---------- */
+
+.fk-close {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: clamp(5.5rem, 12svh, 8rem) var(--pad) 0;
+  box-sizing: border-box;
+}
+.fk-close-top {
+  width: fit-content;
+  max-width: 100%;
+}
+.fk-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.9rem;
+  margin-top: clamp(1.4rem, 4svh, 2.4rem);
+}
+.fk-field {
+  flex: 0 1 24rem;
+  min-width: 0;
+}
+.fk-field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 650;
+}
+.fk-field input {
+  width: 100%;
+  height: 3.75rem;
+  box-sizing: border-box;
+  padding: 0 1.5rem;
+  border: 3px solid var(--color-navy);
+  border-radius: 99px;
+  background: var(--color-paper);
+  color: var(--color-navy);
+  font: inherit;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  transition:
+    border-color var(--dur-fast) linear,
+    transform var(--dur-base) var(--ease-land);
+}
+.fk-field input::placeholder {
+  color: color-mix(in srgb, var(--color-navy) 66%, var(--color-paper));
+  opacity: 1;
+}
+.fk-field input:focus {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 99px;
+  border-color: var(--color-blue);
+}
+.fk-field[data-bad="true"] input {
+  border-color: var(--color-orange);
+}
+.fk-problem {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 650;
+}
+.fk-done {
+  margin: clamp(1.4rem, 4svh, 2.4rem) 0 0;
+  font-size: clamp(1.2rem, 1.7vw, 1.7rem);
+  font-weight: 600;
+}
+.fk-done:focus {
+  outline: none;
+}
+.fk-word {
+  margin: 0;
+  font-stretch: 116%;
+  font-weight: 900;
+  font-size: 33vw;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: var(--color-orange);
+}
+html[data-print="live"] .fk-word {
+  /* The press prints this one. The space it needs is kept here. */
+  height: calc((100vw - 2 * var(--pad)) / 2.75);
+  visibility: hidden;
+}
+.fk-fiction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.5rem 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fk-field[data-bad="true"] input {
+    animation: fk-shake 300ms linear;
+  }
+  .fk-problem,
+  .fk-done {
+    animation: fk-settle var(--dur-base) var(--ease-out);
+  }
+}
+@keyframes fk-shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fk-body *,
+  .fk-body *::before,
+  .fk-body *::after {
+    transition-duration: 1ms !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Portrait screens ---------- */
+
+@media (max-aspect-ratio: 4/5) {
+  .fk-display {
+    font-size: clamp(2.4rem, min(12.6vw, 7svh), 7rem);
+  }
+  .fk-hero {
+    justify-content: flex-start;
+    gap: 1.3rem;
+    padding-top: 5.25rem;
+  }
+  .fk-pitch p {
+    margin-bottom: 1rem;
+  }
+  .fk-still img {
+    object-position: 50% 100%;
+  }
+  .fk-still--sea img {
+    object-position: 50% 70%;
+  }
+  html[data-print="live"] .fk-sum {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr calc(var(--big, 7rem) * 2) 1fr;
+  }
+  html[data-print="live"] .fk-sum p:first-child {
+    align-self: end;
+    padding-bottom: 1.8rem;
+    transform: translateY(calc((1 - var(--sum, 0)) * -3rem));
+  }
+  html[data-print="live"] .fk-sum p:last-child {
+    align-self: start;
+    padding-top: 1.4rem;
+    transform: translateY(calc((1 - var(--sum, 0)) * 3rem));
+  }
+  html[data-print="live"] :is(.fk-count, .fk-paid) {
+    top: 5.25rem;
+  }
+
+  .fk-goals .fk-pin {
+    align-items: end;
+    padding: 1rem var(--pad) clamp(1rem, 3svh, 2rem);
+  }
+  .fk-planner {
+    width: 100%;
+    max-width: none;
+  }
+  .fk-choices {
+    margin-top: 0.5rem;
+  }
+  .fk-choice-name {
+    font-size: clamp(2rem, min(11vw, 6svh), 5rem);
+    --fk-dot: 1.5px;
+    background-size: 3px 3px;
+  }
+  .fk-still--goal {
+    position: relative;
+    inset: auto;
+    width: min(94vw, 43svh);
+    margin: 3rem auto 0;
+    transform: none;
+  }
+  .fk-terms li {
+    grid-template-columns: 1fr;
+    padding-block: 0.7rem;
+  }
+  .fk-terms li .fk-display {
+    font-size: clamp(3.2rem, min(21vw, 12svh), 11rem);
+    line-height: 1;
+  }
+  .fk-terms li > :last-child {
+    padding-bottom: 0;
+  }
+  .fk-field {
+    flex-basis: 100%;
+  }
+  .fk-form .fk-btn {
+    width: 100%;
+  }
+  .fk-fiction {
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+}
+
+/* No room for the label between the button and the sun. */
+@media (max-aspect-ratio: 4/5) and (max-height: 739px) {
+  html[data-print="live"] .fk-tag {
+    display: none;
+  }
+}
+
+/* Too short to pin a whole section: let it scroll like a normal page. */
+@media (max-height: 560px) {
+  html[data-print="live"] :is(.fk-goals, .fk-dots, .fk-terms) {
+    height: auto;
+  }
+  html[data-print="live"] .fk-pin {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+}

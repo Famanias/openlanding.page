@@ -1,11 +1,24 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { LoginCard } from "./LoginCard";
+import { loginPropsFromSearch } from "./LoginFromUrl";
 import { metadata } from "./page";
 
 describe("/login page", () => {
   it("sets noindex, nofollow robots metadata", () => {
     expect(metadata.robots).toEqual({ index: false, follow: false });
+  });
+
+  it("reads the address safely in the browser", () => {
+    const read = (search: string) => loginPropsFromSearch(search, { calder: "Calder" });
+    expect(read("")).toEqual({ next: "/", action: null, error: null });
+    expect(read("?next=//evil.com&error=access_denied")).toEqual({ next: "/", action: null, error: "access_denied" });
+    expect(read("?next=/pricing&dl=html:calder")).toEqual({
+      next: "/pricing",
+      action: { kind: "html", id: "calder", title: "Calder" },
+      error: null,
+    });
+    expect(read("?dl=html:unknown").action).toBeNull();
   });
 
   it("renders Google and GitHub OAuth links, file preview, and error alerts", () => {

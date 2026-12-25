@@ -33,7 +33,7 @@ describe("discovery surfaces", () => {
     const liveEntry = entries.find(e => e.url === "https://www.openlanding.page/templates/calder");
     expect(entry).toMatchObject({ priority: 0.8, lastModified: t.createdAt });
     expect(liveEntry).toBeUndefined();
-    expect(entry?.images).toEqual(["https://www.openlanding.page/gallery/calder.webp", "https://www.openlanding.page/templates/calder/preview-1600.webp"]);
+    expect(entry?.images).toEqual(["https://www.openlanding.page/gallery/calder.webp"]);
   });
 
   it("every non-(index) template layout declares metadataBase on the canonical origin", () => {
@@ -43,14 +43,25 @@ describe("discovery surfaces", () => {
       .filter(d => d.isDirectory() && d.name.startsWith("(") && d.name !== "(index)")
       .map(d => path.join(appDir, d.name, "layout.tsx"))
       .filter(p => fs.existsSync(p));
-    expect(layouts.length).toBe(116);
+    // Not an exact number: an outdated count once hid layouts without the line below.
+    expect(layouts.length).toBeGreaterThan(100);
     for (const layoutPath of layouts) {
       const content = fs.readFileSync(layoutPath, "utf8");
       expect(content, `${layoutPath} missing metadataBase`).toContain('metadataBase: new URL("https://www.openlanding.page")');
     }
   });
 
-  it("public/downloads is removed and any local download HTML files contain no off-origin canonical/og:url/og:image or JSON-LD", () => {
+  // A template may describe itself in JSON-LD, but a copied page must not claim to be openlanding.page.
+  const siteJsonLd = (html: string) =>
+    [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(json => /openlanding\.page/i.test(json));
+
+  it("tells a template's own JSON-LD from JSON-LD that points to openlanding.page", () => {
+    const page = (url: string) => `<a href="https://www.openlanding.page/">Credit</a><script type="application/ld+json">{"@type":"Person","url":"${url}"}</script>`;
+    expect(siteJsonLd(page("https://sam.example"))).toEqual([]);
+    expect(siteJsonLd(page("https://sam.example") + page("https://www.openlanding.page/templates/allhands"))).toHaveLength(1);
+  });
+
+  it("public/downloads is removed and any local download HTML files contain no off-origin canonical/og:url/og:image or openlanding.page JSON-LD", () => {
     const publicDownloadsDir = path.join(process.cwd(), "public/downloads");
     expect(fs.existsSync(publicDownloadsDir)).toBe(false);
 
@@ -62,21 +73,20 @@ describe("discovery surfaces", () => {
       expect(content, `${file} has <link rel="canonical"`).not.toMatch(/<link[^>]+rel=["']canonical["']/i);
       expect(content, `${file} has og:url`).not.toMatch(/<meta[^>]+property=["']og:url["']/i);
       expect(content, `${file} has og:image`).not.toMatch(/<meta[^>]+property=["']og:image["']/i);
-      expect(content, `${file} has application/ld+json`).not.toMatch(/<script[^>]+type=["']application\/ld\+json["']/i);
+      expect(siteJsonLd(content), `${file} has JSON-LD that points to openlanding.page`).toEqual([]);
     }
   }, 15000);
 
-  it("robots allows AI crawlers and /api/mcp while disallowing private /api/ routes", () => {
+  it("robots allows every crawler, including AI training ones, plus /api/mcp while disallowing private /api/ routes", () => {
     const result = robots();
     expect(result.sitemap).toBe("https://www.openlanding.page/sitemap.xml");
     const rules = [result.rules].flat();
-    const agents = rules.flatMap(rule => [rule.userAgent].flat());
-    for (const bot of ["GPTBot", "ClaudeBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "meta-webindexer"]) {
-      expect(agents).toContain(bot);
-    }
-    for (const rule of rules) {
-      expect([rule.allow].flat()).toContain("/api/mcp");
-      expect([rule.disallow].flat()).toContain("/api/");
+    const rulesFor = (bot: string) => rules.filter(rule => [rule.userAgent].flat().includes(bot));
+    expect(rules.flatMap(rule => rule.disallow ?? [])).not.toContain("/");
+    for (const bot of ["*", "GPTBot", "CCBot", "Applebot-Extended", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "meta-webindexer"]) {
+      expect(rulesFor(bot), bot).toHaveLength(1);
+      expect([rulesFor(bot)[0].allow].flat(), bot).toContain("/api/mcp");
+      expect([rulesFor(bot)[0].disallow].flat(), bot).toContain("/api/");
     }
   });
 

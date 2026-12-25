@@ -20,7 +20,6 @@ export function FinalHorizon({ onNavigate }: FinalHorizonProps) {
   const headlineMaskRef = useRef<HTMLDivElement | null>(null);
   const horizonMediaRef = useRef<HTMLDivElement | null>(null);
 
-  const [imageSrc, setImageSrc] = useState<string>(ORBIT_ASSETS.finalEarthrise);
   const [imageFailed, setImageFailed] = useState<boolean>(false);
 
   useLayoutEffect(() => {
@@ -66,10 +65,6 @@ export function FinalHorizon({ onNavigate }: FinalHorizonProps) {
   }, [prefersReducedMotion]);
 
   const handleImageError = () => {
-    if (imageSrc === ORBIT_ASSETS.finalEarthrise) {
-      setImageSrc(ORBIT_ASSETS.finalEarthriseAltPath);
-      return;
-    }
     setImageFailed(true);
   };
 
@@ -95,7 +90,7 @@ export function FinalHorizon({ onNavigate }: FinalHorizonProps) {
         >
           {!imageFailed ? (
             <img
-              src={imageSrc}
+              src={ORBIT_ASSETS.finalEarthrise}
               alt=""
               loading="lazy"
               decoding="async"

@@ -13,6 +13,7 @@ const inconsolata = Inconsolata({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Löyly & Alder — Architectural Saunas & Contrast-Therapy Suites",
   description: "Panoramic thermowood saunas, cast-stone steam stoves, and cold-plunge contrast-therapy suites crafted in Duluth, MN and Helsinki.",
   openGraph: {

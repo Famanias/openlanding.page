@@ -31,7 +31,7 @@ This creates:
 - Missing `DATABASE_URL` is a silent no-op (local dev and offline tests require zero Neon credentials).
 - DB failures or timeouts never block OAuth login or template downloads.
 - Download persistence and optional ROAS forwarding run via `after()` in Next.js/Vercel request scopes so downloads incur zero added latency.
-- `GET /api/downloads/recent` serves public aggregate `MAX(created_at)` timestamps per catalog slug (`kind <> 'community'`, zero PII, `Cache-Control: public, s-maxage=30, stale-while-revalidate=60`), returns `200 {}` when `DATABASE_URL` is unset, and returns `503` (`private, no-store`) on DB errors/timeouts so CDN caches are never poisoned.
+- `GET /api/downloads/recent` serves public aggregate `MAX(created_at)` timestamps per catalog slug (`kind <> 'community'`, zero PII, `Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=60`), returns `200 {}` when `DATABASE_URL` is unset, and returns `503` (`private, no-store`) on DB errors/timeouts so CDN caches are never poisoned.
 
 ## Neon Console SQL Editor Queries
 

@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { findMediaViolations, findPublicDownloadLeakFiles } from "../check-media";
+import { findMediaViolations, findMislabelledWebp, findPublicDownloadLeakFiles } from "../check-media";
 import type { SourceFile } from "../templates.config";
 
 describe("findMediaViolations", () => {
@@ -148,5 +148,23 @@ describe("findMediaViolations", () => {
     mkdirSync("public/downloads", { recursive: true });
     writeFileSync("public/downloads/calder.html", "<h1>Leaked</h1>");
     expect(findPublicDownloadLeakFiles()).toEqual(["calder.html"]);
+  });
+
+  test("flags .webp files whose bytes are not WebP", () => {
+    expect(findMislabelledWebp()).toEqual([]);
+    mkdirSync("public/templates/test/nested", { recursive: true });
+    mkdirSync("public/assets", { recursive: true });
+    writeFileSync("public/templates/test/real.webp", Buffer.from("RIFF\x10\0\0\0WEBPVP8 ", "latin1"));
+    writeFileSync("public/templates/test/photo.jpg", Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
+    expect(findMislabelledWebp()).toEqual([]);
+
+    writeFileSync("public/templates/test/nested/jpeg.webp", Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
+    writeFileSync("public/assets/png.webp", Buffer.from("\x89PNG\r\n\x1a\n\0\0\0\rIHDR", "latin1"));
+    writeFileSync("public/assets/empty.webp", "");
+    expect(findMislabelledWebp()).toEqual([
+      "public/assets/empty.webp",
+      "public/assets/png.webp",
+      "public/templates/test/nested/jpeg.webp",
+    ]);
   });
 });

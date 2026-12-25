@@ -16,8 +16,6 @@ export function CinematicMedia({ pausedByModal, onVideoUnavailable }: CinematicM
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const [posterSrc, setPosterSrc] = useState<string>(ORBIT_ASSETS.heroPoster);
-  const [videoSrc, setVideoSrc] = useState<string>(ORBIT_ASSETS.heroVideo);
   const [isVideoReady, setIsVideoReady] = useState<boolean>(false);
   const [hasVideoFailed, setHasVideoFailed] = useState<boolean>(false);
   const [isInViewport, setIsInViewport] = useState<boolean>(true);
@@ -79,7 +77,7 @@ export function CinematicMedia({ pausedByModal, onVideoUnavailable }: CinematicM
     return () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [prefersReducedMotion, pausedByModal, isInViewport, hasVideoFailed, videoSrc]);
+  }, [prefersReducedMotion, pausedByModal, isInViewport, hasVideoFailed]);
 
   const handleVideoLoaded = () => {
     if (!prefersReducedMotion && !hasVideoFailed) {
@@ -88,19 +86,9 @@ export function CinematicMedia({ pausedByModal, onVideoUnavailable }: CinematicM
   };
 
   const handleVideoError = () => {
-    if (videoSrc === ORBIT_ASSETS.heroVideo) {
-      setVideoSrc(ORBIT_ASSETS.heroVideoAltPath);
-      return;
-    }
     setHasVideoFailed(true);
     setIsVideoReady(false);
     onVideoUnavailable?.();
-  };
-
-  const handlePosterError = () => {
-    if (posterSrc === ORBIT_ASSETS.heroPoster) {
-      setPosterSrc(ORBIT_ASSETS.heroPosterAltPath);
-    }
   };
 
   return (
@@ -111,11 +99,10 @@ export function CinematicMedia({ pausedByModal, onVideoUnavailable }: CinematicM
     >
       {/* Layer 1: Immediate clean poster image (no baked typography) */}
       <img
-        src={posterSrc}
+        src={ORBIT_ASSETS.heroPoster}
         alt=""
         fetchPriority="high"
         decoding="async"
-        onError={handlePosterError}
         className="
           absolute inset-0 h-full w-full object-cover
           object-[54%_center] sm:object-[52%_center] lg:object-center
@@ -126,7 +113,7 @@ export function CinematicMedia({ pausedByModal, onVideoUnavailable }: CinematicM
       {!prefersReducedMotion && !hasVideoFailed && (
         <video
           ref={videoRef}
-          src={videoSrc}
+          src={ORBIT_ASSETS.heroVideo}
           muted
           autoPlay
           loop

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./herbanium/herbanium.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.openlanding.page"),
   title: "Midnight Herbarium",
   description: "A living, continuously animated 19th-century cyanotype botanical photogram.",
   openGraph: {

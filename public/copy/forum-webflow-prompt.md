@@ -83,15 +83,6 @@ Create or select a Variable Collection named **`FORUM Tokens`**, then create the
 - `r2-intelligence-engine.png` (image/png) — https://www.openlanding.page/templates/forum/r2-intelligence-engine.png (Template media asset)
 - `r2-mobile-hero.png` (image/png) — https://www.openlanding.page/templates/forum/r2-mobile-hero.png (Template media asset)
 - `r2-signal-board.png` (image/png) — https://www.openlanding.page/templates/forum/r2-signal-board.png (Template media asset)
-- `01-hero-forum-approved.webp` (image/webp) — https://www.openlanding.page/templates/forum/forum/01-hero-forum-approved.webp (Template media asset)
-- `02-hero-monolith-clean.webp` (image/webp) — https://www.openlanding.page/templates/forum/forum/02-hero-monolith-clean.webp (Template media asset)
-- `03-card-signal-observatory.webp` (image/webp) — https://www.openlanding.page/templates/forum/forum/03-card-signal-observatory.webp (Template media asset)
-- `04-card-network-field.webp` (image/webp) — https://www.openlanding.page/templates/forum/forum/04-card-network-field.webp (Template media asset)
-- `05-card-command-interface.webp` (image/webp) — https://www.openlanding.page/templates/forum/forum/05-card-command-interface.webp (Template media asset)
-- `06-card-orbital-archive.webp` (image/webp) — https://www.openlanding.page/templates/forum/forum/06-card-orbital-archive.webp (Template media asset)
-- `07-card-alignment-engine.webp` (image/webp) — https://www.openlanding.page/templates/forum/forum/07-card-alignment-engine.webp (Template media asset)
-- `08-divider-wide.webp` (image/webp) — https://www.openlanding.page/templates/forum/forum/08-divider-wide.webp (Template media asset)
-- `09-footer-mockup.webp` (image/webp) — https://www.openlanding.page/templates/forum/forum/09-footer-mockup.webp (Template media asset)
 
 ---
 

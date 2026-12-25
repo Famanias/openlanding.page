@@ -79,12 +79,6 @@ Create or select a Variable Collection named **`LUMEN Tokens`**, then create the
 - `footer-glass.webp` (image/webp) — https://www.openlanding.page/templates/lumen/footer-glass.webp (Template media asset)
 - `icon.svg` (image/svg+xml) — https://www.openlanding.page/templates/lumen/icon.svg (Template media asset)
 - `preview-1600.webp` (image/webp) — https://www.openlanding.page/templates/lumen/preview-1600.webp (Template media asset)
-- `caustic-window.png` (image/png) — https://www.openlanding.page/templates/lumen/glass/caustic-window.png (Template media asset)
-- `frosted-fold.png` (image/png) — https://www.openlanding.page/templates/lumen/glass/frosted-fold.png (Template media asset)
-- `glass-strata.png` (image/png) — https://www.openlanding.page/templates/lumen/glass/glass-strata.png (Template media asset)
-- `liquid-lens.png` (image/png) — https://www.openlanding.page/templates/lumen/glass/liquid-lens.png (Template media asset)
-- `opal-ribbon.png` (image/png) — https://www.openlanding.page/templates/lumen/glass/opal-ribbon.png (Template media asset)
-- `refractive-halo.png` (image/png) — https://www.openlanding.page/templates/lumen/glass/refractive-halo.png (Template media asset)
 
 ---
 

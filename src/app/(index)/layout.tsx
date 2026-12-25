@@ -70,7 +70,8 @@ export default function IndexLayout({ children }: { children: React.ReactNode })
           <Suspense fallback={null}>
             <AttributionCapture />
             <HireMePopup />
-            <Analytics />
+            {/* Off Vercel its script is a missing file, so every page view would wake the Worker. */}
+            {process.env.DEPLOY_PLATFORM !== "cloudflare" && <Analytics />}
           </Suspense>
         </AuthProvider>
       </body>

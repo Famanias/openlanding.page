@@ -121,10 +121,24 @@ export default function PrivacyPage() {
               compact first-touch and last-touch UTM and AI referral parameters.
             </li>
             <li>
+              <strong><code>olp_vid</code>:</strong> HttpOnly, <code>SameSite=Lax</code>,{" "}
+              <code>Secure</code>, 2-year random ID set when you vote, so your anonymous votes can
+              be shown and changed later.
+            </li>
+            <li>
+              <strong><code>olp_signed_in</code> and <code>olp_voted</code>:</strong> First-party,{" "}
+              <code>SameSite=Lax</code>, <code>Secure</code> (on HTTPS), 30-day cookies readable by
+              the page. They hold only <code>1</code> and tell it whether to load your session or
+              votes.
+            </li>
+            <li>
               <strong>Browser storage:</strong> <code>olp:ai-source</code> in{" "}
               <code>localStorage</code> / <code>sessionStorage</code> (7-day AI referral
-              classification) and <code>olp:template-bar:dismissed</code> in{" "}
-              <code>localStorage</code> (live-demo info bar dismissal).
+              classification), <code>olp:template-bar:dismissed</code> in{" "}
+              <code>localStorage</code> (live-demo info bar dismissal), and{" "}
+              <code>olp-fresh-votes</code> and <code>olp-fresh-downloads</code> in{" "}
+              <code>localStorage</code> (only the time of your last vote or download, so your next
+              visit loads up-to-date counts).
             </li>
             <li>
               <strong>Analytics &amp; rate-limit counters:</strong> Pageviews use cookieless Vercel

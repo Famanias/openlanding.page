@@ -226,12 +226,6 @@
       "role": "Template media asset"
     },
     {
-      "fileName": "r1-hero-desktop.png",
-      "publicPath": "https://www.openlanding.page/templates/postmark/r1-hero-desktop.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
       "fileName": "r1-hero-mobile.png",
       "publicPath": "https://www.openlanding.page/templates/postmark/r1-hero-mobile.png",
       "contentType": "image/png",

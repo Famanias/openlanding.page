@@ -16,7 +16,7 @@ export const FORUM_ASSETS = {
   heroApprovedReference: {
     id: '01-hero-forum-approved',
     filename: '01-hero-forum-approved.webp',
-    src: '/templates/forum/forum/01-hero-forum-approved.webp',
+    src: '/templates/forum/01-hero-forum-approved.webp',
     fallbackSrc: '/templates/forum/01-hero-forum-approved.webp',
     width: 2752,
     height: 1536,
@@ -29,7 +29,7 @@ export const FORUM_ASSETS = {
   heroMonolithClean: {
     id: '02-hero-monolith-clean',
     filename: '02-hero-monolith-clean.webp',
-    src: '/templates/forum/forum/02-hero-monolith-clean.webp',
+    src: '/templates/forum/02-hero-monolith-clean.webp',
     fallbackSrc: '/templates/forum/02-hero-monolith-clean.webp',
     width: 2752,
     height: 1536,
@@ -42,7 +42,7 @@ export const FORUM_ASSETS = {
   cardSignalObservatory: {
     id: '03-card-signal-observatory',
     filename: '03-card-signal-observatory.webp',
-    src: '/templates/forum/forum/03-card-signal-observatory.webp',
+    src: '/templates/forum/03-card-signal-observatory.webp',
     fallbackSrc: '/templates/forum/03-card-signal-observatory.webp',
     width: 1792,
     height: 2400,
@@ -55,7 +55,7 @@ export const FORUM_ASSETS = {
   cardNetworkField: {
     id: '04-card-network-field',
     filename: '04-card-network-field.webp',
-    src: '/templates/forum/forum/04-card-network-field.webp',
+    src: '/templates/forum/04-card-network-field.webp',
     fallbackSrc: '/templates/forum/04-card-network-field.webp',
     width: 1792,
     height: 2400,
@@ -68,7 +68,7 @@ export const FORUM_ASSETS = {
   cardCommandInterface: {
     id: '05-card-command-interface',
     filename: '05-card-command-interface.webp',
-    src: '/templates/forum/forum/05-card-command-interface.webp',
+    src: '/templates/forum/05-card-command-interface.webp',
     fallbackSrc: '/templates/forum/05-card-command-interface.webp',
     width: 1792,
     height: 2400,
@@ -81,7 +81,7 @@ export const FORUM_ASSETS = {
   cardOrbitalArchive: {
     id: '06-card-orbital-archive',
     filename: '06-card-orbital-archive.webp',
-    src: '/templates/forum/forum/06-card-orbital-archive.webp',
+    src: '/templates/forum/06-card-orbital-archive.webp',
     fallbackSrc: '/templates/forum/06-card-orbital-archive.webp',
     width: 1792,
     height: 2400,
@@ -94,7 +94,7 @@ export const FORUM_ASSETS = {
   cardAlignmentEngine: {
     id: '07-card-alignment-engine',
     filename: '07-card-alignment-engine.webp',
-    src: '/templates/forum/forum/07-card-alignment-engine.webp',
+    src: '/templates/forum/07-card-alignment-engine.webp',
     fallbackSrc: '/templates/forum/07-card-alignment-engine.webp',
     width: 1792,
     height: 2400,
@@ -107,7 +107,7 @@ export const FORUM_ASSETS = {
   dividerWide: {
     id: '08-divider-wide',
     filename: '08-divider-wide.webp',
-    src: '/templates/forum/forum/08-divider-wide.webp',
+    src: '/templates/forum/08-divider-wide.webp',
     fallbackSrc: '/templates/forum/08-divider-wide.webp',
     width: 2752,
     height: 1536,
@@ -120,7 +120,7 @@ export const FORUM_ASSETS = {
   footerMockupReference: {
     id: '09-footer-mockup',
     filename: '09-footer-mockup.webp',
-    src: '/templates/forum/forum/09-footer-mockup.webp',
+    src: '/templates/forum/09-footer-mockup.webp',
     fallbackSrc: '/templates/forum/09-footer-mockup.webp',
     width: 2752,
     height: 1536,

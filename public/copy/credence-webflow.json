@@ -1,0 +1,226 @@
+{
+  "slug": "credence",
+  "title": "Credence",
+  "industry": "Credit Repair & Consumer Finance",
+  "description": "Credit report errors, found and disputed. Three bureau reports slide into register as you scroll, and the lines that won't match become the case, with a four-step quiz and a live cost-of-bad-credit calculator.",
+  "stack": "Next.js 16 · React 19 · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/credence",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/credence",
+  "manifestUrl": "https://www.openlanding.page/copy/credence-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/credence-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Credence Tokens",
+    "colors": [
+      {
+        "name": "Color / Navy",
+        "cssVar": "--color-navy",
+        "value": "#0F1C2E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Paper",
+        "cssVar": "--color-paper",
+        "value": "#F4F7F8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Surface",
+        "cssVar": "--color-surface",
+        "value": "#FFFFFF",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Slate",
+        "cssVar": "--color-slate",
+        "value": "#4B5B6D",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hairline",
+        "cssVar": "--color-hairline",
+        "value": "#D3DBE2",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Emerald",
+        "cssVar": "--color-emerald",
+        "value": "#0A7A54",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Mint",
+        "cssVar": "--color-mint",
+        "value": "#62D6A8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Alert",
+        "cssVar": "--color-alert",
+        "value": "#B5332A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Navy Soft",
+        "cssVar": "--color-navy-soft",
+        "value": "color-mix(in oklab, var(--color-navy) 90%, var(--color-surface))",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Navy Line",
+        "cssVar": "--color-navy-line",
+        "value": "color-mix(in oklab, var(--color-navy) 74%, var(--color-surface))",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Mist",
+        "cssVar": "--color-mist",
+        "value": "color-mix(in oklab, var(--color-surface) 76%, var(--color-navy))",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / Emerald Wash",
+        "cssVar": "--color-emerald-wash",
+        "value": "color-mix(in oklab, var(--color-emerald) 9%, var(--color-surface))",
+        "isCustomExpression": true
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "Libre Franklin",
+        "fallback": "Franklin Gothic Medium, Helvetica Neue, Arial, sans-serif",
+        "googleFont": "Libre Franklin"
+      },
+      {
+        "name": "Font / Report",
+        "cssVar": "--font-report",
+        "family": "Spline Sans Mono",
+        "fallback": "ui-monospace, Consolas, monospace",
+        "googleFont": "Spline Sans Mono"
+      },
+      {
+        "name": "Font / Libre Franklin",
+        "cssVar": "--font-crd-franklin",
+        "family": "Libre Franklin",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Libre Franklin"
+      },
+      {
+        "name": "Font / Spline Sans Mono",
+        "cssVar": "--font-crd-report",
+        "family": "Spline Sans Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Spline Sans Mono"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Size / Reveal Shift",
+        "cssVar": "--reveal-shift",
+        "value": "26px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Rest",
+        "cssVar": "--rest",
+        "value": "16px, -14px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Row",
+        "cssVar": "--row",
+        "value": "38px",
+        "isCustomExpression": false
+      }
+    ]
+  },
+  "assets": [
+    {
+      "fileName": "credence.webp",
+      "publicPath": "https://www.openlanding.page/gallery/credence.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/credence/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Sticky header",
+      "summary": "logo, click-to-call number, one \"Start audit\" button, and a 2px scroll progress line.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".crd-header",
+        ".crd-header-row"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero on navy",
+      "summary": "the headline \"Stop paying extra interest for credit report errors.\", one sentence of support, and the four-step quiz: goal, score range, items (multi-select, \"I'm not sure\" clears the rest), then name, email, optional mobile and an unticked, optional SMS consent box. Under it: \"Zero impact on your score. These questions don't pull your credit.\" The three-bureau trust bar is a row of folder tabs attached to the paper section below.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Cost calculator",
+      "summary": "Mortgage / New car / Used car, a score slider (500 to 800, banded track) and an amount slider. Show extra monthly and lifetime interest against a 720 score, two interest bars, both APRs, and the dated rate source. The quiz goal and score range preset it.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "What we challenge",
+      "summary": "the pinned overlay scene, then six items (collections, late payments, charge-offs, medical bills, inquiries, identity errors), each labelled Inaccurate, Outdated or Can't be verified, with all three bureau values and the odd one marked. Close with: accurate, current, verifiable items stay.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Process on navy",
+      "summary": "Compare, Dispute, Track, beside a client portal with bureau filters and a day slider. Statuses are In dispute, Deleted and Verified, and at least one dispute must end Verified.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Proof",
+      "summary": "goal tabs with day-by-day approval timelines, and a stack of three redacted result letters. Label every one as a sample. No bureau logos or letterheads.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "FAQ",
+      "summary": "(seven objections, including \"Can't I do this myself for free?\" answered yes), **final CTA**, a **phone-only bottom bar** (Start audit, Call, Text) that hides while the quiz is on screen, and a **footer** with the self-dispute right, no-guarantee, payment, cancellation and non-affiliation disclosures.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "credence-styles-1",
+      "location": "head",
+      "title": "Credence Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 21458,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme {\n  /* Palette (registered in scripts/templates.config.ts). Tints come from color-mix(), never new hex. */\n  --color-navy: #0F1C2E; /* dark ground, text on light */\n  --color-paper: #F4F7F8; /* page */\n  --color-surface: #FFFFFF; /* sheets, panels */\n  --color-slate: #4B5B6D; /* secondary text */\n  --color-hairline: #D3DBE2; /* rules, control borders */\n  --color-emerald: #0A7A54; /* actions and confirmed results on light */\n  --color-mint: #62D6A8; /* the same accent on navy */\n  --color-alert: #B5332A; /* low score bands and form errors only */\n\n  --color-navy-soft: color-mix(in oklab, var(--color-navy) 90%, var(--color-surface));\n  --color-navy-line: color-mix(in oklab, var(--color-navy) 74%, var(--color-surface));\n  --color-mist: color-mix(in oklab, var(--color-surface) 76%, var(--color-navy));\n  --color-emerald-wash: color-mix(in oklab, var(--color-emerald) 9%, var(--color-surface));\n\n  --font-sans: var(--font-crd-franklin), \"Franklin Gothic Medium\", \"Helvetica Neue\", Arial, sans-serif;\n  --font-report: var(--font-crd-report), ui-monospace, Consolas, monospace;\n\n  /* Motion: precise. Things slide, then lock. No overshoot. */\n  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);\n  --ease-lock: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n  --dur-instant: 90ms;\n  --dur-fast: 180ms;\n  --dur-base: 380ms;\n  --dur-slow: 760ms;\n  --dur-hero: 1100ms;\n  --reveal-shift: 26px;\n}\n\n@layer base {\n  html {\n    scroll-padding-top: 88px;\n    -webkit-text-size-adjust: 100%;\n  }\n  .crd-body {\n    margin: 0;\n    background: var(--color-paper);\n    color: var(--color-navy);\n    font-family: var(--font-sans);\n    font-size: 1.0625rem;\n    line-height: 1.55;\n    -webkit-font-smoothing: antialiased;\n    overflow-x: clip;\n  }\n  .crd-body :focus-visible {\n    outline: 2px solid var(--color-emerald);\n    outline-offset: 3px;\n    border-radius: 4px;\n  }\n  .crd-dark :focus-visible {\n    outline-color: var(--color-mint);\n  }\n  .crd-dark .crd-light :focus-visible {\n    outline-color: var(--color-emerald);\n  }\n  .crd-body button:not(:disabled) {\n    cursor: pointer;\n  }\n  .crd-body h1,\n  .crd-body h2,\n  .crd-body h3 {\n    text-wrap: balance;\n  }\n  .crd-body p {\n    text-wrap: pretty;\n  }\n}\n\n@layer components {\n/* ---------- type ---------- */\n.crd-h1 {\n  font-size: clamp(2.375rem, 1.35rem + 4vw, 4.5rem);\n  line-height: 1.02;\n  letter-spacing: -0.034em;\n  font-weight: 660;\n}\n.crd-h2 {\n  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);\n  line-height: 1.06;\n  letter-spacing: -0.028em;\n  font-weight: 650;\n}\n.crd-figure {\n  font-variant-numeric: tabular-nums lining-nums;\n  letter-spacing: -0.03em;\n}\n.crd-wrap {\n  width: 100%;\n  max-width: 1200px;\n  margin-inline: auto;\n  padding-inline: clamp(20px, 4vw, 40px);\n}\n\n/* Far below the fold: skip layout until needed. Only for sections no in-page link targets or passes. */\n.crd-defer {\n  content-visibility: auto;\n  contain-intrinsic-size: auto 900px;\n}\n\n/* ---------- buttons and links ---------- */\n.crd-btn {\n  --fill: var(--color-emerald);\n  --wipe: var(--color-navy);\n  --label: var(--color-surface);\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 0.6em;\n  min-height: 48px;\n  padding: 0.7em 1.25em;\n  border-radius: 6px;\n  background: var(--fill);\n  color: var(--label);\n  font-weight: 620;\n  line-height: 1.2;\n  text-decoration: none;\n  white-space: nowrap;\n  transition: transform var(--dur-base) var(--ease-lock), color var(--dur-fast) linear;\n}\n.crd-btn::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: var(--wipe);\n  transform: translateX(-101%);\n  transition: transform var(--dur-base) var(--ease-lock);\n}\n.crd-btn:active {\n  transform: scale(0.97);\n  transition-duration: var(--dur-instant);\n}\n.crd-btn:disabled {\n  cursor: progress;\n}\n.crd-btn-mint {\n  --fill: var(--color-mint);\n  --wipe: var(--color-surface);\n  --label: var(--color-navy);\n}\n.crd-btn-ghost {\n  --fill: transparent;\n  --wipe: color-mix(in oklab, var(--color-surface) 12%, transparent);\n  --label: var(--color-surface);\n  box-shadow: inset 0 0 0 1px var(--color-navy-line);\n}\n.crd-arrow {\n  transition: transform var(--dur-base) var(--ease-lock);\n}\n.crd-link {\n  text-decoration: none;\n  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;\n  padding-bottom: 2px;\n  transition: background-size var(--dur-base) var(--ease-lock);\n}\n@media (hover: hover) and (pointer: fine) {\n  .crd-btn:hover:not(:disabled)::before {\n    transform: none;\n  }\n  .crd-btn:hover .crd-arrow {\n    transform: translateX(4px);\n  }\n  .crd-link:hover {\n    background-size: 0 1px;\n    background-position: 100% 100%;\n  }\n}\n\n/* ---------- header ---------- */\n.crd-header {\n  position: sticky;\n  top: 0;\n  z-index: 30;\n  background: var(--color-navy);\n  color: var(--color-surface);\n}\n.crd-header-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  height: 72px;\n}\n.crd-header-row > * {\n  transition: transform var(--dur-base) var(--ease-lock);\n}\n.crd-header[data-scrolled=\"true\"] .crd-logo {\n  transform: scale(0.9);\n}\n.crd-logo {\n  transform-origin: left center;\n}\n.crd-progress {\n  position: absolute;\n  inset: auto 0 0;\n  height: 2px;\n  background: var(--color-mint);\n  transform: scaleX(var(--page-p, 0));\n  transform-origin: left;\n}\n\n/* ---------- hero ---------- */\n.crd-tabs {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n.crd-tab {\n  position: relative;\n  margin-right: -10px;\n  padding: 14px 8px 16px;\n  border-radius: 10px 10px 0 0;\n  background: var(--color-paper);\n  color: var(--color-navy);\n  box-shadow: 0 0 0 1px var(--color-hairline);\n  text-align: center;\n  font-weight: 640;\n  letter-spacing: -0.01em;\n  clip-path: inset(-2px -2px 0 -2px);\n}\n.crd-tab:nth-child(1) { z-index: 3; }\n.crd-tab:nth-child(2) { z-index: 2; background: color-mix(in oklab, var(--color-paper) 92%, var(--color-navy)); }\n.crd-tab:nth-child(3) { z-index: 1; margin-right: 0; background: color-mix(in oklab, var(--color-paper) 84%, var(--color-navy)); }\n\n.crd-stack {\n  position: relative;\n}\n.crd-stack-sheet {\n  position: absolute;\n  inset: 0;\n  border-radius: 10px;\n  background: color-mix(in oklab, var(--color-surface) var(--sheet-mix), var(--color-navy));\n}\n.crd-stack-sheet:nth-child(1) { --sheet-mix: 26%; --rest: 16px, -14px; --from: 34%; }\n.crd-stack-sheet:nth-child(2) { --sheet-mix: 48%; --rest: 8px, -7px; --from: -26%; }\n.crd-stack-sheet { transform: translate(var(--rest)); }\n\n/* ---------- quiz ---------- */\n.crd-quiz {\n  position: relative;\n  background: var(--color-surface);\n  color: var(--color-navy);\n  border-radius: 10px;\n  overflow: hidden;\n}\n.crd-choice {\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  width: 100%;\n  min-height: 52px;\n  padding: 10px 14px;\n  border-radius: 6px;\n  border: 1px solid var(--color-hairline);\n  background: var(--color-surface);\n  text-align: left;\n  font-weight: 560;\n  line-height: 1.25;\n  transition: border-color var(--dur-fast) linear, transform var(--dur-base) var(--ease-lock);\n}\n.crd-choice::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: var(--color-emerald-wash);\n  transform: translateX(-101%);\n  transition: transform var(--dur-base) var(--ease-lock);\n}\n.crd-choice:active { transform: scale(0.985); transition-duration: var(--dur-instant); }\n.crd-choice[aria-pressed=\"true\"],\n.crd-choice:has(input:checked) { border-color: var(--color-emerald); }\n.crd-choice[aria-pressed=\"true\"]::before,\n.crd-choice:has(input:checked)::before { transform: none; }\n.crd-choice:has(input:focus-visible) { outline: 2px solid var(--color-emerald); outline-offset: 2px; }\n@media (hover: hover) and (pointer: fine) {\n  .crd-choice:hover { border-color: var(--color-emerald); }\n  .crd-choice:hover::before { transform: none; }\n  .crd-choice:hover .crd-arrow { transform: translateX(3px); }\n}\n.crd-check {\n  flex: none;\n  width: 20px;\n  height: 20px;\n  border-radius: 4px;\n  border: 1.5px solid var(--color-slate);\n  display: grid;\n  place-items: center;\n  background: var(--color-surface);\n  color: var(--color-surface);\n  transition: background-color var(--dur-fast) linear, border-color var(--dur-fast) linear;\n}\n.crd-check path { stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset var(--dur-base) var(--ease-lock); }\ninput:checked + .crd-check { background: var(--color-emerald); border-color: var(--color-emerald); }\ninput:checked + .crd-check path { stroke-dashoffset: 0; }\n\n.crd-field input {\n  width: 100%;\n  min-height: 48px;\n  padding: 10px 12px;\n  border: 1px solid color-mix(in oklab, var(--color-slate) 70%, var(--color-surface));\n  border-radius: 6px;\n  background: var(--color-surface);\n  color: var(--color-navy);\n  font: inherit;\n  transition: border-color var(--dur-fast) linear;\n}\n.crd-field input:focus { border-color: var(--color-emerald); }\n.crd-field input[aria-invalid=\"true\"] { border-color: var(--color-alert); }\n.crd-error {\n  display: grid;\n  grid-template-rows: 0fr;\n  color: var(--color-alert);\n  font-size: 0.875rem;\n  line-height: 1.35;\n  transition: grid-template-rows var(--dur-base) var(--ease-lock);\n}\n.crd-error > span { overflow: hidden; }\n.crd-error[data-show=\"true\"] { grid-template-rows: 1fr; }\n.crd-seg {\n  height: 4px;\n  border-radius: 2px;\n  background: var(--color-hairline);\n  overflow: hidden;\n}\n.crd-seg::after {\n  content: \"\";\n  display: block;\n  height: 100%;\n  background: var(--color-emerald);\n  transform: scaleX(0);\n  transform-origin: left;\n  transition: transform var(--dur-base) var(--ease-lock);\n}\n.crd-seg[data-done=\"true\"]::after { transform: none; }\n\n/* ---------- sliders ---------- */\n.crd-range {\n  appearance: none;\n  display: block;\n  width: 100%;\n  height: 44px;\n  margin: 0;\n  background: transparent;\n  cursor: grab;\n  touch-action: pan-y;\n}\n.crd-range:active { cursor: grabbing; }\n.crd-range::-webkit-slider-runnable-track {\n  height: 10px;\n  border-radius: 5px;\n  background: var(--track, linear-gradient(to right, var(--color-emerald) var(--p), var(--color-hairline) var(--p)));\n}\n.crd-range::-moz-range-track {\n  height: 10px;\n  border-radius: 5px;\n  background: var(--track, linear-gradient(to right, var(--color-emerald) var(--p), var(--color-hairline) var(--p)));\n}\n.crd-range::-webkit-slider-thumb {\n  appearance: none;\n  width: 30px;\n  height: 30px;\n  margin-top: -10px;\n  border-radius: 8px;\n  background: var(--color-surface);\n  border: 3px solid var(--color-navy);\n  transition: transform var(--dur-fast) var(--ease-lock);\n}\n.crd-range::-moz-range-thumb {\n  box-sizing: border-box;\n  width: 30px;\n  height: 30px;\n  border-radius: 8px;\n  background: var(--color-surface);\n  border: 3px solid var(--color-navy);\n  transition: transform var(--dur-fast) var(--ease-lock);\n}\n.crd-range:active::-webkit-slider-thumb { transform: scale(1.14); }\n.crd-range:active::-moz-range-thumb { transform: scale(1.14); }\n.crd-range-score {\n  --track: linear-gradient(\n    to right,\n    var(--color-alert) 0 26.4%,\n    color-mix(in oklab, var(--color-alert) 45%, var(--color-hairline)) 26.6% 56.4%,\n    color-mix(in oklab, var(--color-emerald) 45%, var(--color-hairline)) 56.6% 73.2%,\n    var(--color-emerald) 73.4%\n  );\n}\n\n/* ---------- segmented control with one sliding pill ---------- */\n.crd-segments {\n  position: relative;\n  display: grid;\n  grid-template-columns: repeat(var(--n), minmax(0, 1fr));\n  padding: 4px;\n  border-radius: 8px;\n  background: color-mix(in oklab, var(--color-hairline) 55%, var(--color-surface));\n}\n.crd-segments::before {\n  content: \"\";\n  position: absolute;\n  top: 4px;\n  bottom: 4px;\n  left: 4px;\n  width: calc((100% - 8px) / var(--n));\n  border-radius: 6px;\n  background: var(--color-navy);\n  transform: translateX(calc(var(--at) * 100%));\n  transition: transform var(--dur-base) var(--ease-lock);\n}\n.crd-segments button {\n  position: relative;\n  min-height: 44px;\n  padding: 6px 8px;\n  font-size: 0.9375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--color-slate);\n  transition: color var(--dur-fast) linear;\n}\n.crd-segments button[aria-pressed=\"true\"] { color: var(--color-surface); }\n@media (hover: hover) and (pointer: fine) {\n  .crd-segments button:hover:not([aria-pressed=\"true\"]) { color: var(--color-navy); }\n}\n\n.crd-bar { transform-origin: left; transition: transform var(--dur-base) var(--ease-lock); }\n\n/* ---------- overlay stage ---------- */\n/* Sheets start fully apart: side by side on wide screens, waiting off both edges on phones. */\n.crd-stage { --row: 38px; }\n@media (min-width: 1024px) { .crd-stage { --row: 46px; } }\n.crd-sheets {\n  position: relative;\n  width: min(100% - 32px, 350px);\n  margin-inline: auto;\n  padding-top: 38px;\n  isolation: isolate;\n}\n.crd-sheet {\n  position: relative;\n  border-radius: 0 0 8px 8px;\n  border: 1px solid color-mix(in oklab, var(--color-slate) 45%, var(--color-surface));\n  background: var(--color-surface);\n  mix-blend-mode: multiply;\n  transform: translateX(calc(var(--o, 0) * 107%));\n}\n.crd-sheet + .crd-sheet { position: absolute; inset: 38px 0 0; }\n.crd-sheet-tab {\n  position: absolute;\n  bottom: 100%;\n  left: calc(var(--i) * 33.333%);\n  width: 33.333%;\n  height: 34px;\n  display: grid;\n  place-items: center;\n  border: 1px solid color-mix(in oklab, var(--color-slate) 45%, var(--color-surface));\n  border-bottom: 0;\n  border-radius: 8px 8px 0 0;\n  font-size: 0.8125rem;\n  font-weight: 640;\n}\n.crd-sheet-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  height: var(--row);\n  padding-inline: 12px;\n  font-family: var(--font-report);\n  font-size: clamp(0.6875rem, 0.6rem + 0.35vw, 0.8125rem);\n  white-space: nowrap;\n}\n.crd-sheet-row + .crd-sheet-row { border-top: 1px solid var(--color-hairline); }\n.crd-flag {\n  position: absolute;\n  left: -8px;\n  right: -8px;\n  top: calc(39px + var(--r) * var(--row));\n  height: var(--row);\n  border: 2px solid var(--color-emerald);\n  border-radius: 6px;\n  background: color-mix(in oklab, var(--color-emerald) 12%, transparent);\n  clip-path: inset(0 100% 0 0);\n  transition: clip-path var(--dur-base) var(--ease-in-out);\n}\n.crd-stage[data-phase=\"2\"] .crd-flag {\n  clip-path: inset(0);\n  transition-delay: calc(var(--k) * 80ms);\n}\n.crd-caption {\n  border-left: 3px solid var(--color-hairline);\n  padding-left: 16px;\n  color: var(--color-slate);\n  transition: border-color var(--dur-base) linear, color var(--dur-base) linear;\n}\n.crd-stage[data-phase=\"0\"] .crd-caption:nth-child(1),\n.crd-stage[data-phase=\"1\"] .crd-caption:nth-child(2),\n.crd-stage[data-phase=\"2\"] .crd-caption:nth-child(3) {\n  border-color: var(--color-emerald);\n  color: var(--color-navy);\n}\n\n/* ---------- challenge grid: the odd value sits out of line until touched ---------- */\n.crd-odd {\n  background: var(--color-emerald-wash);\n  color: var(--color-emerald);\n  box-shadow: inset 0 0 0 1.5px var(--color-emerald);\n  transition: transform var(--dur-base) var(--ease-lock);\n}\n\n/* ---------- portal ---------- */\n.crd-status {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 104px;\n  justify-content: center;\n  padding: 5px 10px;\n  border-radius: 5px;\n  font-size: 0.875rem;\n  font-weight: 620;\n  line-height: 1.2;\n  box-shadow: inset 0 0 0 1px var(--color-hairline);\n  color: var(--color-slate);\n  background: var(--color-surface);\n  transition: background-color var(--dur-base) var(--ease-lock), color var(--dur-base) linear;\n}\n.crd-status[data-status=\"Deleted\"] { background: var(--color-emerald); color: var(--color-surface); box-shadow: none; }\n.crd-status[data-status=\"Verified\"] { background: var(--color-navy); color: var(--color-surface); box-shadow: none; }\n.crd-strike {\n  background: linear-gradient(currentColor, currentColor) 0 55% / 0 1.5px no-repeat;\n  transition: background-size var(--dur-slow) var(--ease-lock), color var(--dur-base) linear;\n}\n[data-status=\"Deleted\"] > .crd-strike { background-size: 100% 1.5px; color: var(--color-slate); }\n\n/* ---------- letters ---------- */\n.crd-letter {\n  grid-area: 1 / 1;\n  background: var(--color-surface);\n  border: 1px solid var(--color-hairline);\n  border-radius: 4px;\n  transform-origin: 50% 100%;\n  transition: transform var(--dur-slow) var(--ease-lock), opacity var(--dur-base) linear;\n}\n.crd-letter[data-pos=\"0\"] { z-index: 3; }\n.crd-letter[data-pos=\"1\"] { z-index: 2; transform: translate(10px, -14px) rotate(1.4deg); }\n.crd-letter[data-pos=\"2\"] { z-index: 1; transform: translate(18px, -28px) rotate(2.8deg); }\n.crd-redact {\n  display: inline-block;\n  height: 0.95em;\n  vertical-align: -0.12em;\n  border-radius: 1px;\n  background: var(--color-navy);\n}\n\n/* ---------- accordion ---------- */\n.crd-answer {\n  display: grid;\n  grid-template-rows: 0fr;\n  visibility: hidden;\n  transition: grid-template-rows var(--dur-base) var(--ease-lock), visibility 0s var(--dur-base);\n}\n.crd-answer > div { overflow: hidden; }\n[data-open=\"true\"] > .crd-answer { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }\n.crd-plus::before,\n.crd-plus::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  margin: auto;\n  width: 16px;\n  height: 2px;\n  background: currentColor;\n  transition: transform var(--dur-base) var(--ease-lock);\n}\n.crd-plus::after { transform: rotate(90deg); }\n[data-open=\"true\"] .crd-plus::after { transform: rotate(0); }\n\n/* ---------- mobile action bar ---------- */\n.crd-mobilebar {\n  position: fixed;\n  inset: auto 0 0;\n  z-index: 40;\n  display: flex;\n  gap: 8px;\n  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));\n  background: var(--color-navy);\n  color: var(--color-surface);\n  border-top: 1px solid var(--color-navy-line);\n  transform: translateY(105%);\n  visibility: hidden;\n  transition: transform var(--dur-base) var(--ease-lock), visibility 0s var(--dur-base);\n}\n.crd-mobilebar[data-show=\"true\"] { transform: none; visibility: visible; transition-delay: 0s; }\n@media (min-width: 768px) { .crd-mobilebar { display: none; } }\n\n}\n\n/* ---------- motion ---------- */\n@media (prefers-reduced-motion: no-preference) {\n  html { scroll-behavior: smooth; }\n\n  .crd-track { height: 260svh; }\n  .crd-stage { position: sticky; top: 72px; min-height: calc(100svh - 72px); }\n\n  .crd-load { animation: crd-rise var(--dur-slow) var(--ease-lock) both; animation-delay: var(--d, 0ms); }\n  .crd-load-line { display: block; overflow: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; }\n  .crd-load-line > span { display: block; animation: crd-mask var(--dur-hero) var(--ease-lock) both; animation-delay: var(--d, 0ms); }\n  .crd-stack-sheet { animation: crd-register var(--dur-hero) var(--ease-lock) 120ms both; }\n  .crd-tab { animation: crd-tab var(--dur-slow) var(--ease-lock) both; animation-delay: calc(500ms + var(--i) * 90ms); }\n  .crd-step-in { animation: crd-step var(--dur-base) var(--ease-lock) both; }\n  .crd-shake-0 { animation: crd-shake-even 280ms linear; }\n  .crd-shake-1 { animation: crd-shake-odd 280ms linear; }\n  .crd-spin { animation: crd-spin 800ms linear infinite; }\n  .crd-draw { stroke-dasharray: 48; animation: crd-draw var(--dur-slow) var(--ease-lock) 120ms both; }\n\n  [data-reveal] {\n    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-lock), clip-path var(--dur-slow) var(--ease-in-out);\n    transition-delay: var(--delay, 0ms);\n  }\n  [data-reveal=\"rise\"]:not([data-in=\"true\"]) { opacity: 0; transform: translateY(var(--reveal-shift)); }\n  [data-reveal=\"slide\"]:not([data-in=\"true\"]) { opacity: 0; transform: translateX(calc(var(--reveal-shift) * 2)); }\n  [data-reveal=\"wipe\"]:not([data-in=\"true\"]) { clip-path: inset(0 0 100% 0); }\n  [data-reveal=\"draw\"] { transform-origin: left; }\n  [data-reveal=\"draw\"]:not([data-in=\"true\"]) { transform: scaleX(0); }\n  .crd-line { display: block; overflow: clip; padding-bottom: 0.14em; margin-bottom: -0.14em; }\n  .crd-line > span { display: block; transition: transform var(--dur-hero) var(--ease-lock); transition-delay: calc(var(--delay, 0ms) + var(--l) * 90ms); }\n  [data-reveal=\"mask\"]:not([data-in=\"true\"]) .crd-line > span { transform: translateY(112%); }\n\n  /* Odd values start out of line; they click into place on hover, or once on touch when scrolled in. */\n  @media (hover: hover) and (pointer: fine) {\n    .crd-odd { transform: translate(5px, -7px); }\n    .crd-item:hover .crd-odd { transform: none; }\n  }\n  @media (hover: none) {\n    [data-in=\"false\"] .crd-odd { transform: translate(5px, -7px); }\n  }\n}\n\n@keyframes crd-rise { from { opacity: 0; transform: translateY(16px); } }\n@keyframes crd-mask { from { transform: translateY(112%); } }\n@keyframes crd-register { from { transform: translate(var(--from), 0); opacity: 0; } }\n@keyframes crd-tab { from { transform: translateY(100%); } }\n@keyframes crd-step { from { opacity: 0; transform: translateX(calc(var(--dir) * 36px)); } }\n@keyframes crd-shake-even { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }\n@keyframes crd-shake-odd { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }\n@keyframes crd-spin { to { transform: rotate(1turn); } }\n@keyframes crd-draw { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }\n\n@media (prefers-reduced-motion: reduce) {\n  .crd-body *,\n  .crd-body *::before,\n  .crd-body *::after { transition-duration: 0.01ms !important; animation: none !important; }\n}"
+    }
+  ]
+}

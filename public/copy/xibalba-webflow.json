@@ -147,12 +147,6 @@
       "role": "Template media asset"
     },
     {
-      "fileName": "seam1.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/seam1.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
       "fileName": "seam2-keyed.webp",
       "publicPath": "https://www.openlanding.page/templates/xibalba/seam2-keyed.webp",
       "contentType": "image/webp",
@@ -162,12 +156,6 @@
       "fileName": "seam2.jpg",
       "publicPath": "https://www.openlanding.page/templates/xibalba/seam2.jpg",
       "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "seam2.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/seam2.png",
-      "contentType": "image/png",
       "role": "Template media asset"
     },
     {
@@ -183,12 +171,6 @@
       "role": "Template media asset"
     },
     {
-      "fileName": "seam3.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/seam3.png",
-      "contentType": "image/png",
-      "role": "Template media asset"
-    },
-    {
       "fileName": "seam4-keyed.webp",
       "publicPath": "https://www.openlanding.page/templates/xibalba/seam4-keyed.webp",
       "contentType": "image/webp",
@@ -198,12 +180,6 @@
       "fileName": "seam4.jpg",
       "publicPath": "https://www.openlanding.page/templates/xibalba/seam4.jpg",
       "contentType": "image/jpeg",
-      "role": "Template media asset"
-    },
-    {
-      "fileName": "seam4.png",
-      "publicPath": "https://www.openlanding.page/templates/xibalba/seam4.png",
-      "contentType": "image/png",
       "role": "Template media asset"
     }
   ],

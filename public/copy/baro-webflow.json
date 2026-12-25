@@ -5,7 +5,7 @@
   "description": "Hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan. 180-second thermal warmup, PID stability, and 60-day home trial.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/baro",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/baro",
   "manifestUrl": "https://www.openlanding.page/copy/baro-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/baro-webflow-prompt.md",
   "variables": {
