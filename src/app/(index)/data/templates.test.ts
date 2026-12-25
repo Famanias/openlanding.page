@@ -147,7 +147,7 @@ describe("gallery template data", () => {
   it("assigns the exact specified model tag to each template", () => {
     const opusSlugs = ["lowtide", "orrery", "keytu", "koji", "verane", "noctiluca", "kinetic", "fixture", "chinagraph", "understudy", "cullet"];
     const hydrogenSlugs = ["serraform", "mizunowa"];
-    const neonSlugs = ["clearwater", "breaker", "lylyalder", "axios", "sabinepanco", "flyleaf", "headland", "elevate", "meridian", "laalamosa", "tidewell", "weft", "solway", "cinder", "coursegrade", "albedo", "corbel", "talus", "sonde", "dither-city", "asagiri", "kirigami", "bloom-decay", "thelastlight", "celestial-horizon", "solstice", "cairn", "megacityhero", "windward", "baro", "herbanium"];
+    const neonSlugs = ["breaker", "lylyalder", "axios", "sabinepanco", "flyleaf", "headland", "elevate", "meridian", "laalamosa", "tidewell", "weft", "solway", "cinder", "coursegrade", "albedo", "corbel", "talus", "sonde", "dither-city", "asagiri", "kirigami", "bloom-decay", "thelastlight", "celestial-horizon", "solstice", "cairn", "megacityhero", "windward", "baro", "herbanium"];
     const argonSlugs = ["rooted", "mesamarket", "echolog", "tessera", "cirro", "orova", "vyra", "auven", "nema", "velora", "orbitbeyond", "forum", "holloway", "glyphwork", "kairok", "aurel", "arcsignal", "penumbra", "zeno", "loam", "tally", "perigee", "valence", "ctrlroom", "noiseclub", "parallel", "warpwander", "lumen", "morta", "synapxe", "xibalba", "halodesk", "riff", "inesvale", "nicopark", "poppypatch", "razorline", "nexus", "starriot"];
     const terraSlugs = ["aerune", "frameone", "kinfield", "grandstand", "daymark", "radius", "pello", "avel", "landingx", "afterwalk"];
     for (const t of [...TEMPLATES, ...ARCHIVED_TEMPLATES]) {
@@ -181,6 +181,8 @@ describe("gallery template data", () => {
         expect(t.model).toBe("GPT-6");
       } else if (argonSlugs.includes(t.slug)) {
         expect(t.model).toBe("Gemini 4 Argon High");
+      } else if (t.slug === "clearwater") {
+        expect(t.model).toBe("GPT-6.3 Astra High");
       } else if (t.slug === "firstday") {
         expect(t.model).toBe("GPT-6 Astra Max");
       } else if (t.slug === "savepoint" || t.slug === "amaoto" || t.slug === "flori" || t.slug === "kazeko" || t.slug === "satoyama" || t.slug === "mio") {

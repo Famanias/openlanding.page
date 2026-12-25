@@ -6474,7 +6474,7 @@ RAW_TEMPLATES.push({
   badges: ["Booking Modal", "Local Services", "Responsive"],
   previewImage: "/templates/clearwater/preview-1600.webp",
   promptMarkdown: CLEARWATER_PROMPT,
-  model: "Gemini 4 Neon xHigh",
+  model: "GPT-6.3 Astra High",
 });
 
 export const CRUX_PROMPT = `# CRUX: find your crux.
