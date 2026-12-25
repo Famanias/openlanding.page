@@ -163,10 +163,12 @@ describe("brand and about discovery", () => {
     expect(txt).toContain("- Terms: https://www.openlanding.page/terms");
     expect(txt).toContain("/api/downloads/<slug>");
     expect(txt).toContain("olp_session");
+    expect(txt).toContain("returns the HTML file itself");
     const full = buildLlmsFullTxt();
     expect(full).toContain("- Privacy: https://www.openlanding.page/privacy");
     expect(full).toContain("- Terms: https://www.openlanding.page/terms");
     expect(full).toContain("/api/downloads/<slug>");
     expect(full).toContain("olp_session");
+    expect(full).toContain("returns the HTML file itself");
   });
 });

@@ -36,6 +36,7 @@ describe("agent markdown docs", () => {
     expect(md).toContain("SHOPIFY_ADMIN_ACCESS_TOKEN");
     expect(md).toContain("/api/downloads/<slug>");
     expect(md).toContain("olp_session");
+    expect(md).toContain("returns `200 OK` with the HTML file itself");
     expect(md).toContain("Google or GitHub sign-in");
     expect(md).toContain("/api/shopify/<slug>/bundle");
     expect(md).toContain("/api/shopify/<slug>/prompt");

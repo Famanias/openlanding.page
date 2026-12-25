@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME, SITE_NAME_SPACED, SITE_URL } from "@/lib/site";
 import { AuthProvider } from "./components/auth/AuthProvider";
 import { AttributionCapture } from "./components/AttributionCapture";
 import { HireMePopup } from "./components/HireMePopup";
+import { WebAnalytics } from "./components/WebAnalytics";
 import "./index.css";
 import "./components/auth/auth.css";
 
@@ -70,8 +70,7 @@ export default function IndexLayout({ children }: { children: React.ReactNode })
           <Suspense fallback={null}>
             <AttributionCapture />
             <HireMePopup />
-            {/* Off Vercel its script is a missing file, so every page view would wake the Worker. */}
-            {process.env.DEPLOY_PLATFORM !== "cloudflare" && <Analytics />}
+            <WebAnalytics />
           </Suspense>
         </AuthProvider>
       </body>
