@@ -183,6 +183,7 @@ describe("publish", () => {
     let slow = 11;
     alter = (address, isNew) => (isNew && address === "/" && slow-- > 0 ? reply("", 500) : undefined);
     await run("b");
+    expect(waits).toBe(11);
     expect(share).toEqual({ b: 100 });
   });
 
@@ -277,7 +278,7 @@ describe("publish", () => {
   it("counts the files after the old ones are added", async () => {
     build("b");
     for (let index = 0; index < 12; index += 1) put(`out/${index}.txt`, "");
-    vi.spyOn(limits, "MAX_FILES", "get").mockReturnValue(20);
+    vi.spyOn(limits, "MAX_FILES", "get").mockReturnValue(20 as never);
     await expect(run("b")).rejects.toThrow("Over the Cloudflare limit: 24 files with the old ones, 20 allowed.");
     expect(commands).toEqual([]);
   });
