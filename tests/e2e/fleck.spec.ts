@@ -89,6 +89,32 @@ test.describe("Fleck on desktop", () => {
     await expect(page.locator(".fk-dots-copy [aria-live]")).toHaveText(/¢/);
   });
 
+  test("prints the section on screen after a reload partway down", async ({ page }) => {
+    // The share of the sheet that carries orange ink. Bare paper is yellow, and a canvas not printed on yet is black.
+    const ink = () =>
+      page.locator(".fk-print canvas").evaluate((canvas: HTMLCanvasElement) => {
+        const copy = document.createElement("canvas");
+        copy.width = 360;
+        copy.height = 225;
+        const ctx = copy.getContext("2d")!;
+        ctx.drawImage(canvas, 0, 0, 360, 225);
+        const { data } = ctx.getImageData(0, 0, 360, 225);
+        let inked = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i] > 200 && data[i + 1] < 200) inked++;
+        return inked / (data.length / 4);
+      });
+    await page.goto(PATH);
+    for (const scene of ["goals", "dots", "terms", "close"]) {
+      await live(page);
+      await at(page, scene, 0.5);
+      const y = await page.evaluate(() => window.scrollY);
+      await page.reload();
+      await live(page);
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeCloseTo(y, -1);
+      await expect.poll(ink, { message: `${scene} has its picture` }).toBeGreaterThan(0.03);
+    }
+  });
+
   test("the form explains what is wrong, then drops the first dot without sending anything", async ({ page }) => {
     const posts: string[] = [];
     page.on("request", (r) => r.postData()?.includes("sam@example.com") && posts.push(r.url()));

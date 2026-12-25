@@ -21,7 +21,7 @@ export interface ExportOptions {
 }
 
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
-const MAX_FILES = 20_000;
+export const MAX_FILES = 20_000;
 const HSTS = "Strict-Transport-Security: max-age=63072000"; // Same as the live site on Vercel.
 const TEXT_PROMPT = [
   "Content-Type: text/markdown; charset=utf-8",
@@ -168,7 +168,10 @@ export function assertNoBuildAddresses(outDir: string): void {
 /** GitHub refuses most calls from Cloudflare's shared addresses, so the star count is read once per build. */
 async function exportStars(outDir: string): Promise<void> {
   const reply = await fetch("https://api.github.com/repos/Famanias/openlanding.page", {
-    headers: { Accept: "application/vnd.github+json", "User-Agent": "openlandingpage" },
+    headers: {
+      Accept: "application/vnd.github+json", "User-Agent": "openlandingpage",
+      ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }), // Shared build machines run out of anonymous calls.
+    },
   }).then(response => response.json() as Promise<{ stargazers_count?: number }>, () => null);
   if (!Number.isSafeInteger(reply?.stargazers_count)) {
     return console.warn("GitHub did not answer: the star count will show as unavailable.");

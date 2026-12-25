@@ -150,7 +150,9 @@ function run(press: PressHandle) {
 
   const drawn = async (name: string, plate: HTMLCanvasElement) => {
     const bitmap = await createImageBitmap(plate);
-    if (alive) press.addPlate(name, bitmap);
+    if (!alive) return;
+    press.addPlate(name, bitmap);
+    loaded.add(name);
   };
 
   const load = async (name: string) => {
@@ -260,8 +262,6 @@ function run(press: PressHandle) {
   const draw = (now: number) => {
     raf = requestAnimationFrame(draw);
     if (document.hidden) return;
-    // The first picture starts printing on the first frame that can show it.
-    if (!introAt && press.ready() && loaded.has("sea")) introAt = now;
     const y = window.scrollY;
     const { from, to, mix } = sceneAt(y, tops, S);
     const here = mix > 0.5 ? to : from;
@@ -292,6 +292,8 @@ function run(press: PressHandle) {
     let blend = mix;
     void want(a.plate);
     void want(b.plate);
+    // The first picture starts printing on the first frame that can show it. After a reload that may be any section's.
+    if (!introAt && press.ready() && loaded.has((here === to ? b : a).plate)) introAt = now;
     if (here > 0 || f.count > 0) void want(slot(Math.min(here + 1, SCENES.length - 1)).plate);
 
     // Swapping goals happens on its own clock.
