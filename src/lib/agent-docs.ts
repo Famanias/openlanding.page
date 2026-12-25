@@ -90,7 +90,7 @@ export function buildMcpMarkdown(): string {
     "",
     "File download endpoints (`/api/downloads/<slug>`, `/api/wordpress/<slug>/theme`, `/api/wordpress/<slug>/elementor`, `/api/shopify/<slug>/bundle`) require a free OAuth session cookie (`olp_session` via Google or GitHub sign-in at `/login`). Read-only Markdown prompt endpoints (`/prompt`, `/copy/<slug>-prompt.md`) and `/api/mcp` are public and require no login or API key.",
     "",
-    `- \`GET ${SITE_URL}/api/downloads/<slug>\`: Auth-gated standalone HTML download (\`olp_session\`; returns \`302 Found\` to a 60-second presigned private R2 URL).`,
+    `- \`GET ${SITE_URL}/api/downloads/<slug>\`: Auth-gated standalone HTML download (\`olp_session\`; returns \`200 OK\` with the HTML file itself).`,
     `- \`GET ${SITE_URL}/api/wordpress/<slug>/theme\`: Auth-gated on-demand WordPress 6.6+ Block Theme \`.zip\` (style.css, theme.json v3, functions.php, Gutenberg patterns, CSS/JS, bundled Elementor JSON, screenshot.webp).`,
     `- \`GET ${SITE_URL}/api/wordpress/<slug>/elementor?download=1\`: Auth-gated Elementor v0.4 Flexbox Container page JSON built from free core widgets.`,
     `- \`GET ${SITE_URL}/api/wordpress/<slug>/prompt\`: Public Markdown import playbook (\`?format=block-theme\` default or \`?format=elementor\`).`,

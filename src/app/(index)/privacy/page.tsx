@@ -176,10 +176,6 @@ export default function PrivacyPage() {
               PII-free aggregate download and event counters.
             </li>
             <li>
-              <strong>Vercel:</strong> Only redirects visits from <code>openlanding.page</code>{" "}
-              to <code>www.openlanding.page</code>.
-            </li>
-            <li>
               <strong>FormSubmit:</strong> Delivers optional footer template request and private
               commission inquiries submitted directly by you.
             </li>

@@ -54,7 +54,7 @@ const HEADER = [
   "- License: MIT for templates and contributed HTML; linked community websites keep their own terms.",
   "- Template pages live at their public routes; each rebuild prompt is plain Markdown at /copy/<slug>-prompt.md.",
   "- Each template is described (stack, license, how to use it with an AI coding agent, FAQ) at /landing-page-templates/<slug>.",
-  "- Standalone HTML downloads: /api/downloads/<slug> (requires free Google/GitHub OAuth sign-in via olp_session cookie; returns 302 to a presigned private R2 URL).",
+  "- Standalone HTML downloads: /api/downloads/<slug> (requires free Google/GitHub OAuth sign-in via olp_session cookie; returns the HTML file itself).",
   "- On-demand WordPress exports: Block Theme (.zip) at /api/wordpress/<slug>/theme and Elementor (.json) at /api/wordpress/<slug>/elementor (require OAuth olp_session cookie); public Markdown playbooks at /api/wordpress/<slug>/prompt (?format=block-theme|elementor).",
   "- On-demand Shopify Online Store 2.0 exports: Scoped Overlay (.zip) at /api/shopify/<slug>/bundle (requires OAuth olp_session cookie); public Markdown playbooks at /api/shopify/<slug>/prompt.",
   "- Source: https://github.com/Famanias/openlanding.page",
