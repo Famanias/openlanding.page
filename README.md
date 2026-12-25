@@ -49,6 +49,7 @@ The source remains at `src/app/(orrery)/orrery/`. Media under
 `/templates/orrery/`, previews under `/gallery/`, and copy bundles under `/copy/`
 keep their existing locations; standalone HTML downloads are served via auth-gated
 `/api/downloads/<slug>` backed by private Cloudflare R2 (see [docs/r2-downloads.md](docs/r2-downloads.md)).
+A push to `master` publishes the site to Cloudflare (see [docs/publishing.md](docs/publishing.md)).
 
 - **Framework:** [Next.js 16](https://nextjs.org) (App Router, Server Components)
 - **Runtime &amp; Package Manager:** [Bun](https://bun.sh) (`1.3.11`+)

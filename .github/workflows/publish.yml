@@ -1,0 +1,74 @@
+# Publishes master to www.openlanding.page. How it works and how to go back: docs/publishing.md
+name: Publish
+
+# Only a push to master. Never add pull_request triggers here: this repository is public.
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+# One run at a time. A newer run replaces a waiting one and never stops a running one.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: 62381eb928b16fdc8781f8f4fc45ab0e
+
+jobs:
+  publish:
+    if: github.repository == 'Famanias/openlanding.page'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    # The secrets live in this environment, which only lets master use them.
+    environment: cloudflare
+    steps:
+      - name: Check that every secret is set
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          for name in CLOUDFLARE_API_TOKEN R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
+            [ -n "${!name}" ] || { echo "::error::The secret $name is missing."; exit 1; }
+          done
+
+      # Always the newest master, not the commit that started the run, so re-running an old run cannot publish old code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          no-cache: true
+      - run: bun install --frozen-lockfile
+
+      - name: Quick checks
+        run: bunx vitest run src/lib/seo.test.ts scripts/cloudflare cloudflare
+
+      - name: Get the 14 imported pages from the private bucket
+        env:
+          R2_ACCOUNT_ID: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: openlanding-downloads-private
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: bun run downloads:fetch-imported --strict
+
+      - name: Build
+        env:
+          # Both are public: every visitor's browser gets them.
+          NEXT_PUBLIC_COMMUNITY_API_URL: https://openlanding-community.haratayo.workers.dev
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 0x4AAAAAAGC0ltKOJTiumrq-
+          GITHUB_TOKEN: ${{ github.token }} # Read only, for the star count.
+        run: bun run cf:build
+
+      - name: Publish, check the live site, go back if it fails
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bunx tsx scripts/cloudflare/publish.ts

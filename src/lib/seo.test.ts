@@ -6,6 +6,7 @@ import robots from "../app/robots";
 import sitemap from "../app/sitemap";
 import { catalogIndexPath, categoryHubPath } from "./catalog-routes";
 import { buildLlmsFullTxt, buildLlmsTxt, PUBLIC_TEMPLATES, templateCanonicalHeaders } from "./seo";
+import { templatePath } from "./template-routing";
 
 describe("discovery surfaces", () => {
   it("sitemap lists home, every public template, catalog index, and category hubs on the canonical origin", () => {
@@ -98,7 +99,7 @@ describe("discovery surfaces", () => {
       expect(txt).toContain(`https://www.openlanding.page${categoryHubPath(hub.id)}`);
     }
     for (const t of PUBLIC_TEMPLATES) {
-      expect(txt).toContain(`/templates/${t.slug})`);
+      expect(txt).toContain(`${templatePath(t.slug)})`);
       expect(txt).toContain(`Details: https://www.openlanding.page/landing-page-templates/${t.slug}`);
       expect(fs.existsSync(path.join("public/copy", `${t.slug}-prompt.md`)), t.slug).toBe(true);
     }
