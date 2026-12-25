@@ -145,11 +145,16 @@ export default function PrivacyPage() {
               in your browser.
             </li>
             <li>
-              <strong>Visitor analytics:</strong> Every page except the live template demos uses
-              Cloudflare Web Analytics. It sets no cookies and stores nothing in your browser. Your
-              browser sends Cloudflare the page address (without search text or campaign tags), the
-              page you came from, page speed measurements, and your browser and operating system
-              versions.
+              <strong>Visitor analytics:</strong> Every page except the live template demos and the
+              general &ldquo;page not found&rdquo; page uses Cloudflare Web Analytics. It sets no
+              cookies and stores nothing in your browser. For each page view, your browser sends
+              Cloudflare the page address and the page you came from (both without search text or
+              campaign tags), when and how you opened the page, a random ID for that page view, page
+              speed and memory figures, and your browser and operating system versions. The speed
+              figures name the page element or image that was measured and the type of interaction,
+              such as a click or key press. Cloudflare also receives your IP address with the
+              request. It says it discards the address at its nearest data center and does not store
+              it in its core databases or logs.
             </li>
             <li>
               <strong>Rate limits:</strong> Rate limits in Redis use daily rotating keyed IP hashes,
