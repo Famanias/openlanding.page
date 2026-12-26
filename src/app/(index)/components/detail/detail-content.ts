@@ -6,7 +6,6 @@
  */
 import { CATEGORIES, type TemplateCategory, type TemplateItem } from "../../data/categories";
 import type { FaqEntry } from "../../data/faq";
-import { SITE_NAME } from "../../../../lib/site";
 
 export const DETAIL_TITLE_MAX = 65;
 export const DETAIL_DESCRIPTION_MAX = 160;
@@ -39,29 +38,27 @@ export function categoryLabel(id: TemplateCategory): string {
 }
 
 /**
- * Keyword-bearing <title>: "<Title>: free <industry> landing page template (Next.js, MIT) | OpenLandingPage",
- * dropping the least important parts until it fits in DETAIL_TITLE_MAX characters
- * (stack/license note, then the brand suffix, then swapping a long industry for the primary category).
+ * Search-intent <title>: "Free <industry> landing page template — <Title> (<Platform>, MIT)",
+ * falling back cleanly within DETAIL_TITLE_MAX characters:
+ * drop (<Platform>, MIT) -> category fallback with title -> drop — <Title> -> minimal fallback.
  */
 export function detailTitle(t: Pick<TemplateItem, "title" | "industry" | "category" | "stack">): string {
   const note = `(${templatePlatform(t)}, MIT)`;
-  const brand = `| ${SITE_NAME}`;
-  const base = (topic: string) => `${t.title}: free ${topic} landing page template`;
+  const cat = categoryLabel(t.category);
   const candidates = [
-    `${base(t.industry)} ${note} ${brand}`,
-    `${base(t.industry)} ${note}`,
-    `${base(t.industry)} ${brand}`,
-    base(t.industry),
-    `${base(categoryLabel(t.category))} ${note}`,
-    base(categoryLabel(t.category)),
-    `${t.title}: free landing page template`,
+    `Free ${t.industry} landing page template — ${t.title} ${note}`,
+    `Free ${t.industry} landing page template — ${t.title}`,
+    `Free ${cat} landing page template — ${t.title} ${note}`,
+    `Free ${cat} landing page template — ${t.title}`,
+    `Free ${t.industry} landing page template`,
+    `Free landing page template — ${t.title}`,
   ];
   return candidates.find(c => c.length <= DETAIL_TITLE_MAX) ?? candidates.at(-1)!;
 }
 
-/** Visible H1. */
-export function detailHeading(t: Pick<TemplateItem, "title">): string {
-  return `${t.title} landing page template`;
+/** Visible H1 aligned with the search-intent <title> framing. */
+export function detailHeading(t: Pick<TemplateItem, "title" | "industry">): string {
+  return `Free ${t.industry} landing page template — ${t.title}`;
 }
 
 /** Answer-first one-sentence definition, quoted by answer engines. */
@@ -95,61 +92,45 @@ export function buildHowToSteps(t: Pick<TemplateItem, "title" | "slug" | "stack"
   return [
     {
       name: "Copy the rebuild prompt",
-      text: `Use Copy prompt on this page, or open ${promptPath(t.slug)}. It is plain Markdown describing ${t.title}'s layout, palette, typography and interactions.`,
+      text: `Click Copy prompt or open ${promptPath(t.slug)} for the plain-Markdown spec of ${t.title}'s layout, palette, typography, and interactions.`,
     },
     {
-      name: "Paste it into your AI coding agent",
-      text: `Paste the prompt into ${AI_AGENTS} in a ${platform === "Next.js" ? "new or existing Next.js project" : "new project folder"}. The agent rebuilds the page with ${formatStack(t.stack)}.`,
+      name: "Paste into your AI coding agent",
+      text: `Paste the prompt into ${AI_AGENTS} in a ${platform === "Next.js" ? "Next.js project" : "project folder"} to scaffold ${t.title} with ${formatStack(t.stack)}.`,
     },
     {
-      name: "Adapt the brand and copy",
-      text: `Ask the agent to replace the fictional ${t.title} brand, copy, images and colours with your own, keeping the sections and interactions that suit your page.`,
+      name: "Customize brand, copy, and colors",
+      text: `Ask the agent to replace the fictional ${t.title} brand, copy, imagery, and colors with your own while keeping the sections and interactions you need.`,
     },
     {
       name: "Deploy",
       text: platform === "Next.js"
-        ? `Build and deploy it like any Next.js site, for example on Vercel, Netlify or your own server.${t.hasDownload ? " Prefer no build step? Sign in free with Google or GitHub to download the standalone HTML instead." : ""}`
-        : "Upload the HTML file to any static host, such as Vercel, Netlify, GitHub Pages or your own server. No build step is needed.",
+        ? `Deploy like any Next.js app on Vercel, Cloudflare, or Netlify.${t.hasDownload ? " Prefer no build step? Sign in free with Google or GitHub to download standalone HTML." : ""}`
+        : "Upload the standalone HTML file to Cloudflare Pages, Vercel, Netlify, or GitHub Pages—no build step required.",
     },
   ];
 }
 
 /** One-sentence answer that opens the how-to section. */
 export function howToSummary(t: Pick<TemplateItem, "title">): string {
-  return `To use ${t.title} with an AI coding agent, copy its rebuild prompt, paste it into ${AI_AGENTS}, adapt the brand and copy, then deploy.`;
+  return `To use ${t.title} with an AI coding agent, copy its rebuild prompt, paste it into ${AI_AGENTS}, customize the brand and colors, then deploy.`;
 }
 
-/** Per-template FAQ, answer-first, rendered visibly and mirrored as FAQPage JSON-LD. */
-export function buildTemplateFaq(t: Pick<TemplateItem, "title" | "stack" | "model" | "hasDownload">): FaqEntry[] {
+/** Per-template FAQ (3 concise template-specific Q&As), rendered visibly and mirrored as FAQPage JSON-LD. */
+export function buildTemplateFaq(t: Pick<TemplateItem, "title" | "industry" | "stack" | "model" | "hasDownload">): FaqEntry[] {
   const platform = templatePlatform(t);
   return [
     {
-      question: `Is ${t.title} free?`,
-      answer: `Yes. ${t.title} is free and open source under the MIT License, with no paywall. You can open the live template or copy its AI rebuild prompt immediately${t.hasDownload ? ", and download the standalone HTML with a free Google or GitHub sign-in" : ""}.`,
+      question: `Is ${t.title} free for commercial use?`,
+      answer: `Yes. ${t.title} is $0 under the MIT License for personal, SaaS, and client projects with no paywall (see /pricing for full license terms). Open the live demo or copy the AI rebuild prompt immediately${t.hasDownload ? ", or sign in free with Google or GitHub to download the standalone HTML" : ""}.`,
     },
     {
       question: `What is ${t.title} built with?`,
-      answer: `${t.title} is built with ${formatStack(t.stack)}. ${t.model ? `It was created with ${t.model} from the rebuild prompt published alongside it.` : "Its rebuild prompt is published alongside it."}`,
+      answer: `${t.title} is a ${t.industry} landing page template built with ${formatStack(t.stack)}. ${t.model ? `It was built with ${t.model} from the plain-Markdown rebuild prompt published alongside it.` : "Its plain-Markdown rebuild prompt is published alongside it."}`,
     },
     {
-      question: `Can I use ${t.title} commercially?`,
-      answer: `Yes. The MIT License allows commercial use, modification and redistribution, including client work, as long as you keep the copyright and license notice. Replace the fictional brand, copy and imagery with your own before you publish.`,
-    },
-    {
-      question: `How do I customise ${t.title} with AI?`,
-      answer: `Copy its rebuild prompt, paste it into ${AI_AGENTS}, and ask the agent to swap in your brand, copy and colours. The prompt describes the layout, palette, typography and interactions, so the agent can rebuild and adapt the page in your own ${platform === "Next.js" ? "Next.js project" : "HTML project"}.`,
-    },
-    {
-      question: `Can I import ${t.title} into Webflow?`,
-      answer: `Yes. Use Copy Webflow prompt on this page or connect the OpenLanding MCP (/api/mcp) alongside the official Webflow MCP in ${AI_AGENTS} to build native Webflow variables, styles, sections and custom-code embeds.`,
-    },
-    {
-      question: `Can I use ${t.title} in WordPress or Elementor?`,
-      answer: `Yes. Download the ready-to-upload WordPress Block Theme .zip (theme.json v3 and block patterns) or the Elementor Flexbox Container .json on this page with a free Google or GitHub sign-in, or copy the WordPress or Elementor prompt and connect OpenLanding MCP (/api/mcp) alongside the WordPress MCP Adapter in ${AI_AGENTS}.`,
-    },
-    {
-      question: `Can I use ${t.title} in Shopify?`,
-      answer: `Yes. Download the ready-to-upload Shopify Online Store 2.0 overlay .zip (scoped sections, CSS, and page template JSON) on this page with a free Google or GitHub sign-in, or copy the Shopify prompt and connect OpenLanding MCP (/api/mcp) alongside a paired Shopify Admin MCP in ${AI_AGENTS}.`,
+      question: `How do I customize ${t.title} for my ${t.industry} site?`,
+      answer: `Copy the rebuild prompt, paste it into ${AI_AGENTS}, and ask the agent to swap in your brand, copy, and colors in your ${platform === "Next.js" ? "Next.js" : "HTML"} project. For Webflow, WordPress, Elementor, or Shopify export workflows, use the export buttons above or see /mcp.`,
     },
   ];
 }

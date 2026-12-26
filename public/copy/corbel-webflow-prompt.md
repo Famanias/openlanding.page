@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: corbel (corbel)
 
-Import the **corbel** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **corbel** (AI Compute Infrastructure) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/corbel
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/corbel-webflow.json

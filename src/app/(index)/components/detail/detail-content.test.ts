@@ -14,12 +14,12 @@ const calder = TEMPLATES.find(t => t.slug === "calder")!;
 const sample = (patch: Partial<TemplateItem>): TemplateItem => ({ ...calder, ...patch });
 
 describe("detailTitle", () => {
-  it("keeps the stack and license note when it fits", () => {
-    expect(detailTitle(sample({ title: "Mio", industry: "Art" }))).toBe("Mio: free Art landing page template (Next.js, MIT)");
+  it("front-loads search intent and keeps the stack and license note when it fits", () => {
+    expect(detailTitle(sample({ title: "Mio", industry: "Art" }))).toBe("Free Art landing page template — Mio (Next.js, MIT)");
   });
 
-  it("drops the stack note and brand before the keyword when the title is long", () => {
-    expect(detailTitle(calder)).toBe("CALDER & ROWE: free Law & Advisory landing page template");
+  it("drops the stack note before the title when the industry and title are longer", () => {
+    expect(detailTitle(calder)).toBe("Free Law & Advisory landing page template — CALDER & ROWE");
   });
 
   it("names HTML for static-HTML templates", () => {
@@ -28,15 +28,17 @@ describe("detailTitle", () => {
 
   it("falls back to the primary category when the industry is too long", () => {
     const t = sample({ title: "VALENCE", industry: "B2B Lead Generation & Funnel Intelligence and More", category: "saas" });
-    expect(detailTitle(t)).toBe("VALENCE: free SaaS landing page template (Next.js, MIT)");
+    expect(detailTitle(t)).toBe("Free SaaS landing page template — VALENCE (Next.js, MIT)");
   });
 
-  it("is unique, keyword-bearing and within the limit for nearly every public template", () => {
+  it("is unique, search-intent first, keyword-bearing, and within 65 characters for every public template", () => {
     const titles = TEMPLATES.map(detailTitle);
     expect(new Set(titles).size).toBe(titles.length);
-    for (const title of titles) expect(title).toContain("landing page template");
-    const over = titles.filter(title => title.length > DETAIL_TITLE_MAX);
-    expect(over.length).toBeLessThanOrEqual(2);
+    for (const title of titles) {
+      expect(title.startsWith("Free ")).toBe(true);
+      expect(title).toContain("landing page template");
+      expect(title.length).toBeLessThanOrEqual(DETAIL_TITLE_MAX);
+    }
   });
 });
 
@@ -47,8 +49,8 @@ describe("copy", () => {
     expect(templatePlatform({ stack: "HTML · CSS · JavaScript" })).toBe("HTML");
   });
 
-  it("opens with an answer-first summary and heading", () => {
-    expect(detailHeading(calder)).toBe("CALDER & ROWE landing page template");
+  it("opens with an answer-first summary and aligned search-intent heading", () => {
+    expect(detailHeading(calder)).toBe("Free Law & Advisory landing page template — CALDER & ROWE");
     expect(detailSummary(calder)).toBe("CALDER & ROWE is a free, MIT-licensed Law & Advisory landing page template built with Next.js 16, Tailwind v4, React 19, SVG and Lenis.");
   });
 
@@ -73,39 +75,37 @@ describe("copy", () => {
 });
 
 describe("how-to and FAQ", () => {
-  it("lists four numbered steps that name the agents and stack", () => {
+  it("lists four concise numbered steps in US spelling that name the agents and stack", () => {
     const steps = buildHowToSteps(calder);
-    expect(steps.map(s => s.name)).toEqual(["Copy the rebuild prompt", "Paste it into your AI coding agent", "Adapt the brand and copy", "Deploy"]);
+    expect(steps.map(s => s.name)).toEqual([
+      "Copy the rebuild prompt",
+      "Paste into your AI coding agent",
+      "Customize brand, copy, and colors",
+      "Deploy",
+    ]);
     expect(steps[0].text).toContain("/copy/calder-prompt.md");
     expect(steps[1].text).toContain("Claude Code, Cursor, Codex or Antigravity");
     expect(steps[1].text).toContain("Next.js 16, Tailwind v4");
-    expect(buildHowToSteps(sample({ stack: "HTML · CSS", hasDownload: false }))[3].text).toContain("No build step");
+    expect(steps[2].text).toContain("colors");
+    expect(steps[2].text).not.toContain("colours");
+    expect(buildHowToSteps(sample({ stack: "HTML · CSS", hasDownload: false }))[3].text).toContain("no build step");
   });
 
-  it("answers seven template-specific questions including Webflow, WordPress, Elementor, and Shopify import", () => {
+  it("answers three concise template-specific questions referencing /pricing and /mcp", () => {
     const faq = buildTemplateFaq(calder);
+    expect(faq).toHaveLength(3);
     expect(faq.map(q => q.question)).toEqual([
-      "Is CALDER & ROWE free?",
+      "Is CALDER & ROWE free for commercial use?",
       "What is CALDER & ROWE built with?",
-      "Can I use CALDER & ROWE commercially?",
-      "How do I customise CALDER & ROWE with AI?",
-      "Can I import CALDER & ROWE into Webflow?",
-      "Can I use CALDER & ROWE in WordPress or Elementor?",
-      "Can I use CALDER & ROWE in Shopify?",
+      "How do I customize CALDER & ROWE for my Law & Advisory site?",
     ]);
     expect(faq[0].answer.startsWith("Yes.")).toBe(true);
-    expect(faq[0].answer).toContain("Google or GitHub sign-in");
+    expect(faq[0].answer).toContain("/pricing");
+    expect(faq[0].answer).toContain("Google or GitHub");
     expect(faq[1].answer).toContain(calder.model);
-    expect(faq[4].answer).toContain("Copy Webflow prompt");
-    expect(faq[4].answer).toContain("/api/mcp");
-    expect(faq[5].answer).toContain(".zip");
-    expect(faq[5].answer).toContain("Elementor");
-    expect(faq[5].answer).toContain("/api/mcp");
-    expect(faq[5].answer).toContain("Google or GitHub");
-    expect(faq[6].answer).toContain("Online Store 2.0");
-    expect(faq[6].answer).toContain(".zip");
-    expect(faq[6].answer).toContain("/api/mcp");
-    expect(faq[6].answer).toContain("Google or GitHub");
+    expect(faq[2].answer).toContain("colors");
+    expect(faq[2].answer).not.toContain("colours");
+    expect(faq[2].answer).toContain("/mcp");
     expect(webflowPromptPath("snoot")).toBe("/copy/snoot-webflow-prompt.md");
     expect(webflowManifestPath("snoot")).toBe("/copy/snoot-webflow.json");
     expect(shopifyPromptPath("calder")).toBe("/api/shopify/calder/prompt");

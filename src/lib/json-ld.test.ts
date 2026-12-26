@@ -4,10 +4,20 @@ import { faqJsonLd, galleryJsonLd, organizationJsonLd, serializeJsonLd, template
 import { PUBLIC_TEMPLATES } from "./seo";
 
 describe("json-ld", () => {
-  it("describes every public template as MIT-licensed source code in the gallery list", () => {
-    const list = galleryJsonLd(PUBLIC_TEMPLATES).mainEntity as { numberOfItems: number; itemListElement: { url: string }[] };
+  it("describes every public template as slim ListItems in the gallery list without dangling @id refs", () => {
+    const gallery = galleryJsonLd(PUBLIC_TEMPLATES);
+    const list = gallery.mainEntity as {
+      numberOfItems: number;
+      itemListElement: { "@type": string; position: number; name: string; url: string; item?: unknown }[];
+    };
     expect(list.numberOfItems).toBe(PUBLIC_TEMPLATES.length);
-    expect(list.itemListElement[0].url).toBe(`https://www.openlanding.page/landing-page-templates/${PUBLIC_TEMPLATES[0].slug}`);
+    expect(list.itemListElement[0]).toEqual({
+      "@type": "ListItem",
+      position: 1,
+      name: PUBLIC_TEMPLATES[0].title,
+      url: `https://www.openlanding.page/landing-page-templates/${PUBLIC_TEMPLATES[0].slug}`,
+    });
+    expect(list.itemListElement.every(el => !("item" in el))).toBe(true);
     const item = templateJsonLd(PUBLIC_TEMPLATES[0]);
     expect(item["@type"]).toEqual(["SoftwareSourceCode", "CreativeWork"]);
     expect(item.license).toBe("https://opensource.org/licenses/MIT");

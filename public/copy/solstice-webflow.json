@@ -1,7 +1,7 @@
 {
   "slug": "solstice",
   "title": "Solstice",
-  "industry": "Digital Experience & Technology",
+  "industry": "Painted Desert Background",
   "description": "A full-bleed 2.5D interactive painted desert background environment with dry-brush canyon strata, atmospheric haze, pointer parallax, and scroll-reactive depth.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/solstice",

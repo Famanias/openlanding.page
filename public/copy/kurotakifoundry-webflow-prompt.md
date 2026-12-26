@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Kurotaki Foundry (kurotakifoundry)
 
-Import the **Kurotaki Foundry** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Kurotaki Foundry** (Architectural Metalwork) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/kurotakifoundry
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/kurotakifoundry-webflow.json

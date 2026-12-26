@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: solway (solway)
 
-Import the **solway** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **solway** (Architectural Retreats) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/solway
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/solway-webflow.json

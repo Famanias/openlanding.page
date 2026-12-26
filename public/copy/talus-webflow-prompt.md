@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: talus (talus)
 
-Import the **talus** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **talus** (On-Premise AI Hardware) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/talus
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/talus-webflow.json

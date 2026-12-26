@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: flyleaf (flyleaf)
 
-Import the **flyleaf** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **flyleaf** (Email Marketing SaaS) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/flyleaf
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/flyleaf-webflow.json

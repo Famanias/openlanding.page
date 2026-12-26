@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Calera Tileworks (caleratileworks)
 
-Import the **Calera Tileworks** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Calera Tileworks** (Ceramic Tile Storefront) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/caleratileworks
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/caleratileworks-webflow.json

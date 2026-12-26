@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: FORUM (forum)
 
-Import the **FORUM** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **FORUM** (CRM & Sales SaaS) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/forum
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/forum-webflow.json

@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: SURFACE/08 (surface08)
 
-Import the **SURFACE/08** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **SURFACE/08** (WebGL Shader Showcase) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/surface08
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/surface08-webflow.json

@@ -24,11 +24,11 @@ export function templatePromptUrl(slug: string): string {
   return absoluteUrl(`/copy/${slug}-prompt.md`);
 }
 
-/** Canonical Link header per template page; template layouts are isolated and cannot import shared metadata. */
+/** Noindex header per fictional live demo page; detail pages at /landing-page-templates/<slug> are the search targets. */
 export function templateCanonicalHeaders(slugs: readonly string[]) {
   return [...new Set(slugs)].map(slug => ({
     source: templatePath(slug),
-    headers: [{ key: "Link", value: `<${templateUrl(slug)}>; rel="canonical"` }],
+    headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
   }));
 }
 

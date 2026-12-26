@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { ArrowSquareOut, FileText } from "@phosphor-icons/react/dist/ssr";
 import type { TemplateItem } from "../../data/templates";
 import { catalogIndexPath, categoryHubPath, templateDetailPath } from "../../../../lib/catalog-routes";
@@ -159,6 +160,28 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
         </dl>
       </section>
 
+      {t.details && (
+        <section id="who-its-for" className="detail-section" aria-labelledby="who-its-for-title">
+          <h2 id="who-its-for-title">Who it&apos;s for &amp; sections included</h2>
+          <div className="detail-editorial-grid">
+            <div className="detail-editorial-card">
+              <h3>Best for</h3>
+              <p>{t.details.bestFor}</p>
+              <h3>Visual &amp; technical notes</h3>
+              <p>{t.details.visualNotes}</p>
+            </div>
+            <div className="detail-editorial-card">
+              <h3>Sections included</h3>
+              <ul className="detail-sections-list">
+                {t.details.sections.map((section) => (
+                  <li key={section}>{section}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section id="how-to-use" className="detail-section" aria-labelledby="how-to-title">
         <h2 id="how-to-title">How to use this template with an AI coding agent</h2>
         <p className="detail-lead">{howToSummary(t)}</p>
@@ -182,6 +205,10 @@ export function TemplateDetailView({ template: t, templates }: { template: Templ
             </details>
           ))}
         </div>
+        <p className="detail-browse">
+          See <Link prefetch={false} href="/pricing">$0 MIT pricing &amp; licensing</Link> or{" "}
+          <Link prefetch={false} href="/mcp">Webflow, WordPress, Elementor &amp; Shopify MCP exports</Link>.
+        </p>
       </section>
 
       <section className="detail-section" aria-labelledby="related-title">

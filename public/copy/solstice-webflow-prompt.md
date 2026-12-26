@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Solstice (solstice)
 
-Import the **Solstice** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Solstice** (Painted Desert Background) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/solstice
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/solstice-webflow.json

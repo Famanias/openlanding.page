@@ -28,6 +28,12 @@ export interface Category {
   label: string;
 }
 
+export interface TemplateDetails {
+  bestFor: string;
+  sections: readonly string[];
+  visualNotes: string;
+}
+
 export interface TemplateItem {
   slug: TemplateSlug;
   createdAt: string;
@@ -45,13 +51,14 @@ export interface TemplateItem {
   promptMarkdown: string;
   model: string;
   archived?: boolean;
+  details?: TemplateDetails;
 }
 
-/** Slim gallery projection sent from Server Components to client islands without promptMarkdown. */
-export type GalleryTemplate = Omit<TemplateItem, "promptMarkdown">;
+/** Slim gallery projection sent from Server Components to client islands without promptMarkdown or editorial details. */
+export type GalleryTemplate = Omit<TemplateItem, "promptMarkdown" | "details">;
 
 export function toGalleryTemplate(template: TemplateItem): GalleryTemplate {
-  const { promptMarkdown: _promptMarkdown, ...slim } = template;
+  const { promptMarkdown: _promptMarkdown, details: _details, ...slim } = template;
   return slim;
 }
 

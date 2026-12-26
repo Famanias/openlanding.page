@@ -1,12 +1,14 @@
 import type { FaqEntry } from "../app/(index)/data/faq";
 import type { TemplateItem } from "../app/(index)/data/templates";
 import { templateDetailPath } from "./catalog-routes";
-import { faqJsonLd, organizationJsonLd, serializeJsonLd } from "./json-ld";
+import { faqJsonLd, organizationJsonLd, REPO_URL, serializeJsonLd } from "./json-ld";
 import { absoluteUrl, SITE_URL } from "./site";
 
 const MIT_LICENSE = "https://opensource.org/licenses/MIT";
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
+const AUTHOR_ID = `${SITE_URL}/#author-famanias`;
+const DEFAULT_ARTICLE_IMAGE = "/gallery/orrery.webp";
 
 export interface HubBreadcrumbItem {
   name: string;
@@ -82,6 +84,7 @@ export function commercialPageJsonLd(options: {
   type: "WebPage" | "Article";
   name: string;
   description: string;
+  image?: string;
   datePublished?: string;
   dateModified?: string;
   authorName?: string;
@@ -119,9 +122,16 @@ export function commercialPageJsonLd(options: {
       "@id": articleId,
       headline: options.name,
       description: options.description,
+      image: absoluteUrl(options.image ?? DEFAULT_ARTICLE_IMAGE),
       mainEntityOfPage: { "@id": pageId },
       author: options.authorName
-        ? { "@type": "Person", name: options.authorName }
+        ? {
+            "@type": "Person",
+            "@id": AUTHOR_ID,
+            name: options.authorName,
+            url: absoluteUrl("/about"),
+            sameAs: [REPO_URL],
+          }
         : { "@id": ORG_ID },
       publisher: { "@id": ORG_ID },
       inLanguage: "en",

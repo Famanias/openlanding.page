@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: DITHER//CITY (dither-city)
 
-Import the **DITHER//CITY** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **DITHER//CITY** (Sci-Fi WebGL Background) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/dither-city
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/dither-city-webflow.json

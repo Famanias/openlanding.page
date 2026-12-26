@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: ZENO. (zeno)
 
-Import the **ZENO.** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **ZENO.** (Creative Agency Portfolio) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/zeno
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/zeno-webflow.json

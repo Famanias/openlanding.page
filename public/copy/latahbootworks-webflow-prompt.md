@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Latah Bootworks (latahbootworks)
 
-Import the **Latah Bootworks** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Latah Bootworks** (Heritage Work Boots) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/latahbootworks
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/latahbootworks-webflow.json

@@ -110,9 +110,9 @@ describe("discovery surfaces", () => {
     for (const t of PUBLIC_TEMPLATES) expect(full).toContain(`- Details: https://www.openlanding.page/landing-page-templates/${t.slug}`);
   });
 
-  it("emits a canonical Link header per template page", () => {
+  it("emits an X-Robots-Tag noindex, nofollow header per live demo template page", () => {
     expect(templateCanonicalHeaders(["orrery", "orrery"])).toEqual([
-      { source: "/templates/orrery", headers: [{ key: "Link", value: '<https://www.openlanding.page/templates/orrery>; rel="canonical"' }] },
+      { source: "/templates/orrery", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ]);
   });
 });

@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: HOLLOWAY (holloway)
 
-Import the **HOLLOWAY** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **HOLLOWAY** (Modular Furniture) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/holloway
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/holloway-webflow.json

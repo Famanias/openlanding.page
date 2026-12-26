@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { commercialPageJsonLd, type HubBreadcrumbItem } from "../../../../lib/hub-json-ld";
-import { SITE_NAME } from "../../../../lib/site";
+import { absoluteUrl, SITE_NAME } from "../../../../lib/site";
+import { formatCreatedDate } from "../../components/detail/detail-content";
 import { findGuidePage, GUIDE_PAGES } from "../../data/commercial-pages";
 import { CatalogChrome } from "../../landing-page-templates/CatalogChrome";
 import "../../landing-page-templates/catalog.css";
@@ -28,6 +29,7 @@ export async function generateMetadata({
   if (!guide) notFound();
 
   const path = `/guides/${guide.slug}`;
+  const images = [{ url: absoluteUrl(guide.ogImage), alt: guide.h1 }];
   return {
     title: guide.title,
     description: guide.description,
@@ -38,6 +40,13 @@ export async function generateMetadata({
       type: "article",
       siteName: SITE_NAME,
       url: path,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: guide.title,
+      description: guide.description,
+      images,
     },
   };
 }
@@ -59,6 +68,7 @@ export default async function GuidePage({ params }: { params: GuideParams }) {
     type: "Article",
     name: guide.h1,
     description: guide.description,
+    image: guide.ogImage,
     datePublished: guide.publishedAt,
     dateModified: guide.updatedAt,
     authorName: guide.authorName,
@@ -76,7 +86,9 @@ export default async function GuidePage({ params }: { params: GuideParams }) {
         <p className="catalog-intro">{guide.directAnswer}</p>
         <p className="editorial-meta">
           <span>By {guide.authorName}</span>
-          <span>{guide.lastChecked}</span>
+          <span>
+            Updated <time dateTime={guide.updatedAt}>{formatCreatedDate(guide.updatedAt)}</time> ({guide.lastChecked})
+          </span>
           <Link href="/pricing">$0 MIT pricing</Link>
         </p>
       </header>

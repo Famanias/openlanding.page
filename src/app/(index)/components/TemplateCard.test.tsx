@@ -75,10 +75,12 @@ describe("TemplateCard", () => {
     }
   });
 
-  it("renders a still hero preview", () => {
+  it("renders a still hero preview with explicit 1600x900 dimensions", () => {
     const template = TEMPLATES.find(t => t.slug === "koji")!;
     const html = renderToStaticMarkup(<TemplateCard template={template} />);
     expect(html).toContain('/gallery/koji.webp');
+    expect(html).toContain('width="1600"');
+    expect(html).toContain('height="900"');
     expect(html).not.toContain('<video');
   });
 

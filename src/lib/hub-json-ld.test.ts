@@ -118,9 +118,16 @@ describe("hub-json-ld", () => {
     expect(parsed["@graph"][1]).toMatchObject({
       "@id": "https://www.openlanding.page/vs/cruip#article",
       headline: "OpenLandingPage vs Cruip <2026>",
+      image: "https://www.openlanding.page/gallery/orrery.webp",
       datePublished: "2026-12-03",
       dateModified: "2026-12-03",
-      author: { "@type": "Person", name: "Famanias" },
+      author: {
+        "@type": "Person",
+        "@id": "https://www.openlanding.page/#author-famanias",
+        name: "Famanias",
+        url: "https://www.openlanding.page/about",
+        sameAs: ["https://github.com/Famanias/openlanding.page"],
+      },
       publisher: { "@id": "https://www.openlanding.page/#organization" },
       mainEntityOfPage: { "@id": "https://www.openlanding.page/vs/cruip#webpage" },
     });

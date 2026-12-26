@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: GLYPHWORK (glyphwork)
 
-Import the **GLYPHWORK** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **GLYPHWORK** (Independent Type Foundry) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/glyphwork
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/glyphwork-webflow.json

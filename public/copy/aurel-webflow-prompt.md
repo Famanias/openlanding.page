@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: AUREL (aurel)
 
-Import the **AUREL** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **AUREL** (Luxury Watchmaking) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/aurel
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/aurel-webflow.json

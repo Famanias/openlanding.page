@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: La Alamosa (laalamosa)
 
-Import the **La Alamosa** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **La Alamosa** (Boutique Inn & Farm) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/laalamosa
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/laalamosa-webflow.json

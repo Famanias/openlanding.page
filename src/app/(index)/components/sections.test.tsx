@@ -37,7 +37,7 @@ describe("landing page sections", () => {
   });
 
   it("Header and Footer links never prefetch", () => {
-    for (const [file, links] of [["Header.tsx", 4], ["Footer.tsx", 13]] as const) {
+    for (const [file, links] of [["Header.tsx", 4], ["Footer.tsx", 18]] as const) {
       const tags = readFileSync(path.join(__dirname, file), "utf8").match(/<Link\b[^>]*>/g) ?? [];
       expect(tags, file).toHaveLength(links);
       for (const tag of tags) expect(tag, file).toContain("prefetch={false}");
@@ -113,7 +113,12 @@ describe("landing page sections", () => {
     expect(html).toContain("/figma-plugin");
     expect(html).toContain('href="/pricing"');
     expect(html).toContain('href="/guides/claude-code-landing-page-prompts"');
+    expect(html).toContain('href="/guides/threejs-gsap-nextjs-landing-pages"');
+    expect(html).toContain('href="/guides/free-html-to-figma"');
     expect(html).toContain('href="/vs/cruip"');
+    expect(html).toContain('href="/vs/magic-ui"');
+    expect(html).toContain('href="/vs/shadcnblocks"');
+    expect(html).toContain('href="/vs/tailark"');
     expect(html).toContain('href="/terms"');
     expect(html).toContain('href="/privacy"');
     expect(html).toContain('href="/community-terms"');

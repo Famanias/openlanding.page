@@ -1,7 +1,7 @@
 {
   "slug": "baro",
   "title": "Baro",
-  "industry": "Digital Experience & Technology",
+  "industry": "Espresso Machine DTC",
   "description": "Hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan. 180-second thermal warmup, PID stability, and 60-day home trial.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/baro",

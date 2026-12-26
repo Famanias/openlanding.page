@@ -54,6 +54,7 @@ const CAPABILITIES = [
 ] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
+  const images = [{ url: absoluteUrl("/gallery/holloway.webp"), alt: H1 }];
   return {
     title: TITLE,
     description: DESCRIPTION,
@@ -64,6 +65,13 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       siteName: SITE_NAME,
       url: PATH,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: TITLE,
+      description: DESCRIPTION,
+      images,
     },
   };
 }

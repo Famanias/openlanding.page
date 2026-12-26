@@ -1,7 +1,7 @@
 {
   "slug": "kirigami",
   "title": "KIRIGAMI",
-  "industry": "Digital Experience & Technology",
+  "industry": "Paper-Cut 3D Background",
   "description": "An interactive 2.5D handcrafted Japanese paper-cut landscape with layered cardstock depth, scroll-controlled pop-up unfolding, living wind animation, and pointer parallax.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/kirigami",

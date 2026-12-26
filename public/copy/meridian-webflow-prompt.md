@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Meridian (meridian)
 
-Import the **Meridian** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Meridian** (AI Coding & DevTools) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/meridian
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/meridian-webflow.json

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { categoryHubPath } from "../../../../../lib/catalog-routes";
 import { PUBLIC_TEMPLATES } from "../../../../../lib/seo";
-import { SITE_NAME } from "../../../../../lib/site";
+import { absoluteUrl, SITE_NAME } from "../../../../../lib/site";
 import { getCategoryHubById, getCategoryHubSummaries } from "../../../data/category-copy";
 import { CatalogChrome } from "../../CatalogChrome";
 import { CategoryHubContent } from "./hub-content";
@@ -29,6 +29,7 @@ export async function generateMetadata({
   const title = `${hub.copy.h1} (free, MIT) | ${SITE_NAME}`;
   const description = hub.copy.metaDescription;
   const canonical = categoryHubPath(hub.id);
+  const images = [{ url: absoluteUrl(`/gallery/${hub.templates[0].slug}.webp`), alt: hub.copy.h1 }];
 
   return {
     title,
@@ -40,6 +41,13 @@ export async function generateMetadata({
       type: "website",
       siteName: SITE_NAME,
       url: canonical,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images,
     },
   };
 }

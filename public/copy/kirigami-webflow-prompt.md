@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: KIRIGAMI (kirigami)
 
-Import the **KIRIGAMI** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **KIRIGAMI** (Paper-Cut 3D Background) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/kirigami
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/kirigami-webflow.json
