@@ -55,7 +55,11 @@ Create or select a Variable Collection named **`WINDWARD Tokens`**, then create 
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): A living 2.5D Ligne Claire hero-background illustration of a sunlit sandstone windmill citadel rising above an endless sea of clouds.
+1. **Main Canvas Stage (`WindwardBackground.tsx`)** (`section-1`, mode: `hybrid-embed`): Full-viewport layered 2.5D renderer orchestrating the intro reveal (`systems/IntroRevealTimeline.ts`), pointer parallax, and continuous animation loop.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+2. **Architecture & Ink Renderer (`geometry/spireGeometry.ts`, `geometry/inkRenderer.ts`)** (`section-2`, mode: `native-whtml`): Procedural sandstone towers, arched viaducts, balconies, and stepped citadel terraces drawn with crisp Ligne Claire ink outlines.
+3. **Wind Field & Living Motion Systems** (`section-3`, mode: `native-whtml`): - `systems/WindField.ts`: Shared directional wind vector field driving every animated element coherently.
+4. **Controls Dock (`ControlsDock.tsx`)** (`section-4`, mode: `native-whtml`): Minimal interactive dock to tune wind speed, pause/play, or replay the intro reveal.
 
 ---
 

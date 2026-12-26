@@ -1,6 +1,6 @@
 import { RAW_TEMPLATES } from "../src/app/(index)/data/templates";
 
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium" | "caleratileworks" | "credence" | "largo" | "allhands" | "fleck";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium" | "caleratileworks" | "credence" | "largo" | "allhands" | "fleck" | "breaker" | "clearwater" | "crux" | "ferrule" | "panchro" | "latahbootworks" | "voxvault" | "kurotakifoundry" | "aldercrumb";
 
 export type TemplateConfig = {
   createdAt: string;
@@ -13,6 +13,88 @@ export type TemplateConfig = {
 };
 
 const PALETTES: Record<TemplateSlug, Omit<TemplateConfig, "createdAt" | "hasDownload">> = {
+  aldercrumb: {
+    palette: ["#FBF8F3", "#F3ECE1", "#E9DFD0", "#1F1915", "#3A3029", "#615349", "#E0D5C5", "#2F4A3C", "#243B2F", "#E6EDE8"],
+    paletteExempt: ["src/app/(aldercrumb)/"],
+    mediaExempt: true,
+  },
+  kurotakifoundry: {
+    palette: ["#0C0B0A", "#F2EDE4", "#C46A2B", "#161412", "#F3F0EA"],
+    paletteExempt: ["src/app/(kurotakifoundry)/"],
+    mediaExempt: true,
+  },
+  voxvault: {
+    palette: ["#07090C", "#0B0F14", "#111720", "#1E3B2F", "#10211A", "#10B981", "#34D399", "#A7F3D0", "#FFFFFF", "#F3F7F5", "#94A3B8"],
+    paletteExempt: ["src/app/(voxvault)/"],
+    mediaExempt: true,
+  },
+  latahbootworks: {
+    palette: ["#C9B59B", "#F2E9DB", "#9E8464", "#FAF4EA", "#1A1613", "#4A3F35", "#1E1813", "#2F4F24", "#F4EFE6", "#F7F1E6"],
+    paletteExempt: ["src/app/(latahbootworks)/"],
+    mediaExempt: true,
+  },
+  panchro: {
+    // 5000K lightbox paper, contact-sheet stock, plate white, film acetate ink, AA slate, hairlines,
+    // safelight red, AA safelight ink, darkroom ruby-black, recessed tank, sprocket amber, AA amber ink,
+    // fixer status teal, fog muted on dark, AA validation error on dark
+    palette: [
+      "#F6F3EC",
+      "#EFECE3",
+      "#FCFBF7",
+      "#120E0D",
+      "#574F4B",
+      "#D4CEC2",
+      "#C82114",
+      "#9F180E",
+      "#180605",
+      "#2B0A07",
+      "#F28C28",
+      "#9A530B",
+      "#176A63",
+      "#BDB4AE",
+      "#F26B5E",
+    ],
+    mediaExempt: true,
+  },
+  ferrule: {
+    // obsidian stage, deep slate, graphite ink, cotton rag, pewter, paper muted, brass, copper,
+    // iron gall (dark/light), oxblood (dark/light), prussian (dark/light), pine gall (dark/light), AA error on dark
+    palette: [
+      "#0C0D10",
+      "#14161B",
+      "#191B20",
+      "#F1ECE2",
+      "#A39C90",
+      "#544F47",
+      "#C4A15D",
+      "#B86F4B",
+      "#4E6178",
+      "#2D3A4B",
+      "#C24A55",
+      "#8F2730",
+      "#4F89B8",
+      "#255A82",
+      "#4B9475",
+      "#245B46",
+      "#E06B60",
+    ],
+    mediaExempt: true,
+  },
+  crux: {
+    // birch wall, pale ply, magnesium chalk, charcoal ink, muted slate, cobalt hold, vermilion hold, AA vermilion ink, pine green, ochre yellow
+    palette: ["#DFD4C3", "#EDE6DA", "#FAF9F6", "#16181A", "#50555C", "#1D56D1", "#DF3D26", "#B32B17", "#1F7A4F", "#D69618"],
+    mediaExempt: true,
+  },
+  clearwater: {
+    palette: ["#092C3A", "#071D29", "#187DA2", "#BCE7EE", "#F7F8F4", "#183540", "#64777C", "#FFB763"],
+    paletteExempt: ["src/app/(clearwater)/"],
+    mediaExempt: true,
+  },
+  breaker: {
+    // enamel wall, brushed steel, baked cabinet ink, muted slate, crisp paper, tripped safety orange, AA fault ink, live emerald, machined copper
+    palette: ["#E9E7E1", "#D7D5CE", "#121417", "#52575F", "#FAF9F6", "#E84112", "#B62E08", "#0E7C42", "#B87344"],
+    mediaExempt: true,
+  },
   fleck: {
     // paper, orange (first ink), blue (second ink, actions), navy (both inks, text)
     palette: ["#FFF1A6", "#FF5A1F", "#1C3FE0", "#14144A"],

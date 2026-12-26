@@ -178,15 +178,42 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.",
+      "title": "Navbar & Hero (`Navbar.tsx`, `BrandLogo.tsx`, `HeroSection.tsx`, `BrandStrip.tsx`)",
+      "summary": "Clean editorial navigation with `BrandLogo`, primary trial modal trigger, high-contrast serif hero, and customer brand strip.",
       "deliveryMode": "native-whtml",
-      "cssSelectors": [
-        ".sage-dot-grid",
-        ".sage-dot-grid-frosted",
-        ".sage-soft-grid",
-        ".065"
-      ]
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Interactive Journey Orchestrator (`JourneyOrchestrator.tsx`, `lib/flyleaf-logic.ts`, `lib/flyleaf-data.ts`)",
+      "summary": "Interactive lifecycle flow builder letting visitors inspect and switch behavioral email journeys (onboarding, activation, win-back) with live branch logic, timing delays, and conversion projections.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Deliverability & Domain Warm-Up (`DeliverabilitySection.tsx`)",
+      "summary": "Visual breakdown of SPF/DKIM/DMARC alignment, automated IP/domain warm-up schedules, and primary-inbox placement telemetry.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Template Studio & Editorial Interlude (`TemplateStudio.tsx`, `EditorialInterlude.tsx`, `ScenicMedia.tsx`)",
+      "summary": "Interactive email layout previewer contrasting clean editorial typography against cluttered marketing blasts.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Customer Outcomes, Pricing & Trial Modal (`CustomerOutcomes.tsx`, `PricingSection.tsx`, `TrialModal.tsx`, `FooterSection.tsx`)",
+      "summary": "Quantitative retention outcomes, transparent volume-based pricing tiers, accessible client-validated trial modal (no network calls), and quiet footer.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

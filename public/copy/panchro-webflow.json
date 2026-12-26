@@ -1,0 +1,1173 @@
+{
+  "slug": "panchro",
+  "title": "PANCHRO",
+  "industry": "Analog Film Lab & Darkroom",
+  "description": "Mail-in 35mm and 120 analog film lab. Scroll scrubs a 24-frame darkroom photograph sequence from ruby safelight straight into a 5000K lightbox, paired with a live Push/Pull exposure bench, grease-pencil contact sheet, and roll slip builder.",
+  "stack": "Next.js 16 · React 19 · Lenis · Plain CSS",
+  "liveUrl": "https://www.openlanding.page/templates/panchro",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/panchro-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/panchro-webflow-prompt.md",
+  "variables": {
+    "collectionName": "PANCHRO Tokens",
+    "colors": [
+      {
+        "name": "Color / Pn Paper",
+        "cssVar": "--pn-paper",
+        "value": "#F6F3EC",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Sheet",
+        "cssVar": "--pn-sheet",
+        "value": "#EFECE3",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn White",
+        "cssVar": "--pn-white",
+        "value": "#FCFBF7",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Ink",
+        "cssVar": "--pn-ink",
+        "value": "#120E0D",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Slate",
+        "cssVar": "--pn-slate",
+        "value": "#574F4B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Rule",
+        "cssVar": "--pn-rule",
+        "value": "#D4CEC2",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Safelight",
+        "cssVar": "--pn-safelight",
+        "value": "#C82114",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Safelight Ink",
+        "cssVar": "--pn-safelight-ink",
+        "value": "#9F180E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Darkroom",
+        "cssVar": "--pn-darkroom",
+        "value": "#180605",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Darkroom Mid",
+        "cssVar": "--pn-darkroom-mid",
+        "value": "#2B0A07",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Ember",
+        "cssVar": "--pn-ember",
+        "value": "#F28C28",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Amber Ink",
+        "cssVar": "--pn-amber-ink",
+        "value": "#9A530B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Fixer",
+        "cssVar": "--pn-fixer",
+        "value": "#176A63",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Fog",
+        "cssVar": "--pn-fog",
+        "value": "#BDB4AE",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Pn Error Dark",
+        "cssVar": "--pn-error-dark",
+        "value": "#F26B5E",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Big Shoulders",
+        "cssVar": "--font-pn-display",
+        "family": "Big Shoulders",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Big Shoulders"
+      },
+      {
+        "name": "Font / IBM Plex Mono",
+        "cssVar": "--font-pn-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "IBM Plex Mono"
+      },
+      {
+        "name": "Font / IBM Plex Sans",
+        "cssVar": "--font-pn-sans",
+        "family": "IBM Plex Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "IBM Plex Sans"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "panchro.webp",
+      "publicPath": "https://www.openlanding.page/gallery/panchro.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "bath-01-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-01-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-01-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-01-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-02-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-02-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-02-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-02-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-03-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-03-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-03-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-03-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-04-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-04-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-04-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-04-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-05-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-05-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-05-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-05-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-06-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-06-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-06-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-06-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-07-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-07-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-07-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-07-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-08-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-08-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-08-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-08-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-09-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-09-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-09-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-09-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-10-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-10-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-10-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-10-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-11-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-11-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-11-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-11-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-12-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-12-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-12-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-12-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-13-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-13-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-13-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-13-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-14-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-14-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-14-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-14-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-15-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-15-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-15-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-15-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-16-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-16-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-16-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-16-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-17-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-17-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-17-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-17-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-18-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-18-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-18-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-18-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-19-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-19-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-19-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-19-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-20-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-20-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-20-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-20-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-21-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-21-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-21-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-21-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-22-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-22-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-22-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-22-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-23-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-23-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-23-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-23-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-24-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-24-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bath-24-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/bath-24-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "closing-bench-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/closing-bench-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "closing-bench-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/closing-bench-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "closing-bench-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/closing-bench-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "closing-bench-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/closing-bench-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-canister-320.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-canister-320.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-canister-320.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-canister-320.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-canister-640.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-canister-640.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-canister-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-canister-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-loupe-320.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-loupe-320.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-loupe-320.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-loupe-320.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-loupe-640.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-loupe-640.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-loupe-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-loupe-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-reel-320.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-reel-320.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-reel-320.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-reel-320.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-reel-640.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-reel-640.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-reel-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-reel-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-strip-320.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-strip-320.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-strip-320.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-strip-320.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-strip-640.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-strip-640.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-strip-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-strip-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-thermometer-320.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-thermometer-320.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-thermometer-320.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-thermometer-320.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-thermometer-640.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-thermometer-640.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-thermometer-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-thermometer-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-tongs-320.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-tongs-320.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-tongs-320.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-tongs-320.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-tongs-640.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-tongs-640.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cutout-tongs-640.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/cutout-tongs-640.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-0-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-0-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-0-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-0-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-0-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-0-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-0-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-0-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-m1-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-m1-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-m1-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-m1-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-m1-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-m1-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-m1-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-m1-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-p1-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-p1-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-p1-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-p1-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-p1-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-p1-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-p1-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-p1-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-p2-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-p2-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-p2-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-p2-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-p2-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-p2-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-bw-p2-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-bw-p2-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-0-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-0-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-0-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-0-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-0-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-0-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-0-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-0-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-m1-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-m1-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-m1-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-m1-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-m1-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-m1-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-m1-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-m1-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-p1-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-p1-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-p1-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-p1-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-p1-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-p1-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-p1-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-p1-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-p2-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-p2-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-p2-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-p2-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-p2-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-p2-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-c41-p2-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-c41-p2-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-0-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-0-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-0-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-0-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-0-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-0-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-0-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-0-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-m1-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-m1-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-m1-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-m1-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-m1-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-m1-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-m1-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-m1-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-p1-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-p1-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-p1-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-p1-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-p1-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-p1-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-p1-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-p1-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-p2-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-p2-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-p2-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-p2-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-p2-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-p2-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pp-ecn2-p2-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/pp-ecn2-p2-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-01-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-01-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-01-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-01-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-01-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-01-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-01-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-01-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-02-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-02-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-02-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-02-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-02-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-02-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-02-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-02-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-03-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-03-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-03-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-03-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-03-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-03-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-03-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-03-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-04-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-04-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-04-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-04-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-04-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-04-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-04-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-04-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-05-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-05-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-05-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-05-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-05-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-05-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-05-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-05-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-06-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-06-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-06-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-06-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-06-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-06-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sheet-06-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/panchro/sheet-06-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Fixed Lab Header & Beat Rail",
+      "summary": "Shifts seamlessly from darkroom ruby to 5000K lightbox paper based on scroll polarity. Includes inline SVG film-frame aperture mark + `PANCHRO` wordmark, live status indicator dot (`safelight` → `fixer` teal), anchor links (`Push/Pull`, `Contact Sheet`, `Mail a Roll`), `Slip (00)` drawer button, and hairline beat jump rail (`00A LOAD` | `01A DEVELOP` | `02A WASH` | `03A SCAN`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".pn-header",
+        ".pn-header-inner",
+        ".pn-header-actions",
+        ".pn-beat-rail",
+        ".pn-beat-rail-inner",
+        ".pn-beat-tab",
+        ".pn-beat-underline",
+        ".pn-sprocket-rail",
+        ".pn-beat-overlay",
+        ".pn-beat-content",
+        ".pn-beat-note",
+        ".pn-lab-props"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Pinned 24-Frame Darkroom-to-Lightbox Stage (`520svh`)",
+      "summary": "Scroll scrubs 24 cohesive real studio photographs on a DPR-capped `<canvas>` backed by an instant SSR poster, accompanied by a right-edge 35mm sprocket rail, directional protective scrims transitioning dark→light, and live DOM-ref telemetry (`TEMP`, `TIME`, `FRAME`). Beat 0 holds semantic `<h1>` and `Mail a roll` / `Test push/pull` CTAs.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".pn-stage",
+        ".pn-canvas-frame",
+        ".pn-exposure-frame",
+        ".pn-frame-edge-bar",
+        ".pn-lightbox-backdrop",
+        ".pn-lightbox-dialog",
+        ".pn-lightbox-top",
+        ".pn-lightbox-close",
+        ".pn-lightbox-img",
+        ".pn-lightbox-bottom",
+        ".pn-lightbox-title",
+        ".pn-lightbox-actions"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Interactive Push / Pull Exposure Bench (`#lab`)",
+      "summary": "Bright 5000K lightbox paper with sliding underline tabs (`C-41 Color`, `HP5 B&W`, `ECN-2 Cinema`) and four exposure detents (`-1 PULL`, `0 BOX`, `+1 PUSH`, `+2 PUSH`) swapping 12 genuine matched studio plates. Includes a pointer-tracking 8× circular magnifying loupe on fine-pointer desktops, transparent loupe cutout prop, chemistry ledger, and `Use this recipe` shortcut synced to the roll builder.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".pn-lab-props",
+        ".pn-lab-grid",
+        ".pn-exposure-frame",
+        ".pn-exposure-img",
+        ".pn-field-label"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Archival Contact Sheet (`#sheet`)",
+      "summary": "3×2 dark acetate proof board with sprocket strips and six cohesive Chicago analog frames. Clicking the frame number draws a red grease-pencil oval loop (`stroke-dashoffset`) and adds/removes an 8×10 rag print on the slip. Clicking a photo opens a keyboard-accessible lightbox modal (`←`/`→`, `Escape`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".pn-sheet",
+        ".pn-sheet-head-right",
+        ".pn-sheet-props",
+        ".pn-sheet-meta",
+        ".pn-sheet-board",
+        ".pn-sheet-holes",
+        ".pn-sheet-grid"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Mail-In Order Slip & Closing Bench (`#order`)",
+      "summary": "Moody walnut darkroom closing photograph left unobstructed across the right half (while the neutral-lit 35mm canister, spiral reel, thermometer, loupe, strip, and print-tong cutouts live harmoniously on the bright 5000K paper benches above). Live roll builder (`35mm`/`120`, chemistry, push/pull stop, `Web JPEG`/`16-Bit TIFF`, `Cut & sleeved`/`Uncut`, optional 4×6 prints, quantity stepper) with dynamic price and turnaround readout, `Add to slip`, and client-validated email reservation stamping a deterministic local demo mailer code (`PN-XXXX`) with zero network calls.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".pn-slip-btn",
+        ".pn-slip-count",
+        ".pn-order",
+        ".pn-order-bg",
+        ".pn-order-bg-img",
+        ".pn-order-scrim",
+        ".pn-order-grid",
+        ".pn-order-title",
+        ".pn-mailer-form",
+        ".pn-mailer-row",
+        ".pn-order-spacer",
+        ".pn-order-props"
+      ]
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Footer & Slide-Over Slip Drawer",
+      "summary": "Monumental `PANCHRO` dark colophon footer with showcase notice, plus accessible slide-over slip drawer (`aria-modal=\"true\"`, Escape/backdrop dismissal, focus return) managing rolls and prints.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".pn-slip-btn",
+        ".pn-slip-count",
+        ".pn-beat-overlay",
+        ".pn-builder-footer",
+        ".pn-footer",
+        ".pn-footer-grid",
+        ".pn-footer-col",
+        ".pn-footer-wordmark-wrap",
+        ".pn-footer-wordmark",
+        ".pn-footer-bottom",
+        ".pn-drawer-backdrop",
+        ".pn-drawer"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "panchro-styles-1",
+      "location": "head",
+      "title": "PANCHRO Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 37020,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "/* PANCHRO — Scoped design system for the Chicago Mail-In Film Lab template.\n * Exact palette tokens (guarded by scripts/templates.config.ts):\n * #F6F3EC paper | #EFECE3 sheet | #FCFBF7 white | #120E0D ink | #574F4B slate\n * #D4CEC2 rule | #C82114 safelight | #9F180E safelight-ink | #180605 darkroom\n * #2B0A07 darkroom-mid | #F28C28 ember | #9A530B amber-ink | #176A63 fixer\n * #BDB4AE fog | #F26B5E safelight-error\n */\n\n:root {\n  --pn-paper: #F6F3EC;\n  --pn-sheet: #EFECE3;\n  --pn-white: #FCFBF7;\n  --pn-ink: #120E0D;\n  --pn-slate: #574F4B;\n  --pn-rule: #D4CEC2;\n  --pn-safelight: #C82114;\n  --pn-safelight-ink: #9F180E;\n  --pn-darkroom: #180605;\n  --pn-darkroom-mid: #2B0A07;\n  --pn-ember: #F28C28;\n  --pn-amber-ink: #9A530B;\n  --pn-fixer: #176A63;\n  --pn-fog: #BDB4AE;\n  --pn-error-dark: #F26B5E;\n\n  --pn-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --pn-ease-snap: cubic-bezier(0.34, 1.38, 0.64, 1);\n}\n\n.pn-body {\n  margin: 0;\n  background: var(--pn-darkroom);\n  color: var(--pn-paper);\n  font-family: var(--font-pn-sans), system-ui, sans-serif;\n  -webkit-font-smoothing: antialiased;\n  overflow-x: clip;\n}\n\n.pn-root {\n  position: relative;\n  width: 100%;\n  overflow-x: clip;\n}\n\n.pn-container {\n  width: min(1240px, 100% - 48px);\n  margin-inline: auto;\n}\n\n.pn-skip-link {\n  position: fixed;\n  top: -100px;\n  left: 16px;\n  z-index: 200;\n  background: var(--pn-safelight);\n  color: var(--pn-white);\n  padding: 10px 16px;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 12px;\n  text-decoration: none;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  transition: top 0.2s var(--pn-ease);\n}\n\n.pn-skip-link:focus {\n  top: 12px;\n}\n\n.pn-mono-xs {\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n}\n\n/* -------------------------------------------------------------------------- */\n/* Fixed Lab Header & Sliding Beat Rail                                       */\n/* -------------------------------------------------------------------------- */\n\n.pn-header {\n  position: fixed;\n  inset: 0 0 auto 0;\n  z-index: 90;\n  background: rgba(24, 6, 5, 0.86);\n  color: var(--pn-paper);\n  border-bottom: 1px solid rgba(246, 243, 236, 0.14);\n  backdrop-filter: blur(10px);\n  transition: background-color 0.45s var(--pn-ease), color 0.45s var(--pn-ease), border-color 0.45s var(--pn-ease);\n}\n\n.pn-header[data-light=\"true\"] {\n  background: rgba(246, 243, 236, 0.92);\n  color: var(--pn-ink);\n  border-bottom-color: var(--pn-rule);\n}\n\n.pn-header-inner {\n  width: min(1360px, 100% - 40px);\n  height: 64px;\n  margin-inline: auto;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n}\n\n.pn-brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  color: inherit;\n  text-decoration: none;\n}\n\n.pn-logo-mark {\n  display: block;\n  transition: transform 0.35s var(--pn-ease-snap);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-brand:hover .pn-logo-mark {\n    transform: rotate(-6deg) scale(1.06);\n  }\n}\n\n.pn-wordmark {\n  font-family: var(--font-pn-display), sans-serif;\n  font-size: 28px;\n  font-weight: 900;\n  letter-spacing: 0.06em;\n  line-height: 1;\n}\n\n.pn-nav {\n  display: flex;\n  align-items: center;\n  gap: 28px;\n}\n\n.pn-nav-link {\n  position: relative;\n  color: inherit;\n  text-decoration: none;\n  font-size: 13px;\n  font-weight: 500;\n  letter-spacing: 0.02em;\n  padding: 6px 0;\n  opacity: 0.85;\n  transition: opacity 0.2s var(--pn-ease);\n}\n\n.pn-nav-link::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  height: 1.5px;\n  background: var(--pn-safelight);\n  transform: scaleX(0);\n  transform-origin: left center;\n  transition: transform 0.28s var(--pn-ease);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-nav-link:hover {\n    opacity: 1;\n  }\n  .pn-nav-link:hover::after {\n    transform: scaleX(1);\n  }\n}\n\n.pn-header-actions {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n}\n\n.pn-status-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 10px;\n  border: 1px solid currentColor;\n  border-color: rgba(246, 243, 236, 0.22);\n}\n\n.pn-header[data-light=\"true\"] .pn-status-pill {\n  border-color: var(--pn-rule);\n}\n\n.pn-status-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--pn-safelight);\n  transition: background-color 0.35s var(--pn-ease), transform 0.3s var(--pn-ease-snap);\n}\n\n.pn-header[data-light=\"true\"] .pn-status-dot {\n  background: var(--pn-fixer);\n}\n\n.pn-slip-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  height: 36px;\n  padding: 0 14px;\n  border: 1px solid currentColor;\n  background: transparent;\n  color: inherit;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  cursor: pointer;\n  position: relative;\n  overflow: hidden;\n  transition: transform 0.14s var(--pn-ease), border-color 0.2s var(--pn-ease), color 0.25s var(--pn-ease);\n}\n\n.pn-slip-btn::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: var(--pn-safelight);\n  transform: translateY(102%);\n  transition: transform 0.28s var(--pn-ease);\n  z-index: -1;\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-slip-btn:hover {\n    color: var(--pn-white);\n    border-color: var(--pn-safelight);\n  }\n  .pn-slip-btn:hover::before {\n    transform: translateY(0);\n  }\n}\n\n.pn-slip-btn:active {\n  transform: translateY(1px);\n}\n\n.pn-slip-count {\n  color: var(--pn-ember);\n  font-weight: 500;\n}\n\n.pn-header[data-light=\"true\"] .pn-slip-count {\n  color: var(--pn-safelight-ink);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-slip-btn:hover .pn-slip-count {\n    color: var(--pn-white);\n  }\n}\n\n.pn-beat-rail {\n  border-top: 1px solid rgba(246, 243, 236, 0.12);\n  transition: opacity 0.3s var(--pn-ease), max-height 0.3s var(--pn-ease);\n  max-height: 40px;\n  overflow: hidden;\n}\n\n.pn-header[data-light=\"true\"] .pn-beat-rail {\n  border-top-color: var(--pn-rule);\n}\n\n.pn-header[data-in-stage=\"false\"] .pn-beat-rail {\n  max-height: 0;\n  opacity: 0;\n  pointer-events: none;\n  border-top-color: transparent;\n}\n\n.pn-beat-rail-inner {\n  position: relative;\n  width: min(1360px, 100% - 40px);\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n}\n\n.pn-beat-tab {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  height: 36px;\n  background: transparent;\n  border: 0;\n  color: inherit;\n  opacity: 0.56;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  cursor: pointer;\n  transition: opacity 0.2s var(--pn-ease);\n}\n\n.pn-beat-tab[data-active=\"true\"] {\n  opacity: 1;\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-beat-tab:hover {\n    opacity: 0.95;\n  }\n}\n\n.pn-beat-underline {\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  width: 25%;\n  height: 2px;\n  background: var(--pn-safelight);\n  transition: transform 0.36s var(--pn-ease);\n}\n\n/* -------------------------------------------------------------------------- */\n/* Signature 520svh Darkroom -> Lightbox Stage                                */\n/* -------------------------------------------------------------------------- */\n\n.pn-track {\n  position: relative;\n  height: 520svh;\n  background: var(--pn-darkroom);\n}\n\n.pn-track[data-reduced=\"true\"] {\n  height: auto;\n}\n\n.pn-stage {\n  position: sticky;\n  top: 0;\n  height: 100svh;\n  width: 100%;\n  overflow: hidden;\n  background: var(--pn-darkroom);\n  --pn-lightness: 0;\n}\n\n.pn-track[data-reduced=\"true\"] .pn-stage {\n  position: static;\n  height: auto;\n  overflow: visible;\n}\n\n.pn-canvas-wrap {\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n}\n\n.pn-canvas-poster,\n.pn-canvas-frame {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n\n.pn-canvas-frame {\n  z-index: 2;\n}\n\n.pn-shutter-flash {\n  position: absolute;\n  inset: 0;\n  z-index: 3;\n  background: var(--pn-white);\n  opacity: 0;\n  pointer-events: none;\n}\n\n.pn-scrim {\n  position: absolute;\n  inset: 0;\n  z-index: 4;\n  pointer-events: none;\n}\n\n.pn-scrim-dark {\n  background: linear-gradient(\n    90deg,\n    rgba(24, 6, 5, 0.92) 0%,\n    rgba(24, 6, 5, 0.72) 34%,\n    rgba(24, 6, 5, 0.16) 68%,\n    rgba(24, 6, 5, 0.08) 100%\n  );\n}\n\n.pn-scrim-light {\n  background: linear-gradient(\n    90deg,\n    rgba(246, 243, 236, 0.94) 0%,\n    rgba(246, 243, 236, 0.78) 36%,\n    rgba(246, 243, 236, 0.14) 68%,\n    rgba(246, 243, 236, 0.04) 100%\n  );\n  opacity: 0;\n}\n\n.pn-sprocket-rail {\n  position: absolute;\n  top: 0;\n  right: 18px;\n  bottom: 0;\n  width: 34px;\n  z-index: 8;\n  overflow: hidden;\n  pointer-events: none;\n  opacity: 0.78;\n}\n\n.pn-sprocket-track {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding-top: 112px;\n  will-change: transform;\n}\n\n.pn-sprocket-cell {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n}\n\n.pn-sprocket-hole {\n  width: 14px;\n  height: 10px;\n  border-radius: 2px;\n  border: 1.5px solid var(--pn-ember);\n  background: rgba(24, 6, 5, 0.35);\n}\n\n.pn-sprocket-num {\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 9px;\n  color: var(--pn-ember);\n  letter-spacing: 0.04em;\n  writing-mode: vertical-rl;\n}\n\n.pn-beat-overlay {\n  position: absolute;\n  inset: 0;\n  z-index: 6;\n  display: flex;\n  align-items: center;\n  padding: 120px 24px 88px;\n  color: var(--pn-paper);\n  will-change: opacity, transform;\n}\n\n.pn-beat-overlay[data-beat-light=\"true\"] {\n  color: var(--pn-ink);\n}\n\n.pn-track[data-reduced=\"true\"] .pn-beat-overlay {\n  position: relative;\n  min-height: 78svh;\n  opacity: 1 !important;\n  transform: none !important;\n  pointer-events: auto !important;\n}\n\n.pn-still-sequence {\n  display: none;\n  position: absolute;\n  inset: 0;\n  z-index: 0;\n}\n\n.pn-track[data-reduced=\"true\"] .pn-still-sequence {\n  display: block;\n}\n\n.pn-track[data-reduced=\"true\"] .pn-scrim-light {\n  opacity: 1;\n}\n\n.pn-still-img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n\n.pn-beat-content {\n  position: relative;\n  z-index: 6;\n  width: min(1360px, 100% - 40px);\n  margin-inline: auto;\n  max-width: 600px;\n  margin-left: max(24px, calc((100vw - 1360px) / 2 + 20px));\n}\n\n.pn-eyebrow {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0 0 18px;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 12px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--pn-fog);\n}\n\n.pn-beat-overlay[data-beat-light=\"true\"] .pn-eyebrow {\n  color: var(--pn-slate);\n}\n\n.pn-eyebrow-code {\n  color: var(--pn-ember);\n  font-weight: 500;\n}\n\n.pn-beat-overlay[data-beat-light=\"true\"] .pn-eyebrow-code {\n  color: var(--pn-safelight-ink);\n}\n\n.pn-hero-title {\n  margin: 0 0 18px;\n  font-family: var(--font-pn-display), sans-serif;\n  font-size: clamp(68px, 10.5vw, 136px);\n  font-weight: 900;\n  line-height: 0.88;\n  letter-spacing: -0.01em;\n  text-transform: uppercase;\n}\n\n.pn-line {\n  display: block;\n}\n\n.pn-beat-note {\n  margin: 0 0 30px;\n  max-width: 34ch;\n  font-size: 17px;\n  line-height: 1.5;\n  color: var(--pn-fog);\n}\n\n.pn-beat-overlay[data-beat-light=\"true\"] .pn-beat-note {\n  color: var(--pn-slate);\n}\n\n.pn-cta-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n/* Buttons with upward fill wipe & tactile depression */\n.pn-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  height: 46px;\n  padding: 0 22px;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 12px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  text-decoration: none;\n  border: 1px solid transparent;\n  cursor: pointer;\n  position: relative;\n  overflow: hidden;\n  z-index: 0;\n  transition: transform 0.14s var(--pn-ease), color 0.28s var(--pn-ease), border-color 0.28s var(--pn-ease);\n}\n\n.pn-btn::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  transform: translateY(102%);\n  transition: transform 0.3s var(--pn-ease);\n  z-index: -1;\n}\n\n.pn-btn:active {\n  transform: translateY(1.5px);\n}\n\n.pn-arrow {\n  display: inline-block;\n  transition: transform 0.24s var(--pn-ease);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-btn:hover::before {\n    transform: translateY(0);\n  }\n  .pn-btn:hover .pn-arrow {\n    transform: translateX(4px);\n  }\n}\n\n.pn-btn-primary {\n  background: var(--pn-safelight);\n  color: var(--pn-white);\n  border-color: var(--pn-safelight);\n}\n\n.pn-btn-primary::before {\n  background: var(--pn-ink);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-btn-primary:hover {\n    border-color: var(--pn-ink);\n  }\n}\n\n.pn-btn-ghost {\n  background: transparent;\n  color: var(--pn-paper);\n  border-color: rgba(246, 243, 236, 0.44);\n}\n\n.pn-btn-ghost::before {\n  background: var(--pn-paper);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-btn-ghost:hover {\n    color: var(--pn-ink);\n    border-color: var(--pn-paper);\n  }\n}\n\n.pn-btn-ghost-dark {\n  background: transparent;\n  color: var(--pn-paper);\n  border-color: rgba(246, 243, 236, 0.32);\n}\n\n.pn-btn-ghost-dark::before {\n  background: var(--pn-paper);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-btn-ghost-dark:hover {\n    color: var(--pn-ink);\n  }\n}\n\n.pn-btn-ink {\n  background: var(--pn-ink);\n  color: var(--pn-white);\n  border-color: var(--pn-ink);\n}\n\n.pn-btn-ink::before {\n  background: var(--pn-safelight);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-btn-ink:hover {\n    border-color: var(--pn-safelight);\n  }\n}\n\n.pn-btn-light-outline {\n  background: transparent;\n  color: var(--pn-paper);\n  border-color: var(--pn-paper);\n}\n\n.pn-btn-light-outline::before {\n  background: var(--pn-paper);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-btn-light-outline:hover {\n    color: var(--pn-ink);\n  }\n}\n\n/* Telemetry bar & scroll cue */\n.pn-telemetry {\n  position: absolute;\n  left: max(24px, calc((100vw - 1360px) / 2 + 20px));\n  bottom: 28px;\n  z-index: 8;\n  display: flex;\n  gap: 24px;\n  padding: 10px 16px;\n  background: rgba(24, 6, 5, 0.78);\n  border: 1px solid rgba(246, 243, 236, 0.22);\n  color: var(--pn-paper);\n  font-family: var(--font-pn-mono), monospace;\n}\n\n.pn-telemetry span {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n\n.pn-telemetry small {\n  font-size: 9px;\n  letter-spacing: 0.1em;\n  color: var(--pn-fog);\n}\n\n.pn-telemetry strong {\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--pn-ember);\n}\n\n.pn-scroll-cue {\n  position: absolute;\n  right: 70px;\n  bottom: 32px;\n  z-index: 8;\n  display: inline-flex;\n  align-items: center;\n  gap: 12px;\n  padding: 6px 12px;\n  background: rgba(24, 6, 5, 0.72);\n  border: 1px solid rgba(246, 243, 236, 0.16);\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 10px;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--pn-paper);\n}\n\n.pn-scroll-line {\n  display: block;\n  width: 36px;\n  height: 1px;\n  background: var(--pn-ember);\n  animation: pn-pulse-line 2.2s var(--pn-ease) infinite;\n}\n\n@keyframes pn-pulse-line {\n  0%, 100% { transform: scaleX(1); transform-origin: left; opacity: 0.9; }\n  50% { transform: scaleX(0.45); transform-origin: left; opacity: 0.35; }\n}\n\n/* -------------------------------------------------------------------------- */\n/* Shared Lightbox Section Shell                                              */\n/* -------------------------------------------------------------------------- */\n\n.pn-section {\n  padding: 112px 0;\n  scroll-margin-top: 64px;\n  background: var(--pn-paper);\n  color: var(--pn-ink);\n  border-top: 1px solid var(--pn-rule);\n}\n\n.pn-sheet {\n  background: var(--pn-sheet);\n}\n\n.pn-section-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 32px;\n  margin-bottom: 44px;\n}\n\n.pn-kicker {\n  margin: 0 0 10px;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 12px;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--pn-safelight-ink);\n}\n\n.pn-kicker-light {\n  color: var(--pn-ember);\n}\n\n.pn-section-title {\n  margin: 0;\n  font-family: var(--font-pn-display), sans-serif;\n  font-size: clamp(46px, 6vw, 78px);\n  font-weight: 800;\n  line-height: 0.94;\n  text-transform: uppercase;\n  letter-spacing: -0.005em;\n}\n\n.pn-reveal {\n  opacity: 0;\n  transform: translateY(22px);\n  transition: opacity 0.65s var(--pn-ease), transform 0.65s var(--pn-ease);\n}\n\n.pn-reveal.is-visible {\n  opacity: 1;\n  transform: translateY(0);\n}\n\n/* -------------------------------------------------------------------------- */\n/* Push / Pull Exposure Bench                                                 */\n/* -------------------------------------------------------------------------- */\n\n.pn-lab-props {\n  display: flex;\n  align-items: flex-end;\n  gap: 18px;\n  flex-shrink: 0;\n}\n\n.pn-lab-props picture {\n  width: 76px;\n}\n\n.pn-lab-props picture:last-child {\n  width: 82px;\n}\n\n.pn-prop-img {\n  width: 100%;\n  height: auto;\n  display: block;\n  object-fit: contain;\n}\n\n.pn-stock-tabs {\n  position: relative;\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  border-top: 1px solid var(--pn-rule);\n  border-bottom: 1px solid var(--pn-rule);\n  margin-bottom: 36px;\n}\n\n.pn-stock-tab {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 4px;\n  padding: 18px 16px;\n  background: transparent;\n  border: 0;\n  color: var(--pn-slate);\n  font-family: var(--font-pn-sans), sans-serif;\n  font-size: 16px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: color 0.25s var(--pn-ease);\n}\n\n.pn-stock-tab[data-active=\"true\"] {\n  color: var(--pn-ink);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-stock-tab:hover {\n    color: var(--pn-ink);\n  }\n}\n\n.pn-stock-indicator {\n  position: absolute;\n  left: 0;\n  bottom: -1px;\n  width: 33.3333%;\n  height: 2.5px;\n  background: var(--pn-safelight);\n  transition: transform 0.34s var(--pn-ease);\n}\n\n.pn-lab-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);\n  gap: 40px;\n  align-items: start;\n}\n\n.pn-exposure-frame {\n  position: relative;\n  background: var(--pn-ink);\n  padding: 12px 12px 34px;\n  overflow: hidden;\n  cursor: crosshair;\n}\n\n.pn-exposure-img {\n  width: 100%;\n  height: auto;\n  display: block;\n  aspect-ratio: 3 / 2;\n  object-fit: cover;\n}\n\n.pn-expose-shutter {\n  position: absolute;\n  inset: 0;\n  background: var(--pn-white);\n  pointer-events: none;\n  animation: pn-shutter-blink 0.28s var(--pn-ease) forwards;\n}\n\n@keyframes pn-shutter-blink {\n  from { opacity: 0.48; }\n  to { opacity: 0; }\n}\n\n.pn-loupe-lens {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 168px;\n  height: 168px;\n  border-radius: 50%;\n  border: 6px solid var(--pn-ink);\n  box-shadow: 0 12px 32px rgba(18, 14, 13, 0.45), inset 0 0 0 1.5px rgba(246, 243, 236, 0.55);\n  background-repeat: no-repeat;\n  background-size: 260% 260%;\n  pointer-events: none;\n  z-index: 5;\n}\n\n.pn-loupe-cross {\n  position: absolute;\n  inset: 50% auto auto 50%;\n  width: 18px;\n  height: 18px;\n  transform: translate(-50%, -50%);\n  border: 1px solid rgba(242, 140, 40, 0.72);\n  border-radius: 50%;\n}\n\n.pn-frame-edge-bar {\n  position: absolute;\n  left: 12px;\n  right: 12px;\n  bottom: 9px;\n  display: flex;\n  justify-content: space-between;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 10px;\n  letter-spacing: 0.1em;\n  color: var(--pn-ember);\n}\n\n.pn-loupe-hint {\n  margin: 12px 0 0;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  color: var(--pn-slate);\n}\n\n.pn-stop-rail {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 10px;\n  margin-bottom: 28px;\n}\n\n.pn-stop-btn {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  padding: 14px 16px;\n  background: var(--pn-white);\n  border: 1px solid var(--pn-rule);\n  color: var(--pn-ink);\n  font-family: var(--font-pn-mono), monospace;\n  cursor: pointer;\n  transition: transform 0.12s var(--pn-ease), border-color 0.2s var(--pn-ease), background-color 0.2s var(--pn-ease), color 0.2s var(--pn-ease);\n}\n\n.pn-stop-btn strong {\n  font-size: 13px;\n  letter-spacing: 0.06em;\n}\n\n.pn-stop-btn span {\n  font-size: 11px;\n  color: var(--pn-slate);\n}\n\n.pn-stop-btn[data-active=\"true\"] {\n  background: var(--pn-ink);\n  border-color: var(--pn-ink);\n  color: var(--pn-white);\n}\n\n.pn-stop-btn[data-active=\"true\"] span {\n  color: var(--pn-ember);\n}\n\n.pn-stop-btn:active {\n  transform: translateY(1px);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-stop-btn:hover {\n    border-color: var(--pn-ink);\n  }\n}\n\n.pn-recipe-ledger {\n  margin: 0 0 22px;\n  border-top: 1px solid var(--pn-rule);\n}\n\n.pn-recipe-ledger > div {\n  display: flex;\n  justify-content: space-between;\n  padding: 13px 0;\n  border-bottom: 1px solid var(--pn-rule);\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 13px;\n}\n\n.pn-recipe-ledger dt {\n  color: var(--pn-slate);\n  text-transform: uppercase;\n  font-size: 11px;\n  letter-spacing: 0.08em;\n}\n\n.pn-recipe-ledger dd {\n  margin: 0;\n  font-weight: 500;\n}\n\n.pn-recipe-note {\n  margin: 0 0 28px;\n  font-size: 16px;\n  line-height: 1.5;\n  color: var(--pn-slate);\n}\n\n.pn-recipe-action {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  flex-wrap: wrap;\n}\n\n.pn-recipe-price {\n  display: flex;\n  flex-direction: column;\n}\n\n.pn-recipe-price span {\n  font-family: var(--font-pn-display), sans-serif;\n  font-size: 46px;\n  font-weight: 800;\n  line-height: 1;\n}\n\n.pn-recipe-price small {\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  color: var(--pn-slate);\n}\n\n/* -------------------------------------------------------------------------- */\n/* Archival Contact Sheet Proof Grid                                          */\n/* -------------------------------------------------------------------------- */\n\n.pn-sheet-head-right {\n  display: flex;\n  align-items: flex-end;\n  gap: 24px;\n}\n\n.pn-sheet-props {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.pn-sheet-props picture:first-child {\n  width: 112px;\n}\n\n.pn-sheet-props picture:last-child {\n  width: 96px;\n}\n\n.pn-sheet-meta {\n  margin: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 4px;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 12px;\n  color: var(--pn-slate);\n}\n\n.pn-sheet-meta strong {\n  color: var(--pn-safelight-ink);\n  white-space: nowrap;\n}\n\n.pn-sheet-board {\n  background: var(--pn-ink);\n  padding: 16px 20px;\n}\n\n.pn-sheet-holes {\n  height: 14px;\n  background-image: repeating-linear-gradient(\n    90deg,\n    var(--pn-paper) 0 12px,\n    transparent 12px 26px\n  );\n  opacity: 0.22;\n  margin: 4px 0 16px;\n}\n\n.pn-sheet-holes:last-child {\n  margin: 16px 0 4px;\n}\n\n.pn-sheet-grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 20px;\n}\n\n.pn-plate-cell {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.pn-plate-trigger {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  cursor: zoom-in;\n  overflow: hidden;\n  display: block;\n}\n\n.pn-plate-img {\n  width: 100%;\n  height: auto;\n  display: block;\n  aspect-ratio: 3 / 2;\n  object-fit: cover;\n  transition: transform 0.55s var(--pn-ease);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-plate-trigger:hover .pn-plate-img {\n    transform: scale(1.035);\n  }\n}\n\n.pn-grease-btn {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 8px 6px;\n  background: transparent;\n  border: 0;\n  color: var(--pn-paper);\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  cursor: pointer;\n  transition: opacity 0.2s var(--pn-ease);\n}\n\n.pn-grease-num {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 44px;\n  height: 24px;\n  color: var(--pn-ember);\n  font-weight: 500;\n}\n\n.pn-grease-oval {\n  position: absolute;\n  inset: -4px -8px;\n  width: calc(100% + 16px);\n  height: calc(100% + 8px);\n  fill: none;\n  stroke: var(--pn-safelight);\n  stroke-width: 2.6;\n  stroke-linecap: round;\n  stroke-dasharray: 160;\n  stroke-dashoffset: 160;\n  transition: stroke-dashoffset 0.38s var(--pn-ease);\n}\n\n.pn-grease-oval[data-drawn=\"true\"] {\n  stroke-dashoffset: 0;\n}\n\n.pn-plate-title {\n  flex: 1;\n  text-align: left;\n  font-family: var(--font-pn-sans), sans-serif;\n  font-size: 13px;\n  color: var(--pn-paper);\n}\n\n.pn-plate-price {\n  color: var(--pn-fog);\n}\n\n.pn-plate-cell[data-marked=\"true\"] .pn-plate-price {\n  color: var(--pn-error-dark);\n}\n\n/* Lightbox Modal */\n.pn-lightbox-backdrop {\n  position: fixed;\n  inset: 0;\n  z-index: 160;\n  background: rgba(18, 14, 13, 0.92);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n}\n\n.pn-lightbox-dialog {\n  width: min(1040px, 100%);\n  background: var(--pn-darkroom);\n  color: var(--pn-paper);\n  border: 1px solid rgba(246, 243, 236, 0.22);\n  padding: 20px;\n  outline: none;\n}\n\n.pn-lightbox-top {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  margin-bottom: 14px;\n  color: var(--pn-fog);\n}\n\n.pn-lightbox-close {\n  background: transparent;\n  border: 1px solid rgba(246, 243, 236, 0.3);\n  color: var(--pn-paper);\n  padding: 6px 12px;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.08em;\n  cursor: pointer;\n}\n\n.pn-lightbox-img {\n  width: 100%;\n  max-height: 66svh;\n  object-fit: contain;\n  display: block;\n  background: var(--pn-ink);\n}\n\n.pn-lightbox-bottom {\n  margin-top: 16px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  flex-wrap: wrap;\n}\n\n.pn-lightbox-title {\n  margin: 0;\n  font-family: var(--font-pn-display), sans-serif;\n  font-size: 38px;\n  font-weight: 800;\n  text-transform: uppercase;\n}\n\n.pn-lightbox-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n/* -------------------------------------------------------------------------- */\n/* Mail-In Order Slip & Darkroom Closing Bench                                */\n/* -------------------------------------------------------------------------- */\n\n.pn-order {\n  position: relative;\n  padding: 116px 0;\n  scroll-margin-top: 64px;\n  background: var(--pn-darkroom);\n  color: var(--pn-paper);\n  overflow: hidden;\n}\n\n.pn-order-bg {\n  position: absolute;\n  inset: 0;\n  z-index: 0;\n}\n\n.pn-order-bg-img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n\n.pn-order-scrim {\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(\n    90deg,\n    rgba(24, 6, 5, 0.94) 0%,\n    rgba(24, 6, 5, 0.88) 48%,\n    rgba(24, 6, 5, 0.34) 100%\n  );\n}\n\n.pn-order-grid {\n  position: relative;\n  z-index: 2;\n  display: grid;\n  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);\n  gap: 48px;\n  align-items: end;\n}\n\n.pn-order-title {\n  margin: 0 0 32px;\n  font-family: var(--font-pn-display), sans-serif;\n  font-size: clamp(54px, 7vw, 92px);\n  font-weight: 900;\n  line-height: 0.9;\n  text-transform: uppercase;\n}\n\n.pn-builder {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 24px;\n  background: rgba(43, 10, 7, 0.72);\n  border: 1px solid rgba(246, 243, 236, 0.2);\n}\n\n.pn-builder-row {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.pn-field-label {\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  letter-spacing: 0.09em;\n  text-transform: uppercase;\n  color: var(--pn-fog);\n}\n\n.pn-seg {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 8px;\n}\n\n.pn-seg-3 {\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n\n.pn-seg-4 {\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n}\n\n.pn-seg button {\n  height: 40px;\n  padding: 0 10px;\n  background: transparent;\n  border: 1px solid rgba(246, 243, 236, 0.24);\n  color: var(--pn-paper);\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  cursor: pointer;\n  transition: background-color 0.2s var(--pn-ease), border-color 0.2s var(--pn-ease), transform 0.12s var(--pn-ease);\n}\n\n.pn-seg button[data-active=\"true\"] {\n  background: var(--pn-paper);\n  color: var(--pn-ink);\n  border-color: var(--pn-paper);\n  font-weight: 500;\n}\n\n.pn-seg button:active {\n  transform: translateY(1px);\n}\n\n.pn-check-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  font-size: 14px;\n  color: var(--pn-paper);\n  cursor: pointer;\n}\n\n.pn-check-row input {\n  width: 16px;\n  height: 16px;\n  accent-color: var(--pn-safelight);\n}\n\n.pn-builder-footer {\n  padding-top: 16px;\n  border-top: 1px solid rgba(246, 243, 236, 0.2);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 14px;\n  flex-wrap: wrap;\n}\n\n.pn-qty-box {\n  display: inline-flex;\n  align-items: center;\n  border: 1px solid rgba(246, 243, 236, 0.28);\n}\n\n.pn-qty-box button {\n  width: 36px;\n  height: 40px;\n  background: transparent;\n  border: 0;\n  color: var(--pn-paper);\n  font-size: 16px;\n  cursor: pointer;\n}\n\n.pn-qty-box span {\n  min-width: 28px;\n  text-align: center;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 13px;\n}\n\n.pn-unit-total {\n  display: flex;\n  flex-direction: column;\n}\n\n.pn-unit-total strong {\n  font-family: var(--font-pn-display), sans-serif;\n  font-size: 38px;\n  font-weight: 800;\n  line-height: 1;\n}\n\n.pn-unit-total small {\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  color: var(--pn-ember);\n}\n\n.pn-mailer-form {\n  margin-top: 26px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.pn-mailer-row {\n  display: flex;\n  gap: 10px;\n}\n\n.pn-mailer-row input {\n  flex: 1;\n  min-width: 0;\n  height: 46px;\n  padding: 0 14px;\n  background: rgba(24, 6, 5, 0.8);\n  border: 1px solid rgba(246, 243, 236, 0.34);\n  color: var(--pn-paper);\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 13px;\n}\n\n.pn-mailer-row input::placeholder {\n  color: var(--pn-fog);\n}\n\n.pn-form-error {\n  margin: 0;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 12px;\n  color: var(--pn-error-dark);\n}\n\n.pn-ticket {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 14px 16px;\n  background: var(--pn-paper);\n  color: var(--pn-ink);\n  border-left: 4px solid var(--pn-safelight);\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 12px;\n}\n\n.pn-ticket strong {\n  font-size: 18px;\n  letter-spacing: 0.08em;\n}\n\n.pn-order-spacer {\n  min-height: 1px;\n}\n\n/* -------------------------------------------------------------------------- */\n/* Footer                                                                     */\n/* -------------------------------------------------------------------------- */\n\n.pn-footer {\n  background: var(--pn-ink);\n  color: var(--pn-paper);\n  padding: 72px 0 36px;\n  border-top: 1px solid rgba(246, 243, 236, 0.14);\n}\n\n.pn-footer-grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 32px;\n  margin-bottom: 48px;\n}\n\n.pn-footer-col {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  font-size: 14px;\n  color: var(--pn-fog);\n}\n\n.pn-footer-col p {\n  margin: 0;\n}\n\n.pn-footer-col a {\n  color: var(--pn-paper);\n  text-decoration: none;\n  width: fit-content;\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .pn-footer-col a:hover {\n    color: var(--pn-ember);\n  }\n}\n\n.pn-footer-wordmark-wrap {\n  overflow: hidden;\n  border-top: 1px solid rgba(246, 243, 236, 0.12);\n  padding-top: 18px;\n}\n\n.pn-footer-wordmark {\n  display: block;\n  font-family: var(--font-pn-display), sans-serif;\n  font-size: clamp(72px, 19vw, 250px);\n  font-weight: 900;\n  line-height: 0.82;\n  letter-spacing: 0.04em;\n  color: var(--pn-paper);\n}\n\n.pn-footer-bottom {\n  margin-top: 22px;\n  display: flex;\n  justify-content: space-between;\n  gap: 16px;\n  flex-wrap: wrap;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  color: var(--pn-fog);\n}\n\n/* -------------------------------------------------------------------------- */\n/* Slide-Over Slip Drawer                                                     */\n/* -------------------------------------------------------------------------- */\n\n.pn-drawer-backdrop {\n  position: fixed;\n  inset: 0;\n  z-index: 150;\n  background: rgba(18, 14, 13, 0.65);\n  display: flex;\n  justify-content: flex-end;\n}\n\n.pn-drawer {\n  width: min(440px, 100%);\n  height: 100%;\n  background: var(--pn-darkroom);\n  color: var(--pn-paper);\n  border-left: 1px solid rgba(246, 243, 236, 0.18);\n  display: flex;\n  flex-direction: column;\n}\n\n.pn-drawer-head {\n  padding: 22px 24px;\n  border-bottom: 1px solid rgba(246, 243, 236, 0.14);\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.pn-drawer-title {\n  margin: 4px 0 0;\n  font-family: var(--font-pn-display), sans-serif;\n  font-size: 36px;\n  font-weight: 800;\n  text-transform: uppercase;\n  line-height: 1;\n}\n\n.pn-drawer-body {\n  flex: 1;\n  overflow-y: auto;\n  padding: 24px;\n}\n\n.pn-drawer-empty {\n  margin: 0;\n  color: var(--pn-fog);\n  line-height: 1.55;\n}\n\n.pn-drawer-list {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n}\n\n.pn-drawer-item {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  padding-bottom: 16px;\n  border-bottom: 1px solid rgba(246, 243, 236, 0.12);\n}\n\n.pn-drawer-item strong {\n  display: block;\n  font-size: 15px;\n}\n\n.pn-drawer-item small {\n  display: block;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  color: var(--pn-fog);\n  margin: 4px 0;\n}\n\n.pn-drawer-unit {\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  color: var(--pn-ember);\n}\n\n.pn-drawer-item-ctrl {\n  display: inline-flex;\n  align-items: center;\n  border: 1px solid rgba(246, 243, 236, 0.28);\n}\n\n.pn-drawer-item-ctrl button {\n  width: 30px;\n  height: 32px;\n  background: transparent;\n  border: 0;\n  color: var(--pn-paper);\n  cursor: pointer;\n}\n\n.pn-drawer-item-ctrl span {\n  min-width: 24px;\n  text-align: center;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 12px;\n}\n\n.pn-drawer-foot {\n  padding: 20px 24px 28px;\n  border-top: 1px solid rgba(246, 243, 236, 0.16);\n}\n\n.pn-drawer-sum {\n  display: flex;\n  justify-content: space-between;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 12px;\n  color: var(--pn-fog);\n  margin-bottom: 8px;\n}\n\n.pn-drawer-sum-total {\n  color: var(--pn-paper);\n  font-size: 14px;\n  align-items: baseline;\n}\n\n.pn-drawer-sum-total strong {\n  font-family: var(--font-pn-display), sans-serif;\n  font-size: 40px;\n  font-weight: 800;\n  line-height: 1;\n}\n\n.pn-drawer-note {\n  margin: 12px 0 0;\n  font-family: var(--font-pn-mono), monospace;\n  font-size: 11px;\n  color: var(--pn-fog);\n}\n\n/* Focus accessibility */\n.pn-root :is(a, button, input):focus-visible {\n  outline: 2px solid var(--pn-ember);\n  outline-offset: 2px;\n}\n\n/* -------------------------------------------------------------------------- */\n/* Responsive & Reduced Motion                                                */\n/* -------------------------------------------------------------------------- */\n\n@media (max-width: 960px) {\n  .pn-lab-grid,\n  .pn-order-grid {\n    grid-template-columns: 1fr;\n  }\n  .pn-sheet-grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .pn-order-props {\n    justify-content: flex-start;\n  }\n  .pn-nav {\n    display: none;\n  }\n  .pn-scroll-cue {\n    display: none;\n  }\n}\n\n@media (max-width: 640px) {\n  .pn-container {\n    width: calc(100% - 32px);\n  }\n  .pn-section {\n    padding: 72px 0;\n  }\n  .pn-section-head {\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 16px;\n  }\n  .pn-sheet-meta {\n    align-items: flex-start;\n  }\n  .pn-sheet-grid {\n    grid-template-columns: 1fr;\n  }\n  .pn-stock-tabs {\n    grid-template-columns: 1fr;\n  }\n  .pn-stock-indicator {\n    display: none;\n  }\n  .pn-seg-3 {\n    grid-template-columns: 1fr;\n  }\n  .pn-seg-4 {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .pn-mailer-row {\n    flex-direction: column;\n  }\n  .pn-footer-grid {\n    grid-template-columns: 1fr;\n  }\n  .pn-sprocket-rail {\n    right: 4px;\n    width: 18px;\n    opacity: 0.36;\n  }\n  .pn-status-pill {\n    display: none;\n  }\n  .pn-beat-overlay {\n    padding: 120px 34px 96px 16px;\n  }\n  .pn-beat-content {\n    margin-left: 0;\n    width: 100%;\n  }\n  .pn-telemetry {\n    left: 16px;\n    bottom: 18px;\n    gap: 14px;\n    padding: 8px 12px;\n  }\n  .pn-sheet-props,\n  .pn-lab-props {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .pn-track {\n    height: auto !important;\n  }\n  .pn-stage {\n    position: static !important;\n    height: auto !important;\n    overflow: visible !important;\n  }\n  .pn-canvas-wrap,\n  .pn-sprocket-rail,\n  .pn-telemetry,\n  .pn-scroll-cue,\n  .pn-beat-rail {\n    display: none !important;\n  }\n  .pn-beat-overlay {\n    position: relative !important;\n    min-height: 78svh;\n    opacity: 1 !important;\n    transform: none !important;\n    pointer-events: auto !important;\n  }\n  .pn-still-sequence {\n    display: block !important;\n  }\n  .pn-scrim-light {\n    opacity: 1 !important;\n  }\n  .pn-reveal {\n    opacity: 1 !important;\n    transform: none !important;\n    transition: none !important;\n  }\n  .pn-scroll-line {\n    animation: none !important;\n  }\n  .pn-header,\n  .pn-btn,\n  .pn-btn::before,\n  .pn-plate-img,\n  .pn-grease-oval,\n  .pn-beat-underline,\n  .pn-stock-indicator {\n    transition: none !important;\n  }\n}"
+    },
+    {
+      "id": "panchro-runtime-1",
+      "location": "footer",
+      "title": "PANCHRO Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 344,
+      "description": "Loads lenis in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "lenis"
+      ],
+      "code": "// PANCHRO — Webflow Custom Code Runtime Bridge\n// Dependencies: lenis\nimport Lenis from \"https://cdn.jsdelivr.net/npm/lenis@1.3.27/+esm\";\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  const lenis = new Lenis({ autoRaf: true });\n  window.__openlandingLenis = lenis;\n}"
+    }
+  ]
+}

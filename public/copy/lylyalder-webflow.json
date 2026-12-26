@@ -129,8 +129,40 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Build a complete, responsive, interaction-rich landing page for **Löyly & Alder** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.",
+      "title": "Header & Hero (`Header.tsx`, `Logo.tsx`, `HeroSection.tsx`, `MagneticButton.tsx`)",
+      "summary": "Minimal sticky header with custom `Logo` and full-bleed architectural sauna hero paired with scroll-linked thermal atmosphere (`hooks/use-thermal-scroll.ts`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Thermal Lab (`ThermalLabSection.tsx`, `CountUpMetric.tsx`)",
+      "summary": "Interactive contrast-therapy study exploring sauna heat (`90 °C`), cold plunge (`4 °C`), and recovery cycles with animated numeric readouts.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Cabin Series & Material Tour (`CabinSeriesSection.tsx`, `MaterialTourSection.tsx`, `SiteImage.tsx`)",
+      "summary": "Curated architectural sauna models (panoramic glass, barrel, and courtyard suites) paired with tactile material studies of Nordic thermowood, olivine diabase stones, and cedar joinery.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Interactive Suite Configurator & Drawers (`ConfiguratorSection.tsx`, `Drawers.tsx`, `lib/thermal-config.ts`)",
+      "summary": "Pure, unit-tested configurator (`thermal-config.ts`) for selecting cabin size, stove type, glazing, and cold-plunge pairing with live pricing, footprint specs, and slide-over inquiry/spec drawers.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Installations & Footer (`InstallationsSection.tsx`, `CodedFooter.tsx`)",
+      "summary": "Lakeside and Nordic architectural installations above a clean colophon footer.",
       "deliveryMode": "native-whtml",
       "cssSelectors": []
     }

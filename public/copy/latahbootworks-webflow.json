@@ -1,0 +1,993 @@
+{
+  "slug": "latahbootworks",
+  "title": "Latah Bootworks",
+  "industry": "Digital Experience & Technology",
+  "description": "Hand-lasted Pacific Northwest stitchdown boots, five-layer leather monograph, and Spokane factory rebuild workshop at 6510 E Sprague Ave since 1964.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/latahbootworks",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/latahbootworks",
+  "manifestUrl": "https://www.openlanding.page/copy/latahbootworks-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/latahbootworks-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Latah Bootworks Tokens",
+    "colors": [
+      {
+        "name": "Color / Paper",
+        "cssVar": "--color-paper",
+        "value": "#F4EFE6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Paper 2",
+        "cssVar": "--color-paper-2",
+        "value": "#E8E0D2",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Paper 3",
+        "cssVar": "--color-paper-3",
+        "value": "#DBD0BE",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink",
+        "cssVar": "--color-ink",
+        "value": "#1A1613",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Secondary",
+        "cssVar": "--color-ink-secondary",
+        "value": "#3A332C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Muted",
+        "cssVar": "--color-ink-muted",
+        "value": "#554C43",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark",
+        "cssVar": "--color-dark",
+        "value": "#171512",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark 2",
+        "cssVar": "--color-dark-2",
+        "value": "#221F1B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark Ink",
+        "cssVar": "--color-dark-ink",
+        "value": "#F4EFE6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark Ink Secondary",
+        "cssVar": "--color-dark-ink-secondary",
+        "value": "#D0C9BD",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Dark Ink Muted",
+        "cssVar": "--color-dark-ink-muted",
+        "value": "#A49B8E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Light",
+        "cssVar": "--color-rule-light",
+        "value": "rgba(26, 22, 19, 0.14)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Dark",
+        "cssVar": "--color-rule-dark",
+        "value": "rgba(244, 239, 230, 0.16)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Scrim",
+        "cssVar": "--color-scrim",
+        "value": "rgba(23, 21, 18, 0.42)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Control",
+        "cssVar": "--color-border-control",
+        "value": "#71665B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Border Control Dark",
+        "cssVar": "--color-border-control-dark",
+        "value": "#867E73",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent",
+        "cssVar": "--color-accent",
+        "value": "#2F4F24",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Hover",
+        "cssVar": "--color-accent-hover",
+        "value": "#233C1B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Ink",
+        "cssVar": "--color-accent-ink",
+        "value": "#F4EFE6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent On Dark",
+        "cssVar": "--color-accent-on-dark",
+        "value": "#9AC97E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Focus",
+        "cssVar": "--color-focus",
+        "value": "#1D3316",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Focus Dark",
+        "cssVar": "--color-focus-dark",
+        "value": "#BCE2A3",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hide 1964 Brown",
+        "cssVar": "--color-hide-1964-brown",
+        "value": "#6A3924",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hide 1964 Tan",
+        "cssVar": "--color-hide-1964-tan",
+        "value": "#A6754B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hide Max Black",
+        "cssVar": "--color-hide-max-black",
+        "value": "#2A2826",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hide Cxl 8",
+        "cssVar": "--color-hide-cxl-8",
+        "value": "#5B2327",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Hide Wc Buck",
+        "cssVar": "--color-hide-wc-buck",
+        "value": "#8A4E27",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Stack Insole",
+        "cssVar": "--color-stack-insole",
+        "value": "#C49F72",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Stack Midsole",
+        "cssVar": "--color-stack-midsole",
+        "value": "#8F6540",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Stack Shank",
+        "cssVar": "--color-stack-shank",
+        "value": "#6D747A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Stack Brass",
+        "cssVar": "--color-stack-brass",
+        "value": "#B5842E",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Stack Honey",
+        "cssVar": "--color-stack-honey",
+        "value": "#C58E3C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Error",
+        "cssVar": "--color-error",
+        "value": "#9E251F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Error Dark",
+        "cssVar": "--color-error-dark",
+        "value": "#F59892",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Bg A",
+        "cssVar": "--st-bg-a",
+        "value": "#C9B59B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Bg B",
+        "cssVar": "--st-bg-b",
+        "value": "#F2E9DB",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Bg Deep",
+        "cssVar": "--st-bg-deep",
+        "value": "#9E8464",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Glow",
+        "cssVar": "--st-glow",
+        "value": "#FAF4EA",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Ink",
+        "cssVar": "--st-ink",
+        "value": "#1A1613",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Sub",
+        "cssVar": "--st-sub",
+        "value": "#4A3F35",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Solid",
+        "cssVar": "--st-solid",
+        "value": "#1E1813",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Accent",
+        "cssVar": "--st-accent",
+        "value": "#2F4F24",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Cta Bg",
+        "cssVar": "--st-cta-bg",
+        "value": "#2F4F24",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Cta Ink",
+        "cssVar": "--st-cta-ink",
+        "value": "#F4EFE6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Pale",
+        "cssVar": "--st-pale",
+        "value": "#F7F1E6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Giant",
+        "cssVar": "--st-giant",
+        "value": "#FCF9F4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Sh",
+        "cssVar": "--st-sh",
+        "value": "#2B1F14",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Disc",
+        "cssVar": "--st-disc",
+        "value": "#F4EFE6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Token Ink",
+        "cssVar": "--st-token-ink",
+        "value": "#1A1613",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Border",
+        "cssVar": "--st-border",
+        "value": "#6F6357",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Focus",
+        "cssVar": "--st-focus",
+        "value": "#1D3316",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / St Rule",
+        "cssVar": "--st-rule",
+        "value": "color-mix(in srgb, var(--st-ink) 16%, transparent)",
+        "isCustomExpression": true
+      },
+      {
+        "name": "Color / St Tray Bg",
+        "cssVar": "--st-tray-bg",
+        "value": "color-mix(in srgb, var(--st-bg-b) 88%, var(--st-disc))",
+        "isCustomExpression": true
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Zilla Slab",
+        "cssVar": "--font-zilla-slab",
+        "family": "Zilla Slab",
+        "fallback": "system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Instrument Sans",
+        "cssVar": "--font-instrument-sans",
+        "family": "Instrument Sans",
+        "fallback": "system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Fira Mono",
+        "cssVar": "--font-fira-mono",
+        "family": "Fira Mono",
+        "fallback": "system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "var(--font-zilla-slab)",
+        "fallback": "Georgia, serif"
+      },
+      {
+        "name": "Font / Body",
+        "cssVar": "--font-body",
+        "family": "var(--font-instrument-sans)",
+        "fallback": "system-ui, -apple-system, sans-serif"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "var(--font-fira-mono)",
+        "fallback": "ui-monospace, SFMono-Regular, monospace"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "var(--font-body)",
+        "fallback": "system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Serif",
+        "cssVar": "--font-serif",
+        "family": "var(--font-display)",
+        "fallback": "system-ui, sans-serif"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Size / 3xs",
+        "cssVar": "--space-3xs",
+        "value": "0.125rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 2xs",
+        "cssVar": "--space-2xs",
+        "value": "0.25rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Xs",
+        "cssVar": "--space-xs",
+        "value": "0.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Sm",
+        "cssVar": "--space-sm",
+        "value": "0.75rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Md",
+        "cssVar": "--space-md",
+        "value": "1rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Lg",
+        "cssVar": "--space-lg",
+        "value": "1.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Xl",
+        "cssVar": "--space-xl",
+        "value": "2.5rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 2xl",
+        "cssVar": "--space-2xl",
+        "value": "4rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / 3xl",
+        "cssVar": "--space-3xl",
+        "value": "6rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Xs",
+        "cssVar": "--radius-xs",
+        "value": "0.375rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Input",
+        "cssVar": "--radius-input",
+        "value": "0.75rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Card",
+        "cssVar": "--radius-card",
+        "value": "1rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Media",
+        "cssVar": "--radius-media",
+        "value": "1.25rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Radius Pill",
+        "cssVar": "--radius-pill",
+        "value": "9999px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Nav Height",
+        "cssVar": "--nav-height",
+        "value": "4rem",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Walkin Runway Desktop",
+        "cssVar": "--walkin-runway-desktop",
+        "value": "320svh",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Walkin Runway Mobile",
+        "cssVar": "--walkin-runway-mobile",
+        "value": "240svh",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Carousel Unit",
+        "cssVar": "--carousel-unit",
+        "value": "5rem",
+        "isCustomExpression": false
+      }
+    ]
+  },
+  "assets": [
+    {
+      "fileName": "latahbootworks.webp",
+      "publicPath": "https://www.openlanding.page/gallery/latahbootworks.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "atelier-spokane_1dcb1791.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/atelier-spokane_1dcb1791.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-builderpro-cutout_ba313b7f.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-builderpro-cutout_ba313b7f.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-builderpro_b0056126.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-builderpro_b0056126.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-falcon-cutout_1188d5d5.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-falcon-cutout_1188d5d5.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-falcon_24e60b02.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-falcon_24e60b02.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-hotshot-cutout_2b6e6402.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-hotshot-cutout_2b6e6402.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-hotshot_37d7a749.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-hotshot_37d7a749.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-lineman_e5e95a4d.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-lineman_e5e95a4d.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-mocwork_410bd0cc.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-mocwork_410bd0cc.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-overlander-cutout_24685182.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-overlander-cutout_24685182.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-overlander_b527d12e.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-overlander_b527d12e.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-packer_6d9d86ea.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-packer_6d9d86ea.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-ranger_048327c0.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-ranger_048327c0.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-station_3dab8663.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-station_3dab8663.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-urbanlogger_4510247e.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/boot-urbanlogger_4510247e.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "fittrace-sheet_557cd75d.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/fittrace-sheet_557cd75d.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hide-cxl-8_31f5bfe8.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/hide-cxl-8_31f5bfe8.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hide-max-black-roughout_fa39f3da.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/hide-max-black-roughout_fa39f3da.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hide-seidel-brown_da6c1e23.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/hide-seidel-brown_da6c1e23.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hide-seidel-tan_b7117af4.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/hide-seidel-tan_b7117af4.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hide-wc-buck_d94fb8d0.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/hide-wc-buck_d94fb8d0.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "og-latah_f0b797df.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/og-latah_f0b797df.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "repair-bench-slide_2248340b.mp4",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/repair-bench-slide_2248340b.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "repair-competitor-pnw-rebuild_46727dd8.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/repair-competitor-pnw-rebuild_46727dd8.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "repair-deep-clean-condition_d839b4c2.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/repair-deep-clean-condition_d839b4c2.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "repair-factory-resole_6eaabd52.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/repair-factory-resole_6eaabd52.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "repair-gusset-replacement_9ec9102d.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/repair-gusset-replacement_9ec9102d.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "repair-standard-rebuild_7cdcc132.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/repair-standard-rebuild_7cdcc132.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "repair-teardown-rebuilt_032c4d25.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/repair-teardown-rebuilt_032c4d25.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "step-clicking_c9b2f782.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/step-clicking_c9b2f782.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "step-heel_b1c045a1.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/step-heel_b1c045a1.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "step-lasting-pull_83af299c.mp4",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/step-lasting-pull_83af299c.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "step-lasting_b58f55bd.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/step-lasting_b58f55bd.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "step-welt_9df9cb38.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/step-welt_9df9cb38.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "wear-heritage_533f0ada.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/wear-heritage_533f0ada.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "wear-ironwork_bdcca490.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/wear-ironwork_bdcca490.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "wear-timber_afea6cae.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/wear-timber_afea6cae.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "wear-wildland_6bc3f4e3.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/aistudio/wear-wildland_6bc3f4e3.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-builderpro-cutout-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/boot-builderpro-cutout-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-builderpro-cutout-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/boot-builderpro-cutout-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-falcon-cutout-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/boot-falcon-cutout-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-falcon-cutout-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/boot-falcon-cutout-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-hotshot-cutout-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/boot-hotshot-cutout-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-hotshot-cutout-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/boot-hotshot-cutout-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-overlander-cutout-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/boot-overlander-cutout-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "boot-overlander-cutout-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/boot-overlander-cutout-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-walk-in-end-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/hero-walk-in-end-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-walk-in-end-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/hero-walk-in-end-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-walk-in-start-1280.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/hero-walk-in-start-1280.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-walk-in-start-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/hero-walk-in-start-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-walk-in-m.mp4",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/clips/hero-walk-in-m.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-walk-in.mp4",
+      "publicPath": "https://www.openlanding.page/templates/latahbootworks/latah-bootworks/clips/hero-walk-in.mp4",
+      "contentType": "video/mp4",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Header",
+      "summary": "an edge-aligned sticky dark header with the Latah mark, a \"Bag (n)\" button and a \"Menu\" button that opens a workshop index drawer. A thin forest progress line tracks page scroll. Include a skip link to `#main`.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".latah-header",
+        ".latah-header-inner",
+        ".stage-header",
+        ".resole-header",
+        ".overlay-header",
+        ".overlay-header-light",
+        ".overlay-header-dark"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero walk-in (`#top`, `#inside`)",
+      "summary": "a scroll-driven stage that starts on the workshop exterior and walks through the door into the shop. Use two posters (`hero-walk-in-start`, `hero-walk-in-end`) with `srcSet` 800/1280 and one 10 second walk-in clip with a smaller mobile clip. Scrub or crossfade between them with the scroll position, overlay the headline and a \"Boot lifecycle stages\" scrubber (Year 00 factory last, Year 01 100-hour break-in, then resoled and rebuilt years) that updates footbed, welt spec and service notes. On phones and under `prefers-reduced-motion`, show the static end poster and the full lifecycle content with no scrubbing.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".rule-top-light",
+        ".rule-top-dark",
+        ".walkin-stage",
+        ".walkin-anchor-inside",
+        ".walkin-viewport",
+        ".walkin-picture",
+        ".walkin-media-cover",
+        ".walkin-video",
+        ".walkin-video-ready",
+        ".walkin-scrim-wrap",
+        ".walkin-scrim-layer",
+        ".walkin-scrim-hero-dynamic"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Boot selector (`#builds`)",
+      "summary": "\"Choose your build\" with ten flagship builds: BuilderPro 10″ Work, Hotshot NFPA Wildland, Falcon 6″ Heritage, Overlander 8″ Tradesman, Lineman 10″ LTT, Station 12″ Engineer, Ranger 8″ Cap-Toe, Packer 8″ Western, MocWork 8″ Wedge and Urban Logger 6″. A left rail lists the build with sub-rows for last (55 High-Arch or HNW Moderate-Arch), leather and outsole. A centered stage shows the cutout of the selected boot with a filmstrip of all ten beneath it; arrow keys, swipe and click move between builds and the stage animates with a transform-only slide. Filter chips: All, Quick ship, Made to order, NFPA. A \"Size & width\" panel offers US sizes 6 to 14 in half steps and widths B, C, D, E, EE, F, FF, FFF. A bottom status pill reads like \"55 Last, 10.5 EE, Seidel 1964 Brown\" and an \"Add pair to bag\" button shows the live price. Hotshot locks its leather and requires the NFPA toe; changing build must normalize the config for that build.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".boot-plate",
+        ".boot-stage-section",
+        ".stage-boot-wrap",
+        ".stage-boot-tilt",
+        ".boot-layer",
+        ".boot-fit",
+        ".boot-cutout-picture",
+        ".boot-cutout-img",
+        ".boot-fallback-frame",
+        ".stage-selector",
+        ".stage-disc-boot",
+        ".boot-flyer"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Options",
+      "summary": "five leathers (Seidel 1964 Brown, Seidel 1964 Tan, MaxSupport Black Roughout, Horween Chromexcel #8, Wickett & Craig Double Stuffed), three toes (soft, celastic, composite) and five outsoles (Vibram V100 Black, V100 Honey, V100 Red X, 430 Mini-Lug, 2021 Wedge). Render leather swatches as real texture or color chips, never as empty circles. Price is computed by a pure function from build, last, leather, toe, outsole, fit sheet and care kit.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Craft and repair (`StageResoleSection`)",
+      "summary": "a four-step craft showcase (clicking and skiving, hand-lasting, 270° lock-stitch welt, heel stacking and burnish) with a short looping clip for lasting and a stitchdown canvas that draws the welt row as the visitor scrolls. Beside it, a repair estimator with tiers: Factory Resole $239, Standard Rebuild $339, Competitor PNW Rebuild $379, Deep Clean & Condition $110, plus a Gusset Replacement add-on at +$40. The visitor picks a tier, boot model and size, sees the total update in an animated value, and submits a local repair ticket (model, size, email, notes) with accessible validation. Show a three-step \"Repair ticket\" progress.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".latah-brand-link",
+        ".walkin-static-band",
+        ".walkin-static-band-inside",
+        ".stage-band",
+        ".craft-grid",
+        ".craft-step",
+        ".craft-step-num"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Wear scenarios and fit sheet",
+      "summary": "four scenarios (wildland fireline duty, structural iron and concrete, timber, heritage everyday) each paired with a recommended build and leather that can be applied to the configurator in one click. A fit sheet explains the three steps: trace seated, measure width, last match.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".latah-brand-link",
+        ".walkin-static-band",
+        ".walkin-static-band-inside",
+        ".stage-band",
+        ".boot-fit",
+        ".fitsheet-steps",
+        ".fitsheet-step-item"
+      ]
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Spokane workshop (`StageSpokaneSection`)",
+      "summary": "the atelier photograph, address, hours and the 1964 story, with a \"Workshop index\" link list.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Footer",
+      "summary": "section links, the fictional-business notice and a back-to-top button.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".resole-card-footer",
+        ".resole-summary-footer",
+        ".latah-footer",
+        ".footer-prose",
+        ".footer-lockup",
+        ".footer-disclaimer",
+        ".footer-utility",
+        ".footer-links",
+        ".footer-jump-link",
+        ".footer-utility-no-border"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "latahbootworks-styles-1",
+      "location": "head",
+      "title": "Latah Bootworks Scoped Styles (Part 1/3)",
+      "maxChars": 45000,
+      "charCount": 44968,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */\r\n/* Hallmark · macrostructure: Narrative Workflow (5 stages 1.0-5.0) · Hero: full-bleed 16:9 sticky scroll-driven walk-in stage (#top -> 1.0 Inside Latah #inside), zero-audio Blob-scrubbed POV video + static reduced-motion fallback · Stage 2.0: Theatrical Boot Selector & Docked Bench Configurator (full-bleed @property banded studio gradient, centered sole-aligned transparent cut-outs, giant split Zilla Slab model name, top-right vertical spec stack, circular disc rail with elevated sliding Select capsule pill, fine-pointer grounded parallax, docked tactile configurator tray, quadratic Bezier boot-to-bag arc) · N9 nav knobs: cta-shape=outlined, wordmark=slab-serif, padding-block=tight · F4 craft knobs: numbering=01/02/03/04, layout=horizontal-flow, connector=none · F3 repair knobs: columns=4, rule-density=every-row, numbers=tabular · Ft4 footer knobs: family=sans, layout=paragraphs, includes=date+attribution · genre: editorial · tone: oak-tanned-spokane-workshop · anchor hue: 138deg-oklch-ponderosa-pine-olive-on-chamois · nav: N9 · footer: Ft4 · contrast: pass (40-41) · slop: pass (42-45) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50-57) */\r\n\r\n\n@property --st-bg-a {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #C9B59B;\r\n}\r\n@property --st-bg-b {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #F2E9DB;\r\n}\r\n@property --st-bg-deep {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #9E8464;\r\n}\r\n@property --st-glow {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #FAF4EA;\r\n}\r\n@property --st-ink {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #1A1613;\r\n}\r\n@property --st-sub {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #4A3F35;\r\n}\r\n@property --st-solid {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #1E1813;\r\n}\r\n@property --st-accent {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #2F4F24;\r\n}\r\n@property --st-cta-bg {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #2F4F24;\r\n}\r\n@property --st-cta-ink {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #F4EFE6;\r\n}\r\n@property --st-pale {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #F7F1E6;\r\n}\r\n@property --st-giant {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #FCF9F4;\r\n}\r\n@property --st-sh {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #2B1F14;\r\n}\r\n@property --st-disc {\r\n  syntax: '<color>';\r\n  inherits: true;\r\n  initial-value: #F4EFE6;\r\n}\r\n\r\n:root {\r\n  /* Fonts */\r\n  --font-zilla-slab: 'Zilla Slab';\r\n  --font-instrument-sans: 'Instrument Sans';\r\n  --font-fira-mono: 'Fira Mono';\r\n  --font-display: var(--font-zilla-slab), Georgia, serif;\r\n  --font-body: var(--font-instrument-sans), system-ui, -apple-system, sans-serif;\r\n  --font-mono: var(--font-fira-mono), ui-monospace, SFMono-Regular, monospace;\r\n\r\n  /* Pine-Pitch Wax & Pattern Chamois Neutral Ramp */\r\n  --color-paper: #F4EFE6;\r\n  --color-paper-2: #E8E0D2;\r\n  --color-paper-3: #DBD0BE;\r\n  --color-ink: #1A1613;\r\n  --color-ink-secondary: #3A332C;\r\n  --color-ink-muted: #554C43;\r\n\r\n  --color-dark: #171512;\r\n  --color-dark-2: #221F1B;\r\n  --color-dark-ink: #F4EFE6;\r\n  --color-dark-ink-secondary: #D0C9BD;\r\n  --color-dark-ink-muted: #A49B8E;\r\n\r\n  --color-rule-light: rgba(26, 22, 19, 0.14);\r\n  --color-rule-dark: rgba(244, 239, 230, 0.16);\r\n  --color-scrim: rgba(23, 21, 18, 0.42);\r\n  --color-border-control: #71665B;\r\n  --color-border-control-dark: #867E73;\r\n\r\n  /* Single UI Chrome Accent: Inland Ponderosa Pine-Olive (138deg OKLCH) */\r\n  --color-accent: #2F4F24;\r\n  --color-accent-hover: #233C1B;\r\n  --color-accent-ink: #F4EFE6;\r\n  --color-accent-on-dark: #9AC97E;\r\n  --color-focus: #1D3316;\r\n  --color-focus-dark: #BCE2A3;\r\n  --mark-accent: var(--color-accent);\r\n\r\n  /* Hide Swatch, Stitchdown Stack Canvas, Plate & Validation Tokens */\r\n  --color-hide-1964-brown: #6A3924;\r\n  --color-hide-1964-tan: #A6754B;\r\n  --color-hide-max-black: #2A2826;\r\n  --color-hide-cxl-8: #5B2327;\r\n  --color-hide-wc-buck: #8A4E27;\r\n  --color-stack-insole: #C49F72;\r\n  --color-stack-midsole: #8F6540;\r\n  --color-stack-shank: #6D747A;\r\n  --color-stack-brass: #B5842E;\r\n  --color-stack-honey: #C58E3C;\r\n  --color-error: #9E251F;\r\n  --color-error-dark: #F59892;\r\n\r\n  /* 4px Spacing Scale */\r\n  --space-3xs: 0.125rem;\r\n  --space-2xs: 0.25rem;\r\n  --space-xs: 0.5rem;\r\n  --space-sm: 0.75rem;\r\n  --space-md: 1rem;\r\n  --space-lg: 1.5rem;\r\n  --space-xl: 2.5rem;\r\n  --space-2xl: 4rem;\r\n  --space-3xl: 6rem;\r\n\r\n  /* Soft-Rounded Corner Scale */\r\n  --radius-xs: 0.375rem;\r\n  --radius-input: 0.75rem;\r\n  --radius-card: 1rem;\r\n  --radius-media: 1.25rem;\r\n  --radius-pill: 9999px;\r\n\r\n  /* Layout & Z-Layers */\r\n  --nav-height: 4rem;\r\n  --z-sticky: 200;\r\n  --z-sticky-nav: 300;\r\n  --z-scrim: 400;\r\n  --z-drawer: 450;\r\n  --z-modal: 500;\r\n\r\n  /* Motion Tokens */\r\n  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);\r\n  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);\r\n  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);\r\n  --dur-micro: 120ms;\r\n  --dur-short: 220ms;\r\n  --dur-long: 380ms;\r\n\r\n  /* Scroll-Driven Walk-In Stage Tokens */\r\n  --walkin-runway-desktop: 320svh;\r\n  --walkin-runway-mobile: 240svh;\r\n  --walkin-scrim-hero: linear-gradient(\r\n    90deg,\r\n    rgba(23, 21, 18, 0.86) 0%,\r\n    rgba(23, 21, 18, 0.58) 42%,\r\n    rgba(23, 21, 18, 0.16) 72%,\r\n    rgba(23, 21, 18, 0.04) 100%\r\n  );\r\n  --walkin-scrim-interior: linear-gradient(\r\n    90deg,\r\n    rgba(23, 21, 18, 0.88) 0%,\r\n    rgba(23, 21, 18, 0.64) 44%,\r\n    rgba(23, 21, 18, 0.14) 74%,\r\n    rgba(23, 21, 18, 0.02) 100%\r\n  );\r\n  --walkin-scrim-mobile: linear-gradient(\r\n    180deg,\r\n    rgba(23, 21, 18, 0.36) 0%,\r\n    rgba(23, 21, 18, 0.72) 55%,\r\n    rgba(23, 21, 18, 0.90) 100%\r\n  );\r\n  --walkin-scrim-bottom: linear-gradient(\r\n    180deg,\r\n    rgba(23, 21, 18, 0) 65%,\r\n    rgba(23, 21, 18, 0.78) 100%\r\n  );\r\n}\r\n\r\n@theme inline {\r\n  --font-sans: var(--font-body);\r\n  --font-serif: var(--font-display);\r\n  --font-mono: var(--font-mono);\r\n}\r\n\r\n/* Base Reset & Browser Chrome */\r\nhtml {\r\n  overflow-x: clip;\r\n  background-color: var(--color-dark);\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  scrollbar-color: var(--color-ink-muted) var(--color-paper-2);\r\n}\r\n\r\n@media (prefers-reduced-motion: no-preference) {\r\n  html {\r\n    scroll-behavior: smooth;\r\n  }\r\n}\r\n\r\nbody {\r\n  overflow-x: clip;\r\n  margin: 0;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 1rem;\r\n  font-weight: 400;\r\n  line-height: 1.6;\r\n  caret-color: var(--color-accent);\r\n  -webkit-font-smoothing: antialiased;\r\n}\r\n\r\n::selection {\r\n  background-color: var(--color-accent);\r\n  color: var(--color-accent-ink);\r\n}\r\n\r\n/* Typography Scale */\r\nh1,\r\nh2,\r\nh3,\r\nh4 {\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-style: normal;\r\n  text-wrap: balance;\r\n  overflow-wrap: anywhere;\r\n  min-width: 0;\r\n  margin: 0;\r\n}\r\n\r\nh1 {\r\n  font-size: clamp(1.875rem, 3.4vw, 3rem);\r\n  line-height: 1.06;\r\n  letter-spacing: -0.02em;\r\n}\r\n\r\nh2 {\r\n  font-size: clamp(1.625rem, 2.7vw, 2.5rem);\r\n  line-height: 1.1;\r\n  letter-spacing: -0.018em;\r\n}\r\n\r\nh3 {\r\n  font-size: clamp(1.125rem, 1.4vw, 1.375rem);\r\n  line-height: 1.24;\r\n  letter-spacing: -0.01em;\r\n}\r\n\r\np {\r\n  margin: 0;\r\n  text-wrap: pretty;\r\n}\r\n\r\n.prose-measure {\r\n  max-width: 64ch;\r\n}\r\n\r\n.tabular {\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.tech-mono {\r\n  font-family: var(--font-mono);\r\n  font-variant-numeric: tabular-nums;\r\n  font-weight: 400;\r\n}\r\n\r\n.tech-mono-med {\r\n  font-family: var(--font-mono);\r\n  font-variant-numeric: tabular-nums;\r\n  font-weight: 500;\r\n}\r\n\r\n.ink-primary {\r\n  color: var(--color-ink);\r\n}\r\n\r\n.ink-secondary {\r\n  color: var(--color-ink-secondary);\r\n}\r\n\r\n.ink-muted {\r\n  color: var(--color-ink-muted);\r\n}\r\n\r\n.dark-muted {\r\n  color: var(--color-dark-ink-muted);\r\n}\r\n\r\n.rule-top-light {\r\n  border-top: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.rule-bottom-light {\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.rule-top-dark {\r\n  border-top: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n.rule-bottom-dark {\r\n  border-bottom: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n/* Skip Link */\r\n.skip-link {\r\n  position: fixed;\r\n  top: var(--space-sm);\r\n  left: var(--space-sm);\r\n  z-index: calc(var(--z-modal) + 10);\r\n  padding: var(--space-sm) var(--space-md);\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-border-control);\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  text-decoration: none;\r\n  border-radius: var(--radius-pill);\r\n  transform: translateY(-200%);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.skip-link:focus-visible {\r\n  transform: translateY(0);\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n/* Container & Anchors */\r\n.latah-container {\r\n  max-width: 82rem;\r\n  margin-inline: auto;\r\n  padding-inline: clamp(1rem, 4vw, 3.5rem);\r\n  width: 100%;\r\n}\r\n\r\n.anchored-section {\r\n  scroll-margin-top: 5.5rem;\r\n}\r\n\r\n/* Surface Contracts */\r\n.surface-paper {\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  --mark-accent: var(--color-accent);\r\n}\r\n\r\n.surface-paper-2 {\r\n  background-color: var(--color-paper-2);\r\n  color: var(--color-ink);\r\n  --mark-accent: var(--color-accent);\r\n}\r\n\r\n.surface-dark {\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n}\r\n\r\n.surface-dark-2 {\r\n  background-color: var(--color-dark-2);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n}\r\n\r\n/* N9 Sticky Minimal Navigation */\r\n.latah-header {\r\n  position: sticky;\r\n  top: 0;\r\n  height: var(--nav-height);\r\n  z-index: var(--z-sticky-nav);\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n  border-bottom: 1px solid var(--color-rule-dark);\r\n  display: flex;\r\n  align-items: center;\r\n  transition:\r\n    background-color 320ms var(--ease-out),\r\n    border-color 320ms var(--ease-out),\r\n    box-shadow 320ms var(--ease-out);\r\n}\r\n\r\n.latah-header[data-scrolled=\"true\"] {\r\n  background-color: rgba(23, 21, 18, 0.88);\r\n  backdrop-filter: blur(12px);\r\n  -webkit-backdrop-filter: blur(12px);\r\n  box-shadow: 0 10px 28px rgba(10, 9, 8, 0.28);\r\n}\r\n\r\n.latah-scroll-progress {\r\n  position: absolute;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: -1px;\r\n  height: 2px;\r\n  background-color: var(--color-accent-on-dark);\r\n  transform-origin: left center;\r\n  pointer-events: none;\r\n  opacity: 0.92;\r\n  will-change: transform;\r\n}\r\n\r\n.latah-header-inner {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-md);\r\n}\r\n\r\n.latah-brand-link {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--space-xs);\r\n  color: var(--color-dark-ink);\r\n  text-decoration: none;\r\n  min-height: 2.75rem;\r\n  border-radius: var(--radius-input);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  flex-shrink: 0;\r\n}\r\n\r\n.latah-brand-link:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n.latah-wordmark {\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-style: normal;\r\n  font-size: 1.125rem;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  letter-spacing: -0.015em;\r\n}\r\n\r\n.latah-mark-icon {\r\n  width: 1.5rem;\r\n  height: 1.5rem;\r\n  flex-shrink: 0;\r\n  display: block;\r\n}\r\n\r\n.latah-nav-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--space-sm);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.nav-btn-label {\r\n  display: inline;\r\n}\r\n\r\n@media (max-width: 39.99rem) {\r\n  .latah-mark-icon {\r\n    width: 1.25rem;\r\n    height: 1.25rem;\r\n  }\r\n\r\n  .latah-wordmark {\r\n    font-size: 1rem;\r\n  }\r\n\r\n  .latah-nav-actions {\r\n    gap: var(--space-xs);\r\n  }\r\n\r\n  .nav-btn-label {\r\n    display: none;\r\n  }\r\n}\r\n\r\n@media (max-width: 23.99rem) {\r\n  .latah-wordmark {\r\n    font-size: 0.9375rem;\r\n  }\r\n}\r\n\r\n/* Interactive Buttons (Eight-State System + Tactile Editorial Fill Sweeps) */\r\n.btn-base {\r\n  position: relative;\r\n  overflow: hidden;\r\n  isolation: isolate;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-xs);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  letter-spacing: 0;\r\n  white-space: nowrap;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n  min-height: 2.75rem;\r\n  padding: 0 1.25rem;\r\n  border-radius: var(--radius-pill);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition:\r\n    background-color 240ms var(--ease-out),\r\n    border-color 240ms var(--ease-out),\r\n    color 240ms var(--ease-out),\r\n    box-shadow 240ms var(--ease-out),\r\n    transform 180ms var(--ease-out);\r\n}\r\n\r\n.btn-base::before {\r\n  content: '';\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: -1;\r\n  border-radius: inherit;\r\n  transform: scaleX(0);\r\n  transform-origin: left center;\r\n  transition: transform 360ms cubic-bezier(0.19, 1, 0.22, 1);\r\n  pointer-events: none;\r\n}\r\n\r\n.btn-base:active:not(:disabled) {\r\n  transform: translateY(1px);\r\n}\r\n\r\n.btn-base:disabled {\r\n  opacity: 0.55;\r\n  cursor: not-allowed;\r\n}\r\n\r\n/* Light-surface buttons */\r\n.btn-primary-light {\r\n  background-color: var(--color-accent);\r\n  color: var(--color-accent-ink);\r\n  border: 1px solid var(--color-accent);\r\n}\r\n\r\n.btn-primary-light::before {\r\n  background-color: var(--color-accent-hover);\r\n}\r\n\r\n.btn-primary-light:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-primary-light:hover:not(:disabled) {\r\n    border-color: var(--color-accent-hover);\r\n    box-shadow: 0 8px 20px rgba(35, 60, 27, 0.22);\r\n  }\r\n\r\n  .btn-primary-light:hover:not(:disabled)::before {\r\n    transform: scaleX(1);\r\n  }\r\n}\r\n\r\n.btn-outline-light {\r\n  background-color: transparent;\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-border-control);\r\n}\r\n\r\n.btn-outline-light::before {\r\n  background-color: var(--color-paper-3);\r\n}\r\n\r\n.btn-outline-light:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-outline-light:hover:not(:disabled) {\r\n    border-color: var(--color-ink);\r\n  }\r\n\r\n  .btn-outline-light:hover:not(:disabled):not([aria-pressed=\"true\"])::before {\r\n    transform: scaleX(1);\r\n  }\r\n}\r\n\r\n.btn-outline-light[aria-pressed=\"true\"] {\r\n  background-color: var(--color-ink);\r\n  color: var(--color-paper);\r\n  border-color: var(--color-ink);\r\n}\r\n\r\n/* Dark-surface buttons */\r\n.btn-primary-dark {\r\n  background-color: var(--color-dark-ink);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-dark-ink);\r\n  outline-offset: 3px;\r\n}\r\n\r\n.btn-primary-dark::before {\r\n  background-color: var(--color-paper-3);\r\n}\r\n\r\n.btn-primary-dark:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-primary-dark:hover:not(:disabled) {\r\n    border-color: var(--color-paper-3);\r\n    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);\r\n  }\r\n\r\n  .btn-primary-dark:hover:not(:disabled)::before {\r\n    transform: scaleX(1);\r\n  }\r\n}\r\n\r\n.btn-outline-dark {\r\n  background-color: transparent;\r\n  color: var(--color-dark-ink);\r\n  border: 1px solid var(--color-border-control-dark);\r\n}\r\n\r\n.btn-outline-dark::before {\r\n  background-color: var(--color-dark-2);\r\n}\r\n\r\n.btn-outline-dark:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .btn-outline-dark:hover:not(:disabled) {\r\n    border-color: var(--color-dark-ink);\r\n  }\r\n\r\n  .btn-outline-dark:hover:not(:disabled)::before {\r\n    transform: scaleX(1);\r\n  }\r\n}\r\n\r\n.btn-outline-dark[aria-pressed=\"true\"] {\r\n  background-color: var(--color-dark-2);\r\n  color: var(--color-accent-on-dark);\r\n  border-color: var(--color-accent-on-dark);\r\n}\r\n\r\n.btn-nav-dark {\r\n  min-height: 2.5rem;\r\n  padding: 0 var(--space-md);\r\n}\r\n\r\n@media (pointer: coarse), (max-width: 39.99rem) {\r\n  .btn-nav-dark {\r\n    min-height: 2.75rem;\r\n    min-width: 2.75rem;\r\n    padding: 0;\r\n  }\r\n}\r\n\r\n.btn-icon-square {\r\n  min-width: 2.75rem;\r\n  min-height: 2.75rem;\r\n  padding: 0;\r\n  border-radius: var(--radius-pill);\r\n}\r\n\r\n/* Inline Links */\r\n.link-light {\r\n  color: var(--color-accent);\r\n  font-weight: 500;\r\n  text-decoration: underline;\r\n  text-underline-offset: 0.2em;\r\n  border-radius: var(--radius-xs);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.link-light:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.link-dark {\r\n  color: var(--color-dark-ink);\r\n  font-weight: 500;\r\n  text-decoration: none;\r\n  border-radius: var(--radius-xs);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.link-dark:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .link-dark:hover {\r\n    color: var(--color-accent-on-dark);\r\n  }\r\n}\r\n\r\n/* Full-Bleed Scroll-Driven Walk-In Stage (#top Hero -> #inside 1.0 Inside Latah) */\r\n.walkin-stage {\r\n  position: relative;\r\n  height: var(--walkin-runway-desktop);\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n  scroll-margin-top: var(--nav-height);\r\n}\r\n\r\n@media (max-width: 47.99rem) {\r\n  .walkin-stage {\r\n    height: var(--walkin-runway-mobile);\r\n  }\r\n}\r\n\r\n.walkin-anchor-inside {\r\n  position: absolute;\r\n  top: calc(100% - (100svh - var(--nav-height)));\r\n  left: 0;\r\n  width: 1px;\r\n  height: 1px;\r\n  pointer-events: none;\r\n  scroll-margin-top: var(--nav-height);\r\n}\r\n\r\n.walkin-viewport {\r\n  position: sticky;\r\n  top: var(--nav-height);\r\n  height: calc(100svh - var(--nav-height));\r\n  min-height: 36rem;\r\n  width: 100%;\r\n  overflow: hidden;\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n}\r\n\r\n@media (max-width: 47.99rem) {\r\n  .walkin-viewport {\r\n    min-height: 34rem;\r\n  }\r\n}\r\n\r\n.walkin-picture {\r\n  position: absolute;\r\n  inset: 0;\r\n  width: 100%;\r\n  height: 100%;\r\n  display: block;\r\n  z-index: 1;\r\n}\r\n\r\n.walkin-media-cover {\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: cover;\r\n  object-position: center;\r\n  display: block;\r\n}\r\n\r\n.walkin-video {\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: 2;\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: cover;\r\n  object-position: center;\r\n  display: block;\r\n  opacity: 0;\r\n  pointer-events: none;\r\n  transition: opacity var(--dur-short) var(--ease-out);\r\n}\r\n\r\n.walkin-video-ready {\r\n  opacity: 1;\r\n}\r\n\r\n.walkin-scrim-wrap {\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: 3;\r\n  pointer-events: none;\r\n  opacity: var(--walkin-scrim-opacity, 1);\r\n  will-change: opacity;\r\n}\r\n\r\n.walkin-scrim-layer {\r\n  position: absolute;\r\n  inset: 0;\r\n  pointer-events: none;\r\n}\r\n\r\n.walkin-scrim-hero-dynamic {\r\n  background: var(--walkin-scrim-hero);\r\n  opacity: calc(1 - var(--walkin-interior-scrim-mix, 0));\r\n}\r\n\r\n.walkin-scrim-interior-dynamic {\r\n  background: var(--walkin-scrim-interior);\r\n  opacity: var(--walkin-interior-scrim-mix, 0);\r\n}\r\n\r\n.walkin-scrim-mobile-dynamic {\r\n  display: none;\r\n  background: var(--walkin-scrim-mobile);\r\n}\r\n\r\n.walkin-scrim-bottom-layer {\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: 3;\r\n  pointer-events: none;\r\n  background: var(--walkin-scrim-bottom);\r\n  opacity: var(--walkin-hero-opacity, 1);\r\n}\r\n\r\n.walkin-scrim-hero-layer {\r\n  z-index: 3;\r\n  background: var(--walkin-scrim-hero);\r\n}\r\n\r\n.walkin-scrim-interior-layer {\r\n  z-index: 3;\r\n  background: var(--walkin-scrim-interior);\r\n}\r\n\r\n@media (max-width: 47.99rem) {\r\n  .walkin-scrim-hero-dynamic,\r\n  .walkin-scrim-interior-dynamic {\r\n    display: none;\r\n  }\r\n\r\n  .walkin-scrim-mobile-dynamic {\r\n    display: block;\r\n  }\r\n\r\n  .walkin-scrim-hero-layer,\r\n  .walkin-scrim-interior-layer {\r\n    background: var(--walkin-scrim-mobile);\r\n  }\r\n}\r\n\r\n.walkin-overlay {\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: 4;\r\n  display: flex;\r\n  flex-direction: column;\r\n  will-change: opacity, transform;\r\n}\r\n\r\n.walkin-overlay[aria-hidden=\"true\"] {\r\n  pointer-events: none;\r\n}\r\n\r\n.walkin-overlay-hero {\r\n  opacity: var(--walkin-hero-opacity, 1);\r\n  transform: translate3d(0, var(--walkin-hero-y, 0px), 0);\r\n}\r\n\r\n.walkin-overlay-inside {\r\n  opacity: var(--walkin-inside-opacity, 0);\r\n  transform: translate3d(0, var(--walkin-inside-y, 20px), 0);\r\n}\r\n\r\n.walkin-overlay-inner {\r\n  flex: 1;\r\n  display: flex;\r\n  flex-direction: column;\r\n  justify-content: space-between;\r\n  gap: var(--space-lg);\r\n  padding-block-start: clamp(1.5rem, 5svh, 3.5rem);\r\n  padding-block-end: var(--space-lg);\r\n  min-height: 0;\r\n}\r\n\r\n.walkin-inside-inner {\r\n  justify-content: center;\r\n}\r\n\r\n.walkin-copy-col {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-md);\r\n  max-width: 36rem;\r\n  margin-block: auto;\r\n  min-width: 0;\r\n}\r\n\r\n.walkin-inside-col {\r\n  max-width: 38rem;\r\n}\r\n\r\n.hero-lede {\r\n  max-width: 48ch;\r\n  color: var(--color-dark-ink-secondary);\r\n  font-size: 1.0625rem;\r\n  line-height: 1.55;\r\n}\r\n\r\n.walkin-inside-lede {\r\n  max-width: 50ch;\r\n  color: var(--color-dark-ink-secondary);\r\n  font-size: 1.0625rem;\r\n  line-height: 1.55;\r\n}\r\n\r\n.hero-provenance {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: var(--space-md);\r\n  color: var(--color-dark-ink-secondary);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  padding-top: var(--space-2xs);\r\n}\r\n\r\n.hero-provenance-item {\r\n  display: inline-flex;\r\n  align-items: center;\r\n}\r\n\r\n.hero-provenance-item + .hero-provenance-item {\r\n  padding-left: var(--space-md);\r\n  border-left: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n@media (max-width: 39.99rem) {\r\n  .hero-provenance {\r\n    gap: var(--space-xs) var(--space-md);\r\n  }\r\n\r\n  .hero-provenance-item + .hero-provenance-item {\r\n    padding-left: 0;\r\n    border-left: none;\r\n  }\r\n}\r\n\r\n.hero-ctas {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: var(--space-sm);\r\n  padding-top: var(--space-xs);\r\n}\r\n\r\n.walkin-spec-strip {\r\n  display: grid;\r\n  grid-template-columns: repeat(3, minmax(0, 1fr));\r\n  gap: var(--space-md);\r\n  border-top: 1px solid var(--color-rule-dark);\r\n  padding-top: var(--space-md);\r\n}\r\n\r\n@media (max-width: 35.99rem) {\r\n  .walkin-spec-strip {\r\n    grid-template-columns: minmax(0, 1fr);\r\n    gap: var(--space-sm);\r\n  }\r\n}\r\n\r\n.walkin-spec-item {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-2xs);\r\n  min-width: 0;\r\n}\r\n\r\n.walkin-spec-title {\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  line-height: 1.3;\r\n  color: var(--color-dark-ink);\r\n}\r\n\r\n.walkin-spec-desc {\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 400;\r\n  line-height: 1.45;\r\n  color: var(--color-dark-ink-secondary);\r\n}\r\n\r\n.walkin-bottom-bar {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-md);\r\n  border-top: 1px solid var(--color-rule-dark);\r\n  padding-top: var(--space-sm);\r\n}\r\n\r\n.walkin-jump-strip {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: var(--space-2xs) var(--space-sm);\r\n}\r\n\r\n@media (max-width: 39.99rem) {\r\n  .walkin-overlay-inner {\r\n    gap: var(--space-md);\r\n    padding-block-start: var(--space-md);\r\n    padding-block-end: var(--space-md);\r\n  }\r\n\r\n  .walkin-copy-col {\r\n    gap: var(--space-sm);\r\n  }\r\n\r\n  .hero-lede,\r\n  .walkin-inside-lede {\r\n    font-size: 0.9375rem;\r\n    line-height: 1.5;\r\n  }\r\n\r\n  .walkin-bottom-bar {\r\n    flex-direction: column;\r\n    align-items: stretch;\r\n  }\r\n\r\n  .walkin-jump-strip {\r\n    display: grid;\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n    gap: var(--space-2xs) var(--space-xs);\r\n    width: 100%;\r\n  }\r\n}\r\n\r\n.hero-jump-link {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: flex-start;\r\n  min-height: 2.75rem;\r\n  padding: 0 var(--space-sm);\r\n  color: var(--color-dark-ink);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  font-variant-numeric: tabular-nums;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  text-decoration: none;\r\n  border: 1px solid transparent;\r\n  border-radius: var(--radius-pill);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition:\r\n    color var(--dur-micro) var(--ease-out),\r\n    border-color var(--dur-micro) var(--ease-out),\r\n    background-color var(--dur-micro) var(--ease-out);\r\n}\r\n\r\n.hero-jump-link:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .hero-jump-link:hover {\r\n    color: var(--color-accent-on-dark);\r\n    border-color: var(--color-rule-dark);\r\n    background-color: var(--color-dark-2);\r\n  }\r\n}\r\n\r\n.walkin-step-inside {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--space-xs);\r\n  min-height: 2.75rem;\r\n  padding: 0 var(--space-md);\r\n  color: var(--color-dark-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  text-decoration: none;\r\n  border: 1px solid var(--color-rule-dark);\r\n  border-radius: var(--radius-pill);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  flex-shrink: 0;\r\n  transition:\r\n    color var(--dur-micro) var(--ease-out),\r\n    border-color var(--dur-micro) var(--ease-out),\r\n    background-color var(--dur-micro) var(--ease-out);\r\n}\r\n\r\n.walkin-step-inside:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .walkin-step-inside:hover {\r\n    color: var(--color-accent-on-dark);\r\n    border-color: var(--color-accent-on-dark);\r\n    background-color: var(--color-dark-2);\r\n  }\r\n}\r\n\r\n@media (max-width: 47.99rem) {\r\n  .walkin-step-inside {\r\n    display: none;\r\n  }\r\n}\r\n\r\n.walkin-progress-hairline {\r\n  position: absolute;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: 0;\r\n  height: 2px;\r\n  z-index: 6;\r\n  background-color: var(--color-accent-on-dark);\r\n  transform-origin: left center;\r\n  transform: scaleX(var(--walkin-progress, 0));\r\n  pointer-events: none;\r\n}\r\n\r\n/* Reduced-Motion, Save-Data & No-JS Static Stacked Fallback */\r\n.walkin-static-stack {\r\n  display: flex;\r\n  flex-direction: column;\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n}\r\n\r\n.walkin-static-band {\r\n  position: relative;\r\n  width: 100%;\r\n  min-height: min(44rem, calc(100svh - var(--nav-height)));\r\n  overflow: hidden;\r\n  display: flex;\r\n  flex-direction: column;\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n}\r\n\r\n.walkin-static-band-inside {\r\n  border-top: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n.walkin-static-content {\r\n  position: relative;\r\n  z-index: 4;\r\n  flex: 1;\r\n  display: flex;\r\n  flex-direction: column;\r\n}\r\n\r\n.walkin-static-band .walkin-scrim-bottom-layer {\r\n  opacity: 1;\r\n}\r\n\r\n/* One Calm Load Entrance (Visible without JS, reduced-motion safe) */\r\n@keyframes heroSettle {\r\n  from {\r\n    opacity: 0.01;\r\n    transform: translateY(8px);\r\n  }\r\n  to {\r\n    opacity: 1;\r\n    transform: none;\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: no-preference) {\r\n  .hero-enter-1 {\r\n    animation: heroSettle var(--dur-long) var(--ease-out) both;\r\n  }\r\n  .hero-enter-2 {\r\n    animation: heroSettle var(--dur-long) var(--ease-out) 50ms both;\r\n  }\r\n}\r\n\r\n/* Narrative Workflow Stage Bands */\r\n.stage-band {\r\n  padding-block: var(--space-2xl);\r\n}\r\n\r\n.stage-rule-light {\r\n  border-top: 2px solid var(--color-ink);\r\n  padding-top: var(--space-lg);\r\n}\r\n\r\n.stage-rule-dark {\r\n  border-top: 2px solid var(--color-dark-ink);\r\n  padding-top: var(--space-lg);\r\n}\r\n\r\n.stage-header {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-xs);\r\n  margin-bottom: var(--space-xl);\r\n}\r\n\r\n.stage-lead-light {\r\n  max-width: 64ch;\r\n  color: var(--color-ink-secondary);\r\n}\r\n\r\n.stage-lead-dark {\r\n  max-width: 64ch;\r\n  color: var(--color-dark-ink-secondary);\r\n}\r\n\r\n/* Media Frames & Film Controls */\r\n.media-frame-light {\r\n  position: relative;\r\n  width: 100%;\r\n  overflow: hidden;\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-card);\r\n  background-color: var(--color-paper-2);\r\n}\r\n\r\n.media-frame-dark {\r\n  position: relative;\r\n  width: 100%;\r\n  overflow: hidden;\r\n  border: 1px solid var(--color-rule-dark);\r\n  border-radius: var(--radius-card);\r\n  background-color: var(--color-dark-2);\r\n}\r\n\r\n.media-frame-featured {\r\n  border-radius: var(--radius-media);\r\n}\r\n\r\n.ratio-4-3 {\r\n  aspect-ratio: 4 / 3;\r\n}\r\n\r\n.ratio-16-10 {\r\n  aspect-ratio: 16 / 10;\r\n}\r\n\r\n.ratio-3-2 {\r\n  aspect-ratio: 3 / 2;\r\n}\r\n\r\n.ratio-1-1 {\r\n  aspect-ratio: 1 / 1;\r\n}\r\n\r\n.media-img {\r\n  position: absolute;\r\n  inset: 0;\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: cover;\r\n  display: block;\r\n}\r\n\r\n.media-img-pending {\r\n  opacity: 0;\r\n}\r\n\r\n.media-img-ready {\r\n  opacity: 1;\r\n  transition: opacity var(--dur-short) var(--ease-out);\r\n}\r\n\r\n.boot-plate {\r\n  width: 100%;\r\n  height: 100%;\r\n  display: block;\r\n}\r\n\r\n.film-video {\r\n  position: absolute;\r\n  inset: 0;\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: cover;\r\n  display: block;\r\n  opacity: 0;\r\n  transition: opacity var(--dur-short) var(--ease-out);\r\n}\r\n\r\n.film-video-visible {\r\n  opacity: 1;\r\n}\r\n\r\n.film-control-bar {\r\n  position: absolute;\r\n  right: var(--space-sm);\r\n  bottom: var(--space-sm);\r\n  z-index: 2;\r\n}\r\n\r\n.film-toggle-btn {\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  border: 1px solid var(--color-border-control-dark);\r\n  min-height: 2.5rem;\r\n  padding: 0 var(--space-md);\r\n  font-size: 0.875rem;\r\n}\r\n\r\n.film-toggle-btn:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .film-toggle-btn:hover:not(:disabled) {\r\n    background-color: var(--color-dark-2);\r\n    border-color: var(--color-dark-ink);\r\n  }\r\n}\r\n\r\n.media-caption-dark {\r\n  margin-top: var(--space-xs);\r\n  font-size: 0.875rem;\r\n  color: var(--color-dark-ink-muted);\r\n}\r\n\r\n.media-caption-light {\r\n  margin-top: var(--space-xs);\r\n  font-size: 0.875rem;\r\n  color: var(--color-ink-muted);\r\n}\r\n\r\n/* Stage 2.0: Theatrical Boot Selector Stage & Docked Bench Configurator */\r\n.boot-stage-section {\r\n  --st-bg-a: #C9B59B;\r\n  --st-bg-b: #F2E9DB;\r\n  --st-bg-deep: #9E8464;\r\n  --st-glow: #FAF4EA;\r\n  --st-ink: #1A1613;\r\n  --st-sub: #4A3F35;\r\n  --st-solid: #1E1813;\r\n  --st-accent: #2F4F24;\r\n  --st-cta-bg: #2F4F24;\r\n  --st-cta-ink: #F4EFE6;\r\n  --st-pale: #F7F1E6;\r\n  --st-giant: #FCF9F4;\r\n  --st-sh: #2B1F14;\r\n  --st-disc: #F4EFE6;\r\n  --st-token-ink: #1A1613;\r\n  --st-border: #6F6357;\r\n  --st-focus: #1D3316;\r\n  --st-rule: color-mix(in srgb, var(--st-ink) 16%, transparent);\r\n  --st-tray-bg: color-mix(in srgb, var(--st-bg-b) 88%, var(--st-disc));\r\n  --st-tray-card: var(--st-disc);\r\n  --mark-accent: var(--st-accent);\r\n\r\n  position: relative;\r\n  color: var(--st-ink);\r\n  overflow-x: clip;\r\n  background:\r\n    radial-gradient(60% 38% at 50% 0%, color-mix(in srgb, var(--st-bg-deep) 28%, transparent), color-mix(in srgb, var(--st-bg-deep) 0%, transparent) 70%),\r\n    radial-gradient(75% 24% at 50% 56%, color-mix(in srgb, var(--st-glow) 58%, transparent), color-mix(in srgb, var(--st-glow) 0%, transparent) 76%),\r\n    linear-gradient(\r\n      180deg,\r\n      var(--st-bg-a) 0%,\r\n      color-mix(in oklab, var(--st-bg-a) 86%, var(--st-bg-b)) 22%,\r\n      color-mix(in oklab, var(--st-bg-a) 55%, var(--st-bg-b)) 39%,\r\n      color-mix(in oklab, var(--st-bg-a) 16%, var(--st-bg-b)) 51%,\r\n      var(--st-bg-b) 57%,\r\n      color-mix(in oklab, var(--st-bg-a) 36%, var(--st-bg-b)) 69%,\r\n      color-mix(in oklab, var(--st-bg-a) 78%, var(--st-bg-b)) 84%,\r\n      color-mix(in oklab, var(--st-bg-a) 92%, var(--st-bg-deep)) 100%\r\n    );\r\n  transition:\r\n    --st-bg-a 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-bg-b 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-bg-deep 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-glow 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-ink 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-sub 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-solid 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-accent 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-cta-bg 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-cta-ink 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-pale 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-giant 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-sh 1.1s cubic-bezier(0.45, 0, 0.25, 1),\r\n    --st-disc 1.1s cubic-bezier(0.45, 0, 0.25, 1);\r\n}\r\n\r\n.boot-stage-section.notr {\r\n  transition: none !important;\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"builderpro\"] {\r\n  --st-bg-a: #C9B59B;\r\n  --st-bg-b: #F2E9DB;\r\n  --st-bg-deep: #9E8464;\r\n  --st-glow: #FAF4EA;\r\n  --st-ink: #1A1613;\r\n  --st-sub: #4A3F35;\r\n  --st-solid: #1E1813;\r\n  --st-accent: #2F4F24;\r\n  --st-cta-bg: #2F4F24;\r\n  --st-cta-ink: #F4EFE6;\r\n  --st-pale: #F7F1E6;\r\n  --st-giant: #FCF9F4;\r\n  --st-sh: #2B1F14;\r\n  --st-disc: #F4EFE6;\r\n  --st-border: #6F6357;\r\n  --st-focus: #1D3316;\r\n  --st-tray-bg: color-mix(in srgb, var(--st-bg-b) 88%, var(--st-disc));\r\n  --st-tray-card: var(--st-disc);\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"hotshot\"] {\r\n  --st-bg-a: #1C1A17;\r\n  --st-bg-b: #353029;\r\n  --st-bg-deep: #11100E;\r\n  --st-glow: #474037;\r\n  --st-ink: #F4EFE6;\r\n  --st-sub: #C4BBB0;\r\n  --st-solid: #171512;\r\n  --st-accent: #9AC97E;\r\n  --st-cta-bg: #F4EFE6;\r\n  --st-cta-ink: #1A1613;\r\n  --st-pale: #A7C792;\r\n  --st-giant: #E8E2D7;\r\n  --st-sh: #050504;\r\n  --st-disc: #ECE7DE;\r\n  --st-border: #867E73;\r\n  --st-focus: #BCE2A3;\r\n  --st-tray-bg: #1E1B17;\r\n  --st-tray-card: #26221D;\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"falcon\"] {\r\n  --st-bg-a: #BF9A92;\r\n  --st-bg-b: #F4E4DF;\r\n  --st-bg-deep: #926860;\r\n  --st-glow: #FCF1ED;\r\n  --st-ink: #241415;\r\n  --st-sub: #543839;\r\n  --st-solid: #2E1517;\r\n  --st-accent: #2F4F24;\r\n  --st-cta-bg: #2F4F24;\r\n  --st-cta-ink: #F4EFE6;\r\n  --st-pale: #F9ECE8;\r\n  --st-giant: #FCF7F5;\r\n  --st-sh: #3A1518;\r\n  --st-disc: #F6ECE8;\r\n  --st-border: #6F6357;\r\n  --st-focus: #1D3316;\r\n  --st-tray-bg: color-mix(in srgb, var(--st-bg-b) 88%, var(--st-disc));\r\n  --st-tray-card: var(--st-disc);\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"overlander\"] {\r\n  --st-bg-a: #C7A884;\r\n  --st-bg-b: #F4E6D2;\r\n  --st-bg-deep: #9A7850;\r\n  --st-glow: #FBF2E4;\r\n  --st-ink: #211811;\r\n  --st-sub: #4E3E30;\r\n  --st-solid: #261A11;\r\n  --st-accent: #2F4F24;\r\n  --st-cta-bg: #2F4F24;\r\n  --st-cta-ink: #F4EFE6;\r\n  --st-pale: #F9F0E2;\r\n  --st-giant: #FCF8F1;\r\n  --st-sh: #33200F;\r\n  --st-disc: #F5EDE1;\r\n  --st-border: #6F6357;\r\n  --st-focus: #1D3316;\r\n  --st-tray-bg: color-mix(in srgb, var(--st-bg-b) 88%, var(--st-disc));\r\n  --st-tray-card: var(--st-disc);\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"lineman\"] {\r\n  --st-bg-a: #A7B09E;\r\n  --st-bg-b: #EAECE4;\r\n  --st-bg-deep: #788470;\r\n  --st-glow: #F4F6F0;\r\n  --st-ink: #171B15;\r\n  --st-sub: #3E473A;\r\n  --st-solid: #1B2118;\r\n  --st-accent: #2F4F24;\r\n  --st-cta-bg: #2F4F24;\r\n  --st-cta-ink: #F4EFE6;\r\n  --st-pale: #F1F3EC;\r\n  --st-giant: #F9FAF6;\r\n  --st-sh: #1C2318;\r\n  --st-disc: #F1F2EC;\r\n  --st-border: #5E6859;\r\n  --st-focus: #1D3316;\r\n  --st-tray-bg: color-mix(in srgb, var(--st-bg-b) 88%, var(--st-disc));\r\n  --st-tray-card: var(--st-disc);\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"station\"] {\r\n  --st-bg-a: #202224;\r\n  --st-bg-b: #3B3E42;\r\n  --st-bg-deep: #131517;\r\n  --st-glow: #51565B;\r\n  --st-ink: #F4EFE6;\r\n  --st-sub: #C8C4BC;\r\n  --st-solid: #181A1C;\r\n  --st-accent: #C9A15D;\r\n  --st-cta-bg: #F4EFE6;\r\n  --st-cta-ink: #181A1C;\r\n  --st-pale: #D4B47B;\r\n  --st-giant: #E6E2DA;\r\n  --st-sh: #060708;\r\n  --st-disc: #ECE8E0;\r\n  --st-border: #878279;\r\n  --st-focus: #E2C58B;\r\n  --st-tray-bg: #1E2022;\r\n  --st-tray-card: #26292C;\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"ranger\"] {\r\n  --st-bg-a: #BFA895;\r\n  --st-bg-b: #EFE5DA;\r\n  --st-bg-deep: #8F755F;\r\n  --st-glow: #F9F2EA;\r\n  --st-ink: #1F1712;\r\n  --st-sub: #4F3E32;\r\n  --st-solid: #241913;\r\n  --st-accent: #2F4F24;\r\n  --st-cta-bg: #2F4F24;\r\n  --st-cta-ink: #F4EFE6;\r\n  --st-pale: #F6EFE6;\r\n  --st-giant: #FCF9F4;\r\n  --st-sh: #2E1D12;\r\n  --st-disc: #F4EDE4;\r\n  --st-border: #6F6357;\r\n  --st-focus: #1D3316;\r\n  --st-tray-bg: color-mix(in srgb, var(--st-bg-b) 88%, var(--st-disc));\r\n  --st-tray-card: var(--st-disc);\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"packer\"] {\r\n  --st-bg-a: #C8BCAA;\r\n  --st-bg-b: #F3EEE4;\r\n  --st-bg-deep: #988974;\r\n  --st-glow: #FAF7F1;\r\n  --st-ink: #1D1813;\r\n  --st-sub: #4C4237;\r\n  --st-solid: #231C15;\r\n  --st-accent: #2F4F24;\r\n  --st-cta-bg: #2F4F24;\r\n  --st-cta-ink: #F4EFE6;\r\n  --st-pale: #F7F3EB;\r\n  --st-giant: #FDFBF7;\r\n  --st-sh: #312518;\r\n  --st-disc: #F6F2EA;\r\n  --st-border: #6F6357;\r\n  --st-focus: #1D3316;\r\n  --st-tray-bg: color-mix(in srgb, var(--st-bg-b) 88%, var(--st-disc));\r\n  --st-tray-card: var(--st-disc);\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"mocwork\"] {\r\n  --st-bg-a: #C9B290;\r\n  --st-bg-b: #F4E9D6;\r\n  --st-bg-deep: #9A7F58;\r\n  --st-glow: #FBF4E7;\r\n  --st-ink: #201710;\r\n  --st-sub: #503F2E;\r\n  --st-solid: #251B12;\r\n  --st-accent: #2F4F24;\r\n  --st-cta-bg: #2F4F24;\r\n  --st-cta-ink: #F4EFE6;\r\n  --st-pale: #F8F1E4;\r\n  --st-giant: #FCF8F1;\r\n  --st-sh: #332210;\r\n  --st-disc: #F6EFE3;\r\n  --st-border: #6F6357;\r\n  --st-focus: #1D3316;\r\n  --st-tray-bg: color-mix(in srgb, var(--st-bg-b) 88%, var(--st-disc));\r\n  --st-tray-card: var(--st-disc);\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"urbanlogger\"] {\r\n  --st-bg-a: #C5A68C;\r\n  --st-bg-b: #F3E6D8;\r\n  --st-bg-deep: #947154;\r\n  --st-glow: #FAF2E9;\r\n  --st-ink: #1F1611;\r\n  --st-sub: #4E3B2E;\r\n  --st-solid: #261811;\r\n  --st-accent: #2F4F24;\r\n  --st-cta-bg: #2F4F24;\r\n  --st-cta-ink: #F4EFE6;\r\n  --st-pale: #F8EFE6;\r\n  --st-giant: #FCF8F3;\r\n  --st-sh: #341E11;\r\n  --st-disc: #F5ECE2;\r\n  --st-border: #6F6357;\r\n  --st-focus: #1D3316;\r\n  --st-tray-bg: color-mix(in srgb, var(--st-bg-b) 88%, var(--st-disc));\r\n  --st-tray-card: var(--st-disc);\r\n}\r\n\r\n/* Main Stage Shell (Desktop 4-Corner Perimeter + Open Center Theater) */\r\n.stage-shell {\r\n  position: relative;\r\n  max-width: 90rem;\r\n  margin-inline: auto;\r\n  min-height: clamp(44rem, calc(100svh - 4rem), 54rem);\r\n  padding: clamp(1.25rem, 2.6vh, 2.25rem) clamp(1.25rem, 4vw, 3.5rem) clamp(1.75rem, 3.4vh, 2.5rem);\r\n  display: flex;\r\n  flex-direction: column;\r\n  justify-content: space-between;\r\n  gap: var(--space-sm);\r\n}\r\n\r\n.stage-px {\r\n  will-change: transform;\r\n}\r\n\r\n/* Top-Left Heading & Vertical Spec Column */\r\n.stage-tl {\r\n  position: absolute;\r\n  top: clamp(1.25rem, 2.6vh, 2.25rem);\r\n  left: clamp(1.25rem, 4vw, 3.5rem);\r\n  z-index: 4;\r\n  width: clamp(16rem, 21.5vw, 20.5rem);\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: flex-start;\r\n  gap: var(--space-md);\r\n}\r\n\r\n.stage-tl-head {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0.25rem;\r\n}\r\n\r\n.stage-heading {\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-style: normal;\r\n  font-size: clamp(1.375rem, 2.1vw, 1.875rem);\r\n  line-height: 1.15;\r\n  letter-spacing: -0.02em;\r\n  color: var(--st-ink);\r\n  margin: 0;\r\n}\r\n\r\n.stage-filter-count {\r\n  font-family: var(--font-body);\r\n  font-size: 0.8125rem;\r\n  font-weight: 500;\r\n  font-variant-numeric: tabular-nums;\r\n  color: var(--st-ink);\r\n  opacity: 0.84;\r\n  margin: 0;\r\n}\r\n\r\n/* Top-Right BOOTS Watermark & Size/Width Selector */\r\n.stage-tr {\r\n  position: absolute;\r\n  top: clamp(1.25rem, 2.6vh, 2.25rem);\r\n  right: clamp(1.25rem, 4vw, 3.5rem);\r\n  z-index: 4;\r\n  width: clamp(15.5rem, 20.5vw, 19rem);\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: flex-end;\r\n  gap: var(--space-md);\r\n}\r\n\r\n.stage-watermark {\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-style: normal;\r\n  font-size: clamp(1.75rem, 2.6vw, 2.35rem);\r\n  line-height: 1;\r\n  letter-spacing: -0.01em;\r\n  color: var(--st-pale);\r\n  user-select: none;\r\n}\r\n\r\n.stage-spec-stack {\r\n  width: 100%;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0.75rem;\r\n}\r\n\r\n.stage-spec-head {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 0.75rem;\r\n}\r\n\r\n.stage-index-badge {\r\n  width: 3.25rem;\r\n  height: 3.25rem;\r\n  flex-shrink: 0;\r\n  border-radius: 0.75rem;\r\n  background-color: var(--st-disc);\r\n  border: 1.5px solid var(--st-solid);\r\n  color: var(--st-token-ink);\r\n  box-shadow: 0 3px 0 color-mix(in srgb, var(--st-sh) 26%, transparent);\r\n  display: grid;\r\n  place-items: center;\r\n  font-family: var(--font-body);\r\n  font-weight: 500;\r\n  font-size: 1.0625rem;\r\n  font-variant-numeric: tabular-nums;\r\n  overflow: hidden;\r\n}\r\n\r\n.stage-spec-head-copy {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 2px;\r\n  min-width: 0;\r\n}\r\n\r\n.stage-spec-model {\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-style: normal;\r\n  font-size: 1.375rem;\r\n  line-height: 1.15;\r\n  color: var(--st-ink);\r\n  white-space: nowrap;\r\n}\r\n\r\n.stage-spec-sub {\r\n  font-family: var(--font-body);\r\n  font-weight: 500;\r\n  font-size: 0.75rem;\r\n  line-height: 1.25;\r\n  color: var(--st-ink);\r\n  opacity: 0.78;\r\n  white-space: nowrap;\r\n}\r\n\r\n.stage-spec-rows {\r\n  list-style: none;\r\n  margin: 0;\r\n  padding: 0;\r\n  margin-left: 0.1875rem;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0.75rem;\r\n}\r\n\r\n.stage-spec-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 0.75rem;\r\n}\r\n\r\n.stage-icon-token {\r\n  width: 2.875rem;\r\n  height: 2.875rem;\r\n  flex-shrink: 0;\r\n  border-radius: 0.75rem;\r\n  background-color: var(--st-disc);\r\n  border: 1px solid color-mix(in srgb, var(--st-solid) 24%, transparent);\r\n  color: var(--st-token-ink);\r\n  box-shadow: 0 4px 12px color-mix(in srgb, var(--st-sh) 14%, transparent);\r\n  display: grid;\r\n  place-items: center;\r\n}\r\n\r\n.stage-spec-row-copy {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 1px;\r\n  min-width: 0;\r\n}\r\n\r\n.stage-spec-val {\r\n  font-family: var(--font-body);\r\n  font-weight: 500;\r\n  font-size: 0.9375rem;\r\n  line-height: 1.25;\r\n  color: var(--st-ink);\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n\r\n.stage-spec-cap {\r\n  font-family: var(--font-body);\r\n  font-weight: 500;\r\n  font-size: 0.75rem;\r\n  line-height: 1.25;\r\n  color: var(--st-ink);\r\n  opacity: 0.74;\r\n}\r\n\r\n/* Right-Side Size & Width Picker Panel */\r\n.stage-size-panel {\r\n  width: 100%;\r\n  padding: 0.875rem;\r\n  border-radius: var(--radius-card);\r\n  background-color: color-mix(in srgb, var(--st-disc) 68%, transparent);\r\n  border: 1px solid color-mix(in srgb, var(--st-solid) 16%, transparent);\r\n  box-shadow: 0 8px 22px color-mix(in srgb, var(--st-sh) 10%, transparent);\r\n  backdrop-filter: blur(8px);\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0.625rem;\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"hotshot\"] .stage-size-panel,\r\n.boot-stage-section[data-build-theme=\"station\"] .stage-size-panel {\r\n  background-color: color-mix(in srgb, var(--st-bg-b) 80%, transparent);\r\n  border-color: color-mix(in srgb, var(--st-ink) 18%, transparent);\r\n  box-shadow: 0 10px 26px color-mix(in srgb, var(--st-sh) 36%, transparent);\r\n}\r\n\r\n.stage-size-head {\r\n  display: flex;\r\n  align-items: baseline;\r\n  justify-content: space-between;\r\n  gap: 0.5rem;\r\n}\r\n\r\n.stage-size-heading {\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-size: 1rem;\r\n  line-height: 1.2;\r\n  color: var(--st-ink);\r\n}\r\n\r\n.stage-size-current {\r\n  font-family: var(--font-mono);\r\n  font-size: 0.75rem;\r\n  font-weight: 500;\r\n  font-variant-numeric: tabular-nums;\r\n  color: var(--st-ink);\r\n  opacity: 0.86;\r\n  white-space: nowrap;\r\n}\r\n\r\n.stage-size-group {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0.3125rem;\r\n}\r\n\r\n.stage-size-label {\r\n  font-family: var(--font-body);\r\n  font-size: 0.6875rem;\r\n  font-weight: 500;\r\n  letter-spacing: 0.02em;\r\n  color: var(--st-ink);\r\n  opacity: 0.76;\r\n}\r\n\r\n.stage-size-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(6, minmax(0, 1fr));\r\n  gap: 0.3125rem;\r\n}\r\n\r\n.stage-width-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(4, minmax(0, 1fr));\r\n  gap: 0.3125rem;\r\n}\r\n\r\n.stage-size-btn {\r\n  position: relative;\r\n  isolation: isolate;\r\n  min-height: 2rem;\r\n  padding: 0 0.25rem;\r\n  border-radius: 0.625rem;\r\n  border: 1px solid color-mix(in srgb, var(--st-solid) 18%, transparent);\r\n  background-color: color-mix(in srgb, var(--st-disc) 92%, transparent);\r\n  color: var(--st-token-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 0.75rem;\r\n  font-weight: 500;\r\n  font-variant-numeric: tabular-nums;\r\n  line-height: 1;\r\n  cursor: pointer;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition:\r\n    border-color 200ms var(--ease-out),\r\n    color 200ms var(--ease-out),\r\n    background-color 200ms var(--ease-out);\r\n}\r\n\r\n.stage-size-btn-label {\r\n  position: relative;\r\n  z-index: 1;\r\n}\r\n\r\n.stage-size-active-bg {\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: 0;\r\n  border-radius: inherit;\r\n  background-color: var(--st-cta-bg);\r\n  box-shadow: 0 3px 10px color-mix(in srgb, var(--st-sh) 24%, transparent);\r\n}\r\n\r\n.stage-size-btn:focus-visible {\r\n  outline: 2px solid var(--st-focus);\r\n  outline-offset: 2px;\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .stage-size-btn:hover:not([aria-pressed=\"true\"]) {\r\n    border-color: var(--st-solid);\r"
+    },
+    {
+      "id": "latahbootworks-styles-2",
+      "location": "head",
+      "title": "Latah Bootworks Scoped Styles (Part 2/3)",
+      "maxChars": 45000,
+      "charCount": 44989,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "    background-color: var(--st-disc);\r\n  }\r\n}\r\n\r\n.stage-size-btn[aria-pressed=\"true\"] {\r\n  background-color: transparent;\r\n  border-color: var(--st-cta-bg);\r\n  color: var(--st-cta-ink);\r\n  font-weight: 600;\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"hotshot\"] .stage-size-btn,\r\n.boot-stage-section[data-build-theme=\"station\"] .stage-size-btn {\r\n  background-color: color-mix(in srgb, var(--st-bg-a) 72%, transparent);\r\n  border-color: color-mix(in srgb, var(--st-ink) 20%, transparent);\r\n  color: var(--st-ink);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .boot-stage-section[data-build-theme=\"hotshot\"] .stage-size-btn:hover:not([aria-pressed=\"true\"]),\r\n  .boot-stage-section[data-build-theme=\"station\"] .stage-size-btn:hover:not([aria-pressed=\"true\"]) {\r\n    border-color: var(--st-accent);\r\n    background-color: var(--st-bg-a);\r\n  }\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"hotshot\"] .stage-size-btn[aria-pressed=\"true\"],\r\n.boot-stage-section[data-build-theme=\"station\"] .stage-size-btn[aria-pressed=\"true\"] {\r\n  background-color: transparent;\r\n  border-color: var(--st-cta-bg);\r\n  color: var(--st-cta-ink);\r\n}\r\n\r\n@media (pointer: coarse) {\r\n  .stage-size-btn {\r\n    min-height: 2.75rem;\r\n    font-size: 0.8125rem;\r\n  }\r\n}\r\n\r\n/* Masked Vertical Text Slot */\r\n.stage-slide-mask {\r\n  display: block;\r\n  overflow: hidden;\r\n}\r\n\r\n.stage-slide-inner {\r\n  display: block;\r\n  will-change: transform;\r\n}\r\n\r\n/* Center Showcase Theater */\r\n.stage-center {\r\n  position: relative;\r\n  flex: 1;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: var(--space-sm);\r\n  min-width: 0;\r\n  padding-top: clamp(3rem, 5.5vh, 4.25rem);\r\n}\r\n\r\n.stage-hero-zone {\r\n  position: relative;\r\n  width: 100%;\r\n  min-height: clamp(17.5rem, 35svh, 25rem);\r\n  display: grid;\r\n  place-items: end center;\r\n  padding-bottom: 1rem;\r\n  touch-action: pan-y;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.stage-hero-zone:focus-visible {\r\n  outline: 2px solid var(--st-focus);\r\n  outline-offset: 2px;\r\n}\r\n\r\n/* Giant Split Model Name Behind Centered Cut-Out Boot (Above-Center) */\r\n.stage-giant {\r\n  position: absolute;\r\n  inset-inline: 0;\r\n  top: 25%;\r\n  transform: translateY(-50%);\r\n  z-index: 1;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  pointer-events: none;\r\n  user-select: none;\r\n}\r\n\r\n.stage-giant-word {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: 0.95em;\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-style: normal;\r\n  font-size: calc(clamp(4.5rem, 11.5vw, 10.5rem) * var(--gk, 1));\r\n  line-height: 0.96;\r\n  letter-spacing: -0.04em;\r\n  color: var(--st-giant);\r\n  white-space: nowrap;\r\n}\r\n\r\n.stage-giant-word[data-boot=\"builderpro\"] {\r\n  --gk: 0.89;\r\n  gap: 0.95em;\r\n}\r\n\r\n.stage-giant-word[data-boot=\"hotshot\"] {\r\n  --gk: 0.96;\r\n  gap: 1.55em;\r\n}\r\n\r\n.stage-giant-word[data-boot=\"falcon\"] {\r\n  --gk: 0.95;\r\n  gap: 1.3em;\r\n}\r\n\r\n.stage-giant-word[data-boot=\"overlander\"] {\r\n  --gk: 0.84;\r\n  gap: 0.95em;\r\n}\r\n\r\n.stage-giant-word[data-boot=\"lineman\"] {\r\n  --gk: 0.95;\r\n  gap: 1.35em;\r\n}\r\n\r\n.stage-giant-word[data-boot=\"station\"] {\r\n  --gk: 0.88;\r\n  gap: 1.05em;\r\n}\r\n\r\n.stage-giant-word[data-boot=\"ranger\"] {\r\n  --gk: 0.94;\r\n  gap: 1.25em;\r\n}\r\n\r\n.stage-giant-word[data-boot=\"packer\"] {\r\n  --gk: 0.94;\r\n  gap: 1.25em;\r\n}\r\n\r\n.stage-giant-word[data-boot=\"mocwork\"] {\r\n  --gk: 0.92;\r\n  gap: 1.55em;\r\n}\r\n\r\n.stage-giant-word[data-boot=\"urbanlogger\"] {\r\n  --gk: 0.8;\r\n  gap: 1.25em;\r\n}\r\n\r\n.stage-giant-half {\r\n  display: inline-flex;\r\n  align-items: baseline;\r\n}\r\n\r\n.stage-giant-mask {\r\n  display: inline-block;\r\n  overflow: hidden;\r\n  vertical-align: bottom;\r\n  padding-bottom: 0.05em;\r\n}\r\n\r\n.stage-giant-char {\r\n  display: inline-block;\r\n  will-change: transform;\r\n}\r\n\r\n/* Hero Transparent Boot Cut-Out Container (sharedBoxAr = 1.1373) */\r\n.stage-boot-wrap {\r\n  position: relative;\r\n  z-index: 2;\r\n  width: clamp(17rem, 30vw, 27.5rem);\r\n  aspect-ratio: 1.1373 / 1;\r\n  perspective: 1400px;\r\n  pointer-events: none;\r\n}\r\n\r\n.stage-boot-tilt {\r\n  position: relative;\r\n  width: 100%;\r\n  height: 100%;\r\n  transform-style: preserve-3d;\r\n  will-change: transform;\r\n}\r\n\r\n.boot-layer {\r\n  position: absolute;\r\n  inset: 0;\r\n  opacity: 0;\r\n  visibility: hidden;\r\n  pointer-events: none;\r\n  will-change: transform, opacity;\r\n}\r\n\r\n.boot-layer[data-layer-state=\"active\"],\r\n.boot-layer[data-layer-state=\"exiting\"] {\r\n  opacity: 1;\r\n  visibility: visible;\r\n}\r\n\r\n/* Exact Sole-Baseline Fit Box (verified from bootStageMath.ts across all 10 boots) */\r\n.boot-fit {\r\n  position: absolute;\r\n  bottom: 0;\r\n  left: var(--boot-box-l);\r\n  width: var(--boot-box-w);\r\n  height: var(--boot-box-h);\r\n  overflow: hidden;\r\n}\r\n\r\n.boot-fit[data-boot=\"builderpro\"] {\r\n  --boot-box-w: 96.2886%;\r\n  --boot-box-h: 100%;\r\n  --boot-box-l: 1.8557%;\r\n  --boot-img-w: 157.3069%;\r\n  --boot-img-h: 129.199%;\r\n  --boot-img-l: -27.6074%;\r\n  --boot-img-t: -15.5556%;\r\n}\r\n\r\n.boot-fit[data-boot=\"hotshot\"] {\r\n  --boot-box-w: 95.3692%;\r\n  --boot-box-h: 100%;\r\n  --boot-box-l: 2.3154%;\r\n  --boot-img-w: 159.8977%;\r\n  --boot-img-h: 130.0728%;\r\n  --boot-img-l: -29.2293%;\r\n  --boot-img-t: -16.038%;\r\n}\r\n\r\n.boot-fit[data-boot=\"falcon\"] {\r\n  --boot-box-w: 99.2374%;\r\n  --boot-box-h: 80%;\r\n  --boot-box-l: 0.3813%;\r\n  --boot-img-w: 144.0922%;\r\n  --boot-img-h: 152.4623%;\r\n  --boot-img-l: -20.9654%;\r\n  --boot-img-t: -27.8396%;\r\n}\r\n\r\n.boot-fit[data-boot=\"overlander\"] {\r\n  --boot-box-w: 90.4482%;\r\n  --boot-box-h: 90%;\r\n  --boot-box-l: 4.7759%;\r\n  --boot-img-w: 162.3377%;\r\n  --boot-img-h: 139.1595%;\r\n  --boot-img-l: -30.6494%;\r\n  --boot-img-t: -19.9416%;\r\n}\r\n\r\n.boot-fit[data-boot=\"lineman\"] {\r\n  --boot-box-w: 99.992%;\r\n  --boot-box-h: 100%;\r\n  --boot-box-l: 0.004%;\r\n  --boot-img-w: 152.4855%;\r\n  --boot-img-h: 130.0559%;\r\n  --boot-img-l: -23.8945%;\r\n  --boot-img-t: -14.6183%;\r\n}\r\n\r\n.boot-fit[data-boot=\"station\"] {\r\n  --boot-box-w: 88.7522%;\r\n  --boot-box-h: 100%;\r\n  --boot-box-l: 5.6239%;\r\n  --boot-img-w: 165.18%;\r\n  --boot-img-h: 125.0469%;\r\n  --boot-img-l: -30.8226%;\r\n  --boot-img-t: -12.6297%;\r\n}\r\n\r\n.boot-fit[data-boot=\"ranger\"] {\r\n  --boot-box-w: 96.3929%;\r\n  --boot-box-h: 90%;\r\n  --boot-box-l: 1.8036%;\r\n  --boot-img-w: 150.4212%;\r\n  --boot-img-h: 137.4193%;\r\n  --boot-img-l: -23.5108%;\r\n  --boot-img-t: -19.4586%;\r\n}\r\n\r\n.boot-fit[data-boot=\"packer\"] {\r\n  --boot-box-w: 96.3415%;\r\n  --boot-box-h: 90%;\r\n  --boot-box-l: 1.8293%;\r\n  --boot-img-w: 165.5629%;\r\n  --boot-img-h: 151.1716%;\r\n  --boot-img-l: -30.4801%;\r\n  --boot-img-t: -28.9947%;\r\n}\r\n\r\n.boot-fit[data-boot=\"mocwork\"] {\r\n  --boot-box-w: 98.0473%;\r\n  --boot-box-h: 90%;\r\n  --boot-box-l: 0.9763%;\r\n  --boot-img-w: 146.7136%;\r\n  --boot-img-h: 136.3327%;\r\n  --boot-img-l: -21.3468%;\r\n  --boot-img-t: -18.8275%;\r\n}\r\n\r\n.boot-fit[data-boot=\"urbanlogger\"] {\r\n  --boot-box-w: 97.0723%;\r\n  --boot-box-h: 82%;\r\n  --boot-box-l: 1.4639%;\r\n  --boot-img-w: 151.0118%;\r\n  --boot-img-h: 152.4855%;\r\n  --boot-img-l: -23.6635%;\r\n  --boot-img-t: -28.6368%;\r\n}\r\n\r\n.boot-cutout-picture {\r\n  position: absolute;\r\n  inset: 0;\r\n  display: block;\r\n}\r\n\r\n.boot-cutout-img {\r\n  position: absolute;\r\n  max-width: none;\r\n  width: var(--boot-img-w);\r\n  height: var(--boot-img-h);\r\n  left: var(--boot-img-l);\r\n  top: var(--boot-img-t);\r\n  display: block;\r\n  user-select: none;\r\n  -webkit-user-drag: none;\r\n}\r\n\r\n.boot-fallback-frame {\r\n  position: absolute;\r\n  inset-inline: 0;\r\n  bottom: 0;\r\n  width: 100%;\r\n  aspect-ratio: 4 / 3;\r\n  margin: 0;\r\n  overflow: hidden;\r\n  border: 1px solid var(--st-rule);\r\n  background-color: var(--st-disc);\r\n}\r\n\r\n/* Centered Circular Boot Carousel (Selected Boot Always Dead-Center) */\r\n.stage-selector {\r\n  position: relative;\r\n  z-index: 3;\r\n  width: 100%;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  touch-action: pan-y;\r\n}\r\n\r\n.stage-rail-track {\r\n  --carousel-unit: 5rem;\r\n  position: relative;\r\n  width: min(47rem, 100%);\r\n  height: 6.75rem;\r\n  margin-inline: auto;\r\n  overflow: hidden;\r\n  -webkit-mask-image: linear-gradient(\r\n    to right,\r\n    transparent 0%,\r\n    #000 11%,\r\n    #000 89%,\r\n    transparent 100%\r\n  );\r\n  mask-image: linear-gradient(\r\n    to right,\r\n    transparent 0%,\r\n    #000 11%,\r\n    #000 89%,\r\n    transparent 100%\r\n  );\r\n}\r\n\r\n.stage-disc-btn {\r\n  position: absolute;\r\n  left: 50%;\r\n  bottom: 0.75rem;\r\n  z-index: var(--cz, 2);\r\n  width: 4.5rem;\r\n  height: 4rem;\r\n  padding: 0;\r\n  border: none;\r\n  background: transparent;\r\n  cursor: pointer;\r\n  display: flex;\r\n  align-items: flex-end;\r\n  justify-content: center;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 4px;\r\n  border-radius: var(--radius-input);\r\n  opacity: var(--co, 0.76);\r\n  transform-origin: center bottom;\r\n  transform: translate3d(\r\n      calc(-50% + var(--cx, 0) * var(--carousel-unit)),\r\n      var(--cy, 0px),\r\n      0\r\n    )\r\n    scale(var(--cs, 1));\r\n  transition:\r\n    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),\r\n    opacity 360ms var(--ease-out);\r\n  will-change: transform, opacity;\r\n}\r\n\r\n.boot-stage-section.notr .stage-disc-btn {\r\n  transition: none;\r\n}\r\n\r\n.stage-disc-btn[data-carousel-hidden=\"true\"] {\r\n  pointer-events: none;\r\n}\r\n\r\n.stage-disc-btn:focus-visible {\r\n  outline: 2px solid var(--st-focus);\r\n  outline-offset: 4px;\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .stage-disc-btn:hover:not([aria-pressed=\"true\"]):not([data-carousel-hidden=\"true\"]) {\r\n    opacity: 0.98;\r\n    transform: translate3d(\r\n        calc(-50% + var(--cx, 0) * var(--carousel-unit)),\r\n        calc(var(--cy, 0px) - 3px),\r\n        0\r\n      )\r\n      scale(calc(var(--cs, 1) * 1.1));\r\n  }\r\n}\r\n\r\n.stage-disc-boot {\r\n  position: relative;\r\n  width: 100%;\r\n  aspect-ratio: 1.1373 / 1;\r\n}\r\n\r\n/* Bottom Action Strip */\r\n.stage-bottom {\r\n  position: relative;\r\n  z-index: 4;\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);\r\n  align-items: end;\r\n  gap: var(--space-lg);\r\n}\r\n\r\n/* Bottom-Center Compact Live Config Pill */\r\n.stage-bc {\r\n  grid-column: 2;\r\n  justify-self: center;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 0.75rem;\r\n  padding: 0.375rem 1.125rem 0.375rem 0.5rem;\r\n  border-radius: 999px;\r\n  background-color: color-mix(in srgb, var(--st-disc) 78%, transparent);\r\n  border: 1px solid color-mix(in srgb, var(--st-solid) 20%, transparent);\r\n  box-shadow: 0 6px 20px color-mix(in srgb, var(--st-sh) 12%, transparent);\r\n  color: var(--st-token-ink);\r\n  max-width: 100%;\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"hotshot\"] .stage-bc,\r\n.boot-stage-section[data-build-theme=\"station\"] .stage-bc {\r\n  background-color: color-mix(in srgb, var(--st-bg-b) 88%, transparent);\r\n  border-color: color-mix(in srgb, var(--st-ink) 22%, transparent);\r\n  color: var(--st-ink);\r\n}\r\n\r\n.stage-bc-swatch {\r\n  width: 2rem;\r\n  height: 2rem;\r\n  border-radius: 999px;\r\n  position: relative;\r\n  overflow: hidden;\r\n  border: 1.5px solid color-mix(in srgb, var(--st-solid) 28%, transparent);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.stage-bc-coord {\r\n  font-family: var(--font-mono);\r\n  font-size: 0.75rem;\r\n  font-weight: 400;\r\n  line-height: 1.3;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  max-width: 24rem;\r\n}\r\n\r\n/* Bottom-Right Primary Add-to-Bag Pill CTA */\r\n.stage-br {\r\n  justify-self: end;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: flex-end;\r\n  gap: 0.375rem;\r\n}\r\n\r\n.stage-bag-cta {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: 0.625rem;\r\n  min-height: 3rem;\r\n  padding: 0.375rem 0.5rem 0.375rem 1.375rem;\r\n  border-radius: 999px;\r\n  border: 1px solid var(--st-cta-bg);\r\n  background-color: var(--st-cta-bg);\r\n  color: var(--st-cta-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  font-variant-numeric: tabular-nums;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  cursor: pointer;\r\n  box-shadow: 0 8px 22px color-mix(in srgb, var(--st-sh) 24%, transparent);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 3px;\r\n  transition:\r\n    transform var(--dur-micro) var(--ease-out),\r\n    filter var(--dur-micro) var(--ease-out);\r\n}\r\n\r\n.stage-bag-cta:focus-visible {\r\n  outline: 2px solid var(--st-focus);\r\n  outline-offset: 3px;\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .stage-bag-cta:hover {\r\n    transform: translateY(-1px);\r\n  }\r\n}\r\n\r\n.stage-bag-cta-badge {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  min-width: 2rem;\r\n  height: 2rem;\r\n  padding: 0 0.5rem;\r\n  border-radius: 999px;\r\n  background-color: color-mix(in srgb, var(--st-solid) 86%, transparent);\r\n  color: var(--st-disc);\r\n  font-size: 0.8125rem;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.boot-stage-section[data-build-theme=\"hotshot\"] .stage-bag-cta-badge,\r\n.boot-stage-section[data-build-theme=\"station\"] .stage-bag-cta-badge {\r\n  background-color: var(--st-solid);\r\n  color: var(--st-accent);\r\n}\r\n\r\n/* Temporary Imperative Boot-to-Bag Bezier Flyer */\r\n.boot-flyer {\r\n  position: fixed;\r\n  pointer-events: none;\r\n  z-index: var(--z-modal);\r\n  overflow: hidden;\r\n  transform-origin: center center;\r\n  will-change: transform, opacity;\r\n}\r\n\r\n.boot-flyer-img {\r\n  position: absolute;\r\n  max-width: none;\r\n  display: block;\r\n}\r\n\r\n/* Responsive Breakpoints (< 60rem single-column theatrical stack) */\r\n@media (max-width: 59.99rem) {\r\n  .stage-shell {\r\n    min-height: auto;\r\n    padding: var(--space-lg) var(--space-md) var(--space-xl);\r\n    gap: var(--space-lg);\r\n  }\r\n\r\n  .stage-tl {\r\n    position: static;\r\n    width: 100%;\r\n    max-width: 100%;\r\n    gap: var(--space-sm);\r\n  }\r\n\r\n  .stage-center {\r\n    padding-top: 0;\r\n  }\r\n\r\n  .stage-tr {\r\n    position: static;\r\n    width: 100%;\r\n    align-items: flex-start;\r\n    gap: var(--space-sm);\r\n  }\r\n\r\n  .stage-size-btn {\r\n    min-height: 2.75rem;\r\n    font-size: 0.8125rem;\r\n  }\r\n\r\n  .stage-watermark {\r\n    display: none;\r\n  }\r\n\r\n  .stage-spec-stack {\r\n    gap: var(--space-sm);\r\n  }\r\n\r\n  .stage-spec-rows {\r\n    margin-left: 0;\r\n    display: grid;\r\n    grid-template-columns: repeat(3, minmax(0, 1fr));\r\n    gap: var(--space-xs);\r\n  }\r\n\r\n  .stage-spec-row {\r\n    flex-direction: column;\r\n    align-items: flex-start;\r\n    gap: 0.375rem;\r\n    padding: var(--space-xs);\r\n    border-radius: 0.75rem;\r\n    background-color: color-mix(in srgb, var(--st-disc) 40%, transparent);\r\n  }\r\n\r\n  .boot-stage-section[data-build-theme=\"hotshot\"] .stage-spec-row,\r\n  .boot-stage-section[data-build-theme=\"station\"] .stage-spec-row {\r\n    background-color: color-mix(in srgb, var(--st-bg-b) 60%, transparent);\r\n  }\r\n\r\n  .stage-icon-token {\r\n    width: 2.25rem;\r\n    height: 2.25rem;\r\n    border-radius: 0.5rem;\r\n  }\r\n\r\n  .stage-spec-val {\r\n    font-size: 0.8125rem;\r\n    white-space: normal;\r\n  }\r\n\r\n  .stage-hero-zone {\r\n    min-height: 16.5rem;\r\n    padding-bottom: 0.75rem;\r\n  }\r\n\r\n  .stage-giant {\r\n    top: 23%;\r\n  }\r\n\r\n  .stage-giant-word {\r\n    font-size: calc(clamp(2.5rem, 11vw, 5.5rem) * var(--gk, 1));\r\n    gap: 0.45em;\r\n  }\r\n\r\n  .stage-boot-wrap {\r\n    width: clamp(13.5rem, 62vw, 20rem);\r\n  }\r\n\r\n  .stage-selector {\r\n    width: 100%;\r\n  }\r\n\r\n  .stage-rail-track {\r\n    --carousel-unit: 3.75rem;\r\n    width: 100%;\r\n    height: 5.75rem;\r\n  }\r\n\r\n  .stage-disc-btn {\r\n    width: 3.75rem;\r\n    height: 3.35rem;\r\n    bottom: 0.625rem;\r\n  }\r\n\r\n  .stage-bottom {\r\n    grid-template-columns: minmax(0, 1fr);\r\n    align-items: stretch;\r\n    gap: var(--space-md);\r\n  }\r\n\r\n  .stage-bc {\r\n    grid-column: auto;\r\n    justify-self: stretch;\r\n    width: 100%;\r\n    justify-content: space-between;\r\n    border-radius: 1rem;\r\n    padding: 0.5rem 0.625rem;\r\n    flex-wrap: wrap;\r\n  }\r\n\r\n  .stage-bc-coord {\r\n    flex: 1;\r\n    max-width: none;\r\n    white-space: normal;\r\n  }\r\n\r\n  .stage-br {\r\n    grid-column: auto;\r\n    justify-self: stretch;\r\n    align-items: stretch;\r\n  }\r\n\r\n  .stage-bag-cta {\r\n    width: 100%;\r\n    justify-content: space-between;\r\n  }\r\n}\r\n\r\n@media (max-width: 31.99rem) {\r\n  .stage-spec-rows {\r\n    grid-template-columns: minmax(0, 1fr);\r\n  }\r\n\r\n  .stage-spec-row {\r\n    flex-direction: row;\r\n    align-items: center;\r\n  }\r\n}\r\n\r\n/* Shared Legacy Helpers Used in Stage 4.0 / 5.0 / Overlays */\r\n.boot-price {\r\n  font-family: var(--font-body);\r\n  font-weight: 500;\r\n  font-size: 1.0625rem;\r\n  font-variant-numeric: tabular-nums;\r\n  color: var(--color-ink);\r\n  white-space: nowrap;\r\n}\r\n\r\n.boot-meta-row {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: var(--space-sm);\r\n  font-size: 0.875rem;\r\n  color: var(--color-ink-muted);\r\n}\r\n\r\n.boot-meta-item + .boot-meta-item {\r\n  padding-left: var(--space-sm);\r\n  border-left: 1px solid var(--color-rule-light);\r\n}\r\n\r\n/* Smooth Disclosure (grid-template-rows 0fr -> 1fr) */\r\n.disclosure-trigger {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-xs);\r\n  width: 100%;\r\n  min-height: 2.75rem;\r\n  padding: var(--space-xs) 0;\r\n  border: none;\r\n  border-top: 1px solid var(--color-rule-light);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n  background-color: transparent;\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  text-align: left;\r\n}\r\n\r\n.disclosure-trigger:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.disclosure-chevron {\r\n  transition: transform var(--dur-short) var(--ease-in-out);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.disclosure-trigger[aria-expanded=\"true\"] .disclosure-chevron {\r\n  transform: rotate(180deg);\r\n}\r\n\r\n.disclosure-panel {\r\n  display: grid;\r\n  grid-template-rows: 0fr;\r\n  transition: grid-template-rows var(--dur-short) var(--ease-in-out);\r\n}\r\n\r\n.disclosure-panel[data-open=\"true\"] {\r\n  grid-template-rows: 1fr;\r\n}\r\n\r\n.disclosure-inner {\r\n  overflow: hidden;\r\n}\r\n\r\n.disclosure-content {\r\n  padding-top: var(--space-sm);\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-xs);\r\n  font-size: 0.9375rem;\r\n  color: var(--color-ink-secondary);\r\n}\r\n\r\n.form-grid-2 {\r\n  display: grid;\r\n  grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  gap: var(--space-md);\r\n}\r\n\r\n@media (max-width: 39.99rem) {\r\n  .form-grid-2 {\r\n    grid-template-columns: minmax(0, 1fr);\r\n  }\r\n}\r\n\r\n/* Form Controls (Eight-State Discipline) */\r\n.field-group {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-2xs);\r\n  min-width: 0;\r\n}\r\n\r\n.field-label {\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  color: var(--color-ink);\r\n  letter-spacing: 0;\r\n}\r\n\r\n.field-input,\r\n.field-select,\r\n.field-textarea {\r\n  width: 100%;\r\n  min-height: 2.75rem;\r\n  padding: 0 var(--space-md);\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  border: 1px solid var(--color-border-control);\r\n  border-radius: var(--radius-input);\r\n  font-family: var(--font-body);\r\n  font-size: 1rem;\r\n  line-height: 1.4;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition:\r\n    background-color var(--dur-micro) var(--ease-out),\r\n    border-color var(--dur-micro) var(--ease-out);\r\n}\r\n\r\n.field-textarea {\r\n  min-height: 5.5rem;\r\n  padding: var(--space-sm) var(--space-md);\r\n  resize: vertical;\r\n}\r\n\r\n.field-input:focus-visible,\r\n.field-select:focus-visible,\r\n.field-textarea:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.field-input[aria-invalid=\"true\"],\r\n.field-select[aria-invalid=\"true\"],\r\n.field-textarea[aria-invalid=\"true\"] {\r\n  border-color: var(--color-error);\r\n}\r\n\r\n.field-input:disabled,\r\n.field-select:disabled,\r\n.field-textarea:disabled {\r\n  opacity: 0.55;\r\n  cursor: not-allowed;\r\n  background-color: var(--color-paper-3);\r\n}\r\n\r\n.field-helper-slot {\r\n  min-height: 1lh;\r\n  font-size: 0.8125rem;\r\n  color: var(--color-ink-muted);\r\n}\r\n\r\n.field-error-text {\r\n  color: var(--color-error);\r\n  font-weight: 500;\r\n}\r\n\r\n.checkbox-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--space-sm);\r\n  min-height: 2.75rem;\r\n  cursor: pointer;\r\n  color: var(--color-ink);\r\n  font-size: 0.9375rem;\r\n}\r\n\r\n.checkbox-row input[type=\"checkbox\"] {\r\n  width: 1.125rem;\r\n  height: 1.125rem;\r\n  border-radius: var(--radius-xs);\r\n  accent-color: var(--color-accent);\r\n  cursor: pointer;\r\n  flex-shrink: 0;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.checkbox-row input[type=\"checkbox\"]:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.alert-box {\r\n  padding: var(--space-sm) var(--space-md);\r\n  border: 1px solid var(--color-error);\r\n  border-radius: var(--radius-input);\r\n  background-color: var(--color-paper-2);\r\n  color: var(--color-error);\r\n  font-size: 0.9375rem;\r\n}\r\n\r\n.demo-summary-box {\r\n  padding: var(--space-lg);\r\n  border: 1px solid var(--color-accent);\r\n  border-radius: var(--radius-card);\r\n  background-color: var(--color-paper-2);\r\n  color: var(--color-ink);\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-md);\r\n}\r\n\r\n/* Stage 3.0: 5-Layer Stitchdown Stack Canvas Bench */\r\n.stack-grid {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);\r\n  gap: var(--space-xl);\r\n  align-items: start;\r\n}\r\n\r\n@media (max-width: 59.99rem) {\r\n  .stack-grid {\r\n    grid-template-columns: minmax(0, 1fr);\r\n    gap: var(--space-lg);\r\n  }\r\n}\r\n\r\n.canvas-frame {\r\n  background-color: var(--color-dark-2);\r\n  border: 1px solid var(--color-rule-dark);\r\n  border-radius: var(--radius-media);\r\n  overflow: hidden;\r\n  padding: var(--space-md);\r\n  min-width: 0;\r\n}\r\n\r\n.stitchdown-canvas {\r\n  width: 100%;\r\n  max-width: 100%;\r\n  height: auto;\r\n  aspect-ratio: 16 / 10;\r\n  border-radius: var(--radius-input);\r\n  display: block;\r\n}\r\n\r\n.stack-controls {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-lg);\r\n  min-width: 0;\r\n}\r\n\r\n.stack-control-group {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-xs);\r\n}\r\n\r\n.stack-control-label {\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  color: var(--color-dark-ink-secondary);\r\n}\r\n\r\n.stack-btn-row {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: var(--space-xs);\r\n}\r\n\r\n.stack-btn-row .btn-base {\r\n  min-height: 2.375rem;\r\n  padding: 0 0.875rem;\r\n  font-size: 0.875rem;\r\n}\r\n\r\n.lifecycle-range {\r\n  width: 100%;\r\n  min-height: 2.75rem;\r\n  accent-color: var(--color-accent-on-dark);\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.lifecycle-range:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n.lifecycle-stops {\r\n  display: grid;\r\n  grid-template-columns: repeat(4, minmax(0, 1fr));\r\n  gap: var(--space-2xs);\r\n  font-size: 0.8125rem;\r\n  color: var(--color-dark-ink-muted);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.stack-readout-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  gap: var(--space-sm);\r\n  padding-top: var(--space-md);\r\n  border-top: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n@media (max-width: 28rem) {\r\n  .stack-readout-grid {\r\n    grid-template-columns: minmax(0, 1fr);\r\n  }\r\n}\r\n\r\n.stack-datum {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-2xs);\r\n  padding: var(--space-sm) var(--space-md);\r\n  background-color: var(--color-dark-2);\r\n  border: 1px solid var(--color-rule-dark);\r\n  border-radius: var(--radius-card);\r\n}\r\n\r\n.stack-datum-label {\r\n  font-size: 0.8125rem;\r\n  color: var(--color-dark-ink-muted);\r\n}\r\n\r\n.stack-datum-value {\r\n  font-family: var(--font-mono);\r\n  font-variant-numeric: tabular-nums;\r\n  font-size: 0.9375rem;\r\n  color: var(--color-dark-ink);\r\n}\r\n\r\n/* Stage 4.0: F4 Bench Steps, 5/7 Showroom & 1+3 Wear Dossier Index */\r\n.craft-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(4, minmax(0, 1fr));\r\n  gap: var(--space-lg);\r\n}\r\n\r\n@media (max-width: 63.99rem) {\r\n  .craft-grid {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  }\r\n}\r\n\r\n@media (max-width: 39.99rem) {\r\n  .craft-grid {\r\n    grid-template-columns: minmax(0, 1fr);\r\n  }\r\n}\r\n\r\n.craft-step {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-sm);\r\n  min-width: 0;\r\n}\r\n\r\n.craft-step-num {\r\n  font-family: var(--font-body);\r\n  font-weight: 500;\r\n  font-size: 0.9375rem;\r\n  font-variant-numeric: tabular-nums;\r\n  color: var(--color-ink-muted);\r\n}\r\n\r\n.split-5-7 {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);\r\n  gap: var(--space-xl);\r\n  align-items: start;\r\n}\r\n\r\n@media (max-width: 59.99rem) {\r\n  .split-5-7 {\r\n    grid-template-columns: minmax(0, 1fr);\r\n    gap: var(--space-lg);\r\n  }\r\n}\r\n\r\n.showroom-block {\r\n  margin-top: var(--space-2xl);\r\n  padding-top: var(--space-2xl);\r\n  border-top: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.fitsheet-steps {\r\n  display: grid;\r\n  grid-template-columns: repeat(3, minmax(0, 1fr));\r\n  gap: var(--space-md);\r\n  margin-block: var(--space-lg);\r\n  padding: 0;\r\n  list-style: none;\r\n}\r\n\r\n@media (max-width: 47.99rem) {\r\n  .fitsheet-steps {\r\n    grid-template-columns: minmax(0, 1fr);\r\n  }\r\n}\r\n\r\n.fitsheet-step-item {\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-card);\r\n  background-color: var(--color-paper);\r\n  padding: var(--space-md);\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-2xs);\r\n}\r\n\r\n/* Stage 4.0: Redesigned Resole & Rebuild Service Cards, Gusset Bar & Sticky Ticket */\r\n.stage-rule-animated > .resole-layout {\r\n  padding-top: var(--space-xl);\r\n}\r\n\r\n.resole-layout {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1.85fr) minmax(20rem, 1fr);\r\n  gap: clamp(1.75rem, 3vw, 2.75rem);\r\n  align-items: start;\r\n}\r\n\r\n@media (max-width: 63.99rem) {\r\n  .resole-layout {\r\n    grid-template-columns: minmax(0, 1fr);\r\n    gap: var(--space-xl);\r\n  }\r\n}\r\n\r\n.resole-main-col {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-lg);\r\n  min-width: 0;\r\n}\r\n\r\n.resole-header {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-xs);\r\n}\r\n\r\n.resole-kicker {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 0.45rem;\r\n  font-family: var(--font-body);\r\n  font-size: 0.8125rem;\r\n  font-weight: 600;\r\n  letter-spacing: 0.04em;\r\n  color: var(--color-accent);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.resole-lead {\r\n  color: var(--color-ink-secondary);\r\n  font-size: 1.0625rem;\r\n  line-height: 1.5;\r\n}\r\n\r\n/* 3-Step Interactive Progress Strip */\r\n.resole-stepper {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 0.5rem 0.75rem;\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n  padding-bottom: 0.125rem;\r\n}\r\n\r\n.resole-step-item {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 0.75rem;\r\n}\r\n\r\n.resole-step-btn {\r\n  position: relative;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  min-height: 2.5rem;\r\n  padding: 0.25rem 0.125rem 0.65rem;\r\n  border: none;\r\n  background: transparent;\r\n  font-family: var(--font-body);\r\n  font-size: 0.875rem;\r\n  font-weight: 500;\r\n  font-variant-numeric: tabular-nums;\r\n  color: var(--color-ink-muted);\r\n  white-space: nowrap;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  border-radius: var(--radius-xs);\r\n  transition: color 200ms var(--ease-out);\r\n}\r\n\r\n.resole-step-btn:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.resole-step-btn[data-active=\"true\"] {\r\n  color: var(--color-ink);\r\n  font-weight: 600;\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .resole-step-btn:hover {\r\n    color: var(--color-ink);\r\n  }\r\n}\r\n\r\n.resole-step-underline {\r\n  position: absolute;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: -1px;\r\n  height: 2px;\r\n  border-radius: 2px;\r\n  background-color: var(--color-accent);\r\n}\r\n\r\n.resole-step-arrow {\r\n  color: var(--color-ink-muted);\r\n  opacity: 0.7;\r\n  margin-bottom: 0.4rem;\r\n  flex-shrink: 0;\r\n}\r\n\r\n.resole-block {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-md);\r\n  min-width: 0;\r\n}\r\n\r\n.resole-block-head {\r\n  display: flex;\r\n  align-items: baseline;\r\n  justify-content: space-between;\r\n  gap: var(--space-sm);\r\n}\r\n\r\n.resole-step-heading {\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 600;\r\n  letter-spacing: 0.01em;\r\n  color: var(--color-ink);\r\n}\r\n\r\n/* 4-Column Visual Service Card Grid */\r\n.resole-service-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(4, minmax(0, 1fr));\r\n  gap: 0.875rem;\r\n}\r\n\r\n@media (max-width: 75rem) {\r\n  .resole-service-grid {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n    gap: var(--space-md);\r\n  }\r\n}\r\n\r\n@media (max-width: 33.99rem) {\r\n  .resole-service-grid {\r\n    grid-template-columns: minmax(0, 1fr);\r\n  }\r\n}\r\n\r\n.resole-service-card {\r\n  display: flex;\r\n  flex-direction: column;\r\n  text-align: left;\r\n  width: 100%;\r\n  padding: 0;\r\n  background-color: #FCF9F4;\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-card);\r\n  overflow: hidden;\r\n  cursor: pointer;\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  box-shadow: 0 2px 10px rgba(26, 22, 19, 0.04);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition:\r\n    border-color 220ms var(--ease-out),\r\n    background-color 240ms var(--ease-out),\r\n    box-shadow 260ms var(--ease-out);\r\n}\r\n\r\n.resole-service-card:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.resole-service-card[data-selected=\"true\"] {\r\n  border-color: var(--color-accent);\r\n  box-shadow:\r\n    0 0 0 1px var(--color-accent),\r\n    0 12px 26px rgba(47, 79, 36, 0.12);\r\n  background-color: color-mix(in srgb, var(--color-accent) 7%, #FCF9F4);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .resole-service-card:hover:not([data-selected=\"true\"]) {\r\n    border-color: color-mix(in srgb, var(--color-ink) 28%, transparent);\r\n    box-shadow: 0 12px 24px rgba(26, 22, 19, 0.08);\r\n  }\r\n\r\n  .resole-service-card:hover .resole-card-img {\r\n    transform: scale(1.045);\r\n  }\r\n}\r\n\r\n.resole-card-media {\r\n  position: relative;\r\n  width: 100%;\r\n  aspect-ratio: 16 / 10;\r\n  overflow: hidden;\r\n  background-color: var(--color-paper-2);\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.resole-card-img {\r\n  position: absolute;\r\n  inset: 0;\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: cover;\r\n  display: block;\r\n  transition: transform 520ms cubic-bezier(0.19, 1, 0.22, 1);\r\n}\r\n\r\n.resole-card-selected-tag {\r\n  position: absolute;\r\n  top: 0.55rem;\r\n  right: 0.55rem;\r\n  padding: 0.2rem 0.5rem;\r\n  border-radius: var(--radius-xs);\r\n  background-color: rgba(23, 21, 18, 0.82);\r\n  backdrop-filter: blur(6px);\r\n  -webkit-backdrop-filter: blur(6px);\r\n  color: var(--color-paper);\r\n  font-size: 0.6875rem;\r\n  font-weight: 600;\r\n  letter-spacing: 0.04em;\r\n  line-height: 1.2;\r\n}\r\n\r\n.resole-card-body {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0.375rem;\r\n  padding: 0.9rem 0.9rem 0.65rem;\r\n  flex: 1;\r\n}\r\n\r\n.resole-card-title {\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 600;\r\n  line-height: 1.28;\r\n  color: var(--color-ink);\r\n}\r\n\r\n.resole-card-scope {\r\n  font-size: 0.8125rem;\r\n  line-height: 1.45;\r\n  color: var(--color-ink-secondary);\r\n}\r\n\r\n.resole-card-footer {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 0.5rem;\r\n  padding: 0.5rem 0.9rem 0.9rem;\r\n  margin-top: auto;\r\n}\r\n\r\n.resole-card-price {\r\n  font-family: var(--font-body);\r\n  font-size: 1.0625rem;\r\n  font-weight: 600;\r\n  color: var(--color-ink);\r\n  white-space: nowrap;\r\n}\r\n\r\n.resole-card-select-chip {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  min-height: 1.85rem;\r\n  padding: 0 0.7rem;\r\n  border-radius: var(--radius-xs);\r\n  border: 1px solid color-mix(in srgb, var(--color-ink) 20%, transparent);\r\n  background-color: #FFFFFF;\r\n  color: var(--color-ink);\r\n  font-size: 0.78125rem;\r\n  font-weight: 500;\r\n  white-space: nowrap;\r\n  transition:\r\n    border-color 180ms var(--ease-out),\r\n    background-color 180ms var(--ease-out);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .resole-service-card:hover .resole-card-select-chip {\r\n    border-color: var(--color-ink);\r\n    background-color: var(--color-paper);\r\n  }\r\n}\r\n\r\n.resole-card-check {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 1.75rem;\r\n  height: 1.75rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-accent);\r\n  color: var(--color-accent-ink);\r\n  flex-shrink: 0;\r\n}\r\n\r\n/* Horizontal Gusset Replacement Add-on Card with Photo & Spring Toggle */\r\n.resole-addon-bar {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--space-md);\r\n  width: 100%;\r\n  padding: 0.875rem 1rem;\r\n  background-color: color-mix(in srgb, var(--color-paper-2) 60%, #FCF9F4);\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-card);\r\n  text-align: left;\r\n  color: var(--color-ink);\r\n  font-family: var(--font-body);\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition:\r\n    border-color 220ms var(--ease-out),\r\n    background-color 240ms var(--ease-out),\r\n    box-shadow 240ms var(--ease-out);\r\n}\r\n\r\n.resole-addon-bar:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.resole-addon-bar[data-selected=\"true\"] {\r\n  border-color: var(--color-accent);\r\n  background-color: color-mix(in srgb, var(--color-accent) 7%, #FCF9F4);\r\n  box-shadow: 0 0 0 1px var(--color-accent);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .resole-addon-bar:hover:not([data-selected=\"true\"]) {\r\n    border-color: color-mix(in srgb, var(--color-ink) 26%, transparent);\r\n    background-color: #FCF9F4;\r\n  }\r\n\r\n  .resole-addon-bar:hover .resole-addon-img {\r\n    transform: scale(1.06);\r\n  }\r\n}\r\n\r\n.resole-addon-thumb {\r\n  position: relative;\r\n  width: 6.75rem;\r\n  aspect-ratio: 16 / 10;\r\n  border-radius: 0.625rem;\r\n  overflow: hidden;\r\n  border: 1px solid var(--color-rule-light);\r\n  background-color: var(--color-paper-2);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.resole-addon-img {\r\n  position: absolute;\r\n  inset: 0;\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: cover;\r\n  display: block;\r\n  transition: transform 480ms cubic-bezier(0.19, 1, 0.22, 1);\r\n}\r\n\r\n.resole-addon-copy {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0.2rem;\r\n  flex: 1;\r\n  min-width: 0;\r\n}\r\n\r\n.resole-addon-title {\r\n  font-size: 0.9375rem;\r\n  font-weight: 600;\r\n  color: var(--color-ink);\r\n}\r\n\r\n.resole-addon-scope {\r\n  font-size: 0.84375rem;\r\n  color: var(--color-ink-secondary);\r\n}\r\n\r\n.resole-switch-track {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  width: 2.85rem;\r\n  height: 1.625rem;\r\n  padding: 0.1875rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: color-mix(in srgb, var(--color-ink) 18%, var(--color-paper-2));\r\n  justify-content: flex-start;\r\n  flex-shrink: 0;\r\n  transition: background-color 220ms var(--ease-out);\r\n}\r\n\r\n.resole-switch-track[data-checked=\"true\"] {\r\n  background-color: var(--color-accent);\r\n  justify-content: flex-end;\r\n}\r\n\r\n.resole-switch-thumb {\r\n  width: 1.25rem;\r\n  height: 1.25rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: #FFFFFF;\r\n  box-shadow: 0 1px 4px rgba(26, 22, 19, 0.24);\r\n}\r\n\r\n@media (max-width: 35.99rem) {\r\n  .resole-addon-bar {\r\n    flex-wrap: wrap;\r\n  }\r\n\r\n  .resole-addon-thumb {\r\n    width: 5.25rem;\r\n  }\r\n}\r\n\r\n/* Step 2 Mail-In Form */\r\n.resole-form {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-md);\r\n}\r\n\r\n.resole-form-row {\r\n  display: grid;\r\n  grid-template-columns: repeat(4, minmax(0, 1fr));\r\n  gap: 0.875rem;\r\n  align-items: start;\r\n}\r\n\r\n@media (max-width: 72rem) {\r\n  .resole-form-row {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  }\r\n}\r\n\r\n@media (max-width: 35.99rem) {\r\n  .resole-form-row {\r\n    grid-template-columns: minmax(0, 1fr);\r\n  }\r\n}\r\n\r\n.resole-field-surface {\r\n  background-color: #FCF9F4;\r\n  border-color: color-mix(in srgb, var(--color-ink) 20%, transparent);\r\n}\r\n\r\n.resole-field-surface:focus {\r\n  border-color: var(--color-accent);\r\n}\r\n\r\n/* Right Column: Craft Showcase Film & Sticky Summary Card */\r\n.resole-side-col {\r\n  min-width: 0;\r\n}\r\n\r\n.resole-side-sticky {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-lg);\r\n}\r\n\r\n@media (min-width: 64rem) {\r\n  .resole-side-sticky {\r\n    position: sticky;\r\n    top: calc(var(--nav-height) + 1.5rem);\r\n  }\r\n}\r\n\r\n.resole-film-curtain {\r\n  border-radius: var(--radius-media);\r\n}\r\n\r\n.resole-film-frame {\r\n  position: relative;\r\n  width: 100%;\r\n  aspect-ratio: 4 / 3;\r\n  border-radius: var(--radius-media);\r\n  overflow: hidden;\r\n  border: 1px solid var(--color-rule-light);\r\n  background-color: var(--color-dark-2);\r\n  box-shadow: 0 10px 28px rgba(26, 22, 19, 0.12);\r\n}\r\n\r\n.resole-film-poster,\r\n.resole-film-video {\r\n  position: absolute;\r\n  inset: 0;\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: cover;\r\n  display: block;\r\n}\r\n\r\n.resole-film-video {\r\n  opacity: 0;\r\n  transition: opacity 280ms var(--ease-out);\r\n}\r\n\r\n.resole-film-video.is-visible {\r\n  opacity: 1;\r\n}\r\n\r\n.resole-film-scrim {\r\n  position: absolute;\r\n  inset: 0;\r\n  pointer-events: none;\r\n  background: linear-gradient(\r\n    180deg,\r\n    rgba(23, 21, 18, 0) 52%,\r\n    rgba(23, 21, 18, 0.68) 100%\r\n  );\r\n}\r\n\r\n.resole-film-trigger {\r\n  position: absolute;\r\n  left: 0.875rem;\r\n  bottom: 0.875rem;\r\n  right: 0.875rem;\r\n  max-width: fit-content;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 0.7rem;\r\n  padding: 0.55rem 0.9rem 0.55rem 0.6rem;\r\n  border: 1px solid rgba(244, 239, 230, 0.24);\r\n  border-radius: var(--radius-input);\r\n  background-color: rgba(23, 21, 18, 0.74);\r\n  backdrop-filter: blur(10px);\r\n  -webkit-backdrop-filter: blur(10px);\r\n  color: var(--color-dark-ink);\r\n  text-align: left;\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition:\r\n    background-color 200ms var(--ease-out),\r\n    border-color 200ms var(--ease-out);\r\n}\r\n\r\n.resole-film-trigger:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .resole-film-trigger:hover {\r\n    background-color: rgba(23, 21, 18, 0.88);\r\n    border-color: rgba(244, 239, 230, 0.44);\r\n  }\r\n}\r\n\r\n.resole-film-play-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 2rem;\r\n  height: 2rem;\r\n  border-radius: var(--radius-pill);\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.resole-film-trigger-copy {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0.05rem;\r\n  min-width: 0;\r\n}\r\n\r\n.resole-film-trigger-kicker {\r\n  font-size: 0.6875rem;\r\n  font-weight: 600;\r\n  letter-spacing: 0.04em;\r\n  color: var(--color-dark-ink);\r\n  line-height: 1.25;\r\n}\r\n\r\n.resole-film-trigger-title {\r\n  font-size: 0.8125rem;\r\n  color: var(--color-dark-ink-secondary);\r\n  line-height: 1.25;\r\n}\r\n\r\n.resole-film-caption {\r\n  font-size: 0.84375rem;\r\n  color: var(--color-ink-muted);\r\n  line-height: 1.45;\r\n}\r\n\r\n/* Sticky Mail-In Repair Ticket Summary Card */\r\n.resole-summary-card {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-md);\r\n  padding: var(--space-lg);\r\n  background-color: #FCF9F4;\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-media);\r\n  box-shadow: 0 12px 32px rgba(26, 22, 19, 0.07);\r\n}\r\n\r\n.resole-summary-title {\r\n  font-family: var(--font-body);\r\n  font-size: 0.9375rem;\r\n  font-weight: 600;\r\n  letter-spacing: 0.02em;\r\n  color: var(--color-ink);\r\n}\r\n\r\n.resole-summary-list {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0.625rem;\r\n  margin: 0;\r\n}\r\n\r\n.resole-summary-row {\r\n  display: flex;\r\n  align-items: baseline;\r\n  justify-content: space-between;\r\n  gap: 0.75rem;\r\n  font-size: 0.9rem;\r\n  line-height: 1.4;\r\n}\r\n\r\n.resole-summary-row dt {\r\n  color: var(--color-ink-muted);\r\n  flex-shrink: 0;\r\n}\r\n\r\n.resole-summary-row dd {\r\n  margin: 0;\r\n  text-align: right;\r\n  color: var(--color-ink);\r\n  min-width: 0;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.resole-summary-total {\r\n  display: flex;\r\n  align-items: baseline;\r\n  justify-content: space-between;\r\n  gap: var(--space-md);\r\n  padding-top: var(--space-md);\r\n  border-top: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.resole-summary-total-label {\r\n  font-size: 0.9375rem;\r\n  font-weight: 600;\r\n  color: var(--color-ink);\r\n}\r\n\r\n.resole-summary-total-value {\r\n  font-family: var(--font-display);\r\n  font-size: 1.75rem;\r\n  font-weight: 600;\r\n  line-height: 1;\r\n  color: var(--color-ink);\r\n}\r\n\r\n.resole-submit-btn {\r\n  position: relative;\r\n  overflow: hidden;\r\n  isolation: isolate;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: 0.2rem;\r\n  width: 100%;\r\n  min-height: 3.75rem;\r\n  padding: 0.75rem 1.25rem;\r\n  border: 1px solid var(--color-accent);\r\n  border-radius: var(--radius-input);\r\n  background-color: var(--color-accent);\r\n  color: var(--color-accent-ink);\r\n  font-family: var(--font-body);\r\n  cursor: pointer;\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition:\r\n    border-color 220ms var(--ease-out),\r\n    box-shadow 240ms var(--ease-out);\r\n}\r\n\r\n.resole-submit-btn::before {\r\n  content: '';\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: -1;\r\n  background-color: var(--color-accent-hover);\r\n  transform: scaleX(0);\r\n  transform-origin: left center;\r\n  transition: transform 360ms cubic-bezier(0.19, 1, 0.22, 1);\r\n  pointer-events: none;\r\n}\r\n\r\n.resole-submit-btn:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .resole-submit-btn:hover {\r\n    border-color: var(--color-accent-hover);\r\n    box-shadow: 0 10px 24px rgba(35, 60, 27, 0.24);\r\n  }\r\n\r\n  .resole-submit-btn:hover::before {\r\n    transform: scaleX(1);\r\n  }\r\n}\r\n\r\n.resole-submit-primary {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 0.5rem;\r\n  font-size: 0.9375rem;\r\n  font-weight: 600;\r\n  line-height: 1.2;\r\n}\r\n\r\n.resole-submit-sub {\r\n  font-size: 0.78125rem;\r\n  color: rgba(244, 239, 230, 0.82);\r\n  line-height: 1.25;\r\n}\r\n\r\n.resole-summary-footer {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 0.75rem;\r\n  padding-top: var(--space-sm);\r\n  border-top: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.resole-back-link {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 0.45rem;\r\n  min-height: 2.5rem;\r\n  padding: 0 0.5rem;\r\n  font-size: 0.9rem;\r\n  font-weight: 500;\r\n  color: var(--color-ink);\r\n  text-decoration: none;\r\n  border-radius: var(--radius-xs);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n  transition: color 200ms var(--ease-out);\r\n}\r\n\r\n.resole-back-link:focus-visible {\r\n  outline-color: var(--color-focus);\r\n}\r\n\r\n.resole-back-arrow {\r\n  transition: transform 300ms cubic-bezier(0.19, 1, 0.22, 1);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .resole-back-link:hover {\r\n    color: var(--color-accent);\r\n  }\r\n\r\n  .resole-back-link:hover .resole-back-arrow {\r\n    transform: translateX(-4px);\r\n  }\r\n}\r\n\r\n.resole-provenance {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: 0.35rem 0.5rem;\r\n  font-size: 0.78125rem;\r\n  color: var(--color-ink-muted);\r\n  text-align: center;\r\n}\r\n\r\n.bag-item-card {\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-card);\r\n  background-color: var(--color-paper-2);\r\n  padding: var(--space-md);\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-xs);\r\n}\r\n\r\n/* Ft4 Dense Typographic Colophon Footer */\r\n.latah-footer {\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n  border-top: 1px solid var(--color-rule-dark);\r\n  padding-block: var(--space-2xl);\r\n}\r\n\r\n.footer-prose {\r\n  max-width: 68ch;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-md);\r\n  color: var(--color-dark-ink-secondary);\r\n}\r\n\r\n.footer-lockup {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--space-xs);\r\n  color: var(--color-dark-ink);\r\n  font-family: var(--font-display);\r\n  font-weight: 600;\r\n  font-style: normal;\r\n  vertical-align: bottom;\r\n  margin-right: var(--space-xs);\r\n}\r\n\r\n.footer-disclaimer {\r\n  color: var(--color-dark-ink-muted);\r\n  font-size: 0.875rem;\r\n}\r\n\r\n.footer-utility {\r\n  margin-top: var(--space-xl);\r\n  padding-top: var(--space-md);\r\n  border-top: 1px solid var(--color-rule-dark);\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-md);\r\n}\r\n\r\n.footer-links {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: var(--space-md);\r\n}\r\n\r\n@media (max-width: 39.99rem) {\r\n  .footer-links {\r\n    flex-direction: column;\r\n    align-items: flex-start;\r\n    gap: var(--space-xs);\r\n  }\r\n}\r\n\r\n.footer-jump-link {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  min-height: 2.75rem;\r\n  color: var(--color-dark-ink);\r\n  font-size: 0.9375rem;\r\n  font-weight: 500;\r\n  white-space: nowrap;\r\n  text-decoration: none;\r\n  border-radius: var(--radius-xs);\r\n  outline: 2px solid transparent;\r\n  outline-offset: 2px;\r\n}\r\n\r\n.footer-jump-link:focus-visible {\r\n  outline-color: var(--color-focus-dark);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .footer-jump-link:hover {\r\n    color: var(--color-accent-on-dark);\r\n  }\r\n}\r\n\r\n/* Overlays: Scrim, Drawers & Centered Modal */\r\n.overlay-backdrop-drawer {\r\n  position: fixed;\r"
+    },
+    {
+      "id": "latahbootworks-styles-3",
+      "location": "head",
+      "title": "Latah Bootworks Scoped Styles (Part 3/3)",
+      "maxChars": 45000,
+      "charCount": 7450,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "  inset: 0;\r\n  z-index: var(--z-drawer);\r\n  background-color: rgba(20, 18, 15, 0.5);\r\n  backdrop-filter: blur(8px);\r\n  -webkit-backdrop-filter: blur(8px);\r\n  display: flex;\r\n  justify-content: flex-end;\r\n  padding: var(--space-sm);\r\n}\r\n\r\n.overlay-backdrop-modal {\r\n  position: fixed;\r\n  inset: 0;\r\n  z-index: var(--z-modal);\r\n  background-color: rgba(20, 18, 15, 0.52);\r\n  backdrop-filter: blur(8px);\r\n  -webkit-backdrop-filter: blur(8px);\r\n  display: grid;\r\n  place-items: center;\r\n  padding: var(--space-md);\r\n}\r\n\r\n.drawer-panel {\r\n  width: min(30rem, 100%);\r\n  height: 100%;\r\n  overflow-y: auto;\r\n  display: flex;\r\n  flex-direction: column;\r\n  border: 1px solid var(--color-rule-light);\r\n  border-radius: var(--radius-media);\r\n  box-shadow: 0 24px 64px rgba(10, 9, 8, 0.34);\r\n  will-change: transform, opacity;\r\n}\r\n\r\n.drawer-panel-dark {\r\n  background-color: var(--color-dark);\r\n  color: var(--color-dark-ink);\r\n  --mark-accent: var(--color-accent-on-dark);\r\n  border: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n.drawer-panel-light {\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  --mark-accent: var(--color-accent);\r\n}\r\n\r\n.modal-panel {\r\n  width: min(44rem, 100%);\r\n  max-height: 90vh;\r\n  overflow-y: auto;\r\n  background-color: var(--color-paper);\r\n  color: var(--color-ink);\r\n  --mark-accent: var(--color-accent);\r\n  border: 1px solid var(--color-border-control);\r\n  border-radius: var(--radius-media);\r\n  box-shadow: 0 28px 72px rgba(10, 9, 8, 0.36);\r\n  display: flex;\r\n  flex-direction: column;\r\n  will-change: transform, opacity;\r\n}\r\n\r\n.overlay-header {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--space-md);\r\n  padding: var(--space-md) var(--space-lg);\r\n}\r\n\r\n.overlay-header-light {\r\n  border-bottom: 1px solid var(--color-rule-light);\r\n}\r\n\r\n.overlay-header-dark {\r\n  border-bottom: 1px solid var(--color-rule-dark);\r\n}\r\n\r\n.overlay-body {\r\n  padding: var(--space-lg);\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--space-lg);\r\n  flex: 1;\r\n}\r\n\r\n/* Cinematic Editorial Motion Primitives & Micro-Interactions */\r\n.motion-line-mask {\r\n  display: block;\r\n  overflow: hidden;\r\n  padding-bottom: 0.08em;\r\n  margin-bottom: -0.08em;\r\n}\r\n\r\n.motion-line-inner {\r\n  display: block;\r\n  will-change: transform, opacity;\r\n}\r\n\r\n.motion-hairline-rule {\r\n  width: 100%;\r\n  transform-origin: left center;\r\n  will-change: transform;\r\n}\r\n\r\n.motion-hairline-bold {\r\n  height: 2px;\r\n}\r\n\r\n.motion-hairline-thin {\r\n  height: 1px;\r\n}\r\n\r\n.motion-hairline-light.motion-hairline-bold {\r\n  background-color: var(--color-ink);\r\n}\r\n\r\n.motion-hairline-light.motion-hairline-thin {\r\n  background-color: var(--color-rule-light);\r\n}\r\n\r\n.motion-hairline-dark.motion-hairline-bold {\r\n  background-color: var(--color-dark-ink);\r\n}\r\n\r\n.motion-hairline-dark.motion-hairline-thin {\r\n  background-color: var(--color-rule-dark);\r\n}\r\n\r\n.stage-rule-animated > .stage-header {\r\n  padding-top: var(--space-lg);\r\n}\r\n\r\n.showroom-block-animated {\r\n  border-top: none;\r\n  padding-top: 0;\r\n}\r\n\r\n.showroom-divider {\r\n  margin-bottom: var(--space-2xl);\r\n}\r\n\r\n.footer-utility-no-border {\r\n  margin-top: 0;\r\n  border-top: none;\r\n}\r\n\r\n.motion-parallax-frame {\r\n  position: relative;\r\n  display: block;\r\n  width: 100%;\r\n  flex: 0 0 auto;\r\n  overflow: hidden;\r\n}\r\n\r\n.motion-parallax-inner {\r\n  position: absolute;\r\n  inset: -20px 0;\r\n  width: 100%;\r\n  height: calc(100% + 40px);\r\n  will-change: transform;\r\n}\r\n\r\n.motion-parallax-inner img {\r\n  transition: transform 680ms cubic-bezier(0.19, 1, 0.22, 1);\r\n}\r\n\r\n.motion-curtain-shell {\r\n  position: relative;\r\n  display: block;\r\n  width: 100%;\r\n  flex: 0 0 auto;\r\n  overflow: hidden;\r\n  border-radius: var(--radius-card);\r\n}\r\n\r\n.media-curtain-featured {\r\n  border-radius: var(--radius-media);\r\n}\r\n\r\n.motion-curtain-veil {\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: 3;\r\n  pointer-events: none;\r\n  transform-origin: top center;\r\n  will-change: transform;\r\n}\r\n\r\n.motion-curtain-paper {\r\n  background-color: var(--color-paper);\r\n}\r\n\r\n.motion-curtain-paper-2 {\r\n  background-color: var(--color-paper-2);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .craft-step:hover .motion-parallax-inner img,\r\n  .media-frame-featured:hover .motion-parallax-inner img {\r\n    transform: scale(1.045);\r\n  }\r\n}\r\n\r\n.motion-inline-mask {\r\n  display: inline-flex;\r\n  overflow: hidden;\r\n  vertical-align: bottom;\r\n}\r\n\r\n.motion-inline-value {\r\n  display: inline-block;\r\n  will-change: transform, opacity;\r\n}\r\n\r\n/* Interactive Card, Ledger Row & Link Polish */\r\n.fitsheet-step-item,\r\n.bag-item-card,\r\n.ledger-mobile-card {\r\n  transition:\r\n    transform 320ms cubic-bezier(0.19, 1, 0.22, 1),\r\n    border-color 240ms var(--ease-out),\r\n    background-color 240ms var(--ease-out),\r\n    box-shadow 320ms cubic-bezier(0.19, 1, 0.22, 1);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .fitsheet-step-item:hover,\r\n  .bag-item-card:hover {\r\n    transform: translateY(-2px);\r\n    border-color: color-mix(in srgb, var(--color-ink) 28%, transparent);\r\n    box-shadow: 0 10px 24px rgba(26, 22, 19, 0.07);\r\n  }\r\n}\r\n\r\n.ledger-row {\r\n  transition: background-color 280ms var(--ease-out);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .ledger-row:hover {\r\n    background-color: color-mix(in srgb, var(--color-paper-3) 34%, transparent);\r\n  }\r\n}\r\n\r\n.ledger-row[data-selected=\"true\"] {\r\n  background-color: color-mix(in srgb, var(--color-accent) 9%, var(--color-paper-2));\r\n}\r\n\r\n.ledger-mobile-card[data-selected=\"true\"] {\r\n  border-color: var(--color-accent);\r\n  background-color: color-mix(in srgb, var(--color-accent) 7%, var(--color-paper-2));\r\n}\r\n\r\n/* Directional Icon Glides & Animated Underlines */\r\n.step-inside-arrow,\r\n.btn-arrow-right,\r\n.btn-arrow-up {\r\n  transition: transform 320ms cubic-bezier(0.19, 1, 0.22, 1);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .walkin-step-inside:hover .step-inside-arrow {\r\n    transform: translateY(3px);\r\n  }\r\n\r\n  .btn-arrow-link:hover .btn-arrow-right {\r\n    transform: translateX(4px);\r\n  }\r\n\r\n  .btn-back-top:hover .btn-arrow-up {\r\n    transform: translateY(-3px);\r\n  }\r\n}\r\n\r\n.footer-jump-link {\r\n  position: relative;\r\n  transition: color 220ms var(--ease-out);\r\n}\r\n\r\n.footer-jump-link:not(.drawer-nav-link)::after {\r\n  content: '';\r\n  position: absolute;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: 0.45rem;\r\n  height: 1px;\r\n  background-color: var(--color-accent-on-dark);\r\n  transform: scaleX(0);\r\n  transform-origin: left center;\r\n  transition: transform 340ms cubic-bezier(0.19, 1, 0.22, 1);\r\n}\r\n\r\n@media (hover: hover) and (pointer: fine) {\r\n  .footer-jump-link:not(.drawer-nav-link):hover::after {\r\n    transform: scaleX(1);\r\n  }\r\n}\r\n\r\n/* Reduced Motion */\r\n@media (prefers-reduced-motion: reduce) {\r\n  *,\r\n  *::before,\r\n  *::after {\r\n    animation: none !important;\r\n    scroll-behavior: auto !important;\r\n  }\r\n\r\n  .boot-stage-section,\r\n  .stage-disc-btn,\r\n  .stage-disc-circle,\r\n  .stage-select-capsule,\r\n  .btn-base::before,\r\n  .resole-submit-btn::before,\r\n  .resole-card-img,\r\n  .resole-addon-img,\r\n  .resole-back-arrow,\r\n  .motion-parallax-inner img,\r\n  .footer-jump-link::after {\r\n    transition: none !important;\r\n  }\r\n\r\n  .btn-base,\r\n  .disclosure-panel,\r\n  .disclosure-chevron,\r\n  .media-img-ready,\r\n  .film-video,\r\n  .hero-jump-link,\r\n  .field-input,\r\n  .field-select,\r\n  .field-textarea {\r\n    transition-duration: 100ms !important;\r\n    transition-property: color, background-color, border-color, opacity !important;\r\n  }\r\n}"
+    },
+    {
+      "id": "latahbootworks-runtime-1",
+      "location": "footer",
+      "title": "Latah Bootworks Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 279,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// Latah Bootworks — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}

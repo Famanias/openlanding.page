@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium" | "caleratileworks" | "credence" | "largo" | "allhands" | "fleck";
+export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium" | "caleratileworks" | "credence" | "largo" | "allhands" | "fleck" | "breaker" | "clearwater" | "crux" | "ferrule" | "panchro" | "latahbootworks" | "voxvault" | "kurotakifoundry" | "aldercrumb";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import {
@@ -3221,15 +3221,7 @@ Build a self-contained **Next.js 16 (App Router) + React 19 + TypeScript + Tailw
 - **Unit & E2E Tests:** \`headlandLogic.test.ts\` covers bag wax-tin threshold/kit discounts, promo pricing (\`computePromoPrice\`), storm bench metrics, crossing kit selection, and repair form validation; \`tests/e2e/headland.spec.ts\` verifies \`/templates/headland\` render, \`390×844\` zero horizontal overflow, and \`reducedMotion: "reduce"\` visibility.
 `;
 
-export const FLYLEAF_PROMPT = `# flyleaf — Lifecycle Email & Retention Automation — Landing Page
-
-Build a complete, responsive, interaction-rich landing page for **flyleaf** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
-
-## Brand & Positioning
-- **Title:** flyleaf — Lifecycle Email & Retention Automation
-- **Description:** Orchestrate behavioral journeys, automate domain warm-up, and ship editorial emails that consistently land in the primary inbox.
-- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
-`;
+export const FLYLEAF_PROMPT = "# Rebuild Prompt: flyleaf\n\nBuild an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 editorial SaaS landing page at `/templates/flyleaf` for **flyleaf**, a lifecycle email and retention automation platform that orchestrates behavioral journeys, automates domain warm-up, and ships editorial emails that consistently land in the primary inbox.\n\n## Brand & Visual System\n\n- **Palette:** Warm archival paper `#FBFBF8`, deep forest ink `#15362B`, soft botanical tint `#E6EFEA`, and mist surface `#EEF3F0`.\n- **Typography (`next/font/google`):** `Newsreader` for refined editorial serif headlines, `Manrope` for crisp UI and body copy, and `IBM_Plex_Mono` for deliverability metrics, DNS records, and journey triggers.\n- **Isolation:** Keep all components, logic, and styles inside `src/app/(flyleaf)/`.\n\n## Architecture & Interactive Sections\n\n1. **Navbar & Hero (`Navbar.tsx`, `BrandLogo.tsx`, `HeroSection.tsx`, `BrandStrip.tsx`):** Clean editorial navigation with `BrandLogo`, primary trial modal trigger, high-contrast serif hero, and customer brand strip.\n2. **Interactive Journey Orchestrator (`JourneyOrchestrator.tsx`, `lib/flyleaf-logic.ts`, `lib/flyleaf-data.ts`):** Interactive lifecycle flow builder letting visitors inspect and switch behavioral email journeys (onboarding, activation, win-back) with live branch logic, timing delays, and conversion projections.\n3. **Deliverability & Domain Warm-Up (`DeliverabilitySection.tsx`):** Visual breakdown of SPF/DKIM/DMARC alignment, automated IP/domain warm-up schedules, and primary-inbox placement telemetry.\n4. **Template Studio & Editorial Interlude (`TemplateStudio.tsx`, `EditorialInterlude.tsx`, `ScenicMedia.tsx`):** Interactive email layout previewer contrasting clean editorial typography against cluttered marketing blasts.\n5. **Customer Outcomes, Pricing & Trial Modal (`CustomerOutcomes.tsx`, `PricingSection.tsx`, `TrialModal.tsx`, `FooterSection.tsx`):** Quantitative retention outcomes, transparent volume-based pricing tiers, accessible client-validated trial modal (no network calls), and quiet footer.\n\n## Motion & Verification\n\n- Subtle editorial reveals (`EditorialMotion.tsx`) honoring `prefers-reduced-motion: reduce`.\n- Keep unit tests in `lib/flyleaf-logic.test.ts` passing and ensure zero horizontal overflow at 375px.";
 
 export const SABINEPANCO_PROMPT = `# Prompt: rebuild "Sabine Pan Co." (East Texas 12-gauge carbon steel foundry storefront with sticky bench tour, field dossiers & magnetic bag drawer)
 
@@ -3328,75 +3320,27 @@ Midcourt Circuit (\`MIDCOURT\`) is an Alderport Metro youth, high school, and ad
 - Verified with Vitest unit tests, \`bun run check\` (isolation, palette, media), \`bun run lint\`, \`npx tsc --noEmit\`, \`bun run verify:exports -- midcourt\`, and Playwright E2E tests.
 `;
 
-export const LYLYALDER_PROMPT = `# Löyly & Alder — Architectural Saunas & Contrast-Therapy Suites — Landing Page
+export const LYLYALDER_PROMPT = "# Rebuild Prompt: Löyly & Alder\n\nBuild an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 architectural product landing page at `/templates/lylyalder` for **Löyly & Alder**, a maker of panoramic thermowood saunas, cast-stone steam stoves, and cold-plunge contrast-therapy suites crafted in Duluth, MN and Helsinki.\n\n## Brand & Visual System\n\n- **Palette:** Charred cedar `#121110` / `#1C1A18`, birch plaster `#F4EFE8` / `#F6F2EB`, cold-plunge mist `#E6ECF0`, ink `#171615`, ash `#85807A`, ember stove orange `#D45B2A`, glacial plunge teal `#2B7A8C`, and warm alder wood `#C88A52`.\n- **Typography (`next/font/google`):** `Crimson_Pro` for warm architectural serif headings and prose; `Inconsolata` for temperature readouts, dimensions, and technical specs.\n- **Isolation:** Keep all components, hooks, styles, and data inside `src/app/(loyly-and-alder)/`.\n\n## Architecture & Key Sections\n\n1. **Header & Hero (`Header.tsx`, `Logo.tsx`, `HeroSection.tsx`, `MagneticButton.tsx`):** Minimal sticky header with custom `Logo` and full-bleed architectural sauna hero paired with scroll-linked thermal atmosphere (`hooks/use-thermal-scroll.ts`).\n2. **Thermal Lab (`ThermalLabSection.tsx`, `CountUpMetric.tsx`):** Interactive contrast-therapy study exploring sauna heat (`90 °C`), cold plunge (`4 °C`), and recovery cycles with animated numeric readouts.\n3. **Cabin Series & Material Tour (`CabinSeriesSection.tsx`, `MaterialTourSection.tsx`, `SiteImage.tsx`):** Curated architectural sauna models (panoramic glass, barrel, and courtyard suites) paired with tactile material studies of Nordic thermowood, olivine diabase stones, and cedar joinery.\n4. **Interactive Suite Configurator & Drawers (`ConfiguratorSection.tsx`, `Drawers.tsx`, `lib/thermal-config.ts`):** Pure, unit-tested configurator (`thermal-config.ts`) for selecting cabin size, stove type, glazing, and cold-plunge pairing with live pricing, footprint specs, and slide-over inquiry/spec drawers.\n5. **Installations & Footer (`InstallationsSection.tsx`, `CodedFooter.tsx`):** Lakeside and Nordic architectural installations above a clean colophon footer.\n\n## Motion & Verification\n\n- Respect `prefers-reduced-motion: reduce` across thermal scroll transitions, magnetic buttons, and count-up metrics.\n- Keep unit tests in `lib/thermal-config.test.ts` passing with zero horizontal overflow on mobile.";
 
-Build a complete, responsive, interaction-rich landing page for **Löyly & Alder** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+export const LARKMOOR_PROMPT = "# Rebuild Prompt: LARKMOOR\n\nBuild an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 editorial hospitality landing page at `/templates/larkmoor` for **LARKMOOR — The whole course. Yours for the day.**, an 18-hole private coastal links golf course on Northmere Coast available for full-day tournaments, private rounds, and casual twilight outings.\n\n## Brand & Visual System\n\n- **Palette:** Links cream `#F5F2EA`, clubhouse ivory `#FDFCF8`, deep gorse pine `#0E241C` / `#163529`, forest ink `#12231B`, muted sage `#475A50`, mist `#A9BDB2`, fairway emerald `#1F5C3F`, and brass trophy gold `#C99A3B`.\n- **Typography (`next/font/google`):** `Cormorant_Garamond` for ceremonial editorial headlines, `Plus_Jakarta_Sans` for readable body copy, and `JetBrains_Mono` for yardages, par tables, and tee-sheet metadata.\n- **Isolation:** Keep all components, data, audio, and game logic inside `src/app/(larkmoor)/`.\n\n## Architecture & Key Sections\n\n1. **Header & Hero (`Header.tsx`, `LarkmoorLogo.tsx`, `HeroSection.tsx`):** Refined sticky header with custom `LarkmoorLogo` and full-bleed coastal links hero establishing the private full-day buyout proposition.\n2. **The Course & Formats (`CourseSection.tsx`, `FormatsSection.tsx`, `lib/larkmoor-data.ts`):** Hole-by-hole coastal links highlights, wind/yardage notes, and three distinct outing formats (Full-Day Tournament, Private Foursome Buyout, Twilight Outing).\n3. **Amenities, Gallery & Rates (`AmenitiesSection.tsx`, `GallerySection.tsx`, `RatesSection.tsx`, `AssetFrame.tsx`):** Clubhouse dining, caddie program, photographic gallery plates, and transparent seasonal buyout rate ledger.\n4. **Inquiry Form (`InquireSection.tsx`):** Accessible client-validated private-day inquiry form with clear demo confirmation state and zero network requests.\n5. **Interactive Footer Golf Mini-Game (`FooterGolfGame.tsx`, `lib/golf-engine.ts`, `lib/golf-scene-builders.ts`, `lib/golf-audio.ts`, `FooterSection.tsx`):** Playable coastal putting/chipping mini-game built with pure, unit-tested physics (`golf-engine.ts`) and optional synthesized Web Audio feedback.\n\n## Motion & Verification\n\n- Coordinated scroll reveals (`MotionSystem.tsx` & `Reveal.tsx`) that settle immediately under `prefers-reduced-motion: reduce`.\n- Keep unit tests in `lib/golf-engine.test.ts` and `lib/larkmoor-data.test.ts` passing with zero horizontal overflow at 375px.";
 
-## Brand & Positioning
-- **Title:** Löyly & Alder — Architectural Saunas & Contrast-Therapy Suites
-- **Description:** Panoramic thermowood saunas, cast-stone steam stoves, and cold-plunge contrast-therapy suites crafted in Duluth, MN and Helsinki.
-- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
-`;
+export const MEGACITYHERO_PROMPT = "# Rebuild Prompt: Cyberpunk Megacity\n\nBuild an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 living retro-futuristic hero-background illustration at `/templates/megacityhero` for **Cyberpunk Megacity**, a multi-layered illustrated nocturnal cityscape with sweeping elevated railways, articulated trains, and atmospheric motion.\n\n## Brand & Visual System\n\n- **Palette:** Deep charcoal nocturnal ink `#141312` paired with layered retro-futuristic atmospheric hues, warm sodium transit lights, and distant skyline haze managed in `scene/palette.ts`.\n- **Visual language:** Hand-illustrated anime/graphic-novel megacity — dense architectural silhouettes, elevated concrete viaducts, glowing train windows, and subtle film-grain atmosphere without generic 3D clutter.\n- **Isolation:** Keep all scene modules, shaders, and components inside `src/app/(mega-city)/`.\n\n## Procedural Scene Architecture\n\n1. **Cityscape Canvas (`CyberpunkCityscape.tsx`):** Full-bleed responsive canvas driving the intro sequence (`scene/introTimeline.ts`), subtle pointer parallax, and continuous 60fps simulation.\n2. **Layered Architectural Skyline (`scene/cityLayers.ts` & `scene/textures.ts`):** Depth-sorted parallax tiers of brutalist megastructures, rooftop antennas, illuminated window grids, and procedural surface grain.\n3. **Elevated Railway & Articulated Trains (`scene/railwayMath.ts` & `scene/railwayRenderer.ts`):** Pure curve mathematics (`railwayMath.ts`) guiding multi-car articulated commuter trains smoothly along sweeping elevated tracks with synchronized headlamp cones and window glows.\n4. **Atmosphere & Dynamic Effects (`scene/atmosphereShader.ts` & `scene/dynamicEffects.ts`):** Layered aerial perspective, drifting mist bands, beacon blinks, and distant transit lights creating living depth.\n\n## Motion, Accessibility & Verification\n\n- Respect `prefers-reduced-motion: reduce` by rendering a crisp, fully composed static frame without continuous loop animation.\n- Cap device pixel ratio cleanly, pause when offscreen or hidden, and keep unit tests in `scene/simulation.test.ts` passing.";
 
-export const LARKMOOR_PROMPT = `# LARKMOOR — The whole course. Yours for the day. — Landing Page
+export const WINDWARD_PROMPT = "# Rebuild Prompt: WINDWARD\n\nBuild an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 living 2.5D hero-background illustration at `/templates/windward` for **WINDWARD — Ligne Claire Cloud-Sea Citadel**, a sunlit sandstone windmill citadel rising above an endless sea of clouds.\n\n## Brand & Visual System\n\n- **Palette:** Sunlit parchment `#FAF4E8`, crisp Ligne Claire ink `#241E20`, terracotta sandstone `#CA5A38`, and warm vermilion sailcloth `#DF673C` (defined in `utils/palette.ts`).\n- **Typography (`next/font/google`):** `Plus_Jakarta_Sans` for clean UI labels and `JetBrains_Mono` for wind telemetry and controls.\n- **Visual language:** Hand-inked Franco-Belgian Ligne Claire architectural illustration — uniform ink line weights, flat sunlit color fills, fine cotton paper texture (`geometry/paperTexture.ts`), and multi-plane 2.5D parallax depth.\n\n## Procedural 2.5D Scene Systems\n\n1. **Main Canvas Stage (`WindwardBackground.tsx`):** Full-viewport layered 2.5D renderer orchestrating the intro reveal (`systems/IntroRevealTimeline.ts`), pointer parallax, and continuous animation loop.\n2. **Architecture & Ink Renderer (`geometry/spireGeometry.ts`, `geometry/inkRenderer.ts`):** Procedural sandstone towers, arched viaducts, balconies, and stepped citadel terraces drawn with crisp Ligne Claire ink outlines.\n3. **Wind Field & Living Motion Systems:**\n   - `systems/WindField.ts`: Shared directional wind vector field driving every animated element coherently.\n   - `systems/WindmillAnimator.ts`: Rotating slatted windmill sails with realistic angular inertia.\n   - `systems/ClothAndBridgeSystem.ts`: Fluttering terracotta pennants, awnings, and catenary suspension bridges.\n   - `systems/CloudSeaSystem.ts`: Multi-layer drifting cloud banks rolling beneath the citadel.\n   - `systems/GliderFlightSystem.ts` & `systems/VegetationSystem.ts`: Soaring paper-wing gliders and swaying cliffside foliage.\n4. **Controls Dock (`ControlsDock.tsx`):** Minimal interactive dock to tune wind speed, pause/play, or replay the intro reveal.\n\n## Accessibility & Verification\n\n- Under `prefers-reduced-motion: reduce`, render a complete static Ligne Claire composition immediately with zero continuous motion.\n- Keep unit tests in `systems/windward.test.ts` passing and dispose all animation frames and listeners on unmount.";
 
-Build a complete, responsive, interaction-rich landing page for **LARKMOOR** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+export const BARO_PROMPT = "# Rebuild Prompt: Baro\n\nBuild an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 direct-to-consumer flagship landing page at `/templates/baro` for **Baro — Model 01**, a hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan with 180-second thermal warmup, dual PID stability, and a 60-day home trial.\n\n## Brand & Visual System\n\n- **Palette:** Warm crema `#F7F3EB`, linen `#ECE6DA`, espresso burgundy `#2C0E16`, roast ink `#171110`, porcelain `#FAF6EE`, muted stone `#665B53`, brass `#B98332`, botanical green `#2A5E4B`, and pressure-gauge crimson `#C23B2B`.\n- **Tone:** Precision Italian-meets-Pacific-Northwest industrial craft — editorial photography, machined instrumentation readouts, and tactile hardware interactions (`motion`, `lucide-react`).\n- **Isolation:** Keep all code and data inside `src/app/(baro)/`.\n\n## Architecture & Interactive Sections\n\n1. **Header & Brand (`Header.tsx` & `BaroLogo.tsx`):** Sticky minimal navigation with custom `BaroLogo`, anchor links, and live Bag Drawer trigger with item badge.\n2. **Flagship Hero (`HeroSection.tsx` & `MagneticButton.tsx`):** Editorial product showcase highlighting the Model 01 silhouette, 180-second heat-up, 9-bar rotary pump, and magnetic primary configurator CTA.\n3. **Dual-Boiler Architecture (`DualBoilerSection.tsx` & `ScrollEngine.tsx`):** Scroll-choreographed breakdown of independent brew and steam boilers, PID thermal stability, and brass group-head engineering.\n4. **Interactive Shot Profiler (`ShotProfilerSection.tsx` & `lib/extraction.ts`):** Pure, unit-tested extraction curve simulator (`extraction.ts`) letting visitors adjust pre-infusion, brew temperature, and pressure profile to inspect flow rate, yield, and extraction balance live.\n5. **Model 01 Configurator & Bag Drawer (`ConfiguratorSection.tsx`, `BagDrawer.tsx`, `lib/cart.ts`):** Interactive colorway, trim, and accessory configurator wired to a client-side shopping bag drawer with live subtotal calculation and demo checkout state (`cart.ts`).\n6. **Comparison, Reviews, Care FAQ & Footer (`ComparisonSection.tsx`, `ReviewsSection.tsx`, `CareFaqSection.tsx`, `FooterSection.tsx`):** Spec comparison matrix, owner reviews, descaling/warranty FAQ accordion, and quiet footer.\n\n## Motion & Verification\n\n- Respect `prefers-reduced-motion: reduce` across all scroll reveals and magnetic hover effects.\n- Keep unit tests in `lib/cart.test.ts` and `lib/extraction.test.ts` passing with zero horizontal overflow at 375px.";
 
-## Brand & Positioning
-- **Title:** LARKMOOR — The whole course. Yours for the day.
-- **Description:** Larkmoor — an 18-hole private coastal links golf course on Northmere Coast available for full-day tournaments, private rounds, and casual twilight outings.
-- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
-`;
+export const HERBANIUM_PROMPT = "# Rebuild Prompt: Midnight Herbarium\n\nBuild an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 living hero-background experience at `/templates/herbanium` for **Midnight Herbarium**, a continuously animated 19th-century cyanotype botanical photogram inspired by Anna Atkins's sun-printed algae and fern plates.\n\n## Brand & Visual System\n\n- **Palette:** Deep Prussian cyanotype ground `#0D2744` paired with dynamically tunable cyanotype/botanical photogram washes controlled by `lib/herbarium/palette.ts` and cotton-rag paper texture (`lib/herbarium/paperTexture.ts`).\n- **Aesthetic:** Archival museum photogram — crisp bleached-ivory silhouettes of pressed botanical specimens floating over sensitized iron-salt paper grain, subtle chemical edge bloom, and gentle underwater/air drift.\n- **Isolation:** Keep all rendering engines, math modules, and controls inside `src/app/(herbanium)/`.\n\n## Architecture & Procedural Engine\n\n1. **Full-Viewport Cyanotype Canvas (`MidnightHerbariumBackground.tsx`):** High-DPI HTML5 Canvas / procedural renderer driven by `lib/herbarium/viewport.ts` and `lib/herbarium/animation.ts`, pausing cleanly when hidden or under `prefers-reduced-motion: reduce`.\n2. **Deterministic Botanical Composition (`lib/herbarium/prng.ts`, `composition.ts`, `botanicalRenderer.ts`):** Seeded pseudo-random generator arranging multi-layered fern fronds, pressed stems, seed pods, and delicate leaf venation with depth-ordered opacity and organic sway.\n3. **Sensitized Paper & Chemical Grain (`lib/herbarium/paperTexture.ts`):** Procedural offscreen cotton-paper fiber and emulsion wash texture composited beneath the botanical silhouettes so the canvas feels like a physical sun-exposed print rather than flat digital vectors.\n4. **Dual Color-Wheel Control (`DualColorWheelControl.tsx`):** Minimal, unobtrusive interactive control allowing visitors to shift the cyanotype bath and highlight tones in real time without cluttering the full-bleed artwork.\n\n## Motion, Accessibility & Verification\n\n- Smooth continuous breathing drift on individual fronds driven by phase-offset sine harmonics; settles into a complete, crisp still photogram under `prefers-reduced-motion: reduce`.\n- Responsive viewport scaling (`viewport.ts`) with zero horizontal overflow on desktop and mobile.\n- Keep unit tests in `lib/herbarium/herbarium.test.ts` passing and ensure clean canvas cleanup on unmount.";
 
-export const MEGACITYHERO_PROMPT = `# Cyberpunk Megacity — Landing Page
+export const CALERATILEWORKS_PROMPT = "# Rebuild Prompt: Calera Tileworks\n\nBuild an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 architectural ceramic tile storefront at `/templates/caleratileworks` for **Calera Tileworks**, an Aromas, California studio producing hand-pressed and kiln-fired architectural ceramic tiles with V1–V4 glaze variation, square-footage specification tools, and a free architectural trade studio.\n\n## Brand & Visual System\n\n- **Palette:** Warm clay paper `#F6F2EB`, stoneware `#EBE5D9`, bisque `#DFD7C7`, kiln charcoal `#181B1E`, fired umber `#38342F`, muted glaze `#524C44`, dark slate `#15191C` / `#1F252A`, and light travertine hairlines `#D1CBC0` / `#A49E94`.\n- **Visual language:** Tactile architectural catalog aesthetic with crisp hairline ledgers, ceramic glaze plates, quiet daylight photography, and measured kiln-weighted motion (`motion` / `lucide-react`).\n- **Isolation:** Keep all components, data, styles, and media helpers inside `src/app/(caleratileworks)/`.\n\n## Architecture & Key Sections\n\n1. **Header (`HeaderNav.tsx` & `CaleraMark.tsx`):** Sticky editorial navigation with custom geometric `CaleraMark`, collection anchors, Spotlight Finder trigger, and Sample Box drawer counter.\n2. **Hero & Storefront (`CaleraStorefront.tsx` & `CeramicPlate.tsx`):** High-contrast architectural ceramic hero introducing the Aromas kiln, followed by filterable tile collections presented as numbered ceramic plates with glaze variation ratings (`V1` uniform through `V4` substantial variation), dimensions, and finish tags.\n3. **Interactive Specifier Bench (`SpecifierBench.tsx` & `lib/caleraCalc.ts`):** Pure, unit-tested square-footage and overage calculator (`caleraCalc.ts`) letting architects and builders pick tile format, V1–V4 glaze variation, room dimensions, and waste allowance to compute exact box counts, weight, and estimated lead time.\n4. **Kiln Tolerance Ledger & Trade Studio (`TradeSection.tsx` & `SpecificationDrawer.tsx`):** Technical firing tolerance specifications (water absorption, slip resistance, thickness variance) paired with a slide-over specification drawer and free architectural trade sample program.\n5. **Sample Box Drawer & Spotlight Finder (`SampleBoxDrawer.tsx`, `SpotlightFinder.tsx`, `useOverlayA11y.ts`):** Keyboard-accessible sample box builder and quick collection finder with focus trapping, Escape dismissal, and zero network calls.\n6. **FAQ & Footer (`FaqSection.tsx` & `FooterSection.tsx`):** Accessible accordion covering lead times, custom glazes, and shipping, above a structured architectural colophon.\n\n## Motion & Verification\n\n- Use `KilnMotion.tsx` for subtle, calm reveal choreography respecting `prefers-reduced-motion: reduce`.\n- Maintain zero horizontal overflow down to 375px and keep unit tests in `lib/caleraCalc.test.ts` passing.";
 
-Build a complete, responsive, interaction-rich landing page for **Cyberpunk Megacity** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+export const LATAHBOOTWORKS_PROMPT = "# Rebuild Prompt: Latah Bootworks\n\nBuild an isolated Next.js 16 / React 19 / TypeScript landing page and boot configurator at `/templates/latahbootworks`. Latah Bootworks, its Spokane Valley workshop at 6510 E Sprague Ave, its 1964 founding story, its ten boot builds, prices and repair tiers are fictional. Do not invent real customers, reviews, certifications or endorsements. Checkout and repair requests are local demonstrations: validate them, show an unsent confirmation, and never issue a network request or claim an order was placed.\n\nThe central idea: the visitor walks into a Pacific Northwest stitchdown boot shop, then builds a pair at the bench. The page moves from a cinematic walk-in hero, to a boot selector where choosing a build swaps the product stage, to a craft and repair section that shows how a boot is made and rebuilt, to the Spokane workshop itself. It is a premium craft-commerce page, not a generic shop grid. Do not use a card-grid catalog or a stock hero with a centered headline.\n\n## Palette and type\nUse a warm leather-shop palette and generate only tints from it: sand `#C9B59B`, bone `#F2E9DB`, saddle `#9E8464`, cream `#FAF4EA`, bench black `#1A1613`, walnut `#4A3F35`, dark header `#1E1813`, forest `#2F4F24` for selected states and the primary add-to-bag action, and warm paper `#F4EFE6` / `#F7F1E6`. Use Zilla Slab for display and prices, Instrument Sans for interface and body copy, and Fira Mono for specs, size labels, ledger rows and status pills. Keep all text AA-contrast on its surface. Expose the palette and fonts as CSS variables in `latahbootworks.css`.\n\n## Structure\n1. **Header:** an edge-aligned sticky dark header with the Latah mark, a \"Bag (n)\" button and a \"Menu\" button that opens a workshop index drawer. A thin forest progress line tracks page scroll. Include a skip link to `#main`.\n2. **Hero walk-in (`#top`, `#inside`):** a scroll-driven stage that starts on the workshop exterior and walks through the door into the shop. Use two posters (`hero-walk-in-start`, `hero-walk-in-end`) with `srcSet` 800/1280 and one 10 second walk-in clip with a smaller mobile clip. Scrub or crossfade between them with the scroll position, overlay the headline and a \"Boot lifecycle stages\" scrubber (Year 00 factory last, Year 01 100-hour break-in, then resoled and rebuilt years) that updates footbed, welt spec and service notes. On phones and under `prefers-reduced-motion`, show the static end poster and the full lifecycle content with no scrubbing.\n3. **Boot selector (`#builds`):** \"Choose your build\" with ten flagship builds: BuilderPro 10″ Work, Hotshot NFPA Wildland, Falcon 6″ Heritage, Overlander 8″ Tradesman, Lineman 10″ LTT, Station 12″ Engineer, Ranger 8″ Cap-Toe, Packer 8″ Western, MocWork 8″ Wedge and Urban Logger 6″. A left rail lists the build with sub-rows for last (55 High-Arch or HNW Moderate-Arch), leather and outsole. A centered stage shows the cutout of the selected boot with a filmstrip of all ten beneath it; arrow keys, swipe and click move between builds and the stage animates with a transform-only slide. Filter chips: All, Quick ship, Made to order, NFPA. A \"Size & width\" panel offers US sizes 6 to 14 in half steps and widths B, C, D, E, EE, F, FF, FFF. A bottom status pill reads like \"55 Last, 10.5 EE, Seidel 1964 Brown\" and an \"Add pair to bag\" button shows the live price. Hotshot locks its leather and requires the NFPA toe; changing build must normalize the config for that build.\n4. **Options:** five leathers (Seidel 1964 Brown, Seidel 1964 Tan, MaxSupport Black Roughout, Horween Chromexcel #8, Wickett & Craig Double Stuffed), three toes (soft, celastic, composite) and five outsoles (Vibram V100 Black, V100 Honey, V100 Red X, 430 Mini-Lug, 2021 Wedge). Render leather swatches as real texture or color chips, never as empty circles. Price is computed by a pure function from build, last, leather, toe, outsole, fit sheet and care kit.\n5. **Craft and repair (`StageResoleSection`):** a four-step craft showcase (clicking and skiving, hand-lasting, 270° lock-stitch welt, heel stacking and burnish) with a short looping clip for lasting and a stitchdown canvas that draws the welt row as the visitor scrolls. Beside it, a repair estimator with tiers: Factory Resole $239, Standard Rebuild $339, Competitor PNW Rebuild $379, Deep Clean & Condition $110, plus a Gusset Replacement add-on at +$40. The visitor picks a tier, boot model and size, sees the total update in an animated value, and submits a local repair ticket (model, size, email, notes) with accessible validation. Show a three-step \"Repair ticket\" progress.\n6. **Wear scenarios and fit sheet:** four scenarios (wildland fireline duty, structural iron and concrete, timber, heritage everyday) each paired with a recommended build and leather that can be applied to the configurator in one click. A fit sheet explains the three steps: trace seated, measure width, last match.\n7. **Spokane workshop (`StageSpokaneSection`):** the atelier photograph, address, hours and the 1964 story, with a \"Workshop index\" link list.\n8. **Footer:** section links, the fictional-business notice and a back-to-top button.\n\n## Bag drawer\n\"Bag\" opens an accessible dialog (focus trap, Escape, focus restoration to the trigger, `aria-modal`). It lists configured pairs with quantity steppers and remove, optional fit sheet and care kit toggles, a live subtotal, and a demo checkout form with email and notes validated by `validateCheckoutForm`. Submitting shows a confirmation that states nothing was sent or charged. Group identical configurations by a stable line-item key so adding the same pair increments quantity.\n\n## Motion\nPersonality: workshop-tactile. Use Motion for spring-based presses (compress on press, small overshoot on release), editorial reveals with varied transforms and a hairline rule that draws in under each section heading. Animate only transform and opacity for continuous movement. Wrap the app in a reduced-motion configuration; under `prefers-reduced-motion` keep all content static and complete. Limit pointer-tracked effects to `(hover: hover) and (pointer: fine)` devices.\n\n## Architecture\nFeature-based under `src/app/(latahbootworks)/latahbootworks/`: `components/latah-bootworks/` for UI, `data/latahData.ts` for builds, leathers, lasts, toes, outsoles, repair tiers, lifecycle stages, craft steps and wear scenarios, `data/latahMedia.ts` for the typed media manifest (alt text, dimensions, aspect, role, 800 and 1600 variants), and `lib/latahLogic.ts` for pure pricing, bag and validation functions. Keep domain logic out of components. Add unit tests for pricing, bag grouping and quantity, build normalization (especially Hotshot), repair estimate math, form validation, walk-in progress math and boot stage math.\n\n## Media and performance\nServe images as WebP at 800 and 1600 widths with explicit width and height to prevent layout shift; load only the first poster eagerly. Boot cutouts need transparent backgrounds. Videos are muted, looped, `playsInline`, with `preload=\"metadata\"`, poster frames and a smaller mobile source; never autoplay on coarse pointers or reduced motion. Keep the whole template's media under roughly 15 MB. Provide route metadata, favicon, an Open Graph image and a gallery preview.\n\n## Accessibility and responsiveness\nEverything works at 375px with no horizontal overflow, 44px minimum touch targets and visible focus rings. Selectors are real buttons or radios with `aria-pressed` / `aria-checked`, the filmstrip is keyboard reachable, and live regions announce price and configuration changes. With JavaScript disabled, render the ten builds, options and repair tiers as readable static content.\n\n## Deliverables\nThe page, design notes in `DESIGN.md`, this prompt, gallery registration and copy bundle, plus unit tests for the logic above and browser tests for the build switch, size and width selection, add-to-bag, bag dialog focus handling, repair estimate and reduced motion.";
 
-## Brand & Positioning
-- **Title:** Cyberpunk Megacity
-- **Description:** A living retro-futuristic illustrated cyberpunk cityscape with sweeping elevated railways, articulated trains, and atmospheric motion.
-- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
-`;
+export const VOXVAULT_PROMPT = "# VoxVault — 100% Offline Biometric Vault\n\nBuild an isolated Next.js 16 / React 19 / TypeScript landing page at `/templates/voxvault` for **VoxVault**, a fictional zero-network Android password and secrets vault unlocked simultaneously by face, hand gesture, and voice. All security checks, gate sweeps, password generation, cipher toggles, and APK notices run strictly locally in the browser with zero network calls.\n\n## Visual Direction\nDeep obsidian (`#07090C`) paired with architectural forest emerald (`#1E3B2F`), pine shadow (`#10211A`), and restrained luminous emerald accents (`#34D399`, `#10B981`, `#A7F3D0`). Pair **Instrument Serif** for editorial display headlines, **Plus Jakarta Sans** for crisp interface copy, and **JetBrains Mono** for cryptographic readouts, step counters, and audit pills. Use sharp architectural corners (`3px` / `4px`), faint 48px blueprint grids, hairline emerald seam highlights, subtle film grain, and full-bleed photographic/procedural backdrops.\n\n## Structure\n1. **Floating frosted-glass navbar:** brand shield mark, pulsing `OFFLINE · 0 NET` status pill, numbered scroll-spy section links (`01 Architecture`, `02 Air-Gap`, `03 Lifecycle`), and `Air-Gap Check` / `Get VoxVault` CTAs.\n2. **Hero (`#hero`):** centered headline (\"Your face, gesture, and voice only.\") above a dedicated breathing stage for a bottom-middle **Three.js 3D geodesic vault core** wrapped in twin gyroscopic rings and floating emerald embers. Mouse movement tilts the core; scroll velocity boosts ring rotation and zooms the camera slightly.\n3. **Security ticker marquee:** infinite obsidian strip separated by luminous emerald diamonds highlighting offline guarantees (pauses on hover).\n4. **Forest asymmetric bento studio (`#bento`):** background inline SVG vault dial whose outer and inner rings counter-rotate on scroll, pointer-tracking ambient emerald wash, and 5 interactive cards:\n   - Tall left **Simultaneous 3-Factor Gate** card (face + lip liveness, hand gesture, live voice match) with sweep animation.\n   - **Instant Local Scoring** card with animated cosine/match progress bars.\n   - **Zero-Permission Import** cycler (`.txt`, `.env.production`, `.md`).\n   - **Live Password Forge** using Web Crypto `crypto.getRandomValues` with entropy readout and clipboard copy toast.\n   - Full-width **AES-256-GCM Cipher Strip** toggling between encrypted JSON envelope and volatile RAM plaintext view.\n5. **Air-Gap audit band (`#airgap`):** monumental right-edge archway backdrop, interactive `verifyReleaseMergedManifest` terminal checking 6 manifest/security rows with live progress bar and verdict badge, plus a high-contrast 2-column editorial pair (obsidian peekable login row + crisp white `.env` / BIP-39 recovery card).\n6. **Scroll-scrubbed lifecycle timeline (`#steps`):** bespoke topographic contour SVG with rotating reticle, sticky left column with live step counter and jump pills (`01`–`04`), and a vertical emerald rail filling across four step cards.\n7. **Full-bleed cinematic footer (`#download`):** emerald CTA, toast notification, and compact footer navigation.\n\n## Motion & Accessibility\nUse **Three.js** for the hero 3D core, **GSAP ScrollTrigger** for hero entrance, media parallax, SVG counter-rotation, reveals, and timeline rail scrubbing, and **Lenis** for smooth wheel scrolling. On `(hover: hover) and (pointer: fine)` desktop devices, enable the biometric reticle cursor, magnetic buttons with ripple, hover text scramble, and subtle 3D card tilt. Respect `prefers-reduced-motion: reduce` by disabling WebGL loops, smooth scroll, cursor tracking, and CSS animations while keeping all content visible and interactive. Include `<noscript>` fallback styles, explicit button/link labels, and `role=\"status\"` live toast announcements.";
 
-export const WINDWARD_PROMPT = `# WINDWARD — Ligne Claire Cloud-Sea Citadel — Landing Page
+export const KUROTAKIFOUNDRY_PROMPT = "# Rebuild Prompt: Kurotaki Foundry\n\nBuild an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 architectural landing page at `/templates/kurotakifoundry` for **Kurotaki Foundry**, a fictional fourth-generation Kanazawa architectural bronze and kinetic daylight-shutter foundry established in 1928. All commissions, architect names, accession numbers, technical notes, dispatch signups, and dossier requests are fictional client-side demonstrations with zero network calls.\n\nThe central idea: cast metal tuned for daylight. The page transitions seamlessly from a dark charcoal kiln atmosphere through molten sand-casting chapters, into a bright daylight patina and louver-angle laboratory, and down to a calm water-reflection footer.\n\n## Palette and Typography\nUse dark foundry obsidian (`#0C0B0A`), warm bone ink (`#F2EDE4`), daylight stone (`#F3F0EA` / `#161412`), and molten bronze accent (`#C46A2B`). Configure custom range sliders (`.foundry-slider`) with precision hairline tracks and circular thumbs that shift to bronze on hover and show a crisp focus ring.\n\nPair **Cormorant Garamond** (`--font-cormorant-garamond`) for architectural serif display headlines, **Plus Jakarta Sans** (`--font-plus-jakarta-sans`) for crisp editorial body copy, and **IBM Plex Mono** (`--font-ibm-plex-mono`, weights 400/500) for accession numbers, temperatures, alloy formulas, and Kanazawa live clock readouts. Load all three via `next/font/google` in `layout.tsx`.\n\n## Structure\n1. **Header (`SiteHeader.tsx`):** sticky architectural header with the Kurotaki Foundry wordmark, section links (`Craft`, `Aperture`, `Patina`, `Archive`), and a `Request Dossier` button that opens the slide-over dossier drawer.\n2. **Hero (`HeroSection.tsx`):** full-bleed dark hero showcasing bronze louvers illuminated by a warm shaft of daylight (`hero-bronze-louvers.jpg`), Kanazawa 1928 eyebrow, serif headline (\"Cast metal tuned for daylight.\"), primary `Enter the Aperture` button, secondary `Sample plates` trigger, and coordinate footer line (`36.5613° N, 136.6562° E`).\n3. **Craft Prelude (`CraftPrelude.tsx`):** introduces the fourth-generation foundry ethos and key metrics (`FOUNDRY_METRICS`).\n4. **Kinetic Aperture (`KineticAperture.tsx`):** scroll-driven three-chapter narrative powered by pure math in `computeApertureState`:\n   - `01 The Pour` — \"Molten bronze meets volcanic sand.\" (`foundry-molten-pour.jpg`, Kanazawa Kiln · 1,180°C, `88 Cu · 10 Sn · 2 Zn`).\n   - `02 Carving` — \"Carved before the metal cools.\" (`artisan-sand-mold.jpg`).\n   - `03 Balance` — \"Heavy metal balanced like air.\"\n   As scroll progresses, split bronze louver seams part smoothly, tracking chapter progress, temperature cooling, blade angle, opening ratio, and warmth.\n5. **Patina & Daylight Simulator (`PatinaSimulator.tsx`):** interactive architectural sample lab switching between four patinas (`PATINA_FINISHES`):\n   - **Raw Sand-Cast** (`Suna-Hada`, code `RC`)\n   - **Smoked Ochre** (`Ibushi-Ōdo`, code `SO`)\n   - **Verdigris Sea** (`Rokushō`, code `VS`)\n   - **Obsidian Wax** (`Kuro-Urushi`, code `OW`)\n   Includes a precision daylight-hour range slider driving `computeDaylightStudy` to update solar elevation, blade pitch angle, light transmission percentage, shadow offset/opacity, color temperature (K), and live gradient louver blades. Displays alloy ratio, curing time, maintenance, and coastal lifespan.\n6. **Commission Archive (`CommissionArchive.tsx`):** filterable index (`all`, `facade`, `acoustic`, `residence`) powered by `filterCommissions`, featuring:\n   - `KTF.2025.01` — Komatsu Light Pavilion (Ishikawa, 2025)\n   - `KTF.2024.08` — Silent Courtyard Bell (Kyoto, 2024)\n   - `KTF.2026.02` — Noto Headland Residence (Noto Peninsula, 2026)\n   - `KTF.2023.11` — Foundry Street Colonnade (Kanazawa, 2023)\n   Each commission displays accession number, architect, dimensions, alloy formula, performance readout, provenance, and technical notes.\n7. **Proof & Testimonial (`ProofAndTestimonial.tsx`):** architectural validation and studio quote.\n8. **Water Reflection Footer (`WaterReflectionFooter.tsx`):** interactive water-ripple canvas/physics driven by `addWaterRipple`, `stepWaterRipples`, and `sampleRippleDisplacement`, live Kanazawa time (`formatKanazawaTime`), and a validated dispatch email signup (`validateDispatchEmail`).\n9. **Dossier Drawer (`DossierDrawer.tsx`):** accessible slide-over form for requesting bronze sample plates and technical dossiers (`fullName`, `email`, `practice`, `projectType`, `patinaId`, `timeline`, `notes`), validated via `validateDossierForm` with deterministic reference IDs from `generateDossierRef`. Clearly states the submission is stored locally for demonstration only.\n\n## Motion Physics & Architecture\nKeep everything isolated inside `src/app/(kurotakifoundry)/kurotakifoundry/`. Separate pure computation into `lib/foundry.ts` (aperture kinematics, daylight study math, filtering, dossier validation) and `lib/motion-physics.ts` (atmosphere phase, background zone resolution, magnetic offset, water ripple simulation, particle field generation, email validation, Kanazawa clock formatting). Pair with `LiveAtmosphere.tsx` and `MotionPrimitives.tsx` for smooth scroll-linked background tone transitions and subtle ambient particles, honoring `prefers-reduced-motion: reduce`.\n\nProvide responsive layouts down to 375px with zero horizontal overflow, keyboard-accessible sliders and drawers, route metadata, favicon, and Open Graph image. Include unit tests in `lib/foundry.test.ts` and `lib/motion-physics.test.ts`.";
 
-Build a complete, responsive, interaction-rich landing page for **WINDWARD** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
-
-## Brand & Positioning
-- **Title:** WINDWARD — Ligne Claire Cloud-Sea Citadel
-- **Description:** A living 2.5D Ligne Claire hero-background illustration of a sunlit sandstone windmill citadel rising above an endless sea of clouds.
-- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
-`;
-
-export const BARO_PROMPT = `# Baro — Model 01 Dual-Boiler Espresso System — Landing Page
-
-Build a complete, responsive, interaction-rich landing page for **Baro** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
-
-## Brand & Positioning
-- **Title:** Baro — Model 01 Dual-Boiler Espresso System
-- **Description:** Hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan. 180-second thermal warmup, PID stability, and 60-day home trial.
-- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
-`;
-
-export const HERBANIUM_PROMPT = `# Midnight Herbarium — Landing Page
-
-Build a complete, responsive, interaction-rich landing page for **Midnight Herbarium** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
-
-## Brand & Positioning
-- **Title:** Midnight Herbarium
-- **Description:** A living, continuously animated 19th-century cyanotype botanical photogram.
-- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
-`;
-
-export const CALERATILEWORKS_PROMPT = `# Calera Tileworks — Landing Page
-
-Build a complete, responsive, interaction-rich landing page for **Calera Tileworks** using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
-
-## Brand & Positioning
-- **Title:** Calera Tileworks
-- **Description:** Aromas, California architectural ceramic tile storefront, V1 to V4 glaze variation and square-footage specifier bench, kiln tolerance ledger, and free architectural trade studio.
-- **Stack:** Next.js 16 · React 19 · Motion · Tailwind v4
-`;
+export const ALDERCRUMB_PROMPT = "# Rebuild Prompt: Alder & Crumb\n\nBuild an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing page at `/templates/aldercrumb` for **Alder & Crumb**, a fictional neighborhood artisan bakery and coffee shop at 5418 Ballard Ave NW, Seattle, WA 98107. All bake schedules, seasonal menu items, reviews, phone numbers, email addresses, and catering inquiries are fictional demonstration data. Catering inquiries must validate strictly client-side with zero network calls and clearly state that nothing is actually sent.\n\nThe central idea: a warm, sunlit neighborhood bakery page anchored by a live \"oven pull\" schedule. Instead of a generic cafe hero or static PDF menu, visitors immediately see today's weekday/weekend bake schedule with real-time status calculated against the clock, explore a filterable seasonal menu across pastries, sourdough, and espresso, check live open/closed hours, and estimate a local catering order.\n\n## Palette and Typography\nUse a warm flour-and-hearth editorial palette defined as `@theme inline` tokens in `aldercrumb.css`:\n- Canvas `#FBF8F3`, Linen `#F3ECE1`, Deep Linen `#E9DFD0`, Hairline Rule `#E0D5C5`\n- Ink `#1F1915`, Soft Ink `#3A3029`, Muted `#615349`\n- Sage `#2F4A3C` (hover `#243B2F`, soft `#E6EDE8`) for live status and primary accents\n- Wheat `#A6762D` and Rust `#8F3D2E` for seasonal and warning/closed accents\n\nPair **Fraunces** (`--font-fraunces`) for display headings with **DM Sans** (`--font-dm-sans`) for interface copy, body text, and tabular times/prices. Keep all text AA-contrast on its surface and expose font variables via `next/font/google` in `layout.tsx`.\n\n## Structure\n1. **Header (`Header.tsx`):** sticky editorial navigation with the Alder & Crumb wordmark, section links (`Bake Schedule`, `Seasonal Menu`, `Customer Reviews`, `Visit`), and a `Catering` action button. Collapse cleanly on mobile.\n2. **Hero & Live Bake Schedule (`HeroBakeSchedule.tsx`):** full-bleed bakery photography with a legible scrim, Ballard headline, and a side-by-side interactive bake schedule panel switching between **Weekday** and **Weekend** schedules (e.g., 06:30 Butter Croissants & Pain au Chocolat, 07:30 Cardamom Buns & Citrus Danishes, 09:00 Ballard Country Sourdough Boule, plus weekend pulls). Use `getBakeSlotStatus` and `formatTime12Hour` to label each slot against the visitor's local clock. Guard `new Date()` behind a client-mount flag so Next.js prerendering (`cacheComponents`) stays clean without blocking errors.\n3. **Seasonal Menu (`SeasonalMenu.tsx`):** filterable catalog across three categories (`pastries`, `sourdough`, `espresso`) and dietary tags (`vegan`, `vegetarian`, `nut-free`) powered by `filterMenuItems`:\n   - **Pastries:** Cultured Butter Croissant, Blood Orange & Pistachio Danish, Swirled Cardamom Morning Bun, Salted Buckwheat Kouign-Amann, Spiced Anjou Pear Galette.\n   - **Sourdough:** Ballard Country Sourdough Boule, Seeded Rye & Heritage Spelt Bâtard, Sea Salt & Rosemary Focaccia, Castelvetrano Olive & Thyme Loaf.\n   - **Espresso:** Silky Oat Milk Latte, Wildflower Honey Cardamom Latte, Brown Butter Maple Cortado, Single-Origin Double Espresso.\n   Each item includes price, bake window, season note, ingredients, allergens, dietary tags, pairing suggestion, and a resilient `SafeImage` preview.\n4. **Customer Reviews (`CustomerReviews.tsx`):** three neighborhood testimonials (Hannah Lindholm, David Okonkwo, Claire Sato) showing ordered item, role, regular-since date, and rating.\n5. **Hours & Directions (`HoursDirections.tsx`):** display `STORE_HOURS` (Monday–Tuesday 7:00 AM–3:00 PM, Wednesday–Friday 6:30 AM–4:30 PM, Saturday–Sunday 7:00 AM–4:00 PM) with a live open/closed badge computed on the client via `getStoreOpenStatus`, address (`5418 Ballard Ave NW, Seattle, WA 98107`), phone, and maps link.\n6. **Catering Inquiry (`CateringSection.tsx`):** interactive package selector (`pastries`, `sourdough`, `coffee`), guest count, date (with client-only `todayIso` minimum to stay prerender-safe), contact fields, live min–max price estimate from `estimateCateringRange`, and client-side validation from `validateCateringInquiry` displaying accessible inline errors and an unsent local confirmation.\n7. **Footer (`Footer.tsx`):** dark ink (`bg-ink`) footer with brand blurb, `Explore` links with sliding underline animations, address/phone/hours, catering email, and copyright year updated inside `useEffect` (never calling `new Date()` directly during render).\n\n## Motion, Accessibility & Architecture\nKeep all components, data, styles, and pure helpers under `src/app/(aldercrumb)/aldercrumb/`. Separate domain logic in `lib/bakery.ts` (filtering, time parsing, open/bake status, catering range math, validation) and fixtures in `lib/bakery-data.ts` from UI components. Use `MotionPrimitives.tsx` for subtle editorial reveals and sliding underline links, respecting `prefers-reduced-motion: reduce` globally in CSS and JS.\n\nProvide keyboard-accessible filter controls, semantic headings, visible focus outlines, `tabular-nums` on schedules and prices, zero horizontal overflow down to 375px, route metadata, favicon, and Open Graph image. Include unit tests in `lib/bakery.test.ts` covering filtering, time parsing, bake/store status, catering estimation, and form validation.";
 
 export const RAW_TEMPLATES: Omit<TemplateItem, "registrationOrder">[] = [
   {
@@ -6453,6 +6397,312 @@ RAW_TEMPLATES.push({
   promptMarkdown: FLECK_PROMPT,
   model: "Claude Opus 5.6 High",
 });
+
+export const BREAKER_PROMPT = `# Breaker: sleep through the incident.
+
+Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing page at \`/templates/breaker\` for **Breaker**, a fictional autonomous on-call and self-healing production coding agent. The only runtime dependency beyond React is \`lenis\`. All code stays inside \`src/app/(breaker)/\`, all images inside \`public/templates/breaker/\`. Images only, no video, no external runtime requests.
+
+## Central idea
+
+Production protection works like a circuit breaker. At 03:14 UTC, \`CKT-03 BILLING\` trips down into safety orange. Scrolling swings a studio-photographed matte-steel electrical cabinet door open on its left hinge, reveals five real DIN-rail circuit breakers mounted over five copper busbars, traces the fault down Busbar #3 to commit \`8f3a91c\`, seats a photographed copper patch cartridge as 42/42 sandbox tests pass, and physically snaps the \`BILLING\` toggle back UP to green with zero engineers paged.
+
+## Brand and tokens
+
+- **Voice:** calm, deadpan, hardware-exact engineering copy. Very little text on screen. "Sleep through the incident." "Trip one. Watch it heal." "Rules in steel." "Keep your phone quiet."
+- **Palette:** warm enamel \`#E9E7E1\`, brushed steel \`#D7D5CE\`, cabinet ink \`#121417\`, muted slate \`#52575F\`, crisp paper \`#FAF9F6\`, tripped safety orange \`#E84112\`, AA fault ink \`#B62E08\`, live emerald \`#0E7C42\`, satin copper \`#B87344\`. No purple gradients, no glass dashboards, no three-card feature grids.
+- **Type (via \`next/font/google\`):** \`Archivo\` with variable \`wdth\` axis for tight industrial display headings (\`wdth\` 110–122) and UI; \`IBM Plex Mono\` for circuit IDs, UTC clocks, commit hashes, and diffs.
+- **Shape & controls:** 3px corners, 2px steel borders, 4px mechanical bottom bevels that depress on press, and hover wipe fills gated behind \`(hover: hover) and (pointer: fine)\`.
+
+## Sections
+
+1. **Header:** Fixed bar with the inline SVG breaker mark + \`BREAKER\` lockup, a live five-LED circuit busbar strip (\`API\`, \`AUTH\`, \`BILLING\`, \`QUEUE\`, \`EDGE\`) synchronized with the scroll sequence, rolling mono nav links, and a machined \`Connect repo\` CTA.
+2. **The 03:14 Panel Reset (hero + pinned 410svh scroll track):** Editorial headline and live phase readout beside a 3D perspective steel cabinet (\`perspective: 1800px\`). Scroll drives four pure mathematical phases (\`panel/stage.ts\`): door hinge swing (\`0° → 108°\`), Busbar #3 orange fault trace, copper fuse cartridge seating + 4-line surgical diff + \`42/42\` test counter, and mechanical breaker restoration (\`03:15 UTC · 0 ENGINEERS PAGED\`).
+3. **Interactive Trip Lab:** Four clickable studio-photographed circuit breakers (\`Null Guard\`, \`Pool Leak\`, \`Retry Storm\`, \`Schema Drift\`). Click any green switch to trip it down into safety orange, watch Breaker run its 3-step trace (\`Reproduce → Patch → Verify\`), inspect the diff, and throw the switch back ON (or enable \`Auto-throw after verify\`).
+4. **Hardware DIP-Switch Guardrails:** Four tactile mechanical DIP switches (\`Draft PR Only\`, \`5% Canary Gate\`, \`15s Auto-Rollback\`, \`Ephemeral Sandbox\`) mounted over a photographed brushed-aluminum faceplate, updating live posture code, time to green, blast radius, and pager policy (\`guardrails/policy.ts\`).
+5. **Connect & Footer:** Wide sunlit control-room cabinet photograph with clean enamel wall space on the left for a host selector (\`GitHub\`, \`GitLab\`, \`GitHub + Linear\`) and client-validated work email input that stamps a deterministic local demo serial ticket (\`BK-GH-XXXX\`) without network calls, above a dark charcoal colophon footer with oversized \`BREAKER\` display wordmark.
+
+## Motion, mobile, and accessibility
+
+- Lenis smooths desktop wheel scrolling; touch remains native.
+- One \`requestAnimationFrame\` scroll loop updates transforms and custom properties directly; React state only flips on discrete phase/tripped changes via \`panel/bus.ts\`.
+- Under \`prefers-reduced-motion: reduce\` or disabled JavaScript, the hero unpins cleanly with the steel door open, provides a manual button to toggle the fault/restored state, and keeps every interactive lab switch, DIP guardrail, and form functional.
+- Zero horizontal overflow down to 375px.
+
+## Assets and verification
+
+One cohesive medium-format Swiss industrial hardware studio shoot with Google's \`gemini-nano-banana-3\` at 2K (\`panel-door\`, \`panel-bay\`, pixel-registered transparent \`breaker-up\` & \`breaker-down\`, transparent \`fuse-module\`, \`dip-rail\`, \`cabinet-calm\`), cropped tightly and shipped as responsive AVIF + WebP (\`240w\`/\`480w\` and \`800w\`/\`1600w\`). Unit-test stage maths, incident transitions, guardrail policies, and form validation; verify desktop, mobile 375px, reduced motion, no-JS, keyboard access, and clean console in Playwright.
+`;
+
+RAW_TEMPLATES.push({
+  slug: "breaker",
+  createdAt: "2026-12-25",
+  hasDownload: true,
+  title: "Breaker",
+  description: "Sleep through the incident. An autonomous on-call coding agent built around a sunlit steel circuit-breaker panel: scroll swings the door open, traces the 3:14 AM fault down a copper busbar to a four-line patch, and snaps Billing back live with zero engineers paged.",
+  category: "ai",
+  categories: ["ai", "saas"],
+  industry: "Autonomous On-Call & Coding Agents",
+  stack: "Next.js 16 · React 19 · Lenis · Tailwind v4",
+  badges: ["3D Breaker Cabinet", "Interactive Trip Lab", "DIP Guardrails"],
+  previewImage: "/templates/breaker/preview-1600.webp",
+  promptMarkdown: BREAKER_PROMPT,
+  model: "Gemini 4 Neon xHigh",
+});
+
+export const CLEARWATER_PROMPT = `# Clearwater Plumbing — Good people. Great plumbing.
+
+Build a responsive, conversion-focused neighborhood plumbing service landing page at \`/templates/clearwater\` for **Clearwater Plumbing** in Next.js 16 / React 19 / TypeScript / Tailwind CSS v4.
+
+## Brand & Visual System
+
+- **Palette:** Deep ocean navy \`#092c3a\`, midnight \`#071d29\`, coastal blue \`#187da2\`, ice sky \`#bce7ee\`, warm cream \`#f7f8f4\`, slate ink \`#183540\`, muted \`#64777c\`, and warm amber-orange \`#ffb763\` for primary actions.
+- **Typography:** \`Manrope\` (700/800) for display headings and wordmark; \`DM Sans\` (400–700) for body copy and controls.
+
+## Sections & Interactions
+
+1. **Header:** Transparent overlay navigation with rotated aqua wave mark (\`≈\`), section anchors (\`About\`, \`Services\`, \`Reviews\`, \`Contact\`), rounded white booking CTA, and responsive mobile drawer toggle.
+2. **Hero:** Full-viewport photographic hero with dark navy gradient scrim, oversized display headline (\`Good people. Great plumbing.\`), primary amber CTA opening the booking modal, service jump link, and trust metrics (\`24/7\`, \`5.0 ★\`).
+3. **About / Intro:** Two-column overview with key stats (\`10+\`, \`1,000+\`, \`100%\`) and rounded technician photo with floating callout card.
+4. **Services:** 6-card grid (\`Leak detection & repair\`, \`Drain cleaning\`, \`Water heaters\`, \`Fixture installation\`, \`Pipe replacement\`, \`Emergency plumbing\`) with inline SVG icons and direct booking triggers.
+5. **The Clearwater Difference:** Dark navy two-column section with four numbered pillars (\`01\`–\`04\`).
+6. **Reviews & Closing CTA:** Three 5-star testimonial cards, full-bleed photographic CTA banner, and three-column midnight footer.
+7. **Accessible Booking Modal:** Focus-trapped dialog with Escape/backdrop dismissal, service selector, date picker (\`min\` set to today), and demo-only confirmation state without network calls.
+`;
+
+RAW_TEMPLATES.push({
+  slug: "clearwater",
+  createdAt: "2026-12-25",
+  hasDownload: true,
+  title: "Clearwater Plumbing",
+  description: "Good people. Great plumbing. A warm, conversion-focused neighborhood plumbing service landing page with 24/7 emergency positioning, six core service cards, customer reviews, and an accessible appointment booking modal.",
+  category: "marketing",
+  categories: ["marketing"],
+  industry: "Local Plumbing & Home Services",
+  stack: "Next.js 16 · React 19 · Tailwind v4",
+  badges: ["Booking Modal", "Local Services", "Responsive"],
+  previewImage: "/templates/clearwater/preview-1600.webp",
+  promptMarkdown: CLEARWATER_PROMPT,
+  model: "GPT-6.3 Astra High",
+});
+
+export const CRUX_PROMPT = `# CRUX: find your crux.
+
+Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing page at \`/templates/crux\` for **CRUX**, a fictional sunlit indoor bouldering gym with 52 fresh problems reset every Thursday. The only runtime dependency beyond React is \`lenis\`. All code stays inside \`src/app/(crux)/\`, all images inside \`public/templates/crux/\`. Images only, no video, no external runtime requests.
+
+## Central idea
+
+The landing page is the climbing wall itself. An empty sunlit Baltic birch plywood wall photographed straight-on holds five real transparent studio-photographed climbing holds (\`cobalt\` start/sloper/volume, \`vermilion\` crux crimp, \`green\` top jug). As you scroll, the wall pans smoothly from floor pad to 4.5 m, a dashed chalk route line draws itself from hold \`01\` to \`05\`, a crisp chalk ring puffs behind the vermilion crux, and the header route pill flips emerald green on \`TOP · SENT\`.
+
+## Brand and tokens
+
+- **Voice:** crisp, understated gym copy with very little on-page text. "Find your crux." "Four circuits. Fifty-two lines." "Show up. Chalk up." "Grab a pad."
+- **Palette:** sunlit birch \`#DFD4C3\`, pale ply \`#EDE6DA\`, magnesium chalk \`#FAF9F6\`, rubber charcoal \`#16181A\`, muted slate \`#50555C\`, cobalt \`#1D56D1\`, dyno vermilion \`#DF3D26\`, AA vermilion ink \`#B32B17\`, pine green \`#1F7A4F\`, ochre \`#D69618\`. Zero purple gradients, zero glass dashboards, zero three-card feature grids.
+- **Type (\`next/font/google\`):** \`Bricolage_Grotesque\` (variable \`wdth\`, \`opsz\` axes) for sculptural display headings and body; \`Space_Mono\` (\`400\`, \`700\`) for grades, wall heights, move counters, and times.
+- **Controls:** 2px charcoal borders, solid 4px bottom shadow bevels that depress on click, cobalt upward fill wipes gated behind \`(hover: hover) and (pointer: fine)\`, and tactile chalk-puff tap rings on every wall hold.
+
+## Sections
+
+1. **Header:** Fixed blurred birch bar with the inline SVG climbing-hold mark + \`CRUX\` lockup (flips cobalt → pine green on send), a live route-progress pill (\`V4 · 0.9 M\` → \`TOP · SENT\`), rolling mono nav links, and a \`First climb\` CTA.
+2. **Problem 14 Climb (hero + pinned 400svh scroll track):** Display headline and active move beta tape card beside the towering birch climbing wall. Scroll drives \`climb/route.ts\` (\`wallShiftPct\`, \`wallScale\`, \`traceLength\`, \`cruxBurst\`, \`heightMeters\`, \`sent\`). Clicking any hold fires a tactile chalk-puff ring and micro-jiggle.
+3. **Interactive Problem Board (\`Four circuits. Fifty-two lines.\`):** Switch between four real color-coded circuits (\`V0–V1 Easy Ladder\`, \`V2–V3 Balance Slab\`, \`V4–V5 North Arete\`, \`V6–V7 Redline Dyno\`). All 18 photographed holds sit on the same birch wall; selecting a tab spotlights that color's holds, dims the others to \`0.24\`, draws the route curve, and updates the beta dossier (setter, angle, moves, character).
+4. **Chalk & Passes (\`Show up. Chalk up.\`):** Minimalist waxed-canvas chalk bag cutout beside an interactive pass ledger (\`Day Pass\`, \`10-Climb Card\`, \`Monthly\`) with animated total price and rental toggles (\`passes/pricing.ts\`).
+5. **First-Climb Booking & Footer (\`Grab a pad.\`):** Full-bleed sunlit gym interior photograph with calm plaster wall space on the left for session slot selection (\`Morning 07:00\`, \`Midday 12:30\`, \`Evening 18:30\`) and client-validated email booking that stamps a local demo pass code (\`CX-PM-XXXX\`) with zero network calls, above a dark charcoal footer with oversized \`CRUX\` wordmark.
+
+## Motion, mobile, and accessibility
+
+- Lenis smooths fine-pointer desktop wheel scrolling; touch stays native.
+- One \`requestAnimationFrame\` scroll loop updates transforms and SVG stroke dashoffset directly; React state updates only on discrete move or send transitions via \`climb/bus.ts\`.
+- Under \`prefers-reduced-motion: reduce\` or disabled JavaScript, the climbing track unpins cleanly with the full route visible and adds a manual \`Step to <hold>\` button.
+- Zero horizontal overflow down to 375px.
+
+## Assets and verification
+
+Seven cohesive studio photographs made with Google's \`gemini-nano-banana-3\` at 2K (\`wall-slab\`, four transparent RGBA climbing holds \`hold-cobalt\`, \`hold-vermilion\`, \`hold-green\`, \`hold-ochre\`, transparent \`chalk-bag\`, and sunlit \`gym-floor\`), trimmed cleanly and encoded as responsive AVIF + WebP. Unit-test climb maths, circuits, pricing, and validation; verify desktop, mobile 375px, reduced motion, no-JS, and clean console in Playwright.
+`;
+
+RAW_TEMPLATES.push({
+  slug: "crux",
+  createdAt: "2026-12-25",
+  hasDownload: true,
+  title: "CRUX",
+  description: "Find your crux. A sunlit Baltic birch bouldering gym where scrolling climbs Problem 14 hold by hold from floor pad to 4.5 m, pops a chalk ring at the vermilion crux, and spotlights four color-coded route circuits on a live interactive wall.",
+  category: "marketing",
+  categories: ["marketing", "studio"],
+  industry: "Indoor Bouldering & Climbing Gym",
+  stack: "Next.js 16 · React 19 · Lenis · Tailwind v4",
+  badges: ["Scroll-Driven Climb", "Interactive Problem Board", "Pass Ledger"],
+  previewImage: "/templates/crux/preview-1600.webp",
+  promptMarkdown: CRUX_PROMPT,
+  model: "Gemini 4 Helium xHigh",
+});
+
+export const FERRULE_PROMPT = `# FERRULE: turned brass fountain pens & archival inks.
+
+Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing page at \`/templates/ferrule\` for **FERRULE**, a fictional precision fountain pen and archival ink atelier in Bath and Kyoto. The only runtime dependency beyond React is \`lenis\`. Keep all source code inside \`src/app/(ferrule)/\` and all images inside \`public/templates/ferrule/\`. Images only, no video, no external runtime requests.
+
+## Central idea
+
+A three-chapter dark obsidian inkstone showcase inspired by museum studio cinematography. Scrolling glides through \`The Architect\` (solid hexagonal brass), \`The Ledger\` (fluted obsidian ebonite), and \`The Forge\` (hand-hammered copper). Inside each chapter, the photographed matching cap slides straight off the 14k gold nib along the barrel axis, drafting calipers fade in and out, the pen pivots into a writing pitch, and a live tapered SVG calligraphic ink stroke draws across the slate in the currently selected archival ink color.
+
+## Brand and tokens
+
+- **Voice:** quiet, exact, sculptural copy with very little text on screen. "The Architect." "The Ledger." "The Forge." "Four inks. No bleed." "Tuned to your hand."
+- **Palette:** obsidian \`#0C0D10\`, deep slate \`#14161B\`, graphite \`#191B20\`, cotton rag \`#F1ECE2\`, pewter \`#A39C90\`, paper muted \`#544F47\`, satin brass \`#C4A15D\`, burnished copper \`#B86F4B\`, Iron Gall \`#4E6178\` / \`#2D3A4B\`, Oxblood \`#C24A55\` / \`#8F2730\`, Prussian \`#4F89B8\` / \`#255A82\`, Pine Gall \`#4B9475\` / \`#245B46\`, AA error \`#E06B60\`. No purple gradients, no glass dashboards, no centered three-card grids.
+- **Type (\`next/font/google\`):** \`Cormorant_Garamond\` (\`400\`, \`500\`, \`600\`, italic) for display titles and prices; \`DM_Sans\` for UI copy; \`JetBrains_Mono\` for instrument numbers, millimeter calipers, weights, nib widths, and tray counters.
+- **Controls:** crisp 1px hairline borders, upward brass/ink hover fill wipes gated behind \`(hover: hover) and (pointer: fine)\`, tactile press depression on every button and stepper, sliding hairline tab underline, and ink-dot bloom pulse on swatch changes.
+
+## Sections
+
+1. **Header & Sliding Tab Rail:** Fixed obsidian bar with inline SVG fountain-nib mark + \`FERRULE\` wordmark, primary anchors (\`Instruments\`, \`Inks\`, \`Atelier\`), live active-ink dot pill, and \`Tray (00)\` drawer toggle. Beneath it sits a hairline-separated tab rail (\`01 ARCHITECT\` | \`02 LEDGER\` | \`03 FORGE\`) with a sliding underline synced to scroll and a discrete beat readout (\`SEALED\`, \`UNCAP\`, \`INKING\`, \`POISED\`).
+2. **Pinned 3-Chapter Instrument Stage (\`540svh\`):** Dark obsidian honed-slate photography protected by a left directional scrim so every headline and button holds strong WCAG AA contrast. Scroll drives \`instruments/choreography.ts\` directly via one \`requestAnimationFrame\` loop (cap slide-off, specular gleam sweep, pen pitch, caliper fade, SVG ink ribbon draw, vertical chapter cross-slide). Each chapter includes ink swatch preview dots, nib-grind selector (\`EF 0.3\`, \`F 0.45\`, \`M 0.6\`, \`Arch 0.9\`, \`Stub 1.1\`), quantity stepper, and \`Add to tray\`.
+3. **Archival Ink Lab (\`Four inks. No bleed.\`):** Contrast shift onto warm archival cotton-rag paper photography (\`#F1ECE2\`). Features a transparent macro gold-nib cutout poised beside a live animated SVG stroke specimen reacting to all four archival inks and four nib grinds, paired with a faceted crystal ink-bottle studio cutout, live label swatch ring, and \`Add bottle to tray\`.
+4. **Bench Commission & Colophon Footer (\`Tuned to your hand.\`):** Wide moody walnut-and-slate studio photograph with calm obsidian negative space on the left for engraving style selection (\`Initials\`, \`Date mark\`, \`No stamp\`), optional hand-angle note, and client-validated email reservation stamping a deterministic local demo ticket (\`FR-IN-XXXX\`) with zero network calls, above a dark colophon footer with monumental \`FERRULE\` display wordmark.
+5. **Slide-Over Order Tray Drawer:** Accessible dialog (\`aria-modal="true"\`, Escape/backdrop dismissal, focus return) listing added instruments (with chosen grind and ink) and bottled inks, quantity steppers, remove button, live subtotal, and demo notice.
+
+## Motion, mobile, and accessibility
+
+- Lenis smooths fine-pointer desktop wheel scrolling; touch remains native.
+- One \`requestAnimationFrame\` loop writes transforms, opacity, and SVG \`stroke-dashoffset\` directly; React updates only on discrete chapter/beat changes via \`instruments/bus.ts\`.
+- Under \`prefers-reduced-motion: reduce\` or disabled JavaScript, the \`540svh\` track unpins cleanly into three readable vertical plates with complete ink strokes, full controls, and zero motion loops.
+- Zero horizontal overflow down to 375px.
+
+## Assets and verification
+
+Cohesive dark-studio macro shoot generated with Google's \`gemini-nano-banana-3\` at 2K (\`stage-slate\`, three uncapped pen + matching cap transparent RGBA pairs, \`ink-bottle\`, \`nib-macro\`, \`cotton-paper\`, and \`desk-closing\`), reference-chained from one lighting world, tightly alpha-trimmed, and encoded as responsive AVIF + WebP. Unit-test choreography math, tray state, and commission validation; verify desktop, mobile 375px, reduced motion, no-JS, and clean console in Playwright.
+`;
+
+RAW_TEMPLATES.push({
+  slug: "ferrule",
+  createdAt: "2026-12-25",
+  hasDownload: true,
+  title: "FERRULE",
+  description: "Turned brass fountain pens and archival inks. Scroll through three obsidian-stage instruments as each matching cap slides clear of its 14k gold nib, draws a live calligraphic ink stroke in your chosen ink, and shifts into a cotton-rag ink desk and tray.",
+  category: "commerce",
+  categories: ["commerce", "editorial"],
+  industry: "Precision Stationery & Fountain Pens",
+  stack: "Next.js 16 · React 19 · Lenis · Tailwind v4",
+  badges: ["Scroll-Driven Uncap", "Live Ink Lab", "Desk Tray"],
+  previewImage: "/templates/ferrule/preview-1600.webp",
+  promptMarkdown: FERRULE_PROMPT,
+  model: "Gemini 4 Helium xHigh",
+});
+
+const PANCHRO_PROMPT = `# PANCHRO: mail-in 35mm & 120 analog film lab.
+
+Build an isolated Next.js 16 / React 19 / TypeScript / plain scoped CSS landing page at \`/templates/panchro\` for **PANCHRO**, a fictional mail-in 35mm and 120 analog film developing, scanning, and print lab in Chicago. The only runtime dependency beyond React is \`lenis\`. Keep all source code inside \`src/app/(panchro)/\` and all images inside \`public/templates/panchro/\`. Images only, no video, no external runtime requests.
+
+## Central idea
+
+A dual-room analog photography journey connecting ruby-red darkroom safelight (\`#180605\` / \`#C82114\`) straight into crisp 5000K archival lightbox paper (\`#F6F3EC\`). Scrolling scrubs a 24-frame reference-chained darkroom photograph sequence (\`LOAD\` → \`DEVELOP\` → \`WASH\` → \`SCAN\`) while the room opens optically from crimson darkroom light into daylight white, revealing positive frames ready for proof prints.
+
+## Brand and tokens
+
+- **Voice:** quiet, exact darkroom language with minimal on-page copy. "Shoot it. Mail it." "Run at 38.0 °C." "Pulled clean." "Back in two days." "Push it two stops. See the grain." "Circle a frame. Print it on rag." "Drop it in the post."
+- **Palette:** paper \`#F6F3EC\`, sheet \`#EFECE3\`, white \`#FCFBF7\`, ink \`#120E0D\`, slate \`#574F4B\`, rule \`#D4CEC2\`, safelight \`#C82114\`, safelight-ink \`#9F180E\`, darkroom \`#180605\`, darkroom-mid \`#2B0A07\`, ember \`#F28C28\`, amber-ink \`#9A530B\`, fixer \`#176A63\`, fog \`#BDB4AE\`, safelight-error \`#F26B5E\`. Zero purple gradients, zero glass dashboards, zero centered three-card grids.
+- **Type (\`next/font/google\`):** \`Big_Shoulders\` (\`600\`, \`700\`, \`800\`, \`900\`) for stamped film-canister display titles and monumental footer wordmark; \`IBM_Plex_Sans\` (\`400\`, \`500\`, \`600\`) for lab copy; \`IBM_Plex_Mono\` (\`400\`, \`500\`) for frame numbers, temperatures, timers, ISO stops, and slip counters.
+- **Controls:** sharp 1px architectural hairlines, upward safelight/ink hover fill wipes gated behind \`(hover: hover) and (pointer: fine)\`, tactile active depression, sliding tab underline, shutter flash on stock/stop switch, and grease-pencil oval loop SVG draw on print marks.
+
+## Sections
+
+1. **Fixed Lab Header & Beat Rail:** Shifts seamlessly from darkroom ruby to 5000K lightbox paper based on scroll polarity. Includes inline SVG film-frame aperture mark + \`PANCHRO\` wordmark, live status indicator dot (\`safelight\` → \`fixer\` teal), anchor links (\`Push/Pull\`, \`Contact Sheet\`, \`Mail a Roll\`), \`Slip (00)\` drawer button, and hairline beat jump rail (\`00A LOAD\` | \`01A DEVELOP\` | \`02A WASH\` | \`03A SCAN\`).
+2. **Pinned 24-Frame Darkroom-to-Lightbox Stage (\`520svh\`):** Scroll scrubs 24 cohesive real studio photographs on a DPR-capped \`<canvas>\` backed by an instant SSR poster, accompanied by a right-edge 35mm sprocket rail, directional protective scrims transitioning dark→light, and live DOM-ref telemetry (\`TEMP\`, \`TIME\`, \`FRAME\`). Beat 0 holds semantic \`<h1>\` and \`Mail a roll\` / \`Test push/pull\` CTAs.
+3. **Interactive Push / Pull Exposure Bench (\`#lab\`):** Bright 5000K lightbox paper with sliding underline tabs (\`C-41 Color\`, \`HP5 B&W\`, \`ECN-2 Cinema\`) and four exposure detents (\`-1 PULL\`, \`0 BOX\`, \`+1 PUSH\`, \`+2 PUSH\`) swapping 12 genuine matched studio plates. Includes a pointer-tracking 8× circular magnifying loupe on fine-pointer desktops, transparent loupe cutout prop, chemistry ledger, and \`Use this recipe\` shortcut synced to the roll builder.
+4. **Archival Contact Sheet (\`#sheet\`):** 3×2 dark acetate proof board with sprocket strips and six cohesive Chicago analog frames. Clicking the frame number draws a red grease-pencil oval loop (\`stroke-dashoffset\`) and adds/removes an 8×10 rag print on the slip. Clicking a photo opens a keyboard-accessible lightbox modal (\`←\`/\`→\`, \`Escape\`).
+5. **Mail-In Order Slip & Closing Bench (\`#order\`):** Moody walnut darkroom closing photograph left unobstructed across the right half (while the neutral-lit 35mm canister, spiral reel, thermometer, loupe, strip, and print-tong cutouts live harmoniously on the bright 5000K paper benches above). Live roll builder (\`35mm\`/\`120\`, chemistry, push/pull stop, \`Web JPEG\`/\`16-Bit TIFF\`, \`Cut & sleeved\`/\`Uncut\`, optional 4×6 prints, quantity stepper) with dynamic price and turnaround readout, \`Add to slip\`, and client-validated email reservation stamping a deterministic local demo mailer code (\`PN-XXXX\`) with zero network calls.
+6. **Footer & Slide-Over Slip Drawer:** Monumental \`PANCHRO\` dark colophon footer with showcase notice, plus accessible slide-over slip drawer (\`aria-modal="true"\`, Escape/backdrop dismissal, focus return) managing rolls and prints.
+
+## Motion, mobile, and accessibility
+
+- Lenis smooths fine-pointer desktop wheel scrolling; touch stays native.
+- One \`requestAnimationFrame\` loop updates \`<canvas>\`, scrim opacity, sprocket rail transform, and telemetry refs directly; React updates only on discrete beat/frame-stamp changes via \`bath/bus.ts\`.
+- Under \`prefers-reduced-motion: reduce\` or disabled JavaScript, the track unpins cleanly into four readable vertical plates with static keyframe photography, zero loupe tracking, zero loops, and full interactive controls.
+- Zero horizontal overflow down to 375px.
+
+## Assets and verification
+
+Cohesive 4K shoot generated with Google's \`gemini-nano-banana-3\` (\`anchor-darkroom\`, \`anchor-lightbox\`, \`closing-bench\`, 24 progressive \`bath-01..24\` scroll frames, 12 matched \`pp-*\` push/pull exposure plates, 6 \`sheet-01..06\` Chicago proof frames, and 6 native RGBA transparent studio cutouts), shipped as compressed responsive WebP + AVIF. Unit-test choreography math, exposure specs, and slip state; verify desktop, 375px mobile, reduced motion, no-JS, and zero console errors in Playwright.
+`;
+
+RAW_TEMPLATES.push({
+  slug: "panchro",
+  createdAt: "2026-12-26",
+  hasDownload: true,
+  title: "PANCHRO",
+  description: "Mail-in 35mm and 120 analog film lab. Scroll scrubs a 24-frame darkroom photograph sequence from ruby safelight straight into a 5000K lightbox, paired with a live Push/Pull exposure bench, grease-pencil contact sheet, and roll slip builder.",
+  category: "commerce",
+  categories: ["commerce", "editorial"],
+  industry: "Analog Film Lab & Darkroom",
+  stack: "Next.js 16 · React 19 · Lenis · Plain CSS",
+  badges: ["24-Frame Scroll Scrub", "Push/Pull Loupe", "Contact Sheet"],
+  previewImage: "/templates/panchro/preview-1600.webp",
+  promptMarkdown: PANCHRO_PROMPT,
+  model: "Gemini 4 Helium xHigh",
+});
+
+RAW_TEMPLATES.push(
+  {
+    slug: "latahbootworks",
+    createdAt: "2026-12-26",
+    hasDownload: true,
+    title: "Latah Bootworks",
+    description: "Hand-lasted Pacific Northwest stitchdown boots, five-layer leather monograph, and Spokane factory rebuild workshop at 6510 E Sprague Ave since 1964.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/latahbootworks/preview-1600.webp",
+    promptMarkdown: LATAHBOOTWORKS_PROMPT,
+    model: "Gemini 4 Helium High",
+  },
+  {
+    slug: "voxvault",
+    createdAt: "2026-12-26",
+    hasDownload: true,
+    title: "VoxVault",
+    description: "Zero-network Android password and secrets vault unlocked by your face, hand gesture, and voice simultaneously.",
+    category: "app" as TemplateCategory,
+    categories: ["app" as TemplateCategory, "3d" as TemplateCategory],
+    industry: "Cybersecurity & Privacy",
+    stack: "Next.js 16 · React 19 · Three.js · GSAP · Lenis",
+    badges: ["3D Hero", "Interactive Audit", "Zero-Network"],
+    previewImage: "/templates/voxvault/preview-1600.webp",
+    promptMarkdown: VOXVAULT_PROMPT,
+    model: "Gemini 4 Helium xHigh",
+  }
+,
+  {
+    slug: "kurotakifoundry",
+    createdAt: "2026-12-26",
+    hasDownload: true,
+    title: "Kurotaki Foundry",
+    description: "Fourth-generation Kanazawa architectural bronze and kinetic daylight-shutter foundry crafting sand-cast louvers, acoustic bells, and living facades.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/kurotakifoundry/preview-1600.webp",
+    promptMarkdown: KUROTAKIFOUNDRY_PROMPT,
+    model: "Gemini 4 Helium xHigh",
+  }
+,
+  {
+    slug: "aldercrumb",
+    createdAt: "2026-12-26",
+    hasDownload: true,
+    title: "Alder & Crumb",
+    description: "Neighborhood artisan bakery and coffee shop in Ballard, Seattle featuring today's fresh bake schedule, seasonal pastries, sourdough loaves, espresso drinks, hours, reviews, and catering inquiries.",
+    category: "studio" as TemplateCategory,
+    categories: ["studio" as TemplateCategory],
+    industry: "Digital Experience & Technology",
+    stack: "Next.js 16 · React 19 · Motion · Tailwind v4",
+    badges: ["Interactive Landing", "Responsive", "Accessible"],
+    previewImage: "/templates/aldercrumb/preview-1600.webp",
+    promptMarkdown: ALDERCRUMB_PROMPT,
+    model: "Gemini 4 Helium xHigh",
+  }
+);
 
 const registeredTemplates: TemplateItem[] = RAW_TEMPLATES.map((template, registrationOrder) => ({
   ...template,

@@ -1,0 +1,398 @@
+{
+  "slug": "breaker",
+  "title": "Breaker",
+  "industry": "Autonomous On-Call & Coding Agents",
+  "description": "Sleep through the incident. An autonomous on-call coding agent built around a sunlit steel circuit-breaker panel: scroll swings the door open, traces the 3:14 AM fault down a copper busbar to a four-line patch, and snaps Billing back live with zero engineers paged.",
+  "stack": "Next.js 16 · React 19 · Lenis · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/breaker",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/breaker",
+  "manifestUrl": "https://www.openlanding.page/copy/breaker-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/breaker-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Breaker Tokens",
+    "colors": [
+      {
+        "name": "Color / Enamel",
+        "cssVar": "--color-enamel",
+        "value": "#e9e7e1",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Steel",
+        "cssVar": "--color-steel",
+        "value": "#d7d5ce",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink",
+        "cssVar": "--color-ink",
+        "value": "#121417",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Muted",
+        "cssVar": "--color-muted",
+        "value": "#52575f",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Paper",
+        "cssVar": "--color-paper",
+        "value": "#faf9f6",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Fault",
+        "cssVar": "--color-fault",
+        "value": "#e84112",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Fault Ink",
+        "cssVar": "--color-fault-ink",
+        "value": "#b62e08",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Live",
+        "cssVar": "--color-live",
+        "value": "#0e7c42",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Copper",
+        "cssVar": "--color-copper",
+        "value": "#b87344",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "Archivo",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Archivo"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "ui-monospace, monospace",
+        "googleFont": "IBM Plex Mono"
+      },
+      {
+        "name": "Font / Archivo",
+        "cssVar": "--font-bk-sans",
+        "family": "Archivo",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Archivo"
+      },
+      {
+        "name": "Font / IBM Plex Mono",
+        "cssVar": "--font-bk-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "IBM Plex Mono"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "breaker.webp",
+      "publicPath": "https://www.openlanding.page/gallery/breaker.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "breaker-down-240.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/breaker-down-240.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "breaker-down-240.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/breaker-down-240.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "breaker-down-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/breaker-down-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "breaker-down-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/breaker-down-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "breaker-up-240.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/breaker-up-240.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "breaker-up-240.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/breaker-up-240.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "breaker-up-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/breaker-up-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "breaker-up-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/breaker-up-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cabinet-calm-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/cabinet-calm-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cabinet-calm-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/cabinet-calm-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cabinet-calm-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/cabinet-calm-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "cabinet-calm-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/cabinet-calm-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "dip-rail-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/dip-rail-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "dip-rail-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/dip-rail-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "dip-rail-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/dip-rail-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "dip-rail-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/dip-rail-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "fuse-module-240.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/fuse-module-240.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "fuse-module-240.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/fuse-module-240.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "fuse-module-480.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/fuse-module-480.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "fuse-module-480.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/fuse-module-480.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "panel-bay-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/panel-bay-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "panel-bay-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/panel-bay-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "panel-bay-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/panel-bay-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "panel-bay-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/panel-bay-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "panel-door-1600.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/panel-door-1600.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "panel-door-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/panel-door-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "panel-door-800.avif",
+      "publicPath": "https://www.openlanding.page/templates/breaker/panel-door-800.avif",
+      "contentType": "image/avif",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "panel-door-800.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/panel-door-800.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/breaker/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Header",
+      "summary": "Fixed bar with the inline SVG breaker mark + `BREAKER` lockup, a live five-LED circuit busbar strip (`API`, `AUTH`, `BILLING`, `QUEUE`, `EDGE`) synchronized with the scroll sequence, rolling mono nav links, and a machined `Connect repo` CTA.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".bk-header",
+        ".bk-header-inner"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "The 03:14 Panel Reset (hero + pinned 410svh scroll track)",
+      "summary": "Editorial headline and live phase readout beside a 3D perspective steel cabinet (`perspective: 1800px`). Scroll drives four pure mathematical phases (`panel/stage.ts`): door hinge swing (`0° → 108°`), Busbar #3 orange fault trace, copper fuse cartridge seating + 4-line surgical diff + `42/42` test counter, and mechanical breaker restoration (`03:15 UTC · 0 ENGINEERS PAGED`).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".bk-track",
+        ".bk-hero-copy",
+        ".bk-hero-actions",
+        ".bk-scroll-cue",
+        ".bk-scroll-line",
+        ".bk-auto-track"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Interactive Trip Lab",
+      "summary": "Four clickable studio-photographed circuit breakers (`Null Guard`, `Pool Leak`, `Retry Storm`, `Schema Drift`). Click any green switch to trip it down into safety orange, watch Breaker run its 3-step trace (`Reproduce → Patch → Verify`), inspect the diff, and throw the switch back ON (or enable `Auto-throw after verify`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".bk-btn-label",
+        ".bk-lab",
+        ".bk-lab-controls",
+        ".bk-lab-grid",
+        ".bk-lab-board",
+        ".bk-lab-switch",
+        ".bk-lab-bay",
+        ".bk-lab-photo-wrap",
+        ".bk-lab-name",
+        ".bk-lab-status",
+        ".bk-dip-label",
+        ".bk-spec-strip"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Hardware DIP-Switch Guardrails",
+      "summary": "Four tactile mechanical DIP switches (`Draft PR Only`, `5% Canary Gate`, `15s Auto-Rollback`, `Ephemeral Sandbox`) mounted over a photographed brushed-aluminum faceplate, updating live posture code, time to green, blast radius, and pager policy (`guardrails/policy.ts`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".bk-switch-stack",
+        ".bk-switch-img",
+        ".bk-switch-down",
+        ".bk-switch-up",
+        ".bk-lab-switch",
+        ".bk-guardrails",
+        ".bk-dip-chassis",
+        ".bk-dip-backdrop",
+        ".bk-dip-overlay",
+        ".bk-dip-grid",
+        ".bk-dip-card",
+        ".bk-dip-top"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Connect & Footer",
+      "summary": "Wide sunlit control-room cabinet photograph with clean enamel wall space on the left for a host selector (`GitHub`, `GitLab`, `GitHub + Linear`) and client-validated work email input that stamps a deterministic local demo serial ticket (`BK-GH-XXXX`) without network calls, above a dark charcoal colophon footer with oversized `BREAKER` display wordmark.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".bk-connect",
+        ".bk-connect-photo",
+        ".bk-connect-inner",
+        ".bk-connect-card",
+        ".bk-connect-lead",
+        ".bk-footer",
+        ".bk-footer-inner",
+        ".bk-footer-top",
+        ".bk-footer-nav",
+        ".bk-footer-word",
+        ".bk-footer-meta"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "breaker-styles-1",
+      "location": "head",
+      "title": "Breaker Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 36582,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme {\n  --color-enamel: #e9e7e1;\n  --color-steel: #d7d5ce;\n  --color-ink: #121417;\n  --color-muted: #52575f;\n  --color-paper: #faf9f6;\n  --color-fault: #e84112;\n  --color-fault-ink: #b62e08;\n  --color-live: #0e7c42;\n  --color-copper: #b87344;\n\n  --font-sans: var(--font-bk-sans), system-ui, sans-serif;\n  --font-mono: var(--font-bk-mono), ui-monospace, monospace;\n\n  --ease-mech: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-detent: cubic-bezier(0.34, 1.48, 0.64, 1);\n  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);\n}\n\n/* ---------- base ---------- */\n.bk-body {\n  background: var(--color-enamel);\n  color: var(--color-ink);\n  font-family: var(--font-sans);\n  font-variation-settings: \"wdth\" 100;\n  -webkit-font-smoothing: antialiased;\n  overflow-x: clip;\n  margin: 0;\n}\n\n.bk-body main {\n  position: relative;\n  z-index: 1;\n}\n\n.bk-body :focus-visible {\n  outline: 3px solid var(--color-fault);\n  outline-offset: 3px;\n}\n\n.bk-body ::selection {\n  background: var(--color-fault);\n  color: var(--color-paper);\n}\n\n.bk-body picture {\n  display: block;\n}\n\n.bk-body img {\n  display: block;\n  width: 100%;\n  height: auto;\n  max-width: none;\n  user-select: none;\n}\n\n.bk-sr-only {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.bk-skip {\n  position: fixed;\n  z-index: 90;\n  top: 12px;\n  left: 12px;\n  padding: 10px 16px;\n  background: var(--color-ink);\n  color: var(--color-paper);\n  font-family: var(--font-mono);\n  font-size: 12px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  text-decoration: none;\n  border-radius: 3px;\n  transform: translateY(-140%);\n  transition: transform 180ms var(--ease-snap);\n}\n\n.bk-skip:focus-visible {\n  transform: translateY(0);\n}\n\n.bk-container {\n  width: min(1280px, 100% - 48px);\n  margin-inline: auto;\n}\n\n/* ---------- shared controls & mechanical buttons ---------- */\n.bk-btn {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  padding: 13px 22px;\n  border: 2px solid var(--color-ink);\n  border-radius: 3px;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  font-weight: 600;\n  letter-spacing: 0.09em;\n  text-transform: uppercase;\n  text-decoration: none;\n  cursor: pointer;\n  overflow: hidden;\n  background: var(--color-paper);\n  color: var(--color-ink);\n  box-shadow: 0 4px 0 var(--color-ink);\n  transform: translateY(0);\n  transition:\n    transform 140ms var(--ease-snap),\n    box-shadow 140ms var(--ease-snap),\n    background-color 180ms var(--ease-snap),\n    color 180ms var(--ease-snap),\n    border-color 180ms var(--ease-snap);\n}\n\n.bk-btn::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: var(--color-fault);\n  transform: translateY(102%);\n  transition: transform 220ms var(--ease-mech);\n  z-index: 0;\n}\n\n.bk-btn-label {\n  position: relative;\n  z-index: 1;\n}\n\n.bk-btn-sm {\n  padding: 9px 14px;\n  font-size: 11px;\n  box-shadow: 0 3px 0 var(--color-ink);\n}\n\n.bk-btn-primary {\n  background: var(--color-ink);\n  color: var(--color-paper);\n  box-shadow: 0 4px 0 color-mix(in srgb, var(--color-ink) 55%, var(--color-steel));\n}\n\n.bk-btn-ghost {\n  background: transparent;\n  color: var(--color-ink);\n}\n\n.bk-btn-fault {\n  background: var(--color-fault);\n  border-color: var(--color-ink);\n  color: var(--color-paper);\n}\n\n.bk-btn-fault::before {\n  background: var(--color-ink);\n}\n\n.bk-btn-live {\n  background: var(--color-live);\n  border-color: var(--color-ink);\n  color: var(--color-paper);\n}\n\n.bk-btn-live::before {\n  background: var(--color-ink);\n}\n\n.bk-btn:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n  box-shadow: none;\n  transform: translateY(2px);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .bk-btn:not(:disabled):hover::before {\n    transform: translateY(0);\n  }\n  .bk-btn:not(:disabled):hover {\n    color: var(--color-paper);\n    transform: translateY(-1px);\n    box-shadow: 0 5px 0 var(--color-ink);\n  }\n  .bk-btn-sm:not(:disabled):hover {\n    box-shadow: 0 4px 0 var(--color-ink);\n  }\n}\n\n.bk-btn:not(:disabled):active {\n  transform: translateY(3px) scale(0.985);\n  box-shadow: 0 1px 0 var(--color-ink);\n}\n\n/* ---------- header ---------- */\n.bk-header {\n  position: fixed;\n  top: 0;\n  inset-inline: 0;\n  z-index: 50;\n  padding: 14px 24px;\n  border-bottom: 1px solid transparent;\n  background: color-mix(in srgb, var(--color-enamel) 78%, transparent);\n  backdrop-filter: blur(10px);\n  transition:\n    background-color 240ms var(--ease-snap),\n    border-color 240ms var(--ease-snap),\n    padding 240ms var(--ease-snap);\n}\n\n.bk-header[data-scrolled=\"true\"] {\n  padding-block: 10px;\n  background: color-mix(in srgb, var(--color-enamel) 94%, transparent);\n  border-bottom-color: color-mix(in srgb, var(--color-ink) 14%, transparent);\n}\n\n.bk-header-inner {\n  width: min(1280px, 100%);\n  margin-inline: auto;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 20px;\n}\n\n.bk-brand-link {\n  color: var(--color-ink);\n  text-decoration: none;\n}\n\n.bk-lockup {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n}\n\n.bk-mark {\n  display: block;\n  transition: transform 220ms var(--ease-detent);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .bk-brand-link:hover .bk-mark {\n    transform: scale(1.07);\n  }\n}\n\n.bk-wordmark {\n  font-size: 16px;\n  font-weight: 800;\n  letter-spacing: 0.14em;\n  font-variation-settings: \"wdth\" 112;\n}\n\n.bk-bus-leds {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 6px 12px;\n  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--color-paper) 75%, transparent);\n}\n\n.bk-led {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-family: var(--font-mono);\n  font-size: 10px;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  color: var(--color-muted);\n}\n\n.bk-led-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 999px;\n  background: var(--color-live);\n  transition: background-color 220ms var(--ease-snap), transform 220ms var(--ease-detent);\n}\n\n.bk-led[data-state=\"fault\"] {\n  color: var(--color-fault-ink);\n}\n\n.bk-led[data-state=\"fault\"] .bk-led-dot {\n  background: var(--color-fault);\n  animation: bk-pulse 1.3s ease-in-out infinite;\n}\n\n.bk-dot-live {\n  background: var(--color-live);\n}\n\n.bk-nav {\n  display: flex;\n  align-items: center;\n  gap: 22px;\n}\n\n.bk-nav-link {\n  position: relative;\n  color: var(--color-ink);\n  text-decoration: none;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  overflow: hidden;\n  line-height: 1.2;\n}\n\n.bk-roll {\n  display: inline-block;\n  position: relative;\n  transition: transform 200ms var(--ease-mech);\n}\n\n.bk-roll::after {\n  content: attr(data-label);\n  position: absolute;\n  left: 0;\n  top: 110%;\n  color: var(--color-fault-ink);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .bk-nav-link:hover .bk-roll {\n    transform: translateY(-110%);\n  }\n}\n\n/* ---------- signature scroll track & hero ---------- */\n.bk-track {\n  position: relative;\n  height: 410svh;\n}\n\n.bk-top-anchor {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 1px;\n  height: 1px;\n}\n\n.bk-stage {\n  position: sticky;\n  top: 0;\n  height: 100svh;\n  overflow: clip;\n  display: flex;\n  align-items: center;\n  padding-top: 66px;\n}\n\n.bk-stage-grid {\n  width: min(1280px, 100% - 48px);\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);\n  align-items: center;\n  gap: clamp(28px, 4.5vw, 68px);\n}\n\n.bk-hero-copy {\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n}\n\n.bk-eyebrow-row {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.bk-status-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 11px;\n  border-radius: 3px;\n  font-family: var(--font-mono);\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n  border: 1.5px solid var(--color-ink);\n  background: var(--color-fault);\n  color: var(--color-ink);\n  transition: background-color 240ms var(--ease-snap), color 240ms var(--ease-snap);\n}\n\n.bk-status-pill[data-state=\"live\"] {\n  background: var(--color-live);\n  color: var(--color-paper);\n}\n\n.bk-pill-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 999px;\n  background: currentColor;\n}\n\n.bk-mono-clock {\n  font-family: var(--font-mono);\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: 0.1em;\n  color: var(--color-muted);\n  font-variant-numeric: tabular-nums;\n}\n\n.bk-h1 {\n  margin: 0;\n  font-size: clamp(38px, 4.1vw, 64px);\n  font-weight: 850;\n  line-height: 0.96;\n  letter-spacing: -0.03em;\n  font-variation-settings: \"wdth\" 106;\n  color: var(--color-ink);\n}\n\n.bk-mask-line {\n  display: block;\n  overflow: hidden;\n  padding-bottom: 0.05em;\n}\n\n.bk-mask-line > span {\n  display: block;\n  animation: bk-rise 680ms var(--ease-mech) both;\n}\n\n.bk-mask-line:nth-child(2) > span {\n  animation-delay: 90ms;\n}\n\n.bk-lead {\n  margin: 0;\n  max-width: 44ch;\n  font-size: clamp(16px, 1.3vw, 19px);\n  line-height: 1.5;\n  color: var(--color-muted);\n  animation: bk-fade 640ms var(--ease-mech) 160ms both;\n}\n\n.bk-hero-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  animation: bk-fade 640ms var(--ease-mech) 220ms both;\n}\n\n.bk-phase-card {\n  margin-top: 8px;\n  padding: 16px 18px;\n  background: var(--color-paper);\n  border: 1.5px solid color-mix(in srgb, var(--color-ink) 20%, transparent);\n  border-left: 4px solid var(--color-fault);\n  border-radius: 3px;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  transition: border-left-color 260ms var(--ease-snap);\n}\n\n.bk-stage[data-restored=\"true\"] .bk-phase-card {\n  border-left-color: var(--color-live);\n}\n\n.bk-phase-meta {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n\n.bk-mono-kicker {\n  font-family: var(--font-mono);\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--color-muted);\n}\n\n.bk-phase-tests {\n  font-family: var(--font-mono);\n  font-size: 11px;\n  letter-spacing: 0.08em;\n  color: var(--color-muted);\n  font-variant-numeric: tabular-nums;\n}\n\n.bk-phase-tests strong {\n  color: var(--color-ink);\n  font-weight: 600;\n}\n\n.bk-phase-title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 700;\n  letter-spacing: -0.015em;\n  color: var(--color-ink);\n}\n\n.bk-phase-detail {\n  margin: 0;\n  font-size: 14px;\n  line-height: 1.45;\n  color: var(--color-muted);\n}\n\n.bk-reduced-toggle {\n  align-self: flex-start;\n  margin-top: 6px;\n}\n\n/* ---------- 3D hinged circuit-breaker cabinet ---------- */\n.bk-cabinet-wrap {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 14px;\n}\n\n.bk-cabinet-chassis {\n  position: relative;\n  width: min(100%, 600px);\n  aspect-ratio: 1840 / 1752;\n  perspective: 1800px;\n  border-radius: 5px;\n  background: var(--color-ink);\n  box-shadow:\n    0 28px 56px color-mix(in srgb, var(--color-ink) 22%, transparent),\n    0 4px 12px color-mix(in srgb, var(--color-ink) 14%, transparent);\n}\n\n.bk-cabinet-bay {\n  position: absolute;\n  inset: 0;\n  border-radius: 5px;\n  overflow: hidden;\n  background: var(--color-ink);\n}\n\n.bk-bay-photo {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n\n.bk-bay-photo img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n/* Five live DIN-rail breakers centered over the 5 copper busbars */\n.bk-din-row {\n  position: absolute;\n  left: 50%;\n  top: 17.5%;\n  width: 40.2%;\n  transform: translateX(-50%);\n  display: grid;\n  grid-template-columns: repeat(5, minmax(0, 1fr));\n  gap: 2.2%;\n  z-index: 4;\n}\n\n.bk-din-slot {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 5px;\n}\n\n.bk-switch-stack {\n  position: relative;\n  width: 100%;\n  aspect-ratio: 542 / 2265;\n  filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--color-ink) 45%, transparent));\n  transition: transform 240ms var(--ease-detent);\n}\n\n.bk-switch-img {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n\n.bk-switch-img img {\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n}\n\n.bk-switch-down {\n  opacity: 0;\n  transition: opacity 90ms linear;\n}\n\n.bk-din-slot[data-tripped=\"true\"] .bk-switch-down {\n  opacity: 1;\n}\n\n.bk-din-slot[data-tripped=\"true\"] .bk-switch-up {\n  opacity: 0;\n}\n\n.bk-din-slot[data-target=\"true\"][data-tripped=\"false\"] .bk-switch-stack {\n  animation: bk-snap-up 340ms var(--ease-detent);\n}\n\n.bk-din-tag {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  padding: 2px 3px;\n  border-radius: 2px;\n  background: color-mix(in srgb, var(--color-ink) 88%, transparent);\n  color: var(--color-paper);\n  font-family: var(--font-mono);\n  line-height: 1.1;\n  text-align: center;\n  width: 100%;\n  transition: background-color 200ms var(--ease-snap);\n}\n\n.bk-din-tag[data-tripped=\"true\"] {\n  background: var(--color-fault);\n  color: var(--color-ink);\n}\n\n.bk-din-id {\n  font-size: 7px;\n  opacity: 0.78;\n  letter-spacing: 0.04em;\n}\n\n.bk-din-name {\n  font-size: 8px;\n  font-weight: 600;\n  letter-spacing: 0.04em;\n}\n\n/* Orange fault beam tracing straight down Busbar #3 (50.0% center) */\n.bk-fault-beam {\n  position: absolute;\n  left: 50%;\n  top: 47%;\n  width: 3.1%;\n  height: 33%;\n  margin-left: -1.55%;\n  z-index: 3;\n  border-radius: 2px;\n  background: linear-gradient(\n    to bottom,\n    var(--color-fault),\n    color-mix(in srgb, var(--color-fault) 80%, var(--color-copper))\n  );\n  box-shadow: 0 0 18px color-mix(in srgb, var(--color-fault) 75%, transparent);\n  transform-origin: top center;\n  transform: scaleY(0);\n  opacity: 0;\n  will-change: transform, opacity;\n}\n\n/* Photographed copper diagnostic patch cartridge seating onto Busbar #3 */\n.bk-fuse-seat {\n  position: absolute;\n  left: 50%;\n  top: 56.8%;\n  width: 5.7%;\n  margin-left: -2.85%;\n  z-index: 5;\n  opacity: 0;\n  filter: drop-shadow(0 10px 14px color-mix(in srgb, var(--color-ink) 55%, transparent));\n  will-change: transform, opacity;\n}\n\n/* Surgical 4-line code diff pinned neatly inside the lower chassis */\n.bk-diff-plate {\n  position: absolute;\n  left: 11%;\n  right: 11%;\n  bottom: 5.5%;\n  z-index: 6;\n  padding: 10px 12px;\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--color-ink) 95%, transparent);\n  border: 1.5px solid color-mix(in srgb, var(--color-fault) 70%, var(--color-ink));\n  color: var(--color-paper);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  opacity: 0;\n  box-shadow: 0 12px 24px color-mix(in srgb, var(--color-ink) 45%, transparent);\n  transition: border-color 240ms var(--ease-snap);\n  will-change: transform, opacity;\n}\n\n.bk-diff-plate[data-verified=\"true\"] {\n  border-color: var(--color-live);\n}\n\n.bk-diff-head {\n  display: flex;\n  justify-content: space-between;\n  font-size: 10px;\n  letter-spacing: 0.08em;\n  color: color-mix(in srgb, var(--color-paper) 68%, transparent);\n  margin-bottom: 2px;\n}\n\n.bk-diff-del {\n  color: color-mix(in srgb, var(--color-fault) 92%, var(--color-paper));\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.bk-diff-add {\n  color: color-mix(in srgb, var(--color-live) 52%, var(--color-paper));\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.bk-restored-seal {\n  position: absolute;\n  top: 5.5%;\n  right: 7%;\n  z-index: 7;\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  padding: 6px 11px;\n  border-radius: 3px;\n  background: var(--color-live);\n  color: var(--color-paper);\n  font-family: var(--font-mono);\n  font-size: 10px;\n  letter-spacing: 0.1em;\n  opacity: 0;\n  will-change: transform, opacity;\n}\n\n/* Hinged 3D matte-steel door leaf */\n.bk-door-leaf {\n  position: absolute;\n  inset: 0;\n  z-index: 10;\n  border-radius: 5px;\n  overflow: hidden;\n  transform-origin: 3% 50%;\n  transform: rotateY(0deg);\n  backface-visibility: hidden;\n  box-shadow: 6px 0 28px color-mix(in srgb, var(--color-ink) 35%, transparent);\n  will-change: transform;\n}\n\n.bk-door-photo {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n\n.bk-door-photo img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.bk-door-stencil {\n  position: absolute;\n  left: 11%;\n  bottom: 9%;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  pointer-events: none;\n}\n\n.bk-door-serial {\n  font-family: var(--font-mono);\n  font-size: 11px;\n  letter-spacing: 0.14em;\n  color: color-mix(in srgb, var(--color-paper) 74%, transparent);\n}\n\n.bk-door-alert {\n  align-self: flex-start;\n  padding: 4px 8px;\n  border-radius: 2px;\n  background: var(--color-fault);\n  color: var(--color-ink);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.12em;\n}\n\n.bk-door-shade {\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(90deg, transparent, var(--color-ink));\n  opacity: 0;\n  pointer-events: none;\n}\n\n.bk-scroll-cue {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  font-family: var(--font-mono);\n  font-size: 11px;\n  letter-spacing: 0.12em;\n  color: var(--color-muted);\n}\n\n.bk-scroll-line {\n  width: 30px;\n  height: 1.5px;\n  background: var(--color-ink);\n  transform-origin: left center;\n  animation: bk-cue 2s var(--ease-mech) infinite;\n}\n\n/* ---------- shared sections ---------- */\n.bk-section {\n  padding-block: clamp(72px, 9vw, 128px);\n  border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);\n}\n\n.bk-section-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 20px;\n  margin-bottom: clamp(32px, 4vw, 52px);\n}\n\n.bk-h2 {\n  margin: 8px 0 0;\n  font-size: clamp(32px, 4.1vw, 58px);\n  font-weight: 850;\n  line-height: 0.96;\n  letter-spacing: -0.03em;\n  font-variation-settings: \"wdth\" 110;\n  color: var(--color-ink);\n}\n\n/* ---------- interactive breaker lab ---------- */\n.bk-lab {\n  background: var(--color-steel);\n}\n\n.bk-lab-controls {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n\n.bk-auto-toggle {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  cursor: pointer;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  letter-spacing: 0.04em;\n  color: var(--color-ink);\n}\n\n.bk-auto-toggle input {\n  position: absolute;\n  opacity: 0;\n  width: 1px;\n  height: 1px;\n}\n\n.bk-auto-track {\n  position: relative;\n  width: 38px;\n  height: 22px;\n  border-radius: 3px;\n  border: 1.5px solid var(--color-ink);\n  background: var(--color-paper);\n  transition: background-color 180ms var(--ease-snap);\n}\n\n.bk-auto-track::after {\n  content: \"\";\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 14px;\n  height: 14px;\n  border-radius: 2px;\n  background: var(--color-ink);\n  transition: transform 180ms var(--ease-detent), background-color 180ms var(--ease-snap);\n}\n\n.bk-auto-toggle input:checked + .bk-auto-track {\n  background: var(--color-live);\n}\n\n.bk-auto-toggle input:checked + .bk-auto-track::after {\n  transform: translateX(16px);\n  background: var(--color-paper);\n}\n\n.bk-auto-toggle input:focus-visible + .bk-auto-track {\n  outline: 3px solid var(--color-fault);\n  outline-offset: 2px;\n}\n\n.bk-bay-count {\n  padding: 6px 10px;\n  border-radius: 3px;\n  background: var(--color-ink);\n  color: var(--color-paper);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n}\n\n.bk-lab-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);\n  gap: clamp(24px, 3.5vw, 44px);\n  align-items: stretch;\n}\n\n.bk-lab-board {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 14px;\n  padding: 22px;\n  border-radius: 4px;\n  background: var(--color-ink);\n  border: 2px solid var(--color-ink);\n}\n\n.bk-lab-switch {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 14px 10px;\n  border-radius: 3px;\n  border: 1.5px solid color-mix(in srgb, var(--color-paper) 16%, transparent);\n  background: color-mix(in srgb, var(--color-paper) 6%, var(--color-ink));\n  color: var(--color-paper);\n  cursor: pointer;\n  text-align: center;\n  transition:\n    transform 180ms var(--ease-detent),\n    border-color 180ms var(--ease-snap),\n    background-color 180ms var(--ease-snap);\n}\n\n.bk-lab-switch[data-selected=\"true\"] {\n  border-color: var(--color-paper);\n  background: color-mix(in srgb, var(--color-paper) 12%, var(--color-ink));\n}\n\n.bk-lab-switch[data-tripped=\"true\"] {\n  border-color: var(--color-fault);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .bk-lab-switch:hover {\n    transform: translateY(-3px);\n    border-color: var(--color-paper);\n  }\n}\n\n.bk-lab-switch:active {\n  transform: translateY(1px) scale(0.98);\n}\n\n.bk-lab-bay {\n  font-family: var(--font-mono);\n  font-size: 10px;\n  letter-spacing: 0.12em;\n  color: color-mix(in srgb, var(--color-paper) 68%, transparent);\n}\n\n.bk-lab-photo-wrap {\n  position: relative;\n  display: block;\n  width: min(76px, 80%);\n  aspect-ratio: 542 / 2265;\n  transition: transform 220ms var(--ease-detent);\n}\n\n.bk-lab-switch[data-tripped=\"true\"] .bk-switch-down {\n  opacity: 1;\n}\n\n.bk-lab-switch[data-tripped=\"true\"] .bk-switch-up {\n  opacity: 0;\n}\n\n.bk-lab-switch[data-tripped=\"true\"] .bk-lab-photo-wrap {\n  animation: bk-snap-down 260ms var(--ease-detent);\n}\n\n.bk-lab-switch[data-tripped=\"false\"] .bk-lab-photo-wrap {\n  animation: bk-snap-up 260ms var(--ease-detent);\n}\n\n.bk-lab-name {\n  font-size: 14px;\n  font-weight: 700;\n  letter-spacing: -0.01em;\n}\n\n.bk-lab-status {\n  font-family: var(--font-mono);\n  font-size: 9px;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  padding: 4px 6px;\n  border-radius: 2px;\n  background: var(--color-live);\n  color: var(--color-paper);\n  width: 100%;\n}\n\n.bk-lab-status[data-state=\"fault\"] {\n  background: var(--color-fault);\n  color: var(--color-ink);\n}\n\n/* Diagnostic dossier */\n.bk-dossier {\n  display: flex;\n  flex-direction: column;\n  background: var(--color-paper);\n  border: 2px solid var(--color-ink);\n  border-radius: 4px;\n  overflow: hidden;\n}\n\n.bk-dossier-bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 13px 18px;\n  background: var(--color-ink);\n  color: var(--color-paper);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  letter-spacing: 0.1em;\n}\n\n.bk-dossier-state {\n  padding: 3px 8px;\n  border-radius: 2px;\n  background: var(--color-live);\n  color: var(--color-paper);\n  font-weight: 600;\n}\n\n.bk-dossier-state[data-state=\"fault\"] {\n  background: var(--color-fault);\n  color: var(--color-ink);\n}\n\n.bk-dossier-idle,\n.bk-dossier-active {\n  padding: 22px;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  flex: 1;\n}\n\n.bk-dossier-idle {\n  justify-content: center;\n  align-items: flex-start;\n}\n\n.bk-dossier-idle-title {\n  margin: 0;\n  font-size: 22px;\n  font-weight: 800;\n  letter-spacing: -0.02em;\n}\n\n.bk-dossier-idle-sub {\n  margin: 0;\n  font-size: 15px;\n  color: var(--color-muted);\n  max-width: 40ch;\n}\n\n.bk-dossier-error {\n  margin: 0;\n  font-family: var(--font-mono);\n  font-size: 13px;\n  font-weight: 600;\n  color: var(--color-fault-ink);\n}\n\n.bk-dossier-loc {\n  margin: -6px 0 0;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  color: var(--color-muted);\n}\n\n.bk-trace-list {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.bk-trace-item {\n  display: flex;\n  align-items: baseline;\n  gap: 10px;\n  padding: 8px 10px;\n  border-radius: 3px;\n  font-size: 13px;\n  line-height: 1.4;\n  background: var(--color-enamel);\n  color: var(--color-muted);\n  border-left: 3px solid transparent;\n  transition: background-color 200ms var(--ease-snap), border-color 200ms var(--ease-snap), color 200ms var(--ease-snap);\n}\n\n.bk-trace-item[data-active=\"true\"] {\n  border-left-color: var(--color-fault);\n  color: var(--color-ink);\n}\n\n.bk-trace-item[data-done=\"true\"] {\n  border-left-color: var(--color-live);\n  color: var(--color-ink);\n}\n\n.bk-trace-num {\n  font-family: var(--font-mono);\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--color-muted);\n}\n\n.bk-code-diff {\n  padding: 12px 14px;\n  border-radius: 3px;\n  background: var(--color-ink);\n  font-family: var(--font-mono);\n  font-size: 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  opacity: 0.35;\n  transform: translateY(4px);\n  transition: opacity 220ms var(--ease-snap), transform 220ms var(--ease-mech);\n}\n\n.bk-code-diff[data-visible=\"true\"] {\n  opacity: 1;\n  transform: translateY(0);\n}\n\n.bk-dossier-foot {\n  margin-top: auto;\n  padding-top: 8px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.bk-sandbox-pill {\n  font-family: var(--font-mono);\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--color-muted);\n}\n\n.bk-sandbox-pill[data-ready=\"true\"] {\n  color: var(--color-live);\n}\n\n/* ---------- guardrails DIP switches ---------- */\n.bk-guardrails {\n  background: var(--color-enamel);\n}\n\n.bk-posture-code {\n  padding: 7px 12px;\n  border: 1.5px solid var(--color-ink);\n  border-radius: 3px;\n  background: var(--color-paper);\n  font-family: var(--font-mono);\n  font-size: 12px;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n}\n\n.bk-dip-chassis {\n  position: relative;\n  border-radius: 5px;\n  overflow: hidden;\n  border: 2px solid var(--color-ink);\n  background: var(--color-steel);\n}\n\n.bk-dip-backdrop {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n\n.bk-dip-backdrop img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  opacity: 0.85;\n}\n\n.bk-dip-overlay {\n  position: relative;\n  z-index: 2;\n  padding: clamp(24px, 4vw, 48px);\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n}\n\n.bk-dip-grid {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 16px;\n}\n\n.bk-dip-card {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 18px;\n  border-radius: 3px;\n  border: 2px solid var(--color-ink);\n  background: color-mix(in srgb, var(--color-paper) 94%, transparent);\n  color: var(--color-ink);\n  text-align: left;\n  cursor: pointer;\n  box-shadow: 0 4px 0 var(--color-ink);\n  transition: transform 150ms var(--ease-snap), box-shadow 150ms var(--ease-snap), background-color 180ms var(--ease-snap);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .bk-dip-card:hover {\n    transform: translateY(-2px);\n    box-shadow: 0 6px 0 var(--color-ink);\n  }\n}\n\n.bk-dip-card:active {\n  transform: translateY(2px);\n  box-shadow: 0 2px 0 var(--color-ink);\n}\n\n.bk-dip-top {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n\n.bk-dip-num {\n  font-family: var(--font-mono);\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n  color: var(--color-muted);\n}\n\n.bk-dip-slot {\n  position: relative;\n  width: 44px;\n  height: 22px;\n  border-radius: 2px;\n  background: var(--color-ink);\n  padding: 3px;\n  display: flex;\n  align-items: center;\n}\n\n.bk-dip-nub {\n  width: 16px;\n  height: 16px;\n  border-radius: 1px;\n  background: var(--color-steel);\n  transform: translateX(0);\n  transition: transform 180ms var(--ease-detent), background-color 180ms var(--ease-snap);\n}\n\n.bk-dip-card[data-on=\"true\"] .bk-dip-nub {\n  transform: translateX(22px);\n  background: var(--color-live);\n}\n\n.bk-dip-label {\n  font-size: 17px;\n  font-weight: 800;\n  letter-spacing: -0.015em;\n  font-variation-settings: \"wdth\" 106;\n}\n\n.bk-dip-desc {\n  font-size: 13px;\n  line-height: 1.4;\n  color: var(--color-muted);\n}\n\n.bk-spec-strip {\n  margin: 0;\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 1px;\n  background: var(--color-ink);\n  border: 2px solid var(--color-ink);\n  border-radius: 3px;\n  overflow: hidden;\n}\n\n.bk-spec-cell {\n  background: var(--color-ink);\n  color: var(--color-paper);\n  padding: 16px 18px;\n}\n\n.bk-spec-cell dt {\n  font-family: var(--font-mono);\n  font-size: 10px;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: color-mix(in srgb, var(--color-paper) 64%, transparent);\n  margin-bottom: 6px;\n}\n\n.bk-spec-cell dd {\n  margin: 0;\n  font-family: var(--font-mono);\n  font-size: 15px;\n  font-weight: 600;\n  color: var(--color-paper);\n}\n\n/* ---------- closing sunlit connect section ---------- */\n.bk-connect {\n  position: relative;\n  min-height: clamp(560px, 72svh, 760px);\n  display: flex;\n  align-items: center;\n  border-top: 2px solid var(--color-ink);\n  overflow: hidden;\n  background: var(--color-enamel);\n}\n\n.bk-connect-photo {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n\n.bk-connect-photo img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  object-position: 62% center;\n}\n\n.bk-connect-inner {\n  position: relative;\n  z-index: 2;\n  width: min(1280px, 100% - 48px);\n  margin-inline: auto;\n  padding-block: 64px;\n}\n\n.bk-connect-card {\n  max-width: 500px;\n  padding: clamp(24px, 3vw, 34px);\n  border-radius: 4px;\n  background: color-mix(in srgb, var(--color-paper) 92%, transparent);\n  border: 2px solid var(--color-ink);\n  box-shadow: 0 18px 40px color-mix(in srgb, var(--color-ink) 14%, transparent);\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n}\n\n.bk-connect-lead {\n  margin: 0;\n  font-size: 16px;\n  line-height: 1.5;\n  color: var(--color-muted);\n}\n\n.bk-form {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.bk-host-group {\n  border: 0;\n  padding: 0;\n  margin: 0;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.bk-host-pill {\n  padding: 8px 12px;\n  border: 1.5px solid var(--color-ink);\n  border-radius: 3px;\n  background: var(--color-enamel);\n  color: var(--color-ink);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  cursor: pointer;\n  transition: background-color 150ms var(--ease-snap), color 150ms var(--ease-snap), transform 140ms var(--ease-snap);\n}\n\n.bk-host-pill[data-active=\"true\"] {\n  background: var(--color-ink);\n  color: var(--color-paper);\n}\n\n.bk-host-pill:active {\n  transform: scale(0.97);\n}\n\n.bk-field-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  gap: 10px;\n}\n\n.bk-field-row[data-shake=\"0\"] {\n  animation: bk-shake-a 320ms var(--ease-snap);\n}\n\n.bk-field-row[data-shake=\"1\"] {\n  animation: bk-shake-b 320ms var(--ease-snap);\n}\n\n.bk-input {\n  width: 100%;\n  min-width: 0;\n  padding: 12px 14px;\n  border: 2px solid var(--color-ink);\n  border-radius: 3px;\n  background: var(--color-paper);\n  color: var(--color-ink);\n  font-family: var(--font-mono);\n  font-size: 13px;\n}\n\n.bk-input::placeholder {\n  color: var(--color-muted);\n}\n\n.bk-error {\n  margin: 0;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--color-fault-ink);\n}\n\n.bk-ticket {\n  padding: 18px;\n  border-radius: 3px;\n  border: 2px solid var(--color-live);\n  background: var(--color-enamel);\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 10px;\n}\n\n.bk-ticket-head {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-family: var(--font-mono);\n  font-size: 13px;\n  letter-spacing: 0.08em;\n  color: var(--color-ink);\n}\n\n.bk-ticket p {\n  margin: 0;\n  font-size: 14px;\n  line-height: 1.45;\n  color: var(--color-muted);\n}\n\n/* ---------- footer ---------- */\n.bk-footer {\n  background: var(--color-ink);\n  color: var(--color-paper);\n  padding-top: 56px;\n  padding-bottom: 36px;\n}\n\n.bk-footer-inner {\n  display: flex;\n  flex-direction: column;\n  gap: 28px;\n}\n\n.bk-footer-top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 20px;\n}\n\n.bk-footer-nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.bk-footer-nav a {\n  color: color-mix(in srgb, var(--color-paper) 78%, transparent);\n  text-decoration: none;\n  font-family: var(--font-mono);\n  font-size: 12px;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  transition: color 160ms var(--ease-snap);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .bk-footer-nav a:hover {\n    color: var(--color-fault);\n  }\n}\n\n.bk-footer-word {\n  font-size: clamp(48px, 11.2vw, 162px);\n  font-weight: 900;\n  line-height: 0.86;\n  letter-spacing: -0.035em;\n  font-variation-settings: \"wdth\" 108;\n  color: color-mix(in srgb, var(--color-paper) 14%, var(--color-ink));\n  user-select: none;\n  overflow: hidden;\n}\n\n.bk-footer-meta {\n  display: flex;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding-top: 20px;\n  border-top: 1px solid color-mix(in srgb, var(--color-paper) 16%, transparent);\n  font-family: var(--font-mono);\n  font-size: 11px;\n  letter-spacing: 0.06em;\n  color: color-mix(in srgb, var(--color-paper) 64%, transparent);\n}\n\n/* ---------- keyframes ---------- */\n@keyframes bk-rise {\n  from {\n    transform: translateY(104%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n\n@keyframes bk-fade {\n  from {\n    opacity: 0;\n    transform: translateY(12px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n@keyframes bk-pulse {\n  0%,\n  100% {\n    opacity: 1;\n    transform: scale(1);\n  }\n  50% {\n    opacity: 0.4;\n    transform: scale(0.8);\n  }\n}\n\n@keyframes bk-cue {\n  0% {\n    transform: scaleX(0.2);\n  }\n  50% {\n    transform: scaleX(1);\n  }\n  100% {\n    transform: scaleX(0.2);\n  }\n}\n\n@keyframes bk-snap-up {\n  0% {\n    transform: scaleY(0.95) translateY(3px);\n  }\n  55% {\n    transform: scaleY(1.03) translateY(-2px);\n  }\n  100% {\n    transform: scaleY(1) translateY(0);\n  }\n}\n\n@keyframes bk-snap-down {\n  0% {\n    transform: scaleY(0.95) translateY(-3px);\n  }\n  55% {\n    transform: scaleY(1.03) translateY(2px);\n  }\n  100% {\n    transform: scaleY(1) translateY(0);\n  }\n}\n\n@keyframes bk-shake-a {\n  0%,\n  100% {\n    transform: translateX(0);\n  }\n  25% {\n    transform: translateX(-6px);\n  }\n  75% {\n    transform: translateX(6px);\n  }\n}\n\n@keyframes bk-shake-b {\n  0%,\n  100% {\n    transform: translateX(0);\n  }\n  25% {\n    transform: translateX(-6px);\n  }\n  75% {\n    transform: translateX(6px);\n  }\n}\n\n/* ---------- responsive ---------- */\n@media (max-width: 1024px) {\n  .bk-bus-leds {\n    display: none;\n  }\n\n  .bk-stage-grid {\n    grid-template-columns: 1fr;\n    gap: 24px;\n    padding-block: 16px;\n  }\n\n  .bk-cabinet-chassis {\n    width: min(100%, 460px);\n  }\n\n  .bk-lab-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .bk-dip-grid,\n  .bk-spec-strip {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n\n@media (max-width: 680px) {\n  .bk-container,\n  .bk-stage-grid,\n  .bk-connect-inner {\n    width: min(100% - 32px, 1280px);\n  }\n\n  .bk-header {\n    padding: 10px 16px;\n  }\n\n  .bk-nav-link {\n    display: none;\n  }\n\n  .bk-track {\n    height: 310svh;\n  }\n\n  .bk-stage {\n    align-items: flex-start;\n    padding-top: 72px;\n  }\n\n  .bk-hero-copy {\n    gap: 12px;\n  }\n\n  .bk-h1 {\n    font-size: clamp(36px, 10.5vw, 52px);\n  }\n\n  .bk-lead {\n    font-size: 14px;\n  }\n\n  .bk-phase-card {\n    padding: 11px 13px;\n  }\n\n  .bk-phase-title {\n    font-size: 15px;\n  }\n\n  .bk-phase-detail {\n    font-size: 12.5px;\n  }\n\n  .bk-cabinet-chassis {\n    width: min(100%, 340px);\n  }\n\n  .bk-diff-plate {\n    left: 6%;\n    right: 6%;\n    font-size: 9.5px;\n    padding: 7px 9px;\n  }\n\n  .bk-din-row {\n    width: 48%;\n    top: 16.5%;\n    gap: 1.2%;\n  }\n\n  .bk-din-id {\n    display: none;\n  }\n\n  .bk-din-tag {\n    padding: 2px 1px;\n    overflow: visible;\n  }\n\n  .bk-din-name {\n    font-size: 6px;\n    letter-spacing: -0.02em;\n    white-space: nowrap;\n  }\n\n  .bk-lab-board {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    padding: 14px;\n    gap: 10px;\n  }\n\n  .bk-dip-grid,\n  .bk-spec-strip {\n    grid-template-columns: 1fr;\n  }\n\n  .bk-field-row {\n    grid-template-columns: 1fr;\n  }\n\n  .bk-connect-photo img {\n    object-position: 82% center;\n  }\n}\n\n/* ---------- reduced motion ---------- */\n@media (prefers-reduced-motion: reduce) {\n  .bk-track {\n    height: auto;\n  }\n\n  .bk-stage {\n    position: static;\n    height: auto;\n    min-height: 100svh;\n    overflow: visible;\n    padding-top: 96px;\n    padding-bottom: 56px;\n  }\n\n  .bk-door-leaf {\n    transform: rotateY(-102deg) !important;\n  }\n\n  .bk-diff-plate,\n  .bk-fuse-seat {\n    opacity: 1 !important;\n    transform: none !important;\n  }\n\n  .bk-stage[data-restored=\"true\"] .bk-restored-seal {\n    opacity: 1 !important;\n    transform: none !important;\n  }\n\n  .bk-stage[data-restored=\"false\"] .bk-fault-beam {\n    opacity: 1 !important;\n    transform: scaleY(1) !important;\n  }\n\n  .bk-scroll-cue {\n    display: none;\n  }\n\n  .bk-mask-line > span,\n  .bk-lead,\n  .bk-hero-actions,\n  .bk-led-dot,\n  .bk-scroll-line,\n  .bk-switch-stack,\n  .bk-lab-photo-wrap,\n  .bk-field-row {\n    animation: none !important;\n  }\n\n  .bk-body *,\n  .bk-body *::before,\n  .bk-body *::after {\n    transition-duration: 0.01ms !important;\n  }\n}"
+    },
+    {
+      "id": "breaker-runtime-1",
+      "location": "footer",
+      "title": "Breaker Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 344,
+      "description": "Loads lenis in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "lenis"
+      ],
+      "code": "// Breaker — Webflow Custom Code Runtime Bridge\n// Dependencies: lenis\nimport Lenis from \"https://cdn.jsdelivr.net/npm/lenis@1.3.27/+esm\";\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  const lenis = new Lenis({ autoRaf: true });\n  window.__openlandingLenis = lenis;\n}"
+    }
+  ]
+}

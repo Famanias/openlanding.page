@@ -72,12 +72,37 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "A living 2.5D Ligne Claire hero-background illustration of a sunlit sandstone windmill citadel rising above an endless sea of clouds.",
+      "title": "Main Canvas Stage (`WindwardBackground.tsx`)",
+      "summary": "Full-viewport layered 2.5D renderer orchestrating the intro reveal (`systems/IntroRevealTimeline.ts`), pointer parallax, and continuous animation loop.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Architecture & Ink Renderer (`geometry/spireGeometry.ts`, `geometry/inkRenderer.ts`)",
+      "summary": "Procedural sandstone towers, arched viaducts, balconies, and stepped citadel terraces drawn with crisp Ligne Claire ink outlines.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Wind Field & Living Motion Systems",
+      "summary": "- `systems/WindField.ts`: Shared directional wind vector field driving every animated element coherently.",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
         ".windward-slider"
       ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Controls Dock (`ControlsDock.tsx`)",
+      "summary": "Minimal interactive dock to tune wind speed, pause/play, or replay the intro reveal.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

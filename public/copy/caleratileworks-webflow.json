@@ -581,22 +581,86 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Aromas, California architectural ceramic tile storefront, V1 to V4 glaze variation and square-footage specifier bench, kiln tolerance ledger, and free architectural trade studio.",
+      "title": "Header (`HeaderNav.tsx` & `CaleraMark.tsx`)",
+      "summary": "Sticky editorial navigation with custom geometric `CaleraMark`, collection anchors, Spotlight Finder trigger, and Sample Box drawer counter.",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".125rem",
-        ".25rem",
-        ".5rem",
-        ".75rem",
-        ".skip-link",
-        ".9375rem",
-        ".025em",
-        ".8vw",
-        ".625rem",
-        ".02em",
-        ".4vw",
-        ".375rem"
+        ".calera-header",
+        ".calera-header-inner"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero & Storefront (`CaleraStorefront.tsx` & `CeramicPlate.tsx`)",
+      "summary": "High-contrast architectural ceramic hero introducing the Aromas kiln, followed by filterable tile collections presented as numbered ceramic plates with glaze variation ratings (`V1` uniform through `V4` substantial variation), dimensions, and finish tags.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hero-banner-frame"
+      ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Interactive Specifier Bench (`SpecifierBench.tsx` & `lib/caleraCalc.ts`)",
+      "summary": "Pure, unit-tested square-footage and overage calculator (`caleraCalc.ts`) letting architects and builders pick tile format, V1–V4 glaze variation, room dimensions, and waste allowance to compute exact box counts, weight, and estimated lead time.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".specifier-section",
+        ".specifier-grid",
+        ".specifier-canvas",
+        ".specifier-photo"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Kiln Tolerance Ledger & Trade Studio (`TradeSection.tsx` & `SpecificationDrawer.tsx`)",
+      "summary": "Technical firing tolerance specifications (water absorption, slip resistance, thickness variance) paired with a slide-over specification drawer and free architectural trade sample program.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".kiln-plate-wrap",
+        ".trade-plate-wrap",
+        ".kiln-stage-card",
+        ".kiln-section",
+        ".kiln-steps-grid",
+        ".ledger-desktop",
+        ".ledger-mobile",
+        ".trade-section",
+        ".trade-grid"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Sample Box Drawer & Spotlight Finder (`SampleBoxDrawer.tsx`, `SpotlightFinder.tsx`, `useOverlayA11y.ts`)",
+      "summary": "Keyboard-accessible sample box builder and quick collection finder with focus trapping, Escape dismissal, and zero network calls.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".spotlight-dialog",
+        ".drawer-root",
+        ".drawer-panel",
+        ".standalone-drawer-anim"
+      ]
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "FAQ & Footer (`FaqSection.tsx` & `FooterSection.tsx`)",
+      "summary": "Accessible accordion covering lead times, custom glazes, and shipping, above a structured architectural colophon.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".faq-section",
+        ".faq-item",
+        ".faq-trigger",
+        ".faq-panel",
+        ".faq-panel-inner",
+        ".faq-chevron",
+        ".calera-footer",
+        ".footer-top-strip",
+        ".footer-dir-grid",
+        ".footer-link",
+        ".footer-bottom-strip"
       ]
     }
   ],

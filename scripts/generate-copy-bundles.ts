@@ -14,6 +14,15 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[] }
 > = {
+  aldercrumb: { name: "Alder & Crumb", dependencies: ["lucide-react","motion"] },
+  kurotakifoundry: { name: "Kurotaki Foundry", dependencies: ["lucide-react","motion"] },
+  voxvault: { name: "VoxVault", dependencies: ["three", "gsap", "lenis"] },
+  latahbootworks: { name: "Latah Bootworks", dependencies: ["lucide-react","motion"] },
+  panchro: { name: "PANCHRO", dependencies: ["lenis"] },
+  ferrule: { name: "FERRULE", dependencies: ["lenis"] },
+  crux: { name: "CRUX", dependencies: ["lenis"] },
+  clearwater: { name: "Clearwater Plumbing", dependencies: [] },
+  breaker: { name: "Breaker", dependencies: ["lenis"] },
   fleck: { name: "Fleck", dependencies: ["lenis"] },
   allhands: { name: "All Hands", dependencies: ["lenis"] },
   largo: { name: "Largo", dependencies: ["lenis"] },

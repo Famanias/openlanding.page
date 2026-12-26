@@ -139,7 +139,12 @@ Create or select a Variable Collection named **`Calera Tileworks Tokens`**, then
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): Aromas, California architectural ceramic tile storefront, V1 to V4 glaze variation and square-footage specifier bench, kiln tolerance ledger, and free architectural trade studio.
+1. **Header (`HeaderNav.tsx` & `CaleraMark.tsx`)** (`section-1`, mode: `native-whtml`): Sticky editorial navigation with custom geometric `CaleraMark`, collection anchors, Spotlight Finder trigger, and Sample Box drawer counter.
+2. **Hero & Storefront (`CaleraStorefront.tsx` & `CeramicPlate.tsx`)** (`section-2`, mode: `native-whtml`): High-contrast architectural ceramic hero introducing the Aromas kiln, followed by filterable tile collections presented as numbered ceramic plates with glaze variation ratings (`V1` uniform through `V4` substantial variation), dimensions, and finish tags.
+3. **Interactive Specifier Bench (`SpecifierBench.tsx` & `lib/caleraCalc.ts`)** (`section-3`, mode: `native-whtml`): Pure, unit-tested square-footage and overage calculator (`caleraCalc.ts`) letting architects and builders pick tile format, V1–V4 glaze variation, room dimensions, and waste allowance to compute exact box counts, weight, and estimated lead time.
+4. **Kiln Tolerance Ledger & Trade Studio (`TradeSection.tsx` & `SpecificationDrawer.tsx`)** (`section-4`, mode: `native-whtml`): Technical firing tolerance specifications (water absorption, slip resistance, thickness variance) paired with a slide-over specification drawer and free architectural trade sample program.
+5. **Sample Box Drawer & Spotlight Finder (`SampleBoxDrawer.tsx`, `SpotlightFinder.tsx`, `useOverlayA11y.ts`)** (`section-5`, mode: `native-whtml`): Keyboard-accessible sample box builder and quick collection finder with focus trapping, Escape dismissal, and zero network calls.
+6. **FAQ & Footer (`FaqSection.tsx` & `FooterSection.tsx`)** (`section-6`, mode: `native-whtml`): Accessible accordion covering lead times, custom glazes, and shipping, above a structured architectural colophon.
 
 ---
 

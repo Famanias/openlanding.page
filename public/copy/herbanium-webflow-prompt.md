@@ -52,7 +52,12 @@ Create or select a Variable Collection named **`Midnight Herbarium Tokens`**, th
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): A living, continuously animated 19th-century cyanotype botanical photogram.
+1. **Full-Viewport Cyanotype Canvas (`MidnightHerbariumBackground.tsx`)** (`section-1`, mode: `hybrid-embed`): High-DPI HTML5 Canvas / procedural renderer driven by `lib/herbarium/viewport.ts` and `lib/herbarium/animation.ts`, pausing cleanly when hidden or under `prefers-reduced-motion: reduce`.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+2. **Deterministic Botanical Composition (`lib/herbarium/prng.ts`, `composition.ts`, `botanicalRenderer.ts`)** (`section-2`, mode: `native-whtml`): Seeded pseudo-random generator arranging multi-layered fern fronds, pressed stems, seed pods, and delicate leaf venation with depth-ordered opacity and organic sway.
+3. **Sensitized Paper & Chemical Grain (`lib/herbarium/paperTexture.ts`)** (`section-3`, mode: `hybrid-embed`): Procedural offscreen cotton-paper fiber and emulsion wash texture composited beneath the botanical silhouettes so the canvas feels like a physical sun-exposed print rather than flat digital vectors.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+4. **Dual Color-Wheel Control (`DualColorWheelControl.tsx`)** (`section-4`, mode: `native-whtml`): Minimal, unobtrusive interactive control allowing visitors to shift the cyanotype bath and highlight tones in real time without cluttering the full-bleed artwork.
 
 ---
 

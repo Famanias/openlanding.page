@@ -148,22 +148,66 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Hand-calibrated 9-bar rotary dual-boiler home espresso machine engineered in Seattle & Milan. 180-second thermal warmup, PID stability, and 60-day home trial.",
+      "title": "Header & Brand (`Header.tsx` & `BaroLogo.tsx`)",
+      "summary": "Sticky minimal navigation with custom `BaroLogo`, anchor links, and live Bag Drawer trigger with item badge.",
       "deliveryMode": "native-whtml",
       "cssSelectors": [
-        ".175",
-        ".tabular-nums",
-        ".bg-limestone-grain",
-        ".035",
-        ".vel-title",
-        ".baro-link",
-        ".baro-btn",
-        ".baro-btn-roll",
-        ".35em",
-        ".5rem",
-        ".addon-card",
-        ".addon-grid"
+        ".baro-header",
+        ".hero-header-enter"
+      ]
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Flagship Hero (`HeroSection.tsx` & `MagneticButton.tsx`)",
+      "summary": "Editorial product showcase highlighting the Model 01 silhouette, 180-second heat-up, 9-bar rotary pump, and magnetic primary configurator CTA.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".hero-shutter",
+        ".hero-header-enter",
+        ".hero-line-inner",
+        ".hero-glide",
+        ".hero-cta-wipe",
+        ".hero-plinth-enter",
+        ".hero-paused",
+        ".hero-parallax-media",
+        ".hero-shell-compress"
+      ]
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Dual-Boiler Architecture (`DualBoilerSection.tsx` & `ScrollEngine.tsx`)",
+      "summary": "Scroll-choreographed breakdown of independent brew and steam boilers, PID thermal stability, and brass group-head engineering.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Interactive Shot Profiler (`ShotProfilerSection.tsx` & `lib/extraction.ts`)",
+      "summary": "Pure, unit-tested extraction curve simulator (`extraction.ts`) letting visitors adjust pre-infusion, brew temperature, and pressure profile to inspect flow rate, yield, and extraction balance live.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Model 01 Configurator & Bag Drawer (`ConfiguratorSection.tsx`, `BagDrawer.tsx`, `lib/cart.ts`)",
+      "summary": "Interactive colorway, trim, and accessory configurator wired to a client-side shopping bag drawer with live subtotal calculation and demo checkout state (`cart.ts`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".bag-drawer-panel"
+      ]
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Comparison, Reviews, Care FAQ & Footer (`ComparisonSection.tsx`, `ReviewsSection.tsx`, `CareFaqSection.tsx`, `FooterSection.tsx`)",
+      "summary": "Spec comparison matrix, owner reviews, descaling/warranty FAQ accordion, and quiet footer.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".faq-panel"
       ]
     }
   ],
