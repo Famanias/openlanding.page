@@ -1,0 +1,352 @@
+{
+  "slug": "voxvault",
+  "title": "VoxVault",
+  "industry": "Cybersecurity & Privacy",
+  "description": "Zero-network Android password and secrets vault unlocked by your face, hand gesture, and voice simultaneously.",
+  "stack": "Next.js 16 · React 19 · Three.js · GSAP · Lenis",
+  "liveUrl": "https://www.openlanding.page/templates/voxvault",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/voxvault",
+  "manifestUrl": "https://www.openlanding.page/copy/voxvault-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/voxvault-webflow-prompt.md",
+  "variables": {
+    "collectionName": "VoxVault Tokens",
+    "colors": [
+      {
+        "name": "Color / Vv Obsidian",
+        "cssVar": "--vv-obsidian",
+        "value": "#07090C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Obsidian Card",
+        "cssVar": "--vv-obsidian-card",
+        "value": "#0B0F14",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Obsidian Elev",
+        "cssVar": "--vv-obsidian-elev",
+        "value": "#111720",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Forest",
+        "cssVar": "--vv-forest",
+        "value": "#1E3B2F",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Forest Mid",
+        "cssVar": "--vv-forest-mid",
+        "value": "#172E25",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Forest Deep",
+        "cssVar": "--vv-forest-deep",
+        "value": "#10211A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Forest Deep Hover",
+        "cssVar": "--vv-forest-deep-hover",
+        "value": "#142A21",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Emerald Vivid",
+        "cssVar": "--vv-emerald-vivid",
+        "value": "#10B981",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Emerald Glow",
+        "cssVar": "--vv-emerald-glow",
+        "value": "#34D399",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Emerald Soft",
+        "cssVar": "--vv-emerald-soft",
+        "value": "#A7F3D0",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv White",
+        "cssVar": "--vv-white",
+        "value": "#FFFFFF",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv White Soft",
+        "cssVar": "--vv-white-soft",
+        "value": "#F3F7F5",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Ink Muted",
+        "cssVar": "--vv-ink-muted",
+        "value": "#94A3B8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Ink Forest Muted",
+        "cssVar": "--vv-ink-forest-muted",
+        "value": "rgba(236, 247, 241, 0.72)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Ink Dark",
+        "cssVar": "--vv-ink-dark",
+        "value": "#07090C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Ink Dark Muted",
+        "cssVar": "--vv-ink-dark-muted",
+        "value": "#475569",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Line Dark",
+        "cssVar": "--vv-line-dark",
+        "value": "rgba(255, 255, 255, 0.09)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Line Forest",
+        "cssVar": "--vv-line-forest",
+        "value": "rgba(255, 255, 255, 0.12)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Vv Line Emerald",
+        "cssVar": "--vv-line-emerald",
+        "value": "rgba(52, 211, 153, 0.34)",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Instrument Serif",
+        "cssVar": "--font-vv-serif",
+        "family": "Instrument Serif",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Instrument Serif"
+      },
+      {
+        "name": "Font / JetBrains Mono",
+        "cssVar": "--font-vv-mono",
+        "family": "JetBrains Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "JetBrains Mono"
+      },
+      {
+        "name": "Font / Plus Jakarta Sans",
+        "cssVar": "--font-vv-sans",
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Size / Vv Radius Sharp",
+        "cssVar": "--vv-radius-sharp",
+        "value": "3px",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Size / Vv Radius Card",
+        "cssVar": "--vv-radius-card",
+        "value": "4px",
+        "isCustomExpression": false
+      }
+    ]
+  },
+  "assets": [
+    {
+      "fileName": "voxvault.webp",
+      "publicPath": "https://www.openlanding.page/gallery/voxvault.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "bento-cipher.webp",
+      "publicPath": "https://www.openlanding.page/templates/voxvault/bento-cipher.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "bento-gate.webp",
+      "publicPath": "https://www.openlanding.page/templates/voxvault/bento-gate.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "footer-bg.webp",
+      "publicPath": "https://www.openlanding.page/templates/voxvault/footer-bg.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-bg.webp",
+      "publicPath": "https://www.openlanding.page/templates/voxvault/hero-bg.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/voxvault/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "vault-arch.webp",
+      "publicPath": "https://www.openlanding.page/templates/voxvault/vault-arch.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Floating frosted-glass navbar",
+      "summary": "brand shield mark, pulsing `OFFLINE · 0 NET` status pill, numbered scroll-spy section links (`01 Architecture`, `02 Air-Gap`, `03 Lifecycle`), and `Air-Gap Check` / `Get VoxVault` CTAs.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero (`#hero`)",
+      "summary": "centered headline (\"Your face, gesture, and voice only.\") above a dedicated breathing stage for a bottom-middle **Three.js 3D geodesic vault core** wrapped in twin gyroscopic rings and floating emerald embers. Mouse movement tilts the core; scroll velocity boosts ring rotation and zooms the camera slightly.",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [
+        ".vv-hero",
+        ".vv-hero-procedural",
+        ".vv-hero-veil",
+        ".vv-hero-webgl",
+        ".vv-hero-center",
+        ".vv-hero-3d-stage-spacer",
+        ".vv-hero-title",
+        ".vv-hero-ctas",
+        ".vv-hero-caption-bottom"
+      ],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Security ticker marquee",
+      "summary": "infinite obsidian strip separated by luminous emerald diamonds highlighting offline guarantees (pauses on hover).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".vv-ticker-band",
+        ".vv-ticker-track",
+        ".vv-ticker-group",
+        ".vv-ticker-item",
+        ".vv-ticker-diamond"
+      ]
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Forest asymmetric bento studio (`#bento`)",
+      "summary": "background inline SVG vault dial whose outer and inner rings counter-rotate on scroll, pointer-tracking ambient emerald wash, and 5 interactive cards:",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".vv-forest-atmosphere",
+        ".vv-forest-atmo-lighting",
+        ".vv-forest-atmo-grid",
+        ".vv-forest-atmo-svg",
+        ".vv-forest-atmo-cursor",
+        ".vv-forest-band"
+      ]
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Air-Gap audit band (`#airgap`)",
+      "summary": "monumental right-edge archway backdrop, interactive `verifyReleaseMergedManifest` terminal checking 6 manifest/security rows with live progress bar and verdict badge, plus a high-contrast 2-column editorial pair (obsidian peekable login row + crisp white `.env` / BIP-39 recovery card).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".vv-ticker-band",
+        ".vv-forest-band",
+        ".vv-band-header",
+        ".vv-band-kicker",
+        ".vv-airgap-band",
+        ".vv-audit-terminal",
+        ".vv-audit-bar",
+        ".vv-audit-cmd",
+        ".vv-audit-cmd-prompt",
+        ".vv-audit-verdict",
+        ".vv-audit-progress-track",
+        ".vv-audit-progress-fill"
+      ]
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Scroll-scrubbed lifecycle timeline (`#steps`)",
+      "summary": "bespoke topographic contour SVG with rotating reticle, sticky left column with live step counter and jump pills (`01`–`04`), and a vertical emerald rail filling across four step cards.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".vv-scroll-rail",
+        ".vv-scroll-fill",
+        ".scrolled",
+        ".vv-timeline-band",
+        ".vv-timeline-layout",
+        ".vv-timeline-sticky",
+        ".vv-timeline-counter",
+        ".vv-timeline-jumps",
+        ".vv-timeline-rail-wrap",
+        ".vv-timeline-rail-bg",
+        ".vv-timeline-rail-fill"
+      ]
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Full-bleed cinematic footer (`#download`)",
+      "summary": "emerald CTA, toast notification, and compact footer navigation.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".vv-footer-bleed",
+        ".vv-proc-footer",
+        ".vv-footer-veil",
+        ".vv-footer-cta",
+        ".vv-footer-title",
+        ".vv-footer-bottom",
+        ".vv-footer-nav"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "voxvault-styles-1",
+      "location": "head",
+      "title": "VoxVault Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 37481,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": ":root {\n  /* VoxVault Deep Obsidian + #1E3B2F Architectural Forest Emerald System */\n  --vv-obsidian: #07090C;\n  --vv-obsidian-card: #0B0F14;\n  --vv-obsidian-elev: #111720;\n  --vv-forest: #1E3B2F;\n  --vv-forest-mid: #172E25;\n  --vv-forest-deep: #10211A;\n  --vv-forest-deep-hover: #142A21;\n  --vv-emerald-vivid: #10B981;\n  --vv-emerald-glow: #34D399;\n  --vv-emerald-soft: #A7F3D0;\n  --vv-white: #FFFFFF;\n  --vv-white-soft: #F3F7F5;\n  --vv-ink-muted: #94A3B8;\n  --vv-ink-forest-muted: rgba(236, 247, 241, 0.72);\n  --vv-ink-dark: #07090C;\n  --vv-ink-dark-muted: #475569;\n  --vv-line-dark: rgba(255, 255, 255, 0.09);\n  --vv-line-forest: rgba(255, 255, 255, 0.12);\n  --vv-line-emerald: rgba(52, 211, 153, 0.34);\n\n  --vv-serif: var(--font-vv-serif), 'Instrument Serif', Georgia, serif;\n  --vv-sans: var(--font-vv-sans), 'Plus Jakarta Sans', system-ui, sans-serif;\n  --vv-mono: var(--font-vv-mono), 'JetBrains Mono', ui-monospace, monospace;\n\n  --vv-radius-sharp: 3px;\n  --vv-radius-card: 4px;\n\n  --vv-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);\n  --vv-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n.vv-body *,\n.vv-body *::before,\n.vv-body *::after {\n  box-sizing: border-box;\n}\n\n.vv-body {\n  margin: 0;\n  background: var(--vv-obsidian);\n  color: var(--vv-white-soft);\n  font-family: var(--vv-sans);\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n  overflow-x: hidden;\n  line-height: 1.5;\n}\n\n.vv-body ::selection {\n  background: var(--vv-emerald-glow);\n  color: var(--vv-obsidian);\n}\n\n/* Subtle Film Grain */\n.vv-grain {\n  position: fixed;\n  inset: 0;\n  pointer-events: none;\n  z-index: 900;\n  opacity: 0.03;\n  background-image: url(\"about:blank\");\n}\n\n/* Top Laser Scroll Progress Bar */\n.vv-scroll-rail {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 2px;\n  z-index: 950;\n  background: rgba(255, 255, 255, 0.06);\n}\n\n.vv-scroll-fill {\n  height: 100%;\n  width: 0%;\n  background: linear-gradient(90deg, var(--vv-emerald-vivid), var(--vv-emerald-glow), #FFFFFF);\n  box-shadow: 0 0 12px var(--vv-emerald-glow);\n}\n\n/* Custom Biometric Reticle Cursor (Desktop Pointer) */\n@media (hover: hover) and (pointer: fine) {\n  .vv-body.cursor-active,\n  .vv-body.cursor-active a,\n  .vv-body.cursor-active button,\n  .vv-body.cursor-active [data-cursor] {\n    cursor: none !important;\n  }\n}\n\n.vv-c-dot,\n.vv-c-ring {\n  position: fixed;\n  top: 0;\n  left: 0;\n  pointer-events: none;\n  z-index: 9999;\n  opacity: 0;\n  transform: translate3d(-100px, -100px, 0);\n  will-change: transform, width, height;\n}\n\n.vv-c-dot {\n  width: 6px;\n  height: 6px;\n  margin: -3px 0 0 -3px;\n  background: var(--vv-emerald-glow);\n  box-shadow: 0 0 12px var(--vv-emerald-glow);\n}\n\n.vv-c-ring {\n  width: 34px;\n  height: 34px;\n  margin: -17px 0 0 -17px;\n  border: 1px solid rgba(52, 211, 153, 0.72);\n  display: grid;\n  place-items: center;\n  transition: width 0.32s var(--vv-ease-expo), height 0.32s var(--vv-ease-expo),\n    margin 0.32s var(--vv-ease-expo), background 0.25s ease, border-color 0.25s ease;\n}\n\n.vv-c-label {\n  font-family: var(--vv-mono);\n  font-size: 9px;\n  letter-spacing: 0.14em;\n  color: var(--vv-white);\n  text-transform: uppercase;\n  opacity: 0;\n  transition: opacity 0.2s ease;\n}\n\n.vv-body.cursor-hover .vv-c-ring {\n  width: 66px;\n  height: 66px;\n  margin: -33px 0 0 -33px;\n  background: rgba(7, 9, 12, 0.72);\n  border-color: var(--vv-emerald-glow);\n  backdrop-filter: blur(4px);\n}\n\n.vv-body.cursor-hover .vv-c-label {\n  opacity: 1;\n}\n\n.vv-body.cursor-down .vv-c-ring {\n  width: 48px;\n  height: 48px;\n  margin: -24px 0 0 -24px;\n}\n\n/* Sharp Editorial Button System */\n.vv-btn {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  font-family: var(--vv-sans);\n  font-size: 13px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  padding: 11px 20px;\n  border-radius: var(--vv-radius-sharp);\n  border: 1px solid transparent;\n  text-decoration: none;\n  overflow: hidden;\n  isolation: isolate;\n  cursor: pointer;\n  transition: transform 0.35s var(--vv-ease-expo), background 0.25s ease, color 0.25s ease,\n    border-color 0.25s ease, box-shadow 0.3s ease;\n  will-change: transform;\n}\n\n.vv-btn::before {\n  content: '';\n  position: absolute;\n  inset: 0;\n  background: radial-gradient(\n    120px circle at var(--bx, 50%) var(--by, 50%),\n    rgba(255, 255, 255, 0.26),\n    transparent 70%\n  );\n  opacity: 0;\n  transition: opacity 0.25s ease;\n  pointer-events: none;\n  z-index: 1;\n}\n\n.vv-btn:hover::before {\n  opacity: 1;\n}\n\n.vv-btn-inner {\n  position: relative;\n  z-index: 2;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.vv-btn-arrow {\n  display: inline-block;\n  transition: transform 0.32s var(--vv-ease-spring);\n}\n\n.vv-btn:hover .vv-btn-arrow {\n  transform: translateX(4px);\n}\n\n.vv-btn-emerald {\n  background: var(--vv-emerald-glow);\n  color: var(--vv-obsidian);\n  box-shadow: 0 10px 28px rgba(52, 211, 153, 0.22);\n}\n\n.vv-btn-emerald:hover {\n  background: var(--vv-emerald-soft);\n  box-shadow: 0 14px 36px rgba(52, 211, 153, 0.36);\n}\n\n.vv-btn-white {\n  background: var(--vv-white);\n  color: var(--vv-obsidian);\n}\n\n.vv-btn-white:hover {\n  background: #E2E8F0;\n}\n\n.vv-btn-black {\n  background: var(--vv-obsidian);\n  color: var(--vv-white);\n  border-color: rgba(255, 255, 255, 0.14);\n}\n\n.vv-btn-black:hover {\n  background: #131A22;\n  border-color: rgba(52, 211, 153, 0.45);\n  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);\n}\n\n.vv-btn-link {\n  background: transparent;\n  color: var(--vv-white-soft);\n  padding: 11px 12px;\n}\n\n.vv-btn-link:hover {\n  color: var(--vv-emerald-glow);\n}\n\n.vv-ripple {\n  position: absolute;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.38);\n  transform: scale(0);\n  pointer-events: none;\n  animation: vvRippleAnim 0.6s var(--vv-ease-expo) forwards;\n  z-index: 0;\n}\n\n@keyframes vvRippleAnim {\n  to {\n    transform: scale(3.8);\n    opacity: 0;\n  }\n}\n\n/* Container & Floating Frosted-Glass Nav Bar */\n.vv-container {\n  width: min(1220px, calc(100% - 48px));\n  margin: 0 auto;\n  position: relative;\n  z-index: 5;\n}\n\n.vv-topbar {\n  position: fixed;\n  top: 16px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: min(1180px, calc(100% - 32px));\n  z-index: 800;\n  padding: 10px 14px 10px 16px;\n  border-radius: var(--vv-radius-card);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  background: rgba(7, 9, 12, 0.58);\n  backdrop-filter: blur(18px) saturate(140%);\n  -webkit-backdrop-filter: blur(18px) saturate(140%);\n  border: 1px solid rgba(255, 255, 255, 0.11);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 40px rgba(0, 0, 0, 0.34);\n  transition: top 0.35s var(--vv-ease-expo), background 0.35s ease,\n    border-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s var(--vv-ease-expo);\n}\n\n.vv-topbar.scrolled {\n  top: 10px;\n  background: rgba(7, 9, 12, 0.84);\n  border-color: rgba(52, 211, 153, 0.28);\n  box-shadow: inset 0 1px 0 rgba(52, 211, 153, 0.16), 0 20px 52px rgba(0, 0, 0, 0.56);\n}\n\n.vv-nav-left {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  min-width: 0;\n}\n\n.vv-brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  text-decoration: none;\n  color: var(--vv-white);\n  font-weight: 700;\n  font-size: 15px;\n  letter-spacing: -0.02em;\n}\n\n.vv-brand-icon {\n  width: 28px;\n  height: 28px;\n  border-radius: var(--vv-radius-sharp);\n  background: linear-gradient(135deg, var(--vv-forest) 0%, #11231B 100%);\n  border: 1px solid rgba(52, 211, 153, 0.55);\n  color: var(--vv-emerald-glow);\n  display: grid;\n  place-items: center;\n  box-shadow: 0 0 14px rgba(52, 211, 153, 0.18);\n}\n\n.vv-nav-status-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  padding: 4px 9px;\n  border-radius: 2px;\n  background: rgba(30, 59, 47, 0.52);\n  border: 1px solid rgba(52, 211, 153, 0.28);\n  font-family: var(--vv-mono);\n  font-size: 10px;\n  font-weight: 500;\n  letter-spacing: 0.09em;\n  color: var(--vv-emerald-soft);\n  white-space: nowrap;\n}\n\n.vv-nav-status-dot {\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--vv-emerald-glow);\n  box-shadow: 0 0 8px var(--vv-emerald-glow);\n  animation: vvOfflinePulse 2.4s ease-in-out infinite;\n}\n\n@keyframes vvOfflinePulse {\n  0%, 100% {\n    opacity: 1;\n    transform: scale(1);\n  }\n  50% {\n    opacity: 0.45;\n    transform: scale(0.82);\n  }\n}\n\n.vv-nav-links {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n}\n\n.vv-nav-link {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 7px 13px;\n  border-radius: 2px;\n  text-decoration: none;\n  font-family: var(--vv-sans);\n  font-size: 12.5px;\n  font-weight: 500;\n  color: rgba(241, 245, 249, 0.72);\n  transition: color 0.25s ease, background 0.25s ease;\n}\n\n.vv-nav-link::after {\n  content: '';\n  position: absolute;\n  left: 13px;\n  right: 13px;\n  bottom: 2px;\n  height: 1.5px;\n  background: var(--vv-emerald-glow);\n  transform: scaleX(0);\n  transform-origin: center;\n  transition: transform 0.35s var(--vv-ease-expo);\n  box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);\n}\n\n.vv-nav-link:hover,\n.vv-nav-link.is-active {\n  color: var(--vv-white);\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.vv-nav-link.is-active::after {\n  transform: scaleX(1);\n}\n\n.vv-nav-link-num {\n  font-family: var(--vv-mono);\n  font-size: 10px;\n  color: var(--vv-emerald-glow);\n  opacity: 0.72;\n}\n\n.vv-topbar-right {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n\n.vv-nav-divider {\n  width: 1px;\n  height: 18px;\n  background: rgba(255, 255, 255, 0.14);\n}\n\n.vv-topbar-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.vv-topbar-actions .vv-btn {\n  padding: 7px 14px;\n  font-size: 12px;\n}\n\n/* Media Slot Layer */\n.vv-media-bg {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  z-index: 0;\n}\n\n.vv-media-bg img {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  opacity: 0;\n  transform: scale(1.06);\n  transition: opacity 1s var(--vv-ease-expo), transform 1.4s var(--vv-ease-expo);\n  z-index: 2;\n}\n\n.vv-media-bg img.loaded {\n  opacity: 1;\n  transform: scale(1.01);\n}\n\n/* Band 1: Hero + Centered Bottom-Middle 3D Core */\n.vv-hero {\n  position: relative;\n  min-height: 100svh;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  padding: 106px 0 32px;\n  overflow: hidden;\n  isolation: isolate;\n  background: var(--vv-obsidian);\n}\n\n.vv-hero-procedural {\n  background:\n    radial-gradient(ellipse 68% 48% at 50% 82%, rgba(30, 59, 47, 0.92) 0%, rgba(16, 46, 35, 0.45) 45%, transparent 76%),\n    radial-gradient(ellipse 46% 30% at 50% 80%, rgba(52, 211, 153, 0.16) 0%, transparent 70%),\n    radial-gradient(ellipse 80% 45% at 50% 100%, rgba(30, 59, 47, 0.65) 0%, transparent 70%),\n    linear-gradient(180deg, #050709 0%, #07090C 58%, #0E1F18 100%);\n}\n\n.vv-hero-veil {\n  position: absolute;\n  inset: 0;\n  z-index: 2;\n  pointer-events: none;\n  background:\n    radial-gradient(ellipse 56% 42% at 50% 24%, rgba(7, 9, 12, 0.78) 0%, rgba(7, 9, 12, 0.22) 70%, transparent 100%),\n    linear-gradient(180deg, rgba(7, 9, 12, 0.62) 0%, transparent 22%, transparent 80%, #07090C 100%);\n}\n\n.vv-hero-webgl {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  z-index: 3;\n  pointer-events: none;\n}\n\n.vv-hero-center {\n  position: relative;\n  z-index: 6;\n  text-align: center;\n  max-width: 780px;\n  margin: 1.5vh auto 0;\n  padding: 0 24px;\n}\n\n.vv-hero-3d-stage-spacer {\n  height: clamp(230px, 34vh, 360px);\n  pointer-events: none;\n}\n\n.vv-kicker {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-family: var(--vv-mono);\n  font-size: 11px;\n  letter-spacing: 0.11em;\n  text-transform: uppercase;\n  color: rgba(241, 245, 249, 0.78);\n  margin-bottom: 16px;\n}\n\n.vv-kicker-sq {\n  width: 6px;\n  height: 6px;\n  background: var(--vv-emerald-glow);\n  transform: rotate(45deg);\n  box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);\n  display: inline-block;\n}\n\n.vv-hero-title {\n  font-family: var(--vv-serif);\n  font-weight: 400;\n  font-size: clamp(3.2rem, 7.2vw, 6.1rem);\n  line-height: 0.96;\n  letter-spacing: -0.025em;\n  color: var(--vv-white);\n  margin: 0 0 26px;\n}\n\n.vv-hero-title .vv-line-mask {\n  display: block;\n  overflow: hidden;\n  padding-bottom: 4px;\n}\n\n.vv-hero-title .vv-line-inner {\n  display: inline-block;\n}\n\n.vv-hero-title .vv-accent {\n  color: var(--vv-emerald-glow);\n}\n\n.vv-hero-ctas {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 14px;\n  flex-wrap: wrap;\n}\n\n.vv-hero-caption-bottom {\n  position: relative;\n  z-index: 6;\n  text-align: center;\n  font-family: var(--vv-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.16em;\n  text-transform: uppercase;\n  color: rgba(241, 245, 249, 0.56);\n}\n\n/* Band 2: Obsidian Security Ticker Marquee */\n.vv-ticker-band {\n  position: relative;\n  z-index: 8;\n  background: #06090D;\n  border-top: 1px solid rgba(255, 255, 255, 0.1);\n  border-bottom: 1px solid rgba(255, 255, 255, 0.08);\n  padding: 15px 0;\n  overflow: hidden;\n  user-select: none;\n}\n\n.vv-ticker-band::before,\n.vv-ticker-band::after {\n  content: '';\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  width: 96px;\n  z-index: 2;\n  pointer-events: none;\n}\n\n.vv-ticker-band::before {\n  left: 0;\n  background: linear-gradient(90deg, #06090D 0%, transparent 100%);\n}\n\n.vv-ticker-band::after {\n  right: 0;\n  background: linear-gradient(270deg, #06090D 0%, transparent 100%);\n}\n\n.vv-ticker-track {\n  display: flex;\n  width: max-content;\n  animation: vvTickerMarquee 34s linear infinite;\n  will-change: transform;\n}\n\n.vv-ticker-band:hover .vv-ticker-track {\n  animation-play-state: paused;\n}\n\n.vv-ticker-group {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n}\n\n.vv-ticker-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 26px;\n  padding-right: 26px;\n  font-family: var(--vv-mono);\n  font-size: 11.5px;\n  font-weight: 500;\n  letter-spacing: 0.16em;\n  text-transform: uppercase;\n  color: rgba(226, 232, 240, 0.78);\n  white-space: nowrap;\n  transition: color 0.2s ease;\n}\n\n.vv-ticker-item:hover {\n  color: var(--vv-white);\n}\n\n.vv-ticker-diamond {\n  width: 7px;\n  height: 7px;\n  background: #10B981;\n  transform: rotate(45deg);\n  box-shadow: 0 0 10px rgba(16, 185, 129, 0.85), 0 0 18px rgba(52, 211, 153, 0.35);\n  flex-shrink: 0;\n}\n\n@keyframes vvTickerMarquee {\n  0% {\n    transform: translate3d(0, 0, 0);\n  }\n  100% {\n    transform: translate3d(-50%, 0, 0);\n  }\n}\n\n/* Band 3: Forest Atmosphere Asymmetric Bento Studio */\n.vv-forest-atmosphere {\n  position: relative;\n  overflow: clip;\n  isolation: isolate;\n  background: var(--vv-forest);\n  color: var(--vv-white);\n  z-index: 5;\n}\n\n.vv-forest-atmo-lighting {\n  position: absolute;\n  inset: 0;\n  z-index: 0;\n  pointer-events: none;\n  background:\n    radial-gradient(ellipse 64% 52% at 84% 16%, rgba(52, 211, 153, 0.16) 0%, rgba(38, 75, 60, 0.42) 38%, transparent 72%),\n    radial-gradient(ellipse 56% 48% at 14% 86%, rgba(44, 88, 70, 0.55) 0%, transparent 70%),\n    radial-gradient(ellipse 100% 60% at 50% 0%, rgba(7, 9, 12, 0.42) 0%, transparent 62%),\n    linear-gradient(180deg, #162D24 0%, #1E3B2F 38%, #1A3429 74%, #13271F 100%);\n}\n\n.vv-forest-atmo-grid {\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n  pointer-events: none;\n  background-image:\n    linear-gradient(rgba(167, 243, 208, 0.065) 1px, transparent 1px),\n    linear-gradient(90deg, rgba(167, 243, 208, 0.065) 1px, transparent 1px),\n    radial-gradient(circle at 0 0, rgba(52, 211, 153, 0.24) 1px, transparent 1.2px);\n  background-size: 48px 48px, 48px 48px, 48px 48px;\n  mask-image: radial-gradient(ellipse 88% 82% at 52% 46%, #000 32%, rgba(0, 0, 0, 0.35) 72%, transparent 100%);\n  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 52% 46%, #000 32%, rgba(0, 0, 0, 0.35) 72%, transparent 100%);\n}\n\n.vv-forest-atmo-svg {\n  position: absolute;\n  inset: 0;\n  z-index: 2;\n  pointer-events: none;\n  overflow: hidden;\n}\n\n.vv-vault-dial-svg {\n  position: absolute;\n  top: -120px;\n  right: -130px;\n  width: min(760px, 72vw);\n  height: auto;\n  opacity: 0.42;\n  color: #6EE7B7;\n}\n\n.vv-contour-art-svg {\n  position: absolute;\n  left: -6%;\n  bottom: -40px;\n  width: min(920px, 95vw);\n  height: auto;\n  opacity: 0.36;\n  color: #6EE7B7;\n}\n\n.vv-forest-atmo-cursor {\n  position: absolute;\n  inset: 0;\n  z-index: 3;\n  pointer-events: none;\n  background: radial-gradient(\n    520px circle at var(--gx, 50%) var(--gy, 30%),\n    rgba(52, 211, 153, 0.11),\n    transparent 68%\n  );\n  transition: opacity 0.4s ease;\n}\n\n.vv-forest-atmosphere::before,\n.vv-forest-atmosphere::after {\n  content: '';\n  position: absolute;\n  left: 0;\n  right: 0;\n  height: 1px;\n  z-index: 4;\n  pointer-events: none;\n  background: linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.42) 50%, transparent 100%);\n}\n\n.vv-forest-atmosphere::before {\n  top: 0;\n}\n\n.vv-forest-atmosphere::after {\n  bottom: 0;\n}\n\n.vv-forest-band {\n  padding: 88px 0 96px;\n}\n\n.vv-band-header {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 24px;\n  flex-wrap: wrap;\n  margin-bottom: 40px;\n}\n\n.vv-band-kicker {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-family: var(--vv-mono);\n  font-size: 11px;\n  letter-spacing: 0.11em;\n  text-transform: uppercase;\n  color: var(--vv-emerald-soft);\n  margin-bottom: 12px;\n}\n\n.vv-band-kicker::before {\n  content: '';\n  width: 6px;\n  height: 6px;\n  background: var(--vv-emerald-glow);\n  transform: rotate(45deg);\n}\n\n.vv-serif-heading {\n  font-family: var(--vv-serif);\n  font-weight: 400;\n  font-size: clamp(2.6rem, 5vw, 4.25rem);\n  line-height: 0.98;\n  letter-spacing: -0.025em;\n  margin: 0;\n}\n\n.vv-asym-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.22fr);\n  gap: 14px;\n  margin-bottom: 14px;\n}\n\n.vv-asym-right {\n  display: grid;\n  grid-template-rows: auto auto;\n  gap: 14px;\n}\n\n.vv-asym-subrow {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 14px;\n}\n\n.vv-b-card {\n  position: relative;\n  border-radius: var(--vv-radius-card);\n  overflow: hidden;\n  padding: 26px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: 20px;\n  isolation: isolate;\n  transform-style: preserve-3d;\n  will-change: transform;\n  border: 1px solid var(--vv-line-forest);\n  transition: box-shadow 0.35s ease, transform 0.35s var(--vv-ease-expo), border-color 0.3s ease;\n}\n\n.vv-b-card:hover {\n  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.38);\n  border-color: rgba(52, 211, 153, 0.36);\n}\n\n.vv-b-card::after {\n  content: '';\n  position: absolute;\n  inset: 0;\n  background: radial-gradient(\n    320px circle at var(--mx, 50%) var(--my, 50%),\n    rgba(52, 211, 153, 0.12),\n    transparent 62%\n  );\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 0.3s ease;\n  z-index: 3;\n}\n\n.vv-b-card:hover::after {\n  opacity: 1;\n}\n\n.vv-b-card-tall {\n  background: var(--vv-obsidian);\n  min-height: 100%;\n  cursor: pointer;\n}\n\n.vv-b-card-black {\n  background: var(--vv-obsidian);\n  color: var(--vv-white);\n  cursor: pointer;\n}\n\n.vv-b-card-deep {\n  background: var(--vv-forest-deep);\n  color: var(--vv-white);\n}\n\n.vv-b-card-strip {\n  background: var(--vv-obsidian);\n  color: var(--vv-white);\n  padding: 24px 28px;\n  cursor: pointer;\n}\n\n.vv-b-card-content {\n  position: relative;\n  z-index: 4;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  height: 100%;\n  gap: 20px;\n}\n\n.vv-strip-layout {\n  position: relative;\n  z-index: 4;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);\n  gap: 28px;\n  align-items: center;\n}\n\n.vv-sq-icon {\n  width: 34px;\n  height: 34px;\n  border-radius: var(--vv-radius-sharp);\n  background: rgba(52, 211, 153, 0.14);\n  border: 1px solid rgba(52, 211, 153, 0.4);\n  color: var(--vv-emerald-glow);\n  display: grid;\n  place-items: center;\n  margin-bottom: 14px;\n}\n\n.vv-b-card h3 {\n  font-family: var(--vv-sans);\n  font-size: 1.12rem;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n  margin: 0 0 6px;\n}\n\n.vv-b-card p {\n  font-size: 0.86rem;\n  color: var(--vv-ink-forest-muted);\n  max-width: 44ch;\n  margin: 0;\n}\n\n.vv-proc-gate-art {\n  background:\n    radial-gradient(circle at 80% 16%, rgba(167, 243, 208, 0.36) 0%, rgba(52, 211, 153, 0.08) 12%, transparent 28%),\n    radial-gradient(ellipse 95% 55% at 50% 96%, rgba(30, 59, 47, 0.85), transparent 72%),\n    linear-gradient(180deg, #06090C 0%, #0A1512 58%, #152D23 100%);\n}\n\n.vv-proc-cipher-art {\n  background:\n    radial-gradient(ellipse 70% 120% at 92% 50%, rgba(30, 59, 47, 0.92), transparent 64%),\n    linear-gradient(90deg, #07090C 0%, #0A1311 60%, #173026 100%);\n}\n\n.vv-art-scrim {\n  position: absolute;\n  inset: 0;\n  z-index: 3;\n  pointer-events: none;\n  background: linear-gradient(180deg, rgba(7, 9, 12, 0.78) 0%, rgba(7, 9, 12, 0.34) 52%, rgba(7, 9, 12, 0.76) 100%);\n}\n\n.vv-flow-stack {\n  background: rgba(7, 9, 12, 0.78);\n  border: 1px solid rgba(52, 211, 153, 0.24);\n  backdrop-filter: blur(10px);\n  padding: 14px;\n  border-radius: var(--vv-radius-sharp);\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.vv-flow-node {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  background: var(--vv-forest-deep);\n  color: var(--vv-white);\n  padding: 12px 14px;\n  border-radius: var(--vv-radius-sharp);\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  transition: transform 0.35s var(--vv-ease-spring), background 0.3s ease,\n    border-color 0.3s ease, box-shadow 0.3s ease;\n}\n\n.vv-flow-node.active {\n  background: var(--vv-forest);\n  border-color: var(--vv-emerald-glow);\n  transform: translateX(4px);\n  box-shadow: 0 10px 26px rgba(52, 211, 153, 0.18);\n}\n\n.vv-flow-node strong {\n  display: block;\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.vv-flow-node span {\n  display: block;\n  font-family: var(--vv-mono);\n  font-size: 10.5px;\n  color: var(--vv-emerald-glow);\n  opacity: 0.88;\n}\n\n.vv-flow-status-dot {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  border: 1px solid rgba(52, 211, 153, 0.55);\n  background: transparent;\n  transition: background 0.3s ease, box-shadow 0.3s ease;\n}\n\n.vv-flow-node.active .vv-flow-status-dot {\n  background: var(--vv-emerald-glow);\n  box-shadow: 0 0 10px var(--vv-emerald-glow);\n}\n\n/* Score Panel */\n.vv-score-panel {\n  background: var(--vv-forest-deep);\n  border: 1px solid rgba(52, 211, 153, 0.22);\n  border-radius: var(--vv-radius-sharp);\n  padding: 14px;\n  color: var(--vv-white);\n}\n\n.vv-score-head {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  font-family: var(--vv-mono);\n  font-size: 10.5px;\n  margin-bottom: 10px;\n  color: var(--vv-emerald-soft);\n}\n\n.vv-score-row {\n  position: relative;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 9px 11px;\n  border-radius: 2px;\n  background: rgba(7, 9, 12, 0.85);\n  font-size: 12px;\n  margin-bottom: 6px;\n  overflow: hidden;\n}\n\n.vv-score-row:last-child {\n  margin-bottom: 0;\n}\n\n.vv-score-bar {\n  position: absolute;\n  left: 0;\n  top: 0;\n  bottom: 0;\n  width: 0%;\n  background: linear-gradient(90deg, rgba(30, 59, 47, 0.9), rgba(52, 211, 153, 0.28));\n  transition: width 0.8s var(--vv-ease-expo);\n  z-index: 0;\n}\n\n.vv-score-row > span {\n  position: relative;\n  z-index: 1;\n}\n\n.vv-score-val {\n  font-family: var(--vv-mono);\n  color: var(--vv-emerald-glow);\n  font-weight: 600;\n}\n\n/* Micro Widgets */\n.vv-micro-box {\n  background: var(--vv-obsidian);\n  border-radius: var(--vv-radius-sharp);\n  padding: 12px 14px;\n  border: 1px solid rgba(255, 255, 255, 0.08);\n  cursor: pointer;\n}\n\n.vv-sync-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin-bottom: 8px;\n  flex-wrap: wrap;\n}\n\n.vv-chip-white {\n  background: var(--vv-white);\n  color: var(--vv-obsidian);\n  font-family: var(--vv-mono);\n  font-size: 11px;\n  font-weight: 600;\n  padding: 4px 10px;\n  border-radius: 2px;\n  border: none;\n  cursor: pointer;\n}\n\n.vv-micro-meta {\n  font-family: var(--vv-mono);\n  font-size: 10.5px;\n  color: var(--vv-ink-muted);\n}\n\n.vv-cipher-box {\n  background: rgba(7, 9, 12, 0.92);\n  border: 1px solid rgba(52, 211, 153, 0.3);\n  border-radius: var(--vv-radius-sharp);\n  padding: 14px 16px;\n  font-family: var(--vv-mono);\n  font-size: 11.5px;\n  line-height: 1.55;\n  color: var(--vv-emerald-glow);\n  white-space: pre;\n  overflow-x: auto;\n  margin: 0;\n}\n\n.vv-forge-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.vv-forge-secret {\n  font-family: var(--vv-mono);\n  font-size: 11.5px;\n  color: var(--vv-emerald-glow);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.vv-forge-icons {\n  display: flex;\n  gap: 6px;\n  flex-shrink: 0;\n}\n\n.vv-mini-icon-btn {\n  width: 30px;\n  height: 30px;\n  border-radius: 2px;\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  background: var(--vv-obsidian-elev);\n  color: var(--vv-white);\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n  transition: background 0.2s ease, color 0.2s ease, transform 0.25s var(--vv-ease-spring);\n}\n\n.vv-mini-icon-btn:hover {\n  background: var(--vv-emerald-glow);\n  color: var(--vv-obsidian);\n  border-color: var(--vv-emerald-glow);\n  transform: scale(1.08);\n}\n\n/* Band 4: Air-Gap Audit Band */\n.vv-airgap-band {\n  position: relative;\n  background: var(--vv-obsidian);\n  padding: 108px 0 112px;\n  overflow: hidden;\n  isolation: isolate;\n  border-top: 1px solid var(--vv-line-dark);\n  border-bottom: 1px solid var(--vv-line-dark);\n}\n\n.vv-archway-media {\n  position: absolute;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  width: 46%;\n  z-index: 0;\n  overflow: hidden;\n}\n\n.vv-proc-archway {\n  background:\n    radial-gradient(ellipse 68% 65% at 72% 42%, rgba(30, 59, 47, 0.62), transparent 72%),\n    repeating-linear-gradient(\n      90deg,\n      rgba(52, 211, 153, 0.045) 0px,\n      rgba(52, 211, 153, 0.045) 1px,\n      transparent 1px,\n      transparent 36px\n    ),\n    linear-gradient(90deg, #07090C 0%, #0B1511 58%, #152B22 100%);\n}\n\n.vv-archway-mask {\n  position: absolute;\n  inset: 0;\n  z-index: 3;\n  pointer-events: none;\n  background:\n    linear-gradient(90deg, #07090C 0%, rgba(7, 9, 12, 0.58) 40%, rgba(7, 9, 12, 0.18) 100%),\n    linear-gradient(180deg, #07090C 0%, transparent 18%, transparent 82%, #07090C 100%);\n}\n\n.vv-audit-terminal {\n  background: rgba(11, 15, 20, 0.92);\n  border: 1px solid rgba(52, 211, 153, 0.26);\n  border-radius: var(--vv-radius-card);\n  backdrop-filter: blur(12px);\n  overflow: hidden;\n  margin-bottom: 20px;\n  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);\n  cursor: pointer;\n}\n\n.vv-audit-bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 14px;\n  flex-wrap: wrap;\n  padding: 14px 20px;\n  background: #0D1419;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.08);\n}\n\n.vv-audit-cmd {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  font-family: var(--vv-mono);\n  font-size: 12px;\n  color: var(--vv-white-soft);\n}\n\n.vv-audit-cmd-prompt {\n  color: var(--vv-emerald-glow);\n}\n\n.vv-audit-verdict {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-family: var(--vv-mono);\n  font-size: 10.5px;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  padding: 5px 10px;\n  border-radius: 2px;\n  background: rgba(30, 59, 47, 0.78);\n  border: 1px solid rgba(52, 211, 153, 0.45);\n  color: var(--vv-emerald-glow);\n  transition: background 0.3s ease, color 0.3s ease;\n}\n\n.vv-audit-verdict.scanning {\n  background: rgba(245, 158, 11, 0.14);\n  border-color: rgba(245, 158, 11, 0.5);\n  color: #FCD34D;\n}\n\n.vv-audit-progress-track {\n  height: 2px;\n  width: 100%;\n  background: rgba(255, 255, 255, 0.06);\n}\n\n.vv-audit-progress-fill {\n  height: 100%;\n  width: 100%;\n  background: linear-gradient(90deg, var(--vv-forest), var(--vv-emerald-glow));\n  transition: width 0.35s var(--vv-ease-expo);\n}\n\n.vv-audit-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1px;\n  background: rgba(255, 255, 255, 0.07);\n}\n\n.vv-audit-row {\n  background: #090D12;\n  padding: 16px 20px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 14px;\n  transition: background 0.25s ease;\n}\n\n.vv-audit-row:hover {\n  background: #0F171A;\n}\n\n.vv-audit-row-title {\n  font-family: var(--vv-mono);\n  font-size: 12px;\n  color: var(--vv-white);\n  margin-bottom: 3px;\n}\n\n.vv-audit-row-sub {\n  font-size: 11.5px;\n  color: var(--vv-ink-muted);\n}\n\n.vv-audit-pill {\n  flex-shrink: 0;\n  font-family: var(--vv-mono);\n  font-size: 10px;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  padding: 4px 9px;\n  border-radius: 2px;\n  background: rgba(30, 59, 47, 0.72);\n  border: 1px solid rgba(52, 211, 153, 0.38);\n  color: var(--vv-emerald-glow);\n  transition: all 0.25s ease;\n}\n\n.vv-audit-row.checking .vv-audit-pill {\n  background: rgba(255, 255, 255, 0.08);\n  border-color: rgba(255, 255, 255, 0.28);\n  color: var(--vv-white);\n}\n\n.vv-audit-row.pending .vv-audit-pill {\n  background: transparent;\n  border-color: rgba(255, 255, 255, 0.12);\n  color: var(--vv-ink-muted);\n}\n\n.vv-contrast-pair {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);\n  gap: 14px;\n}\n\n.vv-ed-card {\n  border-radius: var(--vv-radius-card);\n  padding: 28px 26px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: 20px;\n  transition: transform 0.35s var(--vv-ease-expo), box-shadow 0.35s ease;\n}\n\n.vv-ed-card:hover {\n  transform: translateY(-5px);\n  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.5);\n}\n\n.vv-ed-card-dark {\n  background: #0B0F14;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  color: var(--vv-white);\n}\n\n.vv-ed-card-white {\n  background: var(--vv-white);\n  color: var(--vv-ink-dark);\n}\n\n.vv-ed-tag {\n  display: inline-block;\n  width: fit-content;\n  font-family: var(--vv-mono);\n  font-size: 10.5px;\n  font-weight: 600;\n  padding: 4px 10px;\n  border-radius: 2px;\n  margin-bottom: 12px;\n}\n\n.vv-ed-card-dark .vv-ed-tag {\n  background: rgba(30, 59, 47, 0.85);\n  color: var(--vv-emerald-glow);\n}\n\n.vv-ed-card-white .vv-ed-tag {\n  background: rgba(30, 59, 47, 0.12);\n  color: var(--vv-forest);\n}\n\n.vv-ed-card h3 {\n  font-size: 1.24rem;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n  margin: 0 0 6px;\n}\n\n.vv-ed-card-dark p {\n  font-size: 0.87rem;\n  color: var(--vv-ink-muted);\n  margin: 0;\n}\n\n.vv-ed-card-white p {\n  font-size: 0.87rem;\n  color: var(--vv-ink-dark-muted);\n  margin: 0;\n}\n\n.vv-ed-rows-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.vv-ed-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 11px 13px;\n  border-radius: 2px;\n  font-family: var(--vv-mono);\n  font-size: 11px;\n}\n\n.vv-ed-card-dark .vv-ed-row {\n  background: rgba(255, 255, 255, 0.04);\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  color: var(--vv-emerald-glow);\n  cursor: pointer;\n}\n\n.vv-ed-card-white .vv-ed-row {\n  background: #F4F7F5;\n  border: 1px solid #DDE6E1;\n  color: #0F172A;\n}\n\n/* Band 5: Vertical Lifecycle Timeline */\n.vv-timeline-band {\n  padding: 104px 0 112px;\n}\n\n.vv-timeline-band .vv-forest-atmo-lighting {\n  background:\n    radial-gradient(ellipse 58% 60% at 18% 36%, rgba(52, 211, 153, 0.15) 0%, rgba(36, 72, 57, 0.44) 40%, transparent 74%),\n    radial-gradient(ellipse 62% 52% at 86% 78%, rgba(16, 33, 26, 0.72) 0%, transparent 72%),\n    linear-gradient(180deg, #162E24 0%, #1E3B2F 44%, #152B22 100%);\n}\n\n.vv-timeline-layout {\n  display: grid;\n  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);\n  gap: 56px;\n  align-items: start;\n}\n\n.vv-timeline-sticky {\n  position: sticky;\n  top: 120px;\n}\n\n.vv-timeline-counter {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  margin-top: 26px;\n  padding: 10px 14px;\n  background: var(--vv-forest-deep);\n  border: 1px solid rgba(52, 211, 153, 0.28);\n  border-radius: var(--vv-radius-sharp);\n  font-family: var(--vv-mono);\n  font-size: 11.5px;\n  color: var(--vv-emerald-glow);\n}\n\n.vv-timeline-jumps {\n  display: flex;\n  gap: 6px;\n  margin-top: 16px;\n}\n\n.vv-jump-pill {\n  padding: 7px 11px;\n  background: rgba(7, 9, 12, 0.35);\n  border: 1px solid rgba(255, 255, 255, 0.14);\n  border-radius: 2px;\n  font-family: var(--vv-mono);\n  font-size: 11px;\n  color: rgba(255, 255, 255, 0.72);\n  cursor: pointer;\n  transition: all 0.25s ease;\n}\n\n.vv-jump-pill.active,\n.vv-jump-pill:hover {\n  background: var(--vv-white);\n  color: var(--vv-obsidian);\n  border-color: var(--vv-white);\n}\n\n.vv-timeline-rail-wrap {\n  position: relative;\n  padding-left: 38px;\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n}\n\n.vv-timeline-rail-bg {\n  position: absolute;\n  left: 11px;\n  top: 10px;\n  bottom: 10px;\n  width: 2px;\n  background: rgba(255, 255, 255, 0.14);\n}\n\n.vv-timeline-rail-fill {\n  position: absolute;\n  left: 11px;\n  top: 10px;\n  width: 2px;\n  height: 0%;\n  background: linear-gradient(180deg, var(--vv-emerald-glow), #FFFFFF);\n  box-shadow: 0 0 14px rgba(52, 211, 153, 0.85);\n}\n\n.vv-t-card {\n  position: relative;\n  background: var(--vv-forest-deep);\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  border-radius: var(--vv-radius-card);\n  padding: 26px 26px 24px;\n  transition: transform 0.35s var(--vv-ease-expo), background 0.3s ease, border-color 0.3s ease;\n}\n\n.vv-t-card::before {\n  content: '';\n  position: absolute;\n  left: -32px;\n  top: 28px;\n  width: 12px;\n  height: 12px;\n  background: var(--vv-forest-deep);\n  border: 2px solid rgba(255, 255, 255, 0.35);\n  transform: rotate(45deg);\n  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;\n}\n\n.vv-t-card.active,\n.vv-t-card:hover {\n  background: var(--vv-forest-deep-hover);\n  border-color: rgba(52, 211, 153, 0.52);\n  transform: translateX(4px);\n}\n\n.vv-t-card.active::before {\n  background: var(--vv-emerald-glow);\n  border-color: var(--vv-white);\n  box-shadow: 0 0 14px var(--vv-emerald-glow);\n}\n\n.vv-t-card-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 12px;\n}\n\n.vv-t-num {\n  font-family: var(--vv-mono);\n  font-size: 12px;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n  color: var(--vv-emerald-glow);\n}\n\n.vv-t-pill {\n  background: var(--vv-white);\n  color: var(--vv-obsidian);\n  font-family: var(--vv-mono);\n  font-size: 10px;\n  font-weight: 600;\n  padding: 4px 9px;\n  border-radius: 2px;\n}\n\n.vv-t-card h4 {\n  font-size: 1.15rem;\n  font-weight: 600;\n  letter-spacing: -0.015em;\n  margin: 0 0 6px;\n}\n\n.vv-t-card p {\n  font-size: 0.87rem;\n  color: var(--vv-ink-forest-muted);\n  margin: 0;\n}\n\n/* Band 6: Full-Bleed Cinematic Footer */\n.vv-footer-bleed {\n  position: relative;\n  min-height: 70svh;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  padding: 108px 0 36px;\n  overflow: hidden;\n  isolation: isolate;\n  background: var(--vv-obsidian);\n  border-top: 1px solid rgba(52, 211, 153, 0.22);\n}\n\n.vv-proc-footer {\n  background:\n    radial-gradient(ellipse 78% 58% at 50% 100%, rgba(30, 59, 47, 0.92), transparent 68%),\n    radial-gradient(ellipse 40% 28% at 50% 96%, rgba(52, 211, 153, 0.2), transparent 72%),\n    linear-gradient(180deg, #07090C 0%, #091310 62%, #173026 100%);\n}\n\n.vv-footer-veil {\n  position: absolute;\n  inset: 0;\n  z-index: 2;\n  pointer-events: none;\n  background: linear-gradient(180deg, #07090C 0%, rgba(7, 9, 12, 0.44) 34%, rgba(7, 9, 12, 0.78) 84%, rgba(5, 7, 9, 0.96) 100%);\n}\n\n.vv-footer-cta {\n  position: relative;\n  z-index: 5;\n  text-align: center;\n  max-width: 720px;\n  margin: 0 auto 72px;\n}\n\n.vv-footer-title {\n  font-family: var(--vv-serif);\n  font-weight: 400;\n  font-size: clamp(3rem, 6.6vw, 5.4rem);\n  line-height: 0.96;\n  letter-spacing: -0.025em;\n  color: var(--vv-white);\n  margin: 0 0 28px;\n}\n\n.vv-footer-bottom {\n  position: relative;\n  z-index: 5;\n  padding-top: 24px;\n  border-top: 1px solid rgba(255, 255, 255, 0.14);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 16px;\n  font-size: 12.5px;\n  color: rgba(241, 245, 249, 0.72);\n}\n\n.vv-footer-nav {\n  display: flex;\n  gap: 20px;\n  flex-wrap: wrap;\n}\n\n.vv-footer-nav a {\n  color: rgba(241, 245, 249, 0.72);\n  text-decoration: none;\n  transition: color 0.2s ease;\n}\n\n.vv-footer-nav a:hover {\n  color: var(--vv-emerald-glow);\n}\n\n/* Toast */\n.vv-toast {\n  position: fixed;\n  bottom: 24px;\n  left: 50%;\n  transform: translateX(-50%) translateY(90px);\n  background: var(--vv-obsidian);\n  border: 1px solid var(--vv-emerald-glow);\n  color: var(--vv-white);\n  font-family: var(--vv-mono);\n  font-size: 11.5px;\n  padding: 11px 18px;\n  border-radius: var(--vv-radius-sharp);\n  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);\n  z-index: 9500;\n  opacity: 0;\n  pointer-events: none;\n  transition: transform 0.42s var(--vv-ease-spring), opacity 0.3s ease;\n}\n\n.vv-toast.show {\n  transform: translateX(-50%) translateY(0);\n  opacity: 1;\n}\n\n/* Responsive */\n@media (max-width: 980px) {\n  .vv-nav-links,\n  .vv-nav-divider {\n    display: none;\n  }\n\n  .vv-asym-grid,\n  .vv-asym-subrow,\n  .vv-strip-layout,\n  .vv-audit-grid,\n  .vv-contrast-pair,\n  .vv-timeline-layout {\n    grid-template-columns: 1fr;\n  }\n\n  .vv-timeline-sticky {\n    position: static;\n  }\n\n  .vv-archway-media {\n    width: 100%;\n    opacity: 0.35;\n  }\n}\n\n@media (max-width: 640px) {\n  .vv-container {\n    width: calc(100% - 28px);\n  }\n  .vv-topbar {\n    top: 10px;\n    width: calc(100% - 20px);\n    padding: 9px 10px 9px 12px;\n  }\n  .vv-nav-status-pill {\n    display: none;\n  }\n  .vv-topbar-actions .vv-btn-white {\n    display: none;\n  }\n  .vv-hero-3d-stage-spacer {\n    height: 220px;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .vv-ticker-track,\n  .vv-nav-status-dot {\n    animation: none;\n  }\n  .vv-body *,\n  .vv-body *::before,\n  .vv-body *::after {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n  }\n}"
+    },
+    {
+      "id": "voxvault-runtime-1",
+      "location": "footer",
+      "title": "VoxVault Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 498,
+      "description": "Loads three, gsap, lenis in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "three",
+        "gsap",
+        "lenis"
+      ],
+      "code": "// VoxVault — Webflow Custom Code Runtime Bridge\n// Dependencies: three, gsap, lenis\nimport Lenis from \"https://cdn.jsdelivr.net/npm/lenis@1.3.27/+esm\";\nimport gsap from \"https://cdn.jsdelivr.net/npm/gsap@3.15.0/+esm\";\nimport * as THREE from \"https://cdn.jsdelivr.net/npm/three@0.186.1/+esm\";\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  const lenis = new Lenis({ autoRaf: true });\n  window.__openlandingLenis = lenis;\n}"
+    }
+  ]
+}

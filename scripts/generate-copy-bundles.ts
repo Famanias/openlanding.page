@@ -14,6 +14,7 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[] }
 > = {
+  voxvault: { name: "VoxVault", dependencies: ["three", "gsap", "lenis"] },
   latahbootworks: { name: "Latah Bootworks", dependencies: ["lucide-react","motion"] },
   panchro: { name: "PANCHRO", dependencies: ["lenis"] },
   ferrule: { name: "FERRULE", dependencies: ["lenis"] },
