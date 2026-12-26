@@ -4,6 +4,7 @@ Import the **Kurotaki Foundry** (Digital Experience & Technology) landing page t
 
 - **Live Reference:** https://www.openlanding.page/templates/kurotakifoundry
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/kurotakifoundry-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/kurotakifoundry
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
@@ -65,7 +66,16 @@ Create or select a Variable Collection named **`Kurotaki Foundry Tokens`**, then
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Main Landing Page** (`section-1`, mode: `native-whtml`): Fourth-generation Kanazawa architectural bronze and kinetic daylight-shutter foundry crafting sand-cast louvers, acoustic bells, and living facades.
+1. **Header (`SiteHeader.tsx`)** (`section-1`, mode: `native-whtml`): sticky architectural header with the Kurotaki Foundry wordmark, section links (`Craft`, `Aperture`, `Patina`, `Archive`), and a `Request Dossier` button that opens the slide-over dossier drawer.
+2. **Hero (`HeroSection.tsx`)** (`section-2`, mode: `native-whtml`): full-bleed dark hero showcasing bronze louvers illuminated by a warm shaft of daylight (`hero-bronze-louvers.jpg`), Kanazawa 1928 eyebrow, serif headline ("Cast metal tuned for daylight."), primary `Enter the Aperture` button, secondary `Sample plates` trigger, and coordinate footer line (`36.5613° N, 136.6562° E`).
+3. **Craft Prelude (`CraftPrelude.tsx`)** (`section-3`, mode: `native-whtml`): introduces the fourth-generation foundry ethos and key metrics (`FOUNDRY_METRICS`).
+4. **Kinetic Aperture (`KineticAperture.tsx`)** (`section-4`, mode: `native-whtml`): scroll-driven three-chapter narrative powered by pure math in `computeApertureState`:
+5. **Patina & Daylight Simulator (`PatinaSimulator.tsx`)** (`section-5`, mode: `native-whtml`): interactive architectural sample lab switching between four patinas (`PATINA_FINISHES`):
+6. **Commission Archive (`CommissionArchive.tsx`)** (`section-6`, mode: `native-whtml`): filterable index (`all`, `facade`, `acoustic`, `residence`) powered by `filterCommissions`, featuring:
+7. **Proof & Testimonial (`ProofAndTestimonial.tsx`)** (`section-7`, mode: `native-whtml`): architectural validation and studio quote.
+8. **Water Reflection Footer (`WaterReflectionFooter.tsx`)** (`section-8`, mode: `hybrid-embed`): interactive water-ripple canvas/physics driven by `addWaterRipple`, `stepWaterRipples`, and `sampleRippleDisplacement`, live Kanazawa time (`formatKanazawaTime`), and a validated dispatch email signup (`validateDispatchEmail`).
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+9. **Dossier Drawer (`DossierDrawer.tsx`)** (`section-9`, mode: `native-whtml`): accessible slide-over form for requesting bronze sample plates and technical dossiers (`fullName`, `email`, `practice`, `projectType`, `patinaId`, `timeline`, `notes`), validated via `validateDossierForm` with deterministic reference IDs from `generateDossierRef`. Clearly states the submission is stored locally for demonstration only.
 
 ---
 

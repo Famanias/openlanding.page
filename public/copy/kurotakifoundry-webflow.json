@@ -5,7 +5,7 @@
   "description": "Fourth-generation Kanazawa architectural bronze and kinetic daylight-shutter foundry crafting sand-cast louvers, acoustic bells, and living facades.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/kurotakifoundry",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/kurotakifoundry",
   "manifestUrl": "https://www.openlanding.page/copy/kurotakifoundry-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/kurotakifoundry-webflow-prompt.md",
   "variables": {
@@ -139,12 +139,75 @@
     {
       "id": "section-1",
       "index": 1,
-      "title": "Main Landing Page",
-      "summary": "Fourth-generation Kanazawa architectural bronze and kinetic daylight-shutter foundry crafting sand-cast louvers, acoustic bells, and living facades.",
+      "title": "Header (`SiteHeader.tsx`)",
+      "summary": "sticky architectural header with the Kurotaki Foundry wordmark, section links (`Craft`, `Aperture`, `Patina`, `Archive`), and a `Request Dossier` button that opens the slide-over dossier drawer.",
       "deliveryMode": "native-whtml",
-      "cssSelectors": [
-        ".foundry-slider"
-      ]
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero (`HeroSection.tsx`)",
+      "summary": "full-bleed dark hero showcasing bronze louvers illuminated by a warm shaft of daylight (`hero-bronze-louvers.jpg`), Kanazawa 1928 eyebrow, serif headline (\"Cast metal tuned for daylight.\"), primary `Enter the Aperture` button, secondary `Sample plates` trigger, and coordinate footer line (`36.5613° N, 136.6562° E`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Craft Prelude (`CraftPrelude.tsx`)",
+      "summary": "introduces the fourth-generation foundry ethos and key metrics (`FOUNDRY_METRICS`).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Kinetic Aperture (`KineticAperture.tsx`)",
+      "summary": "scroll-driven three-chapter narrative powered by pure math in `computeApertureState`:",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Patina & Daylight Simulator (`PatinaSimulator.tsx`)",
+      "summary": "interactive architectural sample lab switching between four patinas (`PATINA_FINISHES`):",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Commission Archive (`CommissionArchive.tsx`)",
+      "summary": "filterable index (`all`, `facade`, `acoustic`, `residence`) powered by `filterCommissions`, featuring:",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Proof & Testimonial (`ProofAndTestimonial.tsx`)",
+      "summary": "architectural validation and studio quote.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-8",
+      "index": 8,
+      "title": "Water Reflection Footer (`WaterReflectionFooter.tsx`)",
+      "summary": "interactive water-ripple canvas/physics driven by `addWaterRipple`, `stepWaterRipples`, and `sampleRippleDisplacement`, live Kanazawa time (`formatKanazawaTime`), and a validated dispatch email signup (`validateDispatchEmail`).",
+      "deliveryMode": "hybrid-embed",
+      "cssSelectors": [],
+      "customCodeReason": "Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script."
+    },
+    {
+      "id": "section-9",
+      "index": 9,
+      "title": "Dossier Drawer (`DossierDrawer.tsx`)",
+      "summary": "accessible slide-over form for requesting bronze sample plates and technical dossiers (`fullName`, `email`, `practice`, `projectType`, `patinaId`, `timeline`, `notes`), validated via `validateDossierForm` with deterministic reference IDs from `generateDossierRef`. Clearly states the submission is stored locally for demonstration only.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
     }
   ],
   "customCodeBlocks": [

@@ -1,0 +1,251 @@
+{
+  "slug": "aldercrumb",
+  "title": "Alder & Crumb",
+  "industry": "Digital Experience & Technology",
+  "description": "Neighborhood artisan bakery and coffee shop in Ballard, Seattle featuring today's fresh bake schedule, seasonal pastries, sourdough loaves, espresso drinks, hours, reviews, and catering inquiries.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/aldercrumb",
+  "downloadUrl": "https://www.openlanding.page/api/downloads/aldercrumb",
+  "manifestUrl": "https://www.openlanding.page/copy/aldercrumb-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/aldercrumb-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Alder & Crumb Tokens",
+    "colors": [
+      {
+        "name": "Color / Canvas",
+        "cssVar": "--color-canvas",
+        "value": "#fbf8f3",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Linen",
+        "cssVar": "--color-linen",
+        "value": "#f3ece1",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Linen Deep",
+        "cssVar": "--color-linen-deep",
+        "value": "#e9dfd0",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink",
+        "cssVar": "--color-ink",
+        "value": "#1f1915",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Soft",
+        "cssVar": "--color-ink-soft",
+        "value": "#3a3029",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Muted",
+        "cssVar": "--color-muted",
+        "value": "#615349",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule",
+        "cssVar": "--color-rule",
+        "value": "#e0d5c5",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Sage",
+        "cssVar": "--color-sage",
+        "value": "#2f4a3c",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Sage Hover",
+        "cssVar": "--color-sage-hover",
+        "value": "#243b2f",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Sage Soft",
+        "cssVar": "--color-sage-soft",
+        "value": "#e6ede8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Wheat",
+        "cssVar": "--color-wheat",
+        "value": "#a6762d",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rust",
+        "cssVar": "--color-rust",
+        "value": "#8f3d2e",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "Fraunces",
+        "fallback": "Georgia, serif",
+        "googleFont": "Fraunces"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "DM Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "DM Sans"
+      },
+      {
+        "name": "Font / DM Sans",
+        "cssVar": "--font-dm-sans",
+        "family": "DM Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "DM Sans"
+      },
+      {
+        "name": "Font / Fraunces",
+        "cssVar": "--font-fraunces",
+        "family": "Fraunces",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Fraunces"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "aldercrumb.webp",
+      "publicPath": "https://www.openlanding.page/gallery/aldercrumb.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "citrus-danish.jpg",
+      "publicPath": "https://www.openlanding.page/templates/aldercrumb/citrus-danish.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "espresso-latte.jpg",
+      "publicPath": "https://www.openlanding.page/templates/aldercrumb/espresso-latte.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-bakery.jpg",
+      "publicPath": "https://www.openlanding.page/templates/aldercrumb/hero-bakery.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "pastries-croissant.jpg",
+      "publicPath": "https://www.openlanding.page/templates/aldercrumb/pastries-croissant.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/aldercrumb/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "seeded-rye.jpg",
+      "publicPath": "https://www.openlanding.page/templates/aldercrumb/seeded-rye.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "sourdough-loaf.jpg",
+      "publicPath": "https://www.openlanding.page/templates/aldercrumb/sourdough-loaf.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Header (`Header.tsx`)",
+      "summary": "sticky editorial navigation with the Alder & Crumb wordmark, section links (`Bake Schedule`, `Seasonal Menu`, `Customer Reviews`, `Visit`), and a `Catering` action button. Collapse cleanly on mobile.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-2",
+      "index": 2,
+      "title": "Hero & Live Bake Schedule (`HeroBakeSchedule.tsx`)",
+      "summary": "full-bleed bakery photography with a legible scrim, Ballard headline, and a side-by-side interactive bake schedule panel switching between **Weekday** and **Weekend** schedules (e.g., 06:30 Butter Croissants & Pain au Chocolat, 07:30 Cardamom Buns & Citrus Danishes, 09:00 Ballard Country Sourdough Boule, plus weekend pulls). Use `getBakeSlotStatus` and `formatTime12Hour` to label each slot against the visitor's local clock. Guard `new Date()` behind a client-mount flag so Next.js prerendering (`cacheComponents`) stays clean without blocking errors.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-3",
+      "index": 3,
+      "title": "Seasonal Menu (`SeasonalMenu.tsx`)",
+      "summary": "filterable catalog across three categories (`pastries`, `sourdough`, `espresso`) and dietary tags (`vegan`, `vegetarian`, `nut-free`) powered by `filterMenuItems`:",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-4",
+      "index": 4,
+      "title": "Customer Reviews (`CustomerReviews.tsx`)",
+      "summary": "three neighborhood testimonials (Hannah Lindholm, David Okonkwo, Claire Sato) showing ordered item, role, regular-since date, and rating.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-5",
+      "index": 5,
+      "title": "Hours & Directions (`HoursDirections.tsx`)",
+      "summary": "display `STORE_HOURS` (Monday–Tuesday 7:00 AM–3:00 PM, Wednesday–Friday 6:30 AM–4:30 PM, Saturday–Sunday 7:00 AM–4:00 PM) with a live open/closed badge computed on the client via `getStoreOpenStatus`, address (`5418 Ballard Ave NW, Seattle, WA 98107`), phone, and maps link.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-6",
+      "index": 6,
+      "title": "Catering Inquiry (`CateringSection.tsx`)",
+      "summary": "interactive package selector (`pastries`, `sourdough`, `coffee`), guest count, date (with client-only `todayIso` minimum to stay prerender-safe), contact fields, live min–max price estimate from `estimateCateringRange`, and client-side validation from `validateCateringInquiry` displaying accessible inline errors and an unsent local confirmation.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    },
+    {
+      "id": "section-7",
+      "index": 7,
+      "title": "Footer (`Footer.tsx`)",
+      "summary": "dark ink (`bg-ink`) footer with brand blurb, `Explore` links with sliding underline animations, address/phone/hours, catering email, and copyright year updated inside `useEffect` (never calling `new Date()` directly during render).",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": []
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "aldercrumb-styles-1",
+      "location": "head",
+      "title": "Alder & Crumb Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 1145,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme inline {\r\n  --font-display: var(--font-fraunces), \"Georgia\", serif;\r\n  --font-sans: var(--font-dm-sans), \"system-ui\", sans-serif;\r\n\r\n  --color-canvas: #fbf8f3;\r\n  --color-linen: #f3ece1;\r\n  --color-linen-deep: #e9dfd0;\r\n  --color-ink: #1f1915;\r\n  --color-ink-soft: #3a3029;\r\n  --color-muted: #615349;\r\n  --color-rule: #e0d5c5;\r\n  --color-sage: #2f4a3c;\r\n  --color-sage-hover: #243b2f;\r\n  --color-sage-soft: #e6ede8;\r\n  --color-wheat: #a6762d;\r\n  --color-rust: #8f3d2e;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    scroll-behavior: smooth;\r\n    background-color: #fbf8f3;\r\n    color: #1f1915;\r\n  }\r\n\r\n  body {\r\n    font-family: var(--font-sans);\r\n    background-color: #fbf8f3;\r\n    color: #1f1915;\r\n    overflow-x: clip;\r\n  }\r\n\r\n  h1,\r\n  h2,\r\n  h3 {\r\n    font-family: var(--font-display);\r\n  }\r\n\r\n  button,\r\n  a,\r\n  input,\r\n  select,\r\n  textarea {\r\n    outline-offset: 2px;\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  html {\r\n    scroll-behavior: auto;\r\n  }\r\n\r\n  *,\r\n  *::before,\r\n  *::after {\r\n    animation-duration: 0.01ms !important;\r\n    animation-iteration-count: 1 !important;\r\n    transition-duration: 0.01ms !important;\r\n  }\r\n}"
+    },
+    {
+      "id": "aldercrumb-runtime-1",
+      "location": "footer",
+      "title": "Alder & Crumb Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 277,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// Alder & Crumb — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}

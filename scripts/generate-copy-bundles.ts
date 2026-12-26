@@ -14,6 +14,7 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[] }
 > = {
+  aldercrumb: { name: "Alder & Crumb", dependencies: ["lucide-react","motion"] },
   kurotakifoundry: { name: "Kurotaki Foundry", dependencies: ["lucide-react","motion"] },
   voxvault: { name: "VoxVault", dependencies: ["three", "gsap", "lenis"] },
   latahbootworks: { name: "Latah Bootworks", dependencies: ["lucide-react","motion"] },
