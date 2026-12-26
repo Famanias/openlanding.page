@@ -1,0 +1,174 @@
+{
+  "slug": "kurotakifoundry",
+  "title": "Kurotaki Foundry",
+  "industry": "Digital Experience & Technology",
+  "description": "Fourth-generation Kanazawa architectural bronze and kinetic daylight-shutter foundry crafting sand-cast louvers, acoustic bells, and living facades.",
+  "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
+  "liveUrl": "https://www.openlanding.page/templates/kurotakifoundry",
+  "downloadUrl": null,
+  "manifestUrl": "https://www.openlanding.page/copy/kurotakifoundry-webflow.json",
+  "webflowPromptUrl": "https://www.openlanding.page/copy/kurotakifoundry-webflow-prompt.md",
+  "variables": {
+    "collectionName": "Kurotaki Foundry Tokens",
+    "colors": [
+      {
+        "name": "Color / Palette 1",
+        "cssVar": "--color-palette-1",
+        "value": "#0C0B0A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 2",
+        "cssVar": "--color-palette-2",
+        "value": "#F2EDE4",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 3",
+        "cssVar": "--color-palette-3",
+        "value": "#C46A2B",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 4",
+        "cssVar": "--color-palette-4",
+        "value": "#161412",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Palette 5",
+        "cssVar": "--color-palette-5",
+        "value": "#F3F0EA",
+        "isCustomExpression": false
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "var(--font-cormorant)",
+        "fallback": "Georgia, serif"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "var(--font-jakarta)",
+        "fallback": "system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "var(--font-ibm-mono)",
+        "fallback": "ui-monospace, monospace"
+      },
+      {
+        "name": "Font / Cormorant Garamond",
+        "cssVar": "--font-cormorant-garamond",
+        "family": "Cormorant Garamond",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Cormorant Garamond"
+      },
+      {
+        "name": "Font / Plus Jakarta Sans",
+        "cssVar": "--font-plus-jakarta-sans",
+        "family": "Plus Jakarta Sans",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Plus Jakarta Sans"
+      },
+      {
+        "name": "Font / IBM Plex Mono",
+        "cssVar": "--font-ibm-plex-mono",
+        "family": "IBM Plex Mono",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "IBM Plex Mono"
+      }
+    ],
+    "sizes": []
+  },
+  "assets": [
+    {
+      "fileName": "kurotakifoundry.webp",
+      "publicPath": "https://www.openlanding.page/gallery/kurotakifoundry.webp",
+      "contentType": "image/webp",
+      "role": "Gallery preview capture"
+    },
+    {
+      "fileName": "acoustic-temple-bell.jpg",
+      "publicPath": "https://www.openlanding.page/templates/kurotakifoundry/acoustic-temple-bell.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "artisan-sand-mold.jpg",
+      "publicPath": "https://www.openlanding.page/templates/kurotakifoundry/artisan-sand-mold.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "coastal-residence-facade.jpg",
+      "publicPath": "https://www.openlanding.page/templates/kurotakifoundry/coastal-residence-facade.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "foundry-molten-pour.jpg",
+      "publicPath": "https://www.openlanding.page/templates/kurotakifoundry/foundry-molten-pour.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "hero-bronze-louvers.jpg",
+      "publicPath": "https://www.openlanding.page/templates/kurotakifoundry/hero-bronze-louvers.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "museum-daylight-gallery.jpg",
+      "publicPath": "https://www.openlanding.page/templates/kurotakifoundry/museum-daylight-gallery.jpg",
+      "contentType": "image/jpeg",
+      "role": "Template media asset"
+    },
+    {
+      "fileName": "preview-1600.webp",
+      "publicPath": "https://www.openlanding.page/templates/kurotakifoundry/preview-1600.webp",
+      "contentType": "image/webp",
+      "role": "Template media asset"
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "index": 1,
+      "title": "Main Landing Page",
+      "summary": "Fourth-generation Kanazawa architectural bronze and kinetic daylight-shutter foundry crafting sand-cast louvers, acoustic bells, and living facades.",
+      "deliveryMode": "native-whtml",
+      "cssSelectors": [
+        ".foundry-slider"
+      ]
+    }
+  ],
+  "customCodeBlocks": [
+    {
+      "id": "kurotakifoundry-styles-1",
+      "location": "head",
+      "title": "Kurotaki Foundry Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 1734,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "@theme inline {\r\n  --font-display: var(--font-cormorant), Georgia, serif;\r\n  --font-sans: var(--font-jakarta), system-ui, sans-serif;\r\n  --font-mono: var(--font-ibm-mono), ui-monospace, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    scroll-behavior: smooth;\r\n    background-color: #0c0b0a;\r\n    color: #f2ede4;\r\n  }\r\n\r\n  body {\r\n    overflow-x: clip;\r\n    font-feature-settings: \"kern\" 1, \"liga\" 1;\r\n  }\r\n\r\n  ::selection {\r\n    background-color: #c46a2b;\r\n    color: #0c0b0a;\r\n  }\r\n}\r\n\r\n/* Precision range input styling for the Daylight Angle Simulator */\r\ninput[type=\"range\"].foundry-slider {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 100%;\r\n  height: 2px;\r\n  background: rgba(22, 20, 18, 0.22);\r\n  border-radius: 9999px;\r\n  outline: none;\r\n}\r\n\r\ninput[type=\"range\"].foundry-slider::-webkit-slider-thumb {\r\n  -webkit-appearance: none;\r\n  appearance: none;\r\n  width: 20px;\r\n  height: 20px;\r\n  border-radius: 9999px;\r\n  background: #161412;\r\n  border: 2px solid #f3f0ea;\r\n  box-shadow: 0 0 0 1px rgba(22, 20, 18, 0.45);\r\n  cursor: pointer;\r\n  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;\r\n}\r\n\r\ninput[type=\"range\"].foundry-slider::-webkit-slider-thumb:hover {\r\n  transform: scale(1.12);\r\n  background: #c46a2b;\r\n}\r\n\r\ninput[type=\"range\"].foundry-slider:focus-visible::-webkit-slider-thumb {\r\n  box-shadow: 0 0 0 3px rgba(196, 106, 43, 0.45);\r\n}\r\n\r\ninput[type=\"range\"].foundry-slider::-moz-range-thumb {\r\n  width: 20px;\r\n  height: 20px;\r\n  border-radius: 9999px;\r\n  background: #161412;\r\n  border: 2px solid #f3f0ea;\r\n  box-shadow: 0 0 0 1px rgba(22, 20, 18, 0.45);\r\n  cursor: pointer;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  html {\r\n    scroll-behavior: auto;\r\n  }\r\n}"
+    },
+    {
+      "id": "kurotakifoundry-runtime-1",
+      "location": "footer",
+      "title": "Kurotaki Foundry Interactive Runtime Bridge",
+      "maxChars": 45000,
+      "charCount": 280,
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "dependencies": [
+        "motion"
+      ],
+      "code": "// Kurotaki Foundry — Webflow Custom Code Runtime Bridge\n// Dependencies: motion\nconst prefersReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif (!prefersReducedMotion) {\n  // Attach interactive stage controllers to [data-webflow-embed] containers\n}"
+    }
+  ]
+}
