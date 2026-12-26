@@ -6626,7 +6626,7 @@ Cohesive 4K shoot generated with Google's \`gemini-nano-banana-3\` (\`anchor-dar
 RAW_TEMPLATES.push({
   slug: "panchro",
   createdAt: "2026-12-26",
-  hasDownload: false,
+  hasDownload: true,
   title: "PANCHRO",
   description: "Mail-in 35mm and 120 analog film lab. Scroll scrubs a 24-frame darkroom photograph sequence from ruby safelight straight into a 5000K lightbox, paired with a live Push/Pull exposure bench, grease-pencil contact sheet, and roll slip builder.",
   category: "commerce",
