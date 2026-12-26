@@ -1,4 +1,4 @@
-import type { HoldColor } from "../climb/route";
+import type { HoldColor } from "../climb/routeData";
 
 export type CircuitId = "ladder" | "slab" | "overhang" | "roof";
 

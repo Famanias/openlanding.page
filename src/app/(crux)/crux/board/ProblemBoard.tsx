@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Picture } from "../assets";
-import { buildRoutePath } from "../climb/route";
+import { buildRoutePath } from "../climb/routeData";
 import { CIRCUITS, getCircuit, type CircuitId } from "./circuits";
 
 export function ProblemBoard() {

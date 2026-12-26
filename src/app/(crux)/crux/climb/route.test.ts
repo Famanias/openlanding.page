@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildRoutePath, clamp01, climbAt, HERO_PROBLEM, trackProgress } from "./route";
+import { buildRoutePath, clamp01, climbAt, HERO_PROBLEM, trackProgress } from "./routeData";
 
 describe("CRUX hero climb maths", () => {
   it("clamps invalid progress values safely", () => {

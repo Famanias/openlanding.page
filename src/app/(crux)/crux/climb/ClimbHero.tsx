@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Picture } from "../assets";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { publishClimbStatus } from "./bus";
-import { buildRoutePath, climbAt, HERO_PROBLEM, trackProgress } from "./route";
+import { buildRoutePath, climbAt, HERO_PROBLEM, trackProgress } from "./routeData";
 
 const ROUTE_PATH = buildRoutePath(HERO_PROBLEM);
 
