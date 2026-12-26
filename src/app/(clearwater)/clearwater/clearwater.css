@@ -145,7 +145,7 @@ html {
   background:
     linear-gradient(90deg, rgba(4, 29, 40, 0.93) 0%, rgba(5, 37, 49, 0.82) 32%, rgba(5, 35, 47, 0.24) 69%, rgba(5, 35, 47, 0.05) 100%),
     linear-gradient(0deg, rgba(2, 25, 36, 0.5), transparent 35%),
-    url("https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2400&q=85") center / cover;
+    url("/templates/clearwater/hero-bg.webp") center / cover;
   transform: scale(1.04);
   animation: herozoom 1.5s ease-out forwards;
 }
@@ -344,7 +344,7 @@ html {
   border-radius: var(--radius);
   background:
     linear-gradient(0deg, #06293644, #06293611),
-    url("https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1100&q=85") center / cover;
+    url("/templates/clearwater/intro-visual.webp") center / cover;
   position: relative;
 }
 
@@ -531,7 +531,7 @@ html {
   inset: 0;
   background:
     linear-gradient(90deg, #072c3be8 0%, #072c3bbf 49%, #072c3b45 100%),
-    url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=2200&q=85") center / cover;
+    url("/templates/clearwater/cta-bg.webp") center / cover;
 }
 
 .cta .container {
@@ -740,7 +740,7 @@ html {
   .hero::before {
     background:
       linear-gradient(90deg, #04212eea 0%, #04212eb8 50%, #04212e55 100%),
-      url("https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1600&q=85") 65% center / cover;
+      url("/templates/clearwater/hero-bg.webp") 65% center / cover;
   }
 
   .intro-grid,
