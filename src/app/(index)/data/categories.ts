@@ -58,8 +58,22 @@ export interface TemplateItem {
 export type GalleryTemplate = Omit<TemplateItem, "promptMarkdown" | "details">;
 
 export function toGalleryTemplate(template: TemplateItem): GalleryTemplate {
-  const { promptMarkdown: _promptMarkdown, details: _details, ...slim } = template;
-  return slim;
+  return {
+    slug: template.slug,
+    createdAt: template.createdAt,
+    registrationOrder: template.registrationOrder,
+    title: template.title,
+    description: template.description,
+    category: template.category,
+    categories: template.categories,
+    industry: template.industry,
+    stack: template.stack,
+    badges: template.badges,
+    previewImage: template.previewImage,
+    model: template.model,
+    ...(template.hasDownload !== undefined ? { hasDownload: template.hasDownload } : {}),
+    ...(template.archived !== undefined ? { archived: template.archived } : {}),
+  };
 }
 
 export function getTemplateCategories(template: Pick<TemplateItem, "category" | "categories">): TemplateCategory[] {
