@@ -45,9 +45,8 @@ export default function VoxVaultOgImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 78, fontWeight: 400, lineHeight: 0.96, letterSpacing: "-0.03em" }}>
-            Your face, gesture,
-            <br />
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 78, fontWeight: 400, lineHeight: 0.96, letterSpacing: "-0.03em" }}>
+            <span>Your face, gesture,</span>
             <span style={{ color: "#34D399" }}>and voice only.</span>
           </div>
           <div style={{ fontSize: 26, color: "#94A3B8", maxWidth: 820 }}>
