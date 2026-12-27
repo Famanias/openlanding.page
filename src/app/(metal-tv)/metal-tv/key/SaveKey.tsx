@@ -23,7 +23,7 @@ export function SaveKey({ size, onPress }: { size: "big" | "huge"; onPress: () =
       setDown(true);
       press.current();
     };
-    const onUp = (event: KeyboardEvent) => isKey(event) && setDown(false);
+    const onUp = (event: KeyboardEvent) => event.key === "F8" && setDown(false);
     window.addEventListener("keydown", onDown);
     window.addEventListener("keyup", onUp);
     return () => {

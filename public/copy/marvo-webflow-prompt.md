@@ -131,7 +131,8 @@ Create or select a Variable Collection named **`Marvo Tokens`**, then create the
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **The glass (hero)** (`section-1`, mode: `native-whtml`): On load an invisible finger writes WASH ME in the dust, with a ridge of dust beside every stroke and the car wash sharp through the letters. The cursor is a sponge and rubs the dust off. "Start the wash" runs the conveyor for you; any input stops it.
+1. **The glass (hero)** (`section-1`, mode: `hybrid-embed`): The first moments of one WebGL canvas that The ride continues; don't build a second one. On load an invisible finger writes WASH ME in the dust, with a ridge of dust beside every stroke and the car wash sharp through the letters. The cursor is a sponge and rubs the dust off. "Start the wash" runs the conveyor for you; any input stops it.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
 2. **The ride** (`section-2`, mode: `hybrid-embed`): Jets streak the dust down the glass under a hanging sign, "Windows up." Foam covers everything and carries "Put it in neutral." in huge letters. The brushes close, scrub, part and take the foam with them. "Breathe." The rinse, the blower, then glare.
    - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
 3. **Squeaky** (`section-3`, mode: `native-whtml`): A spotless windscreen, an empty road, one word across the sky and "Pick your wash".
@@ -153,5 +154,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Marvo Scoped Styles** (`marvo-styles-1`, placement: `head`, 22482 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **Marvo Interactive Runtime Bridge** (`marvo-runtime-1`, placement: `footer`, 342 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard.
+- **Marvo Scoped Styles** (`marvo-styles-1`, placement: `head`, 22481 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Marvo Interactive Runtime Bridge** (`marvo-runtime-1`, placement: `footer`, 342 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

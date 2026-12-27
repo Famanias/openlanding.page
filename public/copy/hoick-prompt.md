@@ -26,13 +26,13 @@ Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing p
 
 ## Sections
 
-1. **Pull the roof.** The headline stands behind the house. The handle is a slider and also works with the arrow keys.
-2. **Draw it once.** The camera climbs and a cut runs down through the house, pink wherever a wall is sliced. It stops as a floor plan with room sizes.
-3. **The build.** The plan stays behind as string on the lawn. Slab, studs, joists, rafters, boards, windows, shingles and siding arrive in the right order, and a list counts them.
-4. **Your buyer picks.** Five roofs, three coverings, four claddings, the time of day. Price and quantities follow.
-5. **They stay for dinner.** The sun goes down and the windows light up.
-6. **The walk.** Through the front door, living room, dining room, kitchen, up the stairs, into the bedroom and out over the balcony at sunrise.
-7. **Sold before it's built.** The chosen house, its price, and "Book a demo".
+1. **Pull the roof.** The headline stands behind the live 3D house. The handle is a slider and also works with the arrow keys.
+2. **Draw it once.** In the same 3D scene the camera climbs and a cut runs down through the house, pink wherever a wall is sliced. It stops as a floor plan with room sizes.
+3. **The build.** Still in 3D: the plan stays behind as string on the lawn. Slab, studs, joists, rafters, boards, windows, shingles and siding arrive in the right order, and a list counts them.
+4. **Your buyer picks.** The 3D house changes with every choice: five roofs, three coverings, four claddings, the time of day. Price and quantities follow.
+5. **They stay for dinner.** The sun goes down over the 3D scene and the windows light up.
+6. **The walk.** The 3D camera goes through the front door, living room, dining room, kitchen, up the stairs, into the bedroom and out over the balcony at sunrise.
+7. **Sold before it's built.** The chosen house in 3D, its price, and "Book a demo".
 
 ## Interactive mechanics and logic
 

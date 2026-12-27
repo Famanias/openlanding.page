@@ -48,7 +48,8 @@ const load = async (name: string) => {
   return image;
 };
 
-export async function createRenderer(canvas: HTMLCanvasElement, stage: HTMLElement): Promise<Renderer | null> {
+/** `changed` is called when pictures that were loaded later are ready, and `failed` when they can't be. */
+export async function createRenderer(canvas: HTMLCanvasElement, stage: HTMLElement, changed: () => void, failed: () => void): Promise<Renderer | null> {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" });
   if (!gl) return null;
   const program = gl.createProgram()!;
@@ -96,7 +97,8 @@ export async function createRenderer(canvas: HTMLCanvasElement, stage: HTMLEleme
 
   const loadFirst = async (which: "wide" | "tall") => {
     const images = await Promise.all(FIRST[which].map(load));
-    if (destroyed) return;
+    // The visitor may have turned the phone back in the meantime.
+    if (destroyed || which !== shape) return;
     images.forEach((image, unit) => upload(unit, image));
   };
   await loadFirst(shape);
@@ -166,23 +168,23 @@ export async function createRenderer(canvas: HTMLCanvasElement, stage: HTMLEleme
     canvas.height = Math.round(h * density);
     gl.viewport(0, 0, canvas.width, canvas.height);
     const next = isTall(w / h) ? "tall" : "wide";
-    const reshaped = Math.abs(w / h - size.aspect) > 0.01;
+    const reshaped = !writing.length || Math.abs(w / h - size.aspect) > 0.01;
     size = { w, h, aspect: w / h };
     if (next !== shape) {
       shape = next;
-      void loadFirst(next);
+      loadFirst(next).then(changed, failed);
     }
     // A phone's address bar changes the height a little; keep what has been rubbed unless the shape really changed.
     if (reshaped) prepareMask();
   };
   resize();
 
-  void (async () => {
-    const images = await Promise.all(LATER.map(load));
+  Promise.all(LATER.map(load)).then((images) => {
     if (destroyed) return;
     images.forEach((image, i) => upload(3 + i, image, LATER[i] === "foam" ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE));
     later = true;
-  })();
+    changed();
+  }).catch(failed);
 
   return {
     resize,

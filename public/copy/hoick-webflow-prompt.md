@@ -98,13 +98,20 @@ Create or select a Variable Collection named **`Hoick Tokens`**, then create the
 
 Build all text, headings, buttons, links, cards, and forms as **native editable Webflow elements** styled with reusable classes via `data_style_tool` (including `main`, `medium`, `small`, and `tiny` breakpoints plus `hover` and `focus-visible` pseudo-states). Only place WebGL/Three.js canvases, procedural shaders, or pinned scroll-scrub tracks inside scoped `HtmlEmbed` islands (`hybrid-embed`).
 
-1. **Pull the roof** (`section-1`, mode: `native-whtml`): The headline stands behind the house. The handle is a slider and also works with the arrow keys.
-2. **Draw it once** (`section-2`, mode: `native-whtml`): The camera climbs and a cut runs down through the house, pink wherever a wall is sliced. It stops as a floor plan with room sizes.
-3. **The build** (`section-3`, mode: `native-whtml`): The plan stays behind as string on the lawn. Slab, studs, joists, rafters, boards, windows, shingles and siding arrive in the right order, and a list counts them.
-4. **Your buyer picks** (`section-4`, mode: `native-whtml`): Five roofs, three coverings, four claddings, the time of day. Price and quantities follow.
-5. **They stay for dinner** (`section-5`, mode: `native-whtml`): The sun goes down and the windows light up.
-6. **The walk** (`section-6`, mode: `native-whtml`): Through the front door, living room, dining room, kitchen, up the stairs, into the bedroom and out over the balcony at sunrise.
-7. **Sold before it's built** (`section-7`, mode: `native-whtml`): The chosen house, its price, and "Book a demo".
+1. **Pull the roof** (`section-1`, mode: `hybrid-embed`): The headline stands behind the live 3D house. The handle is a slider and also works with the arrow keys.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+2. **Draw it once** (`section-2`, mode: `hybrid-embed`): In the same 3D scene the camera climbs and a cut runs down through the house, pink wherever a wall is sliced. It stops as a floor plan with room sizes.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+3. **The build** (`section-3`, mode: `hybrid-embed`): Still in 3D: the plan stays behind as string on the lawn. Slab, studs, joists, rafters, boards, windows, shingles and siding arrive in the right order, and a list counts them.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+4. **Your buyer picks** (`section-4`, mode: `hybrid-embed`): The 3D house changes with every choice: five roofs, three coverings, four claddings, the time of day. Price and quantities follow.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+5. **They stay for dinner** (`section-5`, mode: `hybrid-embed`): The sun goes down over the 3D scene and the windows light up.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+6. **The walk** (`section-6`, mode: `hybrid-embed`): The 3D camera goes through the front door, living room, dining room, kitchen, up the stairs, into the bedroom and out over the balcony at sunrise.
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
+7. **Sold before it's built** (`section-7`, mode: `hybrid-embed`): The chosen house in 3D, its price, and "Book a demo".
+   - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
 
 ---
 
@@ -120,5 +127,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Hoick Scoped Styles** (`hoick-styles-1`, placement: `head`, 22699 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **Hoick Interactive Runtime Bridge** (`hoick-runtime-1`, placement: `footer`, 423 / 45000 chars): Loads three, lenis in page footer custom code with prefers-reduced-motion guard.
+- **Hoick Scoped Styles** (`hoick-styles-1`, placement: `head`, 22908 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Hoick Interactive Runtime Bridge** (`hoick-runtime-1`, placement: `footer`, 423 / 45000 chars): Loads three, lenis in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

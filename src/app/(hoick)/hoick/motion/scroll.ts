@@ -25,6 +25,9 @@ export function smoothWheel() {
   };
 }
 
+/** Ends a scroll that was started for the visitor. */
+export const endGlide = () => stop();
+
 export function jumpTo(top: number) {
   stop();
   if (lenis) lenis.scrollTo(top, { immediate: true, force: true });

@@ -6,7 +6,7 @@ import { CLADDINGS } from "../house/cladding";
 import { FEET, feetInches, MAIN, ROOMS, squareFeet, WING } from "../house/plan";
 import { COVERS, HIGHEST, heightOf, LOWEST, mixRoof, pitch, points, ROOFS, roofState } from "../house/roof";
 import { COVERINGS } from "../house/roofing";
-import { glideTo, jumpTo, smoothWheel } from "../motion/scroll";
+import { endGlide, glideTo, jumpTo, smoothWheel } from "../motion/scroll";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { SILENT, STILL } from "../still";
 import { Dock, type Choices } from "../ui/Dock";
@@ -21,6 +21,8 @@ const BASE = "/templates/hoick";
 const PATIENCE = 8;
 /** Milliseconds for one frame, above which the page shows pictures instead. */
 const TOO_SLOW = 600;
+const SLOW = "too slow for live 3D";
+const hasWebGL = () => Boolean(document.createElement("canvas").getContext("webgl2"));
 const START: Choices = { roof: "gable", height: ROOFS.gable.height, covering: "shingle", cladding: "lap" };
 /** Hours the house shows when nothing scrolls. */
 const MORNING = 9.4;
@@ -63,6 +65,8 @@ export function Stage() {
   const [hour, setHour] = useState<number | null>(null);
   const [shownHour, setShownHour] = useState(MORNING);
   const [counted, setCounted] = useState(0);
+  // Tiles are counted by the roof while it is laid. This asks for the new count.
+  const [, recount] = useState(0);
   const wish = useRef({ choices: START, hour: null as number | null });
   const hand = useRef({ turn: 0, rise: 0, goal: 0, goalRise: 0, pull: false, last: 0 });
 
@@ -179,7 +183,7 @@ export function Stage() {
       if (wind < 0.01) wind = 0;
 
       const view = viewAt(u, vw / vh, h.turn * (walking ? 1 : m.free), h.rise * (walking ? 1 : m.free));
-      const state = [u, h.turn, h.rise, roof.height, roof.hip, ...roof.line, covering.k, cladding.k, time, stir, wind ? now : 0, h.pull].join();
+      const state = [u, h.turn, h.rise, roof.height, roof.hip, ...roof.line, covering.now, covering.k, cladding.now, cladding.k, time, stir, wind ? now : 0, h.pull].join();
       if (state === drawn) {
         slow = 0;
         return;
@@ -205,6 +209,8 @@ export function Stage() {
         inside: m.inside,
         wind,
       });
+
+      if (roof === target && s.takeoff.tiles !== tiles) recount((tiles = s.takeoff.tiles));
 
       /* the page around the picture */
       const l = s.light;
@@ -292,6 +298,7 @@ export function Stage() {
         }
       }
     };
+    let tiles = 0;
     let lastCount = -1;
     let lastRoom = -1;
     let lastHour = -1;
@@ -330,7 +337,7 @@ export function Stage() {
         probe(0);
         const speed = Math.min(...[0.01, 0.02, 0.01, 0.02].map(probe));
         // Without a graphics chip the pictures are the better page.
-        if (speed > TOO_SLOW) throw new Error("too slow for live 3D");
+        if (speed > TOO_SLOW) throw new Error(SLOW);
         made.setLevel(Math.max(made.level, speed > 45 ? 3 : speed > 26 ? 2 : speed > 15 ? 1 : 0));
         hand.current.last = performance.now();
         ro.observe(box);
@@ -341,13 +348,19 @@ export function Stage() {
       })
       .catch((error) => {
         if (process.env.NODE_ENV !== "production") console.error(error);
-        if (!cancelled) setMode("still");
+        if (cancelled) return;
+        scene.current?.dispose();
+        scene.current = null;
+        // Says whether this device can't show the house, or something broke.
+        track.current!.dataset.why = error?.message === SLOW ? "slow" : hasWebGL() ? "error" : "unsupported";
+        setMode("still");
       });
 
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
       stopWheel();
+      endGlide();
       io.disconnect();
       ro.disconnect();
       scene.current?.dispose();
@@ -410,12 +423,6 @@ export function Stage() {
   const go = (screens: number) => track.current!.getBoundingClientRect().top + window.scrollY + screens * stage.current!.clientHeight;
   const [ready, setReady] = useState<HouseScene | null>(null);
   useEffect(() => setReady(mode === "live" ? scene.current : null), [mode]);
-  // Tiles are counted by the roof while it is laid, one frame after a choice.
-  const [, again] = useState(0);
-  useEffect(() => {
-    const t = setTimeout(() => again((n) => n + 1), 700);
-    return () => clearTimeout(t);
-  }, [choices]);
   const fresh = ledger(ready, choices);
   const degrees = Math.round(pitch(roofState(choices.roof, choices.height)));
   const current = fresh[Math.max(0, counted - 1)] ?? fresh[0];

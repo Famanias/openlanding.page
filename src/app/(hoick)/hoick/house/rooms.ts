@@ -289,7 +289,7 @@ function bath(kit: Kit, when: When, lamp: AddLamp) {
     return [4.45 + Math.cos(t) * 0.42 * k, FF + 0.6 - v * 0.45, -1.7 + Math.sin(t) * 0.84 * k];
   }, { out: [0, 1, 0] });
   cupboards(kit, 1.7, 2.7, -3.6, 0.5, 0.2, 0.8, 2, "#7F958C", 1);
-  kit.look({ color: "#F7F7F4", rough: 0.15 }).turned("solid", 2.2, FF + 0.44, -3.33, [[0, 0], [0.12, 0], [0.2, 0.12], [0.19, 0.12], [0.1, 0.02], [0, 0.02]], 28);
+  kit.look({ color: "#F7F7F4", rough: 0.15 }).turned("solid", 2.2, FF + 0.8, -3.33, [[0, 0], [0.12, 0], [0.2, 0.12], [0.19, 0.12], [0.1, 0.02], [0, 0.02]], 28);
   ceilingLamp(kit, 3.2, FC, -1.9);
   lamp(ROOM.bath, 3.2, FC - 0.35, -1.9, 5);
 }

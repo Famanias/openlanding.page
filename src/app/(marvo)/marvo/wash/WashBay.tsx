@@ -25,7 +25,8 @@ export function WashBay() {
     bay.current?.style.setProperty("--dirty", `${dirtyWidth(value).toFixed(2)}%`);
     if (range.current) range.current.value = String(value);
     // Rolling back passes through "clean" too, and that must not print another ticket.
-    if (washing && isClean(value)) setCode((now) => now ?? keypadCode(Math.random()));
+    if (!isClean(value)) setCode(null);
+    else if (washing) setCode((now) => now ?? keypadCode(Math.random()));
   };
 
   const spin = () => {

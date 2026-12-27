@@ -22,7 +22,7 @@ The screen is the windscreen. You sit in the driver's seat behind filthy glass, 
 
 ## Sections
 
-1. **The glass (hero).** On load an invisible finger writes WASH ME in the dust, with a ridge of dust beside every stroke and the car wash sharp through the letters. The cursor is a sponge and rubs the dust off. "Start the wash" runs the conveyor for you; any input stops it.
+1. **The glass (hero).** The first moments of one WebGL canvas that The ride continues; don't build a second one. On load an invisible finger writes WASH ME in the dust, with a ridge of dust beside every stroke and the car wash sharp through the letters. The cursor is a sponge and rubs the dust off. "Start the wash" runs the conveyor for you; any input stops it.
 2. **The ride.** Jets streak the dust down the glass under a hanging sign, "Windows up." Foam covers everything and carries "Put it in neutral." in huge letters. The brushes close, scrub, part and take the foam with them. "Breathe." The rinse, the blower, then glare.
 3. **Squeaky.** A spotless windscreen, an empty road, one word across the sky and "Pick your wash".
 4. **How bad is it?** The yellow coupe in profile against turquoise tiles. Choose Dusty $9, Muddy $16 or Don't ask $24 (weeds on the bonnet, a nest on the roof) and the car gets that dirty. "Wash it for $16" sends the brush across; or drag it yourself. A ticket prints with a four digit gate code.

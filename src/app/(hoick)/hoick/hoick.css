@@ -846,8 +846,13 @@ a:is(:hover, :focus-visible) > .hk-logo .hk-logo-roof {
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1240px) {
+  /* Out of sight, but still the group's name for a screen reader. */
   .hk-group legend {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .hk-group {
     padding: 0 0.5rem;
@@ -898,11 +903,13 @@ a:is(:hover, :focus-visible) > .hk-logo .hk-logo-roof {
     width: min(100% - 0.6rem, 4.5rem);
     height: 2.5rem;
   }
-  .hk-options label > span {
-    display: none;
-  }
-  .hk-time > span {
-    display: block !important;
+  .hk-options label:not(.hk-time) > span {
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .hk-time {
     grid-template-columns: 1fr auto;

@@ -11,7 +11,9 @@ async function live(page: Page) {
   await page.goto(PATH);
   const track = page.locator(".hk-track");
   await expect(track).toHaveAttribute("data-mode", /live|still/, { timeout: 90_000 });
-  test.skip((await track.getAttribute("data-mode")) === "still", "This machine draws too slowly for the live house.");
+  const why = await track.getAttribute("data-why");
+  expect(why, "the live house broke while it started").not.toBe("error");
+  test.skip(why !== null, "This machine can't draw the live house fast enough.");
 }
 const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
@@ -103,6 +105,7 @@ test.describe("Hoick on a phone", () => {
     await page.locator(".hk-swatch[data-kind='cedar']").tap();
     await expect(page.locator(".hk-line--choose p")).toContainText("cedar");
     expect(await sideways(page)).toBeLessThanOrEqual(0);
+    await expect(page.getByRole("group", { name: "Walls" }).getByRole("radio", { name: "Cedar" })).toBeChecked();
   });
 });
 

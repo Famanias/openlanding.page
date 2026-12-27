@@ -139,8 +139,22 @@ const WHITE = new THREE.Color(1, 1, 1);
 /** Lets the browser breathe between the big steps, so that the page stays usable while the house is made. */
 const breathe = () => new Promise<void>((done) => setTimeout(done));
 
-export async function createHouse(canvas: HTMLCanvasElement, start: { small: boolean; choice: Choice }) {
+type Start = { small: boolean; choice: Choice };
+
+/** Makes the house. When that fails halfway, what was made so far is given back. */
+export async function createHouse(canvas: HTMLCanvasElement, start: Start) {
+  const disposables: { dispose(): void }[] = [];
+  try {
+    return await build(canvas, start, disposables);
+  } catch (error) {
+    for (const d of disposables) d.dispose();
+    throw error;
+  }
+}
+
+async function build(canvas: HTMLCanvasElement, start: Start, disposables: { dispose(): void }[]) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, stencil: true, powerPreference: "high-performance" });
+  disposables.push(renderer);
   renderer.setClearColor(0, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -150,16 +164,21 @@ export async function createHouse(canvas: HTMLCanvasElement, start: { small: boo
   const camera = new THREE.PerspectiveCamera(35, 1, 0.06, 160);
 
   const loader = new THREE.TextureLoader();
-  const pictures = Object.fromEntries(
-    await Promise.all(
+  const loads = await Promise.allSettled(
       (Object.keys(FILES) as Picture[]).map(async (name) => {
         const t = await loader.loadAsync(FILES[name]);
+        disposables.push(t);
         t.colorSpace = THREE.SRGBColorSpace;
         t.wrapS = t.wrapT = THREE.RepeatWrapping;
         t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         return [name, t] as const;
       }),
-    ),
+  );
+  const pictures = Object.fromEntries(
+    loads.map((l) => {
+      if (l.status === "rejected") throw l.reason;
+      return l.value;
+    }),
   ) as Record<Picture, THREE.Texture>;
 
   /* ---- modelling ---- */
@@ -178,7 +197,7 @@ export async function createHouse(canvas: HTMLCanvasElement, start: { small: boo
   const u = sharedUniforms(lamps);
   const sky = { uTopColor: { value: new THREE.Color() }, uEdgeColor: { value: new THREE.Color() }, uGlowColor: { value: new THREE.Color() }, uSun: { value: new THREE.Vector3(0, 1, 0) } };
   const glass = glassMaterial(u, sky);
-  const disposables: { dispose(): void }[] = [renderer, glass, ...Object.values(pictures)];
+  disposables.push(glass);
   const show = Object.fromEntries(CLADDING_STYLES.map((s) => [s, { uShow: { value: s === start.choice.cladding ? 1 : 0 }, uHide: { value: 0 } }])) as Record<CladdingStyle, { uShow: { value: number }; uHide: { value: number } }>;
 
   const tiled = { value: 1 };
@@ -543,7 +562,7 @@ export async function createHouse(canvas: HTMLCanvasElement, start: { small: boo
     vertexShader: "varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
     fragmentShader: `uniform vec3 uTopColor,uEdgeColor,uGlowColor,uFloor,uSun; uniform float uPower; varying vec3 vD;
       void main(){ vec3 d=normalize(vD); vec3 c=mix(uEdgeColor,uTopColor,pow(max(d.y,0.),.5));
-        c+=uGlowColor*pow(max(dot(d,uSun),0.),14.)*1.6*uPower; c=mix(c,uFloor,smoothstep(.02,-.08,d.y)); gl_FragColor=vec4(c,1.); }`,
+        c+=uGlowColor*pow(max(dot(d,uSun),0.),14.)*1.6*uPower; c=mix(c,uFloor,1.-smoothstep(-.08,.02,d.y)); gl_FragColor=vec4(c,1.); }`,
   });
   const domeGeometry = new THREE.SphereGeometry(10, 32, 24);
   domeScene.add(new THREE.Mesh(domeGeometry, dome));

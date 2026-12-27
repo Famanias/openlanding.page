@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 
 const BASE = "/templates/metal-tv";
 const TOOLS = [
@@ -10,7 +10,11 @@ const TOOLS = [
   { id: "send", name: "Send", line: "Shrunk to fit wherever it's going.", alt: "Prep and Share: size limits for Discord, TikTok, X, Facebook and YouTube" },
 ] as const;
 
+const never = () => () => {};
+
 export function Tools() {
+  // Without JavaScript all four screens are shown, so none of them may be inert.
+  const live = useSyncExternalStore(never, () => true, () => false);
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKeyDown = (event: KeyboardEvent) => {
@@ -44,7 +48,7 @@ export function Tools() {
       </div>
       <div className="mt-screens">
         {TOOLS.map((tool, i) => (
-          <div key={tool.id} role="tabpanel" id={`panel-${tool.id}`} aria-labelledby={`tab-${tool.id}`} className="mt-screen" data-side={Math.sign(i - active)} inert={i !== active}>
+          <div key={tool.id} role="tabpanel" id={`panel-${tool.id}`} aria-labelledby={`tab-${tool.id}`} className="mt-screen" data-side={Math.sign(i - active)} inert={live && i !== active}>
             <picture>
               <source media="(max-width: 700px)" srcSet={`${BASE}/${tool.id}-close.webp`} width={1040} height={846} />
               <img src={`${BASE}/${tool.id}.webp`} width={1728} height={960} alt={tool.alt} loading="lazy" decoding="async" draggable={false} />

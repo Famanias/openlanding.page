@@ -25,7 +25,7 @@ Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing p
 
 ## Sections
 
-1. **The stage.** Headline over the rubble and a "Rewind" key that scrolls for you. "Not" and "anymore." on either side of the standing tower. A steel F8 key. The app with "It was already recording."
+1. **The stage.** A pinned 3D crash that scrolling rewinds. Headline over the rubble and a "Rewind" key that scrolls for you. "Not" and "anymore." on either side of the standing tower. A steel F8 key. The app with "It was already recording."
 2. **Find, Cut, Hide, Send.** Four huge words as tabs over one large screenshot. The chosen word stretches from 50% to 122% width. One short line per tool.
 3. **No account, no watermark, no telemetry, no injection.** Chrome balls roll through the rows and knock the letters over. "No" stays standing.
 4. **Next time, press F8.** The robot stands on a big F8 key and jumps when you press it. "Get it on GitHub", one honest note, done.

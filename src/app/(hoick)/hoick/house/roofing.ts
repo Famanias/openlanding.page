@@ -12,7 +12,7 @@ export const COVERINGS: Record<CoveringStyle, { name: string; swatch: string }> 
 export const COVERING_STYLES = Object.keys(COVERINGS) as CoveringStyle[];
 
 /** Width of a piece and how much of it stays uncovered by the row above. Metal runs from eaves to ridge in one piece. */
-const LAY: Record<CoveringStyle, { width: number; show: number; max: number }> = {
+export const LAY: Record<CoveringStyle, { width: number; show: number; max: number }> = {
   shingle: { width: 0.25, show: 0.24, max: 5200 },
   clay: { width: 0.262, show: 0.33, max: 3600 },
   metal: { width: 0.43, show: 99, max: 260 },
@@ -84,6 +84,40 @@ export type Motion = {
 };
 
 type Slot = { mesh: THREE.InstancedMesh; side: THREE.InstancedBufferAttribute };
+
+/** The slopes of one part of the roof, each from its lower to its upper edge. */
+function slopesOf(s: RoofState, c: (typeof COVERS)[number]) {
+  const p = points(s, c);
+  const steep = (j: number) => (p[j + 1].y - p[j].y) / Math.max(0.01, p[j + 1].z - p[j].z);
+  const slopes: [(typeof p)[number], (typeof p)[number]][] = [];
+  for (let i = 0; i < 4; i++) {
+    // Neighbouring strips with the same pitch are one slope, so that its rows run through.
+    const first = i;
+    while (i < 3 && Math.abs(steep(i + 1) - steep(i)) < 0.03 && Math.abs(steep(i)) > 0.03) i++;
+    const [a, b] = [p[first], p[i + 1]];
+    slopes.push(b.y > a.y || (b.y === a.y && first < 2) ? [a, b] : [b, a]);
+  }
+  return slopes;
+}
+
+/** What the roof really takes: whole tiles, counted on the slopes they are laid on. */
+export function countTiles(s: RoofState, style: CoveringStyle) {
+  let n = 0;
+  const { width, show } = LAY[style];
+  for (const c of COVERS) {
+    const ends = c.leftIsFree ? 2 : 1;
+    for (const [lo, hi] of slopesOf(s, c)) {
+      const length = Math.hypot(hi.z - lo.z, hi.y - lo.y);
+      const rows = style === "metal" ? 1 : Math.ceil(length / show);
+      for (let r = 0; r < rows; r++) {
+        const y = lo.y + ((hi.y - lo.y) * (r + 0.5)) / rows;
+        n += Math.ceil(Math.max(0, c.x1 - c.x0 - ends * inset(s, c, y)) / width);
+      }
+    }
+    if (s.hip > 0.02) n += ends * Math.ceil((c.half * Math.hypot(s.hip * c.half, heightOf(s, c))) / (width * (style === "metal" ? 2 : show)));
+  }
+  return n;
+}
 
 /** Lays rafters, boards, tiles and ridge for any roof. Called again for every step of a change. */
 export class Roofing {
@@ -162,27 +196,7 @@ export class Roofing {
       slot.mesh.visible = on && motion.clock > WHEN.tiles;
       if (on) this.layTiles(slot, style, s, motion, style === now ? (now === before ? 0 : 1) : -1);
     }
-    this.counts.tiles = this.count(s, now);
-  }
-
-  /** What the roof really takes: whole tiles, counted on the slopes. */
-  private count(s: RoofState, style: CoveringStyle) {
-    let n = 0;
-    const { width, show } = LAY[style];
-    for (const c of COVERS) {
-      const p = points(s, c);
-      for (let i = 0; i < 4; i++) {
-        const length = Math.hypot(p[i + 1].z - p[i].z, p[i + 1].y - p[i].y);
-        const rows = style === "metal" ? 1 : Math.ceil(length / show);
-        for (let r = 0; r < rows; r++) {
-          const y = p[i].y + ((p[i + 1].y - p[i].y) * (r + 0.5)) / rows;
-          const ends = c.leftIsFree ? 2 : 1;
-          n += Math.ceil(Math.max(0, c.x1 - c.x0 - ends * inset(s, c, y)) / width);
-        }
-      }
-      if (s.hip > 0.02) n += (c.leftIsFree ? 2 : 1) * Math.ceil((c.half * Math.hypot(s.hip * c.half, heightOf(s, c))) / (width * (style === "metal" ? 2 : show)));
-    }
-    return n;
+    this.counts.tiles = countTiles(s, now);
   }
 
   private layTiles(slot: Slot, style: CoveringStyle, s: RoofState, motion: Motion, turn: -1 | 0 | 1) {
@@ -260,15 +274,8 @@ export class Roofing {
     };
 
     COVERS.forEach((c, k) => {
-      const p = points(s, c);
       const base = c.eave + ROOF_THICK;
-      for (let i = 0; i < 4; i++) {
-        // Neighbouring strips with the same pitch are one slope, so that its rows run through.
-        const steep = (j: number) => (p[j + 1].y - p[j].y) / Math.max(0.01, p[j + 1].z - p[j].z);
-        const first = i;
-        while (i < 3 && Math.abs(steep(i + 1) - steep(i)) < 0.03 && Math.abs(steep(i)) > 0.03) i++;
-        const [a, b] = [p[first], p[i + 1]];
-        const [lo, hi] = b.y > a.y || (b.y === a.y && first < 2) ? [a, b] : [b, a];
+      for (const [lo, hi] of slopesOf(s, c)) {
         const length = Math.hypot(hi.z - lo.z, hi.y - lo.y);
         if (length < 0.05) continue;
         const [uy, uz] = [(hi.y - lo.y) / length, (hi.z - lo.z) / length];

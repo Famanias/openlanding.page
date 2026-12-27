@@ -12,7 +12,8 @@ const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
 /** Scrolls the page to `top` for the visitor. Any input of their own takes over at once. */
 export function glideTo(top: number, seconds: number) {
   stopGlide();
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (calm.matches) {
     window.scrollTo({ top, behavior: "instant" });
     return;
   }
@@ -23,6 +24,7 @@ export function glideTo(top: number, seconds: number) {
   stopGlide = () => {
     cancelAnimationFrame(frame);
     for (const input of inputs) window.removeEventListener(input, stopGlide);
+    calm.removeEventListener("change", stopGlide);
     stopGlide = () => {};
   };
   const step = (now: number) => {
@@ -34,6 +36,7 @@ export function glideTo(top: number, seconds: number) {
     else stopGlide();
   };
   frame = requestAnimationFrame(step);
+  calm.addEventListener("change", stopGlide);
   // After this event, so that the click that started it doesn't end it.
   setTimeout(() => {
     for (const input of inputs) window.addEventListener(input, stopGlide, { passive: true });

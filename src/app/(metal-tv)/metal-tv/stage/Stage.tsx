@@ -15,6 +15,8 @@ const BASE = "/templates/metal-tv";
 const STRIPS = 10;
 /** This many frames in a row slower than 30 per second, and the scene gets simpler. */
 const PATIENCE = 6;
+/** The parts of the story that the styles follow. */
+const STEPS = ["headline", "answer", "key", "press", "line"] as const;
 
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 const blend = (a: number[], b: number[], k: number) => a.map((v, i) => mix(v, b[i], k)) as [number, number, number];
@@ -49,6 +51,7 @@ export function Stage() {
   useEffect(() => {
     if (reduced) return;
     const box = stage.current!;
+    const player = app.current!;
     let scene: CrashScene | undefined;
     let cancelled = false;
     let raf = 0;
@@ -107,7 +110,7 @@ export function Stage() {
       scene!.render(viewAt(m, shown, vw, vh));
 
       const css = box.style;
-      for (const name of ["headline", "answer", "key", "press", "line"] as const) css.setProperty(`--${name}`, m[name].toFixed(3));
+      for (const name of STEPS) css.setProperty(`--${name}`, m[name].toFixed(3));
       box.dataset.key = String(m.key > 0.5);
       box.dataset.opening = String(m.headline > 0.1);
       if (m.inApp > 0) {
@@ -138,10 +141,10 @@ export function Stage() {
         measure();
         // Once through the player view now, so that its shaders are ready when the key goes down.
         // The second time shows how fast this computer is, before anything moves.
-        const player = viewAt(momentAt(PLAYED), END, vw, vh);
+        const ending = viewAt(momentAt(PLAYED), END, vw, vh);
         scene.simplify(3);
-        scene.time(player);
-        const took = scene.time({ ...player, t: END - 0.1 });
+        scene.time(ending);
+        const took = scene.time({ ...ending, t: END - 0.1 });
         level = took > 45 ? 3 : took > 14 ? 1 : 0;
         scene.simplify(level);
         void strip.current!.decode().catch(() => {});
@@ -161,6 +164,11 @@ export function Stage() {
       io.disconnect();
       ro.disconnect();
       scene?.dispose();
+      // The still page must not inherit what the scene had hidden or moved.
+      for (const name of [...STEPS, "app-top"]) box.style.removeProperty(`--${name}`);
+      delete box.dataset.key;
+      delete box.dataset.opening;
+      player.removeAttribute("style");
     };
   }, [reduced]);
 

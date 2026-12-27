@@ -15,6 +15,7 @@ export function Ride() {
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const stopBelt = useRef(() => {});
   const [mode, setMode] = useState<"waiting" | "live" | "still">("waiting");
   const [caption, setCaption] = useState<Caption | null>(null);
   const [moving, setMoving] = useState(false);
@@ -26,6 +27,7 @@ export function Ride() {
     const $canvas = canvas.current!;
     let renderer: Renderer | null = null;
     let cancelled = false;
+    let failed = false;
     let raf = 0;
     let seen = true;
     let started = 0;
@@ -69,9 +71,17 @@ export function Ride() {
     };
     const lift = () => (last = null);
 
-    const fail = () => !cancelled && setMode("still");
-    createRenderer($canvas, $stage).then((made) => {
-      if (cancelled) return made?.destroy();
+    const fail = () => {
+      if (cancelled || failed) return;
+      failed = true;
+      stopBelt.current();
+      renderer?.destroy();
+      renderer = null;
+      setMode("still");
+    };
+    createRenderer($canvas, $stage, () => (dirty = true), fail).then((made) => {
+      // The graphics may have failed while the pictures were loading.
+      if (cancelled || failed) return made?.destroy();
       if (!made) return fail();
       renderer = made;
       renderer.draw(0, 0);
@@ -94,6 +104,7 @@ export function Ride() {
     raf = requestAnimationFrame(tick);
     return () => {
       cancelled = true;
+      stopBelt.current();
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
@@ -108,7 +119,8 @@ export function Ride() {
   const start = () => {
     const el = track.current!;
     const end = el.getBoundingClientRect().top + window.scrollY + stage.current!.offsetHeight * RIDE_LENGTH;
-    pull(end, RIDE_SECONDS);
+    stopBelt.current();
+    stopBelt.current = pull(end, RIDE_SECONDS);
   };
 
   return (

@@ -5,6 +5,7 @@ import { Kit, type Box } from "./house/kit";
 import { lightAt } from "./house/light";
 import { EAVE, FC, FF, GF, OUTER, ROOMS, STAIRS, without } from "./house/plan";
 import { COVERS, heightOf, HIGHEST, inset, LOWEST, mixRoof, peak, pitch, points, roofArea, roofState, STYLES, under } from "./house/roof";
+import { countTiles, LAY } from "./house/roofing";
 import { buildRooms } from "./house/rooms";
 import { buildShell } from "./house/shell";
 import { viewAt, WALK, walkAt } from "./stage/camera";
@@ -15,6 +16,14 @@ const kit = new Kit();
 const counts = buildShell(kit);
 const lamps = buildRooms(kit);
 buildGarden(kit);
+
+describe("the takeoff", () => {
+  it("counts the metal panels of a gable roof once per slope", () => {
+    // Two parts with two slopes each, and every panel runs from the eaves to the ridge.
+    const slopes = COVERS.reduce((sum, c) => sum + 2 * Math.ceil((c.x1 - c.x0) / LAY.metal.width), 0);
+    expect(countTiles(roofState("gable"), "metal")).toBe(slopes);
+  });
+});
 
 describe("the plan", () => {
   it("cuts holes without losing or doubling any wall", () => {
