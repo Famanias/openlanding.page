@@ -105,6 +105,6 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Cullet Scoped Styles (Part 1/2)** (`cullet-styles-1`, placement: `head`, 44956 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Cullet Scoped Styles (Part 1/2)** (`cullet-styles-1`, placement: `head`, 44955 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **Cullet Scoped Styles (Part 2/2)** (`cullet-styles-2`, placement: `head`, 22690 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **Cullet Interactive Runtime Bridge** (`cullet-runtime-1`, placement: `footer`, 424 / 45000 chars): Loads three, lenis in page footer custom code with prefers-reduced-motion guard.
+- **Cullet Interactive Runtime Bridge** (`cullet-runtime-1`, placement: `footer`, 424 / 45000 chars): Loads three, lenis in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

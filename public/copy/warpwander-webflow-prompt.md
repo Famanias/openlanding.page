@@ -99,5 +99,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **WARP & WANDER Scoped Styles** (`warpwander-styles-1`, placement: `head`, 3910 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **WARP & WANDER Interactive Runtime Bridge** (`warpwander-runtime-1`, placement: `footer`, 341 / 45000 chars): Loads gsap in page footer custom code with prefers-reduced-motion guard.
+- **WARP & WANDER Scoped Styles** (`warpwander-styles-1`, placement: `head`, 3909 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **WARP & WANDER Interactive Runtime Bridge** (`warpwander-runtime-1`, placement: `footer`, 341 / 45000 chars): Loads gsap in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

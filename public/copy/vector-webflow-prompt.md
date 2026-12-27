@@ -78,5 +78,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **VECTOR/90 Scoped Styles** (`vector-styles-1`, placement: `head`, 12515 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **VECTOR/90 Interactive Runtime Bridge** (`vector-runtime-1`, placement: `footer`, 346 / 45000 chars): Loads three in page footer custom code with prefers-reduced-motion guard.
+- **VECTOR/90 Scoped Styles** (`vector-styles-1`, placement: `head`, 12514 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **VECTOR/90 Interactive Runtime Bridge** (`vector-runtime-1`, placement: `footer`, 346 / 45000 chars): Loads three in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

@@ -204,7 +204,7 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Latah Bootworks Scoped Styles (Part 1/3)** (`latahbootworks-styles-1`, placement: `head`, 44968 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **Latah Bootworks Scoped Styles (Part 2/3)** (`latahbootworks-styles-2`, placement: `head`, 44989 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **Latah Bootworks Scoped Styles (Part 3/3)** (`latahbootworks-styles-3`, placement: `head`, 7450 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **Latah Bootworks Interactive Runtime Bridge** (`latahbootworks-runtime-1`, placement: `footer`, 279 / 45000 chars): Loads motion in page footer custom code with prefers-reduced-motion guard.
+- **Latah Bootworks Scoped Styles (Part 1/3)** (`latahbootworks-styles-1`, placement: `head`, 44999 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Latah Bootworks Scoped Styles (Part 2/3)** (`latahbootworks-styles-2`, placement: `head`, 44992 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Latah Bootworks Scoped Styles (Part 3/3)** (`latahbootworks-styles-3`, placement: `head`, 7408 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Latah Bootworks Interactive Runtime Bridge** (`latahbootworks-runtime-1`, placement: `footer`, 279 / 45000 chars): Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

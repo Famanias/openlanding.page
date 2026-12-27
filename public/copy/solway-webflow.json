@@ -204,10 +204,10 @@
       "location": "head",
       "title": "solway Scoped Styles",
       "maxChars": 45000,
-      "charCount": 471,
+      "charCount": 463,
       "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
       "dependencies": [],
-      "code": "@theme inline {\r\n  --font-serif: var(--font-cormorant), Georgia, \"Times New Roman\", serif;\r\n  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    background-color: #0A0B0A;\r\n    color: #F4F2EC;\r\n    scroll-behavior: smooth;\r\n  }\r\n\r\n  @media (prefers-reduced-motion: reduce) {\r\n    html {\r\n      scroll-behavior: auto;\r\n    }\r\n  }\r\n}"
+      "code": ":root {\r\n  --font-serif: var(--font-cormorant), Georgia, \"Times New Roman\", serif;\r\n  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    background-color: #0A0B0A;\r\n    color: #F4F2EC;\r\n    scroll-behavior: smooth;\r\n  }\r\n\r\n  @media (prefers-reduced-motion: reduce) {\r\n    html {\r\n      scroll-behavior: auto;\r\n    }\r\n  }\r\n}"
     },
     {
       "id": "solway-runtime-1",
@@ -215,7 +215,7 @@
       "title": "solway Interactive Runtime Bridge",
       "maxChars": 45000,
       "charCount": 270,
-      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.",
       "dependencies": [
         "motion"
       ],

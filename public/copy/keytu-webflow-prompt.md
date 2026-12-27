@@ -142,5 +142,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **KEYTU Scoped Styles** (`keytu-styles-1`, placement: `head`, 23611 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **KEYTU Interactive Runtime Bridge** (`keytu-runtime-1`, placement: `footer`, 422 / 45000 chars): Loads gsap, lenis, motion in page footer custom code with prefers-reduced-motion guard.
+- **KEYTU Scoped Styles** (`keytu-styles-1`, placement: `head`, 23610 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **KEYTU Interactive Runtime Bridge** (`keytu-runtime-1`, placement: `footer`, 422 / 45000 chars): Loads gsap, lenis, motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

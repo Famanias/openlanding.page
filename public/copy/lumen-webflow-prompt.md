@@ -115,4 +115,4 @@ Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked
 
 - **LUMEN Scoped Styles (Part 1/2)** (`lumen-styles-1`, placement: `head`, 44914 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **LUMEN Scoped Styles (Part 2/2)** (`lumen-styles-2`, placement: `head`, 6403 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **LUMEN Interactive Runtime Bridge** (`lumen-runtime-1`, placement: `footer`, 503 / 45000 chars): Loads three, gsap, motion, lenis in page footer custom code with prefers-reduced-motion guard.
+- **LUMEN Interactive Runtime Bridge** (`lumen-runtime-1`, placement: `footer`, 503 / 45000 chars): Loads three, gsap, motion, lenis in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

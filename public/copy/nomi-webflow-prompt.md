@@ -137,4 +137,4 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
 - **NOMI Scoped Styles (Part 1/2)** (`nomi-styles-1`, placement: `head`, 44901 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **NOMI Scoped Styles (Part 2/2)** (`nomi-styles-2`, placement: `head`, 10833 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **NOMI Scoped Styles (Part 2/2)** (`nomi-styles-2`, placement: `head`, 11197 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.

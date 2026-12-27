@@ -149,10 +149,10 @@
       "location": "head",
       "title": "weft Scoped Styles",
       "maxChars": 45000,
-      "charCount": 844,
+      "charCount": 836,
       "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
       "dependencies": [],
-      "code": "@theme inline {\n  --font-sans: var(--font-manrope), \"Manrope\", ui-sans-serif, system-ui, sans-serif;\n  --font-mono: var(--font-ibm-plex-mono), \"IBM Plex Mono\", ui-monospace, SFMono-Regular, monospace;\n}\n\n@layer base {\n  html {\n    scroll-behavior: smooth;\n    background-color: #ffffff;\n    color: #11131a;\n    scrollbar-color: #cbd5e1 transparent;\n    scrollbar-width: thin;\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    html {\n      scroll-behavior: auto;\n    }\n  }\n\n  body {\n    background-color: #ffffff;\n    color: #11131a;\n    caret-color: #4f46e5;\n    -webkit-font-smoothing: antialiased;\n    -moz-osx-font-smoothing: grayscale;\n  }\n\n  ::selection {\n    background-color: #e0e7ff;\n    color: #11131a;\n  }\n\n  :focus-visible {\n    outline: 2px solid #4f46e5;\n    outline-offset: 2px;\n  }\n\n  a {\n    text-underline-offset: 3px;\n  }\n}"
+      "code": ":root {\n  --font-sans: var(--font-manrope), \"Manrope\", ui-sans-serif, system-ui, sans-serif;\n  --font-mono: var(--font-ibm-plex-mono), \"IBM Plex Mono\", ui-monospace, SFMono-Regular, monospace;\n}\n\n@layer base {\n  html {\n    scroll-behavior: smooth;\n    background-color: #ffffff;\n    color: #11131a;\n    scrollbar-color: #cbd5e1 transparent;\n    scrollbar-width: thin;\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    html {\n      scroll-behavior: auto;\n    }\n  }\n\n  body {\n    background-color: #ffffff;\n    color: #11131a;\n    caret-color: #4f46e5;\n    -webkit-font-smoothing: antialiased;\n    -moz-osx-font-smoothing: grayscale;\n  }\n\n  ::selection {\n    background-color: #e0e7ff;\n    color: #11131a;\n  }\n\n  :focus-visible {\n    outline: 2px solid #4f46e5;\n    outline-offset: 2px;\n  }\n\n  a {\n    text-underline-offset: 3px;\n  }\n}"
     },
     {
       "id": "weft-runtime-1",
@@ -160,7 +160,7 @@
       "title": "weft Interactive Runtime Bridge",
       "maxChars": 45000,
       "charCount": 268,
-      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.",
       "dependencies": [
         "motion"
       ],

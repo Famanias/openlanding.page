@@ -116,10 +116,10 @@
       "location": "head",
       "title": "DITHER//CITY Scoped Styles",
       "maxChars": 45000,
-      "charCount": 947,
+      "charCount": 939,
       "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
       "dependencies": [],
-      "code": "@theme inline {\n  --font-display: var(--font-doto), ui-monospace, monospace;\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;\n}\n\nhtml,\nbody {\n  margin: 0;\n  padding: 0;\n  width: 100%;\n  height: 100%;\n  background-color: #0A0B09;\n  color: #EEEBD8;\n  overflow: hidden;\n}\n\n/* Custom hairline range sliders for developer inspection dock */\ninput[type=\"range\"].dither-slider {\n  -webkit-appearance: none;\n  appearance: none;\n  background: rgba(211, 208, 186, 0.16);\n  height: 2px;\n  border-radius: 1px;\n  outline: none;\n}\n\ninput[type=\"range\"].dither-slider::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  appearance: none;\n  width: 10px;\n  height: 10px;\n  background: #A8F23A;\n  border: 1px solid #0A0B09;\n  cursor: pointer;\n}\n\ninput[type=\"range\"].dither-slider::-moz-range-thumb {\n  width: 10px;\n  height: 10px;\n  background: #A8F23A;\n  border: 1px solid #0A0B09;\n  border-radius: 0;\n  cursor: pointer;\n}"
+      "code": ":root {\n  --font-display: var(--font-doto), ui-monospace, monospace;\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;\n}\n\nhtml,\nbody {\n  margin: 0;\n  padding: 0;\n  width: 100%;\n  height: 100%;\n  background-color: #0A0B09;\n  color: #EEEBD8;\n  overflow: hidden;\n}\n\n/* Custom hairline range sliders for developer inspection dock */\ninput[type=\"range\"].dither-slider {\n  -webkit-appearance: none;\n  appearance: none;\n  background: rgba(211, 208, 186, 0.16);\n  height: 2px;\n  border-radius: 1px;\n  outline: none;\n}\n\ninput[type=\"range\"].dither-slider::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  appearance: none;\n  width: 10px;\n  height: 10px;\n  background: #A8F23A;\n  border: 1px solid #0A0B09;\n  cursor: pointer;\n}\n\ninput[type=\"range\"].dither-slider::-moz-range-thumb {\n  width: 10px;\n  height: 10px;\n  background: #A8F23A;\n  border: 1px solid #0A0B09;\n  border-radius: 0;\n  cursor: pointer;\n}"
     },
     {
       "id": "dither-city-runtime-1",
@@ -127,7 +127,7 @@
       "title": "DITHER//CITY Interactive Runtime Bridge",
       "maxChars": 45000,
       "charCount": 276,
-      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.",
       "dependencies": [
         "motion"
       ],

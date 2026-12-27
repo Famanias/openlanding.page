@@ -5,7 +5,7 @@
   "description": "Mail-in 35mm and 120 analog film lab. Scroll scrubs a 24-frame darkroom photograph sequence from ruby safelight straight into a 5000K lightbox, paired with a live Push/Pull exposure bench, grease-pencil contact sheet, and roll slip builder.",
   "stack": "Next.js 16 · React 19 · Lenis · Plain CSS",
   "liveUrl": "https://www.openlanding.page/templates/panchro",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/panchro",
   "manifestUrl": "https://www.openlanding.page/copy/panchro-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/panchro-webflow-prompt.md",
   "variables": {
@@ -1163,7 +1163,7 @@
       "title": "PANCHRO Interactive Runtime Bridge",
       "maxChars": 45000,
       "charCount": 344,
-      "description": "Loads lenis in page footer custom code with prefers-reduced-motion guard.",
+      "description": "Loads lenis in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.",
       "dependencies": [
         "lenis"
       ],

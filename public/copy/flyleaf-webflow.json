@@ -222,10 +222,10 @@
       "location": "head",
       "title": "flyleaf Scoped Styles",
       "maxChars": 45000,
-      "charCount": 1098,
+      "charCount": 1090,
       "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
       "dependencies": [],
-      "code": "@theme inline {\r\n  --font-serif: var(--font-newsreader), Georgia, \"Times New Roman\", serif;\r\n  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    scroll-behavior: smooth;\r\n    background-color: #fbfbf8;\r\n    color: #15362b;\r\n  }\r\n\r\n  body {\r\n    background-color: #fbfbf8;\r\n    color: #15362b;\r\n    font-family: var(--font-sans);\r\n    -webkit-font-smoothing: antialiased;\r\n    -moz-osx-font-smoothing: grayscale;\r\n  }\r\n}\r\n\r\n.sage-dot-grid {\r\n  background-color: #e6efea;\r\n  background-image: radial-gradient(rgba(21, 54, 43, 0.09) 1px, transparent 1px);\r\n  background-size: 16px 16px;\r\n}\r\n\r\n.sage-dot-grid-frosted {\r\n  background-color: rgba(230, 239, 234, 0.82);\r\n  background-image: radial-gradient(rgba(21, 54, 43, 0.09) 1px, transparent 1px);\r\n  background-size: 16px 16px;\r\n}\r\n\r\n.sage-soft-grid {\r\n  background-color: #eef3f0;\r\n  background-image: radial-gradient(rgba(21, 54, 43, 0.065) 1px, transparent 1px);\r\n  background-size: 18px 18px;\r\n}"
+      "code": ":root {\r\n  --font-serif: var(--font-newsreader), Georgia, \"Times New Roman\", serif;\r\n  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    scroll-behavior: smooth;\r\n    background-color: #fbfbf8;\r\n    color: #15362b;\r\n  }\r\n\r\n  body {\r\n    background-color: #fbfbf8;\r\n    color: #15362b;\r\n    font-family: var(--font-sans);\r\n    -webkit-font-smoothing: antialiased;\r\n    -moz-osx-font-smoothing: grayscale;\r\n  }\r\n}\r\n\r\n.sage-dot-grid {\r\n  background-color: #e6efea;\r\n  background-image: radial-gradient(rgba(21, 54, 43, 0.09) 1px, transparent 1px);\r\n  background-size: 16px 16px;\r\n}\r\n\r\n.sage-dot-grid-frosted {\r\n  background-color: rgba(230, 239, 234, 0.82);\r\n  background-image: radial-gradient(rgba(21, 54, 43, 0.09) 1px, transparent 1px);\r\n  background-size: 16px 16px;\r\n}\r\n\r\n.sage-soft-grid {\r\n  background-color: #eef3f0;\r\n  background-image: radial-gradient(rgba(21, 54, 43, 0.065) 1px, transparent 1px);\r\n  background-size: 18px 18px;\r\n}"
     },
     {
       "id": "flyleaf-runtime-1",
@@ -233,7 +233,7 @@
       "title": "flyleaf Interactive Runtime Bridge",
       "maxChars": 45000,
       "charCount": 271,
-      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.",
       "dependencies": [
         "motion"
       ],

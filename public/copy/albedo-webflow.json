@@ -148,10 +148,10 @@
       "location": "head",
       "title": "albedo Scoped Styles",
       "maxChars": 45000,
-      "charCount": 381,
+      "charCount": 373,
       "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
       "dependencies": [],
-      "code": "@theme inline {\r\n  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    background-color: #F4F6F9;\r\n    color: #17191C;\r\n  }\r\n\r\n  button:not(:disabled),\r\n  [role=\"button\"]:not([aria-disabled=\"true\"]),\r\n  a[href] {\r\n    cursor: pointer;\r\n  }\r\n}"
+      "code": ":root {\r\n  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;\r\n  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    background-color: #F4F6F9;\r\n    color: #17191C;\r\n  }\r\n\r\n  button:not(:disabled),\r\n  [role=\"button\"]:not([aria-disabled=\"true\"]),\r\n  a[href] {\r\n    cursor: pointer;\r\n  }\r\n}"
     },
     {
       "id": "albedo-runtime-1",
@@ -159,7 +159,7 @@
       "title": "albedo Interactive Runtime Bridge",
       "maxChars": 45000,
       "charCount": 270,
-      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.",
       "dependencies": [
         "motion"
       ],

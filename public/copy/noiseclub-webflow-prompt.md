@@ -143,5 +143,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **NOISE CLUB Scoped Styles** (`noiseclub-styles-1`, placement: `head`, 3201 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **NOISE CLUB Interactive Runtime Bridge** (`noiseclub-runtime-1`, placement: `footer`, 419 / 45000 chars): Loads gsap, lenis in page footer custom code with prefers-reduced-motion guard.
+- **NOISE CLUB Scoped Styles** (`noiseclub-styles-1`, placement: `head`, 3200 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **NOISE CLUB Interactive Runtime Bridge** (`noiseclub-runtime-1`, placement: `footer`, 419 / 45000 chars): Loads gsap, lenis in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.
