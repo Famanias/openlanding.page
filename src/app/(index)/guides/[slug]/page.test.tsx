@@ -49,6 +49,8 @@ describe("/guides/[slug] buyer-word guides", () => {
     expect(html).toContain('"@id":"https://www.openlanding.page/#author-famanias"');
     expect(html).toContain('"@type":"Organization"');
     expect(html).toContain('"@type":"FAQPage"');
+    expect(html).toContain('<table class="editorial-table">');
+    expect(html).toContain('<p class="editorial-table-source">Source: OpenLandingPage live template registry, verified December 2026.</p>');
 
     const figmaGuideHtml = renderToStaticMarkup(await GuidePage(params("free-html-to-figma")));
     expect(figmaGuideHtml).toContain('href="/figma-plugin"');
@@ -57,6 +59,8 @@ describe("/guides/[slug] buyer-word guides", () => {
       await GuidePage(params("threejs-gsap-nextjs-landing-pages")),
     );
     expect(threeGuideHtml).toContain('href="/landing-page-templates/category/threejs"');
+    expect(threeGuideHtml).toContain('<table class="editorial-table">');
+    expect(threeGuideHtml).toContain('<p class="editorial-table-source">Source: OpenLandingPage live template registry, verified December 2026.</p>');
   });
 
   it("404s for unknown guide slugs on generateMetadata and GuidePage", async () => {

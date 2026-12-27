@@ -41,6 +41,7 @@ describe("/vs/[slug] comparison pages", () => {
     expect(html).toContain('<time dateTime="2026-12-03">December 3, 2026</time>');
     expect(html).toContain("By Famanias");
     expect(html).toContain("<table");
+    expect(html).toContain('<p class="editorial-table-source">Source: OpenLandingPage catalog &amp; Cruip (cruip.com) official pricing and docs, verified December 2026.</p>');
     expect(html).toMatch(/<h2 id="vs-when-heading">Which should you choose\?<\/h2><\/div><p class="catalog-intro">[^<]+<\/p>/);
     expect(html).toContain("When Cruip is the better choice");
     expect(html).toContain("When OpenLandingPage is the better choice");

@@ -99,6 +99,9 @@ export default async function PricingPage() {
               ))}
             </tbody>
           </table>
+          <p className="editorial-table-source">
+            Source: OpenLandingPage live template registry &amp; MIT license terms, verified December 2026.
+          </p>
         </div>
       </section>
 
@@ -130,6 +133,9 @@ export default async function PricingPage() {
               ))}
             </tbody>
           </table>
+          <p className="editorial-table-source">
+            Source: OpenLandingPage catalog &amp; official vendor pricing pages, verified December 2026.
+          </p>
         </div>
       </section>
 

@@ -122,6 +122,9 @@ export default async function ComparisonPage({ params }: { params: ComparisonPar
               ))}
             </tbody>
           </table>
+          <p className="editorial-table-source">
+            Source: OpenLandingPage catalog &amp; {page.competitorName} ({page.competitorDomain}) official pricing and docs, verified December 2026.
+          </p>
         </div>
       </section>
 
