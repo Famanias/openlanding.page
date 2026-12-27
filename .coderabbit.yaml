@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  profile: "chill"
+  auto_review:
+    enabled: true
+    drafts: false
+    # Lists branches to review *in addition to* the default branch (master).
+    # Empty means only PRs targeting master are auto-reviewed.
+    base_branches: []
+  path_filters:
+    - "!bun.lock"
+    - "!skills-lock.json"
+    - "!.next/**"
+    - "!out/**"
+    - "!dist-cloudflare/**"
+    - "!cloudflare/generated/**"
+    - "!figma-plugin/dist/**"
+    - "!public/copy/shopify-runtime/vendor/**"
