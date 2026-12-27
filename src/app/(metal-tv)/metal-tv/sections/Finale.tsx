@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SaveKey } from "../key/SaveKey";
 import { announceSave } from "../key/save";
-import { REPOSITORY } from "../links";
+import { DOWNLOAD, REPOSITORY } from "../links";
 
 export function Finale() {
   const [jump, setJump] = useState(0);
@@ -30,11 +30,11 @@ export function Finale() {
         </div>
         <SaveKey size="huge" onPress={press} />
       </div>
-      <a href={REPOSITORY} className="mt-key mt-key--large">
-        <span>Get it on GitHub</span>
+      <a href={DOWNLOAD} className="mt-key mt-key--large">
+        <span>Download for Windows</span>
       </a>
       <p className="mt-small">
-        Free and open source for Windows 10 and 11, under the MIT licence. The first ready-made download isn’t out yet, but the code is. The games in these clips are made up.
+        Free for Windows 10 and 11, and open source under the MIT licence. The <a href={REPOSITORY}>code is on GitHub</a>. The games in these clips are made up.
       </p>
     </footer>
   );

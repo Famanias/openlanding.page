@@ -67,5 +67,4 @@ With reduced motion, without JavaScript or without WebGL, `still.ts` replaces th
 
 ## Before use as the real site
 
-1. When the first release is out, point the buttons in `links.ts` to the download and shorten the note in `sections/Finale.tsx`.
-2. Take the screenshots again when the app changes.
+1. Take the screenshots again when the app changes.
