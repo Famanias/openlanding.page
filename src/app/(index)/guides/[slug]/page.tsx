@@ -120,6 +120,33 @@ export default async function GuidePage({ params }: { params: GuideParams }) {
               <code>{section.code}</code>
             </pre>
           )}
+          {section.table && (
+            <div className="editorial-table-wrap">
+              <table className="editorial-table">
+                <caption className="editorial-table-caption">{section.table.caption}</caption>
+                <thead>
+                  <tr>
+                    {section.table.columns.map((column) => (
+                      <th key={column} scope="col">
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr key={row[0]}>
+                      <th scope="row">{row[0]}</th>
+                      {row.slice(1).map((cell, index) => (
+                        <td key={`${row[0]}-${index}`}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="editorial-table-source">{section.table.source}</p>
+            </div>
+          )}
           {section.links && section.links.length > 0 && (
             <ul className="category-links-list">
               {section.links.map((item) => (

@@ -2,7 +2,7 @@ import type { TemplateDetails } from "./categories";
 import type { TemplateSlug } from "./templates";
 
 /**
- * Editorial details for the 35 highest-search-intent template detail pages.
+ * Editorial details for the 44 highest-search-intent and cluster-eliminating template detail pages.
  * Every bestFor, section list, and visual note is grounded in the template's source and rebuild prompt.
  */
 export const TEMPLATE_DETAILS: Partial<Record<TemplateSlug, TemplateDetails>> = {
@@ -503,5 +503,129 @@ export const TEMPLATE_DETAILS: Partial<Record<TemplateSlug, TemplateDetails>> = 
     ],
     visualNotes:
       "High-key eight-color optical palette (#0F1117 ink, #F4F5F8 paper, #FFFFFF white, #525866 slate, #9AA1B2 mist, #DCE8FF haze, #2563EB cobalt, #10B981 emerald) plus six spectral dispersion stops, pairing Inter Tight, Inter, and Geist Mono, driven by Three.js WebGL shaders, native ScrollDirector rAF progress, and Lenis smooth scroll.",
+  },
+  aurel: {
+    bestFor:
+      "Independent luxury watchmakers, haute horology ateliers, and flagship mechanical timepiece launches showcasing exploded calibre anatomy, macro material studies, and private-viewing inquiries.",
+    sections: [
+      "Fixed 72px–82px translucent header with AUREL wordmark, 4 chapter links (Collections, Savoir-Faire, Manifesto, Atelier), and an accessible chapter index drawer",
+      "Full-viewport Calibration Hero framed by 180-tick SVG calibration rings (CalibrationField), a 3D pointer-tilting floating watch stage (WatchStage), and Calibre AU-01 reserve/edition callouts",
+      "Asymmetric Collection Introduction (#collections) pairing a 6-row ORIGIN_SPECS definition list with a scroll-scrubbed circular clip-path still-life reveal",
+      "Exploded Calibre Anatomy inspector (#anatomy) overlaying an SVG metrology reticle and 4 interactive numbered pins (Escapement, Balance, Gear Train, Bridges) synced to a keyboard-navigable tablist",
+      "Material & Study Gallery (#gallery) with 3 cross-fading macro slides (Dial, Case, Movement), swipe and arrow-key navigation, progress bar, and a 4-column specification rail",
+      "Full-bleed GSAP-parallax Atelier chapter (#savoir-faire) and Manifesto statement (#manifesto) with rotating calibration rings and staggered word reveal",
+      "Private Viewing section and local-validated inquiry dialog (#private-viewing) returning a demo confirmation summary, plus an editorial footer with back-to-top anchor",
+    ],
+    visualNotes:
+      "Architectural Swiss-atelier obsidian palette (#0A0B0D obsidian stage, #111317 soft graphite, #23272B dark metal, #F0ECE5 ivory ink, #C7CDD2 silver, #89919A muted slate, #9DB8C9 steel ice, #374047 hairlines) pairing Cormorant Garamond, Manrope, and IBM Plex Mono with GSAP ScrollTrigger choreography and reduced-motion fallbacks.",
+  },
+  "dither-city": {
+    bestFor:
+      "Creative studios, sci-fi game launches, developer platforms, and WebGL showcases wanting a full-viewport Bayer-dithered brutalist megacity hero background with live shader inspection.",
+    sections: [
+      "Top dark-gradient bar with OpenLanding / Sector 09 label and an accessible Hide/Show Overlay toggle",
+      "Left-zone HeroOverlay preserving 35–40% dark negative space for the Doto display headline (DITHER//CITY), descriptive copy, and Inspect Shader Controls trigger",
+      "Deterministic procedural Three.js / React Three Fiber megacity (BuildingGenerator seed 204907) across 6 architectural tower classes merged into 5 buffers behind a tilted 3D ringed planet and atmospheric haze",
+      "Single-pass fullscreen GLSL lithograph post-processor combining 5-stop 8×8 ordered Bayer dithering, rotated 45° dual-polarity halftone screening, paper grain, and 30° acid-green architectural seam glows",
+      "Collapsible bottom-right SceneDebugPanel inspector showing live FPS, draw calls, and triangle telemetry alongside Reset Camera, 6 feature toggles, 8 shader sliders, and 4 render-quality tiers",
+    ],
+    visualNotes:
+      "Five-stop monochrome lithograph print ramp (#0A0B09 near-black, #232520 charcoal, #50524A dark gray, #D3D0BA aged paper, #EEEBD8 bone white) punctuated by selective #A8F23A acid-green architectural seams, pairing Doto display type with IBM Plex Mono, React Three Fiber, Motion, and DPR-capped visibility pausing.",
+  },
+  elsewhere: {
+    bestFor:
+      "Off-grid cabin retreats, eco-hospitality lodges, and slow-travel properties wanting an atmospheric scroll-driven arrival sequence with seasonal daylight calculators and stay estimators.",
+    sections: [
+      "Fixed fog-plank Header with gable-and-lit-door mark, sliding amber nav indicator, live distance-to-door and 4-to-0 bar signal readout, Hold the cabin CTA, and clip-path mobile menu",
+      "Sticky Overlook Hero framing a full-bleed misty valley photograph with percentage-anchored cabin tag, drifting foreground fir boughs, magnetic Start walking button, and 3 trail facts (1,900 m, 35 min, 0 bars)",
+      "The Walk In forest chapter pairing a zooming pinned mossy-steps photograph and dotted amber progress line with 5 waypoint posts (0 m Road's end to 1,900 m The door)",
+      "400svh Threshold signature stage zooming through the cabin's lit glass doorway into the warm pine interior while foreground boughs part and three caption planks cross-fade",
+      "The Room pine inventory listing 8 essentials, 4 count-up figures, struck-through absences (No router, No television, No clock), and a drifting amenities band",
+      "Three Seasons switcher combining Green/Amber/White radio plates with a 12-month ruler computing astronomical daylight hours, temperatures, firewood needs, and nightly rates",
+      "Tilted lamplight Logbook entries, Stay quote panel (2–7 nights, 1–2 guests) paired with a client-validated Hold form issuing a local EW-XXXXXX key tag, and charcoal footer",
+    ],
+    visualNotes:
+      "Cool-to-warm trail progression (#E4E7E1 mist, #F4F5F1 fog sign boards, #1F2D27 fir forest, #E9D6B4 warm pine interior, #191B18 char ink, #525C54 stone, #F0A64A amber trail blaze) pairing National Park routed-sign headings with Spectral serif body and Reddit Mono distances, driven by a single-rAF WalkEngine and Lenis.",
+  },
+  midcourt: {
+    bestFor:
+      "Youth, high school, and adult basketball tournament circuits, regional sports leagues, and athletic event organizers needing live brackets, court schedules, team registration, and sponsor/vendor intake.",
+    sections: [
+      "Dark-arena Hero & Upcoming Spotlight with MaskedLines headline, magnetic Register CTA, court-blueprint visual, 3 event spotlight cards pre-selecting registration, and a scroll-driven Quarter Rail (Q1–Q4 + OT)",
+      "Filterable 2026 Alderport Metro tournament calendar (All, Youth, High School, Adult Open), native Printable Tournament Flyer dialog with .txt download, and Dark Tunnel Command Board with an interactive 8-team cascade-clearing Championship Bracket and CT-01–CT-04 Court Schedule",
+      "Team & Coach Registration form with live Open/Closing-Soon/Closed status switcher, sticky fee calculator applying automatic $25 multi-team discounts, and deterministic MCT-2026-XXXX downloadable .txt receipt",
+      "Sponsorship showcase featuring 6 Alderport Metro partner crests, 4 TiltCard sponsorship tiers (Title Court through Community Supporter), and a synced Sponsorship Application form",
+      "Past Tournaments & Media Gallery with champions strip, filterable photo/video storyboard, keyboard-accessible native Media Lightbox, and Past Tournament Archives accordion",
+      "About Midcourt Circuit metrics (340+ teams, 1,120+ games, 28 districts, 4 courts), leadership grid, 3 concourse Vendor Booth packages with application form, and Contact/Arena footer",
+    ],
+    visualNotes:
+      "Strict eight-color arena scoreboard system (#0B1220 arena, #131E33 tunnel, #F2F4F7 chalk, #FFFFFF white, #4E5D75 steel, #F07A1F hardwood orange, #157A4F open green, #C92A2A validation/closed red) pairing Antonio uppercase display type, Epilogue body copy, and Kode Mono tabular clocks with native <dialog> overlays and Lenis.",
+  },
+  nicopark: {
+    bestFor:
+      "Independent industrial designers, hardware-software product designers, and creative technologists presenting physical device schematics, interactive companion demos, and tactile case studies.",
+    sections: [
+      "Sticky Header with spinning 8-spoke asterisk mark, section links (Work, Playground, About, Notes), magnetic Connect CTA, and mobile menu drawer",
+      "Interactive Hero ('DESIGN SHOULD FEEL GOOD') combining a 3D pointer-tilt stage, working mini music player, modular tactile switches, and quick inspection anchors",
+      "Selected Work (01–03) featuring LOOP audio hardware, FORMA workspace, and KINDRED brand system, each opening a full-screen interactive case study modal",
+      "LOOP Anatomy exploded-assembly stage with a 0–100% explode slider and 5-layer inspector (Cover, Dial, PCB, Buttons, USB-C)",
+      "Interactive LOOP App companion preview with live waveform visualizer, playback controls, and track switcher",
+      "Four-phase tactile Process methodology, interactive Playground (parametric 8-pointed asterisk geometry generator and dial lab), studio About & editorial Notes, and scope-selected validated inquiry form/footer",
+    ],
+    visualNotes:
+      "Machined tactile stationery palette (#F8F7F2 warm canvas, #191919 ink, #222222 2px outlines, #3049F0 signature cobalt, #FF735D signal coral, #F7E36B butter yellow, #D5C8FC lavender mist, #515151 slate) pairing Anton and Barlow Condensed display labels with Plus Jakarta Sans body and JetBrains Mono specs, animated with Motion spring easing.",
+  },
+  voxvault: {
+    bestFor:
+      "Privacy-first security apps, offline password managers, mobile cryptographic vaults, and zero-trust developer tools demonstrating local-only biometric and encryption guarantees.",
+    sections: [
+      "Floating frosted-glass navbar with shield mark, pulsing OFFLINE · 0 NET status pill, numbered scroll-spy anchors (01 Architecture, 02 Air-Gap, 03 Lifecycle), and Air-Gap Check / Get VoxVault CTAs",
+      "Hero ('Your face, gesture, and voice only.') staged above a Three.js 3D geodesic vault core wrapped in twin gyroscopic rings and emerald embers responding to mouse tilt and scroll velocity",
+      "Hover-pausing infinite security ticker marquee followed by a 5-card forest asymmetric bento studio (Simultaneous 3-Factor Gate, Instant Local Scoring, Zero-Permission Import cycler, Web Crypto Password Forge with clipboard toast, and AES-256-GCM Cipher Strip toggle)",
+      "Air-Gap audit band (#airgap) featuring an interactive verifyReleaseMergedManifest 6-row terminal checker with progress bar and verdict badge alongside obsidian login-peek and .env / BIP-39 recovery cards",
+      "Scroll-scrubbed 4-step lifecycle timeline (#steps) with topographic contour SVG, rotating reticle, live step counter, and emerald progress rail leading into a cinematic download footer",
+    ],
+    visualNotes:
+      "Deep obsidian (#07090C) and architectural forest emerald (#1E3B2F, #10211A) illuminated by luminous emerald accents (#34D399, #10B981, #A7F3D0), pairing Instrument Serif headlines with Plus Jakarta Sans UI copy and JetBrains Mono cryptographic readouts over 48px blueprint grids, Three.js, GSAP ScrollTrigger, and Lenis.",
+  },
+  orbitbeyond: {
+    bestFor:
+      "Speculative space tourism concepts, aerospace hospitality launches, sci-fi product reveals, and luxury expedition brands combining looping hero video, coordinate hotspot explorers, and trip configurators.",
+    sections: [
+      "Fixed frosted HUD header with orbiting-ring SVG emblem, 4 chapter links (The Journey, The Stay, Experience, Mission Preview), Reserve pill, and mobile drawer",
+      "Full-viewport Lunar Arrival hero (#lunar-arrival) layering a muted looping MP4 over clean poster art with EST. 2045 HUD pills, scroll-scrubbed headline, and an accessible Watch Teaser video dialog",
+      "Scroll-synced 3-stage Cislunar Departure Ledger (#the-journey) tracking Launch, Transfer, and Arrival alongside an SVG trajectory overlay",
+      "Panoramic Habitat Explorer (#the-habitat) with pill tabs and coordinate pins inspecting Earthrise Lounge, Sleep Pod, and Observation Deck over a scroll-scaling interior viewport",
+      "72-Hour 3-day itinerary tablist (#seventy-two-hours) with animated progress rail and clip-path photo transitions, plus two alternating Beyond the Dome excursion plates with detail modals",
+      "Interactive Mission Configurator (#mission-configurator) toggling style, party size, nights, and rover walk to generate a copyable and .txt-downloadable illustrative concept dossier, closing on a parallax Final Horizon Earthrise footer",
+    ],
+    visualNotes:
+      "Deep-space obsidian palette (#030812 void, #091525 midnight navy, #1E2A36 lunar shadow, #EDF6FD frost white, #AAB7C4 regolith silver) lit by Earthlight Cyan (#8DE9FF), Mission Blue (#178CFA), and 2700K Habitat Warmth (#F6C98C) inside frosted .liquid-glass HUD capsules, pairing Plus Jakarta Sans, Instrument Serif italic, and IBM Plex Mono with GSAP ScrollTrigger and Motion.",
+  },
+  tidewell: {
+    bestFor:
+      "RevOps consultancies, managed HubSpot/Salesforce/Pipedrive CRM agencies, and B2B operations retainers showcasing interactive pipeline cleanup, ROI calculators, and transparent retainer pricing.",
+    sections: [
+      "Pastoral Valley Hero & frosted navbar layered over a pointer-reactive HTML5 canvas halftone fog field, animated SVG winding river deal dots, and Clean Records / Pipeline Synced hillside telemetry cards",
+      "Trust emblem strip leading into the scroll-driven Chaos-to-Clarity spatial board where 12 tilted CRM record cards glide into 3 clean pipeline columns while 3 duplicates dissolve and increment a 0–1,204 merged counter",
+      "3×2 animated risograph Services gallery (Setup, Migration, Automation, Reporting, Training, Data hygiene) and 4-stage Watershed Process cadence (Audit, Rebuild, Run, Optimize) along a scroll-lit river",
+      "Humans + AI Handoff Loop section contrasting strategist sign-off against quiet background agents, paired with 3 CountUpStat 90-day Field Notes case studies",
+      "Monthly/Quarterly Retainer tiers (Tidy, Handled, Embedded) paired with a live 3-slider CRM Leak & ROI Calculator projecting recovered pipeline, returned rep hours, and a 5-month trajectory chart",
+      "Four-step local-validated 20-minute CRM Audit booking card, 5-plane 2.5D SVG Studio Windowsill footer with toggleable brass desk lamp, and a sticky live operations status bar",
+    ],
+    visualNotes:
+      "Warm risograph stationery palette (#F3EBDD / #F6EEDB cream rag paper, #EAE0CE surface, #DDE4D8 tint, #1F3D2B / #152B1E forest green ink, #E8B27A / #F0C287 peach-gold highlights) with CSS halftone dot bands and SVG paper grain, pairing Fraunces editorial headings, Plus Jakarta Sans body, and JetBrains Mono metrics, animated with Motion springs.",
+  },
+  windward: {
+    bestFor:
+      "Creative studios, indie game worlds, illustration-led brands, and atmospheric product headers seeking a full-viewport procedural 2.5D Ligne Claire architectural hero background with live environment controls.",
+    sections: [
+      "Full-viewport 2.5D canvas stage (WindwardBackground) orchestrating a staged intro reveal timeline, pointer parallax, and scroll-depth layering above a 240vh scroll container",
+      "Procedural Franco-Belgian Ligne Claire architecture (spireGeometry and inkRenderer) drawing sunlit sandstone citadel towers, arched viaducts, balconies, and stepped terraces with uniform ink outlines over fine cotton paper texture",
+      "Coherent WindField simulation driving slatted rotating windmill sails with angular inertia, fluttering terracotta pennants and catenary bridges, multi-layer drifting cloud banks, soaring paper-wing gliders, and swaying cliffside vegetation",
+      "Collapsible bottom-right ControlsDock displaying live FPS telemetry, an interactive intro reveal scrubber (Replay Intro / Skip to Loop), 0.2x–2.0x Wind Strength slider, Pause/Resume toggle, 3 Atmosphere presets (Morning, Noon, Dusk), Scroll Depth override, and Parallax switch",
+    ],
+    visualNotes:
+      "Franco-Belgian Ligne Claire daylight palette (#FAF4E8 sunlit parchment, #241E20 crisp ink, #CA5A38 terracotta roofs, #DF673C vermilion pennants, plus interpolated Golden Morning, High Noon, and Alpenglow Dusk atmospheres) over procedural cotton-paper grain, pairing Plus Jakarta Sans and JetBrains Mono with Motion-animated controls and instant static reduced-motion fallbacks.",
   },
 };

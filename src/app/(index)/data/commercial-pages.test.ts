@@ -62,5 +62,17 @@ describe("commercial-pages data", () => {
     }
     expect(findGuidePage("free-html-to-figma")?.sections[2].paragraphs[0]).toContain("Google or GitHub");
     expect(findGuidePage("unknown")).toBeUndefined();
+
+    const claudeGuide = findGuidePage("claude-code-landing-page-prompts")!;
+    const claudeTable = claudeGuide.sections.find((s) => s.table)?.table;
+    expect(claudeTable).toBeDefined();
+    expect(claudeTable?.source).toContain("OpenLandingPage live template registry");
+    expect(claudeTable?.rows.flat().join(" ")).toContain("12 tools");
+
+    const threeGuide = findGuidePage("threejs-gsap-nextjs-landing-pages")!;
+    const threeTable = threeGuide.sections.find((s) => s.table)?.table;
+    expect(threeTable).toBeDefined();
+    expect(threeTable?.source).toContain("OpenLandingPage live template registry");
+    expect(threeGuide.faq[1].answer).toContain("GSAP Standard License");
   });
 });

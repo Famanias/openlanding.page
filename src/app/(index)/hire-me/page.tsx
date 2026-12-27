@@ -8,9 +8,9 @@ import { CatalogChrome } from "../landing-page-templates/CatalogChrome";
 import "../landing-page-templates/catalog.css";
 
 const PATH = "/hire-me";
-const TITLE = `Hire me — $50–$100 USD Custom Landing Page in 2 Days | ${SITE_NAME}`;
+const TITLE = `Hire me — $50 USD–$100 USD Custom Landing Page in 2 Days | ${SITE_NAME}`;
 const DESCRIPTION =
-  "I'll design, build, and deploy a custom landing page for your website for $50–$100 USD in 2 days max. Full private code ownership.";
+  "I'll design, build, and deploy a custom landing page for your website for $50 USD–$100 USD in 2 days max. Full private code ownership.";
 
 const SOCIAL_IMAGES = [{ url: absoluteUrl("/gallery/elevate.webp"), alt: `Hire me — Custom Landing Page | ${SITE_NAME}` }];
 
@@ -51,9 +51,9 @@ const TIERS = [
 
 const FAQ_ITEMS = [
   {
-    question: "Why is it only $50–$100 USD?",
+    question: "Why is it only $50 USD–$100 USD?",
     answer:
-      "I live in the Philippines, and $50–$100 USD is already about 3 days worth of a regular 9–5 job here. You get high-craft custom work at a fraction of typical agency rates, and I get fair pay doing work I genuinely enjoy.",
+      "I live in the Philippines, and $50 USD–$100 USD is already about 3 days worth of a regular 9–5 job here. You get high-craft custom work at a fraction of typical agency rates, and I get fair pay doing work I genuinely enjoy.",
   },
   {
     question: "What does \"from design to deployment\" include?",
@@ -63,7 +63,7 @@ const FAQ_ITEMS = [
   {
     question: "How does the 2-day turnaround work?",
     answer:
-      "Send your product link or brief using the form below or email famianas.dev@gmail.com. Once we agree on scope ($50 or $100), I ship your live preview within 48 hours and deploy straight to your repo or domain.",
+      "Send your product link or brief using the form below or email famianas.dev@gmail.com. Once we agree on scope ($50 USD or $100 USD), I ship your live preview within 48 hours and deploy straight to your repo or domain.",
   },
 ] as const;
 
@@ -75,7 +75,7 @@ export default function HireMePage() {
   const jsonLd = commercialPageJsonLd({
     path: PATH,
     type: "WebPage",
-    name: "Hire me — Custom Landing Page ($50–$100 USD)",
+    name: "Hire me — Custom Landing Page ($50 USD–$100 USD)",
     description: DESCRIPTION,
     datePublished: "2026-12-06",
     dateModified: "2026-12-06",
@@ -90,14 +90,14 @@ export default function HireMePage() {
       <header className="catalog-hero">
         <p className="catalog-kicker">CUSTOM LANDING PAGE SERVICE</p>
         <h1 className="catalog-title">
-          I&apos;ll build your landing page for only $50–$100 USD.
+          I&apos;ll build your landing page for only $50 USD–$100 USD.
         </h1>
         <p className="catalog-intro">
           From design to deployment, finished in 2 days max. Your code stays private and 100% yours,
           built by the maker behind OpenLandingPage.
         </p>
         <ul className="catalog-stats" aria-label="Service highlights">
-          <li>$50–$100 USD</li>
+          <li>$50 USD–$100 USD</li>
           <li>2 days max</li>
           <li>Design → Deployment</li>
           <li>Private ownership</li>
@@ -138,6 +138,9 @@ export default function HireMePage() {
               ))}
             </tbody>
           </table>
+          <p className="editorial-table-source">
+            Source: OpenLandingPage private commission schedule, verified December 2026.
+          </p>
         </div>
       </section>
 

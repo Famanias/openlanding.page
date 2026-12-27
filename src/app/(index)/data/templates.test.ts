@@ -89,10 +89,23 @@ describe("gallery template data", () => {
       expect(t.model).toBeTruthy();
     }
     const enriched = TEMPLATES.filter((t) => Boolean(t.details));
-    expect(enriched).toHaveLength(35);
-    expect(new Set(enriched.map((t) => t.details!.bestFor)).size).toBe(35);
-    expect(new Set(enriched.map((t) => t.details!.visualNotes)).size).toBe(35);
-    expect(new Set(enriched.map((t) => t.details!.sections.join("\n"))).size).toBe(35);
+    expect(enriched).toHaveLength(44);
+    expect(new Set(enriched.map((t) => t.details!.bestFor)).size).toBe(44);
+    expect(new Set(enriched.map((t) => t.details!.visualNotes)).size).toBe(44);
+    expect(new Set(enriched.map((t) => t.details!.sections.join("\n"))).size).toBe(44);
+    for (const slug of [
+      "aurel",
+      "dither-city",
+      "elsewhere",
+      "midcourt",
+      "nicopark",
+      "voxvault",
+      "orbitbeyond",
+      "tidewell",
+      "windward",
+    ] as const) {
+      expect(TEMPLATES.find((t) => t.slug === slug)?.details, slug).toBeDefined();
+    }
   });
 
   it("registers Stillwater with its standalone download and matching rebuild prompt", () => {

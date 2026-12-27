@@ -1,3 +1,4 @@
+import { MCP_TOOLS } from "../../../lib/mcp/mcp-metadata";
 import { SITE_NAME, SITE_URL } from "../../../lib/site";
 import type { FaqEntry } from "./faq";
 import { getTemplateCategories, TEMPLATES } from "./templates";
@@ -16,6 +17,11 @@ const CATEGORY_COUNT = new Set(TEMPLATES.flatMap((t) => getTemplateCategories(t)
 const THREEJS_COUNT = TEMPLATES.filter((t) => getTemplateCategories(t).includes("threejs")).length;
 const GSAP_COUNT = TEMPLATES.filter((t) => getTemplateCategories(t).includes("gsap")).length;
 const SHADERS_COUNT = TEMPLATES.filter((t) => getTemplateCategories(t).includes("shaders")).length;
+const MOTION_COUNT = TEMPLATES.filter((t) => getTemplateCategories(t).includes("motion")).length;
+const NEXTJS_COUNT = TEMPLATES.filter((t) => t.stack.includes("Next.js")).length;
+const STANDALONE_HTML_COUNT = TEMPLATE_COUNT - NEXTJS_COUNT;
+const MCP_TOOL_COUNT = MCP_TOOLS.length;
+const REGISTRY_TABLE_SOURCE = "Source: OpenLandingPage live template registry, verified December 2026.";
 
 export interface PricingTier {
   name: string;
@@ -78,6 +84,13 @@ export interface ComparisonPageData {
   faq: readonly FaqEntry[];
 }
 
+export interface GuideTable {
+  caption: string;
+  source: string;
+  columns: readonly string[];
+  rows: readonly (readonly string[])[];
+}
+
 export interface GuideSection {
   id: string;
   heading: string;
@@ -86,6 +99,7 @@ export interface GuideSection {
   codeLabel?: string;
   code?: string;
   links?: readonly { label: string; href: string }[];
+  table?: GuideTable;
 }
 
 export interface GuidePageData {
@@ -130,8 +144,8 @@ export function buildPricingPageData(templateCount: number = TEMPLATE_COUNT): Pr
         price: "$0",
         license: "MIT License / open stateless access",
         included:
-          "/copy/<slug>-prompt.md rebuild prompts, /llms.txt, stateless /api/mcp (9 tools, no API key), create-landing-template skill, and the local HTML-to-Figma plugin",
-        bestFor: "Teams adapting templates with Claude Code, Cursor, Codex, Antigravity, Webflow, WordPress, or Figma",
+          `/copy/<slug>-prompt.md rebuild prompts, /llms.txt, stateless /api/mcp (${MCP_TOOL_COUNT} tools, no API key), create-landing-template skill, and the local HTML-to-Figma plugin`,
+        bestFor: "Teams adapting templates with Claude Code, Cursor, Codex, Antigravity, Webflow, WordPress, Shopify, or Figma",
       },
       {
         name: "Community Template Request",
@@ -156,7 +170,7 @@ export function buildPricingPageData(templateCount: number = TEMPLATE_COUNT): Pr
         freeTier: `$0 for all ${templateCount} complete templates`,
         paidPricing: "$0 (no pro pass; optional private commission quote)",
         license: "MIT License",
-        notes: "Includes AI rebuild prompts, 9-tool MCP server, WordPress/Elementor exports, and HTML-to-Figma plugin.",
+        notes: `Includes AI rebuild prompts, ${MCP_TOOL_COUNT}-tool MCP server, Webflow/WordPress/Elementor/Shopify exports, and HTML-to-Figma plugin.`,
       },
       {
         product: "Magic UI Pro",
@@ -182,9 +196,9 @@ export function buildPricingPageData(templateCount: number = TEMPLATE_COUNT): Pr
       {
         product: "Tailwind Plus (Tailwind UI)",
         freeTier: "$0 preview snippets",
-        paidPricing: "$299 personal one-time ($979 team)",
+        paidPricing: "$299 personal / $979 team (historical; new purchases closed)",
         license: "Commercial license",
-        notes: "Official Tailwind Labs UI blocks, application UI, and multi-page templates.",
+        notes: "Official Tailwind Labs UI blocks, application UI, and multi-page templates (closed to new sign-ups after joining Shopify; existing customers keep lifetime access).",
       },
       {
         product: "Shadcnblocks",
@@ -214,7 +228,7 @@ export function buildPricingPageData(templateCount: number = TEMPLATE_COUNT): Pr
       {
         question: "Does the /api/mcp server require an API key, subscription, or login?",
         answer:
-          "No. https://www.openlanding.page/api/mcp is a stateless, read-only Streamable HTTP MCP server with 9 tools and zero API keys, OAuth flows, or credit limits.",
+          `No. https://www.openlanding.page/api/mcp is a stateless, read-only Streamable HTTP MCP server with ${MCP_TOOL_COUNT} tools and zero API keys, OAuth flows, or credit limits.`,
       },
       {
         question: "How does a Paid private commission work?",
@@ -309,7 +323,7 @@ export const COMPARISON_PAGES: readonly ComparisonPageData[] = [
       },
       {
         criteria: "AI coding agent workflow",
-        openLanding: "Built-in /copy/<slug>-prompt.md briefs, /llms.txt, 9-tool Streamable HTTP MCP (/api/mcp), and create-landing-template skill",
+        openLanding: `Built-in /copy/<slug>-prompt.md briefs, /llms.txt, ${MCP_TOOL_COUNT}-tool Streamable HTTP MCP (/api/mcp), and create-landing-template skill`,
         competitor: "Standard source downloads adapted manually or by pointing an agent at local files",
       },
       {
@@ -348,7 +362,7 @@ export const COMPARISON_PAGES: readonly ComparisonPageData[] = [
       {
         question: "Which has better AI coding agent support?",
         answer:
-          "OpenLandingPage ships a plain-Markdown rebuild prompt for every template (/copy/<slug>-prompt.md), an /llms.txt index, and a public 9-tool MCP server at /api/mcp so agents can inspect and adapt templates directly.",
+          `OpenLandingPage ships a plain-Markdown rebuild prompt for every template (/copy/<slug>-prompt.md), an /llms.txt index, and a public ${MCP_TOOL_COUNT}-tool MCP server at /api/mcp so agents can inspect and adapt templates directly.`,
       },
     ],
   },
@@ -390,7 +404,7 @@ export const COMPARISON_PAGES: readonly ComparisonPageData[] = [
       },
       {
         criteria: "AI agent & MCP tooling",
-        openLanding: "Public 9-tool MCP server (/api/mcp), /copy/<slug>-prompt.md briefs, /llms.txt, and create-landing-template skill",
+        openLanding: `Public ${MCP_TOOL_COUNT}-tool MCP server (/api/mcp), /copy/<slug>-prompt.md briefs, /llms.txt, and create-landing-template skill`,
         competitor: "shadcn CLI registry installs plus standard React component docs",
       },
       {
@@ -466,7 +480,7 @@ export const COMPARISON_PAGES: readonly ComparisonPageData[] = [
       },
       {
         criteria: "AI agent workflow",
-        openLanding: "Per-template /copy/<slug>-prompt.md briefs, /llms.txt, 9-tool /api/mcp server, and create-landing-template skill",
+        openLanding: `Per-template /copy/<slug>-prompt.md briefs, /llms.txt, ${MCP_TOOL_COUNT}-tool /api/mcp server, and create-landing-template skill`,
         competitor: "Copy-paste or shadcn CLI block installation",
       },
       {
@@ -542,7 +556,7 @@ export const COMPARISON_PAGES: readonly ComparisonPageData[] = [
       },
       {
         criteria: "AI coding agent workflow",
-        openLanding: "Per-template /copy/<slug>-prompt.md specs, /llms.txt, 9-tool /api/mcp server, and create-landing-template skill",
+        openLanding: `Per-template /copy/<slug>-prompt.md specs, /llms.txt, ${MCP_TOOL_COUNT}-tool /api/mcp server, and create-landing-template skill`,
         competitor: "shadcn CLI registry installs and standard React block code",
       },
       {
@@ -588,8 +602,8 @@ export const GUIDE_PAGES: readonly GuidePageData[] = [
     title: "Claude Code & Cursor Landing Page Prompts (Free MIT)",
     h1: "How to build landing pages with Claude Code, Cursor & Codex",
     kicker: "GUIDE · AI CODING AGENT WORKFLOW",
-    description: `Use ${SITE_NAME}'s /copy/<slug>-prompt.md briefs, 9-tool MCP server, and sparse-cloned agent skill to ship landing pages in Claude Code or Cursor.`,
-    directAnswer: `The fastest way to avoid generic AI-slop landing pages in Claude Code, Cursor, Codex, or Antigravity is to feed your agent a complete design brief instead of a one-line prompt. ${SITE_NAME} gives you three $0 MIT workflows: copy any template's /copy/<slug>-prompt.md, connect our stateless 9-tool MCP server (/api/mcp), or install the create-landing-template agent skill via sparse checkout.`,
+    description: `Use ${SITE_NAME}'s /copy/<slug>-prompt.md briefs, ${MCP_TOOL_COUNT}-tool MCP server, and sparse-cloned agent skill to ship landing pages in Claude Code or Cursor.`,
+    directAnswer: `The fastest way to avoid generic AI-slop landing pages in Claude Code, Cursor, Codex, or Antigravity is to feed your agent a complete design brief instead of a one-line prompt. ${SITE_NAME} gives you three $0 MIT workflows: copy any template's /copy/<slug>-prompt.md, connect our stateless ${MCP_TOOL_COUNT}-tool MCP server (/api/mcp), or install the create-landing-template agent skill via sparse checkout.`,
     ogImage: "/gallery/meridian.webp",
     lastChecked: LAST_CHECKED,
     publishedAt: PUBLISHED_AT,
@@ -610,9 +624,9 @@ export const GUIDE_PAGES: readonly GuidePageData[] = [
       },
       {
         id: "option-2-mcp",
-        heading: "2. Connect the 9-tool OpenLanding MCP server (/api/mcp)",
+        heading: `2. Connect the ${MCP_TOOL_COUNT}-tool OpenLanding MCP server (/api/mcp)`,
         paragraphs: [
-          "Instead of manually copying prompts, connect our stateless Streamable HTTP MCP server so your agent can search templates, fetch rebuild prompts, and pull Webflow, WordPress Block Theme, or Elementor manifests on demand—with zero API keys.",
+          "Instead of manually copying prompts, connect our stateless Streamable HTTP MCP server so your agent can search templates, fetch rebuild prompts, and pull Webflow, WordPress Block Theme, Elementor, or Shopify OS 2.0 manifests on demand—with zero API keys.",
         ],
         codeLabel: "Claude Code quickstart",
         code: `claude mcp add --transport http openlanding ${SITE_URL}/api/mcp`,
@@ -636,6 +650,26 @@ cp -R skills/create-landing-template /path/to/your-project/.claude/skills/create
           { label: "Agent skill documentation", href: "/skill" },
           { label: "Read skill docs as Markdown (.md)", href: "/skill.md" },
         ],
+      },
+      {
+        id: "catalog-metrics",
+        heading: "4. Live OpenLandingPage catalog & AI workflow metrics",
+        paragraphs: [
+          "Every figure below is computed directly from the live OpenLandingPage template registry and MCP server manifest at build time.",
+        ],
+        table: {
+          caption: "OpenLandingPage live catalog & AI agent metrics",
+          source: REGISTRY_TABLE_SOURCE,
+          columns: ["Metric", "Live count / value", "Agent & export coverage"],
+          rows: [
+            ["Complete templates", `${TEMPLATE_COUNT}`, `Header-to-footer pages across ${CATEGORY_COUNT} categories`],
+            ["Standalone HTML downloads", `${DOWNLOAD_COUNT}`, "Downloadable .html bundles plus local MIT HTML-to-Figma plugin"],
+            ["Next.js vs standalone HTML source", `${NEXTJS_COUNT} Next.js / ${STANDALONE_HTML_COUNT} HTML`, "Next.js 16 / React 19 / Tailwind v4 source or zero-build HTML"],
+            ["3D, GSAP, shader & Motion hubs", `${THREEJS_COUNT} Three.js · ${GSAP_COUNT} GSAP · ${SHADERS_COUNT} Shaders · ${MOTION_COUNT} Motion`, "Tagged and filterable via /landing-page-templates and MCP"],
+            ["Stateless MCP server tools", `${MCP_TOOL_COUNT} tools`, "Streamable HTTP at /api/mcp (prompts, Webflow, WordPress, Elementor, Shopify)"],
+            ["License & cost", "$0 (MIT License)", "No pro tier, no API key, no credit limits"],
+          ],
+        },
       },
     ],
     relatedLinks: [
@@ -753,6 +787,20 @@ node figma-plugin/build.mjs`,
           { label: `GSAP templates (${GSAP_COUNT})`, href: "/landing-page-templates/category/gsap" },
           { label: `Shader templates (${SHADERS_COUNT})`, href: "/landing-page-templates/category/shaders" },
         ],
+        table: {
+          caption: "OpenLandingPage 3D, shader & motion catalog metrics",
+          source: REGISTRY_TABLE_SOURCE,
+          columns: ["Metric", "Live count / value", "Notes"],
+          rows: [
+            ["Total catalog templates", `${TEMPLATE_COUNT}`, `Complete header-to-footer pages across ${CATEGORY_COUNT} categories`],
+            ["Three.js templates", `${THREEJS_COUNT}`, "Interactive WebGL / WebGPU 3D scenes with DPR caps and reduced-motion fallbacks"],
+            ["GSAP templates", `${GSAP_COUNT}`, "ScrollTrigger & Observer timelines; GSAP is 100% free for commercial & SaaS sites"],
+            ["Custom shader templates", `${SHADERS_COUNT}`, "GLSL / TSL procedural surfaces with offscreen pause loops"],
+            ["Motion / Framer Motion templates", `${MOTION_COUNT}`, "React spring physics and declarative layout choreography"],
+            ["Next.js vs standalone HTML source", `${NEXTJS_COUNT} Next.js / ${STANDALONE_HTML_COUNT} HTML`, `All ${DOWNLOAD_COUNT} templates also offer standalone HTML downloads`],
+            ["License & MCP tooling", `$0 (MIT License) · ${MCP_TOOL_COUNT} MCP tools`, "Zero paywalls, zero API keys, and per-template Markdown rebuild prompts"],
+          ],
+        },
       },
       {
         id: "production-guardrails",
@@ -788,7 +836,7 @@ node figma-plugin/build.mjs`,
       {
         question: "Are the Three.js and GSAP templates free for commercial client sites?",
         answer:
-          "Yes. Every template in the catalog is licensed under the MIT License at $0 with no paywall or attribution lock-in beyond the standard MIT notice.",
+          "Yes. Every template in the catalog is licensed under the MIT License at $0 with no paywall or attribution lock-in beyond the standard MIT notice, and GSAP (including all former Club plugins) is 100% free for commercial websites, client projects, and SaaS applications under the GSAP Standard License (excluding competing visual no-code animation tools or website builders).",
       },
     ],
   },

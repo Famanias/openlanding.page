@@ -20,6 +20,8 @@ describe("/pricing page & /pricing.md", () => {
     expect(html).toContain("Paid private commission");
     expect(html).toContain("Checked December 2026");
     expect(html).toContain("<table");
+    expect(html).toContain('<p class="editorial-table-source">Source: OpenLandingPage live template registry &amp; MIT license terms, verified December 2026.</p>');
+    expect(html).toContain('<p class="editorial-table-source">Source: OpenLandingPage catalog &amp; official vendor pricing pages, verified December 2026.</p>');
     expect(html).toContain("Magic UI Pro");
     expect(html).toContain("Tailark");
     expect(html).toContain('href="/pricing.md"');
