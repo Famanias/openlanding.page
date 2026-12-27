@@ -138,6 +138,6 @@ Repository source code, built-in gallery templates (`src/app/(template_name)/` a
 
 This repository includes dependencies and integrations that are subject to their own respective licenses:
 
-- **GSAP (GreenSock Animation Platform):** GSAP is developed by GreenSock, Inc. / Webflow ([https://gsap.com](https://gsap.com)). Under the current [GSAP Standard License](https://gsap.com/standard-license/), **GSAP (including all former Club plugins) is 100% free for commercial websites, client projects, and SaaS applications**, with the sole restriction being building a competing visual no-code animation tool, website builder, or visual animation editor.
+- **GSAP (GreenSock Animation Platform):** GSAP is developed by GreenSock, Inc. / Webflow ([https://gsap.com](https://gsap.com)). Under the current [GSAP Standard License](https://gsap.com/standard-license/), **GSAP (including all former Club plugins) is 100% free for commercial websites, client projects, and SaaS applications**; the main restriction is using it in no-code animation tools or website builders that compete with Webflow.
 - **Three.js, Motion, Lenis, &amp; Phosphor Icons:** Licensed under their respective MIT/ISC licenses.
 - **Fonts:** Loaded via `next/font/google` and licensed under the SIL Open Font License (OFL) or Apache 2.0.
