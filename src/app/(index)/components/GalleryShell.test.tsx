@@ -26,7 +26,7 @@ describe("GalleryShell", () => {
     expect(html).toContain("Editorial");
     expect(html).toContain("Commerce");
     expect(html).toContain("Deck");
-    expect(html).toContain(`Showing ${TEMPLATES.length} of ${TEMPLATES.length} templates`);
+    expect(html).toContain(`Showing ${INITIAL_VISIBLE_TEMPLATES} of ${TEMPLATES.length} templates`);
   });
 
   it("renders the first 24 active template cards initially with Show all and directory links, excluding archived templates", () => {

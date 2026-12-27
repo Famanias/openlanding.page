@@ -83,7 +83,7 @@ export function TemplateGallery({ templates, filters, keyboardInput, votes, down
           activeCategory={activeCategory}
           onSelectCategory={handleSelectCategory}
           totalCount={templates.length}
-          filteredCount={filteredTemplates.length}
+          filteredCount={visibleTemplates.length}
           onReset={handleReset}
           categoryCounts={categoryCounts}
           activeModel={filters.model}

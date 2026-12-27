@@ -129,7 +129,7 @@ describe("FilterBar", () => {
     expect(html).toContain('<option value="downloads-desc" selected="">Most downloads</option>');
   });
 
-  it("renders Recently downloaded after Most downloads and clamps dir=asc to recent-desc", () => {
+  it("renders Recent downloads after Most downloads and clamps dir=asc to recent-desc", () => {
     const descHtml = renderToStaticMarkup(
       <FilterBar
         activeCategory="all"
@@ -142,7 +142,7 @@ describe("FilterBar", () => {
       />
     );
     const downloadsOption = '<option value="downloads-desc">Most downloads</option>';
-    const recentOption = '<option value="recent-desc" selected="">Recently downloaded</option>';
+    const recentOption = '<option value="recent-desc" selected="">Recent downloads</option>';
     expect(descHtml).toContain(downloadsOption);
     expect(descHtml).toContain(recentOption);
     expect(descHtml.indexOf(recentOption)).toBeGreaterThan(descHtml.indexOf(downloadsOption));

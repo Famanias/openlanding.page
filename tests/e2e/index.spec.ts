@@ -83,8 +83,9 @@ test.describe("openlandingpage gallery index", () => {
   test("category filter chips filter templates and update result counter", async ({page}) => {
     await page.goto("/");
     const total=TEMPLATES.length;
-    await expect(page.locator("article")).toHaveCount(total);
-    await expect(page.getByText(`Showing ${total} of ${total} templates`)).toBeVisible();
+    const initial=Math.min(24,total);
+    await expect(page.locator("article")).toHaveCount(initial);
+    await expect(page.getByText(`Showing ${initial} of ${total} templates`)).toBeVisible();
     for(const [category,label] of [["3d",/^3D/],["deck",/^Deck/],["editorial",/^Editorial/]] as const){
       await page.getByRole("tab",{name:label}).click();
       const expected=TEMPLATES.filter(template=>getTemplateCategories(template).includes(category));
@@ -92,8 +93,12 @@ test.describe("openlandingpage gallery index", () => {
       await expect(page.getByText(`Showing ${expected.length} of ${total} templates`)).toBeVisible();
       await expect(page.locator(`article h3 a[href="/templates/${expected[0].slug}"]`)).toBeVisible();
       await page.getByRole("button",{name:/reset category filters/i}).click();
-      await expect(page.locator("article")).toHaveCount(total);
+      await expect(page.locator("article")).toHaveCount(initial);
+      await expect(page.getByText(`Showing ${initial} of ${total} templates`)).toBeVisible();
     }
+    await page.getByRole("button",{name:`Show all ${total} templates`}).click();
+    await expect(page.locator("article")).toHaveCount(total);
+    await expect(page.getByText(`Showing ${total} of ${total} templates`)).toBeVisible();
     await page.getByRole("tab",{name:/^3D/}).click();
     await page.getByRole("tab",{name:/^All/}).click();
     await expect(page.locator("article")).toHaveCount(total);
