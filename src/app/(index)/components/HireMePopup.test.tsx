@@ -36,7 +36,7 @@ describe("HireMePopup and /hire-me page", () => {
 
   it("renders /hire-me with pricing tiers, Philippines FAQ, and Paid private commission pre-selected", () => {
     const html = renderToStaticMarkup(<HireMePage />);
-    expect(html).toContain("$50–$100 USD");
+    expect(html).toContain("$50 USD–$100 USD");
     expect(html).toContain("2 days max");
     expect(html).toContain("$50 USD · Focused Landing Page");
     expect(html).toContain("$100 USD · Signature Interactive Page");
