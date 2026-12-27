@@ -11,10 +11,11 @@ import { templatePath } from "../../../lib/template-routing";
 const galleryTemplates = TEMPLATES.map(toGalleryTemplate);
 
 describe("GalleryShell", () => {
-  it("renders gallery section with id='gallery' and accessibility label", () => {
+  it("renders gallery section with id='gallery', screen-reader h2 heading, and accessibility label", () => {
     const html = renderToStaticMarkup(<GalleryShell templates={galleryTemplates} />);
     expect(html).toContain('id="gallery"');
     expect(html).toContain('aria-label="Template gallery"');
+    expect(html).toContain('<h2 class="sr-only">Landing page template gallery</h2>');
   });
 
   it("renders FilterBar with category tabs and initial counts", () => {

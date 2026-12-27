@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { GalleryShell } from "./components/GalleryShell";
@@ -7,6 +8,7 @@ import { Faq } from "./components/Faq";
 import { Footer } from "./components/Footer";
 import { buildFaq } from "./data/faq";
 import { CATEGORIES, toGalleryTemplate, type TemplateCategory } from "./data/categories";
+import { sortTemplates } from "./data/filters";
 import { catalogIndexPath, categoryHubPath } from "../../lib/catalog-routes";
 import { faqJsonLd, galleryJsonLd, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "../../lib/json-ld";
 import { PUBLIC_TEMPLATES } from "../../lib/seo";
@@ -36,9 +38,21 @@ export default async function IndexPage() {
   const faq = buildFaq(PUBLIC_TEMPLATES.length);
   const jsonLd = serializeJsonLd([organizationJsonLd(), websiteJsonLd(), galleryJsonLd(PUBLIC_TEMPLATES), faqJsonLd(faq)]);
   const galleryTemplates = PUBLIC_TEMPLATES.map(toGalleryTemplate);
+  const firstTemplate = sortTemplates(galleryTemplates, "date", "desc")[0];
+  if (firstTemplate) {
+    preload(`/gallery/${firstTemplate.slug}.webp`, { as: "image", fetchPriority: "high" });
+  }
 
   return (
     <div className="site-shell">
+      {firstTemplate && (
+        <link
+          rel="preload"
+          as="image"
+          href={`/gallery/${firstTemplate.slug}.webp`}
+          fetchPriority="high"
+        />
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <Header />
       <main className="flex-1">

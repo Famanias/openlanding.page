@@ -27,6 +27,7 @@
 .detail-facts dt { color: var(--color-muted); font-size: var(--text-sm); }
 .detail-facts dd { color: var(--color-ink); font-size: var(--text-sm); line-height: 1.5; }
 .detail-facts dd a { color: var(--color-accent); }
+.detail-facts > div > dd > a { text-decoration: underline; text-underline-offset: 2px; }
 .detail-chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; }
 .detail-chips li > a, .detail-chips-plain li { display: inline-flex; padding: var(--space-3xs) var(--space-xs); border: 1px solid var(--color-rule-2); border-radius: 5px; font-size: var(--text-xs); color: var(--color-ink-2); }
 .detail-chips li > a:hover { border-color: var(--color-accent); color: var(--color-accent); }
