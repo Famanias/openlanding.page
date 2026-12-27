@@ -94,6 +94,6 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **DATUM Scoped Styles (Part 1/2)** (`datum-styles-1`, placement: `head`, 44985 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **DATUM Scoped Styles (Part 2/2)** (`datum-styles-2`, placement: `head`, 802 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **DATUM Interactive Runtime Bridge** (`datum-runtime-1`, placement: `footer`, 423 / 45000 chars): Loads three, lenis in page footer custom code with prefers-reduced-motion guard.
+- **DATUM Scoped Styles (Part 1/2)** (`datum-styles-1`, placement: `head`, 44997 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **DATUM Scoped Styles (Part 2/2)** (`datum-styles-2`, placement: `head`, 1001 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **DATUM Interactive Runtime Bridge** (`datum-runtime-1`, placement: `footer`, 423 / 45000 chars): Loads three, lenis in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

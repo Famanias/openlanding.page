@@ -84,5 +84,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **corbel Scoped Styles** (`corbel-styles-1`, placement: `head`, 464 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **corbel Interactive Runtime Bridge** (`corbel-runtime-1`, placement: `footer`, 270 / 45000 chars): Loads motion in page footer custom code with prefers-reduced-motion guard.
+- **corbel Scoped Styles** (`corbel-styles-1`, placement: `head`, 456 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **corbel Interactive Runtime Bridge** (`corbel-runtime-1`, placement: `footer`, 270 / 45000 chars): Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

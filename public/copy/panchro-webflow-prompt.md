@@ -4,6 +4,7 @@ Import the **PANCHRO** (Analog Film Lab & Darkroom) landing page template from O
 
 - **Live Reference:** https://www.openlanding.page/templates/panchro
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/panchro-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/panchro
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
@@ -237,4 +238,4 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
 - **PANCHRO Scoped Styles** (`panchro-styles-1`, placement: `head`, 37020 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **PANCHRO Interactive Runtime Bridge** (`panchro-runtime-1`, placement: `footer`, 344 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard.
+- **PANCHRO Interactive Runtime Bridge** (`panchro-runtime-1`, placement: `footer`, 344 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

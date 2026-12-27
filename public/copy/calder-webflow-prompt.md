@@ -105,6 +105,6 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **CALDER & ROWE Scoped Styles (Part 1/2)** (`calder-styles-1`, placement: `head`, 44832 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **CALDER & ROWE Scoped Styles (Part 2/2)** (`calder-styles-2`, placement: `head`, 11587 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **CALDER & ROWE Interactive Runtime Bridge** (`calder-runtime-1`, placement: `footer`, 350 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard.
+- **CALDER & ROWE Scoped Styles (Part 1/2)** (`calder-styles-1`, placement: `head`, 44998 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **CALDER & ROWE Scoped Styles (Part 2/2)** (`calder-styles-2`, placement: `head`, 11758 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **CALDER & ROWE Interactive Runtime Bridge** (`calder-runtime-1`, placement: `footer`, 350 / 45000 chars): Loads lenis in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

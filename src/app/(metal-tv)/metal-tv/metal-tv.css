@@ -1,0 +1,726 @@
+@import "tailwindcss" source("..");
+
+@theme {
+  --color-tv: #f5820b;
+  --color-glow: #ffc23d;
+  --color-iron: #23282d;
+  --color-steel: #aeb8c0;
+  --color-plate: #e9eef2;
+  --color-rust: #a33f00;
+  --color-white: #ffffff;
+
+  --font-body: var(--font-mt), "Arial Black", sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-clunk: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* ---------- base ---------- */
+.mt-body {
+  background: var(--color-tv);
+  color: var(--color-iron);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 560;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.mt-body :focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-iron);
+}
+.mt-body ::selection {
+  background: var(--color-iron);
+  color: var(--color-glow);
+}
+.mt-body img {
+  max-width: none;
+  user-select: none;
+}
+.mt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.mt-skip {
+  position: fixed;
+  z-index: 50;
+  top: 0.75rem;
+  left: 50%;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-white);
+  border-radius: 0.75rem;
+  transform: translate(-50%, -200%);
+}
+.mt-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ---------- keys: every action is something you press down ---------- */
+.mt-key {
+  position: relative;
+  display: inline-flex;
+  padding-bottom: 0.4em;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-iron) 55%, black);
+  color: var(--color-white);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mt-key > span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 1.1em 1.6em;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.34) 50%, transparent 62%) 130% 0 / 260% 100% no-repeat, linear-gradient(color-mix(in srgb, var(--color-iron) 84%, white), var(--color-iron));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
+  transition: transform 0.35s var(--ease-back), background-position 0.7s var(--ease-out);
+}
+.mt-key:hover > span,
+.mt-key:focus-visible > span {
+  background-position: -40% 0, 0 0;
+  transform: translateY(0.12em);
+}
+.mt-key:active > span {
+  transform: translateY(0.4em);
+  transition-duration: 0.06s;
+}
+.mt-key svg {
+  width: 1.4em;
+  fill: var(--color-glow);
+  transition: transform 0.4s var(--ease-back);
+}
+.mt-key:hover svg {
+  transform: translateX(-0.22em);
+}
+.mt-key--small {
+  font-size: 0.95rem;
+}
+.mt-key--small > span {
+  padding: 0.85em 1.15em;
+}
+.mt-key--large {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+}
+
+/* The F8 key itself, turned from steel. */
+.mt-cap {
+  --size: clamp(7.5rem, 22vmin, 12rem);
+  position: relative;
+  width: var(--size);
+  height: calc(var(--size) * 1.06);
+  border-radius: calc(var(--size) * 0.2);
+  background: linear-gradient(90deg, #59636c, var(--color-steel) 12%, #59636c 30%, #59636c 74%, var(--color-plate) 90%, #59636c);
+  box-shadow: 0 calc(var(--size) * 0.03) 0 var(--color-iron), 0 calc(var(--size) * 0.12) calc(var(--size) * 0.16) rgb(35 40 45 / 0.38);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mt-cap--huge {
+  --size: clamp(11rem, 34vmin, 19rem);
+}
+.mt-cap span {
+  position: absolute;
+  inset: 0 0 13%;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 42%, transparent 30%, rgb(35 40 45 / 0.16) 78%), conic-gradient(from 35deg at 50% 46%, var(--color-plate), var(--color-steel) 12%, var(--color-white) 24%, var(--color-steel) 38%, var(--color-plate) 50%, var(--color-steel) 63%, var(--color-white) 74%, var(--color-steel) 88%, var(--color-plate));
+  box-shadow: inset 0 0 0 calc(var(--size) * 0.02) rgb(255 255 255 / 0.55), inset 0 calc(var(--size) * -0.03) calc(var(--size) * 0.05) rgb(35 40 45 / 0.35);
+  font-size: calc(var(--size) * 0.36);
+  font-weight: 900;
+  font-stretch: 110%;
+  letter-spacing: -0.03em;
+  transform: translateY(calc(var(--press, 0) * 11%));
+  transition: transform 0.4s var(--ease-back), color 0.2s;
+}
+.mt-cap:hover span {
+  transform: translateY(calc(3% + var(--press, 0) * 8%));
+}
+.mt-cap:active span,
+.mt-cap[data-down="true"] span {
+  color: var(--color-rust);
+  transform: translateY(11%);
+  transition-duration: 0.05s;
+}
+
+/* ---------- header ---------- */
+.mt-header {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(0.9rem, 2vw, 1.5rem) clamp(1rem, 3vw, 2.5rem);
+  pointer-events: none;
+}
+.mt-header > a {
+  pointer-events: auto;
+}
+.mt-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 850;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+  transition: font-stretch 0.5s var(--ease-out);
+}
+.mt-logo:hover {
+  font-stretch: 130%;
+}
+.mt-name {
+  transition: opacity 0.3s, transform 0.5s var(--ease-out);
+}
+.mt-header[data-away] .mt-name {
+  opacity: 0;
+  transform: translateX(-0.6em) scaleX(0.7);
+}
+.mt-header[data-away] .mt-logo:is(:hover, :focus-visible) .mt-name {
+  opacity: 1;
+  transform: none;
+}
+.mt-mark {
+  position: relative;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.mt-mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The same picture twice: the rim turns, the screen stays level. */
+.mt-mark img:first-child {
+  mask-image: radial-gradient(closest-side, transparent 72%, black 73%);
+  rotate: var(--turn, 0deg);
+}
+.mt-mark img:last-child {
+  mask-image: radial-gradient(closest-side, black 73%, transparent 74%);
+}
+
+/* ---------- the stage ---------- */
+.mt-track {
+  position: relative;
+  height: 760svh;
+}
+.mt-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  background: var(--color-tv);
+}
+.mt-canvas,
+.mt-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mt-canvas {
+  z-index: 2;
+  pointer-events: none;
+}
+.mt-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mt-track[data-mode="live"] .mt-poster {
+  visibility: hidden;
+}
+.mt-headline {
+  position: absolute;
+  z-index: 3;
+  inset: clamp(5.5rem, 13svh, 9rem) 0 auto;
+  font-size: clamp(3.4rem, min(11.5vw, 21svh), 14rem);
+  font-weight: 900;
+  /* Squeezed as if the tape were running through it. */
+  font-stretch: calc(50% + var(--headline, 1) * 60%);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-align: center;
+  opacity: calc(var(--headline, 1) * 4);
+  translate: 0 calc((1 - var(--headline, 1)) * -34svh);
+  pointer-events: none;
+}
+.mt-headline span {
+  display: block;
+  animation: mt-slam 0.7s var(--ease-out) 0.35s backwards;
+}
+.mt-headline span + span {
+  animation-delay: 0.5s;
+}
+@keyframes mt-slam {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5em) scaleY(1.7);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0.04em) scaleY(0.86);
+  }
+}
+.mt-answer {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: min(30vw, 46svh);
+  align-items: center;
+  padding: 26svh clamp(1rem, 3vw, 3rem) 0;
+  font-size: clamp(3rem, min(7.4vw, 15svh), 9rem);
+  font-weight: 900;
+  font-stretch: 80%;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  opacity: var(--answer, 0);
+  pointer-events: none;
+}
+.mt-answer span:first-child {
+  text-align: right;
+  translate: calc((1 - var(--answer, 0)) * -1.2em) 0;
+}
+.mt-answer span:last-child {
+  translate: calc((1 - var(--answer, 0)) * 1.2em) 0;
+}
+.mt-press {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: min(30vw, 46svh);
+  align-items: center;
+  padding: 26svh clamp(1rem, 3vw, 3rem) 0;
+  font-size: clamp(2rem, min(4.7vw, 9svh), 5.4rem);
+  font-weight: 900;
+  font-stretch: 88%;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mt-press p {
+  text-align: right;
+  text-wrap: balance;
+  opacity: var(--key, 0);
+  translate: calc((1 - var(--key, 0)) * -1.2em) 0;
+}
+.mt-press p span {
+  display: block;
+}
+.mt-press .mt-cap {
+  --size: clamp(8rem, 27vmin, 16rem);
+  justify-self: center;
+  letter-spacing: 0;
+  translate: 0 calc((1 - var(--key, 0)) * 70svh);
+  pointer-events: auto;
+}
+.mt-stage[data-key="true"] .mt-press {
+  visibility: visible;
+}
+.mt-line {
+  position: absolute;
+  z-index: 3;
+  inset: calc((var(--app-top, 24svh) + 4.5rem) / 2) 1rem auto;
+  font-size: clamp(2.2rem, min(5.4vw, 9svh), 5.4rem);
+  font-weight: 900;
+  font-stretch: 96%;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  text-align: center;
+  text-wrap: balance;
+  opacity: var(--line, 0);
+  transform: translateY(calc(-50% + (1 - var(--line, 0)) * -3rem));
+}
+.mt-app {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  visibility: hidden;
+  border-radius: 0.6% / 1%;
+  overflow: clip;
+  box-shadow: 0 2.5rem 5rem rgb(120 40 0 / 0.5);
+}
+.mt-app > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mt-hole {
+  position: absolute;
+  inset: 18.52% 26.85% 37.62%;
+  background: black;
+}
+.mt-strip {
+  position: absolute;
+  inset: 62.38% 0 0;
+  overflow: clip;
+}
+.mt-strip img {
+  display: block;
+  width: 100%;
+  height: 1000%;
+}
+.mt-rewind {
+  position: absolute;
+  z-index: 4;
+  /* Clear of the gallery's own bar. */
+  bottom: clamp(4.75rem, 10svh, 6.5rem);
+  left: 50%;
+  translate: -50% calc((1 - var(--headline, 1)) * 30svh);
+}
+.mt-stage[data-opening="false"] .mt-rewind {
+  visibility: hidden;
+}
+
+/* ---------- toothed edges ---------- */
+.mt-teeth {
+  position: relative;
+  z-index: 5;
+  height: 3rem;
+  margin: -3rem 0 -1px;
+  overflow: clip;
+}
+.mt-teeth > div {
+  position: absolute;
+  inset: 0 -96px 0 0;
+  background: var(--edge);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath d='M0 48V36h15c4 0 6-2 7-5l5-19c1-3 3-4 6-4h30c3 0 5 1 6 4l5 19c1 3 3 5 7 5h15v12z'/%3E%3C/svg%3E") 0 0 / 96px 48px repeat-x;
+}
+.mt-teeth[data-color="tv"] {
+  --edge: var(--color-tv);
+}
+.mt-teeth[data-color="plate"] {
+  --edge: var(--color-plate);
+}
+.mt-teeth[data-color="glow"] {
+  --edge: var(--color-glow);
+}
+
+/* ---------- find, cut, hide, send ---------- */
+.mt-tools {
+  padding: clamp(3rem, 10svh, 7rem) clamp(1rem, 6vw, 6rem) clamp(4rem, 12svh, 8rem);
+  background: var(--color-plate);
+}
+.mt-tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 84rem;
+  margin: 0 auto clamp(1.25rem, 3svh, 2.25rem);
+}
+.mt-tabs button {
+  position: relative;
+  padding: 0.06em 0 0.1em;
+  color: color-mix(in srgb, var(--color-iron) 62%, var(--color-plate));
+  font-size: clamp(2.9rem, 10.2vw, 10.4rem);
+  font-weight: 700;
+  font-stretch: 50%;
+  line-height: 0.9;
+  cursor: pointer;
+  transition: font-stretch 0.55s var(--ease-out), font-weight 0.55s var(--ease-out), letter-spacing 0.55s var(--ease-out), color 0.3s;
+}
+.mt-tabs button:hover {
+  color: var(--color-iron);
+  font-stretch: 66%;
+}
+.mt-tabs button[aria-selected="true"] {
+  color: var(--color-iron);
+  font-weight: 900;
+  font-stretch: 122%;
+  letter-spacing: -0.035em;
+}
+.mt-tabs button:active {
+  scale: 0.97;
+}
+.mt-screens {
+  position: relative;
+  display: grid;
+  max-width: 84rem;
+  margin: 0 auto;
+}
+.mt-screen {
+  grid-area: 1 / 1;
+  transition: visibility 0s 0.6s;
+  visibility: hidden;
+}
+.mt-screen picture {
+  display: block;
+  border-radius: clamp(0.6rem, 1.2vw, 1.1rem);
+  overflow: clip;
+  background: var(--color-iron);
+  box-shadow: 0 2rem 4rem -1.5rem rgb(35 40 45 / 0.55);
+  clip-path: inset(0 100% 0 0 round 1rem);
+  transition: clip-path 0.6s var(--ease-clunk);
+}
+.mt-screen[data-side="1"] picture {
+  clip-path: inset(0 0 0 100% round 1rem);
+}
+.mt-screen img {
+  width: 100%;
+  height: auto;
+  transform: scale(1.12);
+  transition: transform 0.9s var(--ease-out);
+}
+.mt-screen p {
+  margin-top: 1.4rem;
+  font-size: clamp(1.35rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  font-stretch: 90%;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  opacity: 0;
+  transform: translateY(0.6em);
+  transition: opacity 0.2s, transform 0.6s var(--ease-out);
+}
+.mt-screen[data-side="0"] {
+  z-index: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.mt-screen[data-side="0"] picture {
+  /* Room for the shadow. */
+  clip-path: inset(-6rem -6rem -6rem -6rem round 1rem);
+}
+.mt-screen[data-side="0"] img {
+  transform: none;
+}
+.mt-screen[data-side="0"] p {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+/* ---------- no account, no watermark ---------- */
+.mt-knock {
+  padding: clamp(3rem, 10svh, 7rem) 0 clamp(4rem, 14svh, 9rem);
+  background: var(--color-glow);
+  overflow: clip;
+}
+.mt-row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.22em;
+  padding: 0.06em clamp(1rem, 6vw, 6rem);
+  font-size: clamp(3.1rem, 13.2vw, 14.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.mt-no {
+  font-weight: 900;
+  font-stretch: 100%;
+  color: var(--color-rust);
+}
+.mt-word {
+  position: static;
+  font-weight: 860;
+  font-stretch: 74%;
+}
+.mt-word > span {
+  display: inline-block;
+  transform-origin: 82% 88%;
+  will-change: transform;
+}
+.mt-ball {
+  position: absolute;
+  left: 0;
+  bottom: 0.1em;
+  width: 0.98em;
+  height: 0.98em;
+  transform: translate3d(-110%, 0, 0);
+  will-change: transform;
+}
+.mt-knock > p {
+  padding: 1.6em clamp(1rem, 6vw, 6rem) 0;
+  font-size: clamp(1.35rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  font-stretch: 90%;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* ---------- finale ---------- */
+.mt-finale {
+  display: grid;
+  justify-items: center;
+  padding: clamp(3.5rem, 10svh, 7rem) clamp(1rem, 5vw, 4rem) 2.5rem;
+  background: var(--color-tv);
+  text-align: center;
+}
+.mt-finale h2 {
+  font-size: clamp(3rem, 9.4vw, 10rem);
+  font-weight: 900;
+  font-stretch: 96%;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+.mt-perch {
+  display: grid;
+  justify-items: center;
+  margin: clamp(1rem, 4svh, 2.5rem) 0 clamp(2.5rem, 7svh, 4rem);
+}
+.mt-perch .mt-cap--huge {
+  --size: clamp(10rem, 27vmin, 16rem);
+}
+.mt-robot {
+  position: relative;
+  z-index: 1;
+  width: clamp(8.5rem, 22vmin, 13rem);
+  aspect-ratio: 560 / 680;
+  margin-bottom: clamp(-3.4rem, -6vmin, -2.1rem);
+  pointer-events: none;
+  transform-origin: 50% 94%;
+}
+.mt-robot[data-jump="true"] {
+  animation: mt-jump 0.95s linear;
+}
+.mt-robot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.mt-robot img[data-shown="true"] {
+  opacity: 1;
+}
+@keyframes mt-jump {
+  0% {
+    transform: scale(1.12, 0.82);
+    animation-timing-function: cubic-bezier(0.1, 0.6, 0.3, 1);
+  }
+  42% {
+    transform: translateY(-92%) rotate(200deg) scale(0.96, 1.06);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.5);
+  }
+  78% {
+    transform: rotate(360deg) scale(1.14, 0.8);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.mt-small {
+  max-width: 62ch;
+  margin-top: clamp(3rem, 9svh, 5.5rem);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* ---------- notification ---------- */
+.mt-toast {
+  position: fixed;
+  z-index: 60;
+  top: clamp(4.75rem, 10vh, 6rem);
+  right: 0;
+  pointer-events: none;
+}
+.mt-toast img {
+  max-width: calc(100vw - 1rem);
+  height: auto;
+  filter: drop-shadow(0 0.75rem 1.25rem rgb(35 40 45 / 0.45));
+  margin-right: 1rem;
+  animation: mt-toast 2.2s linear both;
+}
+@keyframes mt-toast {
+  0%,
+  100% {
+    transform: translateX(120%);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  14%,
+  88% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0);
+  }
+}
+
+/* ---------- portrait screens ---------- */
+@media (max-aspect-ratio: 9/10) {
+  .mt-headline {
+    font-size: min(21vw, 13svh);
+    font-stretch: calc(50% + var(--headline, 1) * 28%);
+  }
+  .mt-rewind {
+    bottom: 15svh;
+  }
+  .mt-answer {
+    display: block;
+    padding-top: 12svh;
+    font-size: min(19vw, 11svh);
+    text-align: center;
+  }
+  .mt-answer span:first-child {
+    text-align: inherit;
+  }
+  .mt-answer span {
+    display: block;
+  }
+  .mt-press {
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    padding: 12svh 1rem 13svh;
+    font-size: min(12.5vw, 8svh);
+  }
+  .mt-press p {
+    text-align: center;
+  }
+  .mt-app {
+    border-radius: 0;
+  }
+}
+
+/* ---------- phones on their side ---------- */
+@media (max-height: 500px) and (min-aspect-ratio: 9/10) {
+  .mt-rewind {
+    right: clamp(1rem, 3vw, 2.5rem);
+    left: auto;
+    font-size: 0.9rem;
+    translate: 0 calc((1 - var(--headline, 1)) * 60svh);
+  }
+  .mt-line {
+    top: calc(var(--app-top, 24svh) * 0.5);
+    font-size: 1.7rem;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mt-mark img:first-child {
+    rotate: none;
+  }
+  .mt-body *,
+  .mt-body *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mt-ball {
+    display: none;
+  }
+  .mt-word {
+    text-decoration: line-through;
+    text-decoration-thickness: 0.09em;
+  }
+}
+

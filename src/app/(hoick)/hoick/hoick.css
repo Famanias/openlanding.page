@@ -1,0 +1,1030 @@
+@import "tailwindcss" source("..");
+
+@theme {
+  --color-spruce: #17342b;
+  --color-frost: #f4f8f7;
+  --color-string: #d6156a;
+  --color-string-deep: #a80c50;
+  --color-white: #ffffff;
+
+  --font-body: var(--font-hk), "Helvetica Neue", Arial, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pull: cubic-bezier(0.3, 1.7, 0.45, 1);
+}
+
+/* ---------- base ---------- */
+.hk-body {
+  background: var(--color-frost);
+  color: var(--color-spruce);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.hk-body :focus-visible {
+  outline: 3px solid var(--color-string);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-white);
+}
+.hk-body ::selection {
+  background: var(--color-string);
+  color: var(--color-white);
+}
+.hk-body h1,
+.hk-body h2 {
+  font-weight: 640;
+  font-stretch: 86%;
+  letter-spacing: -0.028em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.hk-skip {
+  position: fixed;
+  z-index: 30;
+  top: 0.75rem;
+  left: 50%;
+  padding: 0.7rem 1.1rem;
+  background: var(--color-white);
+  color: var(--color-spruce);
+  transform: translate(-50%, -200%);
+}
+.hk-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* The gallery lays its own bar over live templates until it is closed. What stands at the bottom makes room. */
+.hk-body:has(olp-template-bar) {
+  --bar: 3.5rem;
+}
+
+/* ---------- buttons: the top edge is pulled up into a roof ---------- */
+.hk-button {
+  --rise: 0.55rem;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.6rem;
+  color: var(--color-white);
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+.hk-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--rise) * -1) 0 0;
+  background: var(--color-string);
+  clip-path: polygon(0 var(--rise), 50% var(--rise), 100% var(--rise), 100% 100%, 0 100%);
+  transition:
+    clip-path 0.5s var(--ease-pull),
+    background-color 0.2s;
+}
+.hk-button span {
+  transition: transform 0.5s var(--ease-pull);
+}
+.hk-button:is(:hover, :focus-visible)::before {
+  clip-path: polygon(0 var(--rise), 50% 0, 100% var(--rise), 100% 100%, 0 100%);
+}
+.hk-button:is(:hover, :focus-visible) span {
+  transform: translateY(-2px);
+}
+.hk-button:active::before {
+  background: var(--color-string-deep);
+  clip-path: polygon(0 var(--rise), 50% calc(var(--rise) * 1.7), 100% var(--rise), 100% 100%, 0 100%);
+  transition-duration: 0.09s;
+}
+.hk-button:active span {
+  transform: translateY(2px);
+  transition-duration: 0.09s;
+}
+.hk-button--small {
+  --rise: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  font-size: 1rem;
+}
+.hk-button--quiet {
+  color: var(--color-spruce);
+}
+.hk-button--quiet::before {
+  background: var(--color-white);
+}
+.hk-button--quiet:active::before {
+  background: #dbe4e1;
+}
+
+/* ---------- header ---------- */
+.hk-header {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(0.9rem, 2vw, 1.5rem) clamp(1rem, 3vw, 2.5rem);
+  pointer-events: none;
+}
+.hk-header a {
+  pointer-events: auto;
+}
+.hk-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-stretch: 90%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transition: color 0.4s;
+}
+.hk-logo svg {
+  width: 2.15rem;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.hk-logo circle {
+  fill: var(--color-string);
+  stroke: none;
+}
+.hk-logo circle,
+.hk-logo-roof {
+  transition:
+    transform 0.55s var(--ease-pull),
+    d 0.55s var(--ease-pull);
+}
+a:is(:hover, :focus-visible) > .hk-logo circle {
+  transform: translateY(-5px);
+}
+a:is(:hover, :focus-visible) > .hk-logo .hk-logo-roof {
+  d: path("M3 24 20 6 37 24");
+}
+[data-hk-dark="true"] .hk-logo {
+  color: var(--color-white);
+}
+
+/* ---------- the stage ---------- */
+.hk-track {
+  position: relative;
+  height: calc(var(--screens) * 100svh);
+}
+.hk-anchor {
+  position: absolute;
+  top: calc(var(--at) * 100svh);
+}
+.hk-stage {
+  --fg: var(--color-spruce);
+  --horizon: 62svh;
+  --drift: 0vw;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  color: var(--fg);
+  background: var(--sky-edge, #cde3ee);
+  /* Up and down always scroll. Sideways turns the house. */
+  touch-action: pan-y;
+  cursor: grab;
+  transition: color 0.5s;
+}
+.hk-stage[data-grabbed],
+.hk-stage[data-grabbed] * {
+  cursor: grabbing;
+  user-select: none;
+}
+.hk-stage[data-dark="true"] {
+  --fg: var(--color-white);
+}
+.hk-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--sky-top, #5597da) calc(var(--horizon) - 92svh), var(--sky-edge, #cde3ee) calc(var(--horizon) - 4svh), var(--sky-edge, #cde3ee));
+}
+.hk-sky i {
+  position: absolute;
+  inset: 0;
+}
+.hk-glow {
+  background: radial-gradient(90vw 46svh at 50% var(--horizon), var(--sky-glow, #fff0d2), transparent 70%);
+  opacity: 0.55;
+}
+.hk-clouds {
+  inset: auto !important;
+  top: calc(var(--horizon) - 78svh) !important;
+  left: -110vw !important;
+  width: 320vw;
+  height: 80svh;
+  background: url("/templates/hoick/clouds.webp") 0 100% / 160vw 100% repeat-x;
+  opacity: var(--clouds, 0.85);
+  transform: translate3d(var(--drift), 0, 0);
+}
+.hk-stars {
+  opacity: var(--stars, 0);
+  background-image: radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1.5px 1.5px at 27% 42%, #fff, transparent), radial-gradient(1px 1px at 44% 11%, #fff, transparent), radial-gradient(1px 1px at 58% 33%, #fff, transparent), radial-gradient(1.5px 1.5px at 71% 14%, #fff0d2, transparent), radial-gradient(1px 1px at 83% 38%, #fff, transparent), radial-gradient(1px 1px at 93% 9%, #fff, transparent), radial-gradient(1px 1px at 36% 71%, #fff, transparent), radial-gradient(1px 1px at 5% 62%, #fff, transparent), radial-gradient(1px 1px at 65% 58%, #fff, transparent);
+  background-size: 23rem 19rem;
+}
+.hk-canvas,
+.hk-poster img,
+.hk-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hk-canvas {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.hk-poster img {
+  object-fit: cover;
+}
+.hk-poster {
+  transition: opacity 0.5s 0.3s;
+}
+.hk-track[data-mode="live"] .hk-canvas {
+  opacity: 1;
+}
+.hk-track[data-mode="live"] .hk-poster {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s 0.3s,
+    visibility 0s 0.8s;
+}
+.hk-overlay {
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* ---------- the headline stands behind the house ---------- */
+.hk-title {
+  --lift: 0.67;
+  position: absolute;
+  inset: clamp(4.5rem, 9.6svh, 7rem) 0 auto;
+  text-align: center;
+  pointer-events: none;
+}
+.hk-title h1 {
+  font-size: min(17.2vw, 40svh);
+  font-stretch: 78%;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+  white-space: nowrap;
+  /* The tall letters rise and sink with the ridge. */
+  font-variation-settings:
+    "YTAS" calc(649 + 205 * var(--lift)),
+    "YTUC" calc(528 + 232 * var(--lift));
+}
+.hk-title span {
+  display: inline-block;
+  animation: hk-hoick 1s var(--ease-pull) backwards;
+}
+.hk-title span:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.hk-title span:nth-child(3) {
+  animation-delay: 0.16s;
+}
+@keyframes hk-hoick {
+  from {
+    opacity: 0;
+    transform: translateY(24%) scaleY(0.55);
+  }
+}
+.hk-intro {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(clamp(1.25rem, 4svh, 2.5rem) + var(--bar, 0rem));
+  left: clamp(1rem, 3vw, 2.5rem);
+  right: clamp(1rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: var(--color-white);
+}
+.hk-intro p {
+  max-width: 25ch;
+  font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+  font-weight: 560;
+  line-height: 1.25;
+  text-shadow: 0 1px 14px rgb(10 30 12 / 0.55);
+}
+
+/* ---------- the hand on the ridge ---------- */
+.hk-pull {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  width: 4rem;
+  height: 4rem;
+  margin: -2.6rem 0 0 -2rem;
+  cursor: ns-resize;
+  /* Only the handle itself takes the finger. Everywhere else the page scrolls. */
+  touch-action: none;
+}
+.hk-pull span {
+  position: absolute;
+  inset: 0.5rem;
+  display: grid;
+  place-items: center;
+  background: var(--color-string);
+  border: 3px solid var(--color-white);
+  border-radius: 50%;
+  box-shadow: 0 0.3rem 1rem rgb(23 20 40 / 0.35);
+  transition: transform 0.45s var(--ease-pull);
+}
+.hk-pull span::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--color-string);
+  border-radius: 50%;
+  animation: hk-ring 2.4s var(--ease-out) 1.4s 4;
+  opacity: 0;
+}
+@keyframes hk-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+.hk-pull svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 2.6;
+  stroke-linecap: square;
+  transition: transform 0.45s var(--ease-pull);
+}
+.hk-pull:is(:hover, :focus-visible) span {
+  transform: scale(1.14);
+}
+.hk-pull:is(:hover, :focus-visible) svg {
+  transform: scaleY(1.25);
+}
+.hk-stage[data-pulled] .hk-pull span {
+  transform: scale(0.92, 1.12);
+}
+.hk-pull:focus-visible {
+  border-radius: 50%;
+}
+
+.hk-pitch {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.hk-pitch path {
+  fill: none;
+  stroke: var(--color-string);
+  stroke-width: 3;
+}
+.hk-pitch .hk-base {
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.hk-pitch text {
+  fill: var(--color-string);
+  stroke: var(--color-white);
+  stroke-width: 6px;
+  paint-order: stroke;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.hk-stage[data-pulled] .hk-pitch,
+.hk-stage:has(.hk-pull:is(:hover, :focus-visible)) .hk-pitch {
+  opacity: 1;
+}
+
+/* ---------- plan ---------- */
+.hk-dims {
+  opacity: var(--plan, 0);
+}
+.hk-dims path {
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 1.75;
+}
+.hk-dims text {
+  fill: var(--color-white);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.hk-labels p {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.25rem 0.5rem;
+  background: var(--color-white);
+  color: var(--color-spruce);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+.hk-labels b {
+  display: block;
+  font-weight: 650;
+}
+.hk-labels {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- one line per scene ---------- */
+.hk-line,
+.hk-ledger,
+.hk-room,
+.hk-dock {
+  position: absolute;
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+}
+.hk-line {
+  top: clamp(5.5rem, 13svh, 8.5rem);
+  left: clamp(1rem, 3vw, 2.5rem);
+  right: clamp(1rem, 3vw, 2.5rem);
+  pointer-events: none;
+}
+.hk-line h2,
+.hk-ledger h2 {
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+}
+.hk-line--choose p {
+  max-width: 34ch;
+  margin-top: 0.9rem;
+  font-weight: 560;
+}
+.hk-ledger {
+  top: clamp(5.5rem, 13svh, 8.5rem);
+  left: clamp(1rem, 3vw, 2.5rem);
+  pointer-events: none;
+}
+.hk-ledger h2 {
+  white-space: nowrap;
+  animation: hk-count 0.5s var(--ease-out);
+}
+.hk-ledger h2 span {
+  display: block;
+}
+@keyframes hk-count {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+.hk-ledger ul {
+  display: grid;
+  justify-items: start;
+  gap: 0.2rem;
+  margin-top: 1.4rem;
+}
+.hk-ledger li {
+  padding: 0.2rem 0.5rem;
+  background: var(--color-white);
+  color: var(--color-spruce);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  animation: hk-count 0.5s var(--ease-out);
+}
+.hk-ledger b {
+  font-weight: 700;
+}
+.hk-room {
+  bottom: calc(clamp(1.25rem, 4svh, 2.5rem) + var(--bar, 0rem));
+  left: clamp(1rem, 3vw, 2.5rem);
+  color: var(--color-white);
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.65);
+  pointer-events: none;
+}
+.hk-room b {
+  display: block;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  font-stretch: 86%;
+  font-weight: 640;
+  letter-spacing: -0.028em;
+  line-height: 1;
+}
+.hk-room span {
+  display: block;
+  margin-top: 0.4rem;
+  font-weight: 560;
+}
+
+/* ---------- the dock ---------- */
+.hk-dock {
+  bottom: calc(clamp(0.75rem, 2.6svh, 1.75rem) + var(--bar, 0rem));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 0.75rem;
+  pointer-events: none;
+}
+.hk-dock-bar {
+  display: flex;
+  align-items: stretch;
+  padding: 0.5rem;
+  background: var(--color-white);
+  color: var(--color-spruce);
+  box-shadow: 0 1rem 3rem rgb(10 25 20 / 0.28);
+  cursor: default;
+  pointer-events: auto;
+}
+.hk-group {
+  display: flex;
+  padding: 0 0.85rem;
+  border-right: 1px solid #dbe4e1;
+}
+.hk-group legend {
+  float: left;
+  align-self: center;
+  margin-right: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.hk-options {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+.hk-options input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.hk-options label {
+  position: relative;
+  display: grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  cursor: pointer;
+}
+.hk-options label > span {
+  position: absolute;
+  bottom: calc(100% + 0.9rem);
+  padding: 0.3rem 0.6rem;
+  background: var(--color-spruce);
+  color: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 560;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.2s,
+    transform 0.4s var(--ease-pull);
+  pointer-events: none;
+}
+.hk-options label:is(:hover, :has(:focus-visible)) > span {
+  opacity: 1;
+  transform: none;
+}
+.hk-options label:has(:focus-visible) {
+  outline: 3px solid var(--color-string);
+  outline-offset: -1px;
+}
+.hk-options .hk-time:has(:focus-visible) {
+  outline: 0;
+}
+.hk-shape svg {
+  width: 2.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  overflow: visible;
+  transition: transform 0.45s var(--ease-pull);
+}
+.hk-shape .hk-icon-wall {
+  stroke-width: 1.6;
+  opacity: 0.45;
+}
+.hk-shape:hover svg {
+  transform: translateY(-3px);
+}
+.hk-shape:has(:checked) {
+  color: var(--color-string);
+}
+.hk-shape:active svg {
+  transform: translateY(2px) scaleY(0.85);
+}
+.hk-swatch i {
+  width: 1.9rem;
+  height: 1.9rem;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(23 52 43 / 0.25);
+  transition: transform 0.45s var(--ease-pull);
+}
+.hk-swatch[data-kind="shingle"] i {
+  background: repeating-linear-gradient(to bottom, transparent 0 0.42rem, rgb(0 0 0 / 0.3) 0.42rem 0.475rem), var(--swatch);
+}
+.hk-swatch[data-kind="metal"] i,
+.hk-swatch[data-kind="batten"] i {
+  background: repeating-linear-gradient(to right, transparent 0 0.42rem, rgb(255 255 255 / 0.28) 0.42rem 0.475rem), var(--swatch);
+}
+.hk-swatch[data-kind="clay"] i {
+  background: repeating-linear-gradient(to right, rgb(0 0 0 / 0.25) 0, transparent 0.24rem 0.475rem), var(--swatch);
+}
+.hk-swatch[data-kind="lap"] i {
+  background: repeating-linear-gradient(to bottom, transparent 0 0.34rem, rgb(23 52 43 / 0.3) 0.34rem 0.38rem), var(--swatch);
+}
+.hk-swatch[data-kind="brick"] i {
+  background: repeating-linear-gradient(to bottom, transparent 0 0.34rem, rgb(255 240 225 / 0.6) 0.34rem 0.4rem), var(--swatch);
+}
+.hk-swatch[data-kind="cedar"] i {
+  background: repeating-linear-gradient(to right, transparent 0 0.3rem, rgb(70 35 10 / 0.45) 0.3rem 0.34rem), var(--swatch);
+}
+.hk-swatch:hover i {
+  transform: scale(1.12);
+}
+.hk-swatch:has(:checked) i {
+  outline: 3px solid var(--color-string);
+  outline-offset: 2px;
+}
+.hk-time {
+  grid-auto-flow: column;
+  gap: 0.6rem;
+}
+.hk-time > span {
+  position: static !important;
+  min-width: 4.6rem;
+  padding: 0 !important;
+  background: none !important;
+  color: inherit !important;
+  opacity: 1 !important;
+  transform: none !important;
+  font-variant-numeric: tabular-nums;
+}
+.hk-time input {
+  width: clamp(7rem, 11vw, 11rem);
+  height: 2.75rem;
+  appearance: none;
+  background: linear-gradient(to right, #1b2a55, #f3b79b 8%, #8fc3ea 22%, #5597da 50%, #8fc3ea 72%, #f3a27b 86%, #1b2a55 94%) center / 100% 0.6rem no-repeat;
+  cursor: ew-resize;
+}
+.hk-time input::-webkit-slider-thumb {
+  width: 1.6rem;
+  height: 1.6rem;
+  appearance: none;
+  background: var(--color-string);
+  border: 3px solid var(--color-white);
+  border-radius: 50%;
+  box-shadow: 0 0.15rem 0.5rem rgb(23 20 40 / 0.35);
+  transition: transform 0.4s var(--ease-pull);
+}
+.hk-time input::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--color-string);
+  border: 3px solid var(--color-white);
+  border-radius: 50%;
+}
+.hk-time input:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.hk-turn {
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  border-right: 1px solid #dbe4e1;
+}
+.hk-turn button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  cursor: pointer;
+}
+.hk-turn svg {
+  width: 1.6rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: square;
+  transition: transform 0.5s var(--ease-pull);
+}
+.hk-turn button:first-child:hover svg {
+  transform: rotate(-22deg);
+}
+.hk-turn button:last-child:hover svg {
+  transform: rotate(22deg);
+}
+.hk-turn button:active svg {
+  transform: scale(0.86);
+}
+.hk-price {
+  display: grid;
+  min-width: 8.2rem;
+  align-content: center;
+  padding: 0 0.85rem 0 1.1rem;
+  line-height: 1.1;
+}
+.hk-price span {
+  font-size: 0.875rem;
+}
+.hk-price output {
+  font-size: 1.6rem;
+  font-weight: 680;
+  font-stretch: 86%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.hk-tabs {
+  display: none;
+}
+
+/* ---------- the end ---------- */
+.hk-title--end {
+  opacity: 0;
+  visibility: hidden;
+}
+.hk-title--end h2 {
+  font-size: min(10.8vw, 34svh);
+  font-stretch: 78%;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+  white-space: nowrap;
+  font-variation-settings:
+    "YTAS" calc(649 + 205 * var(--lift)),
+    "YTUC" calc(528 + 232 * var(--lift));
+}
+.hk-actions {
+  opacity: 0;
+  visibility: hidden;
+}
+.hk-sheet a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: text-underline-offset 0.3s var(--ease-pull);
+}
+.hk-sheet a:hover {
+  text-underline-offset: 0.36em;
+}
+
+/* ---------- pictures instead of the camera ---------- */
+.hk-stills {
+  display: none;
+  overflow: clip;
+  background: var(--color-frost);
+}
+.hk-still-intro {
+  display: none;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem);
+  font-size: 1.375rem;
+  font-weight: 560;
+  line-height: 1.25;
+}
+.hk-stills figure {
+  position: relative;
+}
+.hk-stills img {
+  width: 100%;
+  height: auto;
+  min-height: 60svh;
+  object-fit: cover;
+}
+.hk-stills figcaption {
+  position: absolute;
+  inset: auto auto clamp(1.25rem, 4svh, 2.5rem) clamp(1rem, 3vw, 2.5rem);
+  color: var(--color-white);
+  text-shadow: 0 2px 28px rgb(6 20 12 / 0.6);
+}
+.hk-stills figcaption h2 {
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+}
+.hk-closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 2rem;
+  padding: clamp(4rem, 14svh, 9rem) clamp(1rem, 3vw, 2.5rem);
+}
+.hk-closing h2 {
+  font-size: clamp(3.25rem, 9vw, 8.5rem);
+}
+.hk-closing .hk-sheet {
+  max-width: 42ch;
+  font-size: 1.25rem;
+}
+
+/* ---------- footer ---------- */
+.hk-footer {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.75rem clamp(1rem, 3vw, 2.5rem);
+  background: var(--color-spruce);
+  color: var(--color-frost);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1240px) {
+  /* Out of sight, but still the group's name for a screen reader. */
+  .hk-group legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .hk-group {
+    padding: 0 0.5rem;
+  }
+}
+@media (max-width: 1060px) {
+  .hk-dock-bar {
+    display: grid;
+    width: min(100%, 34rem);
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 0.5rem;
+    padding: 0.6rem;
+  }
+  .hk-tabs {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 0.25rem;
+  }
+  .hk-tabs button {
+    flex: 1;
+    min-height: 2.75rem;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.25s;
+  }
+  .hk-tabs button[aria-pressed="true"] {
+    border-color: var(--color-string);
+  }
+  .hk-group {
+    display: none;
+    grid-column: 1 / -1;
+    padding: 0;
+    border: 0;
+  }
+  .hk-group[data-open="true"] {
+    display: block;
+  }
+  .hk-options {
+    justify-content: space-between;
+    min-height: 3.5rem;
+  }
+  .hk-options label {
+    flex: 1;
+    min-height: 3.5rem;
+  }
+  .hk-swatch i {
+    width: min(100% - 0.6rem, 4.5rem);
+    height: 2.5rem;
+  }
+  .hk-options label:not(.hk-time) > span {
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .hk-time {
+    grid-template-columns: 1fr auto;
+  }
+  .hk-time input {
+    width: 100%;
+  }
+  .hk-price {
+    order: 8;
+    padding: 0 0.4rem;
+  }
+  .hk-turn {
+    order: 9;
+    padding: 0;
+    border: 0;
+  }
+}
+@media (max-width: 640px) {
+  .hk-body:has(olp-template-bar) {
+    --bar: 6.6rem;
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  .hk-title h1 {
+    font-size: min(39vw, 22svh);
+    line-height: 0.76;
+    white-space: normal;
+  }
+  .hk-title span {
+    display: block;
+  }
+  .hk-title {
+    inset: clamp(4.25rem, 9.5svh, 6rem) 0 auto;
+  }
+  .hk-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+  /* The house can stand behind these words here, so they get the same label as the rooms. */
+  .hk-intro p {
+    max-width: 30ch;
+    padding: 0.45rem 0.7rem 0.5rem;
+    background: var(--color-white);
+    color: var(--color-spruce);
+    font-size: 1.0625rem;
+    text-shadow: none;
+  }
+  .hk-title--end h2 {
+    font-size: min(25vw, 15svh);
+    white-space: normal;
+  }
+  .hk-labels p {
+    padding: 0.15rem 0.3rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* A phone on its side: one low row instead of a stack. */
+@media (max-height: 520px) and (min-width: 600px) {
+  .hk-line h2,
+  .hk-ledger h2 {
+    font-size: 2.25rem;
+  }
+  .hk-line,
+  .hk-ledger {
+    top: 4.25rem;
+  }
+  .hk-line--choose p,
+  .hk-turn {
+    display: none;
+  }
+  .hk-ledger ul {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(4, auto);
+    margin-top: 0.7rem;
+  }
+  .hk-dock-bar {
+    display: flex;
+    width: auto;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+  }
+  .hk-tabs button {
+    padding: 0 0.6rem;
+  }
+  .hk-options,
+  .hk-options label {
+    min-height: 2.75rem;
+  }
+  .hk-options label {
+    min-width: 2.75rem;
+  }
+  .hk-swatch i {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+  .hk-price {
+    min-width: 7rem;
+  }
+  .hk-intro p {
+    font-size: 1rem;
+  }
+}
+/* Very large screens: the words keep up with the house. */
+@media (min-width: 2200px) and (min-height: 1100px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-body *,
+  .hk-body *::before {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

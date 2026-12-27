@@ -142,6 +142,18 @@ describe("webflow manifest builder", () => {
     expect(strippedUnquoted).not.toContain("data:");
   });
 
+  it("exports CSS that works without Tailwind and keeps small inline SVGs", () => {
+    const mask = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E")`;
+    const [block] = extractCustomCodeBlocks({
+      slug: "x",
+      title: "X",
+      cssSources: [`@theme static { --ease-out: ease; }\n.a { mask: ${mask}; background: url("data:image/png;base64,AAAA"); }`],
+    });
+    expect(block.code).toContain(":root { --ease-out: ease; }");
+    expect(block.code).toContain(mask);
+    expect(block.code).not.toContain("base64");
+  });
+
   it("extractTemplateVariables resolves semantic next/font/google variables and preserves declared cssVar entries", () => {
     const css = `
       @theme inline {

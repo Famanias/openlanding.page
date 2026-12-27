@@ -122,7 +122,7 @@
       "title": "WINDWARD Interactive Runtime Bridge",
       "maxChars": 45000,
       "charCount": 272,
-      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.",
       "dependencies": [
         "motion"
       ],

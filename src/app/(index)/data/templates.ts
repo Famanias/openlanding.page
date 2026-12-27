@@ -1,4 +1,4 @@
-export type TemplateSlug = "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium" | "caleratileworks" | "credence" | "largo" | "allhands" | "fleck" | "breaker" | "clearwater" | "crux" | "ferrule" | "panchro" | "latahbootworks" | "voxvault" | "kurotakifoundry" | "aldercrumb";
+export type TemplateSlug = "hoick" | "metal-tv" | "marvo" | "rooted" | "echolog" | "aerune" | "kinfield" | "grandstand" | "daymark" | "waypoint" | "lenus" | "savepoint" | "stillwater" | "mercer" | "landingx" | "avel" | "noiseclub" | "warpwander" | "ctrlroom" | "parallel" | "lumen" | "morta" | "orrery" | "keytu" | "koji" | "trace" | "calder" | "vector" | "loophouse" | "wowflutter" | "verane" | "noctiluca" | "iridia" | "bathys" | "aubade" | "satsuma" | "kinetic" | "volume-zero" | "openhouse" | "handoff" | "truecut" | "nomi" | "kazeko" | "alpine-reel" | "rill" | "hiyas" | "mio" | "satoyama" | "tally" | "aftercart" | "fixture" | "chinagraph" | "valence" | "pipkin" | "serein" | "nulo" | "flori" | "understudy" | "nightline" | "cullet" | "amaoto" | "assemblage" | "firstday" | "lowtide" | "loam" | "perigee" | "xibalba" | "synapxe" | "pello" | "halodesk" | "riff" | "inesvale" | "nicopark" | "poppypatch" | "razorline" | "nexus" | "starriot" | "zeno" | "penumbra" | "khora" | "pitchlane" | "strata" | "arcsignal" | "aurel" | "cirro" | "orova" | "vyra" | "auven" | "nema" | "velora" | "tourne" | "kairok" | "patchbay" | "radius" | "glyphwork" | "holloway" | "frameone" | "forum" | "orbitbeyond" | "postmark" | "mesamarket" | "tessera" | "surface08" | "datum" | "afterwalk" | "mizunowa" | "serraform" | "elsewhere" | "tolvar" | "snoot" | "solstice" | "celestial-horizon" | "thelastlight" | "bloom-decay" | "kirigami" | "asagiri" | "dither-city" | "sonde" | "talus" | "corbel" | "albedo" | "coursegrade" | "cinder" | "solway" | "weft" | "tidewell" | "laalamosa" | "meridian" | "elevate" | "headland" | "flyleaf" | "sabinepanco" | "axios" | "midcourt" | "lylyalder" | "cairn" | "larkmoor" | "megacityhero" | "windward" | "baro" | "herbanium" | "caleratileworks" | "credence" | "largo" | "allhands" | "fleck" | "breaker" | "clearwater" | "crux" | "ferrule" | "panchro" | "latahbootworks" | "voxvault" | "kurotakifoundry" | "aldercrumb";
 
 import { TECHNOLOGY_TAGS } from "./technology-tags";
 import { TEMPLATE_DETAILS } from "./template-details";
@@ -6706,6 +6706,219 @@ RAW_TEMPLATES.push(
     model: "Gemini 4 Helium xHigh",
   }
 );
+
+export const MARVO_PROMPT = `# Marvo: wash me
+
+Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing page at \`/templates/marvo\` for **Marvo**, a fictional drive-through car wash in the desert. The only runtime dependency beyond React is \`lenis\`. All code stays inside \`src/app/(marvo)/\`, all images inside \`public/templates/marvo/\`. No video, no external requests.
+
+## Central idea
+
+The screen is the windscreen. You sit in the driver's seat behind filthy glass, somebody has written WASH ME in the dust, and scrolling is the conveyor that pulls you through the wash: pink foam swallows the screen, two giant red brushes scrub it, water sheets off, a blower chases the last drops away and you roll out into the sun. The page itself gets washed.
+
+## Brand and tokens
+
+- **Voice:** the signs inside a car wash, two or three words each. "Windows up." "Put it in neutral." "Breathe." "Squeaky." "How bad is it?" "Don't ask."
+- **Palette:** tomato \`#D3301D\` (logo and actions), butter \`#FFD25E\` (hanging signs), foam \`#FF9DC4\`, ink \`#07353C\` (text), shade \`#1B4C5A\`, tile \`#72ABAC\`, dusk \`#4D5685\`, white \`#FFFFFF\`. Flat colour only.
+- **Type:** Bowlby One for everything that would be painted on a sign, Gabarito for the rest. No small caps labels above headings.
+- **Shape:** the zigzag roof of the building is the one ornament. It cuts the logo tag, the hanging signs, the ticket and the top edge of every section. Buttons are pills.
+
+## Layout and architecture
+
+- \`ride/stage.ts\` turns scroll into the whole ride: \`rideAt(u)\` is a pure function where one unit is one screen height and the ride is 7.6 long. It returns the view, zoom, dust, foam, brush gap, rinse, drops, blower, glare and cabin light.
+- \`ride/shaders.ts\` is a single WebGL2 fragment shader that composites photographs back to front: the view outside, water that really refracts it, dust, foam, brushes, the car interior.
+- The view outside only changes while foam or glare hides it, so three photographs read as one drive.
+- The car interior is a transparent photograph whose corners stay 1:1 while its plain middle stretches, so it fits any screen. Portrait screens use their own interior and entrance photographs.
+
+## Sections
+
+1. **The glass (hero).** On load an invisible finger writes WASH ME in the dust, with a ridge of dust beside every stroke and the car wash sharp through the letters. The cursor is a sponge and rubs the dust off. "Start the wash" runs the conveyor for you; any input stops it.
+2. **The ride.** Jets streak the dust down the glass under a hanging sign, "Windows up." Foam covers everything and carries "Put it in neutral." in huge letters. The brushes close, scrub, part and take the foam with them. "Breathe." The rinse, the blower, then glare.
+3. **Squeaky.** A spotless windscreen, an empty road, one word across the sky and "Pick your wash".
+4. **How bad is it?** The yellow coupe in profile against turquoise tiles. Choose Dusty $9, Muddy $16 or Don't ask $24 (weeds on the bonnet, a nest on the roof) and the car gets that dirty. "Wash it for $16" sends the brush across; or drag it yourself. A ticket prints with a four digit gate code.
+5. **We do the bits you don't.** Foam pink. A muddy wheel really rolls across the headline and arrives clean. Two dirty close-ups, "Bugs." and "Mirrors.", are wiped by a squeegee on hover, press or, on touch, when they come into view.
+6. **Dusk.** Foam drips over the evening sky. The clean car is parked outside, one pigeon on the neon roof. "Enjoy it while it lasts." A second and a half later: splat. "That was quick." "Go again."
+
+## Interactive mechanics and logic
+
+- \`ride/letters.ts\`: the headline as hand-drawn pen strokes, one line on wide screens and two on tall ones, drawn into a mask by dash length. Rubbing draws into the same mask.
+- \`ride/conveyor.ts\`: steady automatic scroll with a soft start and stop, cancelled by wheel, touch, pointer or key.
+- \`wash/menu.ts\`: prices, brush position, how much is still dirty, and the gate code. The brush is a real range input, so it works from the keyboard. Nothing is sent or charged, and the ticket says so.
+
+## Motion
+
+- One \`requestAnimationFrame\` loop for the ride. It stops off screen and only redraws at rest when something changed.
+- The brushes are two photographs, mirrored for four frames, swapped 13 times a second with sideways blur.
+- Lenis smooths the wheel on desktop. Touch scrolling is native.
+- Buttons are crossed by a squeegee blade on hover and squash when pressed. Signs swing down on their rods. Letters of "Squeaky." tilt under the pointer.
+- **Reduced motion, no JavaScript or no WebGL:** nothing is pinned. The page opens on a still of the dusty windscreen with the headline, then a still of the clean one, and every control works.
+
+## Assets and verification
+
+One photo shoot: medium-format film look, hard midday desert sun, crisp shadows. Generate the building and the car interior first, then use them as reference images for everything else.
+
+- \`ride/\`: \`world-0\` (entrance, plus \`-tall\`), \`world-1\` (tunnel), \`world-2\` (road), \`car\` and \`car-tall\` (transparent windscreen), \`dust\`, \`foam\`, \`brush-a\` and \`brush-b\` (transparent), and six stills captured from the running ride.
+- \`car-clean\`, \`car-dusty\`, \`car-muddy\`, \`car-worse\`: one photograph and three edits of it, in register, in 16:9 and a portrait crop. \`lamp\`, \`mirror\` and \`wheel\` in dirty and clean pairs. \`dusk\` in both shapes, \`drip\`, \`splat\` and \`sponge\`.
+- Ship AVIF with a WebP fallback, in the sizes displayed. Textures are WebP.
+- Unit-test the pure modules. In a browser, check 390px, 820px, 1440px and 2560px, reduced motion, no JavaScript, keyboard use, no sideways scrolling and a clean console.`;
+
+RAW_TEMPLATES.push({
+  slug: "marvo",
+  createdAt: "2026-12-27",
+  hasDownload: true,
+  title: "Marvo",
+  description: "Wash me. A car wash seen from the driver’s seat: scrolling pulls you through pink foam, giant red brushes, a rinse and a blower until the screen itself comes out clean.",
+  category: "marketing",
+  categories: ["marketing"],
+  industry: "Drive-Through Car Wash",
+  stack: "Next.js 16 · React 19 · WebGL2 · Lenis · Tailwind v4",
+  badges: ["Scroll-Driven Wash", "Rub The Glass", "Drag-To-Clean Prices"],
+  previewImage: "/templates/marvo/preview-1600.webp",
+  promptMarkdown: MARVO_PROMPT,
+  model: "Claude Opus 5.6 High",
+});
+// end marvo
+
+export const METAL_TV_PROMPT = `# Metal TV: you had to be there
+
+Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing page at \`/templates/metal-tv\` for **Metal TV**, a free, open-source clip recorder for Windows games. The replay buffer is always running, and F8 saves the last moments. Runtime dependencies beyond React: \`three\` and \`lenis\`. All code stays inside \`src/app/(metal-tv)/\`, all assets inside \`public/templates/metal-tv/\`. No video, no external requests.
+
+## Central idea
+
+"You had to be there" is what you say when nobody recorded it. The page opens a second too late: a tower has just collapsed and a small robot sits dizzy in the rubble. Scrolling rewinds the crash brick by brick. Then F8 goes down, the whole picture shrinks into the player of the real app, and the crash plays again, until bricks fly out of the window and land on the page.
+
+## Brand and tokens
+
+- **Voice:** a friend on voice chat. "You had to be there." "Not anymore." "Press it after it happens." "It was already recording."
+- **Palette:** tv \`#F5820B\`, glow \`#FFC23D\`, iron \`#23282D\`, steel \`#AEB8C0\`, plate \`#E9EEF2\`, rust \`#A33F00\`, white \`#FFFFFF\`; brick shades \`#3A4249\` and \`#59636C\`. Orange is the world, dark metal stands in it.
+- **Type:** Anybody only, for its television-shaped letters and its width axis. Width is the one typographic device.
+- **Shape:** buttons are keys with a visible side, and pressing pushes them down. Section edges are gear racks. The sun is the rounded screen from the logo.
+- **Honesty:** claim only what the app does. No invented users, ratings or numbers. Say that the ready-made download isn't out yet.
+
+## Layout and architecture
+
+- \`scripts/bake-metal-tv-crash.mjs\`: a rigid-body simulation of 167 pieces, run once with Rapier. A chrome ball enters from behind and rolls towards the camera. Poses are stored as differences in 16-bit numbers and gzipped to about 105 KB inside a JSON file.
+- \`crash/track.ts\`: decodes the recording and returns every pose at any second, so time can run both ways.
+- \`crash/scene.ts\`: instanced metal bricks, a studio of lamps as environment map, a live cube map on the ball, shadows, a flat orange floor without a horizon. A view offset places the scene in any rectangle of the canvas. A second pass with a clipping plane draws only the pieces that have passed the glass, over the rest of the page.
+- \`crash/robot.ts\`: the television from the logo on legs, with its gear on the back and four faces drawn on a canvas.
+- \`stage/timeline.ts\`: \`momentAt(u)\`, a pure function of the scroll position. One unit is one screen, and the stage is 6.6 long.
+- \`stage/frame.ts\`: where the app window rests, where its picture is, and the way there. On phones the picture fills the width and the window runs off both sides.
+
+## Sections
+
+1. **The stage.** Headline over the rubble and a "Rewind" key that scrolls for you. "Not" and "anymore." on either side of the standing tower. A steel F8 key. The app with "It was already recording."
+2. **Find, Cut, Hide, Send.** Four huge words as tabs over one large screenshot. The chosen word stretches from 50% to 122% width. One short line per tool.
+3. **No account, no watermark, no telemetry, no injection.** Chrome balls roll through the rows and knock the letters over. "No" stays standing.
+4. **Next time, press F8.** The robot stands on a big F8 key and jumps when you press it. "Get it on GitHub", one honest note, done.
+
+## Interactive mechanics and logic
+
+- The real F8 works wherever a key is on screen. On the stage it plays the clip, in the finale the robot jumps. Both show the app's own notification.
+- \`motion/glide.ts\` scrolls for the visitor and lets go at the first input.
+- Tabs follow the ARIA pattern with arrow keys, Home and End.
+- Letters tip by a pure function of their distance from the ball, so scrolling back stands them up again.
+
+## Motion
+
+- One \`requestAnimationFrame\` loop for the stage. It stops off screen and draws only when something changed.
+- Lenis smooths the wheel on desktop. Touch scrolling is native.
+- Keys sink on hover while light sweeps across them, and go down on press.
+- **Reduced motion, no JavaScript or no WebGL:** nothing is pinned. The rubble with the headline, then the app, as stills. Every control still works, and without JavaScript the four tool screens stand below each other.
+
+## Assets and verification
+
+- Screenshots come from the real program in its demo mode, with clips from invented games. Never draw or generate its interface.
+- Capture the player ten times while the clip plays and stack the lower halves in one file, so that the real playhead follows the scroll.
+- Generated stills of the invented games share one look: bevelled gunmetal blocks, chrome, one flat colour per world, always the same robot. Use renders of the page's own scene as references.
+- Unit-test the timeline, the layout and the recording. In a browser, check 390px, 820px, 1440px and 2560px, reduced motion, no JavaScript, keyboard use, no sideways scrolling and a clean console.`;
+
+RAW_TEMPLATES.push({
+  slug: "metal-tv",
+  createdAt: "2026-12-27",
+  hasDownload: true,
+  title: "Metal TV",
+  description: "You had to be there. Not anymore. A game clip recorder’s page where scrolling rewinds a wrecked tower brick by brick, then plays the crash again inside the real app until it bursts out of the player.",
+  category: "3d",
+  categories: ["3d", "app"],
+  industry: "Game Clip Recorder",
+  stack: "Next.js 16 · React 19 · Three.js · Lenis · Tailwind v4",
+  badges: ["Scroll To Rewind", "Out-Of-Frame 3D", "Working F8 Key"],
+  previewImage: "/templates/metal-tv/preview-1600.webp",
+  promptMarkdown: METAL_TV_PROMPT,
+  model: "Claude Opus 5.6 High",
+});
+// end metal-tv
+
+export const HOICK_PROMPT = `# Hoick: pull the roof
+
+Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing page at \`/templates/hoick\` for **Hoick**, an invented company that makes software for home builders: design a house, show it in live 3D and price it, all in one model. Runtime dependencies beyond React: \`three\` and \`lenis\`. All code stays inside \`src/app/(hoick)/\`, all assets inside \`public/templates/hoick/\`. No model files, no video, no external requests.
+
+## Central idea
+
+"Hoick" means to pull something up sharply. The page opens on one finished house with a pink handle on its ridge. Pull it and the whole roof follows: thousands of shingles are laid again, the gable walls grow with it, the chimney keeps clear, the pitch is read out, and the tall letters of the headline behind the house stretch as well. Everything else on the page is the same house, seen as a drawing, as a building site, as a showroom and from inside.
+
+## Brand and tokens
+
+- **Voice:** short and dry, like someone on a building site. "Pull the roof." "Draw it once." "Your buyer picks." "They stay for dinner." "Sold before it's built."
+- **Palette:** spruce \`#17342B\` (text), frost \`#F4F8F7\` (ground of the page), string \`#D6156A\` (every action, the front door, the section cut), string deep \`#A80C50\` (pressed), white \`#FFFFFF\`. The pink is a mason's string line. The rest of the colour comes from the sky, the lawn and the house.
+- **Type:** Roboto Flex only, because its parts can be moved like the parts of the house. The axes \`YTAS\` and \`YTUC\` raise tall letters and capitals with the ridge.
+- **Shape:** flat rectangles. On hover the top edge of a button is pulled up into a gable.
+- **Honesty:** quantities are counted in the model. Prices are called demo prices. No invented customers, ratings or awards.
+
+## Layout and architecture
+
+- \`house/plan.ts\`: walls, openings, rooms and stairs as numbers in metres. Everything reads from here.
+- \`house/kit.ts\`: a small modelling kit (boxes with soft edges, turned shapes, cushions, cloth, bars) that writes one mesh per material. Each vertex knows its room, the middle of its piece and when that piece arrives.
+- \`house/shell.ts\`, \`cladding.ts\`, \`rooms.ts\`, \`garden.ts\`: foundations, studs, joists, boards, plaster, windows, stairs, chimney, four claddings, eight furnished rooms, trees and beds.
+- \`house/roof.ts\`: one roof as a cross-section of five points plus a hip. Gable, hip, barn, shed and butterfly are sets of numbers, so each turns into any other. \`roofing.ts\` lays rafters, boards, shingles, clay tiles or metal on it.
+- \`house/surface.ts\`: extends the standard material. Walls run past the roof and are trimmed by its formula. Rooms are lit by their own windows and lamps, so light never leaks through a wall and no extra lights are needed.
+- \`house/light.ts\`: sun, sky, lamps and stars for any hour.
+- \`stage/timeline.ts\` and \`stage/camera.ts\`: what happens at each point of the scroll, and where the camera is, as pure functions. One unit is one screen, and the stage is 17.8 long.
+
+## Sections
+
+1. **Pull the roof.** The headline stands behind the house. The handle is a slider and also works with the arrow keys.
+2. **Draw it once.** The camera climbs and a cut runs down through the house, pink wherever a wall is sliced. It stops as a floor plan with room sizes.
+3. **The build.** The plan stays behind as string on the lawn. Slab, studs, joists, rafters, boards, windows, shingles and siding arrive in the right order, and a list counts them.
+4. **Your buyer picks.** Five roofs, three coverings, four claddings, the time of day. Price and quantities follow.
+5. **They stay for dinner.** The sun goes down and the windows light up.
+6. **The walk.** Through the front door, living room, dining room, kitchen, up the stairs, into the bedroom and out over the balcony at sunrise.
+7. **Sold before it's built.** The chosen house, its price, and "Book a demo".
+
+## Interactive mechanics and logic
+
+- Drag sideways to turn the house, or indoors to look around. \`touch-action: pan-y\` keeps vertical swipes for scrolling. Only the handle itself takes the finger.
+- Choices travel: tiles flip over from the ridge down, siding is replaced from left to right, and the price runs to its new value.
+- The dock uses real radio buttons and a real range input. Below 1060px it folds into four tabs.
+- "Watch it get built" scrolls for the visitor and lets go at the first input.
+
+## Motion
+
+- One \`requestAnimationFrame\` loop. It stops off screen, draws only when something changed, and renders shadows only when the house or the sun moved.
+- A test frame at the start picks one of four quality levels. Slow frames lower it further.
+- **Reduced motion:** the house stands still in front and can still be changed, without transitions. The story follows as pictures. **No JavaScript or no WebGL:** pictures only.
+
+## Assets and verification
+
+- Generated images are used only for surfaces, leaves, clouds, far trees and the paintings on the walls. The house and everything in it is geometry.
+- Test that the roof never dips below a ceiling, that the camera path keeps clear of every box in the model, and that time never runs backwards.
+- In a browser, check 390px, 820px and 1440px, every roof with every covering, day and night, reduced motion, no JavaScript, the keyboard, and a clean console.`;
+
+RAW_TEMPLATES.push({
+  slug: "hoick",
+  createdAt: "2026-12-27",
+  hasDownload: true,
+  title: "Hoick",
+  description: "Pull the roof. A home builder’s software page that is one house, modelled in code: sliced into its plan, built stud by stud, re-roofed and re-clad with a live demo price, then walked through at night.",
+  category: "3d",
+  categories: ["3d", "saas"],
+  industry: "Home Building Software",
+  stack: "Next.js 16 · React 19 · Three.js · Lenis · Tailwind v4",
+  badges: ["Pull The Roof", "House Modelled In Code", "Day To Night"],
+  previewImage: "/templates/hoick/preview-1600.webp",
+  promptMarkdown: HOICK_PROMPT,
+  model: "Claude Opus 5.6 High",
+});
+// end hoick
 
 const registeredTemplates: TemplateItem[] = RAW_TEMPLATES.map((template, registrationOrder) => ({
   ...template,

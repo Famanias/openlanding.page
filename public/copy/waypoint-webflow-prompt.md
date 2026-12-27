@@ -121,6 +121,6 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Waypoint Scoped Styles (Part 1/2)** (`waypoint-styles-1`, placement: `head`, 44970 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Waypoint Scoped Styles (Part 1/2)** (`waypoint-styles-1`, placement: `head`, 44969 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **Waypoint Scoped Styles (Part 2/2)** (`waypoint-styles-2`, placement: `head`, 6463 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
-- **Waypoint Interactive Runtime Bridge** (`waypoint-runtime-1`, placement: `footer`, 336 / 45000 chars): Loads gsap in page footer custom code with prefers-reduced-motion guard.
+- **Waypoint Interactive Runtime Bridge** (`waypoint-runtime-1`, placement: `footer`, 336 / 45000 chars): Loads gsap in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

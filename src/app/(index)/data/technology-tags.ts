@@ -31,7 +31,9 @@ export const TECHNOLOGY_TAGS = {
     "mesamarket",
     "tessera",
     "surface08",
-    "datum"
+    "datum",
+    "hoick",
+    "metal-tv"
   ],
   "gsap": [
     "amaoto",
@@ -83,6 +85,8 @@ export const TECHNOLOGY_TAGS = {
     "mercer",
     "surface08",
     "sonde",
-    "fleck"
+    "fleck",
+    "hoick",
+    "marvo"
   ]
 } as const;

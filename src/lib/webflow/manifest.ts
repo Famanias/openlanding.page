@@ -85,6 +85,15 @@ const SIZE_VALUE_RE = /(-?\d+(?:\.\d+)?(?:px|rem|em|vw|vh|dvh|dvw|svh|lvh|%|ch|v
 const HYBRID_SECTION_RE =
   /\b(3d|webgpu|webgl|three\.js|threejs|canvas|shader|pinned|scrub|stethoscope|chest-piece|sliding track|the mechanic|ecg|sequencer|mini-game|digital twin|exploded-view|relief mesh)\b/i;
 
+/** `@theme` means nothing without Tailwind, and small inline SVGs (masks, icons) are part of the design. */
+function browserCss(source: string): string {
+  const svgs: string[] = [];
+  const kept = source
+    .replace(/@theme(?:\s+[a-z]+)*\s*\{/g, ":root {")
+    .replace(/url\(\s*(["'])data:image\/svg\+xml(?!;base64)(?:(?!\1).){1,4000}\1\s*\)/gi, (svg) => `url(--svg-${svgs.push(svg) - 1}--)`);
+  return stripDataUrls(kept).replace(/url\(--svg-(\d+)--\)/g, (_, i) => svgs[Number(i)]);
+}
+
 export function stripDataUrls(source: string): string {
   return source
     .replace(/@font-face\s*\{[^}]*data:[^}]*\}/gi, "")
@@ -356,7 +365,7 @@ export function extractCustomCodeBlocks(params: {
 
   const cleanedCss = (params.cssSources ?? [])
     .map((css) =>
-      stripDataUrls(css)
+      browserCss(css)
         .replace(/^@import\s+["'][^"']+["'][^;\r\n]*;?\s*$/gm, "")
         .trim()
     )
@@ -412,7 +421,7 @@ export function extractCustomCodeBlocks(params: {
       title: `${params.title} Interactive Runtime Bridge`,
       maxChars: WEBFLOW_MAX_CUSTOM_CODE_CHARS,
       charCount: runtimeCode.length,
-      description: `Loads ${runtimeDeps.join(", ")} in page footer custom code with prefers-reduced-motion guard.`,
+      description: `Loads ${runtimeDeps.join(", ")} in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.`,
       dependencies: runtimeDeps,
       code: runtimeCode,
     });

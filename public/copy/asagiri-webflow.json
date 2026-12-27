@@ -123,10 +123,10 @@
       "location": "head",
       "title": "Asagiri Scoped Styles",
       "maxChars": 45000,
-      "charCount": 266,
+      "charCount": 258,
       "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
       "dependencies": [],
-      "code": "@theme inline {\n  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;\n  --font-display: var(--font-display), Georgia, serif;\n}\n\nhtml,\nbody {\n  width: 100%;\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  background-color: #253243;\n}"
+      "code": ":root {\n  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;\n  --font-display: var(--font-display), Georgia, serif;\n}\n\nhtml,\nbody {\n  width: 100%;\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  background-color: #253243;\n}"
     },
     {
       "id": "asagiri-runtime-1",
@@ -134,7 +134,7 @@
       "title": "Asagiri Interactive Runtime Bridge",
       "maxChars": 45000,
       "charCount": 271,
-      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.",
       "dependencies": [
         "motion"
       ],

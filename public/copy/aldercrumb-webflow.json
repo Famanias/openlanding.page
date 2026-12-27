@@ -230,10 +230,10 @@
       "location": "head",
       "title": "Alder & Crumb Scoped Styles",
       "maxChars": 45000,
-      "charCount": 1145,
+      "charCount": 1137,
       "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
       "dependencies": [],
-      "code": "@theme inline {\r\n  --font-display: var(--font-fraunces), \"Georgia\", serif;\r\n  --font-sans: var(--font-dm-sans), \"system-ui\", sans-serif;\r\n\r\n  --color-canvas: #fbf8f3;\r\n  --color-linen: #f3ece1;\r\n  --color-linen-deep: #e9dfd0;\r\n  --color-ink: #1f1915;\r\n  --color-ink-soft: #3a3029;\r\n  --color-muted: #615349;\r\n  --color-rule: #e0d5c5;\r\n  --color-sage: #2f4a3c;\r\n  --color-sage-hover: #243b2f;\r\n  --color-sage-soft: #e6ede8;\r\n  --color-wheat: #a6762d;\r\n  --color-rust: #8f3d2e;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    scroll-behavior: smooth;\r\n    background-color: #fbf8f3;\r\n    color: #1f1915;\r\n  }\r\n\r\n  body {\r\n    font-family: var(--font-sans);\r\n    background-color: #fbf8f3;\r\n    color: #1f1915;\r\n    overflow-x: clip;\r\n  }\r\n\r\n  h1,\r\n  h2,\r\n  h3 {\r\n    font-family: var(--font-display);\r\n  }\r\n\r\n  button,\r\n  a,\r\n  input,\r\n  select,\r\n  textarea {\r\n    outline-offset: 2px;\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  html {\r\n    scroll-behavior: auto;\r\n  }\r\n\r\n  *,\r\n  *::before,\r\n  *::after {\r\n    animation-duration: 0.01ms !important;\r\n    animation-iteration-count: 1 !important;\r\n    transition-duration: 0.01ms !important;\r\n  }\r\n}"
+      "code": ":root {\r\n  --font-display: var(--font-fraunces), \"Georgia\", serif;\r\n  --font-sans: var(--font-dm-sans), \"system-ui\", sans-serif;\r\n\r\n  --color-canvas: #fbf8f3;\r\n  --color-linen: #f3ece1;\r\n  --color-linen-deep: #e9dfd0;\r\n  --color-ink: #1f1915;\r\n  --color-ink-soft: #3a3029;\r\n  --color-muted: #615349;\r\n  --color-rule: #e0d5c5;\r\n  --color-sage: #2f4a3c;\r\n  --color-sage-hover: #243b2f;\r\n  --color-sage-soft: #e6ede8;\r\n  --color-wheat: #a6762d;\r\n  --color-rust: #8f3d2e;\r\n}\r\n\r\n@layer base {\r\n  html {\r\n    scroll-behavior: smooth;\r\n    background-color: #fbf8f3;\r\n    color: #1f1915;\r\n  }\r\n\r\n  body {\r\n    font-family: var(--font-sans);\r\n    background-color: #fbf8f3;\r\n    color: #1f1915;\r\n    overflow-x: clip;\r\n  }\r\n\r\n  h1,\r\n  h2,\r\n  h3 {\r\n    font-family: var(--font-display);\r\n  }\r\n\r\n  button,\r\n  a,\r\n  input,\r\n  select,\r\n  textarea {\r\n    outline-offset: 2px;\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  html {\r\n    scroll-behavior: auto;\r\n  }\r\n\r\n  *,\r\n  *::before,\r\n  *::after {\r\n    animation-duration: 0.01ms !important;\r\n    animation-iteration-count: 1 !important;\r\n    transition-duration: 0.01ms !important;\r\n  }\r\n}"
     },
     {
       "id": "aldercrumb-runtime-1",
@@ -241,7 +241,7 @@
       "title": "Alder & Crumb Interactive Runtime Bridge",
       "maxChars": 45000,
       "charCount": 277,
-      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard.",
+      "description": "Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.",
       "dependencies": [
         "motion"
       ],
