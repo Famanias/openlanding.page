@@ -86,4 +86,5 @@ jobs:
 
       - name: Notify IndexNow
         continue-on-error: true
+        timeout-minutes: 2
         run: bun run indexnow
