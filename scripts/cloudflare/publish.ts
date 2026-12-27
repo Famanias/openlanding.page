@@ -29,6 +29,8 @@ const CHECK_TRIES = 12;
 const GO_BACK_TRIES = 5;
 /** Home, a gallery page, a template and an imported template. */
 const CHECKED_PAGES = { "/": "index.html", "/landing-page-templates/calder": "landing-page-templates/calder.html", "/templates/calder": "templates/calder.html", "/templates/velora": "templates/velora.html" };
+/** Checked demo pages that must send X-Robots-Tag: noindex, nofollow (Phase 1 de-indexing). */
+const NOINDEX_DEMO_PAGES = new Set(["/templates/calder", "/templates/velora"]);
 
 /** The only pages that search engines should not list. */
 const HIDDEN_PAGES = ["404.html", "login.html"];
@@ -162,7 +164,12 @@ export async function publish({ outDir, generatedDir, commit, wrangler, upload, 
   const checkFile = async (address: string, file: string, init?: RequestInit) => {
     const answer = await ask(address, init);
     if (answer.status !== 200) throw new Error(`${address} answered ${answer.status}, not 200`);
-    if (/\b(noindex|none)\b/i.test(answer.headers.get("x-robots-tag") ?? "")) throw new Error(`${address} is sent with noindex`);
+    const robots = answer.headers.get("x-robots-tag") ?? "";
+    if (NOINDEX_DEMO_PAGES.has(address)) {
+      if (!/\bnoindex\b/i.test(robots) || !/\bnofollow\b/i.test(robots)) throw new Error(`${address} is missing noindex, nofollow`);
+    } else if (/\b(noindex|none)\b/i.test(robots)) {
+      throw new Error(`${address} is sent with noindex`);
+    }
     if (!Buffer.from(await answer.arrayBuffer()).equals(built(file))) throw new Error(`${address} is not the file from this build`);
   };
   const checkWorker = async (address: string, expected: string, seen: (answer: Response) => unknown, init?: RequestInit) => {
