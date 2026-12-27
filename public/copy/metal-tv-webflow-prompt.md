@@ -82,7 +82,7 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
    - *Custom-code island note:* Contains interactive 3D/WebGL, procedural canvas, or pinned scroll-scrubbed stage requiring an HtmlEmbed + page footer script.
 2. **Find, Cut, Hide, Send** (`section-2`, mode: `native-whtml`): Four huge words as tabs over one large screenshot. The chosen word stretches from 50% to 122% width. One short line per tool.
 3. **No account, no watermark, no telemetry, no injection** (`section-3`, mode: `native-whtml`): Chrome balls roll through the rows and knock the letters over. "No" stays standing.
-4. **Next time, press F8** (`section-4`, mode: `native-whtml`): The robot stands on a big F8 key and jumps when you press it. "Get it on GitHub", one honest note, done.
+4. **Next time, press F8** (`section-4`, mode: `native-whtml`): The robot stands on a big F8 key and jumps when you press it. "Download for Windows", one honest note with a link to the code, done.
 
 ---
 
@@ -98,5 +98,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Metal TV Scoped Styles** (`metal-tv-styles-1`, placement: `head`, 17052 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Metal TV Scoped Styles** (`metal-tv-styles-1`, placement: `head`, 17131 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **Metal TV Interactive Runtime Bridge** (`metal-tv-runtime-1`, placement: `footer`, 426 / 45000 chars): Loads three, lenis in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.

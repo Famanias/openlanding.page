@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { REPOSITORY } from "../links";
+import { DOWNLOAD } from "../links";
 
 export function Header() {
   const header = useRef<HTMLElement>(null);
@@ -33,8 +33,8 @@ export function Header() {
         </span>
         <span className="mt-name">Metal TV</span>
       </a>
-      <a href={REPOSITORY} className="mt-key mt-key--small">
-        <span>Get it on GitHub</span>
+      <a href={DOWNLOAD} className="mt-key mt-key--small">
+        <span>Download</span>
       </a>
     </header>
   );

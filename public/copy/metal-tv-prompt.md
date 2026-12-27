@@ -12,7 +12,7 @@ Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing p
 - **Palette:** tv `#F5820B`, glow `#FFC23D`, iron `#23282D`, steel `#AEB8C0`, plate `#E9EEF2`, rust `#A33F00`, white `#FFFFFF`; brick shades `#3A4249` and `#59636C`. Orange is the world, dark metal stands in it.
 - **Type:** Anybody only, for its television-shaped letters and its width axis. Width is the one typographic device.
 - **Shape:** buttons are keys with a visible side, and pressing pushes them down. Section edges are gear racks. The sun is the rounded screen from the logo.
-- **Honesty:** claim only what the app does. No invented users, ratings or numbers. Say that the ready-made download isn't out yet.
+- **Honesty:** claim only what the app does. No invented users, ratings or numbers.
 
 ## Layout and architecture
 
@@ -28,7 +28,7 @@ Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing p
 1. **The stage.** A pinned 3D crash that scrolling rewinds. Headline over the rubble and a "Rewind" key that scrolls for you. "Not" and "anymore." on either side of the standing tower. A steel F8 key. The app with "It was already recording."
 2. **Find, Cut, Hide, Send.** Four huge words as tabs over one large screenshot. The chosen word stretches from 50% to 122% width. One short line per tool.
 3. **No account, no watermark, no telemetry, no injection.** Chrome balls roll through the rows and knock the letters over. "No" stays standing.
-4. **Next time, press F8.** The robot stands on a big F8 key and jumps when you press it. "Get it on GitHub", one honest note, done.
+4. **Next time, press F8.** The robot stands on a big F8 key and jumps when you press it. "Download for Windows", one honest note with a link to the code, done.
 
 ## Interactive mechanics and logic
 

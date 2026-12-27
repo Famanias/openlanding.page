@@ -627,6 +627,10 @@
   line-height: 1.5;
   text-wrap: balance;
 }
+.mt-small a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 
 /* ---------- notification ---------- */
 .mt-toast {

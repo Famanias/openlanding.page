@@ -21,7 +21,10 @@ test.describe("Metal TV on desktop", () => {
     await live(page);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("You had to be there.");
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    for (const link of await page.getByRole("link", { name: "Get it on GitHub" }).all()) await expect(link).toHaveAttribute("href", "https://github.com/Famanias/metal-tv");
+    const downloads = page.getByRole("link", { name: "Download" });
+    await expect(downloads).toHaveCount(2);
+    for (const link of await downloads.all()) await expect(link).toHaveAttribute("href", "https://github.com/Famanias/metal-tv/releases/latest/download/MetalTV-App-win-Setup.exe");
+    await expect(page.getByRole("link", { name: "code is on GitHub" })).toHaveAttribute("href", "https://github.com/Famanias/metal-tv");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     expect(problems).toEqual([]);
   });
