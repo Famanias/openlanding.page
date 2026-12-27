@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: PENUMBRA (penumbra)
 
-Import the **PENUMBRA** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **PENUMBRA** (Architectural Lighting) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/penumbra
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/penumbra-webflow.json

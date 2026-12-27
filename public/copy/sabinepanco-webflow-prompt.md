@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Sabine Pan Co. (sabinepanco)
 
-Import the **Sabine Pan Co.** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Sabine Pan Co.** (Cookware & DTC) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/sabinepanco
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/sabinepanco-webflow.json

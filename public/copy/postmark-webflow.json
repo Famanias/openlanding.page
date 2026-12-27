@@ -1,7 +1,7 @@
 {
   "slug": "postmark",
   "title": "POSTMARK",
-  "industry": "Digital Experience & Technology",
+  "industry": "Travel Journal App",
   "description": "A tactile travel-memory journal for saving photos, locations, handwritten memories, and creating collectible digital postcards.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/postmark",

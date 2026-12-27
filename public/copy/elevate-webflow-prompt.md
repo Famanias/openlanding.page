@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Elevate (elevate)
 
-Import the **Elevate** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Elevate** (Web Design Studio) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/elevate
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/elevate-webflow.json

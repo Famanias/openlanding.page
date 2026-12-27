@@ -28,6 +28,12 @@ export interface Category {
   label: string;
 }
 
+export interface TemplateDetails {
+  bestFor: string;
+  sections: readonly string[];
+  visualNotes: string;
+}
+
 export interface TemplateItem {
   slug: TemplateSlug;
   createdAt: string;
@@ -45,14 +51,29 @@ export interface TemplateItem {
   promptMarkdown: string;
   model: string;
   archived?: boolean;
+  details?: TemplateDetails;
 }
 
-/** Slim gallery projection sent from Server Components to client islands without promptMarkdown. */
-export type GalleryTemplate = Omit<TemplateItem, "promptMarkdown">;
+/** Slim gallery projection sent from Server Components to client islands without promptMarkdown or editorial details. */
+export type GalleryTemplate = Omit<TemplateItem, "promptMarkdown" | "details">;
 
 export function toGalleryTemplate(template: TemplateItem): GalleryTemplate {
-  const { promptMarkdown: _promptMarkdown, ...slim } = template;
-  return slim;
+  return {
+    slug: template.slug,
+    createdAt: template.createdAt,
+    registrationOrder: template.registrationOrder,
+    title: template.title,
+    description: template.description,
+    category: template.category,
+    categories: template.categories,
+    industry: template.industry,
+    stack: template.stack,
+    badges: template.badges,
+    previewImage: template.previewImage,
+    model: template.model,
+    ...(template.hasDownload !== undefined ? { hasDownload: template.hasDownload } : {}),
+    ...(template.archived !== undefined ? { archived: template.archived } : {}),
+  };
 }
 
 export function getTemplateCategories(template: Pick<TemplateItem, "category" | "categories">): TemplateCategory[] {

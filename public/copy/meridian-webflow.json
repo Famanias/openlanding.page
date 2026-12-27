@@ -1,7 +1,7 @@
 {
   "slug": "meridian",
   "title": "Meridian",
-  "industry": "Digital Experience & Technology",
+  "industry": "AI Coding & DevTools",
   "description": "An agentic development environment where developers orchestrate parallel AI coding agents across isolated git worktrees.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/meridian",

@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Course & Grade (coursegrade)
 
-Import the **Course & Grade** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Course & Grade** (Landscape & Stonework) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/coursegrade
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/coursegrade-webflow.json

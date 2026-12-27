@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: WINDWARD (windward)
 
-Import the **WINDWARD** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **WINDWARD** (Illustrated Hero Background) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/windward
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/windward-webflow.json

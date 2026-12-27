@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: TESSERA (tessera)
 
-Import the **TESSERA** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **TESSERA** (Acoustic Wall Systems) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/tessera
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/tessera-webflow.json

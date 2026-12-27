@@ -4,7 +4,7 @@ import { catalogIndexPath, categoryHubPath } from "../../../lib/catalog-routes";
 import { hubBreadcrumbJsonLd, type HubBreadcrumbItem } from "../../../lib/hub-json-ld";
 import { PUBLIC_TEMPLATES } from "../../../lib/seo";
 import { aboutPageJsonLd, serializeJsonLd } from "../../../lib/json-ld";
-import { SITE_ALTERNATE_NAMES, SITE_NAME, SITE_NAME_SPACED } from "../../../lib/site";
+import { absoluteUrl, SITE_ALTERNATE_NAMES, SITE_NAME, SITE_NAME_SPACED } from "../../../lib/site";
 import { getCategoryHubSummaries } from "../data/category-copy";
 import { CatalogChrome } from "../landing-page-templates/CatalogChrome";
 import { aboutFacts } from "./about-facts";
@@ -22,11 +22,13 @@ function description(count: number): string {
 
 export async function generateMetadata(): Promise<Metadata> {
   const text = description(PUBLIC_TEMPLATES.length);
+  const images = [{ url: absoluteUrl("/gallery/orrery.webp"), alt: H1 }];
   return {
     title: TITLE,
     description: text,
     alternates: { canonical: PATH, types: { "text/markdown": `${PATH}.md` } },
-    openGraph: { title: TITLE, description: text, type: "website", siteName: SITE_NAME, url: PATH },
+    openGraph: { title: TITLE, description: text, type: "website", siteName: SITE_NAME, url: PATH, images },
+    twitter: { card: "summary_large_image", title: TITLE, description: text, images },
   };
 }
 

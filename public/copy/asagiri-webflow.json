@@ -1,7 +1,7 @@
 {
   "slug": "asagiri",
   "title": "Asagiri",
-  "industry": "Digital Experience & Technology",
+  "industry": "Japanese Scenic Background",
   "description": "A serene, layered 2.5D Japanese-inspired scenic landing-page background built with React, TypeScript, Three.js, React Three Fiber, and Drei.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/asagiri",

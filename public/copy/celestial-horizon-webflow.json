@@ -1,7 +1,7 @@
 {
   "slug": "celestial-horizon",
   "title": "Celestial Horizon",
-  "industry": "Digital Experience & Technology",
+  "industry": "Space WebGL Background",
   "description": "A reusable, cinematic 2.5D outer-space WebGL landing-page background scene built with React, TypeScript, Three.js, React Three Fiber, and Drei.",
   "stack": "Next.js 16 · React 19 · Three.js · R3F · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/celestial-horizon",

@@ -89,9 +89,14 @@ describe("exportStatic", () => {
     ]);
   });
 
-  it("sends the live site's HTTPS header with every file", () => {
+  it("sends the live site's HTTPS header with every file and marks fictional demo pages noindex, nofollow", () => {
     run();
-    expect(read("_headers")).toMatch(/^\/\*\n  Strict-Transport-Security: max-age=63072000\n/);
+    const headers = read("_headers");
+    expect(headers).toMatch(/^\/\*\n  Strict-Transport-Security: max-age=63072000\n/);
+    expect(headers).not.toContain('rel="canonical"');
+    for (const page of ["/templates/:slug", "/loyly-and-alder", "/mega-city"]) {
+      expect(headers).toContain(`${page}\n  X-Robots-Tag: noindex, nofollow\n`);
+    }
   });
 
   it.each([

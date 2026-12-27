@@ -64,6 +64,8 @@ export interface ComparisonPageData {
   kicker: string;
   description: string;
   directAnswer: string;
+  chooseSummary: string;
+  ogImage: string;
   lastChecked: string;
   publishedAt: string;
   updatedAt: string;
@@ -93,6 +95,7 @@ export interface GuidePageData {
   kicker: string;
   description: string;
   directAnswer: string;
+  ogImage: string;
   lastChecked: string;
   publishedAt: string;
   updatedAt: string;
@@ -277,6 +280,8 @@ export const COMPARISON_PAGES: readonly ComparisonPageData[] = [
     kicker: "COMPARISON · NEXT.JS & TAILWIND TEMPLATES",
     description: `Compare ${SITE_NAME} ($0 MIT, ${TEMPLATE_COUNT} templates, AI prompts & MCP) vs Cruip (classic multi-page SaaS kits for Next.js, React, Vue & HTML).`,
     directAnswer: `Choose ${SITE_NAME} if you want $0 MIT-licensed, art-directed landing pages with AI rebuild prompts, an MCP server, and Three.js/GSAP motion you can adapt with Claude Code or Cursor. Choose Cruip if you want classic, conversion-tested multi-page B2B SaaS kits (pricing, blog, changelog, auth) ready out of the box across Next.js, React, Vue, and HTML.`,
+    chooseSummary: `Pick ${SITE_NAME} for $0 MIT single-page landing templates with AI rebuild prompts, MCP tooling, and bespoke motion; pick Cruip when you want paid multi-page SaaS kits with pre-built auth, blog, and pricing routes or Vue support.`,
+    ogImage: "/gallery/forum.webp",
     lastChecked: LAST_CHECKED,
     publishedAt: PUBLISHED_AT,
     updatedAt: UPDATED_AT,
@@ -356,6 +361,8 @@ export const COMPARISON_PAGES: readonly ComparisonPageData[] = [
     kicker: "COMPARISON · ANIMATED REACT & NEXT.JS TEMPLATES",
     description: `Compare ${SITE_NAME} ($0 MIT full landing pages + AI prompts + MCP) vs Magic UI (animated React components + $199 Magic UI Pro templates).`,
     directAnswer: `Choose ${SITE_NAME} if you want ${TEMPLATE_COUNT} complete, cohesive header-to-footer landing pages ($0 MIT) with bespoke art direction, Three.js/GSAP scenes, and AI rebuild prompts. Choose Magic UI if you want a reusable library of plug-and-play animated React/shadcn micro-components (marquees, sparkles, beams, bento grids) or Magic UI Pro's ready-made startup templates ($199 lifetime).`,
+    chooseSummary: `Pick ${SITE_NAME} when you want a complete $0 MIT landing page with unified art direction, 3D/GSAP choreography, and AI prompts; pick Magic UI when you want individual animated shadcn/ui primitives or Magic UI Pro startup kits.`,
+    ogImage: "/gallery/orrery.webp",
     lastChecked: LAST_CHECKED,
     publishedAt: PUBLISHED_AT,
     updatedAt: UPDATED_AT,
@@ -430,6 +437,8 @@ export const COMPARISON_PAGES: readonly ComparisonPageData[] = [
     kicker: "COMPARISON · SHADCN BLOCKS VS FULL TEMPLATES",
     description: `Compare ${SITE_NAME} ($0 MIT, ${TEMPLATE_COUNT} full landing pages + AI MCP) vs Tailark ($0 free blocks, $249–$499 Pro shadcn/ui marketing blocks).`,
     directAnswer: `Choose ${SITE_NAME} if you want ${TEMPLATE_COUNT} complete, art-directed landing pages at $0 MIT with standalone HTML, AI rebuild prompts, and MCP/Figma/WordPress workflows. Choose Tailark if you want modular shadcn/ui marketing blocks (heroes, logos, pricing, testimonials, footers) you can mix and match in minutes across multiple client projects ($249–$499 Pro).`,
+    chooseSummary: `Pick ${SITE_NAME} for complete $0 MIT landing pages with distinctive visual identities and multi-platform exports; pick Tailark when your workflow centers on assembling standardized shadcn/ui marketing blocks across client SaaS sites.`,
+    ogImage: "/gallery/weft.webp",
     lastChecked: LAST_CHECKED,
     publishedAt: PUBLISHED_AT,
     updatedAt: UPDATED_AT,
@@ -504,6 +513,8 @@ export const COMPARISON_PAGES: readonly ComparisonPageData[] = [
     kicker: "COMPARISON · BLOCK LIBRARIES VS FULL TEMPLATES",
     description: `Compare ${SITE_NAME} ($0 MIT, ${TEMPLATE_COUNT} full pages + AI MCP) vs Shadcnblocks ($0 starter blocks, $149–$379+ shadcn/ui block bundles).`,
     directAnswer: `Choose ${SITE_NAME} if you want ${TEMPLATE_COUNT} complete, art-directed landing pages at $0 MIT with standalone HTML, AI rebuild prompts, MCP tools, and Figma/Webflow/WordPress workflows. Choose Shadcnblocks if you want a massive catalog of modular shadcn/ui sections (hundreds of block variants for Next.js and Astro) behind a $149–$379+ commercial bundle.`,
+    chooseSummary: `Pick ${SITE_NAME} if you want finished $0 MIT landing pages with bespoke typography, 3D/GSAP motion, and AI rebuild prompts; pick Shadcnblocks if you need hundreds of composable shadcn/ui section variants for Next.js or Astro.`,
+    ogImage: "/gallery/flyleaf.webp",
     lastChecked: LAST_CHECKED,
     publishedAt: PUBLISHED_AT,
     updatedAt: UPDATED_AT,
@@ -579,6 +590,7 @@ export const GUIDE_PAGES: readonly GuidePageData[] = [
     kicker: "GUIDE · AI CODING AGENT WORKFLOW",
     description: `Use ${SITE_NAME}'s /copy/<slug>-prompt.md briefs, 9-tool MCP server, and sparse-cloned agent skill to ship landing pages in Claude Code or Cursor.`,
     directAnswer: `The fastest way to avoid generic AI-slop landing pages in Claude Code, Cursor, Codex, or Antigravity is to feed your agent a complete design brief instead of a one-line prompt. ${SITE_NAME} gives you three $0 MIT workflows: copy any template's /copy/<slug>-prompt.md, connect our stateless 9-tool MCP server (/api/mcp), or install the create-landing-template agent skill via sparse checkout.`,
+    ogImage: "/gallery/meridian.webp",
     lastChecked: LAST_CHECKED,
     publishedAt: PUBLISHED_AT,
     updatedAt: UPDATED_AT,
@@ -652,6 +664,7 @@ cp -R skills/create-landing-template /path/to/your-project/.claude/skills/create
     kicker: "GUIDE · OPEN-SOURCE FIGMA PLUGIN",
     description: `Convert ${DOWNLOAD_COUNT} standalone HTML templates or pasted HTML into editable Figma frames with Auto Layout and Local Styles—free, local-first, MIT.`,
     directAnswer: `You do not need a paid SaaS subscription to turn HTML landing pages into editable Figma designs. ${SITE_NAME} ships a free, local-first, MIT-licensed HTML to Figma plugin that converts any of our ${DOWNLOAD_COUNT} standalone HTML downloads (or your own HTML) into native Figma Auto Layout frames and Local Styles across 1920px, 1440px, and 390px viewports.`,
+    ogImage: "/gallery/elevate.webp",
     lastChecked: LAST_CHECKED,
     publishedAt: PUBLISHED_AT,
     updatedAt: UPDATED_AT,
@@ -718,6 +731,7 @@ node figma-plugin/build.mjs`,
     kicker: "GUIDE · 3D WEBGL, SHADERS & MOTION",
     description: `Explore ${THREEJS_COUNT} Three.js, ${GSAP_COUNT} GSAP, and ${SHADERS_COUNT} shader Next.js 16 landing page templates—free, MIT-licensed, with AI prompts.`,
     directAnswer: `${SITE_NAME} includes ${THREEJS_COUNT} Three.js templates, ${GSAP_COUNT} GSAP templates, and ${SHADERS_COUNT} custom shader templates built on Next.js 16, React 19, TypeScript, and Tailwind CSS v4—all $0 under the MIT License. Each template isolates its 3D scene and motion primitives, ships static SSR fallbacks for reduced-motion and no-JS visitors, and includes a plain-Markdown rebuild prompt.`,
+    ogImage: "/gallery/kinetic.webp",
     lastChecked: LAST_CHECKED,
     publishedAt: PUBLISHED_AT,
     updatedAt: UPDATED_AT,

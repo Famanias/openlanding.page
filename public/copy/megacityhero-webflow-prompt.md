@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Cyberpunk Megacity (megacityhero)
 
-Import the **Cyberpunk Megacity** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Cyberpunk Megacity** (Cyberpunk Hero Background) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/megacityhero
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/megacityhero-webflow.json

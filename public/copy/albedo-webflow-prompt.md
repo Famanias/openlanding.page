@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: albedo (albedo)
 
-Import the **albedo** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **albedo** (3D Simulation & AI) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/albedo
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/albedo-webflow.json

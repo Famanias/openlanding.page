@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Löyly & Alder (lylyalder)
 
-Import the **Löyly & Alder** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Löyly & Alder** (Sauna & Wellness) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/lylyalder
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/lylyalder-webflow.json

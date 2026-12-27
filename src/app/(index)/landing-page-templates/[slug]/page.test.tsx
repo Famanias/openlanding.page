@@ -46,7 +46,7 @@ describe("template detail page", () => {
 
   it("builds unique, keyword-bearing metadata with a canonical and a raster social image", async () => {
     const meta = await generateMetadata(params("calder"));
-    expect(meta.title).toBe("CALDER & ROWE: free Law & Advisory landing page template");
+    expect(meta.title).toBe("Free Law & Advisory landing page template — CALDER & ROWE");
     expect(meta.description).toMatch(/^CALDER & ROWE is a free, MIT-licensed Law & Advisory landing page template/);
     expect(meta.alternates?.canonical).toBe("/landing-page-templates/calder");
     expect(meta.openGraph?.images).toEqual([{ url: "https://www.openlanding.page/templates/calder/preview-1600.webp", alt: "CALDER & ROWE landing page template preview" }]);
@@ -68,7 +68,7 @@ describe("template detail page", () => {
     expect(fullHtml).toContain('class="site-footer"');
     expect(fullHtml).toContain('aria-label="Breadcrumb"');
     expect(fullHtml).toContain('class="detail-body"');
-    expect(fullHtml).toContain("CALDER &amp; ROWE landing page template");
+    expect(fullHtml).toContain("Free Law &amp; Advisory landing page template — CALDER &amp; ROWE");
     expect(fullHtml).toContain('type="application/ld+json"');
     expect(fullHtml).not.toMatch(/<main[^>]*aria-busy="true"/);
     expect(fullHtml).not.toContain('<h1 class="detail-title">Landing page template</h1>');
@@ -84,7 +84,7 @@ describe("template detail page", () => {
     expect(html).toContain('class="site-header"');
     expect(html).toContain('class="site-footer"');
     expect(html).toContain('<span aria-current="page">CALDER &amp; ROWE</span>');
-    expect(html).toContain('<h1 class="detail-title">CALDER &amp; ROWE landing page template</h1>');
+    expect(html).toContain('<h1 class="detail-title">Free Law &amp; Advisory landing page template — CALDER &amp; ROWE</h1>');
     expect(html).toContain("CALDER &amp; ROWE is a free, MIT-licensed Law &amp; Advisory landing page template built with Next.js 16, Tailwind v4, React 19, SVG and Lenis.");
     expect(html).toMatch(/<img src="\/gallery\/calder\.webp" width="1600" height="900"[^>]*alt="Screenshot of the CALDER &amp; ROWE landing page template/);
     expect(html).toContain('href="/landing-page-templates/category/editorial">Editorial</a>');
@@ -110,9 +110,12 @@ describe("template detail page", () => {
     expect(html).toContain('href="/api/shopify/calder/bundle"');
     expect(html).toContain('download="openlanding-calder-shopify.zip"');
     expect(html).toContain("Download Shopify OS 2.0 (.zip)");
+    expect(html).toContain("Who it&#x27;s for &amp; sections included");
     expect(html).toContain("How to use this template with an AI coding agent");
     expect(html).toContain('id="step-4"');
-    expect(html).toContain("Is CALDER &amp; ROWE free?");
+    expect(html).toContain("Is CALDER &amp; ROWE free for commercial use?");
+    expect(html).toContain('href="/pricing"');
+    expect(html).toContain('href="/mcp"');
     const relatedLinks = html.slice(html.indexOf('class="detail-related"')).match(/href="\/landing-page-templates\/[a-z0-9-]+"/g) ?? [];
     expect(relatedLinks.length).toBeGreaterThanOrEqual(4);
     expect(relatedLinks).not.toContain('href="/landing-page-templates/calder"');
@@ -124,11 +127,12 @@ describe("template detail page", () => {
     expect(await render(t.slug)).not.toContain(`/api/downloads/${t.slug}`);
   });
 
-  it("emits one JSON-LD graph whose FAQ and HowTo match the visible copy", async () => {
+  it("emits one JSON-LD graph whose 3-item FAQ and HowTo match the visible copy", async () => {
     const html = await render("calder");
     const graph = jsonLdGraph(html);
     expect(graph.map(n => n["@type"])).toEqual(["ItemPage", "BreadcrumbList", ["SoftwareSourceCode", "CreativeWork"], "FAQPage", "HowTo"]);
     const faq = graph[3].mainEntity as { name: string }[];
+    expect(faq).toHaveLength(3);
     for (const q of faq) expect(html).toContain(`<summary>${q.name.replace(/&/g, "&amp;")}</summary>`);
     const steps = graph[4].step as { name: string }[];
     for (const step of steps) expect(html).toContain(`<h3>${step.name}</h3>`);

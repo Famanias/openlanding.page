@@ -22,13 +22,21 @@ describe("/guides/[slug] buyer-word guides", () => {
     ]);
   });
 
-  it("renders guide sections, sibling guide links, tool links, checked date, and Article JSON-LD", async () => {
+  it("renders guide sections, sibling guide links, tool links, visible time, static og:image, and Article JSON-LD", async () => {
     const meta = await generateMetadata(params("claude-code-landing-page-prompts"));
     expect(meta.alternates?.canonical).toBe("/guides/claude-code-landing-page-prompts");
     expect(String(meta.title).length).toBeLessThanOrEqual(COMMERCIAL_TITLE_MAX);
+    expect(meta.openGraph?.images).toEqual([
+      expect.objectContaining({ url: "https://www.openlanding.page/gallery/meridian.webp" }),
+    ]);
+    expect(meta.twitter).toMatchObject({
+      card: "summary_large_image",
+      images: [expect.objectContaining({ url: "https://www.openlanding.page/gallery/meridian.webp" })],
+    });
 
     const html = renderToStaticMarkup(await GuidePage(params("claude-code-landing-page-prompts")));
     expect(html).toContain("Checked December 2026");
+    expect(html).toContain('<time dateTime="2026-12-03">December 3, 2026</time>');
     expect(html).toContain("By Famanias");
     expect(html).toContain('href="/mcp"');
     expect(html).toContain('href="/skill"');
@@ -37,6 +45,8 @@ describe("/guides/[slug] buyer-word guides", () => {
     expect(html).toContain('href="/guides/threejs-gsap-nextjs-landing-pages"');
     expect(html).toContain('"@type":"WebPage"');
     expect(html).toContain('"@type":"Article"');
+    expect(html).toContain('"image":"https://www.openlanding.page/gallery/meridian.webp"');
+    expect(html).toContain('"@id":"https://www.openlanding.page/#author-famanias"');
     expect(html).toContain('"@type":"Organization"');
     expect(html).toContain('"@type":"FAQPage"');
 

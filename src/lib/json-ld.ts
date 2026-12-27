@@ -102,7 +102,12 @@ export function galleryJsonLd(templates: readonly TemplateItem[]): JsonLdObject 
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: templates.length,
-      itemListElement: templates.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: templateDetailUrl(t.slug), item: templateJsonLd(t) })),
+      itemListElement: templates.map((t, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: t.title,
+        url: templateDetailUrl(t.slug),
+      })),
     },
   };
 }

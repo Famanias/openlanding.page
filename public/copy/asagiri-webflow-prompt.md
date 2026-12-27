@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Asagiri (asagiri)
 
-Import the **Asagiri** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Asagiri** (Japanese Scenic Background) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/asagiri
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/asagiri-webflow.json

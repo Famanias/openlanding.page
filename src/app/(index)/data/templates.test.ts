@@ -77,16 +77,18 @@ describe("gallery template data", () => {
     }
   });
 
-  it("defines all expected metadata fields for each template item", () => {
+  it("defines all expected metadata fields for each template item and has zero generic industries", () => {
     for (const t of TEMPLATES) {
       expect(t.title).toBeTruthy();
       expect(t.description).toBeTruthy();
       expect(t.industry).toBeTruthy();
+      expect(t.industry, t.slug).not.toBe("Digital Experience & Technology");
       expect(t.stack).toBeTruthy();
       expect(Array.isArray(t.badges)).toBe(true);
       expect(t.badges.length).toBeGreaterThan(0);
       expect(t.model).toBeTruthy();
     }
+    expect(TEMPLATES.filter((t) => Boolean(t.details))).toHaveLength(15);
   });
 
   it("registers Stillwater with its standalone download and matching rebuild prompt", () => {

@@ -1,7 +1,7 @@
 {
   "slug": "thelastlight",
   "title": "The Last Light",
-  "industry": "Digital Experience & Technology",
+  "industry": "3D Coastal Simulation",
   "description": "Interactive real-time 3D coastal lighthouse environment with Gerstner ocean waves, dynamic weather, volumetric beacon, boat buoyancy physics, and cinematic storm sequence.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/thelastlight",

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { catalogIndexPath } from "../../../lib/catalog-routes";
 import { commercialPageJsonLd, type HubBreadcrumbItem } from "../../../lib/hub-json-ld";
-import { SITE_NAME } from "../../../lib/site";
+import { absoluteUrl, SITE_NAME } from "../../../lib/site";
 import { CatalogChrome } from "../landing-page-templates/CatalogChrome";
 import "../landing-page-templates/catalog.css";
 
@@ -11,6 +11,8 @@ const PATH = "/hire-me";
 const TITLE = `Hire me — $50–$100 USD Custom Landing Page in 2 Days | ${SITE_NAME}`;
 const DESCRIPTION =
   "I'll design, build, and deploy a custom landing page for your website for $50–$100 USD in 2 days max. Full private code ownership.";
+
+const SOCIAL_IMAGES = [{ url: absoluteUrl("/gallery/elevate.webp"), alt: `Hire me — Custom Landing Page | ${SITE_NAME}` }];
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,6 +24,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     url: PATH,
+    images: SOCIAL_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: SOCIAL_IMAGES,
   },
 };
 

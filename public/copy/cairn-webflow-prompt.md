@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: cairn (cairn)
 
-Import the **cairn** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **cairn** (Autonomous Robotics Fleet) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/cairn
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/cairn-webflow.json

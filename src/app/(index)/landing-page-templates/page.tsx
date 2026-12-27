@@ -3,7 +3,7 @@ import Link from "next/link";
 import { catalogIndexPath, categoryHubPath, templateDetailPath } from "../../../lib/catalog-routes";
 import { buildHubJsonLd } from "../../../lib/hub-json-ld";
 import { PUBLIC_TEMPLATES } from "../../../lib/seo";
-import { SITE_NAME } from "../../../lib/site";
+import { absoluteUrl, SITE_NAME } from "../../../lib/site";
 import { getCategoryHubSummaries } from "../data/category-copy";
 import { sortTemplates } from "../data/filters";
 import { CatalogChrome } from "./CatalogChrome";
@@ -16,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const categories = getCategoryHubSummaries(PUBLIC_TEMPLATES);
   const description = `Browse ${PUBLIC_TEMPLATES.length} free, MIT-licensed landing page templates across ${categories.length} categories. Full source code and AI rebuild prompts included.`;
   const canonical = catalogIndexPath();
+  const images = [{ url: absoluteUrl("/gallery/aldercrumb.webp"), alt: INDEX_H1 }];
 
   return {
     title: INDEX_TITLE,
@@ -27,6 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       siteName: SITE_NAME,
       url: canonical,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: INDEX_TITLE,
+      description,
+      images,
     },
   };
 }

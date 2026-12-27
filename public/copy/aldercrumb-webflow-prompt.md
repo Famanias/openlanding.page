@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Alder & Crumb (aldercrumb)
 
-Import the **Alder & Crumb** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Alder & Crumb** (Bakery & Coffee) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/aldercrumb
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/aldercrumb-webflow.json

@@ -51,11 +51,31 @@ export function Footer({ defaultProjectType = "free" }: { defaultProjectType?: "
           </Link>{" "}
           ·{" "}
           <Link prefetch={false} href="/vs/cruip" className="community-credit-link">
-            Compare
+            vs Cruip
+          </Link>{" "}
+          ·{" "}
+          <Link prefetch={false} href="/vs/magic-ui" className="community-credit-link">
+            vs Magic UI
+          </Link>{" "}
+          ·{" "}
+          <Link prefetch={false} href="/vs/shadcnblocks" className="community-credit-link">
+            vs Shadcnblocks
+          </Link>{" "}
+          ·{" "}
+          <Link prefetch={false} href="/vs/tailark" className="community-credit-link">
+            vs Tailark
           </Link>{" "}
           ·{" "}
           <Link prefetch={false} href="/guides/claude-code-landing-page-prompts" className="community-credit-link">
-            Guides
+            Claude Code prompts
+          </Link>{" "}
+          ·{" "}
+          <Link prefetch={false} href="/guides/threejs-gsap-nextjs-landing-pages" className="community-credit-link">
+            Three.js &amp; GSAP guide
+          </Link>{" "}
+          ·{" "}
+          <Link prefetch={false} href="/guides/free-html-to-figma" className="community-credit-link">
+            HTML to Figma guide
           </Link>{" "}
           ·{" "}
           <Link prefetch={false} href="/terms" className="community-credit-link">

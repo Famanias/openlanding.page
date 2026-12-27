@@ -77,6 +77,7 @@ const DIRECT_ENDPOINTS = [
 
 export async function generateMetadata(): Promise<Metadata> {
   const description = buildDescription(PUBLIC_TEMPLATES.length);
+  const images = [{ url: absoluteUrl("/gallery/meridian.webp"), alt: H1 }];
   return {
     title: TITLE,
     description,
@@ -87,6 +88,13 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       siteName: SITE_NAME,
       url: PATH,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: TITLE,
+      description,
+      images,
     },
   };
 }

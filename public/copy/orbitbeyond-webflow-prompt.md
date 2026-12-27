@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: ORBIT & BEYOND (orbitbeyond)
 
-Import the **ORBIT & BEYOND** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **ORBIT & BEYOND** (Space Tourism Concept) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/orbitbeyond
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/orbitbeyond-webflow.json

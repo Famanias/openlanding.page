@@ -1,7 +1,7 @@
 {
   "slug": "weft",
   "title": "weft",
-  "industry": "Digital Experience & Technology",
+  "industry": "AI Agent Workflow SaaS",
   "description": "AI workflow agent platform for building, governing, and running deterministic multi-step AI agents with scoped tool calls, idempotent retries, and human-in-the-loop approval gates.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/weft",

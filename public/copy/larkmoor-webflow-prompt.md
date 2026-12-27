@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: LARKMOOR (larkmoor)
 
-Import the **LARKMOOR** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **LARKMOOR** (Private Golf Club) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/larkmoor
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/larkmoor-webflow.json

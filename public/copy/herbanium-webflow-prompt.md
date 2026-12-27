@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Midnight Herbarium (herbanium)
 
-Import the **Midnight Herbarium** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Midnight Herbarium** (Botanical Hero Background) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/herbanium
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/herbanium-webflow.json

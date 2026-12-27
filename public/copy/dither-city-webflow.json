@@ -1,7 +1,7 @@
 {
   "slug": "dither-city",
   "title": "DITHER//CITY",
-  "industry": "Digital Experience & Technology",
+  "industry": "Sci-Fi WebGL Background",
   "description": "Interactive 2.5D sci-fi megacity background rendered with procedural Three.js brutalist architecture, a 3D ringed planet, and real-time GLSL Bayer dithering and halftone screening.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/dither-city",

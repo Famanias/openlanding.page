@@ -1,7 +1,7 @@
 {
   "slug": "surface08",
   "title": "SURFACE/08",
-  "industry": "Digital Experience & Technology",
+  "industry": "WebGL Shader Showcase",
   "description": "An interactive material study and hero-background laboratory featuring eight real-time GPU-driven Three.js surfaces: Chroma Fluid, Fluted Light, Silk Atmosphere, Glass Lens, Aurora Field, Chromatic Ribbons, Bokeh Reactor, and Refraction Field.",
   "stack": "Next.js 16 · React 19 · Motion · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/surface08",

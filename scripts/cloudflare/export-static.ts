@@ -3,7 +3,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { IMPORTED_HTML_SLUGS } from "../../src/lib/downloads/imported-html";
-import { SITE_URL } from "../../src/lib/site";
 import { exportGated } from "./export-gated";
 import { PIECE_BYTES } from "../../cloudflare/range";
 import type { RedirectRule } from "../../cloudflare/redirect";
@@ -111,7 +110,7 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
     rule("/*.md", "Content-Type: text/markdown; charset=utf-8"),
     rule("/templates/:slug", "Content-Type: text/html; charset=utf-8"),
     ...["/templates/:slug", "/loyly-and-alder", "/mega-city"].flatMap(page => [
-      rule(page, `Link: <${SITE_URL}${page}>; rel="canonical"`),
+      rule(page, noindex),
       rule(`${page}/opengraph-image-*`, "X-Robots-Tag: noindex"),
     ]),
     rule("/api/shopify/:slug/prompt", ...TEXT_PROMPT),

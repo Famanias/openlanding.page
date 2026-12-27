@@ -23,16 +23,25 @@ describe("/vs/[slug] comparison pages", () => {
     ]);
   });
 
-  it("builds length-safe canonical metadata and renders comparison table, balanced pros, sibling links, and valid Article JSON-LD", async () => {
+  it("builds length-safe canonical metadata with static og:image and renders comparison table, AEO answer, visible time, sibling links, and valid Article JSON-LD", async () => {
     const meta = await generateMetadata(params("cruip"));
     expect(meta.alternates?.canonical).toBe("/vs/cruip");
     expect(String(meta.title).length).toBeLessThanOrEqual(COMMERCIAL_TITLE_MAX);
+    expect(meta.openGraph?.images).toEqual([
+      expect.objectContaining({ url: "https://www.openlanding.page/gallery/forum.webp" }),
+    ]);
+    expect(meta.twitter).toMatchObject({
+      card: "summary_large_image",
+      images: [expect.objectContaining({ url: "https://www.openlanding.page/gallery/forum.webp" })],
+    });
 
     const html = renderToStaticMarkup(await ComparisonPage(params("cruip")));
     expect(html).toContain('<h1 class="catalog-title">OpenLandingPage vs Cruip</h1>');
     expect(html).toContain("Checked December 2026");
+    expect(html).toContain('<time dateTime="2026-12-03">December 3, 2026</time>');
     expect(html).toContain("By Famanias");
     expect(html).toContain("<table");
+    expect(html).toMatch(/<h2 id="vs-when-heading">Which should you choose\?<\/h2><\/div><p class="catalog-intro">[^<]+<\/p>/);
     expect(html).toContain("When Cruip is the better choice");
     expect(html).toContain("When OpenLandingPage is the better choice");
     expect(html).toContain("Looking for a free MIT alternative to Cruip?");
@@ -55,8 +64,15 @@ describe("/vs/[slug] comparison pages", () => {
     );
     expect(article).toMatchObject({
       headline: "OpenLandingPage vs Cruip",
+      image: "https://www.openlanding.page/gallery/forum.webp",
       dateModified: "2026-12-03",
-      author: { "@type": "Person", name: "Famanias" },
+      author: {
+        "@type": "Person",
+        "@id": "https://www.openlanding.page/#author-famanias",
+        name: "Famanias",
+        url: "https://www.openlanding.page/about",
+        sameAs: ["https://github.com/Famanias/openlanding.page"],
+      },
     });
     expect(article).not.toHaveProperty("breadcrumb");
   });

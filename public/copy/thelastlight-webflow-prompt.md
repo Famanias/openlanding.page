@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: The Last Light (thelastlight)
 
-Import the **The Last Light** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **The Last Light** (3D Coastal Simulation) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/thelastlight
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/thelastlight-webflow.json

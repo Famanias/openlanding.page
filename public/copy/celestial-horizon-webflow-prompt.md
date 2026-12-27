@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Celestial Horizon (celestial-horizon)
 
-Import the **Celestial Horizon** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Celestial Horizon** (Space WebGL Background) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/celestial-horizon
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/celestial-horizon-webflow.json

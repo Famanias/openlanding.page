@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { catalogIndexPath } from "../../../../lib/catalog-routes";
 import { commercialPageJsonLd, type HubBreadcrumbItem } from "../../../../lib/hub-json-ld";
-import { SITE_NAME } from "../../../../lib/site";
+import { absoluteUrl, SITE_NAME } from "../../../../lib/site";
+import { formatCreatedDate } from "../../components/detail/detail-content";
 import { COMPARISON_PAGES, findComparisonPage } from "../../data/commercial-pages";
 import { CatalogChrome } from "../../landing-page-templates/CatalogChrome";
 import "../../landing-page-templates/catalog.css";
@@ -29,6 +30,7 @@ export async function generateMetadata({
   if (!page) notFound();
 
   const path = `/vs/${page.slug}`;
+  const images = [{ url: absoluteUrl(page.ogImage), alt: page.h1 }];
   return {
     title: page.title,
     description: page.description,
@@ -39,6 +41,13 @@ export async function generateMetadata({
       type: "article",
       siteName: SITE_NAME,
       url: path,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.title,
+      description: page.description,
+      images,
     },
   };
 }
@@ -60,6 +69,7 @@ export default async function ComparisonPage({ params }: { params: ComparisonPar
     type: "Article",
     name: page.h1,
     description: page.description,
+    image: page.ogImage,
     datePublished: page.publishedAt,
     dateModified: page.updatedAt,
     authorName: page.authorName,
@@ -77,7 +87,9 @@ export default async function ComparisonPage({ params }: { params: ComparisonPar
         <p className="catalog-intro">{page.directAnswer}</p>
         <p className="editorial-meta">
           <span>By {page.authorName}</span>
-          <span>{page.lastChecked}</span>
+          <span>
+            Updated <time dateTime={page.updatedAt}>{formatCreatedDate(page.updatedAt)}</time> ({page.lastChecked})
+          </span>
           <Link href="/pricing">See $0 MIT pricing breakdown</Link>
         </p>
       </header>
@@ -117,6 +129,7 @@ export default async function ComparisonPage({ params }: { params: ComparisonPar
         <div className="catalog-section-head">
           <h2 id="vs-when-heading">Which should you choose?</h2>
         </div>
+        <p className="catalog-intro">{page.chooseSummary}</p>
         <div className="editorial-split">
           <article className="editorial-split-card">
             <h3>When {page.competitorName} is the better choice</h3>

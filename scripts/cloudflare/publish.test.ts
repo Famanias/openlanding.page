@@ -78,7 +78,8 @@ const run = (commit: string) => publish({
       "/api/mcp": () => reply(json({ result: { content: [{ text: "# Prompt" }] } })),
     } as Record<string, () => Response>)[pathname]?.() ?? (() => {
       const body = site[pathname] ?? site[`${pathname === "/" ? "/index" : pathname}.html`];
-      return reply(body ?? "", body === undefined ? 404 : 200);
+      const headers = pathname.startsWith("/templates/") ? { "x-robots-tag": "noindex, nofollow" } : {};
+      return reply(body ?? "", body === undefined ? 404 : 200, headers);
     })();
     if (counts && answer.status === 200) stored?.set(input, await answer.clone().text());
     // The mark comes from _headers for files and from the Worker's variable for the rest. Both must be the uploaded one.
@@ -153,11 +154,12 @@ describe("publish", () => {
     ["old home page", only("/", () => reply("old home")), "/ is not the file from this build"],
     ["error text with status 200", only("/", () => reply("Application error")), "/ is not the file from this build"],
     ["noindex header on the home page", only("/", () => reply(HOME, 200, { "x-robots-tag": "noindex" })), "/ is sent with noindex"],
+    ["demo page missing noindex, nofollow", only("/templates/calder", () => reply(`templates/calder ${TEXT}`, 200)), "/templates/calder is missing noindex, nofollow"],
     ["scripts missing", only(/shared\.js/, () => reply("", 404)), "/_next/static/shared.js answered 404, not 200"],
     ["styles missing", only(/home\.css/, () => reply("", 404)), "/_next/static/home.css answered 404, not 200"],
     ["gallery pages down", only(/^\/landing-page/, () => reply("", 500)), "/landing-page-templates/calder answered 500, not 200"],
     ["all templates but velora down", only(/^\/templates\/(?!velora)/, () => reply("", 500)), "/templates/calder answered 500, not 200"],
-    ["velora blank", only("/templates/velora", () => reply("")), "/templates/velora is not the file from this build"],
+    ["velora blank", only("/templates/velora", () => reply("", 200, { "x-robots-tag": "noindex, nofollow" })), "/templates/velora is not the file from this build"],
     ["robots.txt changed", only("/robots.txt", () => reply("Disallow: /")), "/robots.txt is not the file from this build"],
     ["MCP down", only("/api/mcp", () => reply("", 503)), "/api/mcp answered 503, not a prompt"],
     ["MCP answers with an error", only("/api/mcp", () => reply('{"error":{"code":1}}')), "/api/mcp answered 200, not a prompt"],

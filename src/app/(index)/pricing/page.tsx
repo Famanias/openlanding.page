@@ -4,7 +4,7 @@ import Link from "next/link";
 import { catalogIndexPath } from "../../../lib/catalog-routes";
 import { commercialPageJsonLd, type HubBreadcrumbItem } from "../../../lib/hub-json-ld";
 import { PUBLIC_TEMPLATES } from "../../../lib/seo";
-import { SITE_NAME } from "../../../lib/site";
+import { absoluteUrl, SITE_NAME } from "../../../lib/site";
 import { buildPricingPageData, COMPARISON_PAGES } from "../data/commercial-pages";
 import { CatalogChrome } from "../landing-page-templates/CatalogChrome";
 import "../landing-page-templates/catalog.css";
@@ -13,6 +13,7 @@ export const ensureStatic = "navigation" as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = buildPricingPageData(PUBLIC_TEMPLATES.length);
+  const images = [{ url: absoluteUrl("/gallery/calder.webp"), alt: data.h1 }];
   return {
     title: data.title,
     description: data.description,
@@ -26,6 +27,13 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       siteName: SITE_NAME,
       url: data.path,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: data.title,
+      description: data.description,
+      images,
     },
   };
 }

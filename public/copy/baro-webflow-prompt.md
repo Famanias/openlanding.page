@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Baro (baro)
 
-Import the **Baro** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Baro** (Espresso Machine DTC) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/baro
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/baro-webflow.json

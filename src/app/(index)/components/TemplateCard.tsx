@@ -86,6 +86,7 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
             {/* Gallery captures show the top of each template. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img ref={attachPreviewImage} src={imageFailed ? template.previewImage : `/gallery/${template.slug}.webp`}
+              width={1600} height={900}
               onError={() => setImageFailed(true)} alt={`${template.title} preview`} loading={isEager ? "eager" : "lazy"}
               className="template-image" />
 

@@ -1,6 +1,6 @@
 # Webflow MCP Import Prompt: Headland (headland)
 
-Import the **Headland** (Digital Experience & Technology) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
+Import the **Headland** (Travel Gear & Bags) landing page template from OpenLandingPage into the user's active Webflow site using the official **Webflow MCP** tools.
 
 - **Live Reference:** https://www.openlanding.page/templates/headland
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/headland-webflow.json
