@@ -2,7 +2,7 @@ import type { TemplateDetails } from "./categories";
 import type { TemplateSlug } from "./templates";
 
 /**
- * Editorial details for the 15 highest-search-intent template detail pages.
+ * Editorial details for the 35 highest-search-intent template detail pages.
  * Every bestFor, section list, and visual note is grounded in the template's source and rebuild prompt.
  */
 export const TEMPLATE_DETAILS: Partial<Record<TemplateSlug, TemplateDetails>> = {
@@ -210,5 +210,298 @@ export const TEMPLATE_DETAILS: Partial<Record<TemplateSlug, TemplateDetails>> = 
     ],
     visualNotes:
       "Warm crema (#F7F3EB), linen (#ECE6DA), and porcelain (#FAF6EE) contrasted with espresso burgundy (#2C0E16), roast ink (#171110), brass (#B98332), botanical green (#2A5E4B), and pressure-gauge crimson (#C23B2B), animated with Motion.",
+  },
+  pello: {
+    bestFor:
+      "Consumer fintech apps, personal budgeting tools, and calm savings products that want an interactive goal-allocation calculator and warm editorial storytelling instead of noisy dashboard mockups.",
+    sections: [
+      "Sticky header with original P-mark Logo, sliding section indicator, scroll progress rail, and native <dialog> mobile menu",
+      "Centered masked headline above an edge-to-edge coastal train panorama with an attached notched goal-progress receipt",
+      "Interactive matcha BalanceStudio conserving a $2,400.00 sample balance across Everyday living, A rainy day, and Weekend away via radio presets, a $0–$1,200 range slider, and a guava transfer dot",
+      "Staggered three-story editorial Journal linking everyday, rainy-day, and weekend presets directly into the signup query state",
+      "Dark plum Product theater pairing a generated phone showcase, tilted $1,280 milestone note, and three product facts",
+      "Text-switched Stories quote stage and two-column native <details> Questions FAQ accordion",
+      "Plan-aware local Signup form, oversized pello· wordmark footer with native Privacy/Terms dialogs, and a decorative-motion pause control",
+    ],
+    visualNotes:
+      "Warm editorial palette (#FFF9F1 ivory paper, #F2E7E4 blush, #321C2D plum ink, #653453 aubergine, #EF9A9A guava, #DCE5BA matcha, #45624A leaf, #70616F mauve) pairing Manrope display/UI type with Geist Mono monetary figures, notched receipt cards, arched photo crops, and native rAF scroll, IntersectionObserver, and Web Animations API motion with zero animation libraries.",
+  },
+  aftercart: {
+    bestFor:
+      "Shopify care retainers, ecommerce optimization partners, and boutique storefront agencies serving owner-led shops that need an interactive store-health diagnostic console and care-call intake flow.",
+    sections: [
+      "Top scroll-progress line and sticky backdrop-blurred Header with Logo, section anchors, status note, Book a care call CTA, and mobile panel",
+      "Two-column Hero pairing 'Keep your shop ready.' copy with a tilted Store health preview console, conic score ring, and Case 026 signal bars",
+      "Interactive HealthConsole section where selecting Conversion, Merchandising, Speed, or Retention rebalances the care score ring, four signal bars, active ticket, and aria-live status",
+      "Asymmetric pastel CareTracks grid and hairline-ruled WorkLog table displaying dated care tickets with In care, Ready, and Shipped badges",
+      "Dark-ink Rhythm three-step cadence band (Listen, Tune, Keep) leading into a peach Booking section with track-radio selection and client-validated local BookingForm",
+      "Two-column native <details> FAQ accordion and concise colophon footer",
+    ],
+    visualNotes:
+      "Warm pastel workbench palette (#FFF7F3 paper over a 22px dot grid, #4C4668 ink, #DCCFF4 lilac, #BFE7D3 mint, #FFCCB8 peach, #F5E8A7 butter, #BFD8F0 sky) pairing Manrope 700/800 display headings, Inter Tight body copy, and JetBrains Mono labels with pure SVG/CSS interface art, hard offset shadows, and zero-dependency native IntersectionObserver and rAF scroll variables.",
+  },
+  fixture: {
+    bestFor:
+      "Shopify agencies, ecommerce development studios, and productized web-build teams selling fixed-price store setups, theme builds, app integrations, and monthly care plans with transparent stage pricing.",
+    sections: [
+      "Fixed auto-hiding Header with sliding crimson link indicator, scroll progress hairline, live Europe/Amsterdam StudioStatus open/closed chip, and clip-path mobile menu",
+      "Pinned 600svh Scene assembling the coded Fennel & Clay storefront across 5 scroll stages (Shell, Fixtures, Wiring, Signage, Open) with a clickable FitSheet, live performance Readout, and flipping CLOSED/OPEN sign",
+      "PriceList hanging six flat-rate services (FX-01 to FX-06) as punched shelf tags with AddToBrief buttons synced to the booking form",
+      "Dark-ink Work case-study slab with vertical keyboard tabs (Fennel & Clay, Ritual Roast, Spokesmith), Before/After toggle, and animated metric bars",
+      "Five-column Schedule Gantt chart with a scroll-driven crimson Today marker and CarePlans pricing cards (Counter, Shopfloor, Flagship) with Monthly/Annual rolling totals",
+      "Sticky-heading single-open Faq accordion and client-validated WalkthroughForm that wipes into a printed FitSlip confirmation with a deterministic reference and BOOKED stamp",
+      "Ink Footer featuring a pausing stage marquee, live studio hours column, and oversized FIXTURE wordmark",
+    ],
+    visualNotes:
+      "Seven-color Swiss utilitarian palette (#F3F2EE paper, #FFFFFF cards/storefront, #121316 ink slabs, #CF1F35 crimson accent, #5E6168 graphite, #D9D7D0 12-column hairline grid, #1E7A4C till green for OPEN/orders) pairing Familjen Grotesk, Rethink Sans, and Martian Mono with all-coded SVG/DOM storefront visuals, a single rAF SceneController, CSS view timelines, and dynamically loaded Lenis on fine pointers.",
+  },
+  pipkin: {
+    bestFor:
+      "Small-batch food makers, direct-to-consumer pantry brands, and artisanal subscription shops wanting a playful build-a-box cart, tiered bundle pricing, and a scroll-driven order-to-doorstep story.",
+    sections: [
+      "Fixed pill Header with sliding blush nav indicator, live jar-count cart pill, magnetic Order button, and circular clip-path mobile menu",
+      "Split-word Hero featuring an Order #0412 pill, three-jar SVG sky medallion, and tilted bubblegum FlavorBand marquee",
+      "Pinned 520vh TripStage scrubbing one SVG Traveler jar across five parallax scenes (Order placed, Cooking, Packed, Out for delivery, Delivered) with route tracker and #trip-1–#trip-5 jump rail",
+      "Filterable Shelf of six hand-drawn jam flavours (All six, Fruity, Floral, Tangy) with 3D TiltCard hover synced to shared OrderContext state",
+      "Interactive BoxBuilder with 3/6/12-jar slot visualization, per-flavour steppers, automatic volume discounts, free-shipping threshold, and unfurling order ticket stub",
+      "BatchDay count-up metrics and Mon–Fri timeline, dual opposing Doorstep Notes marquees, and single-open Faq accordion",
+      "Client-validated Friday List signup form with flavour-preference radios and circle-wipe success card above an overlapping plum Footer with giant pipkin wordmark",
+    ],
+    visualNotes:
+      "Eight-color outlined pastel system (#FFF8EC cream, #3B2A47 plum ink/outlines, #FFD6E2 blush, #FF9DBB bubblegum CTAs/highlights, #FFEBA6 butter, #CBEBDA mint, #CDE5F8 sky, #E3D8F6 lilac) with 56px overlapping rounded slabs, Bagel Fat One, Nunito, and Sometype Mono, 100% hand-drawn SVG art, CSS view timelines, a single rAF TripStage loop, and dynamically loaded Lenis on fine pointers.",
+  },
+  keytu: {
+    bestFor:
+      "Technical outdoor apparel brands, alpine gear makers, and performance equipment launches looking for an expedition-narrative product showcase with interactive colourway swaps, fabric zoom, and spec sheets.",
+    sections: [
+      "Fixed 68px solid-black top bar with stacked-stones Logo, section anchors, and Expedition list CTA above a full-viewport tritone K2 Hero",
+      "Sticky two-column AscentStage (36svh top strip on phones) pairing a live SVG K2Silhouette Abruzzi Spur route tracker with a real-altitude 5,000 M–8,611 M AltitudeMeter",
+      "Base Camp (5,000 m) 6-product FW26 hairline grid, Camp 1 (6,050 m) Merino 200 Half-Zip spec panel, and Camp 2 (6,700 m) scroll-spreading 3-layer LayerDiagram",
+      "Camp 3 (7,350 m) Summit Shell 3L showcase featuring native-radio ColourwaySwap (Black/Navy/White), stitched gear-label SpecSheet (FW26-SH-01), and 2.5× mouse/tap FabricZoom",
+      "Camp 4 (7,900 m) 8000 Down Suit with fabric zoom and Bottleneck (8,200 m) side-by-side Summit Mitt and Alpine Gaiter spec cards",
+      "Summit (8,611 m) horizontal drag/snap Lookbook with clickable product hotspots, local expedition-list Signup form, and minimal monochrome footer",
+    ],
+    visualNotes:
+      "Zero-accent tritone palette (#0B0C0E black, #0F1E33 navy, #F5F6F7 white, plus navy tints #16294A, #2A3D5E, #56657F, #A5AEBD, #DDE1E7) with tritone-mapped photography, square 1px hairlines, stitched gear-label cards, Barlow Condensed, Barlow, and IBM Plex Mono, powered by GSAP ScrollTrigger synced to Lenis and Motion AnimatePresence.",
+  },
+  satsuma: {
+    bestFor:
+      "Short-form video marketplaces, UGC creator collectives, and boutique social-video studios booking vertical product-reel packs with interactive reel previews, maker portfolios, and client-side brief intake.",
+    sections: [
+      "Fixed adaptive header with satsuma wordmark, gliding link indicator, scroll-progress hairline, Log in/Sign up pills, and circular clip-path mobile menu",
+      "1440×1080-framed sticky hero with spinning handpicked seal, self-drawing leaf sprig, magnetic Make a Reel pill on a satsuma plate, and interactive cylindrical ReelWheel (drag-to-fling, coasting momentum, and 10 looping SVG reel scenes)",
+      "Overlapping aubergine Categories marquee band sliding over the pinned hero across 10 product verticals",
+      "Three-step HowItWorks section (#how) with count-up turnaround figures (60 sec, 24 h, 5 days) and self-drawing connector arrows",
+      "Six-card Makers roster (#makers) with 3D spotlight TiltCard hover, per-reel pricing, maker stats, and one-click Brief pre-fill links",
+      "Segment-priced Packs section (#packs) with animated wedge rings for Quarter (6 reels), Half (12 reels, Most picked), and Whole (24 reels)",
+      "Client-validated BriefForm (#brief) with pack radio pills, shake-on-error feedback, and wedge-filling confirmation reference (SA-XXXX), plus dark-ink footer",
+    ],
+    visualNotes:
+      "Six-color citrus palette (#FFF6EA paper, #1F1520 ink, #3A1D4A aubergine, #FF7A2F satsuma fills/swashes, #FFD9B0 apricot, #2F5D3A leaf) pairing Bricolage Grotesque display headings with Inter UI copy, rounded pill and 28–32px surfaces, custom rAF cylinder physics, IntersectionObserver reveals, and desktop Lenis smooth scrolling.",
+  },
+  nomi: {
+    bestFor:
+      "Independent tutoring studios, solo educators, and small learning practices showcasing a calm mobile workspace across inbox, scheduling, progress tracking, and invoicing with walkthrough lead capture.",
+    sections: [
+      "Auto-hiding frosted slab header with NOMI wordmark, sliding active-section underline, scroll-timeline progress hairline, and Book a demo action",
+      "Daylit Hero pairing masked headline reveal with a 4-card translucent plastic stack (Inbox, Schedule, Progress, Payments) and landing Settled stamp",
+      "Scroll-pinned LaunchPhone stage (#launch) mapping a 4-moment rail and drawn connector wire to a live phone screen with smooth tint transitions across Inbox, Schedule, Progress, and Payments",
+      "Three-row Studios capability list (#studios) pairing hairline-divided promises with built mini sample panels for schedule slots, progress bars, and paid invoices",
+      "Tear-off Plans ticket (#plans) presenting NOMI Studio ($39/month, up to 4 tutors) with self-drawing check marks and a perforated CTA stub",
+      "Walkthrough Demo section (#demo) featuring a live-updating tilted paper tag above a client-validated sunken tray form (NomiForm), followed by a giant wordmark mast footer",
+    ],
+    visualNotes:
+      "Warm paper and translucent-plastic OKLCH system (#FAF7EF warm paper, #E9F8EF mint paper, #0C1C16 deep forest ink, #007948 pharmacy green, plus cyan, amber, mint, and lilac moment tints) with SVG fiber grain, GlassBackdrop daylight planes, Schibsted Grotesk, Instrument Sans, DM Mono, @property --nm-t color transitions, and zero third-party animation libraries.",
+  },
+  kazeko: {
+    bestFor:
+      "Independent 2D animation studios, boutique motion directors, and film collectives presenting original shorts, hand-drawn craft workflows, and project brief intake in an editorial countryside aesthetic.",
+    sections: [
+      "Sticky cream header with folded-bird logo, sliding section indicator, Let's make something CTA, top reading-progress bar, and native modal mobile menu",
+      "Pale-sky Hero above a panoramic inline SVG countryside landscape (layered hills, clay-roofed house, wildflowers, drifting clouds, paper bird) with deckled paper silhouette edge",
+      "Asymmetric two-column Films showcase (#films) featuring The Last Light, Where the River Goes, and A Pocketful of Spring, each opening an accessible native details dialog",
+      "190vh scroll-pinned Process stage (ScenePlayer) wiping a pencil line-art countryside SVG into full color with Pencil/Colour/Life stage buttons, range scrubber, and Resume scroll control",
+      "Two-column Studio essay (#studio) pairing an illustrated countryside drawing desk (StudioWindow) with studio philosophy and service disciplines",
+      "Dark-green Contact chapter (#contact) housing a client-validated ProjectForm that produces a local confirmation panel with a folded-bird mark and downloadable text brief",
+      "Cream footer with studio motto, back-to-top anchor, and fictional-studio disclosure, paired with a global MotionDirector ambient-motion pause toggle",
+    ],
+    visualNotes:
+      "Eight-color painterly countryside palette (#F8F5E9 paper, #243C35 ink, #64856A meadow, #C7D6A7 leaf, #D6E7EB sky, #EED998 butter, #B96C51 clay, #596C63 muted ink) pairing Shippori Mincho 400 display serifs with DM Sans body and IBM Plex Mono frame labels, original inline SVG scenery, CSS clip-path reveals, and fine-pointer Lenis smooth scrolling.",
+  },
+  mio: {
+    bestFor:
+      "Independent digital illustrators, character artists, and freelance visual storytellers showcasing original artwork portfolios, transparent commission tiers, and brief intake without external raster media.",
+    sections: [
+      "Fixed sky-to-paper header with lantern-and-wave logo, active section underlines, Let's make something pill CTA, top reading-progress hairline, and native details mobile menu",
+      "Full-bleed twilight Harbor SVG hero with availability indicator, left-set serif headline, SceneControl ambient pause toggle, scalloped shoreline edge, and a scroll-driven rising paper lantern",
+      "Filterable staggered Works gallery (#work) across Worlds and Characters featuring 4 original inline SVG illustrations opening accessible native detail dialogs",
+      "Sketchbook About spread (#about) with illustrated ArtistPortrait and signed note, followed by 3 sample commission Pricing tiers ($120, $280, $560) that preselect the inquiry package",
+      "Four-stage Process guide (#process) covering daydream brief, 50% deposit and sketch, revisions and color, and final high-resolution delivery",
+      "Dark harbor Contact section (#inquiry) with client-validated CommissionForm producing a copyable brief and lantern-release confirmation, plus 4 native FAQ disclosures (#faq)",
+      "Closing footer with Explore and Commissions link columns fading into a full-width animated seaside village and lighthouse SVG panorama (FooterScene)",
+    ],
+    visualNotes:
+      "Eight-color twilight coastal palette (#232C49 ink, #F5EFE4 paper, #A8B1D1 hydrangea, #526D89 sea, #EDAD83 apricot, #BC6268 coral, #654C65 plum, #D8CAD9 cloud) pairing Kaisei Decol display serifs with Karla body copy and Inconsolata prices/dates, 100% coded inline SVG scenery, scroll-driven lantern math, and fine-pointer Lenis smooth scrolling.",
+  },
+  mercer: {
+    bestFor:
+      "Independent creative developers, WebGL engineers, and interactive design technologists showcasing procedural 3D graphics, generative Canvas 2D studies, and technical case notes in a dark blueprint portfolio.",
+    sections: [
+      "Blueprint MercerHeader with JM. mark, four navigation links, live availability indicator, LET'S TALK email action, and native details mobile menu",
+      "Left-aligned MercerHeroCopy over a 6-column drafting grid with edge rulers, coordinates, crosshairs, three-line masked headline (I BUILD WHAT YOU IMAGINE.), and modal-triggering CTAs",
+      "Interactive Three.js MercerTorusKnotCanvas rendering a procedural (2,3) torus knot with custom GLSL Fresnel/barycentric shaders, OrbitControls drag/Shift+drag/keyboard orbit, live FPS badge, clickable applet.ts terminal, playback/reset bar, and 640×640 SVG fallback",
+      "Horizontal ProjectTicker strip (01 / MONOCHROME, 02 / SHIFT SYSTEM, 03 / FORM STUDY) wired to a focus-trapped native detail dialog for projects, developer bio, and ExperimentDetails study",
+      "MercerContinuation Selected Work showcase (#jm-work) pairing inline expandable study accordions with three cursor-reactive, pausable Canvas 2D generative artworks and a live right-edge scroll bar",
+      "Pointer-lit magnetic contact CTA (#jm-contact) with one-click email copy feedback, followed by a four-link blueprint portfolio footer (#jm-footer)",
+    ],
+    visualNotes:
+      "Dark blueprint palette (#0A0D10 hero ink / #090D10 continuation ground, #E8ECEF off-white, #00E5FF electric cyan, #1E88E5 secondary blue, #CCFF00 / #D5FF37 lime accents, #6F85FF continuation blue) pairing Geist display/body type with Geist Mono telemetry, drafting rules and crosshairs, procedural Three.js WebGL shaders + OrbitControls, and native Canvas 2D with zero external 3D models or animation libraries.",
+  },
+  avel: {
+    bestFor:
+      "AI model labs, human-centered assistant startups, and consumer intelligence products wanting a calm editorial showcase with an interactive multi-model family switcher and zero-WebGL simplicity.",
+    sections: [
+      "Top scroll-progress hairline and full-bleed coastal limestone hero framing the header navigation, four-point star Logo, fictional company belt, and layered AI workspace preview window",
+      "Introduction band (Intro) presenting four numbered benefit cards (Think clearly, Make freely, Go deeper, Move forward)",
+      "Interactive ModelSwitcher toggling between Avel Core, Avel Reason, and Avel Spark with live prompt and response examples",
+      "Three-step workflow band (How) on warm sand with animated top rules covering Bring your idea, Find your model, and Make it yours",
+      "Community section pairing a fictional creative-lead testimonial with a counter-rotating company-logo orbit and accessible pause checkbox",
+      "Native details/summary FAQ accordion (Questions), client-validated local-only email Signup over a companion coastal photograph, and deep pine footer",
+    ],
+    visualNotes:
+      "Warm coastal editorial palette (#CDB3A3 pastel clay, #F8F5EF ivory paper, #243A32 deep pine ink, #E8DDD2 sand, #5A6A60 muted pine, #FFFFFF white) pairing Newsreader display serifs, Manrope body copy, and DM Mono labels with pure CSS keyframes, IntersectionObserver reveals, and zero WebGL or third-party animation dependencies.",
+  },
+  lumen: {
+    bestFor:
+      "AI workflow consultancies, automation playbooks, and B2B lead-magnet campaigns offering gated technical guides with an interactive workflow demo, sample page previews, and live optical glass backdrops.",
+    sections: [
+      "Sticky frosted MinimalHeader with scroll-progress bar, anchor navigation, mobile dialog drawer, and Glass Studio launcher (?studio=1)",
+      "Sticky optical hero pairing a client-validated DownloadForm, 6-preset WebGL2 glass switcher (Opal Ribbon through Caustic Window), and interactive 2.5D GlassWorkspace across 4 workflow sources",
+      "Looping WorkflowRibbon marquee, TrustedBySection marks, scroll-lit WorkflowStatement, and ProblemSection toggling 5 task fragments from scattered to structured",
+      "Three-pillar BenefitsSection and interactive PlaybookPreviewSection with a 3-tab 2.5D document stack, cover artwork, and expandable 16-page table of contents",
+      "Three-stage HowItWorksSection tablist (Map, Automate, Review) and CredibilitySection comparing Manual Triage against AI-Assisted + Review workflows",
+      "Sticky two-column FaqSection accordion and FinalCtaSection lead-capture band",
+      "Oversized LUMEN wordmark Footer backed by FooterGlassScene, a Three.js 3D glass relief mesh with pointer-reactive light particles and ripple droplets",
+    ],
+    visualNotes:
+      "Luminous optical light palette (#F8F9FC / #F0F3FA grounds, #1E2432 / #252C43 deep navy ink and controls, #657187 muted slate, #D8D0F7 lavender, #C9DAFA ice blue, #F6DCCA peach, #8E7CE8 iris, #5BA59A mint) pairing Plus Jakarta Sans and JetBrains Mono over procedural Three.js WebGL2 refractive glass shaders, GSAP ScrollTrigger, and Lenis smooth scroll.",
+  },
+  parallel: {
+    bestFor:
+      "Decision-intelligence platforms, digital-twin software, and urban infrastructure analytics startups demonstrating multi-system disruption modeling and side-by-side scenario simulation directly in the browser.",
+    sections: [
+      "Adaptive sticky telemetry navbar that transitions from dark over the WebGL stage to warm paper across the editorial curtain",
+      "Full-bleed Three.js 3D architectural digital twin hero (ParallelWorldCanvas) with a 6-mode dock (Explore, Systems, Disrupt, Simulate, Explain, Outcome), 16-hour timeline scrubber, and demand/transit sliders",
+      "Manifesto (#manifesto) and How PARALLEL Works (#how-it-works) featuring a second interactive 3D WorkflowTwinCanvas across Understand, Simulate, and Decide with hub inspection and layer filters",
+      "Platform Capabilities (#capabilities) detailing coupled mobility, energy, and logistics infrastructure layers",
+      "ParallelFuturesSection side-by-side 2.5D SVG city exhibit comparing Future A (Baseline) vs. Future B (Coordinated) across a 07:00–10:00 timeline with a 07:30 Central Bridge closure and intervention toggles",
+      "Industry Solutions (#solutions) across Mobility, Energy, Logistics, and Infrastructure paired with the 5-stage causal Explainability ledger (#explainability)",
+      "Client-validated 5-field Demo Request intake form (#request-demo) with confirmation card and warm-paper technical footer",
+    ],
+    visualNotes:
+      "Technical obsidian-to-paper contrast (#101315 dark stage, #F6F5F1 warm light editorial curtain, #E85D36 / #FF5522 ember actions, #D94E3E baseline alert, #2D8A61 / #38BDF8 coordinated intervention, #666D70 slate) combining Outfit display, Plus Jakarta Sans body, and IBM Plex Mono telemetry, powered by Three.js, Zustand, GSAP ScrollTrigger, Lenis, and WebGLFallbackView.",
+  },
+  landingx: {
+    bestFor:
+      "AI agent skills, design-engineering studios, and curated web-template showcases that lead immediately with a filterable portfolio index and a copyable starter brief.",
+    sections: [
+      "Top vermilion scroll-progress hairline, ruled header with crossed-X Logo, and full-width typographic masthead over a horizontal strip of three 16:9 project previews",
+      "Work index and staggered two-column 16:9 Gallery showcasing six templates (Avel, Pello, Satsuma, Firstday, Rill, Hiyas) with live All/Product/Culture/Place filters and count readout",
+      "Dark-ink Approach section detailing the brief-to-world creative process alongside a scroll-shifting crossed-X field mark",
+      "Warm-fog Process band breaking the workflow into three animated-rule steps (Find the idea, Give it a world, Make it real)",
+      "Dark-ink Start section featuring the selectable CopyBrief starter prompt with Clipboard API status feedback",
+      "Photographic dark-ink footer with navigation links, vermilion XMark emblem, and back-to-top anchor",
+    ],
+    visualNotes:
+      "Editorial specimen palette (#F1F0E8 chalk canvas, #FAF9F3 warm paper index, #222622 deep ink, #B53E2B vermilion accents, #E4E6DD fog, #899385 sage) pairing tall Barlow Condensed display headlines, Manrope body text, and IBM Plex Mono indexes with crop-marked 16:9 frames, native CSS keyframes, and IntersectionObserver with zero third-party animation or 3D libraries.",
+  },
+  synapxe: {
+    bestFor:
+      "Technical apparel brands, modular techwear storefronts, and direct-to-consumer hardware drops needing interactive 3D fabric inspection, bundle loadout builders, biometric sizing, and a multi-currency cart.",
+    sections: [
+      "Sticky telemetry Header with live UTC/JST clock, Tokyo coordinates, USD/JPY/EUR currency switcher, and live loadout bag weight/count trigger",
+      "Flagship HeroSection combining HTML5 canvas 15-degree DWR rain-shatter physics, 4 pinned SVG garment reticle hotspots, and Optical/Thermal/UV-Lumen shader switches",
+      "Sewn bone-white Tyvek care-label divider, drop countdown filter/sort bar, and 10-item Modular Loadout product grid with quick-size matrices, tri-tone colorway swatches, and spec telemetry bars",
+      "Interactive Three.js 3D FabricLabSection with a 0–100% membrane explode slider separating Cordura, ePTFE, and Tricot layers under simulated rain and vapor flux",
+      "Two-column LoadoutBuilderSection combining a volumetric Three.js HologramRig3D viewer with a 3-slot bundle configurator applying an automatic 15% full-system discount",
+      "Interactive BiometricFitSection calculator (height, mass, chest, fit preference) applying recommended sizing across all product cards, plus slide-out CartDrawer with promo codes and simulated encrypted checkout",
+      "Woven TyvekFooter with an interactive 1.5s NFC garment authenticity verifier, care FAQs, dispatch signup, and rain-streaked ScenicFooter closing canvas",
+    ],
+    visualNotes:
+      "Brutalist neon-noir palette (#090B0E obsidian, #11161D slate, #F1F5F9 woven Tyvek white, #F8FAFC primary text, #94A3B8 muted slate, #00F0FF neon cyan, #FF007F magenta, #FF7A00 hazard amber, #D4FF00 acid volt) with chamfered clip-path corners, 1px structural hairlines, Oswald/Manrope/JetBrains Mono typography, Three.js custom GLSL shaders, HTML5 2D canvas rain, and LED power-on CSS reveals.",
+  },
+  understudy: {
+    bestFor:
+      "Career accelerators, cohort learning studios, job-simulation platforms, and apprenticeship programs that pair interactive role catalogs, multi-act workflow previews, and client-side audition booking.",
+    sections: [
+      "Fixed frosted masthead (TopBar) with arch lockup, Season 2026 badge, multi-page route navigation, live Rehearsing now counter, and Audition trigger",
+      "Scroll-pinned proscenium Hero over pale SVG StageFloor with studio parameters ledger, opening through parted curtains into the dark CompanyWeKeep 3,400+ proof stage and orbiting SVG company network",
+      "Interactive PartsBoard with gliding clip-path field chips and an endless arced, draggable ring of 10 3D-flippable part cards revealing briefs and deliverables",
+      "Rehearsal section with flattening dark bowl, scroll-driven WaveLine cue headline, and 4-act keyboard/swipeable RehearsalCarousel (Lot, Cast, Notes, and Reel simulated workspaces)",
+      "Scroll-scrubbed Casting pipeline pairing an elliptical 10-company SVG orbit with firing signal beams, tilting 3D certified reel card, and rolling 00–10 callbacks odometer",
+      "Held Contract tuition card ($89/month after free opening night) with signing/sealing Offer miniature, magnetic CTA, and facts strip",
+      "Ghost-light-lit Finale floor with rotating circular Start ring and 3-column directory, plus fixed bottom glass Dock opening Menu, AuditionSheet call-sheet, and AskSheet keyword-FAQ sheets",
+    ],
+    visualNotes:
+      "Eight-color theatrical palette (#F4F4F1 house, #FFFFFF white, #0D0D10 ink, #1A1A1F night, #66666E graphite, #5B3CF0 cue, #AE9CFF cue light, #FFC547 spike tape) with color-mix(in oklab) tints, pairing Google Sans Flex (ROND axis 70), Google Sans Code, and Literata italic, driven by native ScrollDirector rAF loops, custom SVG diagrams, and Lenis smooth scroll.",
+  },
+  chinagraph: {
+    bestFor:
+      "Independent fashion labels, seasonal lookbooks, deadstock menswear ateliers, and editorial e-commerce drops combining contact-sheet storytelling, size-validated shopping bags, and physical print requests.",
+    sections: [
+      "Auto-hiding Header with live Frame 01/12 counter, sliding yellow section indicator, light-tone inversion over the shop, and in-memory BagButton popover",
+      "Scroll-pinned ContactSheet hero (SheetController) where a crosshair loupe sweeps 12 medium-format frames, draws 6 yellow GreaseLoop selects, and enlarges frame 02 via strobe flash into Look 01",
+      "Full-bleed sticky LookStack cycling six AW26 looks with mini 12-frame rails, fabric/price metadata, close-crop detail cards, and shop anchors",
+      "Cloth provenance section with 1,140 m CountUp counter and draggable, arrow-controlled snap strip of four deadstock fabric macros",
+      "Flash-white Shop room featuring six ProductCard items with flat-lay-to-on-model wipes, native radio size chips (struck sold-out sizes), and stateful Add-to-bag controls",
+      "Client-validated SheetRequestForm for a printed A2 contact sheet (run of 400) that develops an animated KEEP print slip with hashed run number",
+      "Film-edge Marquee footer listing London, Antwerp, Copenhagen, and Tokyo stockists alongside a masked oversized Chinagraph wordmark",
+    ],
+    visualNotes:
+      "Strict three-color darkroom palette (#0C0C0B film black, #F4F3EF flash white, #F3C318 chinagraph yellow) with color-mix() tints, fixed stepped SVG feTurbulence film grain, Big Shoulders 800/900 uppercase display type, Public Sans body, Overpass Mono edge print, CSS animation-timeline wipes, and Lenis smooth scroll.",
+  },
+  loophouse: {
+    bestFor:
+      "Community tool libraries, neighborhood makerspaces, shared fabrication co-ops, and equipment-lending collectives showcasing calibrated inventory, interactive kit staging, and local bench reservations.",
+    sections: [
+      "Floating machined Header with stamped-plate Lockup, live circulation telemetry chip (428 tools, 98.4% return rate), numbered anchor links, and Requisition Kit CTA",
+      "Pegboard-grid Hero featuring a split-line mask headline, SVG Bench Bay 01 inspection schematic, and 4-stat circulation telemetry strip",
+      "Interactive PegboardStation tool wall with 5 discipline tabs, 12 magnetic unlatching ToolDock cards over dashed pine shadows, live millimeter caliper spec panel, and RequisitionTray sidebar",
+      "Four-stop CirculationRoute workflow detailing Requisition & Hold, Locker or Bench Pickup, Active Loan, and Calibrated Check & Return",
+      "ProjectKitsSection highlighting four Systainer field packs with exploded tool manifests, spec notes, and standard loan durations",
+      "WorkshopLedgerSection with CountUp inventory/calibration meters, three neighborhood host depot cards, and guild member testimonials",
+      "Client-validated RequisitionSection intake form generating an instant smart-locker Hold Voucher ID, followed by a 4-column cooperative Footer",
+    ],
+    visualNotes:
+      "Five-color industrial guild palette (#111618 cast-iron, #F4EFE6 birch paper, #1E51EB safety cobalt, #7E8A90 galvanized steel, #DED7C5 workshop pine) with CSS radial-gradient pegboard dots, machined 3–6px corners, Chivo display, Plus Jakarta Sans body, and Chivo Mono specs, built on native React, custom SVGs, and IntersectionObserver with zero third-party animation libraries.",
+  },
+  wowflutter: {
+    bestFor:
+      "Independent record labels, print-and-vinyl zine publishers, music collectives, and editorial releases wanting a tactile two-page spread reader instead of a conventional scrolling page.",
+    sections: [
+      "Fixed 64px tape-black top bar with wobbling off-register wordmark, page-anchor navigation (Contents, Feature, Roster, Catalogue, Subscribe), and riso-pink CTA",
+      "Interactive 14-page BookReader (7 3D-hinged leaves / 8 spreads) with drag-and-flick corner turns, arrow-key navigation, deep-linked #pN hashes, bottom tape counter (000–999), and stacked mobile flow layout",
+      "Pages 01–03: Issue 07 Cover (The Sound of Rooms) with off-register numeral, Editor's Letter with masthead, and linked five-row Contents directory",
+      "Pages 04–06: Black-page FeatureOpener (The stairwell sessions), two-part Victorian baths liner notes, and full riso-pink pull-quote and recording-spec sheet",
+      "Pages 07–11: Three artist RosterPage Q&As (Marl Quartet, Ines Haverford, Dunmore & Ash) and two-side vinyl CataloguePage ledger (WF-001 to WF-008) with availability chips",
+      "Pages 12–14: PressingPlant colophon, client-validated SubscribePage (email plus Side A print / Side B digital radio group), and pink BackCover with CSS barcode",
+    ],
+    visualNotes:
+      "Five-color risograph palette (#14110F tape black, #EFE6D4 warm stock, #FF3D8B riso pink, #DCCFB8 worn stock, #5E564D faded ink) with inline SVG paper grain, off-register pink image plates, container-query printed units (1cqi), Young Serif, Newsreader, and Courier Prime, powered by a zero-dependency custom TurnEngine and CSS 3D rotateY leaves.",
+  },
+  cullet: {
+    bestFor:
+      "Real-time 3D shader tools, PBR material studios, WebGL/glTF authoring apps, and graphics engineering products needing interactive optical previews and live spec exports.",
+    sections: [
+      "Scroll-pinned Hero slab of 11 extruded frosted-quartz shards (Three.js MeshPhysicalMaterial with SVG poster fallback and 8-DOF homography DOM projection) that cleaves on scroll or shatters into Technical Note 07 on Read paper",
+      "Auto-hiding frosted glass Header arriving post-cleave with sliding cobalt section indicator, progress hairline, and clip-path mobile sheet",
+      "Held Chapter 01 Terms rail cycling five optical properties (Iridescence, IOR, Dispersion, Transmission, Roughness) with animated SVG ray diagrams",
+      "Chapter 02 Studio live Sampler pairing a draggable WebGL 10-face transmissive gem (and reactive SVG poster) with 6 presets, 5 optical dials, Abbe readout, and copyable flashing glTF KHR JSON",
+      "Chapter 03 Workflow 3-step pipeline and Chapter 04 Materials cut-edge sheet with six CU-coded glass swatch cards that load directly into the studio",
+      "Chapter 05 Proof counted metrics and renderer marquee, plus Chapter 06 Pricing cuts (Sketch $0, Studio $24/seat, Foundry custom) with sliding monthly/yearly toggle",
+      "Dark-ink Chapter 07 Open seat-request form (client-validated, cleaving into an emerald-ticked shard confirmation) and cut-wordmark Footer",
+    ],
+    visualNotes:
+      "High-key eight-color optical palette (#0F1117 ink, #F4F5F8 paper, #FFFFFF white, #525866 slate, #9AA1B2 mist, #DCE8FF haze, #2563EB cobalt, #10B981 emerald) plus six spectral dispersion stops, pairing Inter Tight, Inter, and Geist Mono, driven by Three.js WebGL shaders, native ScrollDirector rAF progress, and Lenis smooth scroll.",
   },
 };

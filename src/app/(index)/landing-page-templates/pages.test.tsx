@@ -88,6 +88,7 @@ describe("category hub pages", () => {
     expect(html).toContain(`href="${templatePath(firstTemplate.slug)}"`);
     expect(html).toContain("Live demo");
     expect(html).toContain(`/gallery/${firstTemplate.slug}.webp`);
+    expect(html).toMatch(/<img[^>]*width="1600"[^>]*height="900"[^>]*class="hub-card-img"/);
     expect(html).toContain(`href="${categoryHubPath("threejs")}"`);
     expect(html).toContain('"CollectionPage"');
     expect(html).toContain('"ItemList"');

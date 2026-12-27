@@ -55,6 +55,7 @@ export function GalleryShell({ templates }: GalleryShellProps) {
       aria-label="Template gallery"
       data-instant-motion={keyboardInput || Boolean(filters.query)}
     >
+      <h2 className="sr-only">Landing page template gallery</h2>
       <div className="page-container">
         <GalleryTabs
           activeTab={view.tab}

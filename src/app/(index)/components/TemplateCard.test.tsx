@@ -84,12 +84,14 @@ describe("TemplateCard", () => {
     expect(html).not.toContain('<video');
   });
 
-  it("sets preview image loading to eager when isEager is true and lazy when false", () => {
+  it("sets preview image loading to eager with high fetchPriority when isEager is true and lazy without fetchPriority when false", () => {
     const eagerHtml = renderToStaticMarkup(<TemplateCard template={TEMPLATES[0]} isEager={true} />);
     expect(eagerHtml).toContain('loading="eager"');
+    expect(eagerHtml).toMatch(/fetchpriority="high"/i);
 
     const lazyHtml = renderToStaticMarkup(<TemplateCard template={TEMPLATES.find(t => t.slug === "alpine-reel")!} isEager={false} />);
     expect(lazyHtml).toContain('loading="lazy"');
+    expect(lazyHtml).not.toMatch(/fetchpriority=/i);
   });
 
   it("does not render template badges, stack information, or description, leaving only title and action buttons", () => {

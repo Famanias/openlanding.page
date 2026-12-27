@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUp, Check, Download, Droplets } from 'lucide-react';
+import { ArrowUp, Check, Droplets } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   addWaterRipple,
@@ -459,15 +459,6 @@ export default function WaterReflectionFooter({
                 >
                   Order sample plates
                 </button>
-                <a
-                  href="/kurotaki-foundry-standalone.html"
-                  download="kurotaki-foundry.html"
-                  data-testid="download-standalone-html"
-                  className="inline-flex items-center gap-1.5 border-b border-[#f2ede4]/25 pb-0.5 text-left text-xs text-[#d5cdc0] transition-colors hover:border-[#e39b64] hover:text-[#e39b64] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c46a2b]"
-                >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Download offline HTML</span>
-                </a>
               </div>
             </div>
           </div>

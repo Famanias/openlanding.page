@@ -88,7 +88,11 @@ describe("gallery template data", () => {
       expect(t.badges.length).toBeGreaterThan(0);
       expect(t.model).toBeTruthy();
     }
-    expect(TEMPLATES.filter((t) => Boolean(t.details))).toHaveLength(15);
+    const enriched = TEMPLATES.filter((t) => Boolean(t.details));
+    expect(enriched).toHaveLength(35);
+    expect(new Set(enriched.map((t) => t.details!.bestFor)).size).toBe(35);
+    expect(new Set(enriched.map((t) => t.details!.visualNotes)).size).toBe(35);
+    expect(new Set(enriched.map((t) => t.details!.sections.join("\n"))).size).toBe(35);
   });
 
   it("registers Stillwater with its standalone download and matching rebuild prompt", () => {

@@ -69,6 +69,8 @@ function CategoryHubView({ hub }: { hub: CategoryHubSummary }) {
                 <img
                   src={`/gallery/${template.slug}.webp`}
                   alt={`${template.title} — ${template.industry} landing page preview`}
+                  width={1600}
+                  height={900}
                   loading={index < 6 ? "eager" : "lazy"}
                   className="hub-card-img"
                 />

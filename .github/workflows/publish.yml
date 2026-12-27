@@ -83,3 +83,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: bunx tsx scripts/cloudflare/publish.ts
+
+      - name: Notify IndexNow
+        continue-on-error: true
+        timeout-minutes: 2
+        run: bun run indexnow
