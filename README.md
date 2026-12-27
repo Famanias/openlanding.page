@@ -10,7 +10,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8)
 ![Bun](https://img.shields.io/badge/Bun-1.3+-fbf0df)
 
-**OpenLandingPage (Open Landing Page) is a free, MIT-licensed gallery of 154 complete landing page templates.** **`$0` forever — MIT License, no pro tier, no paywall, no credit limits** (free Google/GitHub sign-in only for downloadable bundles; optional paid private commissions at [`/hire-me`](https://www.openlanding.page/hire-me)). Each template is designed from header to footer, not just a hero section, and comes with a live demo, its Next.js or standalone HTML source, multi-platform exports, and an AI rebuild prompt you can paste into Claude Code, Cursor, Codex, or Antigravity.
+**OpenLandingPage (Open Landing Page) is a free, MIT-licensed gallery of 155 complete landing page templates.** **`$0` forever — MIT License, no pro tier, no paywall, no credit limits** (free Google/GitHub sign-in only for downloadable bundles; optional paid private commissions at [`/hire-me`](https://www.openlanding.page/hire-me)). Each template is designed from header to footer, not just a hero section, and comes with a live demo, its Next.js or standalone HTML source, multi-platform exports, and an AI rebuild prompt you can paste into Claude Code, Cursor, Codex, or Antigravity.
 
 | | | |
 | --- | --- | --- |
@@ -25,7 +25,7 @@
 
 ## What is OpenLandingPage?
 
-**OpenLandingPage** is a gallery of 154 production-ready, highly tailored landing page templates built with **Next.js (App Router)**, **React 19**, **Tailwind CSS v4**, and modern web animation libraries.
+**OpenLandingPage** is a gallery of 155 production-ready, highly tailored landing page templates built with **Next.js (App Router)**, **React 19**, **Tailwind CSS v4**, and modern web animation libraries.
 
 - **Strict isolated route architecture:** Every template lives independently in its own route group (`src/app/(template_name)/`) with zero cross-contamination.
 - **12-tool stateless Streamable HTTP MCP server:** Connect `https://www.openlanding.page/api/mcp` directly to Claude Code, Cursor, Codex, or Antigravity with zero API keys to search templates, fetch rebuild prompts, and pull platform manifests ([setup guide at `/mcp`](https://www.openlanding.page/mcp)).
@@ -41,7 +41,7 @@
 
 ## Guides, Comparisons &amp; Resources
 
-- **Core pages:** [All 154 Templates (`/landing-page-templates`)](https://www.openlanding.page/landing-page-templates) · [Pricing (`$0` MIT, `/pricing`)](https://www.openlanding.page/pricing) · [12-Tool MCP Server (`/mcp`)](https://www.openlanding.page/mcp) · [`create-landing-template` Skill (`/skill`)](https://www.openlanding.page/skill) · [Local HTML-to-Figma Plugin (`/figma-plugin`)](https://www.openlanding.page/figma-plugin) · [Private Commissions (`/hire-me`)](https://www.openlanding.page/hire-me)
+- **Core pages:** [All 155 Templates (`/landing-page-templates`)](https://www.openlanding.page/landing-page-templates) · [Pricing (`$0` MIT, `/pricing`)](https://www.openlanding.page/pricing) · [12-Tool MCP Server (`/mcp`)](https://www.openlanding.page/mcp) · [`create-landing-template` Skill (`/skill`)](https://www.openlanding.page/skill) · [Local HTML-to-Figma Plugin (`/figma-plugin`)](https://www.openlanding.page/figma-plugin) · [Private Commissions (`/hire-me`)](https://www.openlanding.page/hire-me)
 - **Guides:** [Claude Code &amp; Cursor Landing Page Prompts](https://www.openlanding.page/guides/claude-code-landing-page-prompts) · [Free Three.js &amp; GSAP Next.js Landing Pages](https://www.openlanding.page/guides/threejs-gsap-nextjs-landing-pages) · [Free HTML to Figma Workflow](https://www.openlanding.page/guides/free-html-to-figma)
 - **Comparisons:** [OpenLandingPage vs Cruip](https://www.openlanding.page/vs/cruip) · [OpenLandingPage vs Magic UI](https://www.openlanding.page/vs/magic-ui) · [OpenLandingPage vs Shadcnblocks](https://www.openlanding.page/vs/shadcnblocks) · [OpenLandingPage vs Tailark](https://www.openlanding.page/vs/tailark)
 
