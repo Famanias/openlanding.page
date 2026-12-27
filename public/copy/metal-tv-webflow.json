@@ -5,7 +5,7 @@
   "description": "You had to be there. Not anymore. A game clip recorder’s page where scrolling rewinds a wrecked tower brick by brick, then plays the crash again inside the real app until it bursts out of the player.",
   "stack": "Next.js 16 · React 19 · Three.js · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/metal-tv",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/metal-tv",
   "manifestUrl": "https://www.openlanding.page/copy/metal-tv-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/metal-tv-webflow-prompt.md",
   "variables": {

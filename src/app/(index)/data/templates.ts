@@ -6834,6 +6834,7 @@ Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing p
 RAW_TEMPLATES.push({
   slug: "metal-tv",
   createdAt: "2026-12-27",
+  hasDownload: true,
   title: "Metal TV",
   description: "You had to be there. Not anymore. A game clip recorder’s page where scrolling rewinds a wrecked tower brick by brick, then plays the crash again inside the real app until it bursts out of the player.",
   category: "3d",

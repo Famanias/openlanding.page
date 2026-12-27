@@ -4,6 +4,7 @@ Import the **Metal TV** (Game Clip Recorder) landing page template from OpenLand
 
 - **Live Reference:** https://www.openlanding.page/templates/metal-tv
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/metal-tv-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/metal-tv
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
