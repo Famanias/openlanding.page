@@ -6906,6 +6906,7 @@ Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing p
 RAW_TEMPLATES.push({
   slug: "hoick",
   createdAt: "2026-12-27",
+  hasDownload: true,
   title: "Hoick",
   description: "Pull the roof. A home builder’s software page that is one house, modelled in code: sliced into its plan, built stud by stud, re-roofed and re-clad with a live demo price, then walked through at night.",
   category: "3d",

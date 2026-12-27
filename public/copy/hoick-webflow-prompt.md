@@ -4,6 +4,7 @@ Import the **Hoick** (Home Building Software) landing page template from OpenLan
 
 - **Live Reference:** https://www.openlanding.page/templates/hoick
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/hoick-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/hoick
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
