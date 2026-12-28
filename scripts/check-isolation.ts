@@ -1,6 +1,6 @@
 import path from "node:path/posix";
 import { pathToFileURL } from "node:url";
-import { readTemplateFiles } from "./template-files";
+import { readTemplateFiles, resolveRouteDir } from "./template-files";
 import { TEMPLATES, type SourceFile, type TemplateSlug } from "./templates.config";
 
 const SPECIFIER =
@@ -9,9 +9,10 @@ const TAILWIND_IMPORT = /@import\s+['"]tailwindcss['"](?:\s+source\(([^)]+)\))?/
 
 export type IsolationViolation = { path: string; specifier: string };
 
-/** A template may import npm packages and files inside its own `src/app/(<slug>)/` folder only. */
+/** A template may import npm packages and files inside its own `src/app/(<folder>)/` only. A few folders are not named after their slug. */
 export function findIsolationViolations(slug: string, files: SourceFile[]): IsolationViolation[] {
-  const root = `src/app/(${slug})/`;
+  const dir = resolveRouteDir(slug);
+  const root = `src/app/(${dir})/`;
   const violations: IsolationViolation[] = [];
   for (const file of files) {
     if (file.path.endsWith(".css")) {
@@ -23,7 +24,7 @@ export function findIsolationViolations(slug: string, files: SourceFile[]): Isol
     }
     for (const match of file.source.matchAll(SPECIFIER)) {
       const specifier = match[1] ?? match[2] ?? match[3];
-      if (isViolation(specifier, file.path, root, slug)) violations.push({ path: file.path, specifier });
+      if (isViolation(specifier, file.path, root, dir)) violations.push({ path: file.path, specifier });
     }
   }
   return violations;
@@ -41,7 +42,7 @@ function isCssSourceViolation(sourceArg: string | undefined, filePath: string, r
 
 const IMPORTED_HTML_HELPER_PATH = "src/lib/downloads/imported-html";
 
-function isViolation(specifier: string, filePath: string, root: string, slug: string): boolean {
+function isViolation(specifier: string, filePath: string, root: string, dir: string): boolean {
   if (specifier.startsWith("@/") || specifier.startsWith("~/") || specifier.startsWith("/")) return true;
   if (!specifier.startsWith(".")) return false; // npm package
   const resolved = path.normalize(path.join(path.dirname(filePath), specifier));
@@ -49,7 +50,7 @@ function isViolation(specifier: string, filePath: string, root: string, slug: st
   // Imported-HTML live routes delegate to the single shared helper instead of reading public/downloads/.
   const normalizedFilePath = filePath.replace(/\\/g, "/");
   if (
-    normalizedFilePath === `src/app/(${slug})/${slug}/route.ts` &&
+    normalizedFilePath === `src/app/(${dir})/${dir}/route.ts` &&
     (resolved === IMPORTED_HTML_HELPER_PATH || resolved === `${IMPORTED_HTML_HELPER_PATH}.ts`)
   ) {
     return false;
