@@ -14,6 +14,7 @@ const COPY_METADATA: Record<
   TemplateSlug,
   { name: string; dependencies: string[] }
 > = {
+  kivver: { name: "Kivver", dependencies: ["three", "lenis"] },
   hoick: { name: "Hoick", dependencies: ["three", "lenis"] },
   "metal-tv": { name: "Metal TV", dependencies: ["three", "lenis"] },
   marvo: { name: "Marvo", dependencies: ["lenis"] },
