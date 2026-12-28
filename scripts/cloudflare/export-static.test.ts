@@ -89,6 +89,21 @@ describe("exportStatic", () => {
     ]);
   });
 
+  it("exports icon.png routes without double .png.png extensions for mounted and unmounted templates", () => {
+    const pngRoutes = [...routes, "/aerune/icon-15mzhy.png", "/mega-city/icon-15mzhy.png"];
+    page("/aerune/icon-15mzhy.png", "png-aerune", typed("image/png"), "body");
+    page("/mega-city/icon-15mzhy.png", "png-mega", typed("image/png"), "body");
+    put("next/prerender-manifest.json", JSON.stringify({ routes: Object.fromEntries(pngRoutes.map(route => [route, {}])) }));
+    run();
+    expect(read("templates/aerune/icon-15mzhy.png")).toBe("png-aerune");
+    expect(exists("templates/aerune/icon-15mzhy.png.png")).toBe(false);
+    expect(read("mega-city/icon-15mzhy.png")).toBe("png-mega");
+    expect(exists("mega-city/icon-15mzhy.png.png")).toBe(false);
+    const redirects = read("_redirects").trim().split("\n");
+    expect(redirects).toContain("/aerune/icon-15mzhy.png /templates/aerune/icon-15mzhy.png 308");
+    expect(redirects).not.toContain("/mega-city/icon-15mzhy.png /mega-city/icon-15mzhy.png 308");
+  });
+
   it("sends the live site's HTTPS header with every file and marks fictional demo pages noindex, nofollow", () => {
     run();
     const headers = read("_headers");

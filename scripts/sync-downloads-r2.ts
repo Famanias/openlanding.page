@@ -10,6 +10,7 @@ import {
   resolveR2ConfigFromEnv,
   resolveSafeLocalHtmlPath,
 } from "../src/lib/downloads/storage";
+import { loadLocalEnv } from "./standalone/env";
 import { validateWatermarkedDocument } from "./standalone/watermark";
 
 export interface SyncDownloadsOptions {
@@ -155,12 +156,6 @@ export async function syncDownloadsToR2(
   }
 
   return { uploaded, skipped, verified, missing };
-}
-
-function loadLocalEnv(): void {
-  if (fs.existsSync(".env.local") && typeof process.loadEnvFile === "function") {
-    process.loadEnvFile(".env.local");
-  }
 }
 
 function parseCliArgs(argv: string[]) {

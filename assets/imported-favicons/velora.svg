@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="velora-ring" x1="12" y1="52" x2="52" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8BF4BC" />
+      <stop offset="48%" stop-color="#387E79" />
+      <stop offset="100%" stop-color="#7CE9E7" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#06131C" />
+  <circle cx="32" cy="32" r="21" fill="url(#velora-ring)" />
+  <circle cx="32" cy="32" r="11" fill="#06131C" />
+  <path d="M25.5 23.5A10.5 10.5 0 0 0 25.5 40.5" stroke="#73FCCE" stroke-opacity="0.85" stroke-width="2.6" stroke-linecap="round" />
+</svg>

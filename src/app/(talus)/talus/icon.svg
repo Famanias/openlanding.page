@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="talus-grad" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="52%" stop-color="#BFDBFE" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+  </defs>
   <rect width="64" height="64" rx="14" fill="#05070A" />
-  <text x="32" y="42" font-family="system-ui, sans-serif" font-size="30" font-weight="bold" fill="#090D14" text-anchor="middle">T</text>
+  <g transform="translate(8 8) scale(2)">
+    <path d="M4 19.5V12.5H8.5V8.5H13V4.5H20V19.5H4Z" fill="url(#talus-grad)" />
+    <path d="M13 4.5H20V8.5H13V4.5Z" fill="#FFFFFF" fill-opacity="0.45" />
+    <rect x="8.5" y="13.5" width="7" height="2" rx="0.5" fill="#05070A" fill-opacity="0.7" />
+  </g>
 </svg>

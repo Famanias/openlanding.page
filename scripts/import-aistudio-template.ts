@@ -8,6 +8,7 @@ import { resolveLocalDownloadsDir } from "../src/lib/downloads/storage";
 import { templatePath } from "../src/lib/template-routing";
 import { AssetStore } from "./standalone/assets";
 import { watermarkHtml } from "./standalone/watermark";
+import { validateFaviconBytes } from "./standalone/favicon";
 
 // Supported Google fonts in next/font/google with standard configurations
 const KNOWN_GOOGLE_FONTS: Record<
@@ -716,16 +717,22 @@ export function Picture({ assetKey, alt, className }: PictureProps) {
 `;
 }
 
-function generateIconSvg(meta: ParsedMeta): string {
-  const bg = meta.palette[0] || "#0B0B0B";
-  const fg = meta.palette[2] || meta.palette[1] || "#F4F0E8";
-  const initial = meta.brandName.charAt(0).toUpperCase() || "T";
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="${bg}" />
-  <text x="32" y="42" font-family="system-ui, sans-serif" font-size="30" font-weight="bold" fill="${fg}" text-anchor="middle">${initial}</text>
-</svg>
-`;
+function findValidSourceIconSvg(sourceDir: string, slug: string): string | null {
+  const candidates = [
+    path.join(sourceDir, "public", "icon.svg"),
+    path.join(sourceDir, "public", "favicon.svg"),
+    path.join(sourceDir, "src", "app", "icon.svg"),
+    path.join(sourceDir, "app", "icon.svg"),
+    path.join(sourceDir, "icon.svg"),
+  ];
+  for (const candidate of candidates) {
+    if (!fs.existsSync(candidate) || !fs.statSync(candidate).isFile()) continue;
+    const bytes = fs.readFileSync(candidate);
+    if (validateFaviconBytes(slug, "image/svg+xml", bytes).ok) {
+      return candidate;
+    }
+  }
+  return null;
 }
 
 function generateOpenGraphImage(meta: ParsedMeta): string {
@@ -1178,7 +1185,10 @@ export async function importTemplate() {
     // 7. Generate assets helpers & icons
     fs.writeFileSync(path.join(destTemplateDir, "assets.tsx"), generateAssetsTsx(slug), "utf-8");
     fs.writeFileSync(path.join(destTemplateDir, "assets.generated.ts"), `export const ASSETS: Record<string, { w: number; h: number }> = {};\n`, "utf-8");
-    fs.writeFileSync(path.join(destTemplateDir, "icon.svg"), generateIconSvg(meta), "utf-8");
+    const validSourceIcon = findValidSourceIconSvg(sourceDir, slug);
+    if (validSourceIcon) {
+      fs.copyFileSync(validSourceIcon, path.join(destTemplateDir, "icon.svg"));
+    }
     fs.writeFileSync(path.join(destTemplateDir, "opengraph-image.tsx"), generateOpenGraphImage(meta), "utf-8");
   }
 
@@ -1271,19 +1281,31 @@ export async function importTemplate() {
     }
     console.log(`[import] Upload this bundle to private R2: bun run downloads:sync -- ${slug}`);
   } else if (!noRegister && !noExport) {
-    const downloadFile = path.join(resolveLocalDownloadsDir(repoRoot), `${slug}.html`);
-    try {
-      console.log(`[import] Building site and exporting standalone HTML to .local-downloads/${slug}.html...`);
-      execSync(`npm run build && npm run export:templates -- ${slug}`, { cwd: repoRoot, stdio: "inherit" });
-      if (fs.existsSync(downloadFile) && enableTemplateDownload(slug, repoRoot)) {
-        console.log(`[import] Enabled hasDownload: true for ${slug}.`);
-        console.log(`[import] Upload to private R2: bun run downloads:sync -- ${slug}`);
-      }
-    } catch (err) {
-      console.warn(
-        `[import] Note: Standalone HTML export skipped (build failed); fix any issues and run "npm run build && npm run export:templates -- ${slug} --upload":`,
-        err,
+    const hasIcon =
+      fs.existsSync(path.join(destTemplateDir, "icon.svg")) ||
+      fs.existsSync(path.join(destTemplateDir, "icon.png"));
+    if (!hasIcon) {
+      console.log(
+        `[import] Skipped auto-export: no valid brand favicon was found in source project.`,
       );
+      console.log(
+        `[import] Next: Add src/app/(${slug})/${slug}/icon.svg or icon.png, then run bun run check && bun run build && bun run export:templates -- ${slug}`,
+      );
+    } else {
+      const downloadFile = path.join(resolveLocalDownloadsDir(repoRoot), `${slug}.html`);
+      try {
+        console.log(`[import] Building site and exporting standalone HTML to .local-downloads/${slug}.html...`);
+        execSync(`npm run build && npm run export:templates -- ${slug}`, { cwd: repoRoot, stdio: "inherit" });
+        if (fs.existsSync(downloadFile) && enableTemplateDownload(slug, repoRoot)) {
+          console.log(`[import] Enabled hasDownload: true for ${slug}.`);
+          console.log(`[import] Upload to private R2: bun run downloads:sync -- ${slug}`);
+        }
+      } catch (err) {
+        console.warn(
+          `[import] Note: Standalone HTML export skipped (build failed); fix any issues and run "npm run build && npm run export:templates -- ${slug} --upload":`,
+          err,
+        );
+      }
     }
   }
 

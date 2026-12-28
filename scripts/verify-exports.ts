@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { selectSlugs, GRAPHICS_SLUGS } from "./standalone/config";
+import { selectSlugs, GRAPHICS_SLUGS, HERO_BACKGROUND_SLUGS } from "./standalone/config";
 import { LIVE_GRAPHICS_SLUGS } from "../tests/standalone/graphics";
 import { adaptVerificationSource } from "./standalone/verification-source";
 
@@ -42,7 +42,7 @@ if (!args.includes("--smoke") && !args.includes("--graphics-only")) for (const s
 }
 const smoke = fs.readFileSync(path.join(root, "tests/standalone/smoke.ts"), "utf8");
 if(!args.includes("--graphics-only")){
-fs.writeFileSync(path.join(output, "tests/smoke.spec.ts"), smoke.replace('"./open"', JSON.stringify(path.join(root, "tests/standalone/open"))).replace("/* SLUGS */[]", JSON.stringify(selected)).replace("/* GRAPHICS */[]",JSON.stringify([...new Set([...GRAPHICS_SLUGS, ...LIVE_GRAPHICS_SLUGS])])));
+fs.writeFileSync(path.join(output, "tests/smoke.spec.ts"), smoke.replace('"./open"', JSON.stringify(path.join(root, "tests/standalone/open"))).replace("/* SLUGS */[]", JSON.stringify(selected)).replace("/* GRAPHICS */[]",JSON.stringify([...new Set([...GRAPHICS_SLUGS, ...LIVE_GRAPHICS_SLUGS])])).replace("/* HERO_BACKGROUND */[]", JSON.stringify(HERO_BACKGROUND_SLUGS)));
 names.push("smoke.spec.ts");
 }
 const graphics=selected.filter(slug=>(LIVE_GRAPHICS_SLUGS as readonly string[]).includes(slug));

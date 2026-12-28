@@ -8,6 +8,7 @@ import { extractDocument } from "./document";
 import { resolveStandaloneTemplate, type StandaloneSlug } from "./config";
 import { rewriteAssetConsumers, assetLiterals, assetPatterns } from "./source-assets";
 import { nextAdapters } from "./next-adapters";
+import { resolveTemplateFavicon } from "./favicon";
 import { watermarkHtml } from "./watermark";
 
 const require = createRequire(import.meta.url);
@@ -101,7 +102,8 @@ export async function exportTemplate(slug: StandaloneSlug, outputDirectory: stri
   const metaFile = routeFile.replace(/\.html$/, ".meta");
   const meta = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, "utf8")) : null;
   const fontPreloadHeader = typeof meta?.headers?.link === "string" ? meta.headers.link : "";
-  const shell = extractDocument(fs.readFileSync(routeFile, "utf8"), root, assets, fontPreloadHeader);
+  const builtHtml = fs.readFileSync(routeFile, "utf8");
+  const shell = extractDocument(builtHtml, root, assets, fontPreloadHeader);
   await collectAssets(slug, root, assets);
   const entry = template.entry;
   // A download has no second file to load, so a worker's bundled code travels inside the script as a Blob.
@@ -147,8 +149,7 @@ export async function exportTemplate(slug: StandaloneSlug, outputDirectory: stri
     stdin: { contents: `import {createElement,useEffect} from "react";import {hydrateRoot} from "react-dom/client";import {enableRuntimeAssets} from "standalone:registry";import {installNavigation} from "./scripts/standalone/runtime";import Page from ${JSON.stringify(entry)};function ExportRoot(){useEffect(enableRuntimeAssets,[]);return createElement(Page)}installNavigation(${JSON.stringify(slug)});hydrateRoot(document.getElementById("standalone-root"),createElement(ExportRoot));`, resolveDir: root, loader: "tsx" },
   });
   const script = browser.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
-  const icon = path.join(root, `src/app/(${routeDir})/${routeDir}/icon.svg`);
-  const favicon = fs.existsSync(icon) ? `<link rel="icon" href="data:image/svg+xml;base64,${fs.readFileSync(icon).toString("base64")}">` : "";
+  const favicon = resolveTemplateFavicon(slug, routeDir, root, builtHtml).linkTag;
   const rawHtml = `<!DOCTYPE html>
 <!-- Generated from the current ${slug} components. Regenerate with npm run export:templates -- ${slug}. -->
 <html${shell.htmlAttributes}><head><meta charset="utf-8"><title>${shell.title}</title>
