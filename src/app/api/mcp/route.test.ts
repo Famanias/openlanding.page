@@ -82,6 +82,27 @@ describe("/api/mcp route", () => {
       expect.arrayContaining([expect.objectContaining({ slug: "snoot" })])
     );
 
+    const hospitalityOut = await callTool("list_templates", { category: "hospitality", limit: 50 });
+    expect(hospitalityOut.result.isError).toBeFalsy();
+    const hospitalitySlugs = (JSON.parse(hospitalityOut.result.content[0].text) as Array<{ slug: string }>).map((t) => t.slug);
+    expect(hospitalitySlugs).toEqual(
+      expect.arrayContaining([
+        "laalamosa",
+        "solway",
+        "stillwater",
+        "koji",
+        "aldercrumb",
+        "lylyalder",
+        "khora",
+        "larkmoor",
+        "aubade",
+        "nightline",
+        "cinder",
+        "elsewhere",
+      ]),
+    );
+    expect(hospitalitySlugs).toHaveLength(12);
+
     const manifestOut = await callTool("get_webflow_manifest", { slug: "snoot" });
     const manifest = JSON.parse(manifestOut.result.content[0].text);
     expect(manifest.slug).toBe("snoot");

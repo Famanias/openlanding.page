@@ -66,7 +66,7 @@ describe("answerMcp", () => {
     expect(loads).toHaveLength(SLUGS.length);
   });
   it("lists templates exactly like the handler", async () => {
-    for (const args of [{}, undefined, [], { limit: 200 }, { limit: 2.9 }, { limit: -1 }, { limit: "5" }, { category: " SaaS " }, { category: "all", query: "Studio" },
+    for (const args of [{}, undefined, [], { limit: 200 }, { limit: 2.9 }, { limit: -1 }, { limit: "5" }, { category: " SaaS " }, { category: "hospitality" }, { category: "all", query: "Studio" },
       { category: "nope" }, { query: "calder" }, { query: "no such words" }, { category: 5, query: null }]) await same(call("list_templates", args));
   });
   it("gives the handler's own error for every other mistake", async () => {

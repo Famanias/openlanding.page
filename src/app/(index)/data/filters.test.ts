@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterTemplates, modelFamily, readFilters, sortTemplates } from "./filters";
+import { filterTemplates, modelFamily, readFilters, sortTemplates, stemWord } from "./filters";
 import { CATEGORIES, TEMPLATES } from "./templates";
 
 describe("gallery discovery", () => {
@@ -61,9 +61,53 @@ describe("gallery discovery", () => {
     expect(studioSlugs).not.toContain("calder");
     expect(studioSlugs).not.toContain("koji");
     expect(studioSlugs).not.toContain("kinetic");
+    for (const removedFromStudio of [
+      "weft",
+      "flyleaf",
+      "meridian",
+      "talus",
+      "corbel",
+      "albedo",
+      "tidewell",
+      "cairn",
+      "baro",
+      "sabinepanco",
+      "kairok",
+      "caleratileworks",
+      "latahbootworks",
+      "headland",
+      "aldercrumb",
+      "laalamosa",
+      "solway",
+      "lylyalder",
+      "larkmoor",
+      "megacityhero",
+      "windward",
+      "herbanium",
+      "mizunowa",
+    ]) {
+      expect(studioSlugs, removedFromStudio).not.toContain(removedFromStudio);
+    }
 
     const foodSlugs = filterTemplates(TEMPLATES, { category: "food", model: "all", query: "" }).map((t) => t.slug);
-    expect(foodSlugs).toEqual(["cinder", "mesamarket", "poppypatch", "pipkin", "koji"]);
+    expect(foodSlugs).toEqual(["aldercrumb", "baro", "cinder", "mesamarket", "poppypatch", "pipkin", "koji"]);
+
+    expect(readFilters("?category=hospitality").category).toBe("hospitality");
+    const hospitalitySlugs = filterTemplates(TEMPLATES, { category: "hospitality", model: "all", query: "" }).map((t) => t.slug);
+    expect(hospitalitySlugs).toEqual([
+      "aldercrumb",
+      "larkmoor",
+      "lylyalder",
+      "laalamosa",
+      "solway",
+      "cinder",
+      "elsewhere",
+      "khora",
+      "stillwater",
+      "nightline",
+      "aubade",
+      "koji",
+    ]);
   });
   it("removes the specified templates from the commerce category without deleting them", () => {
     const removedSlugs = ["loophouse", "iridia", "satsuma", "volume-zero", "openhouse", "nomi", "aftercart", "fixture", "valence", "halodesk", "avel", "pello", "cullet", "chinagraph"] as const;
@@ -98,6 +142,123 @@ describe("gallery discovery", () => {
       expect(minimalisticSlugs).not.toContain(slug);
       expect(TEMPLATES.some((t) => t.slug === slug)).toBe(true);
     }
+  });
+});
+
+describe("gallery search stemming, synonyms, and diacritics", () => {
+  const searchSlugs = (query: string) =>
+    filterTemplates(TEMPLATES, { category: "all", model: "all", query }).map((t) => t.slug);
+
+  it("stems plurals without corrupting short or non-plural domain words", () => {
+    expect(stemWord("bakeries")).toBe("bakery");
+    expect(stemWord("pastries")).toBe("pastry");
+    expect(stemWord("watches")).toBe("watch");
+    expect(stemWord("boxes")).toBe("box");
+    expect(stemWord("hotels")).toBe("hotel");
+    expect(stemWord("inns")).toBe("inn");
+    expect(stemWord("spas")).toBe("spa");
+    expect(stemWord("lawyers")).toBe("lawyer");
+    expect(stemWord("stores")).toBe("store");
+    expect(stemWord("plumbers")).toBe("plumber");
+
+    for (const keep of [
+      "ai",
+      "3d",
+      "spa",
+      "inn",
+      "vet",
+      "saas",
+      "css",
+      "js",
+      "glass",
+      "lens",
+      "canvas",
+      "wellness",
+      "ceramics",
+      "robotics",
+      "talus",
+      "nexus",
+    ]) {
+      expect(stemWord(keep), keep).toBe(keep);
+    }
+  });
+
+  it("matches bakery, hospitality, law, and commerce synonym groups accurately", () => {
+    for (const q of ["bakery", "bakeries", "bread", "pastry", "pastries", "cafe", "cafes", "coffee", "espresso"]) {
+      expect(searchSlugs(q), q).toEqual(["aldercrumb", "baro"]);
+    }
+
+    const expectedHospitality = [
+      "aldercrumb",
+      "larkmoor",
+      "lylyalder",
+      "laalamosa",
+      "solway",
+      "cinder",
+      "elsewhere",
+      "khora",
+      "stillwater",
+      "nightline",
+      "aubade",
+      "koji",
+    ];
+    for (const q of ["hotel", "hotels", "inn", "inns", "resort", "resorts", "spa", "spas", "retreat", "retreats", "hospitality"]) {
+      const slugs = searchSlugs(q);
+      for (const expectedSlug of expectedHospitality) {
+        expect(slugs, `${q} should include ${expectedSlug}`).toContain(expectedSlug);
+      }
+      for (const excludedSlug of ["sonde", "celestial-horizon", "megacityhero", "headland"]) {
+        expect(slugs, `${q} should exclude ${excludedSlug}`).not.toContain(excludedSlug);
+      }
+    }
+
+    for (const q of ["law", "lawyer", "lawyers", "attorney", "attorneys", "legal"]) {
+      expect(searchSlugs(q), q).toEqual(["calder"]);
+    }
+
+    for (const q of ["commerce", "ecommerce", "e-commerce", "dtc", "store", "stores", "shop", "shops"]) {
+      const slugs = searchSlugs(q);
+      for (const expectedSlug of ["baro", "sabinepanco", "caleratileworks", "latahbootworks", "headland", "holloway", "kairok", "pipkin"]) {
+        expect(slugs, `${q} should include ${expectedSlug}`).toContain(expectedSlug);
+      }
+    }
+  });
+
+  it("matches incomplete hyphenated e-commerce prefixes as well as completed aliases", () => {
+    for (const prefix of ["e-comm", "e-commerc"]) {
+      const slugs = searchSlugs(prefix);
+      expect(slugs, `${prefix} should include pipkin`).toContain("pipkin");
+      expect(slugs, `${prefix} should include fixture`).toContain("fixture");
+    }
+
+    const hyphenated = searchSlugs("e-commerce");
+    const collapsed = searchSlugs("ecommerce");
+    expect(hyphenated).toEqual(collapsed);
+    expect(hyphenated).toContain("pipkin");
+    expect(hyphenated).toContain("fixture");
+    expect(hyphenated).toContain("baro");
+  });
+
+  it("folds diacritics, handles short-token precision, preserves live prefix typing, and intersects multi-term queries", () => {
+    expect(searchSlugs("loyly")).toEqual(["lylyalder"]);
+    expect(searchSlugs("koji")).toEqual(["koji"]);
+    expect(searchSlugs("verane")).toEqual(["verane"]);
+    expect(searchSlugs("jewelry")).toEqual(["morta"]);
+    expect(searchSlugs("jewellery")).toEqual(["morta"]);
+    expect(searchSlugs("plumbers")).toEqual(["clearwater"]);
+    expect(searchSlugs("vet")).toEqual(["snoot"]);
+    expect(searchSlugs("vet")).not.toContain("sabinepanco");
+
+    const aiSlugs = searchSlugs("ai");
+    expect(aiSlugs).toContain("weft");
+    expect(aiSlugs).not.toContain("clearwater");
+    expect(aiSlugs).not.toContain("largo");
+    expect(aiSlugs).not.toContain("aldercrumb");
+
+    expect(searchSlugs("bak")).toContain("aldercrumb");
+    expect(searchSlugs("bakery seattle")).toContain("aldercrumb");
+    expect(searchSlugs("hotel train")).toEqual(["nightline", "aubade"]);
+    expect(searchSlugs("   ")).toHaveLength(TEMPLATES.length);
   });
 });
 

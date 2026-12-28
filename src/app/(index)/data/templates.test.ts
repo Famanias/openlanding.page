@@ -33,9 +33,15 @@ describe("gallery template data", () => {
   });
 
   it("has valid categories matching CATEGORIES constant", () => {
-    const validCategoryIds = CATEGORIES.map((c) => c.id);
+    const validCategoryIds = CATEGORIES.filter((c) => c.id !== "all").map((c) => c.id);
     for (const t of TEMPLATES) {
-      expect(validCategoryIds).toContain(t.category);
+      expect(t.category, t.slug).not.toBe("all");
+      expect(validCategoryIds, t.slug).toContain(t.category);
+      expect(t.categories.length, t.slug).toBeGreaterThan(0);
+      expect(t.categories, t.slug).toContain(t.category);
+      for (const cat of t.categories) {
+        expect(validCategoryIds, `${t.slug}:${cat}`).toContain(cat);
+      }
     }
   });
 
@@ -248,6 +254,7 @@ describe("gallery template data", () => {
     expect(categoryIds).toContain("brutalist");
     expect(categoryIds).toContain("studio");
     expect(categoryIds).toContain("food");
+    expect(categoryIds).toContain("hospitality");
     expect(categoryIds).not.toContain("showcase");
     expect(categoryIds).not.toContain("scroll-animation");
   });
@@ -463,5 +470,63 @@ describe("gallery template data", () => {
     expect(midcourt?.promptMarkdown.trim()).toBe(
       fs.readFileSync(path.join(process.cwd(), "src/app/(midcourt)/midcourt/PROMPT.md"), "utf8").replace(/\r\n/g, "\n").trim(),
     );
+  });
+
+  it("applies the audited category reclassifications across all 41 updated templates", () => {
+    const expected: Record<string, { category: string; includes: string[]; excludes?: string[] }> = {
+      weft: { category: "ai", includes: ["ai", "saas"], excludes: ["studio"] },
+      flyleaf: { category: "saas", includes: ["saas", "marketing"], excludes: ["studio"] },
+      meridian: { category: "ai", includes: ["ai", "saas"], excludes: ["studio"] },
+      talus: { category: "ai", includes: ["ai", "saas"], excludes: ["studio"] },
+      corbel: { category: "ai", includes: ["ai", "saas"], excludes: ["studio"] },
+      albedo: { category: "ai", includes: ["ai", "saas"], excludes: ["studio"] },
+      tidewell: { category: "saas", includes: ["saas", "ai", "marketing"], excludes: ["studio"] },
+      cairn: { category: "ai", includes: ["ai", "saas"], excludes: ["studio"] },
+      baro: { category: "commerce", includes: ["commerce", "food"], excludes: ["studio"] },
+      sabinepanco: { category: "commerce", includes: ["commerce", "editorial"], excludes: ["studio"] },
+      kairok: { category: "commerce", includes: ["commerce", "editorial"], excludes: ["studio"] },
+      holloway: { category: "commerce", includes: ["commerce", "studio"] },
+      caleratileworks: { category: "commerce", includes: ["commerce", "editorial"], excludes: ["studio"] },
+      latahbootworks: { category: "commerce", includes: ["commerce", "editorial"], excludes: ["studio"] },
+      headland: { category: "commerce", includes: ["commerce", "editorial"], excludes: ["studio"] },
+      serraform: { category: "commerce", includes: ["commerce", "studio", "3d"] },
+      aldercrumb: { category: "food", includes: ["food", "hospitality"], excludes: ["studio"] },
+      laalamosa: { category: "hospitality", includes: ["hospitality", "editorial"], excludes: ["studio"] },
+      solway: { category: "hospitality", includes: ["hospitality", "editorial"], excludes: ["studio"] },
+      lylyalder: { category: "hospitality", includes: ["hospitality", "commerce", "editorial"], excludes: ["studio"] },
+      larkmoor: { category: "hospitality", includes: ["hospitality", "editorial"], excludes: ["studio"] },
+      megacityhero: { category: "hero-background", includes: ["hero-background"], excludes: ["studio"] },
+      windward: { category: "hero-background", includes: ["hero-background"], excludes: ["studio"] },
+      herbanium: { category: "hero-background", includes: ["hero-background"], excludes: ["studio"] },
+      mizunowa: { category: "3d", includes: ["3d", "editorial"], excludes: ["studio"] },
+      coursegrade: { category: "marketing", includes: ["marketing", "studio"] },
+      elevate: { category: "studio", includes: ["studio", "marketing"] },
+      kurotakifoundry: { category: "studio", includes: ["studio", "editorial"] },
+      cinder: { category: "food", includes: ["food", "hospitality"] },
+      elsewhere: { category: "hospitality", includes: ["hospitality", "editorial"] },
+      stillwater: { category: "minimalistic", includes: ["minimalistic", "editorial", "hospitality"] },
+      koji: { category: "3d", includes: ["3d", "commerce", "food", "hospitality"] },
+      khora: { category: "editorial", includes: ["editorial", "minimalistic", "hospitality"] },
+      aubade: { category: "marketing", includes: ["marketing", "editorial", "hospitality"] },
+      nightline: { category: "editorial", includes: ["editorial", "minimalistic", "hospitality"] },
+      forum: { category: "saas", includes: ["saas", "gsap", "motion"] },
+      postmark: { category: "app", includes: ["app", "gsap", "motion"] },
+      aurel: { category: "editorial", includes: ["editorial", "commerce", "gsap"] },
+      orbitbeyond: { category: "editorial", includes: ["editorial", "gsap", "motion"] },
+      truecut: { category: "marketing", includes: ["marketing"], excludes: ["commerce"] },
+      mio: { category: "editorial", includes: ["editorial", "portfolio"] },
+    };
+
+    for (const [slug, spec] of Object.entries(expected)) {
+      const template = TEMPLATES.find((t) => t.slug === slug);
+      expect(template, slug).toBeDefined();
+      expect(template?.category, slug).toBe(spec.category);
+      for (const cat of spec.includes) {
+        expect(template?.categories, `${slug} missing ${cat}`).toContain(cat);
+      }
+      for (const cat of spec.excludes ?? []) {
+        expect(template?.categories, `${slug} should not contain ${cat}`).not.toContain(cat);
+      }
+    }
   });
 });

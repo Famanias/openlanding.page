@@ -15,7 +15,7 @@ export const MCP_TOOLS = [
       properties: {
         category: {
           type: "string",
-          description: "Optional category ID filter (e.g. '3d', 'saas', 'editorial', 'gsap', 'threejs').",
+          description: "Optional category ID filter (e.g. '3d', 'saas', 'editorial', 'hospitality', 'gsap', 'threejs').",
         },
         query: {
           type: "string",

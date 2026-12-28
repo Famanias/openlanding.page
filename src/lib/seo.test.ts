@@ -23,6 +23,7 @@ describe("discovery surfaces", () => {
       const hubEntry = entries.find(e => e.url === `https://www.openlanding.page${categoryHubPath(hub.id)}`);
       expect(hubEntry?.priority).toBe(0.7);
     }
+    expect(urls).toContain("https://www.openlanding.page/landing-page-templates/category/hospitality");
     expect(urls.every(url => url.startsWith("https://www.openlanding.page/"))).toBe(true);
     expect(new Set(urls).size).toBe(urls.length);
   });
@@ -98,6 +99,7 @@ describe("discovery surfaces", () => {
     for (const hub of getCategoryHubSummaries(PUBLIC_TEMPLATES)) {
       expect(txt).toContain(`https://www.openlanding.page${categoryHubPath(hub.id)}`);
     }
+    expect(txt).toContain("https://www.openlanding.page/landing-page-templates/category/hospitality");
     for (const t of PUBLIC_TEMPLATES) {
       expect(txt).toContain(`${templatePath(t.slug)})`);
       expect(txt).toContain(`Details: https://www.openlanding.page/landing-page-templates/${t.slug}`);
