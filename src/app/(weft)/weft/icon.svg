@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#FFFFFF" />
-  <text x="32" y="42" font-family="system-ui, sans-serif" font-size="30" font-weight="bold" fill="#E0E7FF" text-anchor="middle">W</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="weft-bg" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#weft-bg)" />
+  <g transform="translate(8 8) scale(2)">
+    <path d="M4.5 7.5H13.5C15.1569 7.5 16.5 8.84315 16.5 10.5V11" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" />
+    <path d="M19.5 16.5H10.5C8.84315 16.5 7.5 15.1569 7.5 13.5V13" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" />
+    <path d="M7.5 7.5V11C7.5 12.6569 8.84315 14 10.5 14H19.5" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2.1" stroke-linecap="round" />
+    <path d="M16.5 16.5V13C16.5 11.3431 15.1569 10 13.5 10H4.5" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2.1" stroke-linecap="round" />
+  </g>
 </svg>

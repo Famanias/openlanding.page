@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#F6F0E8" />
-  <text x="32" y="42" font-family="system-ui, sans-serif" font-size="30" font-weight="bold" fill="#DFD2C0" text-anchor="middle">L</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#1D1916" />
+  <g transform="translate(8 8) scale(2)">
+    <path d="M3.5 20.5V11.5C3.5 6.80558 7.30558 3 12 3C16.6944 3 20.5 6.80558 20.5 11.5V20.5" stroke="#F6F0E8" stroke-width="1.6" stroke-linecap="square" />
+    <path d="M2 20.5H22" stroke="#F6F0E8" stroke-width="1.6" stroke-linecap="square" />
+    <path d="M6.5 16.5H17.5" stroke="#C3B1E0" stroke-width="1.6" stroke-linecap="square" />
+    <path d="M12 16.5V7.5" stroke="#C3B1E0" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M10.25 10.25L12 8.75L13.75 10.25" stroke="#C3B1E0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M10.25 13L12 11.5L13.75 13" stroke="#C3B1E0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
 </svg>

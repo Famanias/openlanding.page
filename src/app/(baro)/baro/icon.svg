@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#F7F3EB" />
-  <text x="32" y="42" font-family="system-ui, sans-serif" font-size="30" font-weight="bold" fill="#2C0E16" text-anchor="middle">B</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#2C0E16" />
+  <g transform="translate(7.7 7.7) scale(1.35)">
+    <circle cx="18" cy="18" r="15.5" stroke="#FAF6EE" stroke-width="1.9" />
+    <path d="M8.5 23.5A11 11 0 1 1 27.5 23.5" stroke="#FAF6EE" stroke-opacity="0.48" stroke-width="1.85" stroke-linecap="round" />
+    <line x1="18" y1="18" x2="8.5" y2="16.2" stroke="#B98332" stroke-width="2.3" stroke-linecap="round" />
+    <circle cx="18" cy="18" r="2.5" fill="#B98332" />
+    <path d="M14.5 25.5H21.5L19.8 29.5H16.2L14.5 25.5Z" fill="#FAF6EE" fill-opacity="0.9" />
+  </g>
 </svg>

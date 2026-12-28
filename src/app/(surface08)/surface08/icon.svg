@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="14" fill="#0B0B0B" />
-  <text x="32" y="42" font-family="system-ui, sans-serif" font-size="30" font-weight="bold" fill="#F4F0E8" text-anchor="middle">S</text>
+  <g transform="translate(7.7 7.7) scale(1.35)">
+    <path d="M9 7V29M13.5 7V29M18 7V29M22.5 7V29M27 7V29" stroke="#F4F0E8" stroke-opacity="0.45" stroke-width="1.85" stroke-linecap="round" />
+    <circle cx="18" cy="18" r="8" stroke="#F4F0E8" stroke-width="2.1" />
+    <path d="M12.5 21.5C14.5 16.5 21.5 19.5 23.5 14.5" stroke="#FF6B4A" stroke-width="2.4" stroke-linecap="round" />
+  </g>
 </svg>
