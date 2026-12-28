@@ -42,7 +42,18 @@ for (const slug of slugs) {
     try {
       const page = await context.newPage();
       await openStandalone(page, `/${slug}`);
-      await expect(page.locator(primaryVisibleSelector(slug)).first()).toBeVisible();
+      if (heroBackground.includes(slug)) {
+        // Canvas-driven hero-background templates (e.g. megacityhero) statically render only their
+        // viewport stage shell (<main> + blank <canvas>, with SVG overlays at opacity: 0) when JS
+        // is disabled; verify the stage shell has non-zero layout dimensions and document metadata.
+        const stage = page.locator(primaryVisibleSelector(slug)).first();
+        await expect(stage).toBeVisible();
+        const box = await stage.boundingBox();
+        expect(box && box.width > 0 && box.height > 0).toBe(true);
+        expect((await page.title()).trim().length).toBeGreaterThan(0);
+      } else {
+        await expect(page.locator("h1:visible").first()).toBeVisible();
+      }
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     } finally { await context.close(); }

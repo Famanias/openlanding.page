@@ -19,6 +19,11 @@ import {
   validateFaviconBytes,
   validateHtmlFavicon,
 } from "./standalone/favicon";
+import {
+  findHeadRange,
+  findRawTextClose,
+  findTagEnd,
+} from "./standalone/watermark";
 import { resolveRouteDir } from "./template-files";
 
 const IMPORTED_SET = new Set<string>(IMPORTED_HTML_SLUGS);
@@ -118,6 +123,62 @@ export function checkFavicons(options?: CheckFaviconsOptions): CheckFaviconsResu
   };
 }
 
+/**
+ * Close a truncated partial `<head>` slice (e.g. from an HTTP 206 Range fetch) by stripping only
+ * an unclosed trailing `<style>`/`<script>` block, comment, or truncated tag before appending `</head>`.
+ */
+export function normalizePartialHeadSlice(slice: string): string {
+  if (findHeadRange(slice)) return slice;
+  const headOpenMatch = slice.match(/<head(?=[\s>])/i);
+  if (!headOpenMatch || headOpenMatch.index === undefined) return slice;
+  const headOpenEnd = findTagEnd(slice, headOpenMatch.index);
+  if (headOpenEnd === slice.length && !slice.endsWith(">")) {
+    return `${slice.slice(0, headOpenMatch.index)}<head></head>`;
+  }
+
+  let pos = headOpenEnd;
+  while (pos < slice.length) {
+    const lt = slice.indexOf("<", pos);
+    if (lt === -1) break;
+    if (slice.startsWith("<!--", lt)) {
+      const commentEnd = slice.indexOf("-->", lt + 4);
+      if (commentEnd === -1) {
+        return `${slice.slice(0, lt)}</head>`;
+      }
+      pos = commentEnd + 3;
+      continue;
+    }
+    const tagEnd = findTagEnd(slice, lt);
+    if (tagEnd === slice.length && !slice.endsWith(">")) {
+      return `${slice.slice(0, lt)}</head>`;
+    }
+    if (slice[lt + 1] === "!" || slice[lt + 1] === "?" || slice[lt + 1] === "/") {
+      pos = tagEnd;
+      continue;
+    }
+    const nameMatch = slice.slice(lt + 1, lt + 32).match(/^([a-zA-Z][a-zA-Z0-9:-]*)(?=[\s/>])/);
+    if (!nameMatch) {
+      pos = tagEnd;
+      continue;
+    }
+    const tagName = nameMatch[1].toLowerCase();
+    if (tagName === "style" || tagName === "script") {
+      const closeEnd = findRawTextClose(slice, tagEnd, tagName);
+      const closedTag =
+        closeEnd < slice.length ||
+        new RegExp(`</${tagName}\\s*>$`, "i").test(slice.slice(tagEnd));
+      if (!closedTag) {
+        return `${slice.slice(0, lt)}</head>`;
+      }
+      pos = closeEnd;
+      continue;
+    }
+    pos = tagEnd;
+  }
+
+  return `${slice}</head>`;
+}
+
 async function auditR2RangeHeaders(slugs: readonly string[]): Promise<{
   ok: boolean;
   checked: number;
@@ -152,10 +213,9 @@ async function auditR2RangeHeaders(slugs: readonly string[]): Promise<{
           continue;
         }
         let slice = await res.text();
-        // Partial 206 range slices may truncate inside a large inlined <style> block before </head>.
-        if (res.status === 206 && /<head[\s>]/i.test(slice) && !/<\/head>/i.test(slice)) {
-          const styleIdx = slice.search(/<style[\s>]/i);
-          slice = `${styleIdx !== -1 ? slice.slice(0, styleIdx) : slice}</head>`;
+        // Partial 206 range slices may truncate inside a large inlined <style>/<script> block before </head>.
+        if (res.status === 206) {
+          slice = normalizePartialHeadSlice(slice);
         }
         const check = validateHtmlFavicon(slug, slice);
         if (!check.ok) {

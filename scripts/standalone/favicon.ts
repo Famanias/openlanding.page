@@ -77,6 +77,21 @@ interface HeadIconLink {
   rel: string;
 }
 
+function findTitleClose(html: string, from: number): number {
+  let idx = from;
+  while (idx < html.length) {
+    const found = html.indexOf("</", idx);
+    if (found === -1) return html.length;
+    const candidate = html.slice(found + 2, found + 7).toLowerCase();
+    const after = html[found + 7];
+    if (candidate === "title" && (after === ">" || (after !== undefined && /\s/.test(after)))) {
+      return findTagEnd(html, found);
+    }
+    idx = found + 2;
+  }
+  return html.length;
+}
+
 function scanHeadIconLinks(headInner: string): {
   links: HeadIconLink[];
   charsetEnd: number;
@@ -115,8 +130,18 @@ function scanHeadIconLinks(headInner: string): {
     }
     const tagName = nameMatch[1].toLowerCase();
     const attrsSlice = headInner.slice(lt + 1 + tagName.length, tagEnd - 1);
-    if ((tagName === "script" || tagName === "style") && !attrsSlice.trimEnd().endsWith("/")) {
+    // In HTML, <script> and <style> are never self-closing even with a trailing "/>".
+    if (tagName === "script" || tagName === "style") {
       pos = findRawTextClose(headInner, tagEnd, tagName);
+      continue;
+    }
+    // <title> is RCDATA in HTML; skip its contents through </title> so link-like text is ignored.
+    if (tagName === "title") {
+      const closeEnd = findTitleClose(headInner, tagEnd);
+      if (titleEnd === -1 && /<\/title\s*>$/i.test(headInner.slice(tagEnd, closeEnd))) {
+        titleEnd = closeEnd;
+      }
+      pos = closeEnd;
       continue;
     }
     if (tagName === "meta" && charsetEnd === -1 && readAttribute(attrsSlice, "charset").found) {
@@ -313,24 +338,87 @@ export function validateFaviconBytes(
       }
     }
   } else if (mime === "image/png") {
-    if (bytes.length < 24) {
-      errors.push(`${slug}: PNG favicon too small to contain IHDR (${bytes.length} bytes)`);
-    } else if (!bytes.subarray(0, 8).equals(PNG_SIGNATURE)) {
-      errors.push(`${slug}: invalid PNG signature`);
-    } else if (bytes.toString("ascii", 12, 16) !== "IHDR") {
-      errors.push(`${slug}: PNG missing IHDR chunk at offset 12`);
-    } else {
-      const width = bytes.readUInt32BE(16);
-      const height = bytes.readUInt32BE(20);
-      if (width !== height) {
-        errors.push(`${slug}: PNG favicon must be square 1:1 (got ${width}x${height})`);
-      }
-      if (width < 64 || width > 256) {
-        errors.push(`${slug}: PNG favicon dimensions must be 64..256px (got ${width}x${height})`);
-      }
-    }
     if (bytes.length > MAX_RASTER_BYTES) {
       errors.push(`${slug}: PNG favicon exceeds ${MAX_RASTER_BYTES} bytes (${bytes.length} bytes)`);
+    }
+    if (bytes.length < 8 || !bytes.subarray(0, 8).equals(PNG_SIGNATURE)) {
+      errors.push(`${slug}: invalid PNG signature`);
+    } else {
+      let offset = 8;
+      let chunkIndex = 0;
+      let seenIhdr = false;
+      let hasNonEmptyIdat = false;
+      let seenIend = false;
+      let chunkError = false;
+
+      while (offset < bytes.length) {
+        if (offset + 12 > bytes.length) {
+          errors.push(`${slug}: truncated PNG chunk header at offset ${offset}`);
+          chunkError = true;
+          break;
+        }
+        const length = bytes.readUInt32BE(offset);
+        if (length > 0x7fffffff || length > bytes.length - offset - 12) {
+          errors.push(`${slug}: PNG chunk length ${length} at offset ${offset} exceeds buffer bounds`);
+          chunkError = true;
+          break;
+        }
+        const type = bytes.toString("ascii", offset + 4, offset + 8);
+        const dataOffset = offset + 8;
+
+        if (chunkIndex === 0) {
+          if (type !== "IHDR" || length !== 13) {
+            errors.push(`${slug}: PNG must begin with a 13-byte IHDR chunk (got ${type} length ${length})`);
+            chunkError = true;
+            break;
+          }
+          seenIhdr = true;
+          const width = bytes.readUInt32BE(dataOffset);
+          const height = bytes.readUInt32BE(dataOffset + 4);
+          if (width !== height) {
+            errors.push(`${slug}: PNG favicon must be square 1:1 (got ${width}x${height})`);
+          }
+          if (width < 64 || width > 256) {
+            errors.push(`${slug}: PNG favicon dimensions must be 64..256px (got ${width}x${height})`);
+          }
+        } else if (type === "IHDR") {
+          errors.push(`${slug}: duplicate IHDR chunk in PNG`);
+          chunkError = true;
+          break;
+        } else if (type === "IDAT") {
+          if (length > 0) {
+            hasNonEmptyIdat = true;
+          }
+        } else if (type === "IEND") {
+          if (length !== 0) {
+            errors.push(`${slug}: PNG IEND chunk must have length 0 (got ${length})`);
+            chunkError = true;
+            break;
+          }
+          seenIend = true;
+          offset += 12 + length;
+          if (offset !== bytes.length) {
+            errors.push(`${slug}: unexpected trailing bytes after PNG IEND chunk`);
+            chunkError = true;
+          }
+          break;
+        }
+
+        offset += 12 + length;
+        chunkIndex += 1;
+      }
+
+      if (!chunkError) {
+        if (!seenIhdr) {
+          errors.push(`${slug}: PNG missing IHDR chunk`);
+        }
+        if (!hasNonEmptyIdat) {
+          errors.push(`${slug}: PNG missing non-empty IDAT image data chunk`);
+        }
+        if (!seenIend) {
+          errors.push(`${slug}: PNG missing IEND chunk`);
+        }
+      }
     }
   } else if (mime === "image/x-icon") {
     if (bytes.length < 6 || !bytes.subarray(0, 4).equals(ICO_SIGNATURE)) {

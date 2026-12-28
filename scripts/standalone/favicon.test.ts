@@ -12,14 +12,27 @@ import {
 
 const REPO_ROOT = process.cwd();
 
+function makePngChunk(type: string, data: Buffer): Buffer {
+  const chunk = Buffer.alloc(12 + data.length);
+  chunk.writeUInt32BE(data.length, 0);
+  chunk.write(type, 4, 4, "ascii");
+  data.copy(chunk, 8);
+  return chunk;
+}
+
 function makeMinimalPng(width: number, height: number): Buffer {
-  const buf = Buffer.alloc(33);
-  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(buf, 0);
-  buf.writeUInt32BE(13, 8);
-  buf.write("IHDR", 12, 4, "ascii");
-  buf.writeUInt32BE(width, 16);
-  buf.writeUInt32BE(height, 20);
-  return buf;
+  const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const ihdrData = Buffer.alloc(13);
+  ihdrData.writeUInt32BE(width, 0);
+  ihdrData.writeUInt32BE(height, 4);
+  ihdrData[8] = 8;
+  ihdrData[9] = 6;
+  return Buffer.concat([
+    sig,
+    makePngChunk("IHDR", ihdrData),
+    makePngChunk("IDAT", Buffer.from([0x78, 0x9c, 0x63, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01])),
+    makePngChunk("IEND", Buffer.alloc(0)),
+  ]);
 }
 
 const VALID_SVG = Buffer.from(
@@ -140,6 +153,51 @@ describe("favicon module", () => {
       expect(validateFaviconBytes("large", "image/png", makeMinimalPng(512, 512)).ok).toBe(false);
     });
 
+    it("rejects 24-byte IHDR-only buffers and truncated or malformed PNG chunk structures", () => {
+      const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+      const ihdrData = Buffer.alloc(13);
+      ihdrData.writeUInt32BE(128, 0);
+      ihdrData.writeUInt32BE(128, 4);
+      const validIhdr = makePngChunk("IHDR", ihdrData);
+      const validIdat = makePngChunk("IDAT", Buffer.from([0x01, 0x02]));
+      const validIend = makePngChunk("IEND", Buffer.alloc(0));
+
+      // 24-byte IHDR-only truncated buffer
+      const ihdr24 = Buffer.concat([sig, validIhdr]).subarray(0, 24);
+      expect(validateFaviconBytes("ihdr24", "image/png", ihdr24).ok).toBe(false);
+
+      // Complete IHDR only (missing IDAT and IEND)
+      expect(validateFaviconBytes("ihdrOnly", "image/png", Buffer.concat([sig, validIhdr])).ok).toBe(false);
+
+      // Empty IDAT chunk (length 0)
+      const emptyIdat = makePngChunk("IDAT", Buffer.alloc(0));
+      expect(
+        validateFaviconBytes("emptyIdat", "image/png", Buffer.concat([sig, validIhdr, emptyIdat, validIend])).ok,
+      ).toBe(false);
+
+      // Missing IEND
+      expect(
+        validateFaviconBytes("noIend", "image/png", Buffer.concat([sig, validIhdr, validIdat])).ok,
+      ).toBe(false);
+
+      // Trailing bytes after IEND
+      expect(
+        validateFaviconBytes(
+          "trailing",
+          "image/png",
+          Buffer.concat([sig, validIhdr, validIdat, validIend, Buffer.from([0x00])]),
+        ).ok,
+      ).toBe(false);
+
+      // Overflowing chunk length (0xffffffff)
+      const overflowChunk = Buffer.alloc(12);
+      overflowChunk.writeUInt32BE(0xffffffff, 0);
+      overflowChunk.write("IDAT", 4, 4, "ascii");
+      expect(
+        validateFaviconBytes("overflow", "image/png", Buffer.concat([sig, validIhdr, overflowChunk])).ok,
+      ).toBe(false);
+    });
+
     it("passes Bucket A sanity checks on koji, amaoto, and metal-tv", () => {
       for (const slug of ["koji", "amaoto", "metal-tv"]) {
         const resolved = resolveTemplateFavicon(slug, slug, REPO_ROOT);
@@ -181,6 +239,41 @@ describe("favicon module", () => {
       const res = validateHtmlFavicon("demo", html);
       expect(res.ok).toBe(false);
       expect(res.errors[0]).toMatch(/non-inline/);
+    });
+
+    it("ignores link-like markup inside <script .../> and <style .../> tags (not self-closing in HTML)", () => {
+      const html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Demo</title>
+  <script type="text/plain"/>const fake = '<link rel="icon" href="/fake-script.ico">';</script>
+  <style media="all"/>/* <link rel="icon" href="/fake-style.ico"> */</style>
+</head>
+<body></body>
+</html>`;
+
+      const patched = upsertFaviconLink(html, newLink);
+      expect(patched).toContain('<link rel="icon" href="/fake-script.ico">');
+      expect(patched).toContain('<link rel="icon" href="/fake-style.ico">');
+      expect(patched).toContain(newLink);
+      expect(validateHtmlFavicon("demo", patched)).toEqual({ ok: true, errors: [] });
+    });
+
+    it("skips <title> RCDATA so link-like text inside <title> is never rewritten and favicon inserts after </title>", () => {
+      const html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Guide: <link rel="icon" href="/not-a-real-link.ico"> demo</title>
+</head>
+<body></body>
+</html>`;
+
+      const patched = upsertFaviconLink(html, newLink);
+      expect(patched).toContain('<title>Guide: <link rel="icon" href="/not-a-real-link.ico"> demo</title>');
+      expect(patched).toContain(`</title>\n${newLink}`);
+      expect(validateHtmlFavicon("demo", patched)).toEqual({ ok: true, errors: [] });
     });
   });
 });
