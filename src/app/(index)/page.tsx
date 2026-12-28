@@ -23,6 +23,7 @@ const CORE_CATEGORY_HUBS: readonly TemplateCategory[] = [
   "marketing",
   "commerce",
   "editorial",
+  "hospitality",
   "minimalistic",
   "motion",
   "brutalist",

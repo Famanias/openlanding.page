@@ -12,6 +12,116 @@ export type SortKey = "date" | "likes" | "downloads" | "recent";
 export type SortDirection = "desc" | "asc";
 export interface GalleryFilters { category: CategoryId; model: ModelFilter; query: string; sort: SortKey; dir: SortDirection }
 
+const CATEGORY_LABEL_MAP: ReadonlyMap<CategoryId, string> = new Map(
+  CATEGORIES.map((item) => [item.id, item.label]),
+);
+
+const NON_PLURAL_RE =
+  /(?:ss|us|is|ics|js|css|saas|lens|news|atlas|canvas|series|species|process|wellness|business|fitness|access|express|address|progress|wireless|headless|serverless)$/;
+
+function foldText(value: string): string {
+  return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase()
+    .replace(/\be-commerce\b/g, "ecommerce");
+}
+
+export function stemWord(word: string): string {
+  if (word.length < 4 || NON_PLURAL_RE.test(word)) return word;
+  if (word.length >= 5 && word.endsWith("ies")) return `${word.slice(0, -3)}y`;
+  if (word.length >= 5 && /(?:sh|ch|x|z|o)es$/.test(word)) return word.slice(0, -2);
+  if (word.endsWith("s")) return word.slice(0, -1);
+  return word;
+}
+
+const SYNONYM_GROUPS: readonly (readonly string[])[] = [
+  ["bakery", "bread", "pastry", "sourdough", "cafe", "coffee", "espresso", "roaster"],
+  ["hospitality", "hotel", "inn", "resort", "stay", "retreat", "lodge", "villa", "cabin", "restaurant", "dining", "spa", "sauna"],
+  ["food", "restaurant", "dining", "kitchen", "grocery", "produce", "culinary"],
+  ["spa", "sauna", "wellness", "sanctuary"],
+  ["law", "lawyer", "attorney", "legal", "advisory", "counsel"],
+  ["commerce", "ecommerce", "shop", "store", "storefront", "dtc", "retail", "shopify"],
+  ["saas", "software", "b2b", "platform", "devtools", "crm", "productivity"],
+  ["ai", "agent", "agentic", "llm", "copilot", "automation", "robotics"],
+  ["studio", "agency", "consultancy", "collective", "foundry", "atelier"],
+  ["portfolio", "photographer", "photography", "director", "artist", "developer", "designer"],
+  ["fintech", "finance", "payments", "credit", "savings", "money"],
+  ["gym", "fitness", "bouldering", "climbing", "golf", "basketball", "sports", "athletics"],
+  ["plumber", "plumbing", "hvac", "contractor", "trades"],
+  ["excavation", "earthworks", "masonry", "stonework", "hardscape"],
+  ["mover", "removals", "piano"],
+  ["apparel", "fashion", "clothing", "footwear", "shoe", "boot", "techwear"],
+  ["jewelry", "jewellery", "silver"],
+  ["watchmaking", "horology", "timepiece"],
+  ["perfume", "parfumerie", "fragrance"],
+  ["music", "audio", "sound", "record", "vinyl", "synth"],
+  ["gaming", "game", "console", "handheld"],
+  ["3d", "webgl", "webgpu", "threejs", "r3f", "shader", "glsl"],
+  ["minimal", "minimalistic", "minimalist"],
+  ["brutalist", "brutalism", "swiss"],
+  ["deck", "pitch", "slide", "presentation", "keynote"],
+  ["train", "railway", "sleeper"],
+  ["travel", "expedition", "luggage"],
+  ["architecture", "architectural", "interior", "furniture", "ceramics", "pottery", "tile", "lighting", "acoustic"],
+  ["vet", "veterinary", "pet", "dog", "clinic"],
+];
+
+// 1-hop group union only (never transitive closure) to avoid cross-domain leakage.
+const SYNONYM_MAP: ReadonlyMap<string, ReadonlySet<string>> = (() => {
+  const map = new Map<string, Set<string>>();
+  for (const group of SYNONYM_GROUPS) {
+    for (const word of group) {
+      let peers = map.get(word);
+      if (!peers) {
+        peers = new Set<string>();
+        map.set(word, peers);
+      }
+      for (const other of group) {
+        if (other !== word) peers.add(other);
+      }
+    }
+  }
+  return map;
+})();
+
+interface SearchIndex {
+  haystack: string;
+  tokens: ReadonlySet<string>;
+}
+
+const searchIndexCache = new WeakMap<GalleryTemplate, SearchIndex>();
+
+function getSearchIndex(template: GalleryTemplate): SearchIndex {
+  const cached = searchIndexCache.get(template);
+  if (cached) return cached;
+  const templateCategories = getTemplateCategories(template);
+  const categoryLabels = templateCategories
+    .map((catId) => CATEGORY_LABEL_MAP.get(catId) ?? "")
+    .join(" ");
+  const haystack = foldText([
+    template.slug,
+    template.title,
+    template.description,
+    template.industry,
+    template.stack,
+    template.model,
+    modelFamily(template.model),
+    categoryLabels,
+    ...templateCategories,
+    ...template.badges,
+  ].join(" "));
+  const tokens = new Set<string>();
+  for (const token of haystack.split(/[^a-z0-9]+/)) {
+    if (!token) continue;
+    tokens.add(token);
+    tokens.add(stemWord(token));
+  }
+  const index: SearchIndex = { haystack, tokens };
+  searchIndexCache.set(template, index);
+  return index;
+}
+
 export function modelFamily(model: string): Exclude<ModelFilter, "all"> {
   if (/claude/i.test(model)) return "claude";
   if (/openai|gpt|codex|^o[1-9](?:\b|\s)/i.test(model)) return "openai";
@@ -34,17 +144,27 @@ export function readFilters(search: string): GalleryFilters {
 }
 
 export function filterTemplates<T extends GalleryTemplate>(templates: readonly T[], filters: Pick<GalleryFilters, "category" | "model" | "query">): T[] {
-  const terms = filters.query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const terms = foldText(filters.query).trim().split(/\s+/).filter(Boolean);
   return templates.filter((template) => {
     const templateCategories = getTemplateCategories(template);
     if (filters.category !== "all" && !templateCategories.includes(filters.category)) return false;
     if (filters.model !== "all" && filters.model !== modelFamily(template.model)) return false;
-    const categoryLabels = templateCategories
-      .map((catId) => CATEGORIES.find((item) => item.id === catId)?.label ?? "")
-      .join(" ");
-    const haystack = [template.title, template.description, template.industry, template.stack,
-      template.model, modelFamily(template.model), categoryLabels, ...template.badges].join(" ").toLocaleLowerCase();
-    return terms.every((term) => haystack.includes(term));
+    if (terms.length === 0) return true;
+    const { haystack, tokens } = getSearchIndex(template);
+    return terms.every((term) => {
+      const clean = term.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
+      const stem = clean ? stemWord(clean) : term;
+      const synonyms = SYNONYM_MAP.get(stem) ?? SYNONYM_MAP.get(clean);
+      const directMatch = synonyms && stem.length <= 3
+        ? tokens.has(clean) || tokens.has(stem)
+        : haystack.includes(term) || (stem !== term && haystack.includes(stem));
+      if (directMatch) return true;
+      if (!synonyms) return false;
+      for (const syn of synonyms) {
+        if (tokens.has(syn)) return true;
+      }
+      return false;
+    });
   });
 }
 

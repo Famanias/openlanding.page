@@ -18,6 +18,7 @@ export type CategoryId =
   | "brutalist"
   | "studio"
   | "food"
+  | "hospitality"
   | "hero-background"
   | keyof typeof TECHNOLOGY_TAGS;
 
@@ -101,6 +102,7 @@ export const CATEGORIES: Category[] = [
   { id: "brutalist", label: "Brutalist" },
   { id: "studio", label: "Studio" },
   { id: "food", label: "Food & Drink" },
+  { id: "hospitality", label: "Hospitality" },
   { id: "threejs", label: "Three.js" },
   { id: "gsap", label: "GSAP" },
   { id: "motion", label: "Motion / Framer Motion" },

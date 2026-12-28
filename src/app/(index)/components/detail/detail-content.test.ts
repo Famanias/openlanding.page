@@ -40,6 +40,15 @@ describe("detailTitle", () => {
       expect(title.length).toBeLessThanOrEqual(DETAIL_TITLE_MAX);
     }
   });
+
+  it("uses reclassified primary categories when industry + title fall back", () => {
+    const bySlug = (slug: string) => TEMPLATES.find((t) => t.slug === slug)!;
+    expect(detailTitle(bySlug("caleratileworks"))).toBe("Free Commerce landing page template — Calera Tileworks");
+    expect(detailTitle(bySlug("herbanium"))).toBe("Free Hero Background landing page template — Midnight Herbarium");
+    expect(detailTitle(bySlug("megacityhero"))).toBe("Free Hero Background landing page template — Cyberpunk Megacity");
+    expect(detailTitle(bySlug("elsewhere"))).toBe("Free Hospitality landing page template — ELSEWHERE (Next.js, MIT)");
+    expect(detailTitle(bySlug("truecut"))).toBe("Free Marketing landing page template — TRUECUT Works");
+  });
 });
 
 describe("copy", () => {

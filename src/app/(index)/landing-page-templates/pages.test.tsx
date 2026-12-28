@@ -95,6 +95,22 @@ describe("category hub pages", () => {
     expect(html).toContain('"BreadcrumbList"');
   });
 
+  it("generates metadata and renders the hospitality category hub page", async () => {
+    const meta = await generateCategoryMetadata({ params: Promise.resolve({ id: "hospitality" }) });
+    expect(meta.title).toBe("Hospitality landing page templates (free, MIT) | OpenLandingPage");
+    expect(meta.alternates?.canonical).toBe(categoryHubPath("hospitality"));
+    expect(meta.openGraph?.url).toBe(categoryHubPath("hospitality"));
+
+    const html = renderToStaticMarkup(
+      await CategoryHubPage({ params: Promise.resolve({ id: "hospitality" }) }),
+    );
+    expect(html).toContain("Hospitality landing page templates");
+    expect(html).toContain('"CollectionPage"');
+    expect(html).toContain('"ItemList"');
+    expect(html).toContain('"BreadcrumbList"');
+    expect(html).toContain("More template categories");
+  });
+
   it("calls notFound for unknown or all category ids", async () => {
     await expect(
       generateCategoryMetadata({ params: Promise.resolve({ id: "unknown-cat" }) }),

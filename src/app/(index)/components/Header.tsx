@@ -106,7 +106,7 @@ export function Header({ isHome = true, currentNav }: HeaderProps = {}) {
               type="search"
               name="q"
               aria-label="Search templates"
-              placeholder="Find your next starting point…"
+              placeholder="Search industry, style, stack…"
               value={query}
               maxLength={160}
               onChange={(event) => setQuery(event.target.value)}

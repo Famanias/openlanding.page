@@ -28,6 +28,7 @@ describe("landing page sections", () => {
     expect(html).toContain('href="#contact"');
     expect(html).toContain("GitHub");
     expect(html).toContain('href="https://github.com/Famanias/openlanding.page"');
+    expect(html).toContain('placeholder="Search industry, style, stack…"');
 
     const subpageHtml = renderToStaticMarkup(<Header isHome={false} currentNav="index" />);
     expect(subpageHtml).toContain('href="/#gallery"');

@@ -134,6 +134,14 @@ export const CATEGORY_COPY: Record<TemplateCategory, CategoryCopy> = {
     metaDescription:
       "Free MIT-licensed food and drink landing page templates for hospitality, grocers, and makers. Includes source code and AI prompts.",
   },
+  hospitality: {
+    h1: "Hospitality landing page templates",
+    blurb: "Atmospheric pages for boutique hotels, retreats, spas, dining rooms, and slow travel.",
+    intro:
+      "Hospitality landing page templates pair warm editorial pacing, architectural photography, and tactile booking or inquiry flows to convey place before a guest arrives. They suit boutique inns, off-grid cabin retreats, sauna spas, wood-fire restaurants, private clubs, and sleeper-train journeys. Built with Next.js 16, Tailwind CSS v4, and Motion or standalone HTML/CSS, every template ships with MIT-licensed source and an AI rebuild prompt.",
+    metaDescription:
+      "Free MIT-licensed hospitality landing page templates for hotels, retreats, spas, dining, and travel. Full source code, live demos, and AI rebuild prompts.",
+  },
   threejs: {
     h1: "Three.js landing page templates",
     blurb: "Production-ready React and Three.js canvases with WebGL scenes and clean lifecycle guards.",

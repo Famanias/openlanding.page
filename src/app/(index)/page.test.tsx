@@ -50,6 +50,7 @@ describe("IndexPage", () => {
       "marketing",
       "commerce",
       "editorial",
+      "hospitality",
       "minimalistic",
       "motion",
       "brutalist",
