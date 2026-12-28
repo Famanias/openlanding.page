@@ -224,6 +224,21 @@ describe("gallery search stemming, synonyms, and diacritics", () => {
     }
   });
 
+  it("matches incomplete hyphenated e-commerce prefixes as well as completed aliases", () => {
+    for (const prefix of ["e-comm", "e-commerc"]) {
+      const slugs = searchSlugs(prefix);
+      expect(slugs, `${prefix} should include pipkin`).toContain("pipkin");
+      expect(slugs, `${prefix} should include fixture`).toContain("fixture");
+    }
+
+    const hyphenated = searchSlugs("e-commerce");
+    const collapsed = searchSlugs("ecommerce");
+    expect(hyphenated).toEqual(collapsed);
+    expect(hyphenated).toContain("pipkin");
+    expect(hyphenated).toContain("fixture");
+    expect(hyphenated).toContain("baro");
+  });
+
   it("folds diacritics, handles short-token precision, preserves live prefix typing, and intersects multi-term queries", () => {
     expect(searchSlugs("loyly")).toEqual(["lylyalder"]);
     expect(searchSlugs("koji")).toEqual(["koji"]);

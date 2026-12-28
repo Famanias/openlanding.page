@@ -23,8 +23,7 @@ function foldText(value: string): string {
   return value
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase()
-    .replace(/\be-commerce\b/g, "ecommerce");
+    .toLocaleLowerCase();
 }
 
 export function stemWord(word: string): string {
@@ -110,7 +109,7 @@ function getSearchIndex(template: GalleryTemplate): SearchIndex {
     categoryLabels,
     ...templateCategories,
     ...template.badges,
-  ].join(" "));
+  ].join(" ")).replace(/\be-?commerce\b/g, "e-commerce ecommerce");
   const tokens = new Set<string>();
   for (const token of haystack.split(/[^a-z0-9]+/)) {
     if (!token) continue;
@@ -144,7 +143,11 @@ export function readFilters(search: string): GalleryFilters {
 }
 
 export function filterTemplates<T extends GalleryTemplate>(templates: readonly T[], filters: Pick<GalleryFilters, "category" | "model" | "query">): T[] {
-  const terms = foldText(filters.query).trim().split(/\s+/).filter(Boolean);
+  const terms = foldText(filters.query)
+    .replace(/\be-commerce\b/g, "ecommerce")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
   return templates.filter((template) => {
     const templateCategories = getTemplateCategories(template);
     if (filters.category !== "all" && !templateCategories.includes(filters.category)) return false;
