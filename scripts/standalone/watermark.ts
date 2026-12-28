@@ -125,7 +125,7 @@ export function buildFooterCredit(slug: string, title: string): string {
 }
 
 /** Find the end index of a start/close HTML tag starting at `start`, respecting quoted attributes. */
-function findTagEnd(html: string, start: number): number {
+export function findTagEnd(html: string, start: number): number {
   let quote: string | null = null;
   for (let i = start + 1; i < html.length; i++) {
     const ch = html[i];
@@ -143,7 +143,7 @@ function findTagEnd(html: string, start: number): number {
 }
 
 /** Parse HTML attributes from a tag slice and return whether `attrName` is present (and optional value). */
-function readAttribute(attrsSlice: string, targetName: string): { found: boolean; value: string } {
+export function readAttribute(attrsSlice: string, targetName: string): { found: boolean; value: string } {
   let i = 0;
   const len = attrsSlice.length;
   const targetLower = targetName.toLowerCase();
@@ -175,7 +175,7 @@ function readAttribute(attrsSlice: string, targetName: string): { found: boolean
   return { found: false, value: "" };
 }
 
-function findRawTextClose(html: string, from: number, tagName: "script" | "style"): number {
+export function findRawTextClose(html: string, from: number, tagName: "script" | "style"): number {
   let idx = from;
   while (idx < html.length) {
     // Native indexOf("</") jumps across multi-megabyte embedded scripts/styles in C++.
@@ -293,7 +293,7 @@ export function stripOlpChrome(html: string): string {
 }
 
 /** Locate the document `<head>...</head>` outside HTML comments and raw-text blocks. */
-function findHeadRange(
+export function findHeadRange(
   html: string,
 ): { openStart: number; openEnd: number; closeStart: number; closeEnd: number } | null {
   let pos = 0;

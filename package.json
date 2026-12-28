@@ -17,7 +17,7 @@
     "test:e2e": "playwright test",
     "test:e2e:community": "playwright test --config playwright.community.config.ts",
     "import-template": "tsx scripts/import-aistudio-template.ts",
-    "check": "tsx scripts/check-isolation.ts && tsx scripts/check-palette.ts && tsx scripts/check-media.ts",
+    "check": "tsx scripts/check-isolation.ts && tsx scripts/check-palette.ts && tsx scripts/check-media.ts && tsx scripts/check-favicons.ts",
     "archive": "tsx scripts/archive-templates.ts",
     "images": "tsx scripts/process-images.ts",
     "clips": "tsx scripts/process-clips.ts",

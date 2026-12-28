@@ -21,6 +21,7 @@ it.each(["page.tsx", "page.ts", "page.jsx", "page.js"])("the real CLI exports fu
     fs.mkdirSync(path.join(root, "src/app/(future-widget)/future-widget"), { recursive: true });
     const source = pageFile === "page.ts" ? 'import {createElement as h} from "react";export default function Page(){return h("main",null,h("h1",null,"Future widget"),h("button",null,"Explore"))}' : 'export default function Page(){return <main><h1>Future widget</h1><button>Explore</button></main>}';
     fs.writeFileSync(path.join(root, "src/app/(future-widget)/future-widget", pageFile), source);
+    fs.writeFileSync(path.join(root, "src/app/(future-widget)/future-widget/icon.svg"), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><circle cx="32" cy="32" r="14" fill="#fff"/></svg>');
     // Layout/OG references belong to the built document, not the hydrated page's media.
     fs.writeFileSync(path.join(root, "src/app/(future-widget)/layout.js"), 'export const metadata={openGraph:{images:["/templates/future-widget/metadata-only.png"]}};');
     fs.mkdirSync(path.join(root, ".next/server/app"), { recursive: true });
@@ -35,6 +36,7 @@ it.each(["page.tsx", "page.ts", "page.jsx", "page.js"])("the real CLI exports fu
     const html = fs.readFileSync(path.join(root, "output/future-widget.html"), "utf8");
     expect(html).toContain("<h1>Future widget</h1>");
     expect(html).toContain('id="standalone-root"');
+    expect(html).toContain('<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,');
     expect(html).not.toContain("/_next/");
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 }, 30000);
@@ -50,6 +52,7 @@ it("carries a worker inside the download and runs it offline", async () => {
     fs.mkdirSync(page, { recursive: true });
     fs.writeFileSync(path.join(page, "word.ts"), 'export const word="from the worker </script>";');
     fs.writeFileSync(path.join(page, "say.worker.ts"), 'import {word} from "./word";self.postMessage(word);');
+    fs.writeFileSync(path.join(page, "icon.svg"), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><circle cx="32" cy="32" r="14" fill="#fff"/></svg>');
     fs.writeFileSync(path.join(page, "page.tsx"), 'import {useEffect,useState} from "react";export default function Page(){const [said,say]=useState("");useEffect(()=>{const w=new Worker(new URL("./say.worker.ts", import.meta.url), {type:"module"});w.onmessage=e=>say(e.data);return ()=>w.terminate()},[]);return <main><h1>Future widget</h1><p>{said}</p></main>}');
     fs.mkdirSync(path.join(root, ".next/server/app"), { recursive: true });
     fs.mkdirSync(path.join(root, ".next/static/css"), { recursive: true });

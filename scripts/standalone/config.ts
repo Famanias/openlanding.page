@@ -60,6 +60,7 @@ export function resolveStandaloneTemplate(slug: string, root = process.cwd(), te
 // This is a discovered snapshot for test enumeration, not an export allowlist.
 export const STANDALONE_SLUGS = discoverStandaloneTemplates().map(template => template.slug);
 export const GRAPHICS_SLUGS = discoverStandaloneTemplates().filter(template => template.categories.includes("3d")).map(template => template.slug);
+export const HERO_BACKGROUND_SLUGS = discoverStandaloneTemplates().filter(template => template.categories.includes("hero-background")).map(template => template.slug);
 
 export function selectSlugs(args: string[], options: { root?: string; outputDirectory?: string; templates?: readonly TemplateRegistration[] } = {}): string[] {
   const root = options.root ?? process.cwd();

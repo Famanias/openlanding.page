@@ -14,6 +14,7 @@ import {
   resolveSafeLocalHtmlPath,
   type DownloadsEnv,
 } from "../src/lib/downloads/storage";
+import { loadLocalEnv } from "./standalone/env";
 
 export interface FetchImportedHtmlOptions {
   cwd?: string;
@@ -54,6 +55,16 @@ export async function fetchImportedHtmlFromR2(
   const logger = options?.logger ?? console;
   const slugs = options?.slugs ?? IMPORTED_HTML_SLUGS;
   const isVercel = env.VERCEL === "1";
+
+  if (
+    env.DOWNLOADS_STORAGE_MODE === "local" &&
+    !isVercel &&
+    !options?.strict &&
+    !options?.force &&
+    slugs.every((slug) => hasLocalCopy(slug, cwd, env))
+  ) {
+    return { downloaded: [], skipped: [...slugs], fallbackUsed: false };
+  }
 
   let client: R2Client | null;
   if (options?.client !== undefined) {
@@ -130,12 +141,6 @@ export async function fetchImportedHtmlFromR2(
   downloaded.sort();
   skipped.sort();
   return { downloaded, skipped, fallbackUsed: false };
-}
-
-function loadLocalEnv(): void {
-  if (fs.existsSync(".env.local") && typeof process.loadEnvFile === "function") {
-    process.loadEnvFile(".env.local");
-  }
 }
 
 async function main(): Promise<void> {

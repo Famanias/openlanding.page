@@ -1,4 +1,3 @@
-import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { createR2Client } from "../src/lib/downloads/r2-client";
@@ -7,6 +6,7 @@ import {
   resolveR2ConfigFromEnv,
 } from "../src/lib/downloads/storage";
 import { selectSlugs } from "./standalone/config";
+import { loadLocalEnv } from "./standalone/env";
 import { exportTemplate } from "./standalone/export";
 import { syncDownloadsToR2 } from "./sync-downloads-r2";
 
@@ -57,12 +57,6 @@ export function parseExportCliArgs(
   }
 
   return { list, upload, allowPublic, output, selectorArgs: args };
-}
-
-function loadLocalEnv(): void {
-  if (fs.existsSync(".env.local") && typeof process.loadEnvFile === "function") {
-    process.loadEnvFile(".env.local");
-  }
 }
 
 async function main() {
