@@ -3,7 +3,7 @@
   "vendors": {
     "host": {
       "fileName": "ol-vendor-host-v1.js",
-      "bytes": 6396
+      "bytes": 6481
     },
     "react": {
       "fileName": "ol-vendor-react-19.js",
@@ -41,7 +41,7 @@
       ],
       "entryBytes": 66807,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -65,7 +65,7 @@
       ],
       "entryBytes": 101994,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -90,7 +90,7 @@
       ],
       "entryBytes": 65537,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -116,7 +116,7 @@
       ],
       "entryBytes": 142058,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142,
         "ol-vendor-lenis-13.js": 19723
@@ -163,7 +163,7 @@
       ],
       "entryBytes": 92183,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -188,7 +188,7 @@
       ],
       "entryBytes": 111210,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -213,7 +213,7 @@
       ],
       "entryBytes": 107642,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -238,7 +238,7 @@
       ],
       "entryBytes": 91172,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -263,7 +263,7 @@
       ],
       "entryBytes": 48132,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -287,7 +287,7 @@
       ],
       "entryBytes": 94170,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -311,7 +311,7 @@
       ],
       "entryBytes": 82112,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -336,7 +336,7 @@
       ],
       "entryBytes": 72391,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -361,7 +361,7 @@
       ],
       "entryBytes": 88997,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -386,7 +386,7 @@
       ],
       "entryBytes": 71240,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -413,7 +413,7 @@
       ],
       "entryBytes": 71868,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142,
         "ol-vendor-three-186.js": 742322,
@@ -441,7 +441,7 @@
       ],
       "entryBytes": 123920,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-r3f-9.js": 2041121,
         "ol-vendor-three-186.js": 742322
@@ -467,7 +467,7 @@
       ],
       "entryBytes": 89620,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446
       },
@@ -491,7 +491,7 @@
       ],
       "entryBytes": 82204,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -515,7 +515,7 @@
       ],
       "entryBytes": 168299,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -536,17 +536,17 @@
       "vendors": [
         "ol-vendor-host-v1.js",
         "ol-vendor-react-19.js",
-        "ol-vendor-motion-14.js",
         "ol-vendor-three-186.js",
-        "ol-vendor-r3f-9.js"
+        "ol-vendor-r3f-9.js",
+        "ol-vendor-motion-14.js"
       ],
       "entryBytes": 73017,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
-        "ol-vendor-motion-14.js": 211142,
         "ol-vendor-three-186.js": 742322,
-        "ol-vendor-r3f-9.js": 2041121
+        "ol-vendor-r3f-9.js": 2041121,
+        "ol-vendor-motion-14.js": 211142
       },
       "capabilities": {
         "three": true,
@@ -569,7 +569,7 @@
       ],
       "entryBytes": 91469,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446
       },
@@ -594,7 +594,7 @@
       ],
       "entryBytes": 970683,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -619,7 +619,7 @@
       ],
       "entryBytes": 49101,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -644,7 +644,7 @@
       ],
       "entryBytes": 49456,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -669,7 +669,7 @@
       ],
       "entryBytes": 309228,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -694,7 +694,7 @@
       ],
       "entryBytes": 1134221,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -719,7 +719,7 @@
       ],
       "entryBytes": 29009,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -745,7 +745,7 @@
       ],
       "entryBytes": 57130,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723,
         "ol-vendor-three-186.js": 742322
@@ -771,7 +771,7 @@
       ],
       "entryBytes": 240061,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -797,7 +797,7 @@
       ],
       "entryBytes": 370402,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-three-186.js": 742322
@@ -824,7 +824,7 @@
       ],
       "entryBytes": 150415,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322,
         "ol-vendor-gsap-315.js": 116446
@@ -851,7 +851,7 @@
       ],
       "entryBytes": 125001,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-motion-14.js": 211142
@@ -921,7 +921,7 @@
       ],
       "entryBytes": 26394,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -947,7 +947,7 @@
       ],
       "entryBytes": 73387,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142,
         "ol-vendor-gsap-315.js": 116446
@@ -975,7 +975,7 @@
       ],
       "entryBytes": 95986,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-motion-14.js": 211142,
@@ -999,9 +999,9 @@
         "ol-vendor-host-v1.js",
         "ol-vendor-react-19.js"
       ],
-      "entryBytes": 26588,
+      "entryBytes": 26616,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1026,7 +1026,7 @@
       ],
       "entryBytes": 37709,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-motion-14.js": 211142
@@ -1051,7 +1051,7 @@
       ],
       "entryBytes": 24101,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1074,7 +1074,7 @@
       ],
       "entryBytes": 12199,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1097,7 +1097,7 @@
       ],
       "entryBytes": 76948,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1120,7 +1120,7 @@
       ],
       "entryBytes": 68976,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1143,7 +1143,7 @@
       ],
       "entryBytes": 38929,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1167,7 +1167,7 @@
       ],
       "entryBytes": 41052,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -1191,7 +1191,7 @@
       ],
       "entryBytes": 74561,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1216,7 +1216,7 @@
       ],
       "entryBytes": 47333,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723,
         "ol-vendor-three-186.js": 742322
@@ -1368,7 +1368,7 @@
       ],
       "entryBytes": 64326,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446
       },
@@ -1394,7 +1394,7 @@
       ],
       "entryBytes": 170771,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-three-186.js": 742322
@@ -1420,7 +1420,7 @@
       ],
       "entryBytes": 94496,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446
       },
@@ -1509,7 +1509,7 @@
       ],
       "entryBytes": 63813,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-three-186.js": 742322
@@ -1536,7 +1536,7 @@
       ],
       "entryBytes": 202501,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-three-186.js": 742322
@@ -1562,7 +1562,7 @@
       ],
       "entryBytes": 68941,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446
       },
@@ -1587,7 +1587,7 @@
       ],
       "entryBytes": 76205,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446
       },
@@ -1611,7 +1611,7 @@
       ],
       "entryBytes": 59132,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1634,7 +1634,7 @@
       ],
       "entryBytes": 48313,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1657,7 +1657,7 @@
       ],
       "entryBytes": 72862,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1680,7 +1680,7 @@
       ],
       "entryBytes": 87217,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1703,7 +1703,7 @@
       ],
       "entryBytes": 124185,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1726,7 +1726,7 @@
       ],
       "entryBytes": 81641,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1749,7 +1749,7 @@
       ],
       "entryBytes": 98714,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1772,7 +1772,7 @@
       ],
       "entryBytes": 101202,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1817,7 +1817,7 @@
       ],
       "entryBytes": 78151,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -1841,7 +1841,7 @@
       ],
       "entryBytes": 13690,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1864,7 +1864,7 @@
       ],
       "entryBytes": 18537,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1887,7 +1887,7 @@
       ],
       "entryBytes": 62026,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -1911,7 +1911,7 @@
       ],
       "entryBytes": 144912,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -1937,7 +1937,7 @@
       ],
       "entryBytes": 104863,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-lenis-13.js": 19723
@@ -1965,7 +1965,7 @@
       ],
       "entryBytes": 257589,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-lenis-13.js": 19723,
@@ -1992,7 +1992,7 @@
       ],
       "entryBytes": 75861,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446
       },
@@ -2019,7 +2019,7 @@
       ],
       "entryBytes": 214802,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-lenis-13.js": 19723,
@@ -2046,7 +2046,7 @@
       ],
       "entryBytes": 88370,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -2071,7 +2071,7 @@
       ],
       "entryBytes": 143100,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -2095,7 +2095,7 @@
       ],
       "entryBytes": 44350,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2121,7 +2121,7 @@
       ],
       "entryBytes": 67078,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-lenis-13.js": 19723,
@@ -2150,7 +2150,7 @@
       ],
       "entryBytes": 202578,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322,
         "ol-vendor-gsap-315.js": 116446,
@@ -2179,7 +2179,7 @@
       ],
       "entryBytes": 596682,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-lenis-13.js": 19723,
@@ -2206,7 +2206,7 @@
       ],
       "entryBytes": 33011,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2231,7 +2231,7 @@
       ],
       "entryBytes": 41084,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -2257,7 +2257,7 @@
       ],
       "entryBytes": 84272,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723,
         "ol-vendor-three-186.js": 742322
@@ -2282,7 +2282,7 @@
       ],
       "entryBytes": 24931,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2306,7 +2306,7 @@
       ],
       "entryBytes": 97920,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2331,7 +2331,7 @@
       ],
       "entryBytes": 35775,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2353,16 +2353,16 @@
         "ol-vendor-host-v1.js",
         "ol-vendor-react-19.js",
         "ol-vendor-gsap-315.js",
-        "ol-vendor-three-186.js",
-        "ol-vendor-lenis-13.js"
+        "ol-vendor-lenis-13.js",
+        "ol-vendor-three-186.js"
       ],
       "entryBytes": 133650,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
-        "ol-vendor-three-186.js": 742322,
-        "ol-vendor-lenis-13.js": 19723
+        "ol-vendor-lenis-13.js": 19723,
+        "ol-vendor-three-186.js": 742322
       },
       "capabilities": {
         "three": true,
@@ -2385,7 +2385,7 @@
       ],
       "entryBytes": 25450,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2409,7 +2409,7 @@
       ],
       "entryBytes": 23444,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2433,7 +2433,7 @@
       ],
       "entryBytes": 66515,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2459,7 +2459,7 @@
       ],
       "entryBytes": 78666,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723,
         "ol-vendor-three-186.js": 742322
@@ -2485,7 +2485,7 @@
       ],
       "entryBytes": 46853,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2510,7 +2510,7 @@
       ],
       "entryBytes": 56693,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2534,7 +2534,7 @@
       ],
       "entryBytes": 19776,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2558,7 +2558,7 @@
       ],
       "entryBytes": 81319,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2582,7 +2582,7 @@
       ],
       "entryBytes": 62285,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2606,7 +2606,7 @@
       ],
       "entryBytes": 68406,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2630,7 +2630,7 @@
       ],
       "entryBytes": 49215,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2653,7 +2653,7 @@
       ],
       "entryBytes": 33982,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2676,7 +2676,7 @@
       ],
       "entryBytes": 25955,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2700,7 +2700,7 @@
       ],
       "entryBytes": 33202,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2724,7 +2724,7 @@
       ],
       "entryBytes": 21579,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2747,7 +2747,7 @@
       ],
       "entryBytes": 22677,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2770,7 +2770,7 @@
       ],
       "entryBytes": 17974,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2793,7 +2793,7 @@
       ],
       "entryBytes": 10936,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2818,7 +2818,7 @@
       ],
       "entryBytes": 1143157,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723,
         "ol-vendor-three-186.js": 742322
@@ -2844,7 +2844,7 @@
       ],
       "entryBytes": 146842,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -2869,7 +2869,7 @@
       ],
       "entryBytes": 48240,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2894,7 +2894,7 @@
       ],
       "entryBytes": 56942,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -2919,7 +2919,7 @@
       ],
       "entryBytes": 91218,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -2944,7 +2944,7 @@
       ],
       "entryBytes": 75758,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -2968,7 +2968,7 @@
       ],
       "entryBytes": 44037,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -2991,7 +2991,7 @@
       ],
       "entryBytes": 55022,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -3014,7 +3014,7 @@
       ],
       "entryBytes": 27774,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -3037,7 +3037,7 @@
       ],
       "entryBytes": 49111,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -3061,7 +3061,7 @@
       ],
       "entryBytes": 11167,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -3086,7 +3086,7 @@
       ],
       "entryBytes": 43102,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -3111,7 +3111,7 @@
       ],
       "entryBytes": 11594,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -3138,7 +3138,7 @@
       ],
       "entryBytes": 35043,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723,
         "ol-vendor-gsap-315.js": 116446,
@@ -3164,7 +3164,7 @@
       ],
       "entryBytes": 980417,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -3188,7 +3188,7 @@
       ],
       "entryBytes": 37612,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446
       },
@@ -3213,7 +3213,7 @@
       ],
       "entryBytes": 85165,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -3239,7 +3239,7 @@
       ],
       "entryBytes": 138712,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322,
         "ol-vendor-lenis-13.js": 19723
@@ -3266,7 +3266,7 @@
       ],
       "entryBytes": 28287,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723,
         "ol-vendor-three-186.js": 742322
@@ -3290,9 +3290,9 @@
         "ol-vendor-react-19.js",
         "ol-vendor-lenis-13.js"
       ],
-      "entryBytes": 30205,
+      "entryBytes": 30231,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -3315,9 +3315,9 @@
         "ol-vendor-react-19.js",
         "ol-vendor-motion-14.js"
       ],
-      "entryBytes": 76133,
+      "entryBytes": 76512,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -3342,7 +3342,7 @@
       ],
       "entryBytes": 79575,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -3367,9 +3367,9 @@
         "ol-vendor-lenis-13.js",
         "ol-vendor-three-186.js"
       ],
-      "entryBytes": 38803,
+      "entryBytes": 38827,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446,
         "ol-vendor-lenis-13.js": 19723,
@@ -3394,9 +3394,9 @@
         "ol-vendor-react-19.js",
         "ol-vendor-motion-14.js"
       ],
-      "entryBytes": 128024,
+      "entryBytes": 128396,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -3419,9 +3419,9 @@
         "ol-vendor-react-19.js",
         "ol-vendor-lenis-13.js"
       ],
-      "entryBytes": 37098,
+      "entryBytes": 38542,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -3444,9 +3444,9 @@
         "ol-vendor-react-19.js",
         "ol-vendor-lenis-13.js"
       ],
-      "entryBytes": 33292,
+      "entryBytes": 33962,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -3469,9 +3469,9 @@
         "ol-vendor-react-19.js",
         "ol-vendor-lenis-13.js"
       ],
-      "entryBytes": 23564,
+      "entryBytes": 24342,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -3495,7 +3495,7 @@
       ],
       "entryBytes": 15053,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -3519,7 +3519,7 @@
       ],
       "entryBytes": 27645,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -3542,9 +3542,9 @@
         "ol-vendor-react-19.js",
         "ol-vendor-lenis-13.js"
       ],
-      "entryBytes": 36876,
+      "entryBytes": 37768,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -3567,9 +3567,9 @@
         "ol-vendor-react-19.js",
         "ol-vendor-lenis-13.js"
       ],
-      "entryBytes": 18512,
+      "entryBytes": 18584,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -3594,7 +3594,7 @@
       ],
       "entryBytes": 22150,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-lenis-13.js": 19723
       },
@@ -3618,7 +3618,7 @@
       ],
       "entryBytes": 50677,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -3642,7 +3642,7 @@
       ],
       "entryBytes": 65769,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -3664,9 +3664,9 @@
         "ol-vendor-host-v1.js",
         "ol-vendor-react-19.js"
       ],
-      "entryBytes": 106148,
+      "entryBytes": 106777,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -3690,7 +3690,7 @@
       ],
       "entryBytes": 70545,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -3715,7 +3715,7 @@
       ],
       "entryBytes": 61790,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-gsap-315.js": 116446
       },
@@ -3740,7 +3740,7 @@
       ],
       "entryBytes": 140289,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-three-186.js": 742322
       },
@@ -3765,7 +3765,7 @@
       ],
       "entryBytes": 68169,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349,
         "ol-vendor-motion-14.js": 211142
       },
@@ -3789,7 +3789,7 @@
       ],
       "entryBytes": 105438,
       "vendorBytes": {
-        "ol-vendor-host-v1.js": 6396,
+        "ol-vendor-host-v1.js": 6481,
         "ol-vendor-react-19.js": 225349
       },
       "capabilities": {
@@ -3798,6 +3798,31 @@
         "gsap": false,
         "scrollTrigger": false,
         "motion": false,
+        "lenis": false,
+        "canvas": true
+      }
+    },
+    "caleratileworks": {
+      "slug": "caleratileworks",
+      "kind": "react-esm",
+      "entryFile": "ol-caleratileworks.js",
+      "vendors": [
+        "ol-vendor-host-v1.js",
+        "ol-vendor-react-19.js",
+        "ol-vendor-motion-14.js"
+      ],
+      "entryBytes": 129840,
+      "vendorBytes": {
+        "ol-vendor-host-v1.js": 6481,
+        "ol-vendor-react-19.js": 225349,
+        "ol-vendor-motion-14.js": 211142
+      },
+      "capabilities": {
+        "three": false,
+        "r3f": false,
+        "gsap": false,
+        "scrollTrigger": false,
+        "motion": true,
         "lenis": false,
         "canvas": true
       }

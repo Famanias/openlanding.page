@@ -12,57 +12,123 @@
     "collectionName": "Löyly & Alder Tokens",
     "colors": [
       {
-        "name": "Color / Palette 1",
-        "cssVar": "--color-palette-1",
+        "name": "Color / Charred",
+        "cssVar": "--color-charred",
         "value": "#121110",
         "isCustomExpression": false
       },
       {
-        "name": "Color / Palette 2",
-        "cssVar": "--color-palette-2",
+        "name": "Color / Basalt",
+        "cssVar": "--color-basalt",
         "value": "#1C1A18",
         "isCustomExpression": false
       },
       {
-        "name": "Color / Palette 3",
-        "cssVar": "--color-palette-3",
+        "name": "Color / Aspen",
+        "cssVar": "--color-aspen",
         "value": "#F4EFE8",
         "isCustomExpression": false
       },
       {
-        "name": "Color / Palette 4",
-        "cssVar": "--color-palette-4",
+        "name": "Color / Frost",
+        "cssVar": "--color-frost",
         "value": "#E6ECF0",
         "isCustomExpression": false
       },
       {
-        "name": "Color / Palette 5",
-        "cssVar": "--color-palette-5",
+        "name": "Color / Cream",
+        "cssVar": "--color-cream",
         "value": "#F6F2EB",
         "isCustomExpression": false
       },
       {
-        "name": "Color / Palette 6",
-        "cssVar": "--color-palette-6",
+        "name": "Color / Slate Ink",
+        "cssVar": "--color-slate-ink",
         "value": "#171615",
         "isCustomExpression": false
       },
       {
-        "name": "Color / Palette 7",
-        "cssVar": "--color-palette-7",
+        "name": "Color / Ash",
+        "cssVar": "--color-ash",
         "value": "#85807A",
         "isCustomExpression": false
       },
       {
-        "name": "Color / Palette 8",
-        "cssVar": "--color-palette-8",
+        "name": "Color / Ember",
+        "cssVar": "--color-ember",
         "value": "#D45B2A",
         "isCustomExpression": false
       },
       {
-        "name": "Color / Palette 9",
-        "cssVar": "--color-palette-9",
+        "name": "Color / Glacial",
+        "cssVar": "--color-glacial",
         "value": "#2B7A8C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Charred",
+        "cssVar": "--bg-charred",
+        "value": "#121110",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Basalt",
+        "cssVar": "--bg-basalt",
+        "value": "#1C1A18",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Aspen",
+        "cssVar": "--bg-aspen",
+        "value": "#F4EFE8",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Bg Frost",
+        "cssVar": "--bg-frost",
+        "value": "#E6ECF0",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Cream",
+        "cssVar": "--ink-cream",
+        "value": "#F6F2EB",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Ink Slate",
+        "cssVar": "--ink-slate",
+        "value": "#171615",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Muted Ash",
+        "cssVar": "--muted-ash",
+        "value": "#85807A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Ember",
+        "cssVar": "--accent-ember",
+        "value": "#D45B2A",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Accent Glacial",
+        "cssVar": "--accent-glacial",
+        "value": "#2B7A8C",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Dark",
+        "cssVar": "--rule-dark",
+        "value": "rgba(246, 242, 235, 0.14)",
+        "isCustomExpression": false
+      },
+      {
+        "name": "Color / Rule Light",
+        "cssVar": "--rule-light",
+        "value": "rgba(23, 22, 21, 0.14)",
         "isCustomExpression": false
       },
       {
@@ -72,7 +138,40 @@
         "isCustomExpression": false
       }
     ],
-    "fonts": [],
+    "fonts": [
+      {
+        "name": "Font / Display",
+        "cssVar": "--font-display",
+        "family": "var(--font-display)",
+        "fallback": "var(--font-crimson-pro), Crimson Pro, Georgia, serif"
+      },
+      {
+        "name": "Font / Sans",
+        "cssVar": "--font-sans",
+        "family": "var(--font-sans)",
+        "fallback": "Sora, system-ui, sans-serif"
+      },
+      {
+        "name": "Font / Mono",
+        "cssVar": "--font-mono",
+        "family": "var(--font-mono)",
+        "fallback": "var(--font-inconsolata), Inconsolata, ui-monospace, monospace"
+      },
+      {
+        "name": "Font / Crimson Pro",
+        "cssVar": "--font-crimson-pro",
+        "family": "Crimson Pro",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Crimson Pro"
+      },
+      {
+        "name": "Font / Inconsolata",
+        "cssVar": "--font-inconsolata",
+        "family": "Inconsolata",
+        "fallback": "system-ui, sans-serif",
+        "googleFont": "Inconsolata"
+      }
+    ],
     "sizes": []
   },
   "assets": [
@@ -132,7 +231,17 @@
       "title": "Header & Hero (`Header.tsx`, `Logo.tsx`, `HeroSection.tsx`, `MagneticButton.tsx`)",
       "summary": "Minimal sticky header with custom `Logo` and full-bleed architectural sauna hero paired with scroll-linked thermal atmosphere (`hooks/use-thermal-scroll.ts`).",
       "deliveryMode": "native-whtml",
-      "cssSelectors": []
+      "cssSelectors": [
+        ".hero-iris-frame",
+        ".header-enter",
+        ".logo-plank",
+        ".hero-mask-line",
+        ".hero-sub-lift",
+        ".hero-cta-wipe",
+        ".site-header",
+        ".hero-scroll-stage",
+        ".hero-parallax-media"
+      ]
     },
     {
       "id": "section-2",
@@ -140,7 +249,12 @@
       "title": "Thermal Lab (`ThermalLabSection.tsx`, `CountUpMetric.tsx`)",
       "summary": "Interactive contrast-therapy study exploring sauna heat (`90 °C`), cold plunge (`4 °C`), and recovery cycles with animated numeric readouts.",
       "deliveryMode": "native-whtml",
-      "cssSelectors": []
+      "cssSelectors": [
+        ".btn-thermal",
+        ".btn-label-track",
+        ".btn-label-line",
+        ".thermal-slider"
+      ]
     },
     {
       "id": "section-3",
@@ -148,7 +262,11 @@
       "title": "Cabin Series & Material Tour (`CabinSeriesSection.tsx`, `MaterialTourSection.tsx`, `SiteImage.tsx`)",
       "summary": "Curated architectural sauna models (panoramic glass, barrel, and courtyard suites) paired with tactile material studies of Nordic thermowood, olivine diabase stones, and cedar joinery.",
       "deliveryMode": "native-whtml",
-      "cssSelectors": []
+      "cssSelectors": [
+        ".cabin-grid",
+        ".cabin-card",
+        ".cabin-photo"
+      ]
     },
     {
       "id": "section-4",
@@ -156,7 +274,10 @@
       "title": "Interactive Suite Configurator & Drawers (`ConfiguratorSection.tsx`, `Drawers.tsx`, `lib/thermal-config.ts`)",
       "summary": "Pure, unit-tested configurator (`thermal-config.ts`) for selecting cabin size, stove type, glazing, and cold-plunge pairing with live pricing, footprint specs, and slide-over inquiry/spec drawers.",
       "deliveryMode": "native-whtml",
-      "cssSelectors": []
+      "cssSelectors": [
+        ".btn-thermal",
+        ".thermal-slider"
+      ]
     },
     {
       "id": "section-5",
@@ -168,6 +289,16 @@
     }
   ],
   "customCodeBlocks": [
+    {
+      "id": "lylyalder-styles-1",
+      "location": "head",
+      "title": "Löyly & Alder Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 12010,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": ":root {\n  --font-display: var(--font-display), var(--font-crimson-pro), 'Crimson Pro', Georgia, serif;\n  --font-sans: var(--font-sans), \"Sora\", system-ui, sans-serif;\n  --font-mono: var(--font-mono), var(--font-inconsolata), 'Inconsolata', ui-monospace, monospace;\n\n  --color-charred: #121110;\n  --color-basalt: #1C1A18;\n  --color-aspen: #F4EFE8;\n  --color-frost: #E6ECF0;\n  --color-cream: #F6F2EB;\n  --color-slate-ink: #171615;\n  --color-ash: #85807A;\n  --color-ember: #D45B2A;\n  --color-glacial: #2B7A8C;\n}\n\n:root {\n  --bg-charred: #121110;\n  --bg-basalt: #1C1A18;\n  --bg-aspen: #F4EFE8;\n  --bg-frost: #E6ECF0;\n  --ink-cream: #F6F2EB;\n  --ink-slate: #171615;\n  --muted-ash: #85807A;\n  --accent-ember: #D45B2A;\n  --accent-glacial: #2B7A8C;\n  --rule-dark: rgba(246, 242, 235, 0.14);\n  --rule-light: rgba(23, 22, 21, 0.14);\n\n  /* Thermal / Weighted Motion Curves */\n  --ease-expand: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-condense: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-wipe: cubic-bezier(0.77, 0, 0.175, 1);\n  --ease-spring: linear(0, 0.35 8%, 0.82 20%, 1.06 30%, 1.02 42%, 0.99 58%, 1);\n\n  --dur-instant: 90ms;\n  --dur-fast: 180ms;\n  --dur-base: 480ms;\n  --dur-slow: 900ms;\n  --dur-hero: 1300ms;\n  --stagger: 65ms;\n\n  /* Scroll-driven custom properties updated via rAF */\n  --scroll-p: 0;\n  --scroll-vel: 0;\n  --hero-p: 0;\n}\n\nhtml {\n  scroll-behavior: smooth;\n  font-family: var(--font-sans);\n  overflow-x: clip;\n}\n\nbody {\n  overflow-x: clip;\n  background-color: var(--bg-charred);\n  color: var(--ink-cream);\n}\n\n/* Global accessible focus ring */\n:focus-visible {\n  outline: 2px solid var(--accent-ember);\n  outline-offset: 3px;\n}\n\n/* Tabular numeral enforcement */\n.tabular-nums {\n  font-variant-numeric: tabular-nums;\n}\n\n/* ==========================================================================\n   CHOREOGRAPHED HERO LOAD SEQUENCE (0ms - 1300ms, CLS = 0)\n   ========================================================================== */\n@keyframes heroIrisUnclip {\n  0% {\n    clip-path: inset(5% 3% 5% 3%);\n    transform: scale(1.07);\n  }\n  100% {\n    clip-path: inset(0% 0% 0% 0%);\n    transform: scale(1);\n  }\n}\n\n@keyframes headerDescend {\n  0% {\n    transform: translateY(-14px);\n    opacity: 0;\n  }\n  100% {\n    transform: translateY(0);\n    opacity: 1;\n  }\n}\n\n@keyframes logoStrokeDraw {\n  0% {\n    stroke-dashoffset: 64;\n  }\n  100% {\n    stroke-dashoffset: 0;\n  }\n}\n\n@keyframes maskLineRise {\n  0% {\n    transform: translateY(112%);\n  }\n  100% {\n    transform: translateY(0%);\n  }\n}\n\n@keyframes subCopyLift {\n  0% {\n    transform: translateY(16px);\n    opacity: 0;\n  }\n  100% {\n    transform: translateY(0);\n    opacity: 1;\n  }\n}\n\n@keyframes ctaFillWipe {\n  0% {\n    clip-path: inset(0 100% 0 0);\n  }\n  100% {\n    clip-path: inset(0 0 0 0);\n  }\n}\n\n@keyframes emberDrift {\n  0%, 100% {\n    transform: translate3d(0, 0, 0) scale(1);\n    opacity: 0.42;\n  }\n  50% {\n    transform: translate3d(2.5%, -2%, 0) scale(1.06);\n    opacity: 0.62;\n  }\n}\n\n@keyframes loylyHazeFloat {\n  0%, 100% {\n    transform: translate3d(-1.5%, 1.5%, 0) scale(1.02);\n  }\n  50% {\n    transform: translate3d(1.5%, -2.5%, 0) scale(1.08);\n  }\n}\n\n@media (prefers-reduced-motion: no-preference) {\n  .hero-iris-frame {\n    animation: heroIrisUnclip var(--dur-hero) var(--ease-expand) both;\n  }\n\n  .header-enter {\n    animation: headerDescend 520ms var(--ease-expand) 150ms both;\n  }\n\n  .logo-plank {\n    stroke-dasharray: 64;\n    animation: logoStrokeDraw 720ms var(--ease-expand) 200ms both;\n  }\n\n  .hero-mask-line {\n    display: inline-block;\n    animation: maskLineRise 760ms var(--ease-expand) calc(280ms + var(--line-i, 0) * 85ms) both;\n  }\n\n  .hero-sub-lift {\n    animation: subCopyLift 620ms var(--ease-expand) 580ms both;\n  }\n\n  .hero-cta-wipe {\n    animation: ctaFillWipe 620ms var(--ease-wipe) 620ms both;\n  }\n\n  .ambient-ember-drift {\n    animation: emberDrift 11s ease-in-out 950ms infinite;\n  }\n\n  .loyly-steam-layer {\n    animation: loylyHazeFloat 9s ease-in-out infinite;\n  }\n\n  /* ========================================================================\n     FIVE DISTINCT SCROLL REVEAL VOCABULARIES ([data-reveal] + [data-in])\n     Hidden pre-reveal styles applied ONLY inside prefers-reduced-motion: no-preference\n     ======================================================================== */\n  [data-reveal=\"mask-rise\"] .reveal-line {\n    display: block;\n    transform: translateY(112%);\n    transition: transform 740ms var(--ease-expand) calc(var(--line-i, 0) * 80ms);\n  }\n  [data-reveal=\"mask-rise\"][data-in=\"true\"] .reveal-line {\n    transform: translateY(0%);\n  }\n\n  [data-reveal=\"photo-wipe\"] .photo-wipe-inner {\n    clip-path: inset(0 0 100% 0);\n    transition: clip-path var(--dur-slow) var(--ease-wipe);\n  }\n  [data-reveal=\"photo-wipe\"] .reveal-img {\n    transform: scale(1.1);\n    transition: transform var(--dur-slow) var(--ease-expand);\n  }\n  [data-reveal=\"photo-wipe\"][data-in=\"true\"] .photo-wipe-inner {\n    clip-path: inset(0 0 0 0);\n  }\n  [data-reveal=\"photo-wipe\"][data-in=\"true\"] .reveal-img {\n    transform: scale(1);\n  }\n\n  [data-reveal=\"photo-wipe-x\"] .photo-wipe-inner {\n    clip-path: inset(0 100% 0 0);\n    transition: clip-path var(--dur-slow) var(--ease-wipe);\n  }\n  [data-reveal=\"photo-wipe-x\"] .reveal-img {\n    transform: scale(1.08);\n    transition: transform var(--dur-slow) var(--ease-expand);\n  }\n  [data-reveal=\"photo-wipe-x\"][data-in=\"true\"] .photo-wipe-inner {\n    clip-path: inset(0 0 0 0);\n  }\n  [data-reveal=\"photo-wipe-x\"][data-in=\"true\"] .reveal-img {\n    transform: scale(1);\n  }\n\n  [data-reveal=\"rule-draw\"] {\n    transform: scaleX(0);\n    transform-origin: left center;\n    transition: transform 760ms var(--ease-expand);\n  }\n  [data-reveal=\"rule-draw\"][data-in=\"true\"] {\n    transform: scaleX(1);\n  }\n\n  [data-reveal=\"cascade-tilt\"] {\n    transform: translateY(30px) scale(0.96);\n    opacity: 0;\n    transition:\n      transform 640ms var(--ease-expand) calc(var(--i, 0) * var(--stagger)),\n      opacity 480ms var(--ease-expand) calc(var(--i, 0) * var(--stagger));\n  }\n  [data-reveal=\"cascade-tilt\"][data-in=\"true\"] {\n    transform: translateY(0) scale(1);\n    opacity: 1;\n  }\n}\n\n/* ==========================================================================\n   INTERACTION PHYSICS: MAGNETIC BUTTONS, LINK UNDERLINES, CABIN CARDS\n   ========================================================================== */\n.link-draw {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n}\n.link-draw::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: -2px;\n  width: 100%;\n  height: 1px;\n  background: currentColor;\n  transform: scaleX(0);\n  transform-origin: right center;\n  transition: transform 280ms var(--ease-condense);\n}\n.link-draw:hover::after,\n.link-draw:focus-visible::after {\n  transform: scaleX(1);\n  transform-origin: left center;\n}\n\n/* Primary CTA directional fill wipe + rolling dual label + press spring */\n.btn-thermal {\n  position: relative;\n  overflow: hidden;\n  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(1);\n  transition:\n    transform var(--dur-fast) var(--ease-condense),\n    border-color var(--dur-fast) var(--ease-condense),\n    color var(--dur-fast) var(--ease-condense);\n}\n.btn-thermal:active {\n  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(0.97);\n  transition-timing-function: var(--ease-spring);\n  transition-duration: var(--dur-instant);\n}\n.btn-thermal::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: #F6F2EB;\n  transform: scaleX(0);\n  transform-origin: left center;\n  transition: transform 320ms var(--ease-wipe);\n  z-index: 0;\n}\n.btn-thermal:hover::before,\n.btn-thermal:focus-visible::before {\n  transform: scaleX(1);\n}\n.btn-thermal:hover,\n.btn-thermal:focus-visible {\n  color: #121110;\n}\n.btn-thermal .btn-label-track {\n  position: relative;\n  z-index: 1;\n  display: inline-flex;\n  flex-direction: column;\n  height: 1.25em;\n  overflow: hidden;\n  line-height: 1.25em;\n}\n.btn-thermal .btn-label-line {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.5rem;\n  transform: translateY(0%);\n  transition: transform 300ms var(--ease-expand);\n}\n.btn-thermal:hover .btn-label-line,\n.btn-thermal:focus-visible .btn-label-line {\n  transform: translateY(-100%);\n}\n\n/* Cabin card pointer ember spotlight + sibling dimming */\n.cabin-grid:has(.cabin-card:hover) .cabin-card:not(:hover) {\n  opacity: 0.65;\n}\n.cabin-card {\n  position: relative;\n  transition:\n    transform 360ms var(--ease-condense),\n    opacity 320ms var(--ease-condense),\n    border-color 280ms var(--ease-condense);\n}\n.cabin-card::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  opacity: 0;\n  background: radial-gradient(\n    420px circle at var(--card-mx, 50%) var(--card-my, 50%),\n    rgba(212, 91, 42, 0.14),\n    transparent 62%\n  );\n  transition: opacity 280ms var(--ease-condense);\n}\n@media (hover: hover) {\n  .cabin-card:hover {\n    transform: translateY(-6px);\n  }\n  .cabin-card:hover::after {\n    opacity: 1;\n  }\n  .cabin-card:hover .cabin-photo {\n    transform: scale(1.06);\n  }\n}\n.cabin-photo {\n  transition: transform 620ms var(--ease-expand);\n}\n\n/* Touch devices: disable magnetic pull/hover lift */\n@media (hover: none) {\n  .btn-thermal {\n    transform: none;\n  }\n  .btn-thermal:active {\n    transform: scale(0.97);\n  }\n  .cabin-grid:has(.cabin-card:hover) .cabin-card:not(:hover) {\n    opacity: 1;\n  }\n}\n\n/* Accordion smooth grid-template-rows */\n.spec-accordion {\n  display: grid;\n  grid-template-rows: 0fr;\n  transition: grid-template-rows 340ms var(--ease-condense);\n}\n.spec-accordion[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n}\n.spec-accordion > div {\n  overflow: hidden;\n}\n\n/* Reactive Header states */\n.site-header {\n  transition:\n    transform 340ms var(--ease-condense),\n    background-color 280ms var(--ease-condense),\n    padding 280ms var(--ease-condense),\n    border-color 280ms var(--ease-condense);\n}\n.site-header[data-state=\"hidden\"] {\n  transform: translateY(-100%);\n}\n.site-header[data-state=\"scrolled\"] {\n  background-color: rgba(18, 17, 16, 0.88);\n  backdrop-filter: blur(14px);\n  border-bottom-color: rgba(246, 242, 235, 0.14);\n}\n\n/* Hero scroll exit transform (driven by --hero-p CSS var) */\n@media (prefers-reduced-motion: no-preference) {\n  .hero-scroll-stage {\n    transform: scale(calc(1 - var(--hero-p, 0) * 0.035));\n    transform-origin: center bottom;\n  }\n  .hero-parallax-media {\n    transform: translate3d(0, calc(var(--hero-p, 0) * -6%), 0);\n  }\n}\n\n/* Mobile full-screen menu clip-path circle expansion */\n.mobile-menu-panel {\n  clip-path: circle(0% at calc(100% - 32px) 28px);\n  pointer-events: none;\n  transition: clip-path 520ms var(--ease-wipe);\n}\n.mobile-menu-panel[data-open=\"true\"] {\n  clip-path: circle(150% at calc(100% - 32px) 28px);\n  pointer-events: auto;\n}\n\n/* Custom thermal range slider */\ninput[type=\"range\"].thermal-slider {\n  -webkit-appearance: none;\n  appearance: none;\n  background: transparent;\n  cursor: pointer;\n}\ninput[type=\"range\"].thermal-slider::-webkit-slider-runnable-track {\n  height: 4px;\n  background: linear-gradient(90deg, #D45B2A 0%, #C88A52 46%, #2B7A8C 100%);\n}\ninput[type=\"range\"].thermal-slider::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  appearance: none;\n  height: 20px;\n  width: 20px;\n  border-radius: 9999px;\n  background: #171615;\n  border: 2px solid #F4EFE8;\n  margin-top: -8px;\n  box-shadow: 0 0 0 0 rgba(212, 91, 42, 0.35);\n  transition: transform 180ms var(--ease-condense), box-shadow 180ms var(--ease-condense);\n}\ninput[type=\"range\"].thermal-slider:hover::-webkit-slider-thumb,\ninput[type=\"range\"].thermal-slider:focus-visible::-webkit-slider-thumb {\n  transform: scale(1.18);\n  box-shadow: 0 0 0 7px rgba(212, 91, 42, 0.22);\n}\ninput[type=\"range\"].thermal-slider::-moz-range-track {\n  height: 4px;\n  background: linear-gradient(90deg, #D45B2A 0%, #C88A52 46%, #2B7A8C 100%);\n}\ninput[type=\"range\"].thermal-slider::-moz-range-thumb {\n  height: 20px;\n  width: 20px;\n  border-radius: 9999px;\n  background: #171615;\n  border: 2px solid #F4EFE8;\n}"
+    },
     {
       "id": "lylyalder-runtime-1",
       "location": "footer",
