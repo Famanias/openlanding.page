@@ -13,6 +13,7 @@ import {
 } from "../src/lib/downloads/storage";
 import {
   readR2SnapshotMeta,
+  withTargetCommitLock,
   writeR2SnapshotMeta,
   type R2SnapshotMeta,
 } from "./fetch-imported-html";
@@ -32,42 +33,41 @@ export interface SyncDownloadsOptions {
   logger?: Pick<Console, "log" | "warn">;
 }
 
-function rebaseSyncedSnapshotMeta(
+async function rebaseSyncedSnapshotMeta(
   slug: string,
   filePath: string,
   digest: string,
   etag: string | null | undefined,
   cwd: string,
-): void {
+): Promise<void> {
   const meta: R2SnapshotMeta = {
     baseSha256: digest,
     ...(etag ? { baseEtag: etag } : {}),
   };
-  writeR2SnapshotMeta(filePath, meta);
 
   const candidates = new Set<string>([
-    path.join(resolveImportedHtmlCacheDir(cwd), `${slug}.html`),
+    path.resolve(filePath),
+    path.resolve(path.join(resolveImportedHtmlCacheDir(cwd), `${slug}.html`)),
   ]);
   try {
-    candidates.add(path.join(resolveLocalDownloadsDir(cwd), `${slug}.html`));
+    candidates.add(path.resolve(path.join(resolveLocalDownloadsDir(cwd), `${slug}.html`)));
   } catch {
     // Ignore invalid local dir env when rebasing optional sibling cache copies.
   }
 
-  const resolvedSource = path.resolve(filePath);
-  for (const sibling of candidates) {
-    if (path.resolve(sibling) === resolvedSource || !fs.existsSync(sibling)) {
-      continue;
-    }
+  for (const target of [...candidates].sort()) {
     try {
-      const siblingDigest = createHash("sha256")
-        .update(fs.readFileSync(sibling))
-        .digest("hex");
-      if (siblingDigest === digest) {
-        writeR2SnapshotMeta(sibling, meta);
-      }
+      await withTargetCommitLock(target, () => {
+        if (!fs.existsSync(target)) return;
+        const currentDigest = createHash("sha256")
+          .update(fs.readFileSync(target))
+          .digest("hex");
+        if (currentDigest === digest) {
+          writeR2SnapshotMeta(target, meta);
+        }
+      });
     } catch {
-      // Ignore unreadable sibling copy.
+      // Ignore unreadable or removed copy.
     }
   }
 }
@@ -187,7 +187,18 @@ export async function syncDownloadsToR2(
       return;
     }
 
-    const buffer = fs.readFileSync(filePath);
+    const captured = await withTargetCommitLock(filePath, () => {
+      if (!fs.existsSync(filePath)) return null;
+      return {
+        buffer: fs.readFileSync(filePath),
+        meta: readR2SnapshotMeta(filePath),
+      };
+    });
+    if (!captured) {
+      failures.push(`${slug}: file not found in ${fromDir}`);
+      return;
+    }
+    const { buffer, meta } = captured;
     const html = buffer.toString("utf8");
     const validation = validateWatermarkedDocument(html);
     if (!validation.ok) {
@@ -203,12 +214,11 @@ export async function syncDownloadsToR2(
       const head = await options.client.headObject(slug);
       if (head.exists && head.sha256?.toLowerCase() === digest) {
         if (!options.dryRun) {
-          rebaseSyncedSnapshotMeta(slug, filePath, digest, head.etag, cwd);
+          await rebaseSyncedSnapshotMeta(slug, filePath, digest, head.etag, cwd);
         }
         skipped.push(slug);
         return;
       }
-      const meta = readR2SnapshotMeta(filePath);
       if (meta && head.exists) {
         const shaMismatch =
           meta.baseSha256 &&
@@ -236,7 +246,7 @@ export async function syncDownloadsToR2(
     const putResult = ifMatch
       ? await options.client.putObjectHtml(slug, buffer, digest, undefined, { ifMatch })
       : await options.client.putObjectHtml(slug, buffer, digest);
-    rebaseSyncedSnapshotMeta(slug, filePath, digest, putResult?.etag, cwd);
+    await rebaseSyncedSnapshotMeta(slug, filePath, digest, putResult?.etag, cwd);
     uploaded.push(slug);
     logger.log(`uploaded ${slug}.html (${buffer.byteLength} bytes)`);
   });

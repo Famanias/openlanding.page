@@ -35,8 +35,12 @@ function resolveSubmissionId(
   const explicit = (fields.submission_id ?? request.headers.get("idempotency-key") ?? "").trim();
   if (explicit) {
     if (UUID_RE.test(explicit)) return explicit.toLowerCase();
-    return toDeterministicUuid(`key:${ipHash}:${explicit.slice(0, 128)}`);
+    // Fallback for non-JS/direct callers without an explicit key: daily ipHash bounds dedup
+  // to the same UTC day so retries deduplicate without permanently suppressing future identical requests.
+  return toDeterministicUuid(`key:${ipHash}:${explicit.slice(0, 128)}`);
   }
+  // Fallback for non-JS/direct callers without an explicit key: daily ipHash bounds dedup
+  // to the same UTC day so retries deduplicate without permanently suppressing future identical requests.
   return toDeterministicUuid(
     [
       "req",
@@ -68,6 +72,16 @@ export interface RequestsDeps {
 
 let cachedLimiter: { limit: RateLimiterFn; secret: string } | undefined;
 let tableEnsured = false;
+const MAX_DELIVERED_EMAIL_IDS = 2000;
+const deliveredEmailIds = new Set<string>();
+
+function rememberDeliveredEmail(submissionId: string): void {
+  if (deliveredEmailIds.size >= MAX_DELIVERED_EMAIL_IDS) {
+    const oldest = deliveredEmailIds.values().next().value;
+    if (oldest !== undefined) deliveredEmailIds.delete(oldest);
+  }
+  deliveredEmailIds.add(submissionId);
+}
 
 function getRequestLimiter(): { limit: RateLimiterFn; secret: string } {
   if (cachedLimiter) return cachedLimiter;
@@ -202,11 +216,13 @@ async function persistRequest(
 
 async function sendResendEmail(
   payload: TemplateRequestPayload,
+  submissionId: string,
   env: Readonly<Record<string, string | undefined>>,
   fetchImpl: typeof fetch,
 ): Promise<boolean> {
   const apiKey = env.RESEND_API_KEY?.trim();
   if (!apiKey) return false;
+  if (deliveredEmailIds.has(submissionId)) return true;
   const to = env.REQUEST_NOTIFY_EMAIL?.trim() || FALLBACK_EMAIL;
   const from = env.REQUEST_FROM_EMAIL?.trim() || "OpenLandingPage <onboarding@resend.dev>";
   const label = payload.projectType === "private" ? "Paid private commission" : "Free gallery template";
@@ -223,6 +239,7 @@ async function sendResendEmail(
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
+      "Idempotency-Key": submissionId,
     },
     body: JSON.stringify({
       from,
@@ -233,6 +250,9 @@ async function sendResendEmail(
     }),
     signal: AbortSignal.timeout(5_000),
   });
+  if (res.ok) {
+    rememberDeliveredEmail(submissionId);
+  }
   return res.ok;
 }
 
@@ -305,7 +325,7 @@ export async function handleTemplateRequest(
 
   let emailed = false;
   try {
-    emailed = await sendResendEmail(validated.payload, env, fetchImpl);
+    emailed = await sendResendEmail(validated.payload, submissionId, env, fetchImpl);
   } catch (err) {
     logPersistenceWarning("template-request-email", err);
   }
@@ -323,6 +343,7 @@ export async function handleTemplateRequest(
 export function resetRequestsStateForTest(): void {
   cachedLimiter = undefined;
   tableEnsured = false;
+  deliveredEmailIds.clear();
 }
 
 export async function POST(request: NextRequest) {

@@ -80,7 +80,10 @@ function hasLocalCopy(slug: ImportedHtmlSlug, cwd: string, env: DownloadsEnv): b
 
 const targetCommitQueues = new Map<string, Promise<void>>();
 
-async function withTargetCommitLock<T>(targetPath: string, fn: () => Promise<T> | T): Promise<T> {
+export async function withTargetCommitLock<T>(
+  targetPath: string,
+  fn: () => Promise<T> | T,
+): Promise<T> {
   const key = path.resolve(targetPath);
   const previous = targetCommitQueues.get(key) ?? Promise.resolve();
   let release!: () => void;
@@ -136,6 +139,18 @@ async function withTargetCommitLock<T>(targetPath: string, fn: () => Promise<T> 
       targetCommitQueues.delete(key);
     }
   }
+}
+
+export async function withTargetCommitLocks<T>(
+  targetPaths: readonly string[],
+  fn: () => Promise<T> | T,
+): Promise<T> {
+  const uniqueSorted = [...new Set(targetPaths.map((p) => path.resolve(p)))].sort();
+  const runAt = (idx: number): Promise<T> => {
+    if (idx >= uniqueSorted.length) return Promise.resolve(fn());
+    return withTargetCommitLock(uniqueSorted[idx], () => runAt(idx + 1));
+  };
+  return runAt(0);
 }
 
 function writeAtomic(filePath: string, content: string): void {

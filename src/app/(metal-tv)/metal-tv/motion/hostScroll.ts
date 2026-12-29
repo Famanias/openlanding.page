@@ -46,11 +46,6 @@ export function getElementScrollTop(el: HTMLElement): number {
 
 export function scrollToHostY(top: number, behavior: ScrollBehavior = "smooth"): void {
   const scroller = getHostScroller();
-  if (behavior === "instant") {
-    if (scroller === window) window.scrollTo(0, top);
-    else (scroller as HTMLElement).scrollTop = top;
-    return;
-  }
   if (scroller === window) {
     window.scrollTo({ top, behavior });
   } else {

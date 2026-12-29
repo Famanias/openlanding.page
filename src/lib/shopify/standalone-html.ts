@@ -30,11 +30,14 @@ export interface ShopifySsrSnapshot {
 const ROOT_STATE_CLASS_RE = /^(?:dark|light|hero-entered|is-loaded|is-ready|loaded)$/i;
 const READY_STATE_CLASSES = ["is-loaded", "hero-entered", "is-ready"] as const;
 
-/**
- * Scan top-level balanced tags (e.g. <section>...</section>) without splitting nested tags of the same name.
- */
-export function extractTopLevelTags(html: string, tagName: string): string[] {
-  const results: string[] = [];
+interface TagRange {
+  start: number;
+  end: number;
+  html: string;
+}
+
+function extractTopLevelTagRanges(html: string, tagName: string): TagRange[] {
+  const results: TagRange[] = [];
   const tokenRe = new RegExp(`<(\\/?)${tagName}(?=[\\s>/])[^>]*>`, "gi");
   let depth = 0;
   let startIndex = -1;
@@ -48,12 +51,20 @@ export function extractTopLevelTags(html: string, tagName: string): string[] {
     } else if (depth > 0) {
       depth -= 1;
       if (depth === 0 && startIndex !== -1) {
-        results.push(html.slice(startIndex, idx + match[0].length));
+        const endIndex = idx + match[0].length;
+        results.push({ start: startIndex, end: endIndex, html: html.slice(startIndex, endIndex) });
         startIndex = -1;
       }
     }
   }
   return results;
+}
+
+/**
+ * Scan top-level balanced tags (e.g. <section>...</section>) without splitting nested tags of the same name.
+ */
+export function extractTopLevelTags(html: string, tagName: string): string[] {
+  return extractTopLevelTagRanges(html, tagName).map((r) => r.html);
 }
 
 function decodeBasicEntities(value: string): string {
@@ -213,13 +224,23 @@ const HIDDEN_OPACITY_STYLE_RE = /(?:^|;)\s*opacity\s*:\s*(?:0(?:\.0+)?|0\.00\d*)
 const FULL_CLIP_STYLE_RE =
   /(?:^|;)\s*clip-path\s*:\s*inset\(\s*(?:100%|0%?\s+100%|0%?\s+0%?\s+100%|0%?\s+0%?\s+0%?\s+100%)/i;
 
+function stripQuotedAttrValues(attrs: string): string {
+  return attrs.replace(/=\s*(?:"[^"]*"|'[^']*'|[^\s/>]+)/g, "");
+}
+
+function hasBooleanOrNamedAttr(attrs: string, name: string): boolean {
+  const namesOnly = stripQuotedAttrValues(attrs);
+  return new RegExp(`(?:^|\\s)${name}(?:\\s|$)`, "i").test(namesOnly);
+}
+
 function markStaticRevealElements(html: string): string {
   return html.replace(/<([a-z][a-z0-9-]*)(\b[^>]*?)(\/?)>/gi, (full, tag: string, attrs: string, selfClose: string) => {
     if (SKIP_STATIC_REVEAL_TAGS.has(tag.toLowerCase())) return full;
-    if (/\bdata-ol-static-reveal\b/i.test(attrs)) return full;
-    if (/\baria-hidden\s*=\s*["']true["']/i.test(attrs)) return full;
-    if (/\bhidden(?:\s*=|\s|$)/i.test(attrs)) return full;
-    if (/\bdata-layer-state\s*=\s*["']hidden["']/i.test(attrs)) return full;
+    if (hasBooleanOrNamedAttr(attrs, "data-ol-static-reveal")) return full;
+    if (hasBooleanOrNamedAttr(attrs, "data-ol-static-keep")) return full;
+    if (/(?:^|\s)aria-hidden\s*=\s*["']true["']/i.test(attrs)) return full;
+    if (hasBooleanOrNamedAttr(attrs, "hidden")) return full;
+    if (/(?:^|\s)data-layer-state\s*=\s*["']hidden["']/i.test(attrs)) return full;
 
     const styleMatch = /\bstyle\s*=\s*(["'])([^"']*)\1/i.exec(attrs);
     if (!styleMatch) return full;
@@ -395,30 +416,47 @@ export function extractFromHtmlDocument(
     extractedCss
   );
 
-  const headers = extractTopLevelTags(bodyContent, "header");
-  const footers = extractTopLevelTags(bodyContent, "footer");
-  const rawHeader = headers[0] ?? null;
-  const rawFooter = footers.length > 0 ? footers[footers.length - 1] : null;
+  const headerRanges = extractTopLevelTagRanges(bodyContent, "header");
+  const footerRanges = extractTopLevelTagRanges(bodyContent, "footer");
 
   const mainMatch = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(bodyContent);
-  const mainSections = mainMatch ? extractTopLevelTags(mainMatch[1], "section") : [];
-  const allBodySections = extractTopLevelTags(bodyContent, "section");
-  const rawSections = allBodySections.length > mainSections.length ? allBodySections : mainSections;
+  const mainInnerOffset = mainMatch
+    ? (mainMatch.index ?? 0) + mainMatch[0].indexOf(">") + 1
+    : 0;
+  const mainSectionRanges = mainMatch
+    ? extractTopLevelTagRanges(mainMatch[1], "section").map((r) => ({
+        start: r.start + mainInnerOffset,
+        end: r.end + mainInnerOffset,
+        html: r.html,
+      }))
+    : [];
+  const allBodySectionRanges = extractTopLevelTagRanges(bodyContent, "section");
+  const rawSectionRanges =
+    allBodySectionRanges.length > mainSectionRanges.length
+      ? allBodySectionRanges
+      : mainSectionRanges;
   const contentScope = mainMatch ? mainMatch[1] : bodyContent;
 
-  const contentSections = rawSections
-    .map((sec) => {
-      let cleaned = sec;
-      if (rawHeader && cleaned.includes(rawHeader)) {
-        cleaned = cleaned.replace(rawHeader, "");
-      }
-      if (rawFooter && cleaned.includes(rawFooter)) {
-        cleaned = cleaned.replace(rawFooter, "");
-      }
-      const sanitized = sanitizeExtractedHtml(cleaned, assets);
-      const inner = sanitized.replace(/^<section\b[^>]*>/i, "").replace(/<\/section>\s*$/i, "").trim();
-      return inner ? sanitized : "";
-    })
+  // Distinguish standalone page chrome from headers/footers that belong inside or between content sections.
+  // Section-local headers/footers stay in their original section and ancestor scope.
+  const isInsideContentSection = (range: TagRange) =>
+    rawSectionRanges.some((sec) => range.start >= sec.start && range.end <= sec.end);
+  const firstSectionStart = rawSectionRanges.length > 0 ? rawSectionRanges[0].start : Infinity;
+  const lastSectionEnd =
+    rawSectionRanges.length > 0 ? rawSectionRanges[rawSectionRanges.length - 1].end : -1;
+
+  const standaloneHeaders = headerRanges.filter(
+    (h) => !isInsideContentSection(h) && h.end <= firstSectionStart
+  );
+  const standaloneFooters = footerRanges.filter(
+    (f) => !isInsideContentSection(f) && f.start >= lastSectionEnd
+  );
+  const rawHeader = standaloneHeaders[0]?.html ?? null;
+  const rawFooter =
+    standaloneFooters.length > 0 ? standaloneFooters[standaloneFooters.length - 1].html : null;
+
+  const contentSections = rawSectionRanges
+    .map((sec) => sanitizeExtractedHtml(sec.html, assets))
     .filter(Boolean);
   const headerHtml = rawHeader ? sanitizeExtractedHtml(rawHeader, assets) : null;
   const footerHtml = rawFooter ? sanitizeExtractedHtml(rawFooter, assets) : null;

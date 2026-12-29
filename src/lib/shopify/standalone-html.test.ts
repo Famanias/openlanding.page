@@ -4,6 +4,7 @@ import { SITE_URL } from "../site";
 import { loadOrBuildWebflowManifest } from "../webflow/loader";
 import {
   canonicalizeSrcSet,
+  extractFromHtmlDocument,
   inferSectionTitleFromHtml,
   loadFromSsrSnapshot,
   loadStandaloneTemplateHtml,
@@ -125,7 +126,10 @@ describe("shopify standalone-html 3-tier extraction", () => {
       '<picture><source type="image/webp" srcSet="/templates/allhands/a-800.webp 800w, /templates/allhands/a-1500.webp 1500w"/>',
       '<img src="/_next/image?url=%2Ftemplates%2Faldercrumb%2Fhero.jpg&amp;w=1920&amp;q=75" srcSet="/_next/image?url=%2Ftemplates%2Faldercrumb%2Fhero.jpg&amp;w=640&amp;q=75 640w"/></picture>',
       '<div style="opacity:0;transform:translateY(14px)">Visible heading</div>',
+      '<div class="relative overflow-hidden rounded-lg" aria-hidden="false" style="opacity:0">Visit map</div>',
+      '<div hidden="" style="opacity:0">Genuinely hidden</div>',
       '<div style="clip-path:inset(100% 0% 0% 0%);opacity:0.001">Clipped tile</div>',
+      '<g data-ol-static-keep="true" aria-hidden="true" style="opacity:0">Unselected grinder</g>',
       '<div class="dm-warm" style="opacity:0.08">Subtle tint</div>',
       '<div aria-hidden="true" style="opacity:0;clip-path:inset(100% 0% 0% 0%)">Inactive slide</div>',
     ].join("");
@@ -135,9 +139,39 @@ describe("shopify standalone-html 3-tier extraction", () => {
     expect(out).toContain(`src="${SITE_URL}/templates/aldercrumb/hero.jpg"`);
     expect(out).not.toContain("/_next/image");
     expect(out).toContain('<div style="opacity:0;transform:translateY(14px)" data-ol-static-reveal="">Visible heading</div>');
+    expect(out).toContain('<div class="relative overflow-hidden rounded-lg" aria-hidden="false" style="opacity:0" data-ol-static-reveal="">Visit map</div>');
+    expect(out).not.toContain('<div hidden="" style="opacity:0" data-ol-static-reveal');
     expect(out).toContain('<div style="clip-path:inset(100% 0% 0% 0%);opacity:0.001" data-ol-static-reveal="">Clipped tile</div>');
+    expect(out).not.toContain('data-ol-static-keep="true" aria-hidden="true" style="opacity:0" data-ol-static-reveal');
     expect(out).toContain('<div class="dm-warm" style="opacity:0.08">Subtle tint</div>');
     expect(out).not.toContain('dm-warm" style="opacity:0.08" data-ol-static-reveal');
     expect(out).not.toContain('aria-hidden="true" style="opacity:0;clip-path:inset(100% 0% 0% 0%)" data-ol-static-reveal');
+  });
+
+  it("preserves section-local headers and footers in their original sections while extracting standalone page chrome", () => {
+    const sectionLocalDoc = [
+      "<html><body>",
+      '<main><section id="hero"><header class="hero-nav"><a href="#work">Work</a></header><h1>Title</h1></section>',
+      '<section id="jm-continuation"><div class="work">Items</div><footer class="jmc-footer" id="jm-footer">Footer</footer></section></main>',
+      "</body></html>",
+    ].join("");
+    const localExtracted = extractFromHtmlDocument(sectionLocalDoc, null)!;
+    expect(localExtracted.headerHtml).toBeNull();
+    expect(localExtracted.footerHtml).toBeNull();
+    expect(localExtracted.contentSections).toHaveLength(2);
+    expect(localExtracted.contentSections[0]).toContain('<header class="hero-nav">');
+    expect(localExtracted.contentSections[1]).toContain('<footer class="jmc-footer" id="jm-footer">');
+
+    const standaloneChromeDoc = [
+      "<html><body>",
+      '<header class="site-nav"><a href="#top">Home</a></header>',
+      '<main><section id="hero"><header class="cardHead">Load 784932</header><h1>Hero</h1></section></main>',
+      '<footer class="site-foot">Copyright</footer>',
+      "</body></html>",
+    ].join("");
+    const chromeExtracted = extractFromHtmlDocument(standaloneChromeDoc, null)!;
+    expect(chromeExtracted.headerHtml).toContain('<header class="site-nav">');
+    expect(chromeExtracted.footerHtml).toContain('<footer class="site-foot">');
+    expect(chromeExtracted.contentSections[0]).toContain('<header class="cardHead">Load 784932</header>');
   });
 });

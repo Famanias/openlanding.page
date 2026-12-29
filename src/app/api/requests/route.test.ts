@@ -188,4 +188,40 @@ describe("POST /api/requests", () => {
     expect(observedIds[0]).toBe(observedIds[1]);
     expect(insertedIds.size).toBe(1);
   });
+
+  it("deduplicates Resend email delivery by submission ID while still retrying failed email attempts", async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response("upstream error", { status: 500 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: "re_ok" }), { status: 200 }));
+
+    const submissionId = "11111111-2222-4333-8444-555555555555";
+    const env = { NODE_ENV: "production", RESEND_API_KEY: "re_test_key" };
+
+    // First attempt fails email delivery -> 503 (email-only deployment).
+    const failed = await handleTemplateRequest(
+      makeRequest({ submission_id: submissionId, email: "founder@acme.com", idea: "Email-only retry test" }),
+      { limit: allowLimit, secret: SECRET, sql: null, fetchImpl: fetchMock, env },
+    );
+    expect(failed.status).toBe(503);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // Second attempt retries and succeeds, sending Idempotency-Key.
+    const ok = await handleTemplateRequest(
+      makeRequest({ submission_id: submissionId, email: "founder@acme.com", idea: "Email-only retry test" }),
+      { limit: allowLimit, secret: SECRET, sql: null, fetchImpl: fetchMock, env },
+    );
+    expect(ok.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const secondHeaders = fetchMock.mock.calls[1]?.[1]?.headers as Record<string, string>;
+    expect(secondHeaders["Idempotency-Key"]).toBe(submissionId);
+
+    // Third attempt with the same submission ID is deduplicated and does not send another email.
+    const duplicate = await handleTemplateRequest(
+      makeRequest({ submission_id: submissionId, email: "founder@acme.com", idea: "Email-only retry test" }),
+      { limit: allowLimit, secret: SECRET, sql: null, fetchImpl: fetchMock, env },
+    );
+    expect(duplicate.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
 });

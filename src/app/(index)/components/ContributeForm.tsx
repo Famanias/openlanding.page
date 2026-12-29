@@ -47,6 +47,21 @@ function createSubmissionId(): string {
   return `sub-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
+function readFormValues(form: HTMLFormElement) {
+  const projectTypeRadio = form.querySelector<HTMLInputElement>('input[name="project_type"]:checked');
+  const emailEl = form.elements.namedItem("email") as HTMLInputElement | null;
+  const ideaEl = form.elements.namedItem("idea") as HTMLTextAreaElement | null;
+  const heardFromEl = form.elements.namedItem("heard_from") as HTMLSelectElement | null;
+  const heardFromDetailEl = form.elements.namedItem("heard_from_detail") as HTMLInputElement | null;
+  return {
+    projectType: projectTypeRadio?.value ?? "",
+    email: emailEl?.value ?? "",
+    idea: ideaEl?.value ?? "",
+    heardFrom: heardFromEl?.value ?? "",
+    heardFromDetail: heardFromDetailEl?.value ?? "",
+  };
+}
+
 export function ContributeForm({ defaultProjectType = "free" }: { defaultProjectType?: "free" | "private" } = {}) {
   const [status, setStatus] = React.useState<"idle" | "submitting" | "sent" | "error">("idle");
   const [errorMessage, setErrorMessage] = React.useState("");
@@ -107,17 +122,17 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
             : "Could not send your request. Please try again or email famianas.dev@gmail.com.",
         );
       }
-      submissionIdRef.current = null;
-      const current = new FormData(form);
+      const current = readFormValues(form);
       const unchanged =
-        String(current.get("project_type") ?? "") === projectType &&
-        String(current.get("email") ?? "") === email &&
-        String(current.get("idea") ?? "") === idea &&
-        String(current.get("heard_from") ?? "") === heardFrom &&
-        String(current.get("heard_from_detail") ?? "") === heardFromDetail;
+        current.projectType === projectType &&
+        current.email === email &&
+        current.idea === idea &&
+        current.heardFrom === heardFrom &&
+        current.heardFromDetail === heardFromDetail;
       if (unchanged) {
         form.reset();
       }
+      submissionIdRef.current = null;
       setStatus("sent");
     } catch (err) {
       setStatus("error");

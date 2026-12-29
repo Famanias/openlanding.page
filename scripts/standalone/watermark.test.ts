@@ -222,5 +222,28 @@ describe("download watermarking", () => {
       ok: true,
       errors: [],
     });
+
+    const mathMtextVoid =
+      '<!DOCTYPE html><html><head><title>Doc</title></head><body><math><mtext><br data-olp-chrome>KEEP</mtext></math><main>MAIN</main></body></html>';
+    const strippedMathMtext = stripOlpChrome(mathMtextVoid);
+    expect(strippedMathMtext).not.toContain("data-olp-chrome");
+    expect(strippedMathMtext).toContain("<math><mtext>KEEP</mtext></math><main>MAIN</main>");
+    expect(validateWatermarkedDocument(watermarkHtml(mathMtextVoid, { slug: "tolvar" }))).toEqual({
+      ok: true,
+      errors: [],
+    });
+
+    for (const encoding of ["text/html", "application/xhtml+xml"]) {
+      const mathAnnotationVoid =
+        `<!DOCTYPE html><html><head><title>Doc</title></head><body><math><annotation-xml encoding="${encoding}"><br data-olp-chrome>KEEP</annotation-xml></math><main>MAIN</main></body></html>`;
+      const stripped = stripOlpChrome(mathAnnotationVoid);
+      expect(stripped).not.toContain("data-olp-chrome");
+      expect(stripped).toContain(
+        `<math><annotation-xml encoding="${encoding}">KEEP</annotation-xml></math><main>MAIN</main>`,
+      );
+      expect(
+        validateWatermarkedDocument(watermarkHtml(mathAnnotationVoid, { slug: "tolvar" })),
+      ).toEqual({ ok: true, errors: [] });
+    }
   });
 });

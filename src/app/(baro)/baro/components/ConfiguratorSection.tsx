@@ -271,6 +271,8 @@ export function ConfiguratorSection({
 
                 {/* Paired 64mm Flat-Burr Grinder (Smoothly appears on right when toggled) */}
                 <g
+                  data-ol-static-keep="true"
+                  aria-hidden={!hasGrinder}
                   style={{
                     opacity: hasGrinder ? 1 : 0,
                     transform: hasGrinder ? 'translateX(0px)' : 'translateX(28px)',

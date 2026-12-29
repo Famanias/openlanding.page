@@ -58,11 +58,11 @@ export function ClearwaterClient() {
         const last = focusable[focusable.length - 1];
         const active = document.activeElement as HTMLElement | null;
         if (e.shiftKey) {
-          if (!active || active === first || !modalRef.current.contains(active)) {
+          if (!active || active === first || !focusable.includes(active)) {
             e.preventDefault();
             last.focus();
           }
-        } else if (!active || active === last || !modalRef.current.contains(active)) {
+        } else if (!active || active === last || !focusable.includes(active)) {
           e.preventDefault();
           first.focus();
         }

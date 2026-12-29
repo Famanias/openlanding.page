@@ -46,11 +46,11 @@ describe("patchImportedFavicons", () => {
     fs.writeFileSync(full, content, "utf8");
   };
 
-  it("atomically writes identical watermarked HTML with inline favicon to both directories and is idempotent", () => {
+  it("atomically writes identical watermarked HTML with inline favicon to both directories and is idempotent", async () => {
     write(".openlanding-page/imported-html/echolog.html", SAMPLE_HTML);
     write("assets/imported-favicons/echolog.svg", VALID_SVG);
 
-    const first = patchImportedFavicons({
+    const first = await patchImportedFavicons({
       root: tmpDir,
       slugs: ["echolog"],
       logger: { log: () => {}, warn: () => {} },
@@ -69,7 +69,7 @@ describe("patchImportedFavicons", () => {
     expect(validateWatermarkedDocument(cachedHtml)).toEqual({ ok: true, errors: [] });
     expect(validateHtmlFavicon("echolog", cachedHtml)).toEqual({ ok: true, errors: [] });
 
-    const second = patchImportedFavicons({
+    const second = await patchImportedFavicons({
       root: tmpDir,
       slugs: ["echolog"],
       logger: { log: () => {}, warn: () => {} },
@@ -80,37 +80,37 @@ describe("patchImportedFavicons", () => {
     ).toBe(localHtml);
   });
 
-  it("refuses to patch Offline CI fixture HTML", () => {
+  it("refuses to patch Offline CI fixture HTML", async () => {
     write(
       ".openlanding-page/imported-html/echolog.html",
       "<!DOCTYPE html><html><head></head><body>Offline CI fixture for echolog</body></html>",
     );
     write("assets/imported-favicons/echolog.svg", VALID_SVG);
 
-    expect(() =>
+    await expect(
       patchImportedFavicons({
         root: tmpDir,
         slugs: ["echolog"],
         logger: { log: () => {}, warn: () => {} },
       }),
-    ).toThrow(/Offline CI fixture/i);
+    ).rejects.toThrow(/Offline CI fixture/i);
   });
 
-  it("throws when duplicate .svg and .png exist in assets/imported-favicons/", () => {
+  it("throws when duplicate .svg and .png exist in assets/imported-favicons/", async () => {
     write(".openlanding-page/imported-html/echolog.html", SAMPLE_HTML);
     write("assets/imported-favicons/echolog.svg", VALID_SVG);
     write("assets/imported-favicons/echolog.png", "not-real-png");
 
-    expect(() =>
+    await expect(
       patchImportedFavicons({
         root: tmpDir,
         slugs: ["echolog"],
         logger: { log: () => {}, warn: () => {} },
       }),
-    ).toThrow(/Multiple imported favicon/);
+    ).rejects.toThrow(/Multiple imported favicon/);
   });
 
-  it("does not inherit ancestry metadata from a different local HTML file when cache sidecar is absent", () => {
+  it("does not inherit ancestry metadata from a different local HTML file when cache sidecar is absent", async () => {
     const legacyHtmlA = SAMPLE_HTML.replace("<h1>Echolog</h1>", "<h1>Legacy A</h1>");
     const newerHtmlB = SAMPLE_HTML.replace("<h1>Echolog</h1>", "<h1>Newer B</h1>");
     write(".openlanding-page/imported-html/echolog.html", legacyHtmlA);
@@ -121,7 +121,7 @@ describe("patchImportedFavicons", () => {
     });
     write("assets/imported-favicons/echolog.svg", VALID_SVG);
 
-    patchImportedFavicons({
+    await patchImportedFavicons({
       root: tmpDir,
       slugs: ["echolog"],
       logger: { log: () => {}, warn: () => {} },

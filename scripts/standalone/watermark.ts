@@ -175,22 +175,44 @@ export function readAttribute(attrsSlice: string, targetName: string): { found: 
   return { found: false, value: "" };
 }
 
-type NamespaceEntry = { tag: string; isForeign: boolean };
+type NamespaceKind = "html" | "svg" | "math";
+type NamespaceEntry = { tag: string; ns: NamespaceKind };
 
-function isInForeignNamespace(stack: NamespaceEntry[]): boolean {
-  return stack.length > 0 && stack[stack.length - 1].isForeign;
+const MATHML_TEXT_INTEGRATION_TAGS = new Set(["mi", "mo", "mn", "ms", "mtext"]);
+const HTML_ANNOTATION_ENCODING_RE = /^(?:text\/html|application\/xhtml\+xml)$/i;
+
+function currentNamespace(stack: readonly NamespaceEntry[]): NamespaceKind {
+  return stack.length > 0 ? stack[stack.length - 1].ns : "html";
 }
 
-function updateNamespaceForOpen(stack: NamespaceEntry[], tagName: string, isSelfClosing: boolean): void {
+function isInForeignNamespace(stack: readonly NamespaceEntry[]): boolean {
+  return currentNamespace(stack) !== "html";
+}
+
+function updateNamespaceForOpen(
+  stack: NamespaceEntry[],
+  tagName: string,
+  isSelfClosing: boolean,
+  attrsSlice = "",
+): void {
   if (isSelfClosing) return;
-  const inForeign = isInForeignNamespace(stack);
-  if (!inForeign && (tagName === "svg" || tagName === "math")) {
-    stack.push({ tag: tagName, isForeign: true });
-  } else if (inForeign) {
-    if (tagName === "svg" || tagName === "math") {
-      stack.push({ tag: tagName, isForeign: true });
-    } else if (tagName === "foreignobject" || tagName === "desc" || tagName === "title") {
-      stack.push({ tag: tagName, isForeign: false });
+  const ns = currentNamespace(stack);
+  if (tagName === "svg") {
+    stack.push({ tag: tagName, ns: "svg" });
+  } else if (tagName === "math") {
+    stack.push({ tag: tagName, ns: "math" });
+  } else if (ns === "svg") {
+    if (tagName === "foreignobject" || tagName === "desc" || tagName === "title") {
+      stack.push({ tag: tagName, ns: "html" });
+    }
+  } else if (ns === "math") {
+    if (MATHML_TEXT_INTEGRATION_TAGS.has(tagName)) {
+      stack.push({ tag: tagName, ns: "html" });
+    } else if (tagName === "annotation-xml") {
+      const encoding = readAttribute(attrsSlice, "encoding");
+      if (encoding.found && HTML_ANNOTATION_ENCODING_RE.test(encoding.value.trim())) {
+        stack.push({ tag: tagName, ns: "html" });
+      }
     }
   }
 }
@@ -245,6 +267,7 @@ function findMatchingElementClose(
   afterOpenTag: number,
   tagName: string,
   initialNsStack: readonly NamespaceEntry[] = [],
+  openAttrsSlice = "",
 ): number {
   const nsStack: NamespaceEntry[] = [...initialNsStack];
   const openerInForeign = isInForeignNamespace(nsStack);
@@ -254,7 +277,7 @@ function findMatchingElementClose(
   if (tagName === "title" && !openerInForeign) {
     return findTitleClose(html, afterOpenTag);
   }
-  updateNamespaceForOpen(nsStack, tagName, false);
+  updateNamespaceForOpen(nsStack, tagName, false, openAttrsSlice);
   let depth = 1;
   let pos = afterOpenTag;
   while (pos < html.length) {
@@ -306,7 +329,7 @@ function findMatchingElementClose(
       continue;
     }
     const isSelfClosing = hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(childTag));
-    updateNamespaceForOpen(nsStack, childTag, isSelfClosing);
+    updateNamespaceForOpen(nsStack, childTag, isSelfClosing, attrsSlice);
     if (!isSelfClosing && childTag === tagName) {
       depth++;
     }
@@ -366,7 +389,7 @@ export function stripOlpChrome(html: string): string {
           (hasTrailingSlash || VOID_ELEMENTS.has(tagName));
       const elementEnd = isSelfClosing
         ? tagEnd
-        : findMatchingElementClose(html, tagEnd, tagName, nsStack);
+        : findMatchingElementClose(html, tagEnd, tagName, nsStack, attrsSlice);
       out += html.slice(cursor, lt);
       cursor = elementEnd;
       pos = elementEnd;
@@ -384,7 +407,7 @@ export function stripOlpChrome(html: string): string {
       pos = findTitleClose(html, tagEnd);
       continue;
     }
-    updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)));
+    updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)), attrsSlice);
     pos = tagEnd;
   }
 
@@ -604,7 +627,7 @@ function isInsideRawTextOrComment(html: string, targetIndex: number): boolean {
         pos = closeEnd;
         continue;
       }
-      updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)));
+      updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)), attrsSlice);
     }
     pos = tagEnd;
   }
@@ -723,7 +746,7 @@ export function validateWatermarkedDocument(html: string): {
       pos = findTitleClose(html, tagEnd);
       continue;
     }
-    updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)));
+    updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)), attrsSlice);
     pos = tagEnd;
   }
 
