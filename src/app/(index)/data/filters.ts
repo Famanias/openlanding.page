@@ -85,6 +85,7 @@ const SYNONYM_MAP: ReadonlyMap<string, ReadonlySet<string>> = (() => {
 })();
 
 interface SearchIndex {
+  fingerprint: string;
   haystack: string;
   tokens: ReadonlySet<string>;
 }
@@ -92,9 +93,20 @@ interface SearchIndex {
 const searchIndexCache = new WeakMap<GalleryTemplate, SearchIndex>();
 
 function getSearchIndex(template: GalleryTemplate): SearchIndex {
-  const cached = searchIndexCache.get(template);
-  if (cached) return cached;
   const templateCategories = getTemplateCategories(template);
+  const fingerprint = [
+    template.slug,
+    template.title,
+    template.description,
+    template.industry,
+    template.stack,
+    template.model,
+    template.category,
+    templateCategories.join(","),
+    template.badges.join(","),
+  ].join("\x1f");
+  const cached = searchIndexCache.get(template);
+  if (cached && cached.fingerprint === fingerprint) return cached;
   const categoryLabels = templateCategories
     .map((catId) => CATEGORY_LABEL_MAP.get(catId) ?? "")
     .join(" ");
@@ -116,7 +128,7 @@ function getSearchIndex(template: GalleryTemplate): SearchIndex {
     tokens.add(token);
     tokens.add(stemWord(token));
   }
-  const index: SearchIndex = { haystack, tokens };
+  const index: SearchIndex = { fingerprint, haystack, tokens };
   searchIndexCache.set(template, index);
   return index;
 }

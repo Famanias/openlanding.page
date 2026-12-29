@@ -94,14 +94,6 @@ export function TemplateGallery({ templates, filters, keyboardInput, votes, down
           onSortChange={(sort, dir) => updateGalleryFilters({ sort, dir })}
           instantMotion={keyboardInput}
         />
-        {votes.unavailable && (
-          <p className="votes-status" role="status">
-            Voting is temporarily unavailable.{" "}
-            <button type="button" onClick={votes.retry}>
-              Try again
-            </button>
-          </p>
-        )}
         {filteredTemplates.length === 0 ? (
           <div className="gallery-empty" role="status">
             <h3>No templates found.</h3>

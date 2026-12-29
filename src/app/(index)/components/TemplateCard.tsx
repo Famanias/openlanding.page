@@ -119,9 +119,9 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
                 <Check className="copy-icon-success" size={16} />
                 <span className="copy-spinner" />
               </span>
-              {template.hasDownload && (
-                <span className="download-count-badge" data-has-downloads={Boolean(downloadCount)} aria-hidden="true">
-                  {downloadCount ?? "–"}
+              {template.hasDownload && typeof downloadCount === "number" && downloadCount > 0 && (
+                <span className="download-count-badge" data-has-downloads="true" aria-hidden="true">
+                  {downloadCount}
                 </span>
               )}
             </button>
@@ -140,7 +140,7 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
                 aria-label={selected ? `Remove your ${dir === "up" ? "like" : "dislike"} for ${template.title}${total}` : `${action} ${template.title}${total}`}
                 title={selected ? `Remove your ${dir === "up" ? "like" : "dislike"}` : myVote ? "Remove your current vote to choose again" : `${action} this template`}>
                 <Icon size={16} weight={selected ? "fill" : "regular"} aria-hidden="true" />
-                <span aria-live="polite" aria-atomic="true">{counts?.[dir] ?? "–"}</span>
+                {counts && counts[dir] > 0 && <span aria-live="polite" aria-atomic="true">{counts[dir]}</span>}
               </button>;
             })}
             {myVote && <span className="vote-final">Click again to remove</span>}
