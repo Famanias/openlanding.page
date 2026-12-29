@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { TEMPLATES } from "../src/app/(index)/data/templates";
+import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html";
 import { createR2Client, type R2Client } from "../src/lib/downloads/r2-client";
 import {
   DOWNLOAD_SLUG_RE,
@@ -10,13 +11,18 @@ import {
   resolveR2ConfigFromEnv,
   resolveSafeLocalHtmlPath,
 } from "../src/lib/downloads/storage";
-import { clearR2SnapshotMeta, readR2SnapshotMeta } from "./fetch-imported-html";
+import {
+  readR2SnapshotMeta,
+  writeR2SnapshotMeta,
+  type R2SnapshotMeta,
+} from "./fetch-imported-html";
 import { enableTemplateDownload } from "./standalone/config";
 import { loadLocalEnv } from "./standalone/env";
 import { validateWatermarkedDocument } from "./standalone/watermark";
 
 export interface SyncDownloadsOptions {
   fromDir: string;
+  cwd?: string;
   slugs?: readonly string[];
   dryRun?: boolean;
   force?: boolean;
@@ -24,6 +30,60 @@ export interface SyncDownloadsOptions {
   concurrency?: number;
   client: R2Client;
   logger?: Pick<Console, "log" | "warn">;
+}
+
+function rebaseSyncedSnapshotMeta(
+  slug: string,
+  filePath: string,
+  digest: string,
+  etag: string | null | undefined,
+  cwd: string,
+): void {
+  const meta: R2SnapshotMeta = {
+    baseSha256: digest,
+    ...(etag ? { baseEtag: etag } : {}),
+  };
+  writeR2SnapshotMeta(filePath, meta);
+
+  const candidates = new Set<string>([
+    path.join(resolveImportedHtmlCacheDir(cwd), `${slug}.html`),
+  ]);
+  try {
+    candidates.add(path.join(resolveLocalDownloadsDir(cwd), `${slug}.html`));
+  } catch {
+    // Ignore invalid local dir env when rebasing optional sibling cache copies.
+  }
+
+  const resolvedSource = path.resolve(filePath);
+  for (const sibling of candidates) {
+    if (path.resolve(sibling) === resolvedSource || !fs.existsSync(sibling)) {
+      continue;
+    }
+    try {
+      const siblingDigest = createHash("sha256")
+        .update(fs.readFileSync(sibling))
+        .digest("hex");
+      if (siblingDigest === digest) {
+        writeR2SnapshotMeta(sibling, meta);
+      }
+    } catch {
+      // Ignore unreadable sibling copy.
+    }
+  }
+}
+
+export function enableSyncedDownloads(
+  result: Pick<SyncDownloadsResult, "uploaded" | "skipped">,
+  cwd: string = process.cwd(),
+  enableFn: (slug: string, root: string) => boolean = enableTemplateDownload,
+): string[] {
+  const enabled: string[] = [];
+  for (const slug of new Set([...result.uploaded, ...result.skipped])) {
+    if (enableFn(slug, cwd)) {
+      enabled.push(slug);
+    }
+  }
+  return enabled;
 }
 
 export interface SyncDownloadsResult {
@@ -57,6 +117,7 @@ async function runBounded<T>(
 export async function syncDownloadsToR2(
   options: SyncDownloadsOptions,
 ): Promise<SyncDownloadsResult> {
+  const cwd = options.cwd ?? process.cwd();
   const logger = options.logger ?? console;
   const concurrency = options.concurrency ?? 4;
   const uploaded: string[] = [];
@@ -135,6 +196,9 @@ export async function syncDownloadsToR2(
     if (!options.force) {
       const head = await options.client.headObject(slug);
       if (head.exists && head.sha256?.toLowerCase() === digest) {
+        if (!options.dryRun) {
+          rebaseSyncedSnapshotMeta(slug, filePath, digest, head.etag, cwd);
+        }
         skipped.push(slug);
         return;
       }
@@ -163,12 +227,10 @@ export async function syncDownloadsToR2(
       return;
     }
 
-    if (ifMatch) {
-      await options.client.putObjectHtml(slug, buffer, digest, undefined, { ifMatch });
-    } else {
-      await options.client.putObjectHtml(slug, buffer, digest);
-    }
-    clearR2SnapshotMeta(filePath);
+    const putResult = ifMatch
+      ? await options.client.putObjectHtml(slug, buffer, digest, undefined, { ifMatch })
+      : await options.client.putObjectHtml(slug, buffer, digest);
+    rebaseSyncedSnapshotMeta(slug, filePath, digest, putResult?.etag, cwd);
     uploaded.push(slug);
     logger.log(`uploaded ${slug}.html (${buffer.byteLength} bytes)`);
   });
@@ -246,10 +308,8 @@ async function main(): Promise<void> {
     console.log(`downloads:sync --verify ok (${result.verified.length} templates verified)`);
   } else {
     if (!parsed.dryRun) {
-      for (const slug of result.uploaded) {
-        if (enableTemplateDownload(slug, process.cwd())) {
-          console.log(`downloads:sync: enabled hasDownload: true for ${slug}`);
-        }
+      for (const slug of enableSyncedDownloads(result, process.cwd())) {
+        console.log(`downloads:sync: enabled hasDownload: true for ${slug}`);
       }
     }
     const prefix = parsed.dryRun ? "downloads:sync [dry-run]" : "downloads:sync";

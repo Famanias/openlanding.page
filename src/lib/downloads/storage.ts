@@ -30,9 +30,49 @@ function bucketKey(slug: string, env: DownloadsEnv): string {
   return buildObjectKey(slug, env.R2_KEY_PREFIX?.trim() || "downloads");
 }
 
-function isInsideDir(targetPath: string, parentDir: string): boolean {
-  const rel = path.relative(path.resolve(parentDir), path.resolve(targetPath));
-  return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+function canonicalizePath(targetPath: string): string {
+  const resolved = path.resolve(targetPath);
+  const missingSegments: string[] = [];
+  let current = resolved;
+
+  while (true) {
+    if (existsSync(/*turbopackIgnore: true*/ current)) {
+      try {
+        const real = realpathSync(/*turbopackIgnore: true*/ current);
+        return missingSegments.length > 0
+          ? path.join(real, ...missingSegments.reverse())
+          : real;
+      } catch {
+        return resolved;
+      }
+    }
+    const parent = path.dirname(current);
+    if (parent === current) {
+      return resolved;
+    }
+    missingSegments.push(path.basename(current));
+    current = parent;
+  }
+}
+
+function isRelativeContained(parentDir: string, targetPath: string): boolean {
+  const rel = path.relative(parentDir, targetPath);
+  return (
+    rel === "" ||
+    (rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel))
+  );
+}
+
+export function isPathInsideDir(targetPath: string, parentDir: string): boolean {
+  const resolvedParent = path.resolve(parentDir);
+  const resolvedTarget = path.resolve(targetPath);
+  if (isRelativeContained(resolvedParent, resolvedTarget)) {
+    return true;
+  }
+  return isRelativeContained(
+    canonicalizePath(resolvedParent),
+    canonicalizePath(resolvedTarget),
+  );
 }
 
 export function resolveLocalDownloadsDir(
@@ -45,7 +85,7 @@ export function resolveLocalDownloadsDir(
     ? path.resolve(cwd, configured)
     : path.resolve(cwd, ".local-downloads");
 
-  if (!options?.allowPublic && isInsideDir(resolved, path.resolve(cwd, "public"))) {
+  if (!options?.allowPublic && isPathInsideDir(resolved, path.resolve(cwd, "public"))) {
     throw new DownloadsStorageConfigError(
       `Refusing to use DOWNLOADS_LOCAL_DIR inside public/ (${resolved}): static assets bypass auth gating.`,
     );
@@ -152,7 +192,7 @@ export function resolveSafeLocalHtmlPath(slug: string, dir: string): string | nu
 
     const realCandidate = realpathSync(/*turbopackIgnore: true*/ candidate);
     const realRel = path.relative(realRoot, realCandidate);
-    if (!realRel || path.isAbsolute(realRel) || realRel.startsWith("..")) {
+    if (!realRel || path.isAbsolute(realRel) || realRel === ".." || realRel.startsWith(`..${path.sep}`)) {
       return null;
     }
 

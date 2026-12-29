@@ -211,6 +211,12 @@ describe("favicon module", () => {
       expect(
         validateFaviconBytes("badZlib", "image/png", Buffer.concat([sig, validIhdr, corruptIdat, validIend])).ok,
       ).toBe(false);
+
+      // Valid CRC32 PNG zip-bomb whose decompressed IDAT exceeds the 1 MiB cap
+      const bombIdat = makePngChunk("IDAT", deflateSync(Buffer.alloc(4 * 1024 * 1024)));
+      const bombPng = Buffer.concat([sig, validIhdr, bombIdat, validIend]);
+      expect(bombPng.length).toBeLessThan(100_000);
+      expect(validateFaviconBytes("zipBomb", "image/png", bombPng).ok).toBe(false);
     });
 
     it("passes Bucket A sanity checks on koji, amaoto, and metal-tv", () => {
@@ -289,6 +295,11 @@ describe("favicon module", () => {
       expect(patched).toContain('<title>Guide: <link rel="icon" href="/not-a-real-link.ico"> demo</title>');
       expect(patched).toContain(`</title>\n${newLink}`);
       expect(validateHtmlFavicon("demo", patched)).toEqual({ ok: true, errors: [] });
+
+      const slashClose = `<!DOCTYPE html><html><head><title>A</title/></head><body></body></html>`;
+      const patchedSlash = upsertFaviconLink(slashClose, newLink);
+      expect(patchedSlash).toContain(`</title/>\n${newLink}`);
+      expect(validateHtmlFavicon("demo", patchedSlash)).toEqual({ ok: true, errors: [] });
     });
   });
 });

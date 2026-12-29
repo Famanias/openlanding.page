@@ -27,8 +27,19 @@ export interface R2HeadResult {
   sha256: string | null;
 }
 
+export interface R2GetResult {
+  text: string;
+  etag: string | null;
+  sha256: string | null;
+}
+
+export interface R2PutResult {
+  etag: string | null;
+}
+
 export interface R2Client {
   headObject(slug: string, signal?: AbortSignal): Promise<R2HeadResult>;
+  getObject?(slug: string, signal?: AbortSignal): Promise<R2GetResult | null>;
   getObjectText(slug: string, signal?: AbortSignal): Promise<string | null>;
   putObjectHtml(
     slug: string,
@@ -36,7 +47,7 @@ export interface R2Client {
     sha256Hex: string,
     signal?: AbortSignal,
     options?: { ifMatch?: string },
-  ): Promise<void>;
+  ): Promise<R2PutResult | void>;
   presignGetUrl(slug: string, now?: Date): string;
 }
 
@@ -249,8 +260,9 @@ async function fetchWithRetry(
   buildInit: () => RequestInit,
   timeoutMs: number,
   signal?: AbortSignal,
-): Promise<Response> {
+): Promise<{ response: Response; hadAmbiguousAttempt: boolean }> {
   let lastError: unknown;
+  let hadAmbiguousAttempt = false;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     try {
       const response = await fetchImpl(url, {
@@ -258,13 +270,15 @@ async function fetchWithRetry(
         signal: combineSignal(signal, timeoutMs),
       });
       if (!isRetryableStatus(response.status) || attempt === MAX_ATTEMPTS) {
-        return response;
+        return { response, hadAmbiguousAttempt };
       }
+      hadAmbiguousAttempt = true;
       // Drain body on retryable failure so sockets can be reused cleanly.
       await response.body?.cancel().catch(() => {});
     } catch (err) {
       if (signal?.aborted) throw err;
       lastError = err;
+      hadAmbiguousAttempt = true;
       if (attempt === MAX_ATTEMPTS) {
         throw new Error(`R2 ${method} request failed after ${MAX_ATTEMPTS} attempts.`);
       }
@@ -277,10 +291,10 @@ async function fetchWithRetry(
 }
 
 export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch): R2Client {
-  return {
+  const client: R2Client = {
     async headObject(slug: string, signal?: AbortSignal): Promise<R2HeadResult> {
       const { url, canonicalUri } = resolveObjectUrl(config, slug);
-      const response = await fetchWithRetry(
+      const { response } = await fetchWithRetry(
         fetchImpl,
         "HEAD",
         url.toString(),
@@ -320,9 +334,9 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
       };
     },
 
-    async getObjectText(slug: string, signal?: AbortSignal): Promise<string | null> {
+    async getObject(slug: string, signal?: AbortSignal): Promise<R2GetResult | null> {
       const { url, canonicalUri } = resolveObjectUrl(config, slug);
-      const response = await fetchWithRetry(
+      const { response } = await fetchWithRetry(
         fetchImpl,
         "GET",
         url.toString(),
@@ -344,7 +358,15 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
       if (!response.ok) {
         throw new Error(`R2 GET failed for "${slug}" with status ${response.status}.`);
       }
-      return response.text();
+      const etag = response.headers.get("etag");
+      const sha256 = response.headers.get("x-amz-meta-sha256");
+      const text = await response.text();
+      return { text, etag, sha256 };
+    },
+
+    async getObjectText(slug: string, signal?: AbortSignal): Promise<string | null> {
+      const obj = await client.getObject!(slug, signal);
+      return obj ? obj.text : null;
     },
 
     async putObjectHtml(
@@ -353,7 +375,7 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
       sha256HexInput: string,
       signal?: AbortSignal,
       options?: { ifMatch?: string },
-    ): Promise<void> {
+    ): Promise<R2PutResult> {
       const normalizedSha = sha256HexInput.trim().toLowerCase();
       if (!SHA256_HEX_RE.test(normalizedSha)) {
         throw new Error(`Invalid sha256 digest for "${slug}".`);
@@ -363,7 +385,7 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
         typeof body === "string" ? body : new Uint8Array(body);
       const ifMatch = options?.ifMatch?.trim();
 
-      const response = await fetchWithRetry(
+      const { response, hadAmbiguousAttempt } = await fetchWithRetry(
         fetchImpl,
         "PUT",
         url.toString(),
@@ -392,6 +414,16 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
       );
 
       if (response.status === 412) {
+        if (ifMatch && hadAmbiguousAttempt) {
+          try {
+            const head = await client.headObject(slug, signal);
+            if (head.exists && head.sha256?.toLowerCase() === normalizedSha) {
+              return { etag: head.etag };
+            }
+          } catch {
+            // Preserve the precondition conflict when reconciliation cannot verify the commit.
+          }
+        }
         throw new Error(
           `R2 PUT precondition failed (412) for "${slug}": remote object changed concurrently.`,
         );
@@ -399,10 +431,12 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
       if (!response.ok) {
         throw new Error(`R2 PUT failed for "${slug}" with status ${response.status}.`);
       }
+      return { etag: response.headers.get("etag") };
     },
 
     presignGetUrl(slug: string, now?: Date): string {
       return presignGetObjectUrl(config, slug, { now });
     },
   };
+  return client;
 }

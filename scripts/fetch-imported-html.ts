@@ -170,18 +170,26 @@ export async function fetchImportedHtmlFromR2(
         }
       }
 
-      const html = await client.getObjectText(slug);
+      let html: string | null;
+      let objectEtag: string | null = null;
+      if (client.getObject) {
+        const fetched = await client.getObject(slug);
+        html = fetched?.text ?? null;
+        objectEtag = fetched?.etag ?? null;
+      } else {
+        html = await client.getObjectText(slug);
+      }
       if (html === null) {
         throw new Error(`Missing imported-HTML object "${slug}" in private R2 bucket.`);
       }
-      if (!head) {
-        head = await client.headObject(slug);
-      }
       const downloadedSha = createHash("sha256").update(html, "utf8").digest("hex");
+      if (!objectEtag && head?.etag && head.sha256?.toLowerCase() === downloadedSha) {
+        objectEtag = head.etag;
+      }
       writeAtomic(targetPath, html);
       writeR2SnapshotMeta(targetPath, {
         baseSha256: downloadedSha,
-        ...(head.etag ? { baseEtag: head.etag } : {}),
+        ...(objectEtag ? { baseEtag: objectEtag } : {}),
       });
       downloaded.push(slug);
     }

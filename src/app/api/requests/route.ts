@@ -12,7 +12,7 @@ import {
 import { privateHeaders, voteError } from "../../../lib/votes/http";
 import { dailyIpHash } from "../../../lib/votes/runtime";
 
-const MAX_BODY_BYTES = 8 * 1024;
+const MAX_BODY_BYTES = 64 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FALLBACK_EMAIL = "famianas.dev@gmail.com";
 
@@ -217,7 +217,7 @@ export async function handleTemplateRequest(
   const successResponse = () =>
     read.isJson
       ? NextResponse.json({ ok: true }, { status: 200, headers: privateHeaders })
-      : NextResponse.redirect(new URL("/?request=sent#contact", request.url), {
+      : NextResponse.redirect(new URL("/request-sent", request.url), {
           status: 303,
           headers: privateHeaders,
         });

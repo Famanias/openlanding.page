@@ -6,6 +6,8 @@ import type { CountsBySlug, VoteCounts, VoteDirection, VoteResult, VotesBySlug }
 import { freshUrl, markFresh } from "../lib/fresh-url";
 
 const storageKey = "olp-votes-v1";
+export const VOTE_RETRY_DELAYS_MS = [5_000, 15_000, 30_000] as const;
+
 export function isVotesStorageEvent(event: Pick<StorageEvent, "key">): boolean {
   return event.key === storageKey || event.key === null;
 }
@@ -59,13 +61,18 @@ export function useGalleryVotes(slugs: readonly string[]) {
   const knownSlugs = useMemo(() => new Set<string>(slugs), [slugs]);
   const [state, dispatch] = useReducer(reducer, { mine: {}, errors: {}, ready: false, unavailable: false });
   const inFlight = useRef(false);
-  const [reload, retry] = useReducer((n: number) => n + 1, 0);
+  const retryAttempts = useRef(0);
+  const [reload, bumpReload] = useReducer((n: number) => n + 1, 0);
+  const retry = useCallback(() => {
+    retryAttempts.current = 0;
+    bumpReload();
+  }, []);
   useEffect(() => {
     const controller = new AbortController();
     const local = readLocalVotes(knownSlugs);
     dispatch({ type: "local", mine: local });
     const syncStorage = (event: StorageEvent) => {
-      if (!inFlight.current && isVotesStorageEvent(event)) retry();
+      if (!inFlight.current && isVotesStorageEvent(event)) bumpReload();
     };
     window.addEventListener("storage", syncStorage);
     const get = async (url: string, cache?: RequestCache) => {
@@ -80,6 +87,7 @@ export function useGalleryVotes(slugs: readonly string[]) {
       mayHaveVoted ? get("/api/votes/me", "no-store") : {},
     ]).then(([counts, mine]) => {
       if (!controller.signal.aborted) {
+        retryAttempts.current = 0;
         const restored = validVotes(mine, knownSlugs);
         saveVotes(restored);
         dispatch({ type: "load", counts, mine: restored });
@@ -87,6 +95,30 @@ export function useGalleryVotes(slugs: readonly string[]) {
     }).catch(() => { if (!controller.signal.aborted) dispatch({ type: "unavailable" }); });
     return () => { controller.abort(); window.removeEventListener("storage", syncStorage); };
   }, [reload, knownSlugs]);
+
+  useEffect(() => {
+    if (!state.unavailable) return;
+    const onOnline = () => bumpReload();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") bumpReload();
+    };
+    window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisible);
+
+    const delay = VOTE_RETRY_DELAYS_MS[retryAttempts.current];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (delay !== undefined) {
+      timer = setTimeout(() => {
+        retryAttempts.current += 1;
+        bumpReload();
+      }, delay);
+    }
+    return () => {
+      window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisible);
+      if (timer !== undefined) clearTimeout(timer);
+    };
+  }, [state.unavailable, reload]);
 
   const vote = useCallback(async (slug: string, dir: VoteDirection) => {
     if (!state.ready || inFlight.current || state.mine[slug] && state.mine[slug] !== dir) return;

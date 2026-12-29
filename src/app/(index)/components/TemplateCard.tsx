@@ -22,12 +22,12 @@ const PROMPT_COPY_LABELS: Record<Exclude<PromptCopyKind, "mcp">, string> = {
 
 export interface TemplateCardProps {
   template: GalleryTemplate; isEager?: boolean; instantMotion?: boolean;
-  counts?: VoteCounts; myVote?: VoteDirection; votesReady?: boolean; votePending?: boolean;
-  voteError?: string; onVote?: (dir: VoteDirection) => void;
+  counts?: VoteCounts; myVote?: VoteDirection; votesReady?: boolean; votesUnavailable?: boolean; votePending?: boolean;
+  voteError?: string; onVote?: (dir: VoteDirection) => void; onRetryVotes?: () => void;
   downloadCount?: number; onDownloaded?: () => void;
 }
 export function TemplateCard({ template, isEager = false, instantMotion = false,
-  counts, myVote, votesReady = false, votePending = false, voteError, onVote,
+  counts, myVote, votesReady = false, votesUnavailable = false, votePending = false, voteError, onVote, onRetryVotes,
   downloadCount, onDownloaded }: TemplateCardProps) {
   const [copiedAction, setCopiedAction] = useState<PromptCopyKind | "template" | null>(null);
   const [copyError, setCopyError] = useState("");
@@ -133,12 +133,12 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
               const action = dir === "up" ? "Like" : "Dislike";
               // Unknown is not zero: show a dash until the counts have loaded.
               const total = counts ? ` (${counts[dir]})` : "";
-              const disabled = Boolean(myVote && !selected) || votePending || !votesReady;
+              const disabled = Boolean(myVote && !selected) || votePending || (!votesReady && !votesUnavailable);
               return <button key={dir} type="button" className="card-vote-btn"
                 disabled={disabled} aria-disabled={disabled}
-                aria-pressed={selected} onClick={() => onVote?.(dir)}
-                aria-label={selected ? `Remove your ${dir === "up" ? "like" : "dislike"} for ${template.title}${total}` : `${action} ${template.title}${total}`}
-                title={selected ? `Remove your ${dir === "up" ? "like" : "dislike"}` : myVote ? "Remove your current vote to choose again" : `${action} this template`}>
+                aria-pressed={selected} onClick={() => (votesUnavailable && !votesReady ? onRetryVotes?.() : onVote?.(dir))}
+                aria-label={votesUnavailable && !votesReady ? `Retry loading votes to ${action.toLowerCase()} ${template.title}` : selected ? `Remove your ${dir === "up" ? "like" : "dislike"} for ${template.title}${total}` : `${action} ${template.title}${total}`}
+                title={votesUnavailable && !votesReady ? "Voting unavailable — click to retry" : selected ? `Remove your ${dir === "up" ? "like" : "dislike"}` : myVote ? "Remove your current vote to choose again" : `${action} this template`}>
                 <Icon size={16} weight={selected ? "fill" : "regular"} aria-hidden="true" />
                 {counts && counts[dir] > 0 && <span aria-live="polite" aria-atomic="true">{counts[dir]}</span>}
               </button>;

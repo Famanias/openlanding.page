@@ -1,5 +1,8 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import RequestSentPage from "../../(index)/request-sent/page";
 import { handleTemplateRequest, resetRequestsStateForTest } from "./route";
 
 const ORIGIN = "https://www.openlanding.page";
@@ -97,7 +100,7 @@ describe("POST /api/requests", () => {
     expect(await res.json()).toMatchObject({ error: expect.stringContaining("famianas.dev@gmail.com") });
   });
 
-  it("supports progressive-enhancement form-urlencoded submissions with 303 redirect", async () => {
+  it("supports progressive-enhancement form-urlencoded submissions with 303 redirect to /request-sent", async () => {
     const sqlMock = vi.fn(async () => []);
     const res = await handleTemplateRequest(
       makeRequest(
@@ -107,7 +110,35 @@ describe("POST /api/requests", () => {
       { limit: allowLimit, secret: SECRET, sql: sqlMock, env: { NODE_ENV: "production" } },
     );
     expect(res.status).toBe(303);
-    expect(res.headers.get("location")).toBe(`${ORIGIN}/?request=sent#contact`);
+    expect(res.headers.get("location")).toBe(`${ORIGIN}/request-sent`);
+
+    const confirmationHtml = renderToStaticMarkup(React.createElement(RequestSentPage));
+    expect(confirmationHtml).toContain("Request received.");
+    expect(confirmationHtml).toContain("famianas.dev@gmail.com");
+  });
+
+  it("accepts 3,000-character Unicode descriptions in both JSON and URL-encoded forms while bounding oversized payloads", async () => {
+    const sqlMock = vi.fn(async () => []);
+    const unicodeIdea = "界".repeat(3000);
+
+    const jsonRes = await handleTemplateRequest(
+      makeRequest({ email: "founder@acme.com", idea: unicodeIdea }, { contentType: "json" }),
+      { limit: allowLimit, secret: SECRET, sql: sqlMock, env: { NODE_ENV: "production" } },
+    );
+    expect(jsonRes.status).toBe(200);
+
+    const formRes = await handleTemplateRequest(
+      makeRequest({ email: "founder@acme.com", idea: unicodeIdea }, { contentType: "form" }),
+      { limit: allowLimit, secret: SECRET, sql: sqlMock, env: { NODE_ENV: "production" } },
+    );
+    expect(formRes.status).toBe(303);
+    expect(formRes.headers.get("location")).toBe(`${ORIGIN}/request-sent`);
+
+    const tooLarge = await handleTemplateRequest(
+      makeRequest({ email: "founder@acme.com", idea: "a".repeat(70_000) }, { contentType: "json" }),
+      { limit: allowLimit, secret: SECRET, sql: sqlMock, env: { NODE_ENV: "production" } },
+    );
+    expect(tooLarge.status).toBe(413);
   });
 
   it("enforces rate limiting with 429 and Retry-After", async () => {

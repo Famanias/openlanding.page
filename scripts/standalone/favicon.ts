@@ -24,6 +24,8 @@ const ICO_SIGNATURE = Buffer.from([0x00, 0x00, 0x01, 0x00]);
 const OLP_CHEVRON_SIGNATURE = "M90.12,46.44,38.22,128";
 const MAX_SVG_BYTES = 16_384;
 const MAX_RASTER_BYTES = 100_000;
+// 256x256 16-bit RGBA with filter bytes is ~525 KiB; 1 MiB bounds zip-bomb expansion safely.
+const MAX_PNG_DECOMPRESSED_BYTES = 1024 * 1024;
 
 const CRC32_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -121,7 +123,7 @@ function scanHeadIconLinks(headInner: string): {
     }
     if (headInner[lt + 1] === "/") {
       const tagEnd = findTagEnd(headInner, lt);
-      if (titleEnd === -1 && /^<\/title\s*>/i.test(headInner.slice(lt, tagEnd))) {
+      if (titleEnd === -1 && /^<\/title(?:[\s/][^>]*)?>$/i.test(headInner.slice(lt, tagEnd))) {
         titleEnd = tagEnd;
       }
       pos = tagEnd;
@@ -143,7 +145,7 @@ function scanHeadIconLinks(headInner: string): {
     // <title> is RCDATA in HTML; skip its contents through </title> so link-like text is ignored.
     if (tagName === "title") {
       const closeEnd = findTitleClose(headInner, tagEnd);
-      if (titleEnd === -1 && /<\/title\s*>$/i.test(headInner.slice(tagEnd, closeEnd))) {
+      if (titleEnd === -1 && /<\/title(?:[\s/][^>]*)?>$/i.test(headInner.slice(tagEnd, closeEnd))) {
         titleEnd = closeEnd;
       }
       pos = closeEnd;
@@ -436,7 +438,9 @@ export function validateFaviconBytes(
           errors.push(`${slug}: PNG missing non-empty IDAT image data chunk`);
         } else {
           try {
-            inflateSync(Buffer.concat(idatChunks));
+            inflateSync(Buffer.concat(idatChunks), {
+              maxOutputLength: MAX_PNG_DECOMPRESSED_BYTES,
+            });
           } catch {
             errors.push(`${slug}: PNG IDAT image data failed zlib decompression`);
           }

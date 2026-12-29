@@ -61,6 +61,15 @@ describe("TemplateCard", () => {
     expect((html.slice(html.indexOf('class="card-votes"')).match(/disabled=""/g) ?? []).length).toBe(1);
     expect(html).toContain("Click again to remove");
   });
+  it("keeps vote buttons clickable to trigger retry when voting is unavailable without showing a passive banner", () => {
+    const template = TEMPLATES.find(t => t.slug === "orrery")!;
+    const loading = renderToStaticMarkup(<TemplateCard template={template} votesReady={false} votesUnavailable={false} />);
+    expect((loading.slice(loading.indexOf('class="card-votes"')).match(/disabled=""/g) ?? []).length).toBe(2);
+
+    const unavailable = renderToStaticMarkup(<TemplateCard template={template} votesReady={false} votesUnavailable={true} />);
+    expect((unavailable.slice(unavailable.indexOf('class="card-votes"')).match(/disabled=""/g) ?? []).length).toBe(0);
+    expect(unavailable).toContain('title="Voting unavailable — click to retry"');
+  });
   it("renders a video-aspect preview frame with correct live template link", () => {
     const orrery = TEMPLATES.find((t) => t.slug === "orrery")!;
     const html = renderToStaticMarkup(<TemplateCard template={orrery} isEager={true} />);

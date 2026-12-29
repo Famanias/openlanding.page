@@ -240,6 +240,64 @@ describe("r2-client", () => {
       client.putObjectHtml("calder", body, sha, undefined, { ifMatch: '"etag-1"' }),
     ).rejects.toThrow(/412/);
     expect(sentIfMatch).toBe('"etag-1"');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("reconciles ambiguous conditional putObjectHtml retries on 412 when remote SHA-256 matches, and preserves conflicts otherwise", async () => {
+    const body = "<!doctype html><html><body><h1>Calder</h1></body></html>";
+    const sha = createHash("sha256").update(body).digest("hex");
+
+    // Attempt 1 throws after committing -> Attempt 2 receives 412 -> HEAD confirms matching sha256.
+    const matchedFetch = vi
+      .fn<typeof fetch>()
+      .mockRejectedValueOnce(new Error("socket hang up"))
+      .mockResolvedValueOnce(new Response("PreconditionFailed", { status: 412 }))
+      .mockResolvedValueOnce(
+        new Response(null, {
+          status: 200,
+          headers: { etag: '"etag-committed"', "x-amz-meta-sha256": sha },
+        }),
+      );
+    const matchedClient = createR2Client(TEST_CONFIG, matchedFetch);
+    const res = await matchedClient.putObjectHtml("calder", body, sha, undefined, { ifMatch: '"etag-1"' });
+    expect(res).toEqual({ etag: '"etag-committed"' });
+    expect(matchedFetch).toHaveBeenCalledTimes(3);
+
+    // Attempt 1 returns 503 -> Attempt 2 receives 412 -> HEAD returns a different sha256 -> conflict preserved.
+    const conflictFetch = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response("unavailable", { status: 503 }))
+      .mockResolvedValueOnce(new Response("PreconditionFailed", { status: 412 }))
+      .mockResolvedValueOnce(
+        new Response(null, {
+          status: 200,
+          headers: { etag: '"etag-other"', "x-amz-meta-sha256": "f".repeat(64) },
+        }),
+      );
+    const conflictClient = createR2Client(TEST_CONFIG, conflictFetch);
+    await expect(
+      conflictClient.putObjectHtml("calder", body, sha, undefined, { ifMatch: '"etag-1"' }),
+    ).rejects.toThrow(/412/);
+  });
+
+  it("getObject returns body, etag, and sha256 atomically from the same GET response", async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        new Response("<h1>Auven</h1>", {
+          status: 200,
+          headers: { etag: '"etag-a"', "x-amz-meta-sha256": "a".repeat(64) },
+        }),
+      )
+      .mockResolvedValueOnce(new Response("Not found", { status: 404 }));
+
+    const client = createR2Client(TEST_CONFIG, fetchMock);
+    expect(await client.getObject!("auven")).toEqual({
+      text: "<h1>Auven</h1>",
+      etag: '"etag-a"',
+      sha256: "a".repeat(64),
+    });
+    expect(await client.getObject!("auven")).toBeNull();
   });
 
   it("getObjectText returns text on 200, null on 404, and throws on 500 after retries", async () => {

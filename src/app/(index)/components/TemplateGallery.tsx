@@ -116,9 +116,11 @@ export function TemplateGallery({ templates, filters, keyboardInput, votes, down
                   counts={votes.counts?.[template.slug]}
                   myVote={votes.mine[template.slug]}
                   votesReady={votes.ready}
+                  votesUnavailable={votes.unavailable}
                   votePending={Boolean(votes.pending)}
                   voteError={votes.errors[template.slug]}
                   onVote={(dir) => votes.vote(template.slug, dir)}
+                  onRetryVotes={votes.retry}
                   downloadCount={downloads?.counts?.[template.slug]}
                   onDownloaded={() => downloads?.increment(template.slug)}
                   instantMotion={keyboardInput || Boolean(filters.query)}
