@@ -41,28 +41,81 @@ export function resolveRequestAttribution(
 }
 
 export function ContributeForm({ defaultProjectType = "free" }: { defaultProjectType?: "free" | "private" } = {}) {
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = React.useState<"idle" | "submitting" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = React.useState("");
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "submitting") return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const projectType = String(formData.get("project_type") ?? "");
+    const email = String(formData.get("email") ?? "");
+    const idea = String(formData.get("idea") ?? "");
+    const heardFrom = String(formData.get("heard_from") ?? "");
+    const heardFromDetail = String(formData.get("heard_from_detail") ?? "");
+    const website = String(formData.get("website") ?? "");
+
     try {
-      const formData = new FormData(event.currentTarget);
-      const heardFrom = String(formData.get("heard_from") ?? "");
-      const projectType = String(formData.get("project_type") ?? "");
       trackAiEvent(
         "template_request_submit",
         resolveRequestAttribution(heardFrom, projectType, getSessionAiSource()),
       );
     } catch {
-      // Telemetry must never block FormSubmit submission.
+      // Telemetry must never block request submission.
+    }
+
+    setStatus("submitting");
+    setErrorMessage("");
+    try {
+      const response = await fetch("/api/requests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          project_type: projectType,
+          email,
+          idea,
+          heard_from: heardFrom,
+          heard_from_detail: heardFromDetail,
+          website,
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!response.ok || !result?.ok) {
+        throw new Error(
+          typeof result?.error === "string"
+            ? result.error
+            : "Could not send your request. Please try again or email famianas.dev@gmail.com.",
+        );
+      }
+      form.reset();
+      setStatus("sent");
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Could not send your request. Please email famianas.dev@gmail.com.",
+      );
     }
   };
 
   return (
     <form
       className="request-form"
-      action="https://formsubmit.co/famianas.dev@gmail.com"
+      action="/api/requests"
       method="POST"
       onSubmit={handleSubmit}
     >
-      <input type="hidden" name="_subject" value="New OpenLanding.page template request" />
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
+      />
       <fieldset className="request-options">
         <legend>Choose your project</legend>
         <div className="request-options-grid">
@@ -79,8 +132,11 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
           <label className="request-option">
             <input type="radio" name="project_type" value="Paid private commission" defaultChecked={defaultProjectType === "private"} />
             <span>
-              <strong>Paid private commission</strong>
-              <small>You own the code, and your design stays out of the gallery.</small>
+              <strong>Paid private commission ($50 USD–$100 USD)</strong>
+              <small>
+                Finished in 2 days max, from design to live deployment. You own the code, and your
+                design stays out of the gallery.
+              </small>
             </span>
           </label>
         </div>
@@ -127,16 +183,23 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
         maxLength={200}
         placeholder="e.g. best free MIT Next.js landing page templates"
       />
-      <button type="submit" className="primary-action">
-        <ActionLabel>Send request</ActionLabel>
+      <button type="submit" className="primary-action" disabled={status === "submitting"} aria-busy={status === "submitting"}>
+        <ActionLabel>{status === "submitting" ? "Sending…" : "Send request"}</ActionLabel>
         <ArrowUpRight size={16} aria-hidden="true" />
       </button>
+      {status === "sent" && (
+        <p className="request-privacy" role="status">
+          Request received. I&apos;ll reply to your email soon.
+        </p>
+      )}
+      {status === "error" && (
+        <p className="copy-error" role="alert">
+          {errorMessage}{" "}
+          <a href="mailto:famianas.dev@gmail.com">famianas.dev@gmail.com</a>
+        </p>
+      )}
       <p className="request-privacy">
-        Your request is sent through{" "}
-        <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">
-          FormSubmit
-        </a>{" "}
-        to our inbox.
+        Sent directly to OpenLandingPage — no third-party form broker.
       </p>
     </form>
   );

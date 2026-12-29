@@ -1,9 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { catalogIndexPath } from "../../../lib/catalog-routes";
+import { catalogIndexPath, templateDetailPath } from "../../../lib/catalog-routes";
 import { commercialPageJsonLd, type HubBreadcrumbItem } from "../../../lib/hub-json-ld";
+import { PUBLIC_TEMPLATES } from "../../../lib/seo";
 import { absoluteUrl, SITE_NAME } from "../../../lib/site";
+import { templatePath } from "../../../lib/template-routing";
 import { CatalogChrome } from "../landing-page-templates/CatalogChrome";
 import "../landing-page-templates/catalog.css";
 
@@ -67,7 +69,12 @@ const FAQ_ITEMS = [
   },
 ] as const;
 
+const SHOWCASE_SLUGS = ["hoick", "calder", "orrery", "koji"] as const;
+
 export default function HireMePage() {
+  const showcase = SHOWCASE_SLUGS
+    .map((slug) => PUBLIC_TEMPLATES.find((t) => t.slug === slug))
+    .filter((t): t is (typeof PUBLIC_TEMPLATES)[number] => Boolean(t));
   const breadcrumbs: HubBreadcrumbItem[] = [
     { name: "Home", path: "/" },
     { name: "Hire me", path: PATH },
@@ -141,6 +148,43 @@ export default function HireMePage() {
           <p className="editorial-table-source">
             Source: OpenLandingPage private commission schedule, verified December 2026.
           </p>
+        </div>
+      </section>
+
+      <section className="catalog-section" aria-labelledby="hire-proof-heading">
+        <div className="catalog-section-head">
+          <h2 id="hire-proof-heading">Live craft examples ({PUBLIC_TEMPLATES.length} shipped templates)</h2>
+          <Link href={catalogIndexPath()} className="category-links-all">
+            Inspect all {PUBLIC_TEMPLATES.length} live demos
+          </Link>
+        </div>
+        <div className="editorial-table-wrap">
+          <table className="editorial-table">
+            <thead>
+              <tr>
+                <th scope="col">Template</th>
+                <th scope="col">Industry</th>
+                <th scope="col">Stack</th>
+                <th scope="col">Links</th>
+              </tr>
+            </thead>
+            <tbody>
+              {showcase.map((item) => (
+                <tr key={item.slug}>
+                  <th scope="row">{item.title}</th>
+                  <td>{item.industry}</td>
+                  <td>{item.stack}</td>
+                  <td>
+                    <a href={templatePath(item.slug)} target="_blank" rel="noopener noreferrer">
+                      Live demo
+                    </a>
+                    {" · "}
+                    <Link href={templateDetailPath(item.slug)}>Specs</Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 

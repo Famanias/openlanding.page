@@ -1,0 +1,122 @@
+import { NextRequest } from "next/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { handleTemplateRequest, resetRequestsStateForTest } from "./route";
+
+const ORIGIN = "https://www.openlanding.page";
+const SECRET = "test-secret-key-at-least-32-bytes-long";
+
+function makeRequest(
+  body: Record<string, string>,
+  options: { origin?: string; contentType?: "json" | "form" } = {},
+) {
+  const isForm = options.contentType === "form";
+  const raw = isForm ? new URLSearchParams(body).toString() : JSON.stringify(body);
+  return new NextRequest(`${ORIGIN}/api/requests`, {
+    method: "POST",
+    headers: {
+      origin: options.origin ?? ORIGIN,
+      "content-type": isForm ? "application/x-www-form-urlencoded" : "application/json",
+    },
+    body: raw,
+  });
+}
+
+const allowLimit = async () => ({ success: true, reset: Date.now() + 60_000 });
+
+beforeEach(() => {
+  resetRequestsStateForTest();
+});
+
+describe("POST /api/requests", () => {
+  it("rejects cross-origin and invalid payloads", async () => {
+    const cross = await handleTemplateRequest(
+      makeRequest({ email: "a@b.com", idea: "Landing page" }, { origin: "https://evil.example" }),
+      { limit: allowLimit, secret: SECRET, sql: null },
+    );
+    expect(cross.status).toBe(403);
+
+    const badEmail = await handleTemplateRequest(
+      makeRequest({ email: "not-an-email", idea: "Landing page" }),
+      { limit: allowLimit, secret: SECRET, sql: null },
+    );
+    expect(badEmail.status).toBe(400);
+
+    const emptyIdea = await handleTemplateRequest(
+      makeRequest({ email: "founder@acme.com", idea: "   " }),
+      { limit: allowLimit, secret: SECRET, sql: null },
+    );
+    expect(emptyIdea.status).toBe(400);
+  });
+
+  it("persists valid JSON requests to Neon and optionally notifies Resend", async () => {
+    const sqlMock = vi.fn(async () => []);
+    const fetchMock = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ id: "re_1" }), { status: 200 }));
+
+    const res = await handleTemplateRequest(
+      makeRequest({
+        project_type: "Paid private commission",
+        email: "founder@acme.com",
+        idea: "Custom SaaS landing page for Acme.",
+        heard_from: "claude",
+        heard_from_detail: "best nextjs templates",
+      }),
+      {
+        limit: allowLimit,
+        secret: SECRET,
+        sql: sqlMock,
+        fetchImpl: fetchMock,
+        env: { NODE_ENV: "production", RESEND_API_KEY: "re_test_key" },
+      },
+    );
+
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true });
+    expect(sqlMock).toHaveBeenCalledTimes(2); // DDL once + INSERT
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://api.resend.com/emails");
+  });
+
+  it("silently drops honeypot spam without calling DB, limiter, or Resend", async () => {
+    const sqlMock = vi.fn(async () => []);
+    const limitMock = vi.fn(allowLimit);
+    const res = await handleTemplateRequest(
+      makeRequest({ email: "bot@spam.io", idea: "Buy stuff", website: "http://spam.io" }),
+      { limit: limitMock, secret: SECRET, sql: sqlMock, env: { NODE_ENV: "production" } },
+    );
+    expect(res.status).toBe(200);
+    expect(sqlMock).not.toHaveBeenCalled();
+    expect(limitMock).not.toHaveBeenCalled();
+  });
+
+  it("fails closed with 503 in production if neither DB nor email delivery succeeds", async () => {
+    const res = await handleTemplateRequest(
+      makeRequest({ email: "founder@acme.com", idea: "Landing page" }),
+      { limit: allowLimit, secret: SECRET, sql: null, env: { NODE_ENV: "production" } },
+    );
+    expect(res.status).toBe(503);
+    expect(await res.json()).toMatchObject({ error: expect.stringContaining("famianas.dev@gmail.com") });
+  });
+
+  it("supports progressive-enhancement form-urlencoded submissions with 303 redirect", async () => {
+    const sqlMock = vi.fn(async () => []);
+    const res = await handleTemplateRequest(
+      makeRequest(
+        { project_type: "Free gallery template", email: "dev@example.com", idea: "Observatory landing page" },
+        { contentType: "form" },
+      ),
+      { limit: allowLimit, secret: SECRET, sql: sqlMock, env: { NODE_ENV: "production" } },
+    );
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toBe(`${ORIGIN}/?request=sent#contact`);
+  });
+
+  it("enforces rate limiting with 429 and Retry-After", async () => {
+    const blocked = vi.fn(async () => ({ success: false, reset: Date.now() + 30_000 }));
+    const res = await handleTemplateRequest(
+      makeRequest({ email: "founder@acme.com", idea: "Landing page" }),
+      { limit: blocked, secret: SECRET, sql: null },
+    );
+    expect(res.status).toBe(429);
+    expect(res.headers.get("retry-after")).toBeTruthy();
+  });
+});

@@ -6,17 +6,19 @@ Upstash Redis remains untouched for rate limits, votes, and hot aggregate downlo
 
 ## Migration Runbook
 
-Apply the single idempotent schema migration once per Neon database:
+Apply the idempotent schema migrations once per Neon database:
 
 ```bash
 psql "$DATABASE_URL" -f db/migrations/001_users_downloads_utms.sql
+psql "$DATABASE_URL" -f db/migrations/002_template_requests.sql
 ```
 
 This creates:
 - `users` (with nullable `UNIQUE email_normalized` and atomic first/last UTM + AI attribution columns)
 - `user_identities` (composite PK `(provider, provider_user_id)`)
 - `download_events` (including `roas_synced_at`, `roas_sync_attempts`, and `roas_sync_error`)
-- 7 targeted indexes
+- `template_requests` (free gallery requests & paid private commission leads submitted via `POST /api/requests`)
+- 8 targeted indexes
 
 ## Environment Variables
 
@@ -25,6 +27,8 @@ This creates:
 | `DATABASE_URL` | Optional | unset (silent no-op) | Neon Postgres connection string (`postgresql://...`) |
 | `ROAS_INGEST_URL` | Optional | unset (disabled) | `whop-roas-tracker` base URL or full `/api/ingest/lead-utm` endpoint |
 | `ROAS_INGEST_KEY` | Optional | unset (disabled) | Shared ingest secret sent as `X-Ingest-Key` |
+| `RESEND_API_KEY` | Optional | unset (disabled) | Optional Resend API key for forwarding `/api/requests` email alerts |
+| `REQUEST_NOTIFY_EMAIL` | Optional | `famianas.dev@gmail.com` | Recipient for `/api/requests` Resend alerts |
 
 ## Graceful Degradation
 
