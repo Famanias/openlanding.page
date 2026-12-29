@@ -10,6 +10,8 @@ import {
   resolveR2ConfigFromEnv,
   resolveSafeLocalHtmlPath,
 } from "../src/lib/downloads/storage";
+import { clearR2SnapshotMeta, readR2SnapshotMeta } from "./fetch-imported-html";
+import { enableTemplateDownload } from "./standalone/config";
 import { loadLocalEnv } from "./standalone/env";
 import { validateWatermarkedDocument } from "./standalone/watermark";
 
@@ -129,11 +131,29 @@ export async function syncDownloadsToR2(
     }
 
     const digest = createHash("sha256").update(buffer).digest("hex");
+    let ifMatch: string | undefined;
     if (!options.force) {
       const head = await options.client.headObject(slug);
       if (head.exists && head.sha256?.toLowerCase() === digest) {
         skipped.push(slug);
         return;
+      }
+      const meta = readR2SnapshotMeta(filePath);
+      if (meta && head.exists) {
+        const shaMismatch =
+          meta.baseSha256 &&
+          head.sha256 &&
+          head.sha256.toLowerCase() !== meta.baseSha256.toLowerCase();
+        const etagMismatch = meta.baseEtag && head.etag && head.etag !== meta.baseEtag;
+        if (shaMismatch || etagMismatch) {
+          failures.push(
+            `${slug}: stale local snapshot (R2 changed since fetch; run "bun run downloads:fetch-imported -- --force" or pass --force)`,
+          );
+          return;
+        }
+      }
+      if (head.exists && head.etag) {
+        ifMatch = head.etag;
       }
     }
 
@@ -143,7 +163,12 @@ export async function syncDownloadsToR2(
       return;
     }
 
-    await options.client.putObjectHtml(slug, buffer, digest);
+    if (ifMatch) {
+      await options.client.putObjectHtml(slug, buffer, digest, undefined, { ifMatch });
+    } else {
+      await options.client.putObjectHtml(slug, buffer, digest);
+    }
+    clearR2SnapshotMeta(filePath);
     uploaded.push(slug);
     logger.log(`uploaded ${slug}.html (${buffer.byteLength} bytes)`);
   });
@@ -220,6 +245,13 @@ async function main(): Promise<void> {
   if (parsed.verify) {
     console.log(`downloads:sync --verify ok (${result.verified.length} templates verified)`);
   } else {
+    if (!parsed.dryRun) {
+      for (const slug of result.uploaded) {
+        if (enableTemplateDownload(slug, process.cwd())) {
+          console.log(`downloads:sync: enabled hasDownload: true for ${slug}`);
+        }
+      }
+    }
     const prefix = parsed.dryRun ? "downloads:sync [dry-run]" : "downloads:sync";
     console.log(`${prefix}: ${result.uploaded.length} uploaded, ${result.skipped.length} unchanged`);
   }

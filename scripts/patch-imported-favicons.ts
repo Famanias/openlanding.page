@@ -1,8 +1,10 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html";
 import { resolveLocalDownloadsDir } from "../src/lib/downloads/storage";
+import { readR2SnapshotMeta, writeR2SnapshotMeta } from "./fetch-imported-html";
 import { loadLocalEnv } from "./standalone/env";
 import {
   resolveImportedFavicon,
@@ -100,9 +102,18 @@ export function patchImportedFavicons(options?: PatchImportedOptions): PatchImpo
       fs.existsSync(localFile) && fs.readFileSync(localFile, "utf8") === watermarked;
     const cacheMatches = originalHtml === watermarked;
 
+    // Preserve pre-patch R2 snapshot ancestry so sync-downloads-r2 rejects stale overwrites.
+    const baseMeta =
+      readR2SnapshotMeta(cacheFile) ??
+      readR2SnapshotMeta(localFile) ?? {
+        baseSha256: createHash("sha256").update(originalHtml, "utf8").digest("hex"),
+      };
+
     // Always keep BOTH .local-downloads/<slug>.html and .openlanding-page/imported-html/<slug>.html in sync.
     writeAtomic(localFile, watermarked);
     writeAtomic(cacheFile, watermarked);
+    writeR2SnapshotMeta(localFile, baseMeta);
+    writeR2SnapshotMeta(cacheFile, baseMeta);
 
     if (cacheMatches && localMatches) {
       unchanged.push(slug);

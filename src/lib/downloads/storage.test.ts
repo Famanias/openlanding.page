@@ -91,13 +91,23 @@ describe("downloads storage", () => {
     });
   });
 
-  it("resolves local downloads directory from env or default", () => {
+  it("resolves local downloads directory from env or default and blocks public/", () => {
     expect(resolveLocalDownloadsDir("/repo", {})).toBe(
       path.resolve("/repo", ".local-downloads"),
     );
     expect(
       resolveLocalDownloadsDir("/repo", { DOWNLOADS_LOCAL_DIR: "custom-dl" }),
     ).toBe(path.resolve("/repo", "custom-dl"));
+
+    for (const bad of ["public", "public/downloads", "public/bundles", "../repo/public/tmp"]) {
+      expect(
+        () => resolveLocalDownloadsDir("/repo", { DOWNLOADS_LOCAL_DIR: bad }),
+        bad,
+      ).toThrow(DownloadsStorageConfigError);
+    }
+    expect(
+      resolveLocalDownloadsDir("/repo", { DOWNLOADS_LOCAL_DIR: "public/downloads" }, { allowPublic: true }),
+    ).toBe(path.resolve("/repo", "public/downloads"));
   });
 
   it("rejects traversal, malformed slugs, and escaping symlinks in resolveSafeLocalHtmlPath", () => {

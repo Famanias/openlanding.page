@@ -5,7 +5,7 @@ import {
   resolveLocalDownloadsDir,
   resolveR2ConfigFromEnv,
 } from "../src/lib/downloads/storage";
-import { selectSlugs } from "./standalone/config";
+import { enableTemplateDownload, selectSlugs } from "./standalone/config";
 import { loadLocalEnv } from "./standalone/env";
 import { exportTemplate } from "./standalone/export";
 import { syncDownloadsToR2 } from "./sync-downloads-r2";
@@ -22,6 +22,8 @@ export function parseExportCliArgs(
   list: boolean;
   upload: boolean;
   allowPublic: boolean;
+  enableDownload: boolean;
+  explicitOutput: boolean;
   output: string;
   selectorArgs: string[];
 } {
@@ -36,6 +38,7 @@ export function parseExportCliArgs(
   const list = takeFlag("--list");
   const upload = takeFlag("--upload");
   const allowPublic = takeFlag("--allow-public");
+  const enableDownload = takeFlag("--enable-download");
 
   const outputIndex = args.indexOf("--output");
   if (
@@ -45,10 +48,10 @@ export function parseExportCliArgs(
     throw new Error("--output requires a directory");
   }
 
-  const output =
-    outputIndex === -1
-      ? resolveLocalDownloadsDir(cwd)
-      : path.resolve(cwd, args.splice(outputIndex, 2)[1] ?? "");
+  const explicitOutput = outputIndex !== -1;
+  const output = explicitOutput
+    ? path.resolve(cwd, args.splice(outputIndex, 2)[1] ?? "")
+    : resolveLocalDownloadsDir(cwd, process.env, { allowPublic });
 
   if (!allowPublic && isInsideDir(output, path.resolve(cwd, "public"))) {
     throw new Error(
@@ -56,12 +59,12 @@ export function parseExportCliArgs(
     );
   }
 
-  return { list, upload, allowPublic, output, selectorArgs: args };
+  return { list, upload, allowPublic, enableDownload, explicitOutput, output, selectorArgs: args };
 }
 
 async function main() {
   loadLocalEnv();
-  const { list, upload, output, selectorArgs } = parseExportCliArgs(
+  const { list, upload, enableDownload, explicitOutput, output, selectorArgs } = parseExportCliArgs(
     process.argv.slice(2),
   );
   const slugs = selectSlugs(selectorArgs, { outputDirectory: output });
@@ -93,6 +96,14 @@ async function main() {
     console.log(
       `downloads:upload: ${result.uploaded.length} uploaded, ${result.skipped.length} unchanged`,
     );
+  }
+
+  if (!explicitOutput || upload || enableDownload) {
+    for (const slug of slugs) {
+      if (enableTemplateDownload(slug, process.cwd())) {
+        console.log(`export:templates: enabled hasDownload: true for ${slug}`);
+      }
+    }
   }
 }
 

@@ -32,6 +32,43 @@ export interface FetchImportedHtmlResult {
   fallbackUsed: boolean;
 }
 
+export interface R2SnapshotMeta {
+  baseSha256?: string;
+  baseEtag?: string;
+}
+
+export function r2SnapshotMetaPath(htmlFilePath: string): string {
+  return `${htmlFilePath}.r2meta.json`;
+}
+
+export function readR2SnapshotMeta(htmlFilePath: string): R2SnapshotMeta | null {
+  const metaPath = r2SnapshotMetaPath(htmlFilePath);
+  if (!fs.existsSync(metaPath)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(metaPath, "utf8")) as Record<string, unknown>;
+    const baseSha256 = typeof parsed.baseSha256 === "string" && parsed.baseSha256.trim()
+      ? parsed.baseSha256.trim().toLowerCase()
+      : undefined;
+    const baseEtag = typeof parsed.baseEtag === "string" && parsed.baseEtag.trim()
+      ? parsed.baseEtag.trim()
+      : undefined;
+    return baseSha256 || baseEtag ? { baseSha256, baseEtag } : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeR2SnapshotMeta(htmlFilePath: string, meta: R2SnapshotMeta): void {
+  const metaPath = r2SnapshotMetaPath(htmlFilePath);
+  fs.mkdirSync(path.dirname(metaPath), { recursive: true });
+  writeAtomic(metaPath, `${JSON.stringify(meta)}\n`);
+}
+
+export function clearR2SnapshotMeta(htmlFilePath: string): void {
+  const metaPath = r2SnapshotMetaPath(htmlFilePath);
+  if (fs.existsSync(metaPath)) fs.unlinkSync(metaPath);
+}
+
 function hasLocalCopy(slug: ImportedHtmlSlug, cwd: string, env: DownloadsEnv): boolean {
   const dirs = [
     ...(env.DOWNLOADS_LOCAL_DIR?.trim() ? [resolveLocalDownloadsDir(cwd, env)] : []),
@@ -117,12 +154,17 @@ export async function fetchImportedHtmlFromR2(
       nextIndex += 1;
 
       const targetPath = path.join(cacheDir, `${slug}.html`);
+      let head = null;
       if (!options?.force && fs.existsSync(targetPath)) {
         const localSha = createHash("sha256")
           .update(fs.readFileSync(targetPath))
           .digest("hex");
-        const head = await client.headObject(slug);
+        head = await client.headObject(slug);
         if (head.exists && head.sha256?.toLowerCase() === localSha) {
+          writeR2SnapshotMeta(targetPath, {
+            baseSha256: localSha,
+            ...(head.etag ? { baseEtag: head.etag } : {}),
+          });
           skipped.push(slug);
           continue;
         }
@@ -132,7 +174,15 @@ export async function fetchImportedHtmlFromR2(
       if (html === null) {
         throw new Error(`Missing imported-HTML object "${slug}" in private R2 bucket.`);
       }
+      if (!head) {
+        head = await client.headObject(slug);
+      }
+      const downloadedSha = createHash("sha256").update(html, "utf8").digest("hex");
       writeAtomic(targetPath, html);
+      writeR2SnapshotMeta(targetPath, {
+        baseSha256: downloadedSha,
+        ...(head.etag ? { baseEtag: head.etag } : {}),
+      });
       downloaded.push(slug);
     }
   });

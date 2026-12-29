@@ -225,6 +225,23 @@ describe("r2-client", () => {
     expect(auth).toMatch(/Signature=[a-f0-9]{64}$/);
   });
 
+  it("sends If-Match on conditional putObjectHtml and throws precondition error on 412", async () => {
+    let sentIfMatch: string | null = null;
+    const fetchMock = vi.fn<typeof fetch>(async (_input, init) => {
+      sentIfMatch = new Headers(init?.headers).get("if-match");
+      return new Response("PreconditionFailed", { status: 412 });
+    });
+
+    const body = "<!doctype html><html><body><h1>Calder</h1></body></html>";
+    const sha = createHash("sha256").update(body).digest("hex");
+    const client = createR2Client(TEST_CONFIG, fetchMock);
+
+    await expect(
+      client.putObjectHtml("calder", body, sha, undefined, { ifMatch: '"etag-1"' }),
+    ).rejects.toThrow(/412/);
+    expect(sentIfMatch).toBe('"etag-1"');
+  });
+
   it("getObjectText returns text on 200, null on 404, and throws on 500 after retries", async () => {
     const fetchMock = vi
       .fn<typeof fetch>()

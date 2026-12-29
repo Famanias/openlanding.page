@@ -35,6 +35,7 @@ export interface R2Client {
     body: Buffer | string,
     sha256Hex: string,
     signal?: AbortSignal,
+    options?: { ifMatch?: string },
   ): Promise<void>;
   presignGetUrl(slug: string, now?: Date): string;
 }
@@ -351,6 +352,7 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
       body: Buffer | string,
       sha256HexInput: string,
       signal?: AbortSignal,
+      options?: { ifMatch?: string },
     ): Promise<void> {
       const normalizedSha = sha256HexInput.trim().toLowerCase();
       if (!SHA256_HEX_RE.test(normalizedSha)) {
@@ -359,6 +361,7 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
       const { url, canonicalUri } = resolveObjectUrl(config, slug);
       const payload: BodyInit =
         typeof body === "string" ? body : new Uint8Array(body);
+      const ifMatch = options?.ifMatch?.trim();
 
       const response = await fetchWithRetry(
         fetchImpl,
@@ -379,6 +382,7 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
               "x-amz-meta-sha256": normalizedSha,
               "x-amz-meta-slug": slug,
               "x-amz-meta-watermarked": "true",
+              ...(ifMatch ? { "if-match": ifMatch } : {}),
             },
           }),
           body: payload,
@@ -387,6 +391,11 @@ export function createR2Client(config: R2Config, fetchImpl: typeof fetch = fetch
         signal,
       );
 
+      if (response.status === 412) {
+        throw new Error(
+          `R2 PUT precondition failed (412) for "${slug}": remote object changed concurrently.`,
+        );
+      }
       if (!response.ok) {
         throw new Error(`R2 PUT failed for "${slug}" with status ${response.status}.`);
       }

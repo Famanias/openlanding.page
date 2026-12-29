@@ -21,12 +21,20 @@ const SAMPLE_HTML = `<!DOCTYPE html>
 
 describe("patchImportedFavicons", () => {
   let tmpDir: string;
+  let originalDownloadsLocalDir: string | undefined;
 
   beforeEach(() => {
+    originalDownloadsLocalDir = process.env.DOWNLOADS_LOCAL_DIR;
+    delete process.env.DOWNLOADS_LOCAL_DIR;
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "patch-imported-test-"));
   });
 
   afterEach(() => {
+    if (originalDownloadsLocalDir === undefined) {
+      delete process.env.DOWNLOADS_LOCAL_DIR;
+    } else {
+      process.env.DOWNLOADS_LOCAL_DIR = originalDownloadsLocalDir;
+    }
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 

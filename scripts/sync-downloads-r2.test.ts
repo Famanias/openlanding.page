@@ -7,7 +7,7 @@ import type { R2Client } from "../src/lib/downloads/r2-client";
 import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html";
 import { watermarkHtml } from "./standalone/watermark";
 import { syncDownloadsToR2 } from "./sync-downloads-r2";
-import { fetchImportedHtmlFromR2 } from "./fetch-imported-html";
+import { fetchImportedHtmlFromR2, writeR2SnapshotMeta } from "./fetch-imported-html";
 
 const tempDirs: string[] = [];
 
@@ -103,6 +103,44 @@ describe("syncDownloadsToR2", () => {
 
     expect(result.uploaded).toEqual(["calder"]);
     expect(client.putObjectHtml).toHaveBeenCalledTimes(1);
+  });
+
+  it("refuses stale snapshot overwrite when remote R2 object drifted unless force is set, and sends If-Match on live overwrite", async () => {
+    const dir = makeTempDir("olp-stale-");
+    const patchedHtml = makeValidHtml("calder", "Calder Patched");
+    const filePath = path.join(dir, "calder.html");
+    writeFileSync(filePath, patchedHtml, "utf8");
+    writeR2SnapshotMeta(filePath, { baseSha256: "1".repeat(64), baseEtag: '"etag-old"' });
+
+    const client: R2Client = {
+      headObject: vi.fn(async () => ({
+        exists: true,
+        contentLength: 500,
+        contentType: "text/html; charset=utf-8",
+        etag: '"etag-newer"',
+        sha256: "2".repeat(64),
+      })),
+      getObjectText: vi.fn(),
+      putObjectHtml: vi.fn(async () => {}),
+      presignGetUrl: vi.fn(),
+    };
+
+    await expect(
+      syncDownloadsToR2({ fromDir: dir, slugs: ["calder"], client }),
+    ).rejects.toThrow(/stale local snapshot/i);
+    expect(client.putObjectHtml).not.toHaveBeenCalled();
+
+    // Matching ancestry succeeds and passes If-Match from the HEAD response.
+    writeR2SnapshotMeta(filePath, { baseSha256: "2".repeat(64), baseEtag: '"etag-newer"' });
+    const ok = await syncDownloadsToR2({ fromDir: dir, slugs: ["calder"], client });
+    expect(ok.uploaded).toEqual(["calder"]);
+    expect(client.putObjectHtml).toHaveBeenCalledWith(
+      "calder",
+      expect.any(Buffer),
+      sha256(patchedHtml),
+      undefined,
+      { ifMatch: '"etag-newer"' },
+    );
   });
 
   it("rejects unwatermarked HTML before calling putObjectHtml", async () => {

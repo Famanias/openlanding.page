@@ -30,12 +30,27 @@ function bucketKey(slug: string, env: DownloadsEnv): string {
   return buildObjectKey(slug, env.R2_KEY_PREFIX?.trim() || "downloads");
 }
 
+function isInsideDir(targetPath: string, parentDir: string): boolean {
+  const rel = path.relative(path.resolve(parentDir), path.resolve(targetPath));
+  return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+}
+
 export function resolveLocalDownloadsDir(
   cwd: string = process.cwd(),
   env: DownloadsEnv = process.env,
+  options?: { allowPublic?: boolean },
 ): string {
   const configured = env.DOWNLOADS_LOCAL_DIR?.trim();
-  return configured ? path.resolve(cwd, configured) : path.resolve(cwd, ".local-downloads");
+  const resolved = configured
+    ? path.resolve(cwd, configured)
+    : path.resolve(cwd, ".local-downloads");
+
+  if (!options?.allowPublic && isInsideDir(resolved, path.resolve(cwd, "public"))) {
+    throw new DownloadsStorageConfigError(
+      `Refusing to use DOWNLOADS_LOCAL_DIR inside public/ (${resolved}): static assets bypass auth gating.`,
+    );
+  }
+  return resolved;
 }
 
 export function resolveR2ConfigFromEnv(
