@@ -25,9 +25,9 @@ it("loads the Cloudflare beacon once, and only on the real site", () => {
   expect(added).toHaveLength(1);
   expect(added[0]).toMatchObject({ type: "module", src: "https://static.cloudflareinsights.com/beacon.min.js" });
   // No "spa": false, because the beacon itself counts page changes inside the app.
-  expect(JSON.parse(added[0]["data-cf-beacon"])).toEqual({ token: "ecb8fe5454ba41d7b59ba3766f3e8265" });
+  expect(JSON.parse(added[0]["data-cf-beacon"])).toEqual({ token: "bf3506a4fa004918ac975ade6039a5cd" });
 
-  for (const origin of ["http://localhost:3000", "https://preview.openlanding.page", "https://openlanding-trial-test.haratayo.workers.dev"]) {
+  for (const origin of ["http://localhost:3000", "https://preview.openlanding.page", "https://openlanding-trial-test.famianas.workers.dev"]) {
     expect(visit(origin), origin).toHaveLength(0);
   }
 });

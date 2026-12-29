@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CLOUDFLARE_ACCOUNT_ID: 62381eb928b16fdc8781f8f4fc45ab0e
+  CLOUDFLARE_ACCOUNT_ID: f0abf013f8b5712e1a265a674ff43bb6
 
 jobs:
   publish:
@@ -74,8 +74,8 @@ jobs:
       - name: Build
         env:
           # Both are public: every visitor's browser gets them.
-          NEXT_PUBLIC_COMMUNITY_API_URL: https://openlanding-community.haratayo.workers.dev
-          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 0x4AAAAAAGC0ltKOJTiumrq-
+          NEXT_PUBLIC_COMMUNITY_API_URL: https://openlanding-community.famianas.workers.dev
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 0x4AAAAAAHGqjzjglEEUO41N
           GITHUB_TOKEN: ${{ github.token }} # Read only, for the star count.
         run: bun run cf:build
 
