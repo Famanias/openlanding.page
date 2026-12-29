@@ -49,11 +49,11 @@ Create or select a Variable Collection named **`Löyly & Alder Tokens`**, then c
 ### Font Family Variables (`create_font_family_variable`)
 | Variable Name | CSS Token | Primary Family | Source |
 |---|---|---|---|
-| `Font / Display` | `--font-display` | `var(--font-display)` | Fallback: `var(--font-crimson-pro), Crimson Pro, Georgia, serif` |
-| `Font / Sans` | `--font-sans` | `var(--font-sans)` | Fallback: `Sora, system-ui, sans-serif` |
-| `Font / Mono` | `--font-mono` | `var(--font-mono)` | Fallback: `var(--font-inconsolata), Inconsolata, ui-monospace, monospace` |
 | `Font / Crimson Pro` | `--font-crimson-pro` | `Crimson Pro` | Google Font: `Crimson Pro` |
 | `Font / Inconsolata` | `--font-inconsolata` | `Inconsolata` | Google Font: `Inconsolata` |
+| `Font / Display` | `--font-display` | `Crimson Pro` | Google Font: `Crimson Pro` |
+| `Font / Sans` | `--font-sans` | `Sora` | Fallback: `system-ui, sans-serif` |
+| `Font / Mono` | `--font-mono` | `Inconsolata` | Google Font: `Inconsolata` |
 
 ### Size Variables (`create_size_variable`)
 | Variable Name | CSS Token | Value | Mode |
@@ -101,5 +101,5 @@ Build all text, headings, buttons, links, cards, and forms as **native editable 
 
 Keep every custom-code block under Webflow's 50,000-character limit (pre-chunked at 45000 chars in the manifest). Apply head styles and footer runtime bridges via `data_scripts_tool` > `set_page_freeform_code`:
 
-- **Löyly & Alder Scoped Styles** (`lylyalder-styles-1`, placement: `head`, 12010 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
+- **Löyly & Alder Scoped Styles** (`lylyalder-styles-1`, placement: `head`, 12038 / 45000 chars): Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.
 - **Löyly & Alder Interactive Runtime Bridge** (`lylyalder-runtime-1`, placement: `footer`, 277 / 45000 chars): Loads motion in page footer custom code with prefers-reduced-motion guard. It does not include this template's own scene or scroll controllers: take those scripts from the standalone HTML export, or use a still image in their place.
