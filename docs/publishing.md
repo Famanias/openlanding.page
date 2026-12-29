@@ -33,12 +33,12 @@ In almost every case visitors still get the version from before. Open the failed
 | `Visitors are split between versions` | Someone gave two versions a share. In Cloudflare, give one of them 100%, then re-run. |
 | Anything about the network or a time-out | Choose **Re-run all jobs**. |
 
-Do not cancel a run during the **Publish, check the live site, go back if it fails** step. If that happens before the check is done, visitors keep the previous version. After it, they have the checked new version, but without the last short check. Look at the site and re-run it. Canceling the final **Notify IndexNow** step is safe.
+Do not cancel a run during the **Publish, check the live site, go back if it fails** step. If that happens before the check is done, visitors keep the previous version. After it, they have the checked new version, but without the last short check. Look at the site and re-run it. Canceling the separate **notify-indexnow** job is safe (it runs outside the `publish` concurrency lock).
 
 ## Go back by hand
 
 1. On GitHub, choose **Actions > Publish > ... > Disable workflow**, so that no new run starts.
-2. Under **Actions**, check that no Publish run is in progress or waiting. A run that is still going could undo your go-back. Wait for it, or cancel it if it has not reached **Publish, check the live site, go back if it fails** (or if it has already moved on to **Notify IndexNow**).
+2. Under **Actions**, check that no Publish run is in progress or waiting. A run that is still going could undo your go-back. Wait for it, or cancel it if it has not reached **Publish, check the live site, go back if it fails** (or if it has already moved on to **notify-indexnow**).
 3. In Cloudflare, open **Workers & Pages > openlanding-site > Deployments**.
 4. Find the version that worked. Its tag is the start of the commit it was built from. Choose **Rollback** in its menu.
 5. Undo the bad change on `master`.

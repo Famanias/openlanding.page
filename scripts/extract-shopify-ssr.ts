@@ -10,6 +10,7 @@ import {
   type ShopifySsrSnapshot,
 } from "../src/lib/shopify/standalone-html";
 import { loadOrBuildWebflowManifest } from "../src/lib/webflow/loader";
+import { resolveRouteDir } from "./template-files";
 
 type WebflowAssets = NonNullable<Parameters<typeof extractFromHtmlDocument>[2]>;
 
@@ -18,7 +19,8 @@ function loadFromNextSsr(
   assets: WebflowAssets = [],
   cwd = process.cwd()
 ): ExtractedStandaloneTemplate | null {
-  const ssrHtmlPath = path.join(cwd, ".next", "server", "app", `${slug}.html`);
+  const routeDir = resolveRouteDir(slug);
+  const ssrHtmlPath = path.join(cwd, ".next", "server", "app", `${routeDir}.html`);
   if (!fs.existsSync(ssrHtmlPath)) return null;
 
   let rawHtml: string;
@@ -27,6 +29,7 @@ function loadFromNextSsr(
   } catch {
     return null;
   }
+  if (rawHtml.includes("Offline CI fixture")) return null;
 
   const nextRoot = path.resolve(cwd, ".next");
   const cssParts: string[] = [];
@@ -53,7 +56,10 @@ function loadFromNextSsr(
   const extractedCss = cssParts.length > 0 ? cssParts.join("\n\n") : null;
   const extracted = extractFromHtmlDocument(rawHtml, extractedCss, assets);
   if (!extracted) return null;
-  if (extracted.contentSections.length === 0 && (!extracted.fallbackBodyHtml || extracted.fallbackBodyHtml.length < 1500)) {
+  const hasStageMarkup =
+    Boolean(extracted.fallbackBodyHtml) &&
+    (extracted.fallbackBodyHtml!.length >= 1500 || /<canvas\b/i.test(extracted.fallbackBodyHtml!));
+  if (extracted.contentSections.length === 0 && !hasStageMarkup) {
     return null;
   }
   return extracted;
@@ -76,6 +82,7 @@ function loadFromStandaloneDownload(
   } catch {
     return null;
   }
+  if (raw.includes("Offline CI fixture")) return null;
 
   const styleBlocks = [...raw.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
     .map((m) => m[1].trim())
@@ -88,17 +95,28 @@ function loadFromStandaloneDownload(
 const outDir = path.join(process.cwd(), "public", "copy", "shopify-ssr");
 fs.mkdirSync(outDir, { recursive: true });
 
+const requestedSlugs = new Set(process.argv.slice(2).filter((arg) => !arg.startsWith("--")));
+const targets =
+  requestedSlugs.size > 0
+    ? PUBLIC_TEMPLATES.filter((t) => requestedSlugs.has(t.slug))
+    : PUBLIC_TEMPLATES;
+
 let written = 0;
 let unchanged = 0;
 const failures: string[] = [];
 
-for (const template of PUBLIC_TEMPLATES) {
+for (const template of targets) {
   const slug = template.slug;
   const webflow = loadOrBuildWebflowManifest(slug);
   const assets = webflow?.assets ?? [];
   const extracted = loadFromNextSsr(slug, assets) ?? loadFromStandaloneDownload(slug, assets);
 
   if (!extracted || (extracted.contentSections.length === 0 && !extracted.fallbackBodyHtml)) {
+    // Keep an already-committed snapshot when running offline without imported R2 HTML.
+    if (requestedSlugs.size === 0 && fs.existsSync(path.join(outDir, `${slug}.json`))) {
+      unchanged += 1;
+      continue;
+    }
     failures.push(slug);
     continue;
   }

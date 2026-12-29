@@ -8,6 +8,7 @@ import { SITE_URL } from "../src/lib/site";
 import { loadOrBuildWebflowManifest } from "../src/lib/webflow/loader";
 import { buildShopifyVendorChunks, VENDOR_CHUNKS, type VendorBuildMeta } from "./shopify-runtime/build-vendors";
 import { shopifyNextAdapters } from "./shopify-runtime/next-adapters";
+import { resolveRouteDir } from "./template-files";
 
 export interface ShopifyRuntimeEntry {
   slug: string;
@@ -37,9 +38,10 @@ const RUNTIME_OUT_DIR = path.join(process.cwd(), "public", "copy", "shopify-runt
 const VENDOR_OUT_DIR = path.join(RUNTIME_OUT_DIR, "vendor");
 
 function findReactEntry(slug: string): string | null {
+  const routeDir = resolveRouteDir(slug);
   const candidates = [
-    path.join(process.cwd(), "src", "app", `(${slug})`, slug, "page.tsx"),
-    path.join(process.cwd(), "src", "app", `(${slug})`, "page.tsx"),
+    path.join(process.cwd(), "src", "app", `(${routeDir})`, routeDir, "page.tsx"),
+    path.join(process.cwd(), "src", "app", `(${routeDir})`, "page.tsx"),
   ];
   for (const c of candidates) {
     if (fs.existsSync(c)) return c;
@@ -275,10 +277,14 @@ export async function runBuildShopifyRuntimes(targetSlugs?: string[]): Promise<S
 
   const manifestPath = path.join(RUNTIME_OUT_DIR, "manifest.json");
   let existingTemplates: Record<string, ShopifyRuntimeEntry> = {};
-  if (targetSlugs && targetSlugs.length > 0 && fs.existsSync(manifestPath)) {
+  if (fs.existsSync(manifestPath)) {
     try {
       const prev = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as ShopifyRuntimeManifestFile;
-      existingTemplates = prev.templates ?? {};
+      for (const [slug, entry] of Object.entries(prev.templates ?? {})) {
+        if (fs.existsSync(path.join(RUNTIME_OUT_DIR, `${slug}.js`))) {
+          existingTemplates[slug] = entry;
+        }
+      }
     } catch {
       existingTemplates = {};
     }

@@ -1,0 +1,151 @@
+import*as Nt from"./ol-vendor-react-19.js";import{createRoot as qt}from"./ol-vendor-react-19.js";import{useEffect as st,useRef as Ce}from"./ol-vendor-react-19.js";import{jsx as Z,jsxs as je}from"./ol-vendor-react-19.js";var j="https://www.openlanding.page/templates/marvo",Ae=(e,r,n)=>r.map(o=>`${j}/${e}-${o}.${n} ${o}w`).join(", ");function D({asset:e,widths:r,sizes:n,alt:o,ratio:t,tall:s,className:c}){let i=r[r.length-1];return je("picture",{className:c,children:[s&&Z("source",{media:"(max-aspect-ratio: 4/5)",type:"image/avif",srcSet:`${j}/${s.asset}-${s.width}.avif`}),s&&Z("source",{media:"(max-aspect-ratio: 4/5)",srcSet:`${j}/${s.asset}-${s.width}.webp`}),Z("source",{type:"image/avif",srcSet:Ae(e,r,"avif"),sizes:n}),Z("img",{src:`${j}/${e}-${i}.webp`,srcSet:Ae(e,r,"webp"),sizes:n,width:i,height:Math.round(i/t),alt:o,loading:"lazy",decoding:"async",draggable:!1})]})}import{useSyncExternalStore as et}from"./ol-vendor-react-19.js";var Me="(prefers-reduced-motion: reduce)";function B(){return et(e=>{let r=window.matchMedia(Me);return r.addEventListener("change",e),()=>r.removeEventListener("change",e)},()=>window.matchMedia(Me).matches,()=>!1)}import{useEffect as tt,useRef as rt,useState as nt}from"./ol-vendor-react-19.js";import{jsx as ee,jsxs as ke}from"./ol-vendor-react-19.js";function le({asset:e,widths:r,sizes:n,ratio:o,label:t,action:s,className:c}){let i=rt(null),[d,E]=nt(!1);return tt(()=>{if(window.matchMedia("(hover: hover)").matches)return;let g=new IntersectionObserver(([A])=>A.isIntersecting&&E(!0),{threshold:.7});return g.observe(i.current),()=>g.disconnect()},[]),ke("figure",{className:`mv-bit ${c}`,"data-clean":d,children:[ke("button",{ref:i,type:"button","aria-label":s,"aria-pressed":d,style:{aspectRatio:o},onPointerEnter:g=>g.pointerType==="mouse"&&E(!0),onPointerLeave:g=>g.pointerType==="mouse"&&E(!1),onClick:g=>g.nativeEvent.pointerType!=="mouse"&&E(A=>!A),children:[ee(D,{asset:`${e}-dirty`,widths:r,sizes:n,ratio:o,alt:""}),ee(D,{asset:`${e}-clean`,className:"mv-wiped",widths:r,sizes:n,ratio:o,alt:""}),ee("i",{className:"mv-blade"})]}),ee("figcaption",{children:t})]})}import{jsx as $,jsxs as J}from"./ol-vendor-react-19.js";var me={x:.491,y:.566,r:.371},ue=.5/me.r,at={width:`${ue*100}%`,left:`${(.5-me.x*ue)*100}%`,top:`${(.5-me.y*ue)*100}%`};function Ne(){let e=B(),r=Ce(null),n=Ce(null);return st(()=>{if(e)return;let o=r.current,t=n.current,s=0,c=NaN;t.dataset.rolling="";let i=()=>{s=requestAnimationFrame(i);let E=o.getBoundingClientRect(),g=window.innerHeight,A=Math.min(1,Math.max(0,(g-E.top)/(g+E.height)));if(Math.abs(A-c)<4e-4)return;c=A;let x=t.offsetWidth,f=-x*1.05+(E.width+x*1.1)*A;t.style.transform=`translate3d(${f.toFixed(1)}px,0,0)`,t.style.setProperty("--turn",`${(f/(Math.PI*x)*360).toFixed(2)}deg`),t.style.setProperty("--mud",Math.min(1,Math.max(0,1-(A-.36)/.22)).toFixed(3))},d=new IntersectionObserver(([E])=>{cancelAnimationFrame(s),E.isIntersecting&&(s=requestAnimationFrame(i))});return d.observe(o),()=>{d.disconnect(),cancelAnimationFrame(s),t.removeAttribute("style"),delete t.dataset.rolling}},[e]),J("section",{className:"mv-details","aria-labelledby":"mv-details-title",children:[J("div",{ref:r,className:"mv-road",children:[J("h2",{id:"mv-details-title",children:[$("span",{children:"We do the bits"})," ",$("span",{children:"you don\u2019t."})]}),$("div",{ref:n,className:"mv-wheel","aria-hidden":"true",children:$("div",{children:J("div",{className:"mv-tyre",style:at,children:[$(D,{asset:"wheel-clean",widths:[900],sizes:"45vw",ratio:1,alt:""}),$(D,{asset:"wheel-dirty",className:"mv-mud",widths:[900],sizes:"45vw",ratio:1,alt:""})]})})})]}),J("div",{className:"mv-bits",children:[$(le,{asset:"lamp",widths:[900,1800],sizes:"(max-width: 760px) 100vw, 62vw",ratio:16/9,label:"Bugs.",action:"Wipe the headlight",className:"mv-bit--lamp"}),$(le,{asset:"mirror",widths:[700,1200],sizes:"(max-width: 760px) 78vw, 30vw",ratio:3/4,label:"Mirrors.",action:"Wipe the mirror",className:"mv-bit--mirror"})]})]})}import{useEffect as ot}from"./ol-vendor-react-19.js";function qe(){let e=B();return ot(()=>{if(e||!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;let r=0,n=!1,o;return import("./ol-vendor-lenis-13.js").then(({default:t})=>{if(n)return;let s=new t({lerp:.1,anchors:{duration:1.6}}),c=i=>{s.raf(i),r=requestAnimationFrame(c)};r=requestAnimationFrame(c),o=()=>s.destroy()}),()=>{n=!0,cancelAnimationFrame(r),o?.()}},[e]),null}import{useEffect as bt,useRef as ae,useState as ge}from"./ol-vendor-react-19.js";var Pe=["wheel","touchstart","pointerdown","keydown"];function Le(e,r){let n=window.scrollY,o=performance.now(),t=0,s=()=>{cancelAnimationFrame(t),Pe.forEach(i=>window.removeEventListener(i,s))},c=i=>{let d=Math.min(1,(i-o)/(r*1e3));window.scrollTo({top:n+(e-n)*it(d),behavior:"instant"}),d<1?t=requestAnimationFrame(c):s()};return t=requestAnimationFrame(c),Pe.forEach(i=>window.addEventListener(i,s,{passive:!0})),s}function it(e){let n=1.1111111111111112;return e<.1?n*e*e/(2*.1):e>1-.1?1-n*(1-e)**2/(2*.1):n*(e-.1/2)}var ct={W:{width:80,strokes:["M0 0C6 35 12 70 18 101C26 72 32 46 38 29C44 50 50 75 57 100C64 70 70 35 79 -3"]},A:{width:62,strokes:["M0 102C10 70 22 30 31 0C40 32 50 68 62 101","M12 67C26 63 40 62 53 64"]},S:{width:56,strokes:["M52 13C41 -6 8 -5 6 20C4 45 54 44 55 73C56 105 14 108 0 86"]},H:{width:58,strokes:["M3 0C5 35 4 70 2 101","M55 -3C53 35 55 70 57 99","M4 53C20 48 38 49 55 47"]},M:{width:82,strokes:["M2 101C4 66 6 34 9 2C20 28 30 48 40 65C50 46 60 24 72 -1C75 34 78 66 81 101"]},E:{width:54,strokes:["M51 2C34 1 18 2 4 4C3 36 3 68 5 98C20 100 36 98 54 95","M5 50C18 47 32 47 45 47"]}},de=24,lt=78;function pe(e,r=134){let n=[],o=0;return e.forEach((t,s)=>{let c=0;for(let i of t){let d=ct[i];if(!d){c+=lt-de;continue}for(let E of d.strokes)n.push({d:E,x:c,y:s*r});c+=d.width+de}o=Math.max(o,c-de)}),{strokes:n,width:o,height:(e.length-1)*r+100}}var te=e=>e<.8;function De(e){let r=te(e)?{lines:["WASH","ME"],left:.13,top:.17,width:.74,stretch:1.55,tallest:.4}:{lines:["WASH ME"],left:.12,top:.2,width:.76,stretch:1.42,tallest:.42},{width:n,height:o}=pe(r.lines),t=r.width*e*o/n;return{...r,stretch:Math.min(r.stretch,r.tallest/t)}}var Fe=`#version 300 es
+in vec2 a;
+out vec2 p;
+void main() { p = vec2(a.x * .5 + .5, .5 - a.y * .5); gl_Position = vec4(a, 0., 1.); }`,ze=`#version 300 es
+precision highp float;
+in vec2 p;
+out vec4 outColor;
+uniform sampler2D uW0, uW1, uW2, uDust, uFoam, uBrushA, uBrushB, uCock, uMask;
+uniform vec4 uView, uSlice, uBrush;
+uniform vec3 uCabin;
+uniform vec2 uCockSize, uBrushSize;
+uniform int uWorld;
+uniform float uTime, uAspect, uSoak, uFoamAmt, uGap, uWiped, uRinse, uDrops, uDry, uFlash, uSettle;
+
+float hash(vec2 q) { q = fract(q * vec2(123.34, 456.21)); q += dot(q, q + 45.32); return fract(q.x * q.y); }
+float noise(vec2 q) {
+  vec2 i = floor(q), f = fract(q);
+  f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+vec3 view(vec2 q, float blur) {
+  vec2 uv = q * uView.xy + uView.zw;
+  if (uWorld == 0) return texture(uW0, uv, blur).rgb;
+  if (uWorld == 1) return texture(uW1, uv, blur).rgb;
+  return texture(uW2, uv, blur).rgb;
+}
+/* A bead of water per grid cell: xy bends the light, z is coverage. */
+vec3 bead(vec2 g, float amount, float small, float big) {
+  vec2 i = floor(g), f = fract(g) - .5;
+  if (hash(i + 11.3) > amount) return vec3(0.);
+  float r = mix(small, big, pow(hash(i), 2.));
+  vec2 d = f - (vec2(hash(i + 7.7), hash(i + 3.1)) - .5) * .5;
+  float m = smoothstep(1., .8, length(d) / r);
+  return vec3(d / r * m, m);
+}
+/* Photographs are 1:1 in the corners; only the plain middle of the car stretches to fit the screen. */
+float slice(float x, float size, float a, float b) {
+  float l = a * size, r = 1. - (1. - b) * size;
+  return x < l ? x / size : x > r ? 1. - (1. - x) / size : mix(a, b, (x - l) / max(r - l, 1e-4));
+}
+vec4 brushAt(vec2 q, float centre, float flip) {
+  vec2 uv = (q - vec2(centre, .5)) / uBrushSize + .5;
+  uv.y += uBrush.w * .06 - .03;
+  if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return vec4(0.);
+  float frame = mod(uBrush.z + flip, 4.);
+  if (mod(frame, 2.) > .5) uv.x = 1. - uv.x;
+  float fade = smoothstep(0., .05, uv.x) * smoothstep(1., .95, uv.x);
+  vec4 sum = vec4(0.);
+  for (int i = -3; i <= 3; i++) {
+    vec2 at = uv + vec2(float(i) * .0032, 0.);
+    sum += frame < 2. ? texture(uBrushA, at) : texture(uBrushB, at);
+  }
+  return sum / 7. * fade;
+}
+
+void main() {
+  vec2 q = vec2(p.x * uAspect, p.y);
+
+  /* water */
+  vec2 bend = vec2(0.);
+  float wet = 0.;
+  if (uDrops > .001) {
+    float still = uDrops * (1. - uDry);
+    vec3 a = bead(q * 9., still * .5, .1, .34), b = bead(q * 21. + 4.7, still * .55, .1, .34);
+    float col = floor(q.x * 13.);
+    vec3 c = bead(vec2(q.x * 13., q.y * 3.2 - uTime * (.5 + hash(vec2(col, 2.)) * 1.3) + hash(vec2(col, 5.)) * 9.), still * .5, .12, .3);
+    bend += (a.xy + b.xy + c.xy) * .055;
+    wet = max(a.z, max(b.z, c.z));
+    if (uDry > .001) {
+      /* the blower: beads race outwards from the middle of the glass */
+      vec2 d = q - vec2(uAspect * .5, .62);
+      float r = max(length(d), .02);
+      vec2 dir = d / r;
+      vec3 w = bead(vec2(atan(d.x, -d.y) * 15., log(r) * 3.2 - uTime * 2.6), uDrops * uDry * .6, .1, .3);
+      vec3 w2 = bead(vec2(atan(d.x, -d.y) * 31. + 3., log(r) * 5. - uTime * 3.4), uDrops * uDry * .5, .1, .3);
+      vec2 side = vec2(-dir.y, dir.x);
+      bend += (side * (w.x + w2.x) + dir * (w.y + w2.y)) * .05;
+      wet = max(wet, max(w.z, w2.z));
+    }
+  }
+  if (uRinse > .001) {
+    vec2 s = vec2(q.x * 7., q.y * 1.6 - uTime * 1.5);
+    float e = .06, n0 = noise(s) + noise(s * 2.3 + 9.) * .5;
+    bend += vec2(noise(s + vec2(e, 0.)) + noise((s + vec2(e, 0.)) * 2.3 + 9.) * .5 - n0, (noise(s + vec2(0., e)) - noise(s)) * .7) * .55 * uRinse;
+  }
+  vec3 c = view(p - bend, wet > .1 ? 0. : uRinse * 1.4);
+  c *= 1. - wet * .16 * smoothstep(.2, 1., length(bend) * 18.);
+  c += wet * smoothstep(.55, .95, dot(normalize(bend + 1e-5), vec2(-.55, -.83))) * smoothstep(.018, .04, length(bend)) * .55;
+  if (uWorld == 1) c = c * 1.28 + .02;
+  float sheet = noise(vec2(q.x * 26., q.y * 1.3 - uTime * 2.6)) * .6 + noise(vec2(q.x * 61., q.y * 2.2 - uTime * 4.1)) * .4;
+  c += uRinse * (vec3(.2, .24, .25) * smoothstep(.5, .85, sheet) + .05);
+
+  /* dust, with whatever has been written or rubbed into it */
+  if (uSoak < 1.) {
+    vec4 d = texture(uDust, vec2(uAspect > 1. ? p.x : p.x * .62 + .19, p.y));
+    float grit = noise(q * 210.) - .5;
+    vec2 m = texture(uMask, p + vec2(grit, noise(q * 190. + 5.) - .5) * .0035).rg;
+    float gone = smoothstep(.35, .62, m.r);
+    float run = uSoak * 2.1 - (p.y * .75 + noise(vec2(q.x * 15., q.y * 1.2)) * .75 + noise(vec2(q.x * 48., q.y * 2.)) * .22);
+    float left = 1. - smoothstep(-.02, .16, run);
+    float ridge = smoothstep(.25, .8, m.g) * (1. - gone);
+    vec3 dc = d.rgb * vec3(.93, .87, .8) * (1. + ridge * .12 + grit * .06);
+    dc *= mix(1., .62, smoothstep(-.35, -.02, run) * step(.001, uSoak));
+    float cover = (.9 + ridge * .08) * (1. - gone * .97) * left;
+    vec3 hazy = view(p + (vec2(hash(q * 913.7), hash(q * 517.3 + 3.)) - .5) * .045, 3.);
+    c = mix(c, mix(hazy, dc, .9), cover * 1.02 > 1. ? 1. : cover);
+    /* the lip of dust pushed up around a finger stroke throws a small shadow */
+    float lip = texture(uMask, p + vec2(-.0022, -.0036)).r - texture(uMask, p + vec2(.0016, .0026)).r;
+    c *= 1. - clamp(lip, 0., 1.) * .3 * left;
+  }
+
+  /* foam */
+  if (uFoamAmt > .001) {
+    float fs = uAspect > 1. ? .96 / uAspect : .86;
+    vec2 fu = q * fs + vec2(.02, .97 - fs - uSettle * min(.075, (.94 - fs) / 5.4));
+    vec3 f = texture(uFoam, fu).rgb;
+    float lum = dot(f, vec3(.333));
+    float lobes = noise(vec2(q.x * 3.4, 1.)) * .3 + pow(noise(vec2(q.x * 11., 4.)), 2.) * .3;
+    float front = uFoamAmt * 1.76 - (p.y + lobes + (1. - lum) * .07);
+    if (uWiped > .5) {
+      float x = abs(p.x - .5) * 2.;
+      float behind = 1. - smoothstep(uGap - .12, uGap + .02, x);
+      float streak = noise(vec2(q.x * 60., q.y * 2.4 - uSettle)) * .7 + noise(vec2(q.x * 17., q.y * 6.)) * .45;
+      float keep = streak - .74 - uRinse * .5 - max(0., uSettle - 5.) * .6;
+      front = mix(front, keep * .3, behind);
+    }
+    float shadow = smoothstep(-.07, 0., front) * .3;
+    c *= 1. - shadow;
+    float a = smoothstep(0., .008, front);
+    float rim = smoothstep(0., .07, front);
+    c = mix(c, f * mix(.66, 1.06, rim) + .16 * smoothstep(.012, .03, front) * (1. - smoothstep(.03, .07, front)), a);
+  }
+
+  /* brushes */
+  if (uBrush.x > .5) {
+    float g = uGap * .5;
+    vec2 off = vec2(.018, .03);
+    c *= 1. - max(brushAt(p - off, .5 - g, 0.).a, brushAt(p - off, .5 + g, 2.).a) * .5;
+    vec4 l = brushAt(p, .5 - g, 0.), r = brushAt(p, .5 + g, 2.);
+    c = c * (1. - l.a) + l.rgb;
+    c = c * (1. - r.a) + r.rgb;
+  }
+
+  c = mix(c, vec3(1., .985, .95), uFlash);
+
+  /* the car */
+  vec4 k = texture(uCock, vec2(slice(p.x, uCockSize.x, uSlice.x, uSlice.y), slice(p.y, uCockSize.y, uSlice.z, uSlice.w)));
+  c = c * (1. - k.a) + k.rgb * mix(uCabin, vec3(1.12, 1.09, 1.02), uFlash * .8);
+
+  outColor = vec4(c + (hash(gl_FragCoord.xy + fract(uTime)) - .5) * .018, 1.);
+}`;var ut=e=>Math.min(1,Math.max(0,e)),I=(e,r,n)=>e+(r-e)*n,T=(e,r,n)=>ut((e-r)/(n-r)),C=e=>e*e*(3-2*e),he=(e,r,n)=>e*(r/e)**n,We=[3.35,4],re=[4.35,5.2],fe=3.05,G=6.55;function _e(e){let r=e<fe?0:e<G?1:2,n=r===0?he(1.08,2.5,C(T(e,0,2.9))):r===1?he(1.04,3.1,T(e,3.9,G)):he(1.16,1.02,C(T(e,G,7.6))),o=C(T(e,...We)),t=C(T(e,...re)),s=e<re[1]+.9?T(e,1.75,2.85):0,c=C(T(e,1.7,2.7))*(1-C(T(e,5.6,G))),i=C(T(e,2,2.8))*(1-t),d=e<G?C(T(e,6.1,G-.02)):1-C(T(e,G+.02,7.05));return{world:r,zoom:n,soak:T(e,.75,2.1),foam:s,gap:t>0?I(.12,1.9,t):I(1.9,.12,o),brushes:e>We[0]&&e<re[1],wiped:e>=re[0]?1:0,rinse:C(T(e,4.7,5.2))*(1-C(T(e,5.7,6.2)))+C(T(e,.8,1.2))*(1-C(T(e,2.2,2.8)))*.55,drops:Math.max(C(T(e,.75,1.3))*(e<fe?1:0),e>=fe?1-C(T(e,6,7)):0),dry:C(T(e,5.8,6.3)),flash:d,cabin:[I(I(1.14,.62,c),.98,i),I(I(1.12,.68,c),.66,i),I(I(1.08,.72,c),.74,i)],busy:e>.7&&e<7.1}}function Be(e,r,n,o,t){let s=(r>e?1:r/e)/n,c=(r>e?e/r:1)/n,i=(d,E,g)=>Math.min(1-g,Math.max(0,d-E*g));return[s,c,i(o[0],t[0],s),i(o[1],t[1],c)]}function $e(e){return e>.85&&e<1.75?"windows":e>2.6&&e<3.75?"neutral":e>5&&e<5.95?"breathe":e>6.85?"squeaky":null}var mt="https://www.openlanding.page/templates/marvo/ride",dt={wide:["world-0","dust","car"],tall:["world-0-tall","dust","car-tall"]},Ie=["world-1","world-2","foam","brush-a","brush-b"],pt=["uW0","uDust","uCock","uW1","uW2","uFoam","uBrushA","uBrushB","uMask"],He=["uTime","uAspect","uSoak","uFoamAmt","uGap","uWiped","uRinse","uDrops","uDry","uFlash","uSettle"],ht={wide:[{aspect:16/9,focus:[.501,.57],pull:1},{aspect:16/9,focus:[.5,.51],pull:1},{aspect:16/9,focus:[.498,.52],pull:1}],tall:[{aspect:9/16,focus:[.505,.53],pull:1},{aspect:16/9,focus:[.5,.51],pull:.4},{aspect:16/9,focus:[.498,.52],pull:1}]},ft={wide:{w:2048,h:1152,slice:[.45,.85,.3,.62],anchor:[.5,.5]},tall:{w:1080,h:1920,slice:[.648,.678,.25,.7],anchor:[.5,.47]}},Ge=async e=>{let r=new Image;return r.src=`${mt}/${e}.webp`,await r.decode(),r};async function Ue(e,r,n,o){let t=e.getContext("webgl2",{alpha:!1,antialias:!1,powerPreference:"high-performance"});if(!t)return null;let s=t.createProgram();for(let[a,l]of[[t.VERTEX_SHADER,Fe],[t.FRAGMENT_SHADER,ze]]){let u=t.createShader(a);if(t.shaderSource(u,l),t.compileShader(u),!t.getShaderParameter(u,t.COMPILE_STATUS)&&!t.isContextLost())throw new Error(t.getShaderInfoLog(u)??"shader");t.attachShader(s,u)}t.linkProgram(s),t.useProgram(s),t.bindBuffer(t.ARRAY_BUFFER,t.createBuffer()),t.bufferData(t.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),t.STATIC_DRAW);let c=t.getAttribLocation(s,"a");t.enableVertexAttribArray(c),t.vertexAttribPointer(c,2,t.FLOAT,!1,0,0);let i=a=>t.getUniformLocation(s,a),d=Object.fromEntries([...He,"uView","uSlice","uBrush","uCabin","uCockSize","uBrushSize","uWorld"].map(a=>[a,i(a)]));t.pixelStorei(t.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!0);let E=pt.map((a,l)=>{let u=t.createTexture();return t.activeTexture(t.TEXTURE0+l),t.bindTexture(t.TEXTURE_2D,u),t.texImage2D(t.TEXTURE_2D,0,t.RGBA,1,1,0,t.RGBA,t.UNSIGNED_BYTE,new Uint8Array(4)),t.uniform1i(i(a),l),u}),g=(a,l,u=t.CLAMP_TO_EDGE,m=!0)=>{t.activeTexture(t.TEXTURE0+a),t.texImage2D(t.TEXTURE_2D,0,t.RGBA,t.RGBA,t.UNSIGNED_BYTE,l),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_S,u),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_T,u),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MAG_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MIN_FILTER,m?t.LINEAR_MIPMAP_LINEAR:t.LINEAR),m&&t.generateMipmap(t.TEXTURE_2D)},A=!1,x=!1,f=1,S=te(r.offsetWidth/r.offsetHeight)?"tall":"wide",v={w:1,h:1,aspect:1},h=async a=>{let l=await Promise.all(dt[a].map(Ge));A||a!==S||l.forEach((u,m)=>g(m,u))};await h(S);let y=document.createElement("canvas"),b=y.getContext("2d"),z=document.createElementNS("http://www.w3.org/2000/svg","path"),P=[],k={scaleX:1,scaleY:1,x:0,y:0,width:1},L=0,N=!0,O=()=>{y.width=S==="tall"?640:1280,y.height=Math.round(y.width/v.aspect);let a=De(v.aspect),{strokes:l,width:u}=pe(a.lines),m=a.width*y.width/u;k={scaleX:m,scaleY:m*a.stretch,x:a.left*y.width,y:a.top*y.height,width:m*15},P=l.map(({d:w,x:q,y:H})=>{let V=new Path2D;return V.addPath(new Path2D(w),new DOMMatrix([k.scaleX,0,0,k.scaleY,k.x+q*k.scaleX,k.y+H*k.scaleY])),z.setAttribute("d",w),{path:V,length:z.getTotalLength()*k.scaleY*1.02}}),b.fillStyle="rgb(0,0,0)",b.fillRect(0,0,y.width,y.height),b.lineCap="round",b.lineJoin="round";let p=L;L=0,_(p),N=!0},X=(a,l)=>{b.globalCompositeOperation="lighten",b.strokeStyle="rgb(0,255,0)",b.lineWidth=l*1.45,a(),b.strokeStyle="rgb(255,0,0)",b.lineWidth=l,a(),N=!0},_=a=>{if(a<=L&&a<1)return;L=a;let u=P.reduce((m,p)=>m+p.length,0)*a;for(let{path:m,length:p}of P){if(u<=0)break;let w=Math.min(u,p);b.setLineDash([w,p*2]),X(()=>b.stroke(m),k.width),u-=p}b.setLineDash([])},Y=()=>{let a=r.offsetWidth,l=r.offsetHeight;if(!a||!l)return;let u=Math.min(window.devicePixelRatio||1,a<700?2:1.5,Math.sqrt(32e5/(a*l)))*f;e.width=Math.round(a*u),e.height=Math.round(l*u),t.viewport(0,0,e.width,e.height);let m=te(a/l)?"tall":"wide",p=!P.length||Math.abs(a/l-v.aspect)>.01;v={w:a,h:l,aspect:a/l},m!==S&&(S=m,h(m).then(n,o)),p&&O()};return Y(),Promise.all(Ie.map(Ge)).then(a=>{A||(a.forEach((l,u)=>g(3+u,l,Ie[u]==="foam"?t.MIRRORED_REPEAT:t.CLAMP_TO_EDGE)),x=!0,n())}).catch(o),{resize:Y,writeTo:_,ready:()=>x,ease(){f<.45||(f*=.75,Y())},rub(a,l){let u=new Path2D;u.moveTo(a[0]*y.width,a[1]*y.height),u.lineTo(l[0]*y.width+.01,l[1]*y.height),X(()=>b.stroke(u),y.width*(S==="tall"?.13:.062))},draw(a,l){let u=x?a:Math.min(a,1.7),m=_e(u),{aspect:p}=v,w=ft[S],q=ht[S][m.world];N&&(N=!1,g(8,y,t.CLAMP_TO_EDGE,!1));let H=Math.min(v.w/w.w,v.h/w.h),V={uTime:l%600,uAspect:p,uSoak:m.soak,uFoamAmt:m.foam,uGap:m.gap,uWiped:m.wiped,uRinse:m.rinse,uDrops:m.drops,uDry:m.dry,uFlash:m.flash,uSettle:u};for(let Re of He)t.uniform1f(d[Re],V[Re]);t.uniform1i(d.uWorld,m.world),t.uniform4fv(d.uView,Be(q.aspect,p,m.zoom**q.pull,q.focus,w.anchor)),t.uniform4fv(d.uSlice,w.slice),t.uniform2f(d.uCockSize,w.w*H/v.w,w.h*H/v.h),t.uniform3fv(d.uCabin,m.cabin);let Se=S==="tall"?1.12:1.55;return t.uniform2f(d.uBrushSize,Se*.5625/p,Se),t.uniform4f(d.uBrush,m.brushes?1:0,0,Math.floor(l*13)%4,Math.sin(l*21)*.5+.5),t.drawArrays(t.TRIANGLES,0,3),m},destroy(){A=!0,E.forEach(a=>t.deleteTexture(a)),t.deleteProgram(s)}}}import{Fragment as vt,jsx as se,jsxs as ve}from"./ol-vendor-react-19.js";var ne="https://www.openlanding.page/templates/marvo/ride";function be({state:e}){let r=e==="dirty"?"The view through a dusty windscreen, with WASH ME written in the dust and a turquoise car wash ahead":"The same windscreen, spotless, looking down an empty desert road",n=e==="dirty"?"written":"clean";return ve(vt,{children:[e==="dirty"&&ve("picture",{className:"mv-still mv-still--loading",children:[se("source",{media:"(max-aspect-ratio: 4/5)",srcSet:`${ne}/still-dusty-tall.webp`}),se("img",{src:`${ne}/still-dusty.webp`,width:1920,height:1080,alt:"",fetchPriority:"high",decoding:"async",draggable:!1})]}),ve("picture",{className:"mv-still mv-still--final",children:[se("source",{media:"(max-aspect-ratio: 4/5)",srcSet:`${ne}/still-${n}-tall.webp`}),se("img",{src:`${ne}/still-${n}.webp`,width:1920,height:1080,alt:r,loading:"lazy",decoding:"async",draggable:!1})]})]})}import{jsx as R,jsxs as K}from"./ol-vendor-react-19.js";var wt=2.3,gt=17;function Oe(){let e=B(),r=ae(null),n=ae(null),o=ae(null),t=ae(()=>{}),[s,c]=ge("waiting"),[i,d]=ge(null),[E,g]=ge(!1);bt(()=>{if(e)return;let x=r.current,f=n.current,S=o.current,v=null,h=!1,y=!1,b=0,z=!0,P=0,k=0,L=0,N="",O=null,X=p=>{if(b=z?requestAnimationFrame(X):0,!v)return;let w=Math.min(7.6,Math.max(0,-x.getBoundingClientRect().top/f.offsetHeight));P||(P=p);let q=Math.min(1,(p-P-350)/(wt*1e3));q>0&&v.writeTo(w>.4?1:q),L=p-k>24&&p-k<400?L+1:0,k=p,L>20&&(L=0,v.ease());let H=`${w.toFixed(4)}|${S.width}|${S.height}`,V=q<1.01&&p-P<3200;H===N&&!V&&!(w>.7&&w<7.1)&&!_||(N=H,_=!1,v.draw(w,p/1e3),d($e(w)),g(w>.12))},_=!0,Y=p=>{if(!v||p.pointerType==="touch"&&!p.isPrimary)return;let w=f.getBoundingClientRect(),q=[(p.clientX-w.left)/w.width,(p.clientY-w.top)/w.height];O&&v.rub(O,q),O=q,_=!0},a=()=>O=null,l=()=>{h||y||(y=!0,t.current(),v?.destroy(),v=null,c("still"))};Ue(S,f,()=>_=!0,l).then(p=>{if(h||y)return p?.destroy();if(!p)return l();v=p,v.draw(0,0),c("live")},l),S.addEventListener("webglcontextlost",l),f.addEventListener("pointermove",Y),f.addEventListener("pointerleave",a),f.addEventListener("pointerup",a);let u=new ResizeObserver(()=>{v?.resize(),_=!0});u.observe(f);let m=new IntersectionObserver(([p])=>{z=p.isIntersecting,z&&!b&&(b=requestAnimationFrame(X))});return m.observe(x),b=requestAnimationFrame(X),()=>{h=!0,t.current(),cancelAnimationFrame(b),u.disconnect(),m.disconnect(),S.removeEventListener("webglcontextlost",l),f.removeEventListener("pointermove",Y),f.removeEventListener("pointerleave",a),f.removeEventListener("pointerup",a),v?.destroy()}},[e]);let A=()=>{let f=r.current.getBoundingClientRect().top+window.scrollY+n.current.offsetHeight*7.6;t.current(),t.current=Le(f,gt)};return R("section",{ref:r,className:"mv-track",id:"top","data-mode":e?"still":s,style:{"--ride":7.6},children:K("div",{ref:n,className:"mv-stage","data-moving":E,"data-caption":i??"none",children:[R(be,{state:"dirty"}),R("canvas",{ref:o,className:"mv-glass","aria-hidden":"true"}),R("h1",{className:"mv-sr",children:"Wash me. Marvo car wash."}),K("div",{className:"mv-start",children:[R("a",{href:"#washes",className:"mv-btn",onClick:x=>{r.current.dataset.mode==="live"&&(x.preventDefault(),A())},children:R("span",{children:"Start the wash"})}),R("p",{className:"mv-hint",children:"Or rub the glass."})]}),R("p",{className:"mv-plate","data-on":i==="windows",children:R("span",{children:"Windows up."})}),R("p",{className:"mv-foamed","data-on":i==="neutral",children:["Put it","in neutral."].map(x=>R("span",{children:K("i",{children:[x," "]})},x))}),R("p",{className:"mv-plate","data-on":i==="breathe",children:R("span",{children:"Breathe."})}),K("div",{className:"mv-out","data-on":i==="squeaky",children:[R(be,{state:"clean"}),K("p",{className:"mv-squeaky",children:[R("span",{className:"mv-sr",children:"Squeaky."}),[..."Squeaky."].map((x,f)=>R("span",{"aria-hidden":"true",style:{"--i":f},children:x},f))]}),R("a",{href:"#washes",className:"mv-btn mv-btn--butter",children:R("span",{children:"Pick your wash"})})]})]})})}import{useEffect as yt,useRef as xt,useState as Et}from"./ol-vendor-react-19.js";import{jsx as F,jsxs as oe}from"./ol-vendor-react-19.js";var Tt=1500;function Xe(){let e=xt(null),[r,n]=Et(!1);return yt(()=>{let o=0,t=new IntersectionObserver(([c])=>{window.clearTimeout(o),c.isIntersecting?o=window.setTimeout(()=>n(!0),Tt):c.boundingClientRect.top>window.innerHeight&&n(!1)},{threshold:[0,.8]}),s=new IntersectionObserver(([c])=>c.intersectionRatio<.8&&window.clearTimeout(o),{threshold:.8});return t.observe(e.current),s.observe(e.current),()=>{window.clearTimeout(o),t.disconnect(),s.disconnect()}},[]),oe("footer",{ref:e,className:"mv-finale","data-hit":r,children:[F("div",{className:"mv-dusk",children:F(D,{asset:"dusk",widths:[1440,2560],sizes:"max(100vw, 178svh)",ratio:16/9,tall:{asset:"dusk-tall",width:1100},alt:"The car wash at dusk with its zigzag roof lit in pink neon, the clean yellow coupe outside and one pigeon on the roof"})}),F("img",{className:"mv-drip",src:"https://www.openlanding.page/templates/marvo/drip-2400.webp",width:2400,height:600,alt:"",loading:"lazy",draggable:!1}),oe("div",{className:"mv-last",children:[oe("h2",{children:[F("span",{"aria-hidden":r,children:"Enjoy it while it lasts."}),F("span",{"aria-hidden":!r,children:"That was quick."})]}),F("a",{href:"#top",className:"mv-btn",children:F("span",{children:"Go again"})})]}),F("img",{className:"mv-splat",src:"https://www.openlanding.page/templates/marvo/splat-800.webp",width:800,height:800,alt:"",loading:"lazy",draggable:!1}),oe("p",{className:"mv-small",children:[F("span",{children:"Route 9, Dry Wells. Sunup to sundown."}),F("a",{href:"tel:+17605550119",children:"760 555 0119"}),F("span",{children:"A fictional car wash. AI photographs."})]})]})}import{useEffect as St,useState as Rt}from"./ol-vendor-react-19.js";import{jsx as ie,jsxs as At}from"./ol-vendor-react-19.js";function Ye(){let[e,r]=Rt(!1);return St(()=>{let n=0,o=()=>{n=0;let s=window.innerHeight,c=document.querySelector("#washes").getBoundingClientRect(),i=document.querySelector(".mv-finale").getBoundingClientRect(),d=document.querySelector(".mv-stage").dataset.caption==="squeaky";r(window.scrollY>s*.6&&!(d&&c.top>0)&&!(c.top<s*.8&&c.bottom>s*.3)&&i.top>s*.5)},t=()=>{n||(n=requestAnimationFrame(o))};return t(),window.addEventListener("scroll",t,{passive:!0}),()=>{cancelAnimationFrame(n),window.removeEventListener("scroll",t)}},[]),At("header",{className:"mv-header",children:[ie("a",{href:"#top",className:"mv-logo","aria-label":"Marvo, back to the start",children:ie("span",{children:"Marvo"})}),ie("a",{href:"#washes",className:"mv-btn mv-btn--small","data-shown":e,tabIndex:e?void 0:-1,children:ie("span",{children:"See prices"})})]})}import{useEffect as Mt,useRef as Q,useState as Ee}from"./ol-vendor-react-19.js";var ce=[{id:"dusty",name:"Dusty",price:9,asset:"car-dusty",alt:"A small yellow coupe, dull with road dust",receipt:"Foam, brushes, rinse"},{id:"muddy",name:"Muddy",price:16,asset:"car-muddy",alt:"The same yellow coupe, sprayed with mud up to the windows",receipt:"Twice round the brushes"},{id:"worse",name:"Don\u2019t ask",price:24,asset:"car-worse",alt:"The same yellow coupe buried in mud, with weeds growing on the bonnet and a bird\u2019s nest on the roof",receipt:"We didn\u2019t. Nest rehomed"}],ye=e=>113-e*1.3,xe=e=>Math.min(100,Math.max(0,ye(e))),Ve=e=>xe(e)<=0,Je=e=>String(1e3+Math.floor(Math.min(.99999,Math.max(0,e))*9e3));import{jsx as M,jsxs as W}from"./ol-vendor-react-19.js";var Ke={widths:[1440,2560],sizes:"max(100vw, 178svh)",ratio:16/9},kt=2100;function Qe(){let e=B(),r=Q(null),n=Q(null),o=Q(0),t=Q(0),[s,c]=Ee(ce[1]),[i,d]=Ee(null),[E,g]=Ee(!1),A=Q(0),x=(h,y=!0)=>{A.current=h,r.current?.style.setProperty("--brush",`${ye(h).toFixed(2)}%`),r.current?.style.setProperty("--dirty",`${xe(h).toFixed(2)}%`),n.current&&(n.current.value=String(h)),Ve(h)?y&&d(b=>b??Je(Math.random())):d(null)},f=()=>{g(!0),window.clearTimeout(t.current),t.current=window.setTimeout(()=>g(!1),220)},S=(h,y)=>{cancelAnimationFrame(o.current);let b=A.current,z=h>b;if(e)return x(h,z);let P=performance.now(),k=L=>{let N=Math.min(1,(L-P)/y);x(b+(h-b)*(N<.5?2*N*N:1-(-2*N+2)**2/2),z),f(),N<1&&(o.current=requestAnimationFrame(k))};o.current=requestAnimationFrame(k)};Mt(()=>()=>{cancelAnimationFrame(o.current),window.clearTimeout(t.current)},[]);let v=()=>{d(null),S(0,650)};return W("section",{id:"washes",className:"mv-bay","aria-labelledby":"mv-bay-title",children:[W("div",{ref:r,className:"mv-bay-photo","data-spinning":E,children:[M(D,{asset:"car-clean",tall:{asset:"car-clean-tall",width:1100},alt:"The yellow coupe, spotless, in front of a turquoise tiled wall",...Ke}),M("div",{className:"mv-dirt",children:ce.map(h=>M(D,{className:h.id===s.id?"mv-level mv-level--on":"mv-level",asset:h.asset,tall:{asset:`${h.asset}-tall`,width:1100},alt:h.id===s.id?h.alt:"",...Ke},h.id))}),W("div",{className:"mv-roller","aria-hidden":"true",children:[M("img",{src:"https://www.openlanding.page/templates/marvo/ride/brush-a.webp",width:810,height:1440,alt:"",loading:"lazy",draggable:!1}),M("img",{src:"https://www.openlanding.page/templates/marvo/ride/brush-b.webp",width:810,height:1440,alt:"",loading:"lazy",draggable:!1})]}),M("input",{ref:n,type:"range",min:0,max:100,step:.5,defaultValue:0,className:"mv-drag","aria-label":"Drag the brush across the car",onInput:h=>{cancelAnimationFrame(o.current),x(Number(h.currentTarget.value)),f()}})]}),W("div",{className:"mv-menu",children:[M("h2",{id:"mv-bay-title",children:"How bad is it?"}),W("fieldset",{children:[M("legend",{className:"mv-sr",children:"How dirty is the car?"}),ce.map(h=>W("label",{className:"mv-pick",children:[M("input",{type:"radio",name:"dirt",value:h.id,checked:s.id===h.id,onChange:()=>{c(h),v()}}),M("span",{children:h.name})]},h.id))]}),M("button",{type:"button",className:"mv-btn",onClick:()=>i?v():S(100,kt),children:M("span",{children:i?"Get it dirty again":`Wash it for $${s.price}`})})]}),M("div",{className:"mv-ticket","data-printed":i!==null,role:"status",children:i&&W("div",{className:"mv-paper",children:[M("b",{children:"Marvo"}),W("span",{children:[s.name," ",W("em",{children:["$",s.price]})]}),M("span",{children:s.receipt}),M("strong",{children:i}),M("small",{children:"Type this at the gate. It\u2019s a demo, so nothing was charged."})]})})]})}import{Fragment as Ct,jsx as U,jsxs as Ze}from"./ol-vendor-react-19.js";function Te(){return Ze(Ct,{children:[U(qe,{}),U("a",{href:"#washes",className:"mv-skip",children:"Skip to prices"}),U(Ye,{}),Ze("main",{children:[U(Oe,{}),U(Qe,{}),U(Ne,{})]}),U(Xe,{})]})}import{mountShopifyReactExperience as Pt}from"./ol-vendor-host-v1.js";Pt(Te,{slug:"marvo",React:Nt,createRoot:qt});
