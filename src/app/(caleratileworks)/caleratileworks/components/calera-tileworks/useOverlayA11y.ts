@@ -21,15 +21,17 @@ export function useOverlayA11y(
     if (!isOpen) return;
 
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    const mainEl = document.querySelector('main');
-    const headerEl = document.querySelector('header');
-    const footerEl = document.querySelector('footer');
+    const dialogEl = containerRef.current;
+    const scope =
+      dialogEl?.closest<HTMLElement>('[data-ol-template="caleratileworks"], .ol-caleratileworks') ??
+      document;
+    const inertTargets = (['main', 'header', 'footer'] as const)
+      .map((tag) => scope.querySelector<HTMLElement>(tag))
+      .filter((el): el is HTMLElement => Boolean(el && (!dialogEl || !el.contains(dialogEl))));
     const prevOverflow = document.body.style.overflow;
 
     document.body.style.overflow = 'hidden';
-    if (mainEl) mainEl.setAttribute('inert', '');
-    if (headerEl) headerEl.setAttribute('inert', '');
-    if (footerEl) footerEl.setAttribute('inert', '');
+    for (const el of inertTargets) el.setAttribute('inert', '');
 
     const focusTimer = window.setTimeout(() => {
       if (initialFocusRef?.current) {
@@ -71,9 +73,7 @@ export function useOverlayA11y(
       window.clearTimeout(focusTimer);
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = prevOverflow;
-      if (mainEl) mainEl.removeAttribute('inert');
-      if (headerEl) headerEl.removeAttribute('inert');
-      if (footerEl) footerEl.removeAttribute('inert');
+      for (const el of inertTargets) el.removeAttribute('inert');
       previouslyFocused?.focus?.();
     };
   }, [isOpen, containerRef, onClose, initialFocusRef]);

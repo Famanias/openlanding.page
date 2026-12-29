@@ -304,8 +304,14 @@ export function mountShopifyReactExperience(
     const liveRoot = document.createElement("div");
     liveRoot.className = `ol-${slug}-live-root`;
     liveRoot.setAttribute("data-ol-hide-chrome", hideChrome ? "true" : "false");
+    const inheritedCanvasClasses =
+      canvasClasses ||
+      (ssrCanvases[0]?.className ?? "")
+        .split(/\s+/)
+        .filter((cls) => cls && cls !== `ol-${slug}-canvas`)
+        .join(" ");
     const innerCanvas = document.createElement("div");
-    innerCanvas.className = `ol-${slug}-canvas${canvasClasses ? ` ${canvasClasses}` : ""}`;
+    innerCanvas.className = `ol-${slug}-canvas${inheritedCanvasClasses ? ` ${inheritedCanvasClasses}` : ""}`;
     liveRoot.appendChild(innerCanvas);
     first.insertBefore(liveRoot, first.firstChild);
 

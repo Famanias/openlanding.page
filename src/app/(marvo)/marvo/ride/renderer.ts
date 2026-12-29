@@ -43,6 +43,7 @@ export type Renderer = {
 
 const load = async (name: string) => {
   const image = new Image();
+  image.crossOrigin = "anonymous";
   image.src = `${BASE}/${name}.webp`;
   await image.decode();
   return image;

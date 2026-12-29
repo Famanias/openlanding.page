@@ -100,4 +100,95 @@ describe("shopify runtime-shim & vendor chunks", () => {
       vi.unstubAllGlobals();
     }
   });
+
+  it("mountShopifyReactExperience inherits extra body classes like vv-body onto the live innerCanvas", async () => {
+    const createdNodes: Array<{ className: string; attrs: Record<string, string>; children: unknown[] }> = [];
+    const makeEl = () => {
+      const node = {
+        className: "",
+        attrs: {} as Record<string, string>,
+        children: [] as unknown[],
+        setAttribute(k: string, v: string) {
+          this.attrs[k] = v;
+        },
+        removeAttribute(k: string) {
+          delete this.attrs[k];
+        },
+        appendChild(child: unknown) {
+          this.children.push(child);
+          return child;
+        },
+        remove() {},
+        querySelectorAll: () => [],
+      };
+      createdNodes.push(node);
+      return node;
+    };
+
+    const ssrCanvas = {
+      className: "ol-voxvault-canvas vv-body",
+      attrs: {} as Record<string, string>,
+      setAttribute(k: string, v: string) {
+        this.attrs[k] = v;
+      },
+      removeAttribute(k: string) {
+        delete this.attrs[k];
+      },
+    };
+    const section = {
+      dataset: { olTemplate: "voxvault", olLive: "true", olHideChrome: "true" },
+      firstChild: ssrCanvas,
+      attrs: {} as Record<string, string>,
+      classList: { add: vi.fn(), remove: vi.fn() },
+      style: { overflow: "" },
+      querySelector: (sel: string) => (sel === ".ol-voxvault-canvas" ? ssrCanvas : null),
+      insertBefore: vi.fn(),
+      setAttribute(k: string, v: string) {
+        this.attrs[k] = v;
+      },
+      removeAttribute(k: string) {
+        delete this.attrs[k];
+      },
+    };
+
+    vi.stubGlobal("window", {
+      __olRuntime: {},
+      matchMedia: () => ({ matches: false }),
+      getComputedStyle: () => ({ overflowY: "visible" }),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    });
+    vi.stubGlobal("document", {
+      readyState: "complete",
+      body: { classList: { add: vi.fn(), remove: vi.fn() }, style: {}, appendChild: vi.fn(), removeChild: vi.fn() },
+      documentElement: { classList: { add: vi.fn() }, style: {} },
+      querySelector: () => null,
+      querySelectorAll: (sel: string) => (sel === '[data-ol-template="voxvault"]' ? [section] : []),
+      getElementById: () => null,
+      createElement: () => makeEl(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    });
+
+    try {
+      const { mountShopifyReactExperience } = await import("./runtime-shim");
+      const React = await import("react");
+      let renderedContainer: unknown = null;
+      mountShopifyReactExperience(() => null, {
+        slug: "voxvault",
+        React,
+        createRoot: (container) => {
+          renderedContainer = container;
+          return { render: vi.fn(), unmount: vi.fn() };
+        },
+      });
+      expect((renderedContainer as { className: string } | null)?.className).toBe(
+        "ol-voxvault-canvas vv-body",
+      );
+      expect(section.attrs["data-ol-live-ready"]).toBe("true");
+      expect(ssrCanvas.attrs["data-ol-ssr-superseded"]).toBe("true");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

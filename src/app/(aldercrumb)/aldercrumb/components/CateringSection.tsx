@@ -19,6 +19,7 @@ interface CateringSectionProps {
   prefillNote?: string;
   prefillPackage?: 'pastries' | 'sourdough' | 'coffee';
   prefillCounter?: number;
+  endpoint?: string;
 }
 
 interface SubmissionReceipt {
@@ -58,6 +59,7 @@ export default function CateringSection({
   prefillNote,
   prefillPackage,
   prefillCounter = 0,
+  endpoint,
 }: CateringSectionProps) {
   const isClient = useSyncExternalStore(
     emptySubscribe,
@@ -142,37 +144,67 @@ export default function CateringSection({
     setErrors({});
     setSubmitting(true);
 
+    const resolvedEndpoint =
+      endpoint?.trim() ||
+      (typeof window !== 'undefined'
+        ? (
+            window as unknown as {
+              __alderCrumbCateringEndpoint?: string;
+            }
+          ).__alderCrumbCateringEndpoint?.trim()
+        : undefined);
+
     try {
-      const response = await fetch('/api/catering', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...form,
-          guestCount: Number(form.guestCount),
-        }),
-      });
+      let nextReceipt: SubmissionReceipt;
+      if (resolvedEndpoint) {
+        const response = await fetch(resolvedEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...form,
+            guestCount: Number(form.guestCount),
+          }),
+        });
 
-      const data = await response.json();
-      if (!response.ok || !data.ok) {
-        if (data.errors) {
-          setErrors(data.errors);
+        const data = await response.json();
+        if (!response.ok || !data.ok) {
+          if (data.errors) {
+            setErrors(data.errors);
+          }
+          setServerError(
+            data.message || 'Unable to submit your inquiry. Please try again.'
+          );
+          return;
         }
-        setServerError(
-          data.message || 'Unable to submit your inquiry. Please try again.'
-        );
-        return;
-      }
 
-      const nextReceipt: SubmissionReceipt = {
-        reference: data.reference,
-        name: data.summary.name,
-        email: data.summary.email,
-        eventDate: data.summary.eventDate,
-        guestCount: data.summary.guestCount,
-        eventType: data.summary.eventType,
-        selections: data.summary.selections,
-        estimate: data.summary.estimate,
-      };
+        nextReceipt = {
+          reference: data.reference,
+          name: data.summary.name,
+          email: data.summary.email,
+          eventDate: data.summary.eventDate,
+          guestCount: data.summary.guestCount,
+          eventType: data.summary.eventType,
+          selections: data.summary.selections,
+          estimate: data.summary.estimate,
+        };
+      } else {
+        const guestCount = Number(form.guestCount);
+        const receiptEstimate = estimateCateringRange(
+          form.selections,
+          guestCount
+        );
+        const suffix = String(Date.now() % 10000).padStart(4, '0');
+        nextReceipt = {
+          reference: `AC-${todayIso.slice(0, 4)}-${suffix}`,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          eventDate: form.eventDate,
+          guestCount,
+          eventType: form.eventType,
+          selections: [...form.selections],
+          estimate: receiptEstimate,
+        };
+      }
       setReceipt(nextReceipt);
       try {
         window.localStorage.setItem(

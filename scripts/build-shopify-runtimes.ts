@@ -93,12 +93,17 @@ function vendorResolverPlugin(usedVendors: Set<string>): esbuild.Plugin {
   };
 }
 
-function rewriteStaticAssetPaths(code: string, slug: string): string {
-  // Rewrite "/templates/<slug>/..." and "/assets/<slug>/..." to canonical SITE_URL
-  return code.replace(
-    /(["'`])(\/(?:templates|assets)\/[^"'`\s)]+)\1/g,
-    (_m, q: string, p: string) => `${q}${SITE_URL}${p}${q}`
-  );
+export function rewriteStaticAssetPaths(code: string, _slug?: string): string {
+  // Rewrite quoted "/templates/..." & "/assets/..." and CSS url(/templates/...) / url(/assets/...) to canonical SITE_URL.
+  return code
+    .replace(
+      /(["'`])(\/(?:templates|assets)\/[^"'`\s)]+)\1/g,
+      (_m, q: string, p: string) => `${q}${SITE_URL}${p}${q}`
+    )
+    .replace(
+      /(url\(\s*['"]?)(\/(?:templates|assets)\/[^"'`\s)]+)/gi,
+      (_m, prefix: string, p: string) => `${prefix}${SITE_URL}${p}`
+    );
 }
 
 function sanitizeVanillaScript(rawScript: string, slug: string): string {

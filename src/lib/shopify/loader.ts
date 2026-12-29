@@ -54,6 +54,7 @@ export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | nul
     ? scopeShopifyCss(standalone.extractedCss, {
         slug: manifest.slug,
         fonts: webflow.variables.fonts,
+        staticOnlyCss: standalone.noscriptCss ?? undefined,
       })
     : undefined;
 

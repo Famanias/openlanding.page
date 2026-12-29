@@ -8,6 +8,7 @@ export interface ExtractedStandaloneTemplate {
   rootStateClasses: string;
   canvasClasses: string;
   extractedCss: string | null;
+  noscriptCss?: string | null;
   headerHtml: string | null;
   footerHtml: string | null;
   contentSections: string[];
@@ -19,6 +20,7 @@ export interface ShopifySsrSnapshot {
   rootStateClasses: string;
   canvasClasses: string;
   extractedCss: string;
+  noscriptCss?: string;
   headerHtml: string | null;
   footerHtml: string | null;
   contentSections: string[];
@@ -134,12 +136,110 @@ function deduplicateImageAssets(assets: readonly WebflowAssetEntry[]): WebflowAs
   return [...byStem.values()];
 }
 
+export function canonicalizeAssetUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return trimmed;
+  const decodedAmp = trimmed.replace(/&amp;/gi, "&");
+  const nextImageMatch = /^(?:https?:\/\/[^/]+)?\/_next\/image\?(.*)$/i.exec(decodedAmp);
+  if (nextImageMatch) {
+    const params = new URLSearchParams(nextImageMatch[1]);
+    const inner = params.get("url")?.trim();
+    if (inner) {
+      if (inner.startsWith("/") && !inner.startsWith("//")) {
+        return `${SITE_URL}${inner}`;
+      }
+      if (/^https?:\/\//i.test(inner)) {
+        return inner;
+      }
+    }
+  }
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
+    return `${SITE_URL}${trimmed}`;
+  }
+  return trimmed;
+}
+
+export function canonicalizeSrcSet(rawSrcSet: string): string | null {
+  const candidates = rawSrcSet
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (candidates.length === 0) return null;
+
+  let allNextImage = true;
+  const rewritten: Array<{ url: string; descriptor: string }> = [];
+
+  for (const candidate of candidates) {
+    const spaceIdx = candidate.search(/\s/);
+    const rawUrl = spaceIdx === -1 ? candidate : candidate.slice(0, spaceIdx);
+    const descriptor = spaceIdx === -1 ? "" : candidate.slice(spaceIdx).trim();
+    if (!/(?:^|\/)_next\/image\?/i.test(rawUrl)) {
+      allNextImage = false;
+    }
+    rewritten.push({
+      url: canonicalizeAssetUrl(rawUrl),
+      descriptor,
+    });
+  }
+
+  // Drop synthetic /_next/image srcset lists when every candidate unwraps to the same static asset URL.
+  if (allNextImage) {
+    const uniqueUrls = new Set(rewritten.map((entry) => entry.url));
+    if (uniqueUrls.size === 1) {
+      return null;
+    }
+  }
+
+  return rewritten
+    .map((entry) => (entry.descriptor ? `${entry.url} ${entry.descriptor}` : entry.url))
+    .join(", ");
+}
+
+const SKIP_STATIC_REVEAL_TAGS = new Set([
+  "script",
+  "style",
+  "input",
+  "select",
+  "textarea",
+  "option",
+  "source",
+  "link",
+  "meta",
+  "br",
+  "hr",
+]);
+
+const HIDDEN_OPACITY_STYLE_RE = /(?:^|;)\s*opacity\s*:\s*0(?:\.0+\d*)?\s*(?:;|$)/i;
+const FULL_CLIP_STYLE_RE =
+  /(?:^|;)\s*clip-path\s*:\s*inset\(\s*(?:100%|0%?\s+100%|0%?\s+0%?\s+100%|0%?\s+0%?\s+0%?\s+100%)/i;
+
+function markStaticRevealElements(html: string): string {
+  return html.replace(/<([a-z][a-z0-9-]*)(\b[^>]*?)(\/?)>/gi, (full, tag: string, attrs: string, selfClose: string) => {
+    if (SKIP_STATIC_REVEAL_TAGS.has(tag.toLowerCase())) return full;
+    if (/\bdata-ol-static-reveal\b/i.test(attrs)) return full;
+    if (/\baria-hidden\s*=\s*["']true["']/i.test(attrs)) return full;
+    if (/\bhidden(?:\s*=|\s|$)/i.test(attrs)) return full;
+    if (/\bdata-layer-state\s*=\s*["']hidden["']/i.test(attrs)) return full;
+
+    const styleMatch = /\bstyle\s*=\s*(["'])([^"']*)\1/i.exec(attrs);
+    if (!styleMatch) return full;
+    const styleVal = styleMatch[2];
+    if (/(?:^|;)\s*display\s*:\s*none\b/i.test(styleVal)) return full;
+    if (!HIDDEN_OPACITY_STYLE_RE.test(styleVal) && !FULL_CLIP_STYLE_RE.test(styleVal)) {
+      return full;
+    }
+
+    return `<${tag}${attrs} data-ol-static-reveal=""${selfClose}>`;
+  });
+}
+
 export function sanitizeExtractedHtml(html: string, assets: readonly WebflowAssetEntry[]): string {
   const imageAssets = deduplicateImageAssets(assets);
   let assetIdx = 0;
 
   let clean = html
     .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+    .replace(/<noscript\b[^>]*>\s*<style\b[\s\S]*?<\/style>\s*<\/noscript>/gi, "")
     .replace(/\{\{/g, "&#123;&#123;")
     .replace(/\}\}/g, "&#125;&#125;")
     .replace(/\{%/g, "&#123;%")
@@ -155,13 +255,60 @@ export function sanitizeExtractedHtml(html: string, assets: readonly WebflowAsse
     return "about:blank";
   });
 
-  // Rewrite root-relative src="/..." and href="/..." (preserving //...) to canonical SITE_URL.
+  // Canonicalize src/poster (including unwrapping /_next/image?url=...) and root-relative href="/...".
   clean = clean.replace(
-    /\b(src|href|poster)=(["'])(\/(?!\/)[^"']*)\2/gi,
+    /\b(src|poster)=(["'])([^"']*)\2/gi,
+    (_m, attr: string, quote: string, rawPath: string) =>
+      `${attr}=${quote}${canonicalizeAssetUrl(rawPath)}${quote}`
+  );
+  clean = clean.replace(
+    /\b(href)=(["'])(\/(?!\/)[^"']*)\2/gi,
     (_m, attr: string, quote: string, relPath: string) => `${attr}=${quote}${SITE_URL}${relPath}${quote}`
   );
 
+  // Canonicalize responsive srcSet/srcset attributes on <img> and <source>, dropping redundant /_next/image lists.
+  clean = clean.replace(
+    /\s+\b(srcset)=(["'])([^"']*)\2/gi,
+    (_m, attr: string, quote: string, rawVal: string) => {
+      const rewritten = canonicalizeSrcSet(rawVal);
+      return rewritten ? ` ${attr}=${quote}${rewritten}${quote}` : "";
+    }
+  );
+
+  clean = markStaticRevealElements(clean);
+
   return clean.trim();
+}
+
+export function injectCanvasStaticFallback(
+  fallbackBodyHtml: string | null,
+  slug: string,
+  title: string,
+  cwd = process.cwd()
+): string | null {
+  if (!fallbackBodyHtml) return fallbackBodyHtml;
+  if (!/<canvas\b/i.test(fallbackBodyHtml) || /<img\b/i.test(fallbackBodyHtml)) {
+    return fallbackBodyHtml;
+  }
+
+  const templatePreview = path.join(cwd, "public", "templates", slug, "preview-1600.webp");
+  const galleryPreview = path.join(cwd, "public", "gallery", `${slug}.webp`);
+  let previewUrl: string | null = null;
+  if (fs.existsSync(templatePreview)) {
+    previewUrl = `${SITE_URL}/templates/${slug}/preview-1600.webp`;
+  } else if (fs.existsSync(galleryPreview)) {
+    previewUrl = `${SITE_URL}/gallery/${slug}.webp`;
+  }
+  if (!previewUrl) return fallbackBodyHtml;
+
+  const safeAlt = title.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const imgTag = `<img src="${previewUrl}" alt="${safeAlt} static artwork" class="ol-static-canvas-fallback" loading="eager" decoding="async" />`;
+
+  // If the markup has a containing wrapper element around the canvas, place the fallback right after the first canvas.
+  if (/^\s*<canvas\b/i.test(fallbackBodyHtml.replace(/^(?:<!--[\s\S]*?-->|<div\b[^>]*hidden[^>]*>[\s\S]*?<\/div>|\s)*/i, ""))) {
+    return `<div class="ol-static-canvas-stage">${fallbackBodyHtml}${imgTag}</div>`;
+  }
+  return fallbackBodyHtml.replace(/(<canvas\b[^>]*><\/canvas>)/i, `$1${imgTag}`);
 }
 
 function splitWrapperClasses(
@@ -198,7 +345,8 @@ function splitWrapperClasses(
 export function extractFromHtmlDocument(
   rawHtml: string,
   extractedCss: string | null,
-  assets: readonly WebflowAssetEntry[] = []
+  assets: readonly WebflowAssetEntry[] = [],
+  noscriptCss: string | null = null
 ): ExtractedStandaloneTemplate | null {
   const bodyMatch = /<body([^>]*)>([\s\S]*?)<\/body>/i.exec(rawHtml);
   if (!bodyMatch) return null;
@@ -247,6 +395,7 @@ export function extractFromHtmlDocument(
     rootStateClasses,
     canvasClasses,
     extractedCss,
+    ...(noscriptCss ? { noscriptCss } : {}),
     headerHtml,
     footerHtml,
     contentSections,
@@ -269,6 +418,7 @@ export function loadFromSsrSnapshot(slug: string, cwd = process.cwd()): Extracte
       rootStateClasses: snap.rootStateClasses ?? "",
       canvasClasses: snap.canvasClasses ?? "",
       extractedCss: snap.extractedCss || null,
+      noscriptCss: snap.noscriptCss || null,
       headerHtml: snap.headerHtml ?? null,
       footerHtml: snap.footerHtml ?? null,
       contentSections: Array.isArray(snap.contentSections) ? snap.contentSections : [],

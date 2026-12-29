@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BATH_BEATS } from "./bath/choreography";
 import { DevelopStage } from "./bath/DevelopStage";
 import type { FilmStockId, StopShift } from "./lab/exposures";
@@ -98,6 +98,14 @@ export function PanchroApp() {
     setSlipOpen(true);
   };
 
+  const handleCloseSlip = useCallback(() => {
+    setSlipOpen(false);
+  }, []);
+
+  const handleUpdateQty = useCallback((id: string, delta: number) => {
+    setItems((prev) => updateSlipQty(prev, id, delta));
+  }, []);
+
   return (
     <div className="pn-root">
       <SmoothScroll />
@@ -166,8 +174,8 @@ export function PanchroApp() {
       <SlipDrawer
         open={slipOpen}
         items={items}
-        onClose={() => setSlipOpen(false)}
-        onUpdateQty={(id, delta) => setItems((prev) => updateSlipQty(prev, id, delta))}
+        onClose={handleCloseSlip}
+        onUpdateQty={handleUpdateQty}
       />
     </div>
   );

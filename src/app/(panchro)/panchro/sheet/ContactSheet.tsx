@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Picture } from "../assets";
+import { useModalFocus } from "../motion/useModalFocus";
 import { SHEET_PLATES, type SheetPlate } from "./plates";
 
 type ContactSheetProps = {
@@ -11,36 +12,37 @@ type ContactSheetProps = {
 
 export function ContactSheet({ selectedIds, onTogglePrint }: ContactSheetProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const lastActiveIndexRef = useRef<number | null>(null);
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const backdropRef = useRef<HTMLDivElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
 
   const activePlate = activeIndex !== null ? SHEET_PLATES[activeIndex] : null;
-
   useEffect(() => {
-    if (activeIndex === null) return;
-    dialogRef.current?.focus();
+    if (activeIndex !== null) {
+      lastActiveIndexRef.current = activeIndex;
+    }
+  }, [activeIndex]);
 
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        const prev = activeIndex;
-        setActiveIndex(null);
-        triggerRefs.current[prev]?.focus();
-      } else if (e.key === "ArrowRight") {
+  const closeLightbox = useCallback(() => {
+    setActiveIndex(null);
+  }, []);
+
+  useModalFocus({
+    open: activeIndex !== null,
+    backdropRef,
+    dialogRef,
+    onClose: closeLightbox,
+    onKeyDown: (e) => {
+      if (e.key === "ArrowRight") {
         setActiveIndex((i) => (i === null ? 0 : (i + 1) % SHEET_PLATES.length));
       } else if (e.key === "ArrowLeft") {
         setActiveIndex((i) => (i === null ? 0 : (i - 1 + SHEET_PLATES.length) % SHEET_PLATES.length));
       }
-    };
-
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [activeIndex]);
-
-  const closeLightbox = () => {
-    const prev = activeIndex;
-    setActiveIndex(null);
-    if (prev !== null) triggerRefs.current[prev]?.focus();
-  };
+    },
+    getReturnFocusTarget: () =>
+      lastActiveIndexRef.current !== null ? triggerRefs.current[lastActiveIndexRef.current] : null,
+  });
 
   return (
     <section id="sheet" className="pn-section pn-sheet" aria-labelledby="sheet-heading">
@@ -145,6 +147,7 @@ export function ContactSheet({ selectedIds, onTogglePrint }: ContactSheetProps) 
 
       {activePlate && (
         <div
+          ref={backdropRef}
           className="pn-lightbox-backdrop"
           role="presentation"
           onClick={(e) => {

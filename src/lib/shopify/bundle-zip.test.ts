@@ -206,5 +206,45 @@ describe("shopify bundle-zip", () => {
     expect(strataCss).not.toMatch(/\.ol-strata\s*\{[^}]*overflow-x:\s*hidden/i);
     const strataJs = strataFiles[`${strataManifest.bundleFolder}/assets/ol-strata.js`] as string;
     expect(strataJs).toContain("runShopifyVanillaExperience");
+
+    // Verify font URLs (including Lylyalder) resolve via Google Fonts with zero relative ../media/*.woff2 rules
+    for (const slug of ["clearwater", "credence", "crux", "ferrule", "fleck", "kurotakifoundry", "lylyalder"] as const) {
+      const m = loadShopifyManifest(slug)!;
+      expect(m.googleFontsUrl, `${slug} googleFontsUrl`).toBeTruthy();
+      const files = buildShopifyBundleFiles(m);
+      const css = files[`${m.bundleFolder}/assets/${m.stylesheetAsset}`] as string;
+      expect(css, `${slug} relative woff2`).not.toContain(".woff2");
+    }
+
+    // Verify <noscript> overrides are scoped to inactive-runtime fallback and never override live runtime
+    for (const [slug, marker] of [
+      ["allhands", ".ah-work-track"],
+      ["breaker", ".bk-door-leaf"],
+      ["crux", ".cx-wall-canvas"],
+      ["credence", ".crd-answer"],
+      ["ferrule", ".fr-chapter"],
+      ["largo", ".lg-stage"],
+      ["panchro", ".pn-canvas-frame"],
+    ] as const) {
+      const m = loadShopifyManifest(slug)!;
+      const files = buildShopifyBundleFiles(m);
+      const css = files[`${m.bundleFolder}/assets/${m.stylesheetAsset}`] as string;
+      expect(css, `${slug} scoped static rule`).toContain(`.ol-${slug}:not([data-ol-live-ready="true"])`);
+      expect(css, `${slug} keeps fallback selector ${marker}`).toContain(marker);
+    }
+
+    // Verify Baro removes shadowing zero --hero-p default from .ol-baro
+    const baroManifest = loadShopifyManifest("baro")!;
+    const baroCss = buildShopifyBundleFiles(baroManifest)[`${baroManifest.bundleFolder}/assets/${baroManifest.stylesheetAsset}`] as string;
+    expect(baroCss).not.toMatch(/--hero-p\s*:\s*0\b/);
+
+    // Verify Calera Tileworks ships a compiled React runtime and visible static fallback markup
+    const caleraManifest = loadShopifyManifest("caleratileworks")!;
+    expect(caleraManifest.runtime?.kind).toBe("react-esm");
+    expect(caleraManifest.runtime?.entryAsset).toBe("ol-caleratileworks.js");
+    const caleraFiles = buildShopifyBundleFiles(caleraManifest);
+    expect(caleraFiles[`${caleraManifest.bundleFolder}/assets/ol-caleratileworks.js`]).toBeTruthy();
+    const caleraHero = caleraFiles[`${caleraManifest.bundleFolder}/${caleraManifest.sections[0].filePath}`] as string;
+    expect(caleraHero).toContain("data-ol-static-reveal");
   }, 60_000);
 });

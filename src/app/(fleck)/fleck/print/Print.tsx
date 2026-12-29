@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getElementScrollTop, getHostScrollY } from "../motion/hostScroll";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { GOALS, STEP_PITCH } from "../savings/plan";
 import { cover, pinned, sceneAt, SCENES, type Rect } from "./director";
@@ -84,18 +85,20 @@ export function Print() {
 
   useEffect(() => {
     const holder = ref.current;
-    const root = document.documentElement;
     if (!holder) return;
+    const scope =
+      holder.closest<HTMLElement>('[data-ol-template="fleck"], .ol-fleck') ??
+      document.documentElement;
     let gone = false;
     let stop: (() => void) | undefined;
     const showStill = () => {
       stop?.();
       stop = undefined;
-      root.dataset.print = "still";
+      scope.dataset.print = "still";
     };
     const start = (press: PressHandle) => {
-      root.dataset.print = "live"; // First, so the canvas has a size to measure.
-      stop = run(press);
+      scope.dataset.print = "live"; // First, so the canvas has a size to measure.
+      stop = run(press, scope);
     };
     const startOnPage = async () => {
       stop?.();
@@ -114,6 +117,9 @@ export function Print() {
     return () => {
       gone = true;
       stop?.();
+      if (scope !== document.documentElement) {
+        delete scope.dataset.print;
+      }
     };
   }, [reduced]);
 
@@ -121,7 +127,7 @@ export function Print() {
 }
 
 /** Prints the whole page until the returned function is called. */
-function run(press: PressHandle) {
+function run(press: PressHandle, scope: HTMLElement) {
   const { canvas } = press;
   const root = document.documentElement;
   let alive = true;
@@ -202,7 +208,7 @@ function run(press: PressHandle) {
   const fit = () => press.resize(W, H, Math.max(0.75, sharpness * Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4.6e6 / (W * H)))), pitch0 * STEP_PITCH[0]);
 
   const measure = () => {
-    const w = root.clientWidth;
+    const w = (scope === root ? root.clientWidth : scope.clientWidth) || root.clientWidth;
     const h = canvas.clientHeight;
     const wasPortrait = portrait;
     if (w !== W || h !== H) {
@@ -215,7 +221,7 @@ function run(press: PressHandle) {
     }
     S = document.querySelector<HTMLElement>(".fk-stage")?.clientHeight ?? H;
     const sections = SCENES.map((id) => document.querySelector<HTMLElement>(`[data-scene="${id}"]`)!);
-    tops = sections.map((el) => el.getBoundingClientRect().top + window.scrollY);
+    tops = sections.map((el) => getElementScrollTop(el));
     heights = sections.map((el) => el.offsetHeight);
     pins = sections.map((el) => el.querySelector<HTMLElement>(".fk-stage, .fk-pin"));
     words = [...document.querySelectorAll<HTMLElement>("[data-clear='words']")];
@@ -262,7 +268,7 @@ function run(press: PressHandle) {
   const draw = (now: number) => {
     raf = requestAnimationFrame(draw);
     if (document.hidden) return;
-    const y = window.scrollY;
+    const y = getHostScrollY();
     const { from, to, mix } = sceneAt(y, tops, S);
     const here = mix > 0.5 ? to : from;
     const time = (now - started) / 1000;

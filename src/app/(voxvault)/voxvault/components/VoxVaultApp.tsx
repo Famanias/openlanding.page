@@ -371,7 +371,8 @@ export function VoxVaultApp() {
       const ring = root.querySelector<HTMLElement>(".vv-c-ring");
       const lbl = root.querySelector<HTMLElement>(".vv-c-label");
       if (dot && ring && lbl) {
-        document.body.classList.add("cursor-active");
+        const cursorTarget = root.closest<HTMLElement>(".vv-body") ?? document.body;
+        cursorTarget.classList.add("cursor-active");
         let cx = -100;
         let cy = -100;
         let rx = -100;
@@ -388,8 +389,8 @@ export function VoxVaultApp() {
           }
           dot.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
         };
-        const onDown = () => document.body.classList.add("cursor-down");
-        const onUp = () => document.body.classList.remove("cursor-down");
+        const onDown = () => cursorTarget.classList.add("cursor-down");
+        const onUp = () => cursorTarget.classList.remove("cursor-down");
 
         window.addEventListener("pointermove", onMove, { passive: true });
         window.addEventListener("pointerdown", onDown);
@@ -405,10 +406,10 @@ export function VoxVaultApp() {
 
         root.querySelectorAll<HTMLElement>("a, button, [data-cursor]").forEach((el) => {
           const onEnter = () => {
-            document.body.classList.add("cursor-hover");
+            cursorTarget.classList.add("cursor-hover");
             lbl.textContent = el.dataset.cursor || "OPEN";
           };
-          const onLeave = () => document.body.classList.remove("cursor-hover");
+          const onLeave = () => cursorTarget.classList.remove("cursor-hover");
           el.addEventListener("mouseenter", onEnter);
           el.addEventListener("mouseleave", onLeave);
           cleanups.push(() => {
@@ -422,7 +423,7 @@ export function VoxVaultApp() {
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerdown", onDown);
           window.removeEventListener("pointerup", onUp);
-          document.body.classList.remove("cursor-active", "cursor-hover", "cursor-down");
+          cursorTarget.classList.remove("cursor-active", "cursor-hover", "cursor-down");
         });
       }
     }
@@ -1007,8 +1008,10 @@ export function VoxVaultApp() {
                                 e.stopPropagation();
                                 try {
                                   await navigator.clipboard.writeText(forge.password);
-                                } catch {}
-                                showToast("Copied · Auto-clears in 30s inside VoxVault");
+                                  showToast("Copied · Auto-clears in 30s inside VoxVault");
+                                } catch {
+                                  showToast("Copy failed · clipboard access was denied");
+                                }
                               }}
                             >
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
