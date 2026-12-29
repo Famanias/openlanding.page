@@ -175,6 +175,21 @@ export function readAttribute(attrsSlice: string, targetName: string): { found: 
   return { found: false, value: "" };
 }
 
+export function findTitleClose(html: string, from: number): number {
+  let idx = from;
+  while (idx < html.length) {
+    const found = html.indexOf("</", idx);
+    if (found === -1) return html.length;
+    const candidate = html.slice(found + 2, found + 7).toLowerCase();
+    const after = html[found + 7];
+    if (candidate === "title" && (after === ">" || (after !== undefined && /\s/.test(after)))) {
+      return findTagEnd(html, found);
+    }
+    idx = found + 2;
+  }
+  return html.length;
+}
+
 export function findRawTextClose(html: string, from: number, tagName: "script" | "style"): number {
   let idx = from;
   while (idx < html.length) {
@@ -228,11 +243,11 @@ function findMatchingElementClose(html: string, afterOpenTag: number, tagName: s
     }
     const childTag = nameMatch[1].toLowerCase();
     const attrsSlice = html.slice(lt + 1 + childTag.length, tagEnd - 1);
-    const isSelfClosing = attrsSlice.trimEnd().endsWith("/") || VOID_ELEMENTS.has(childTag);
-    if (!isSelfClosing && (childTag === "script" || childTag === "style")) {
+    if (childTag === "script" || childTag === "style") {
       pos = findRawTextClose(html, tagEnd, childTag);
       continue;
     }
+    const isSelfClosing = attrsSlice.trimEnd().endsWith("/") || VOID_ELEMENTS.has(childTag);
     if (!isSelfClosing && childTag === tagName) {
       depth++;
     }
@@ -274,14 +289,17 @@ export function stripOlpChrome(html: string): string {
     const tagName = nameMatch[1].toLowerCase();
     const attrsSlice = html.slice(lt + 1 + tagName.length, tagEnd - 1);
     if (readAttribute(attrsSlice, CHROME_ATTRIBUTE).found) {
-      const isSelfClosing = attrsSlice.trimEnd().endsWith("/") || VOID_ELEMENTS.has(tagName);
+      const isSelfClosing =
+        tagName !== "script" &&
+        tagName !== "style" &&
+        (attrsSlice.trimEnd().endsWith("/") || VOID_ELEMENTS.has(tagName));
       const elementEnd = isSelfClosing ? tagEnd : findMatchingElementClose(html, tagEnd, tagName);
       out += html.slice(cursor, lt);
       cursor = elementEnd;
       pos = elementEnd;
       continue;
     }
-    if ((tagName === "script" || tagName === "style") && !attrsSlice.trimEnd().endsWith("/")) {
+    if (tagName === "script" || tagName === "style") {
       pos = findRawTextClose(html, tagEnd, tagName);
       continue;
     }
@@ -334,6 +352,9 @@ export function findHeadRange(
       return null;
     } else if (tagName === "script" || tagName === "style") {
       pos = findRawTextClose(html, tagEnd, tagName);
+      continue;
+    } else if (tagName === "title") {
+      pos = findTitleClose(html, tagEnd);
       continue;
     }
     pos = tagEnd;
@@ -394,6 +415,10 @@ export function upsertGeneratorMeta(html: string): string {
     const tagName = nameMatch[1].toLowerCase();
     if (tagName === "script" || tagName === "style") {
       pos = findRawTextClose(headInner, tagEnd, tagName);
+      continue;
+    }
+    if (tagName === "title") {
+      pos = findTitleClose(headInner, tagEnd);
       continue;
     }
     if (tagName === "meta") {
@@ -466,13 +491,10 @@ function isInsideRawTextOrComment(html: string, targetIndex: number): boolean {
     const nameMatch = html.slice(lt + 1, lt + 16).match(/^(script|style)(?=[\s/>])/i);
     if (nameMatch) {
       const tagName = nameMatch[1].toLowerCase() as "script" | "style";
-      const attrsSlice = html.slice(lt + 1 + tagName.length, tagEnd - 1);
-      if (!attrsSlice.trimEnd().endsWith("/")) {
-        const closeEnd = findRawTextClose(html, tagEnd, tagName);
-        if (targetIndex >= tagEnd && targetIndex < closeEnd) return true;
-        pos = closeEnd;
-        continue;
-      }
+      const closeEnd = findRawTextClose(html, tagEnd, tagName);
+      if (targetIndex >= tagEnd && targetIndex < closeEnd) return true;
+      pos = closeEnd;
+      continue;
     }
     pos = tagEnd;
   }
@@ -574,8 +596,12 @@ export function validateWatermarkedDocument(html: string): {
     if (readAttribute(attrsSlice, CREDIT_ATTRIBUTE).found) creditCount++;
     if (readAttribute(attrsSlice, CHROME_ATTRIBUTE).found) chromeCount++;
 
-    if ((tagName === "script" || tagName === "style") && !attrsSlice.trimEnd().endsWith("/")) {
+    if (tagName === "script" || tagName === "style") {
       pos = findRawTextClose(html, tagEnd, tagName);
+      continue;
+    }
+    if (tagName === "title") {
+      pos = findTitleClose(html, tagEnd);
       continue;
     }
     pos = tagEnd;

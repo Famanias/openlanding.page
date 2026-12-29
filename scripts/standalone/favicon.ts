@@ -1,9 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import { inflateSync } from "node:zlib";
 import {
   findHeadRange,
   findRawTextClose,
   findTagEnd,
+  findTitleClose,
   readAttribute,
 } from "./watermark";
 
@@ -22,6 +24,24 @@ const ICO_SIGNATURE = Buffer.from([0x00, 0x00, 0x01, 0x00]);
 const OLP_CHEVRON_SIGNATURE = "M90.12,46.44,38.22,128";
 const MAX_SVG_BYTES = 16_384;
 const MAX_RASTER_BYTES = 100_000;
+
+const CRC32_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) !== 0 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[i] = c >>> 0;
+  }
+  return table;
+})();
+
+export function crc32(bytes: Buffer): number {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) {
+    crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
 
 const ROUTE_ICON_CANDIDATES = ["icon.svg", "icon.png", "icon.ico", "favicon.ico"] as const;
 const IMPORTED_ICON_EXTENSIONS = [".svg", ".png"] as const;
@@ -75,21 +95,6 @@ interface HeadIconLink {
   end: number;   // offset inside headInner
   href: string;
   rel: string;
-}
-
-function findTitleClose(html: string, from: number): number {
-  let idx = from;
-  while (idx < html.length) {
-    const found = html.indexOf("</", idx);
-    if (found === -1) return html.length;
-    const candidate = html.slice(found + 2, found + 7).toLowerCase();
-    const after = html[found + 7];
-    if (candidate === "title" && (after === ">" || (after !== undefined && /\s/.test(after)))) {
-      return findTagEnd(html, found);
-    }
-    idx = found + 2;
-  }
-  return html.length;
 }
 
 function scanHeadIconLinks(headInner: string): {
@@ -350,6 +355,7 @@ export function validateFaviconBytes(
       let hasNonEmptyIdat = false;
       let seenIend = false;
       let chunkError = false;
+      const idatChunks: Buffer[] = [];
 
       while (offset < bytes.length) {
         if (offset + 12 > bytes.length) {
@@ -365,6 +371,13 @@ export function validateFaviconBytes(
         }
         const type = bytes.toString("ascii", offset + 4, offset + 8);
         const dataOffset = offset + 8;
+        const expectedCrc = bytes.readUInt32BE(dataOffset + length);
+        const actualCrc = crc32(bytes.subarray(offset + 4, dataOffset + length));
+        if (actualCrc !== expectedCrc) {
+          errors.push(`${slug}: PNG ${type} chunk failed CRC32 check at offset ${offset}`);
+          chunkError = true;
+          break;
+        }
 
         if (chunkIndex === 0) {
           if (type !== "IHDR" || length !== 13) {
@@ -375,11 +388,17 @@ export function validateFaviconBytes(
           seenIhdr = true;
           const width = bytes.readUInt32BE(dataOffset);
           const height = bytes.readUInt32BE(dataOffset + 4);
+          const compression = bytes[dataOffset + 10];
+          const filter = bytes[dataOffset + 11];
+          const interlace = bytes[dataOffset + 12];
           if (width !== height) {
             errors.push(`${slug}: PNG favicon must be square 1:1 (got ${width}x${height})`);
           }
           if (width < 64 || width > 256) {
             errors.push(`${slug}: PNG favicon dimensions must be 64..256px (got ${width}x${height})`);
+          }
+          if (compression !== 0 || filter !== 0 || (interlace !== 0 && interlace !== 1)) {
+            errors.push(`${slug}: invalid PNG IHDR encoding parameters`);
           }
         } else if (type === "IHDR") {
           errors.push(`${slug}: duplicate IHDR chunk in PNG`);
@@ -388,6 +407,7 @@ export function validateFaviconBytes(
         } else if (type === "IDAT") {
           if (length > 0) {
             hasNonEmptyIdat = true;
+            idatChunks.push(bytes.subarray(dataOffset, dataOffset + length));
           }
         } else if (type === "IEND") {
           if (length !== 0) {
@@ -414,6 +434,12 @@ export function validateFaviconBytes(
         }
         if (!hasNonEmptyIdat) {
           errors.push(`${slug}: PNG missing non-empty IDAT image data chunk`);
+        } else {
+          try {
+            inflateSync(Buffer.concat(idatChunks));
+          } catch {
+            errors.push(`${slug}: PNG IDAT image data failed zlib decompression`);
+          }
         }
         if (!seenIend) {
           errors.push(`${slug}: PNG missing IEND chunk`);

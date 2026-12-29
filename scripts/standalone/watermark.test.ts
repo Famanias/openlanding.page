@@ -154,4 +154,15 @@ describe("download watermarking", () => {
     expect(second).toBe(first);
     expect(validateWatermarkedDocument(second)).toEqual({ ok: true, errors: [] });
   });
+
+  it("respects <title> RCDATA and non-self-closing <script .../> tags during watermarking and validation", () => {
+    const doc =
+      '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Docs </head> <meta name="generator" content="fake"></title>' +
+      '<script type="text/plain"/>const fake = "<div data-olp-chrome></head><body>";</script></head>' +
+      '<body><h1>Hi</h1></body></html>';
+    const watermarked = watermarkHtml(doc, { slug: "tolvar" });
+    expect(watermarked).toContain('<title>Docs </head> <meta name="generator" content="fake"></title>');
+    expect(watermarked).toContain('const fake = "<div data-olp-chrome></head><body>";');
+    expect(validateWatermarkedDocument(watermarked)).toEqual({ ok: true, errors: [] });
+  });
 });

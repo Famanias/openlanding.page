@@ -23,6 +23,7 @@ import {
   findHeadRange,
   findRawTextClose,
   findTagEnd,
+  findTitleClose,
 } from "./standalone/watermark";
 import { resolveRouteDir } from "./template-files";
 
@@ -167,6 +168,16 @@ export function normalizePartialHeadSlice(slice: string): string {
       const closedTag =
         closeEnd < slice.length ||
         new RegExp(`</${tagName}\\s*>$`, "i").test(slice.slice(tagEnd));
+      if (!closedTag) {
+        return `${slice.slice(0, lt)}</head>`;
+      }
+      pos = closeEnd;
+      continue;
+    }
+    if (tagName === "title") {
+      const closeEnd = findTitleClose(slice, tagEnd);
+      const closedTag =
+        closeEnd < slice.length || /<\/title\s*>$/i.test(slice.slice(tagEnd));
       if (!closedTag) {
         return `${slice.slice(0, lt)}</head>`;
       }
