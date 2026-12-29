@@ -150,4 +150,42 @@ describe("POST /api/requests", () => {
     expect(res.status).toBe(429);
     expect(res.headers.get("retry-after")).toBeTruthy();
   });
+
+  it("reuses a stable UUID and ON CONFLICT (id) DO NOTHING so retries after a DB timeout cannot insert duplicates", async () => {
+    const insertedIds = new Set<string>();
+    const observedIds: string[] = [];
+    let attempt = 0;
+
+    const sqlMock = vi.fn(async (strings: TemplateStringsArray, ...values: unknown[]) => {
+      const query = strings.join(" ");
+      if (query.includes("CREATE TABLE")) return [];
+      expect(query).toContain("ON CONFLICT (id) DO NOTHING");
+      const id = String(values[0]);
+      observedIds.push(id);
+      attempt += 1;
+      if (attempt === 1) {
+        // Simulate a late-finishing insert that exceeds the timeout before committing.
+        await new Promise((resolve) => setTimeout(resolve, 25));
+        insertedIds.add(id);
+        throw new Error("template-request-insert timed out");
+      }
+      insertedIds.add(id);
+      return [];
+    });
+
+    const first = await handleTemplateRequest(
+      makeRequest({ email: "founder@acme.com", idea: "Observatory landing page" }),
+      { limit: allowLimit, secret: SECRET, sql: sqlMock, env: { NODE_ENV: "production" } },
+    );
+    expect(first.status).toBe(503);
+
+    const retry = await handleTemplateRequest(
+      makeRequest({ email: "founder@acme.com", idea: "Observatory landing page" }),
+      { limit: allowLimit, secret: SECRET, sql: sqlMock, env: { NODE_ENV: "production" } },
+    );
+    expect(retry.status).toBe(200);
+    expect(observedIds).toHaveLength(2);
+    expect(observedIds[0]).toBe(observedIds[1]);
+    expect(insertedIds.size).toBe(1);
+  });
 });

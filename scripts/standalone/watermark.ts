@@ -189,7 +189,7 @@ function updateNamespaceForOpen(stack: NamespaceEntry[], tagName: string, isSelf
   } else if (inForeign) {
     if (tagName === "svg" || tagName === "math") {
       stack.push({ tag: tagName, isForeign: true });
-    } else if (tagName === "foreignobject") {
+    } else if (tagName === "foreignobject" || tagName === "desc" || tagName === "title") {
       stack.push({ tag: tagName, isForeign: false });
     }
   }
@@ -247,10 +247,11 @@ function findMatchingElementClose(
   initialNsStack: readonly NamespaceEntry[] = [],
 ): number {
   const nsStack: NamespaceEntry[] = [...initialNsStack];
+  const openerInForeign = isInForeignNamespace(nsStack);
   if (tagName === "script" || tagName === "style") {
     return findRawTextClose(html, afterOpenTag, tagName);
   }
-  if (tagName === "title") {
+  if (tagName === "title" && !openerInForeign) {
     return findTitleClose(html, afterOpenTag);
   }
   updateNamespaceForOpen(nsStack, tagName, false);
@@ -300,12 +301,8 @@ function findMatchingElementClose(
       pos = tagEnd;
       continue;
     }
-    if (childTag === "title") {
-      if (!(inForeign && hasTrailingSlash)) {
-        pos = findTitleClose(html, tagEnd);
-        continue;
-      }
-      pos = tagEnd;
+    if (childTag === "title" && !inForeign) {
+      pos = findTitleClose(html, tagEnd);
       continue;
     }
     const isSelfClosing = hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(childTag));
@@ -383,12 +380,8 @@ export function stripOlpChrome(html: string): string {
       pos = tagEnd;
       continue;
     }
-    if (tagName === "title") {
-      if (!(inForeign && hasTrailingSlash)) {
-        pos = findTitleClose(html, tagEnd);
-        continue;
-      }
-      pos = tagEnd;
+    if (tagName === "title" && !inForeign) {
+      pos = findTitleClose(html, tagEnd);
       continue;
     }
     updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)));
@@ -605,14 +598,10 @@ function isInsideRawTextOrComment(html: string, targetIndex: number): boolean {
         pos = tagEnd;
         continue;
       }
-      if (tagName === "title") {
-        if (!(inForeign && hasTrailingSlash)) {
-          const closeEnd = findTitleClose(html, tagEnd);
-          if (targetIndex >= tagEnd && targetIndex < closeEnd) return true;
-          pos = closeEnd;
-          continue;
-        }
-        pos = tagEnd;
+      if (tagName === "title" && !inForeign) {
+        const closeEnd = findTitleClose(html, tagEnd);
+        if (targetIndex >= tagEnd && targetIndex < closeEnd) return true;
+        pos = closeEnd;
         continue;
       }
       updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)));
@@ -730,12 +719,8 @@ export function validateWatermarkedDocument(html: string): {
       pos = tagEnd;
       continue;
     }
-    if (tagName === "title") {
-      if (!(inForeign && hasTrailingSlash)) {
-        pos = findTitleClose(html, tagEnd);
-        continue;
-      }
-      pos = tagEnd;
+    if (tagName === "title" && !inForeign) {
+      pos = findTitleClose(html, tagEnd);
       continue;
     }
     updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)));

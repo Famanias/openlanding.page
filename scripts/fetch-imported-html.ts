@@ -78,8 +78,68 @@ function hasLocalCopy(slug: ImportedHtmlSlug, cwd: string, env: DownloadsEnv): b
   return dirs.some((dir) => resolveSafeLocalHtmlPath(slug, dir) !== null);
 }
 
+const targetCommitQueues = new Map<string, Promise<void>>();
+
+async function withTargetCommitLock<T>(targetPath: string, fn: () => Promise<T> | T): Promise<T> {
+  const key = path.resolve(targetPath);
+  const previous = targetCommitQueues.get(key) ?? Promise.resolve();
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const chained = previous.then(() => gate);
+  targetCommitQueues.set(key, chained);
+  await previous;
+
+  const lockPath = `${key}.lock`;
+  let lockFd: number | null = null;
+  const deadline = Date.now() + 5_000;
+  try {
+    fs.mkdirSync(path.dirname(lockPath), { recursive: true });
+    while (lockFd === null) {
+      try {
+        lockFd = fs.openSync(lockPath, "wx");
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException).code;
+        if (code !== "EEXIST") throw err;
+        try {
+          const stat = fs.statSync(lockPath);
+          if (Date.now() - stat.mtimeMs > 30_000) {
+            fs.unlinkSync(lockPath);
+            continue;
+          }
+        } catch {
+          continue;
+        }
+        if (Date.now() >= deadline) {
+          throw new Error(`Timed out waiting for cache lock ${lockPath}`);
+        }
+        await new Promise((resolve) => setTimeout(resolve, 15));
+      }
+    }
+    return await fn();
+  } finally {
+    if (lockFd !== null) {
+      try {
+        fs.closeSync(lockFd);
+      } catch {
+        // Ignore close errors on cleanup.
+      }
+      try {
+        fs.unlinkSync(lockPath);
+      } catch {
+        // Ignore unlink errors on cleanup.
+      }
+    }
+    release();
+    if (targetCommitQueues.get(key) === chained) {
+      targetCommitQueues.delete(key);
+    }
+  }
+}
+
 function writeAtomic(filePath: string, content: string): void {
-  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
   fs.writeFileSync(tmpPath, content, "utf8");
   fs.renameSync(tmpPath, filePath);
 }
@@ -90,7 +150,7 @@ export async function fetchImportedHtmlFromR2(
   const cwd = options?.cwd ?? process.cwd();
   const env = options?.env ?? process.env;
   const logger = options?.logger ?? console;
-  const slugs = options?.slugs ?? IMPORTED_HTML_SLUGS;
+  const slugs = [...new Set(options?.slugs ?? IMPORTED_HTML_SLUGS)];
   const isVercel = env.VERCEL === "1";
 
   if (
@@ -154,16 +214,23 @@ export async function fetchImportedHtmlFromR2(
       nextIndex += 1;
 
       const targetPath = path.join(cacheDir, `${slug}.html`);
-      let head = null;
+      let head: Awaited<ReturnType<R2Client["headObject"]>> | null = null;
       if (!options?.force && fs.existsSync(targetPath)) {
         const localSha = createHash("sha256")
           .update(fs.readFileSync(targetPath))
           .digest("hex");
         head = await client.headObject(slug);
         if (head.exists && head.sha256?.toLowerCase() === localSha) {
-          writeR2SnapshotMeta(targetPath, {
-            baseSha256: localSha,
-            ...(head.etag ? { baseEtag: head.etag } : {}),
+          await withTargetCommitLock(targetPath, () => {
+            if (!fs.existsSync(targetPath)) return;
+            const currentSha = createHash("sha256")
+              .update(fs.readFileSync(targetPath))
+              .digest("hex");
+            if (currentSha !== localSha) return;
+            writeR2SnapshotMeta(targetPath, {
+              baseSha256: localSha,
+              ...(head?.etag ? { baseEtag: head.etag } : {}),
+            });
           });
           skipped.push(slug);
           continue;
@@ -186,10 +253,12 @@ export async function fetchImportedHtmlFromR2(
       if (!objectEtag && head?.etag && head.sha256?.toLowerCase() === downloadedSha) {
         objectEtag = head.etag;
       }
-      writeAtomic(targetPath, html);
-      writeR2SnapshotMeta(targetPath, {
-        baseSha256: downloadedSha,
-        ...(objectEtag ? { baseEtag: objectEtag } : {}),
+      await withTargetCommitLock(targetPath, () => {
+        writeAtomic(targetPath, html);
+        writeR2SnapshotMeta(targetPath, {
+          baseSha256: downloadedSha,
+          ...(objectEtag ? { baseEtag: objectEtag } : {}),
+        });
       });
       downloaded.push(slug);
     }

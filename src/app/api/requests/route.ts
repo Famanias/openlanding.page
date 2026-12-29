@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { DOWNLOAD_DB_TIMEOUT_MS, getSql, logPersistenceWarning, withTimeout, type SqlClient } from "../../../lib/db/neon";
 import {
@@ -14,7 +15,40 @@ import { dailyIpHash } from "../../../lib/votes/runtime";
 
 const MAX_BODY_BYTES = 64 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const FALLBACK_EMAIL = "famianas.dev@gmail.com";
+
+function toDeterministicUuid(seed: string): string {
+  const bytes = Buffer.from(createHash("sha256").update(seed, "utf8").digest().subarray(0, 16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x50;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = bytes.toString("hex");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+}
+
+function resolveSubmissionId(
+  request: NextRequest,
+  fields: Record<string, string>,
+  ipHash: string,
+  payload: TemplateRequestPayload,
+): string {
+  const explicit = (fields.submission_id ?? request.headers.get("idempotency-key") ?? "").trim();
+  if (explicit) {
+    if (UUID_RE.test(explicit)) return explicit.toLowerCase();
+    return toDeterministicUuid(`key:${ipHash}:${explicit.slice(0, 128)}`);
+  }
+  return toDeterministicUuid(
+    [
+      "req",
+      ipHash,
+      payload.projectType,
+      payload.email.toLowerCase(),
+      payload.idea,
+      payload.heardFrom ?? "",
+      payload.heardFromDetail ?? "",
+    ].join("\0"),
+  );
+}
 
 export interface TemplateRequestPayload {
   projectType: "free" | "private";
@@ -131,7 +165,11 @@ function validateFields(
   return { ok: true, spam: false, payload: { projectType, email, idea, heardFrom, heardFromDetail } };
 }
 
-async function persistRequest(sql: SqlClient, payload: TemplateRequestPayload): Promise<void> {
+async function persistRequest(
+  sql: SqlClient,
+  payload: TemplateRequestPayload,
+  submissionId: string,
+): Promise<void> {
   // shortcut: auto-create table once per isolate until 002_template_requests.sql is applied in Neon; remove DDL once migrated.
   if (!tableEnsured) {
     await sql`
@@ -149,14 +187,16 @@ async function persistRequest(sql: SqlClient, payload: TemplateRequestPayload): 
   }
 
   await sql`
-    INSERT INTO template_requests (project_type, email, idea, heard_from, heard_from_detail)
+    INSERT INTO template_requests (id, project_type, email, idea, heard_from, heard_from_detail)
     VALUES (
+      ${submissionId}::uuid,
       ${payload.projectType},
       ${payload.email},
       ${payload.idea},
       ${payload.heardFrom}::text,
       ${payload.heardFromDetail}::text
     )
+    ON CONFLICT (id) DO NOTHING
   `;
 }
 
@@ -247,11 +287,16 @@ export async function handleTemplateRequest(
   const env = deps?.env ?? process.env;
   const sql = deps?.sql === undefined ? getSql() : deps.sql;
   const fetchImpl = deps?.fetchImpl ?? fetch;
+  const submissionId = resolveSubmissionId(request, read.fields, ipHash, validated.payload);
 
   let persisted = false;
   if (sql) {
     try {
-      await withTimeout(persistRequest(sql, validated.payload), DOWNLOAD_DB_TIMEOUT_MS, "template-request-insert");
+      await withTimeout(
+        persistRequest(sql, validated.payload, submissionId),
+        DOWNLOAD_DB_TIMEOUT_MS,
+        "template-request-insert",
+      );
       persisted = true;
     } catch (err) {
       logPersistenceWarning("template-request", err);

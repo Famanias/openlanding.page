@@ -126,10 +126,13 @@ export async function syncDownloadsToR2(
   const missing: string[] = [];
 
   if (options.verify) {
-    const targetSlugs =
-      options.slugs && options.slugs.length > 0
-        ? [...options.slugs]
-        : defaultDownloadableSlugs();
+    const targetSlugs = [
+      ...new Set(
+        options.slugs && options.slugs.length > 0
+          ? options.slugs
+          : defaultDownloadableSlugs(),
+      ),
+    ];
 
     await runBounded(targetSlugs, concurrency, async (slug) => {
       if (!DOWNLOAD_SLUG_RE.test(slug)) {
@@ -163,14 +166,17 @@ export async function syncDownloadsToR2(
     throw new Error(`Downloads source directory does not exist: ${fromDir}`);
   }
 
-  const targetSlugs =
-    options.slugs && options.slugs.length > 0
-      ? [...options.slugs]
-      : fs
-          .readdirSync(fromDir)
-          .filter((entry) => entry.endsWith(".html"))
-          .map((entry) => entry.slice(0, -".html".length))
-          .sort();
+  const targetSlugs = [
+    ...new Set(
+      options.slugs && options.slugs.length > 0
+        ? options.slugs
+        : fs
+            .readdirSync(fromDir)
+            .filter((entry) => entry.endsWith(".html"))
+            .map((entry) => entry.slice(0, -".html".length))
+            .sort(),
+    ),
+  ];
 
   const failures: string[] = [];
 

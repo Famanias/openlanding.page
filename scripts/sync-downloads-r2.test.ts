@@ -490,4 +490,100 @@ describe("fetchImportedHtmlFromR2", () => {
     const secondSync = await syncDownloadsToR2({ fromDir: localDir, cwd, slugs: ["echolog"], client });
     expect(secondSync.uploaded).toEqual(["echolog"]);
   });
+
+  it("deduplicates repeated slugs before scheduling conditional uploads", async () => {
+    const dir = makeTempDir("olp-dedupe-");
+    const html = makeValidHtml("calder", "Calder");
+    writeFileSync(path.join(dir, "calder.html"), html, "utf8");
+
+    let remoteEtag = '"etag-initial"';
+    const client: R2Client = {
+      headObject: vi.fn(async () => ({
+        exists: true,
+        contentLength: 100,
+        contentType: "text/html; charset=utf-8",
+        etag: remoteEtag,
+        sha256: "old-remote-sha",
+      })),
+      getObjectText: vi.fn(),
+      putObjectHtml: vi.fn(async (_slug, _body, _digest, _sig, opts) => {
+        if (opts?.ifMatch !== remoteEtag) {
+          throw new Error("412 Precondition Failed");
+        }
+        remoteEtag = '"etag-updated"';
+        return { etag: remoteEtag };
+      }),
+      presignGetUrl: vi.fn(),
+    };
+
+    const result = await syncDownloadsToR2({
+      fromDir: dir,
+      cwd: dir,
+      slugs: ["calder", "calder"],
+      client,
+    });
+    expect(result.uploaded).toEqual(["calder"]);
+    expect(client.putObjectHtml).toHaveBeenCalledTimes(1);
+  });
+
+  it("rechecks cached HTML before committing HEAD ancestry metadata so concurrent fetches cannot assign stale ancestry", async () => {
+    const cwd = makeTempDir("olp-race-");
+    const cacheDir = resolveImportedHtmlCacheDir(cwd);
+    mkdirSync(cacheDir, { recursive: true });
+    const htmlA = makeValidHtml("auven", "Version A");
+    const htmlB = makeValidHtml("auven", "Version B");
+    const cacheFile = path.join(cacheDir, "auven.html");
+    writeFileSync(cacheFile, htmlA, "utf8");
+
+    let releaseHeadA!: () => void;
+    const headAGate = new Promise<void>((resolve) => {
+      releaseHeadA = resolve;
+    });
+    let headStarted!: () => void;
+    const headStartedPromise = new Promise<void>((resolve) => {
+      headStarted = resolve;
+    });
+
+    const clientA: R2Client = {
+      headObject: vi.fn(async () => {
+        headStarted();
+        await headAGate;
+        return {
+          exists: true,
+          contentLength: Buffer.byteLength(htmlA),
+          contentType: "text/html; charset=utf-8",
+          etag: '"etag-A"',
+          sha256: sha256(htmlA),
+        };
+      }),
+      getObject: vi.fn(),
+      getObjectText: vi.fn(),
+      putObjectHtml: vi.fn(),
+      presignGetUrl: vi.fn(),
+    };
+
+    const clientB: R2Client = {
+      headObject: vi.fn(),
+      getObject: vi.fn(async () => ({
+        text: htmlB,
+        etag: '"etag-B"',
+        sha256: sha256(htmlB),
+      })),
+      getObjectText: vi.fn(async () => htmlB),
+      putObjectHtml: vi.fn(),
+      presignGetUrl: vi.fn(),
+    };
+
+    const fetchA = fetchImportedHtmlFromR2({ cwd, slugs: ["auven"], client: clientA });
+    await headStartedPromise;
+    await fetchImportedHtmlFromR2({ cwd, slugs: ["auven"], force: true, client: clientB });
+    releaseHeadA();
+    await fetchA;
+
+    expect(readFileSync(cacheFile, "utf8")).toBe(htmlB);
+    expect(readR2SnapshotMeta(cacheFile)).toEqual({
+      baseSha256: sha256(htmlB),
+      baseEtag: '"etag-B"',
+    });
+  });
 });

@@ -192,4 +192,35 @@ describe("download watermarking", () => {
       errors: [],
     });
   });
+
+  it("treats SVG <title> and <desc> as HTML integration points rather than HTML RCDATA or foreign-only tags", () => {
+    const svgTitleChrome =
+      '<!DOCTYPE html><html><head><title>Doc</title></head><body><svg><title>Logo <span data-olp-chrome>Remove</span></title></svg><main><h1>Keep</h1></main></body></html>';
+    const strippedTitle = stripOlpChrome(svgTitleChrome);
+    expect(strippedTitle).not.toContain("data-olp-chrome");
+    expect(strippedTitle).not.toContain("Remove");
+    expect(strippedTitle).toContain("<svg><title>Logo </title></svg>");
+    expect(validateWatermarkedDocument(watermarkHtml(svgTitleChrome, { slug: "tolvar" }))).toEqual({
+      ok: true,
+      errors: [],
+    });
+    // Validation must also catch unstripped chrome inside SVG <title>.
+    const unstrippedValid = validateWatermarkedDocument(
+      watermarkHtml(
+        "<!DOCTYPE html><html><head><title>Doc</title></head><body><main><h1>Keep</h1></main></body></html>",
+        { slug: "tolvar" },
+      ).replace("<main>", '<svg><title>Logo <span data-olp-chrome>Remove</span></title></svg><main>'),
+    );
+    expect(unstrippedValid.ok).toBe(false);
+
+    const svgDescVoid =
+      '<!DOCTYPE html><html><head><title>Doc</title></head><body><svg><desc><br data-olp-chrome>Description</desc></svg><main>Keep</main></body></html>';
+    const strippedDesc = stripOlpChrome(svgDescVoid);
+    expect(strippedDesc).not.toContain("data-olp-chrome");
+    expect(strippedDesc).toContain("<svg><desc>Description</desc></svg><main>Keep</main>");
+    expect(validateWatermarkedDocument(watermarkHtml(svgDescVoid, { slug: "tolvar" }))).toEqual({
+      ok: true,
+      errors: [],
+    });
+  });
 });

@@ -40,9 +40,24 @@ export function resolveRequestAttribution(
   return { project_type, ai_source: undefined };
 }
 
+function createSubmissionId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `sub-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function ContributeForm({ defaultProjectType = "free" }: { defaultProjectType?: "free" | "private" } = {}) {
   const [status, setStatus] = React.useState<"idle" | "submitting" | "sent" | "error">("idle");
   const [errorMessage, setErrorMessage] = React.useState("");
+  const submissionIdRef = React.useRef<string | null>(null);
+  const isSubmitting = status === "submitting";
+
+  const handleFieldChange = () => {
+    if (!isSubmitting) {
+      submissionIdRef.current = null;
+    }
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -56,6 +71,8 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
     const heardFrom = String(formData.get("heard_from") ?? "");
     const heardFromDetail = String(formData.get("heard_from_detail") ?? "");
     const website = String(formData.get("website") ?? "");
+    const submissionId = submissionIdRef.current ?? createSubmissionId();
+    submissionIdRef.current = submissionId;
 
     try {
       trackAiEvent(
@@ -73,6 +90,7 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          submission_id: submissionId,
           project_type: projectType,
           email,
           idea,
@@ -89,7 +107,17 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
             : "Could not send your request. Please try again or email famianas.dev@gmail.com.",
         );
       }
-      form.reset();
+      submissionIdRef.current = null;
+      const current = new FormData(form);
+      const unchanged =
+        String(current.get("project_type") ?? "") === projectType &&
+        String(current.get("email") ?? "") === email &&
+        String(current.get("idea") ?? "") === idea &&
+        String(current.get("heard_from") ?? "") === heardFrom &&
+        String(current.get("heard_from_detail") ?? "") === heardFromDetail;
+      if (unchanged) {
+        form.reset();
+      }
       setStatus("sent");
     } catch (err) {
       setStatus("error");
@@ -107,6 +135,8 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
       action="/api/requests"
       method="POST"
       onSubmit={handleSubmit}
+      onInput={handleFieldChange}
+      onChange={handleFieldChange}
     >
       <input
         type="text"
@@ -116,7 +146,7 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
         aria-hidden="true"
         style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
       />
-      <fieldset className="request-options">
+      <fieldset className="request-options" disabled={isSubmitting}>
         <legend>Choose your project</legend>
         <div className="request-options-grid">
           <label className="request-option">
@@ -151,6 +181,7 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
         autoComplete="email"
         placeholder="you@example.com"
         maxLength={254}
+        disabled={isSubmitting}
         required
       />
       <label htmlFor="request-idea">
@@ -162,10 +193,11 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
         rows={4}
         maxLength={3000}
         placeholder="What are you building? Share a link or an idea."
+        disabled={isSubmitting}
         required
       />
       <label htmlFor="request-heard-from">How did you hear about us? (optional)</label>
-      <select id="request-heard-from" name="heard_from" defaultValue="">
+      <select id="request-heard-from" name="heard_from" defaultValue="" disabled={isSubmitting}>
         <option value="">Select an option (optional)</option>
         {HEARD_FROM_OPTIONS.map((option) => (
           <option key={option.value} value={option.value}>
@@ -182,8 +214,9 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
         name="heard_from_detail"
         maxLength={200}
         placeholder="e.g. best free MIT Next.js landing page templates"
+        disabled={isSubmitting}
       />
-      <button type="submit" className="primary-action" disabled={status === "submitting"} aria-busy={status === "submitting"}>
+      <button type="submit" className="primary-action" disabled={isSubmitting} aria-busy={isSubmitting}>
         <ActionLabel>{status === "submitting" ? "Sending…" : "Send request"}</ActionLabel>
         <ArrowUpRight size={16} aria-hidden="true" />
       </button>

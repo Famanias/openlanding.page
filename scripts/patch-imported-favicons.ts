@@ -98,14 +98,19 @@ export function patchImportedFavicons(options?: PatchImportedOptions): PatchImpo
     }
 
     const localFile = path.join(localDownloadsDir, `${slug}.html`);
-    const localMatches =
-      fs.existsSync(localFile) && fs.readFileSync(localFile, "utf8") === watermarked;
+    const localHtml = fs.existsSync(localFile) ? fs.readFileSync(localFile, "utf8") : null;
+    const localMatches = localHtml === watermarked;
     const cacheMatches = originalHtml === watermarked;
 
     // Preserve pre-patch R2 snapshot ancestry so sync-downloads-r2 rejects stale overwrites.
+    // Reuse local sidecar metadata only when local HTML matches the source or exact patched output.
+    const reusableLocalMeta =
+      localHtml !== null && (localHtml === originalHtml || localHtml === watermarked)
+        ? readR2SnapshotMeta(localFile)
+        : null;
     const baseMeta =
       readR2SnapshotMeta(cacheFile) ??
-      readR2SnapshotMeta(localFile) ?? {
+      reusableLocalMeta ?? {
         baseSha256: createHash("sha256").update(originalHtml, "utf8").digest("hex"),
       };
 

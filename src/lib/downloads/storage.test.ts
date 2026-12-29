@@ -117,14 +117,18 @@ describe("downloads storage", () => {
     const publicBundles = path.join(repoDir, "public", "bundles");
     mkdirSync(publicBundles, { recursive: true });
     const linkedLocal = path.join(repoDir, ".local-downloads");
+    let dirLinkCreated = false;
     try {
       symlinkSync(publicBundles, linkedLocal, process.platform === "win32" ? "junction" : "dir");
+      dirLinkCreated = true;
+    } catch {
+      // Skip if platform disallows directory links.
+    }
+    if (dirLinkCreated) {
       expect(() => resolveLocalDownloadsDir(repoDir, {})).toThrow(DownloadsStorageConfigError);
       expect(() =>
         resolveLocalDownloadsDir(repoDir, { DOWNLOADS_LOCAL_DIR: ".local-downloads/nested" }),
       ).toThrow(DownloadsStorageConfigError);
-    } catch {
-      // Skip if platform disallows directory links.
     }
   });
 
@@ -144,11 +148,15 @@ describe("downloads storage", () => {
     expect(resolveSafeLocalHtmlPath("missing", baseDir)).toBeNull();
 
     const symlinkPath = path.join(baseDir, "escape.html");
+    let fileLinkCreated = false;
     try {
       symlinkSync(outsideSecret, symlinkPath);
-      expect(resolveSafeLocalHtmlPath("escape", baseDir)).toBeNull();
+      fileLinkCreated = true;
     } catch {
       // On Windows without Developer Mode / symlink privilege, symlink creation can fail with EPERM.
+    }
+    if (fileLinkCreated) {
+      expect(resolveSafeLocalHtmlPath("escape", baseDir)).toBeNull();
     }
   });
 
