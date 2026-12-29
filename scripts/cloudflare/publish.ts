@@ -33,7 +33,7 @@ const CHECKED_PAGES = { "/": "index.html", "/landing-page-templates/calder": "la
 const NOINDEX_DEMO_PAGES = new Set(["/templates/calder", "/templates/velora"]);
 
 /** The only pages that search engines should not list. */
-const HIDDEN_PAGES = ["404.html", "login.html"];
+const HIDDEN_PAGES = ["404.html", "login.html", "request-sent.html"];
 
 /** Refuses a build with a blank main page, or with any page hidden from search engines by mistake. A comparison with the build cannot see that. */
 export function assertGoodPages(outDir: string): void {

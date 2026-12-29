@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import RequestSentPage from "../../(index)/request-sent/page";
+import RequestSentPage, { metadata as requestSentMetadata } from "../../(index)/request-sent/page";
 import { handleTemplateRequest, resetRequestsStateForTest } from "./route";
 
 const ORIGIN = "https://www.openlanding.page";
@@ -111,6 +111,8 @@ describe("POST /api/requests", () => {
     );
     expect(res.status).toBe(303);
     expect(res.headers.get("location")).toBe(`${ORIGIN}/request-sent`);
+
+    expect(requestSentMetadata.robots).toEqual({ index: false, follow: false });
 
     const confirmationHtml = renderToStaticMarkup(React.createElement(RequestSentPage));
     expect(confirmationHtml).toContain("Request received.");

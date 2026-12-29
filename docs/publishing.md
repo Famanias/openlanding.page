@@ -27,7 +27,7 @@ In almost every case visitors still get the version from before. Open the failed
 | `live pages are missing from this build` | Restore the pages. If you removed them on purpose, add a redirect for each in `next.config.ts`. |
 | `Build addresses in ... exported files` | A page or share image points to localhost. Give that template's layout the right `metadataBase`. |
 | `The following required secrets have not been set` | Set that secret on the Worker `openlanding-site` in Cloudflare. |
-| `... in this build is blank` or `have noindex` | A page is empty, or hidden from search engines. Only `/404` and `/login` may be hidden. Fix the page. Nothing was uploaded. |
+| `... in this build is blank` or `have noindex` | A page is empty, or hidden from search engines. Only `/404`, `/login`, and `/request-sent` may be hidden. Fix the page. Nothing was uploaded. |
 | `Not published. The previous version is active.` | The new version failed its check and was taken back. The line above says which address failed. |
 | `Not published. Visitors still get the previous version` | The same, but Cloudflare may still list the new version at 0%. That harms nobody, and the next publish replaces it. |
 | `Visitors are split between versions` | Someone gave two versions a share. In Cloudflare, give one of them 100%, then re-run. |

@@ -187,11 +187,20 @@ describe("publish", () => {
     expect(share).toEqual({ old: 100 });
   });
 
-  it("allows noindex on the login and 404 pages only", async () => {
-    build("b", [...PAGES, "login", "404"]);
-    for (const page of ["login", "404"]) put(`out/${page}.html`, '<meta name="robots" content="noindex"/>');
+  it("allows noindex on the 404, login, and request-sent pages only", async () => {
+    build("b", [...PAGES, "login", "404", "request-sent"]);
+    put("out/404.html", '<meta name="robots" content="noindex"/>');
+    for (const page of ["login", "request-sent"]) {
+      put(`out/${page}.html`, '<meta name="robots" content="noindex, nofollow"/>');
+    }
     await run("b");
     expect(share).toEqual({ b: 100 });
+
+    share = { old: 100 };
+    commands = [];
+    put("out/nested/request-sent.html", '<meta name="robots" content="noindex, nofollow"/>');
+    await expect(run("b")).rejects.toThrow("1 pages in this build have noindex, which hides them from search engines: nested/request-sent.html");
+    expect(commands).toEqual([]);
   });
 
   it.each(["/api/votes", "/api/downloads"])("does not take a stored answer of the old version for the new one's: %s", async address => {
