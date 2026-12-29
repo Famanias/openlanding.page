@@ -209,7 +209,7 @@ const SKIP_STATIC_REVEAL_TAGS = new Set([
   "hr",
 ]);
 
-const HIDDEN_OPACITY_STYLE_RE = /(?:^|;)\s*opacity\s*:\s*0(?:\.0+\d*)?\s*(?:;|$)/i;
+const HIDDEN_OPACITY_STYLE_RE = /(?:^|;)\s*opacity\s*:\s*(?:0(?:\.0+)?|0\.00\d*)\s*(?:;|$)/i;
 const FULL_CLIP_STYLE_RE =
   /(?:^|;)\s*clip-path\s*:\s*inset\(\s*(?:100%|0%?\s+100%|0%?\s+0%?\s+100%|0%?\s+0%?\s+0%?\s+100%)/i;
 
@@ -304,11 +304,40 @@ export function injectCanvasStaticFallback(
   const safeAlt = title.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const imgTag = `<img src="${previewUrl}" alt="${safeAlt} static artwork" class="ol-static-canvas-fallback" loading="eager" decoding="async" />`;
 
-  // If the markup has a containing wrapper element around the canvas, place the fallback right after the first canvas.
-  if (/^\s*<canvas\b/i.test(fallbackBodyHtml.replace(/^(?:<!--[\s\S]*?-->|<div\b[^>]*hidden[^>]*>[\s\S]*?<\/div>|\s)*/i, ""))) {
-    return `<div class="ol-static-canvas-stage">${fallbackBodyHtml}${imgTag}</div>`;
+  // Remove non-functional fixed floating controls from static canvas fallbacks.
+  let staticHtml = fallbackBodyHtml
+    .replace(/<aside\b[^>]*\bclass=(["'])[^"']*\bfixed\b[^"']*\1[^>]*>[\s\S]*?<\/aside>/gi, "")
+    .replace(
+      /<div\b[^>]*\bclass=(["'])[^"']*\bfixed\b[^"']*\1[^>]*>\s*<button\b[\s\S]*?<\/button>\s*<\/div>/gi,
+      ""
+    )
+    .trim();
+
+  // If the markup has bare <canvas> elements at root, wrap them in a section-contained stage.
+  if (
+    /^\s*<canvas\b/i.test(
+      staticHtml.replace(/^(?:<!--[\s\S]*?-->|<div\b[^>]*hidden[^>]*>[\s\S]*?<\/div>|\s)*/i, "")
+    )
+  ) {
+    return `<div class="ol-static-canvas-stage">${staticHtml}${imgTag}</div>`;
   }
-  return fallbackBodyHtml.replace(/(<canvas\b[^>]*><\/canvas>)/i, `$1${imgTag}`);
+
+  // Constrain viewport-fixed or full-screen sticky canvas wrappers to their Shopify section.
+  staticHtml = staticHtml.replace(
+    /<div\b([^>]*)\bclass=(["'])([^"']*)\2([^>]*)>(?=\s*<canvas\b)/i,
+    (full, before: string, quote: string, rawClasses: string, after: string) => {
+      const tokens = rawClasses.split(/\s+/).filter(Boolean);
+      const filtered = tokens.filter(
+        (t) => t !== "fixed" && t !== "sticky" && t !== "inset-0" && t !== "h-screen" && t !== "w-screen"
+      );
+      if (!filtered.includes("relative")) filtered.unshift("relative");
+      if (!filtered.includes("w-full")) filtered.push("w-full");
+      if (!filtered.includes("ol-static-canvas-stage")) filtered.push("ol-static-canvas-stage");
+      return `<div${before}class=${quote}${filtered.join(" ")}${quote}${after}>`;
+    }
+  );
+
+  return staticHtml.replace(/(<canvas\b[^>]*><\/canvas>)/i, `$1${imgTag}`);
 }
 
 function splitWrapperClasses(
@@ -368,6 +397,8 @@ export function extractFromHtmlDocument(
 
   const headers = extractTopLevelTags(bodyContent, "header");
   const footers = extractTopLevelTags(bodyContent, "footer");
+  const rawHeader = headers[0] ?? null;
+  const rawFooter = footers.length > 0 ? footers[footers.length - 1] : null;
 
   const mainMatch = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(bodyContent);
   const mainSections = mainMatch ? extractTopLevelTags(mainMatch[1], "section") : [];
@@ -375,10 +406,22 @@ export function extractFromHtmlDocument(
   const rawSections = allBodySections.length > mainSections.length ? allBodySections : mainSections;
   const contentScope = mainMatch ? mainMatch[1] : bodyContent;
 
-  const contentSections = rawSections.map((s) => sanitizeExtractedHtml(s, assets)).filter(Boolean);
-  const headerHtml = headers[0] ? sanitizeExtractedHtml(headers[0], assets) : null;
-  const footerHtml =
-    footers.length > 0 ? sanitizeExtractedHtml(footers[footers.length - 1], assets) : null;
+  const contentSections = rawSections
+    .map((sec) => {
+      let cleaned = sec;
+      if (rawHeader && cleaned.includes(rawHeader)) {
+        cleaned = cleaned.replace(rawHeader, "");
+      }
+      if (rawFooter && cleaned.includes(rawFooter)) {
+        cleaned = cleaned.replace(rawFooter, "");
+      }
+      const sanitized = sanitizeExtractedHtml(cleaned, assets);
+      const inner = sanitized.replace(/^<section\b[^>]*>/i, "").replace(/<\/section>\s*$/i, "").trim();
+      return inner ? sanitized : "";
+    })
+    .filter(Boolean);
+  const headerHtml = rawHeader ? sanitizeExtractedHtml(rawHeader, assets) : null;
+  const footerHtml = rawFooter ? sanitizeExtractedHtml(rawFooter, assets) : null;
 
   const isClientOnlyStub =
     contentSections.length === 0 &&

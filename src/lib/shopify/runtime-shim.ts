@@ -317,6 +317,7 @@ export function mountShopifyReactExperience(
 
     const restoreSsr = () => {
       first.removeAttribute("data-ol-live-ready");
+      first.removeAttribute("data-ol-runtime-mounted");
       for (const c of ssrCanvases) c.removeAttribute("data-ol-ssr-superseded");
       liveRoot.remove();
     };
@@ -337,6 +338,7 @@ export function mountShopifyReactExperience(
       })
     );
 
+    first.setAttribute("data-ol-runtime-mounted", "true");
     const reducedMotion =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -408,6 +410,7 @@ export function runShopifyVanillaExperience(
     const hostDoc = createHostDocument(first, slug, cleanupFns);
     activeContexts.set(slug, { window: hostWin, document: hostDoc, cleanupFns });
 
+    first.setAttribute("data-ol-runtime-mounted", "true");
     const reducedMotion =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -432,6 +435,7 @@ export function runShopifyVanillaExperience(
       }
       activeContexts.delete(slug);
       first.removeAttribute("data-ol-live-ready");
+      first.removeAttribute("data-ol-runtime-mounted");
     };
     winAny.__olRuntime[slug] = { dispose } satisfies ShopifyMountCleanup;
   };

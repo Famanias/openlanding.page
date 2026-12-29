@@ -2,6 +2,11 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HANG_RATIO, HANG_WIDTHS, Picture } from "../assets";
+import {
+  getElementScrollTop,
+  getHostScrollerElement,
+  getHostScrollY,
+} from "../motion/hostScroll";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { Sign } from "./Sign";
 import { aperture, easeInOut, leanAt, lerp, phasesAt, wallTravel, WALL_RATIO } from "./stage";
@@ -54,7 +59,7 @@ export function Hoist() {
     let running = false;
     let size = { w: 0, h: 0, wallW: 0, loadW: 0, top: 0, travel: 0 };
     let swing: Swing = { angle: 2.2, velocity: 0 };
-    let lastY = window.scrollY;
+    let lastY = getHostScrollY();
     let lastT = performance.now();
     let speed = 0;
     let shownBpm = -1;
@@ -65,14 +70,14 @@ export function Hoist() {
       const w = $.stage.offsetWidth;
       const h = $.stage.offsetHeight;
       const wallW = $.wall.offsetWidth;
-      size = { w, h, wallW, loadW: $.load.offsetWidth, top: $.track.getBoundingClientRect().top + window.scrollY, travel: wallTravel(wallW, h) };
+      size = { w, h, wallW, loadW: $.load.offsetWidth, top: getElementScrollTop($.track), travel: wallTravel(wallW, h) };
       drawn = "";
     };
 
     const draw = () => {
       const { w, h, wallW, loadW, travel } = size;
       const wallH = wallW * WALL_RATIO;
-      const scrolled = window.scrollY - size.top;
+      const scrolled = getHostScrollY() - size.top;
       const { rise, open, lower, release } = phasesAt(scrolled, travel, h);
 
       // Wall, street and neighbours
@@ -145,7 +150,7 @@ export function Hoist() {
 
     const tick = (now: number) => {
       const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000));
-      const y = window.scrollY;
+      const y = getHostScrollY();
       const instant = (y - lastY) / dt;
       const before = speed;
       speed += (instant - speed) * (1 - Math.exp(-dt * 9));
@@ -169,7 +174,7 @@ export function Hoist() {
       if (running) return;
       running = true;
       lastT = performance.now();
-      lastY = window.scrollY;
+      lastY = getHostScrollY();
       raf = requestAnimationFrame(tick);
     };
     const stop = () => {
@@ -189,7 +194,9 @@ export function Hoist() {
     const ro = new ResizeObserver(measure);
     ro.observe($.stage);
     ro.observe($.wall);
-    const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
+    const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), {
+      root: getHostScrollerElement(),
+    });
     io.observe($.track);
     return () => {
       stop();

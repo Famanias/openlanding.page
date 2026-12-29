@@ -98,7 +98,7 @@ export function Print() {
     };
     const start = (press: PressHandle) => {
       scope.dataset.print = "live"; // First, so the canvas has a size to measure.
-      stop = run(press, scope);
+      stop = run(press);
     };
     const startOnPage = async () => {
       stop?.();
@@ -112,8 +112,11 @@ export function Print() {
       }
     };
     if (reduced) showStill();
-    else if (canUseWorker()) start(openInWorker(holder, () => void startOnPage(), showStill));
-    else void startOnPage();
+    else if (process.env.NEXT_PUBLIC_SHOPIFY_RUNTIME !== "1" && canUseWorker()) {
+      start(openInWorker(holder, () => void startOnPage(), showStill));
+    } else {
+      void startOnPage();
+    }
     return () => {
       gone = true;
       stop?.();
@@ -127,7 +130,7 @@ export function Print() {
 }
 
 /** Prints the whole page until the returned function is called. */
-function run(press: PressHandle, scope: HTMLElement) {
+function run(press: PressHandle) {
   const { canvas } = press;
   const root = document.documentElement;
   let alive = true;
@@ -208,8 +211,8 @@ function run(press: PressHandle, scope: HTMLElement) {
   const fit = () => press.resize(W, H, Math.max(0.75, sharpness * Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4.6e6 / (W * H)))), pitch0 * STEP_PITCH[0]);
 
   const measure = () => {
-    const w = (scope === root ? root.clientWidth : scope.clientWidth) || root.clientWidth;
-    const h = canvas.clientHeight;
+    const w = canvas.clientWidth || root.clientWidth;
+    const h = canvas.clientHeight || root.clientHeight;
     const wasPortrait = portrait;
     if (w !== W || h !== H) {
       W = w;

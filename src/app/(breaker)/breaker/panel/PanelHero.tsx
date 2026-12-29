@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Picture } from "../assets";
+import {
+  addHostScrollListener,
+  getElementScrollTop,
+  getHostScrollY,
+  getHostViewportHeight,
+} from "../motion/hostScroll";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { publishPanelStatus } from "./bus";
 import { CIRCUIT_LABELS, frameAt, trackProgress, type PanelPhase } from "./stage";
@@ -78,9 +84,9 @@ export function PanelHero() {
       if (!needsDraw) return;
       needsDraw = false;
 
-      const rect = track.getBoundingClientRect();
-      const top = rect.top + window.scrollY;
-      const p = trackProgress(window.scrollY, top, track.offsetHeight, window.innerHeight);
+      const scrollY = getHostScrollY();
+      const top = getElementScrollTop(track);
+      const p = trackProgress(scrollY, top, track.offsetHeight, getHostViewportHeight());
       const frame = frameAt(p);
 
       stage.style.setProperty("--bk-p", p.toFixed(4));
@@ -153,11 +159,11 @@ export function PanelHero() {
     };
 
     applyFrame();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const removeScroll = addHostScrollListener(schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     return () => {
       if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", schedule);
+      removeScroll();
       window.removeEventListener("resize", schedule);
     };
   }, [reduced, manualOpen]);

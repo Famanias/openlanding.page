@@ -159,6 +159,7 @@ export async function buildTemplateRuntime(
         jsx: "automatic",
         define: {
           "process.env.NODE_ENV": '"production"',
+          "process.env.NEXT_PUBLIC_SHOPIFY_RUNTIME": '"1"',
         },
         plugins: [shopifyNextAdapters(slug), vendorResolverPlugin(usedVendors)],
       });

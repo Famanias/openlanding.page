@@ -116,12 +116,12 @@ export function InstrumentStage({
       if (!dirty) return;
       dirty = false;
 
-      const rect = track.getBoundingClientRect();
       const scrollY = getHostScrollY();
       const vh = getHostViewportHeight();
       const top = getElementScrollTop(track);
       const p = trackProgress(scrollY, top, track.offsetHeight, vh);
-      const inStage = rect.bottom > vh * 0.35;
+      const stageBottom = top + track.offsetHeight - scrollY;
+      const inStage = stageBottom > vh * 0.35;
       const state = stageAt(p);
 
       stage.style.setProperty("--fr-p", p.toFixed(4));

@@ -2,6 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { DOWNLOAD } from "../links";
+import {
+  addHostScrollListener,
+  getHostScrollY,
+  getHostViewportHeight,
+} from "../motion/hostScroll";
 
 export function Header() {
   const header = useRef<HTMLElement>(null);
@@ -10,18 +15,19 @@ export function Header() {
     let frame = 0;
     const turn = () => {
       frame = 0;
-      header.current?.style.setProperty("--turn", `${(window.scrollY / 9).toFixed(1)}deg`);
+      const y = getHostScrollY();
+      header.current?.style.setProperty("--turn", `${(y / 9).toFixed(1)}deg`);
       // The name steps aside once there is something behind it.
-      header.current?.toggleAttribute("data-away", window.scrollY > window.innerHeight * 0.4);
+      header.current?.toggleAttribute("data-away", y > getHostViewportHeight() * 0.4);
     };
     const onScroll = () => {
       frame ||= requestAnimationFrame(turn);
     };
     turn();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const removeScroll = addHostScrollListener(onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
+      removeScroll();
     };
   }, []);
   return (

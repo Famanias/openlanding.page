@@ -86,7 +86,12 @@ describe("shopify standalone-html 3-tier extraction", () => {
       ]
         .filter(Boolean)
         .join("\n");
-      expect(markup, `${slug} relative srcset leak`).not.toMatch(/srcset="[^"]*(?:^|,\s*)\/(?!\/)/i);
+      const relativeSrcSetRe = /srcset=(["'])(?:[^"']*,\s*|\s*)\/(?!\/)/i;
+      expect('<img srcset="/templates/test/a.webp 640w">').toMatch(relativeSrcSetRe);
+      expect('<img srcset="https://www.openlanding.page/a.webp 640w, /templates/test/b.webp 1280w">').toMatch(
+        relativeSrcSetRe
+      );
+      expect(markup, `${slug} relative srcset leak`).not.toMatch(relativeSrcSetRe);
       expect(markup, `${slug} /_next/image leak`).not.toMatch(/\/_next\/image\?/i);
       expect(loaded!.extractedCss ?? "", `${slug} relative woff2 leak`).not.toMatch(/\.\.\/media\/[^)]*\.woff2/i);
     }
@@ -121,6 +126,7 @@ describe("shopify standalone-html 3-tier extraction", () => {
       '<img src="/_next/image?url=%2Ftemplates%2Faldercrumb%2Fhero.jpg&amp;w=1920&amp;q=75" srcSet="/_next/image?url=%2Ftemplates%2Faldercrumb%2Fhero.jpg&amp;w=640&amp;q=75 640w"/></picture>',
       '<div style="opacity:0;transform:translateY(14px)">Visible heading</div>',
       '<div style="clip-path:inset(100% 0% 0% 0%);opacity:0.001">Clipped tile</div>',
+      '<div class="dm-warm" style="opacity:0.08">Subtle tint</div>',
       '<div aria-hidden="true" style="opacity:0;clip-path:inset(100% 0% 0% 0%)">Inactive slide</div>',
     ].join("");
 
@@ -130,6 +136,8 @@ describe("shopify standalone-html 3-tier extraction", () => {
     expect(out).not.toContain("/_next/image");
     expect(out).toContain('<div style="opacity:0;transform:translateY(14px)" data-ol-static-reveal="">Visible heading</div>');
     expect(out).toContain('<div style="clip-path:inset(100% 0% 0% 0%);opacity:0.001" data-ol-static-reveal="">Clipped tile</div>');
+    expect(out).toContain('<div class="dm-warm" style="opacity:0.08">Subtle tint</div>');
+    expect(out).not.toContain('dm-warm" style="opacity:0.08" data-ol-static-reveal');
     expect(out).not.toContain('aria-hidden="true" style="opacity:0;clip-path:inset(100% 0% 0% 0%)" data-ol-static-reveal');
   });
 });

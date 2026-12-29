@@ -8,6 +8,8 @@ export function ClearwaterClient() {
   const [menuOpen, setMenuOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const [minDate, setMinDate] = useState("");
@@ -48,16 +50,19 @@ export function ClearwaterClient() {
       if (e.key === "Tab" && modalRef.current) {
         const focusable = Array.from(
           modalRef.current.querySelectorAll<HTMLElement>(
-            "button:not([hidden]),input:not([hidden]),select:not([hidden]),textarea:not([hidden])",
+            "a[href],button:not([hidden]):not([disabled]),input:not([hidden]):not([disabled]),select:not([hidden]):not([disabled]),textarea:not([hidden]):not([disabled]),[tabindex]:not([tabindex=\"-1\"])",
           ),
         ).filter((el) => el.offsetParent !== null);
         if (focusable.length === 0) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
+        const active = document.activeElement as HTMLElement | null;
+        if (e.shiftKey) {
+          if (!active || active === first || !modalRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !modalRef.current.contains(active)) {
           e.preventDefault();
           first.focus();
         }
@@ -71,6 +76,14 @@ export function ClearwaterClient() {
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [modalOpen]);
+
+  useEffect(() => {
+    if (!modalOpen || !submitted) return;
+    const t = window.setTimeout(() => {
+      (successRef.current ?? closeButtonRef.current)?.focus();
+    }, 20);
+    return () => window.clearTimeout(t);
+  }, [modalOpen, submitted]);
 
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
@@ -430,7 +443,7 @@ export function ClearwaterClient() {
         }}
       >
         <div className="modal-panel">
-          <button type="button" className="close" id="closeModal" aria-label="Close booking form" onClick={closeModal}>
+          <button ref={closeButtonRef} type="button" className="close" id="closeModal" aria-label="Close booking form" onClick={closeModal}>
             ×
           </button>
           <div className="kicker">Let&apos;s get started</div>
@@ -482,7 +495,7 @@ export function ClearwaterClient() {
               <div className="notice">Demo only. No data is transmitted or stored.</div>
             </form>
           ) : (
-            <div className="success" id="bookingSuccess" role="status">
+            <div ref={successRef} tabIndex={-1} className="success" id="bookingSuccess" role="status">
               ✓ Your demo appointment request is complete! In a real site, this would connect to a booking service.
             </div>
           )}

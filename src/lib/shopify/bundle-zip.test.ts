@@ -216,20 +216,21 @@ describe("shopify bundle-zip", () => {
       expect(css, `${slug} relative woff2`).not.toContain(".woff2");
     }
 
-    // Verify <noscript> overrides are scoped to inactive-runtime fallback and never override live runtime
+    // Verify <noscript> overrides are scoped to inactive-runtime fallback and disabled once runtime mounts (even in reduced motion)
     for (const [slug, marker] of [
       ["allhands", ".ah-work-track"],
       ["breaker", ".bk-door-leaf"],
       ["crux", ".cx-wall-canvas"],
       ["credence", ".crd-answer"],
       ["ferrule", ".fr-chapter"],
+      ["hoick", ".hk-pull"],
       ["largo", ".lg-stage"],
       ["panchro", ".pn-canvas-frame"],
     ] as const) {
       const m = loadShopifyManifest(slug)!;
       const files = buildShopifyBundleFiles(m);
       const css = files[`${m.bundleFolder}/assets/${m.stylesheetAsset}`] as string;
-      expect(css, `${slug} scoped static rule`).toContain(`.ol-${slug}:not([data-ol-live-ready="true"])`);
+      expect(css, `${slug} scoped static rule`).toContain(`.ol-${slug}:not([data-ol-runtime-mounted="true"])`);
       expect(css, `${slug} keeps fallback selector ${marker}`).toContain(marker);
     }
 
@@ -246,5 +247,32 @@ describe("shopify bundle-zip", () => {
     expect(caleraFiles[`${caleraManifest.bundleFolder}/assets/ol-caleratileworks.js`]).toBeTruthy();
     const caleraHero = caleraFiles[`${caleraManifest.bundleFolder}/${caleraManifest.sections[0].filePath}`] as string;
     expect(caleraHero).toContain("data-ol-static-reveal");
+
+    // Verify Windward has a single content section (no placeholder spec sections) and no fixed controls in static fallback
+    const windwardManifest = loadShopifyManifest("windward")!;
+    expect(windwardManifest.pageTemplateSectionIds).toEqual(["section-1"]);
+    expect(windwardManifest.sections.filter((s) => s.role === "content")).toHaveLength(1);
+    expect(windwardManifest.sections[0].htmlMarkup).not.toContain("Illustration controls");
+    expect(windwardManifest.sections[0].htmlMarkup).toContain("ol-static-canvas-fallback");
+
+    // Verify Herbanium constrains static fallback artwork to its section instead of viewport-fixed positioning
+    const herbaniumManifest = loadShopifyManifest("herbanium")!;
+    expect(herbaniumManifest.pageTemplateSectionIds).toEqual(["section-1"]);
+    expect(herbaniumManifest.sections[0].htmlMarkup).toContain("ol-static-canvas-stage");
+    expect(herbaniumManifest.sections[0].htmlMarkup).not.toContain("fixed inset-0 h-screen w-screen");
+
+    // Verify Fleck separates footerHtml from #start content section and omits missing press.worker.ts in Shopify runtime
+    const fleckManifest = loadShopifyManifest("fleck")!;
+    const fleckContent = fleckManifest.sections.filter((s) => s.role === "content");
+    expect(fleckContent.some((s) => (s.htmlMarkup ?? "").includes("<footer"))).toBe(false);
+    expect(fleckManifest.sections.some((s) => s.role === "chrome-footer" && (s.htmlMarkup ?? "").includes("<footer"))).toBe(true);
+    const fleckFiles = buildShopifyBundleFiles(fleckManifest);
+    expect(fleckFiles[`${fleckManifest.bundleFolder}/assets/ol-fleck.js`] as string).not.toContain("press.worker");
+
+    // Verify Daymark decorative opacity:0.08 overlay is preserved without static-reveal override
+    const daymarkManifest = loadShopifyManifest("daymark")!;
+    const daymarkHtml = daymarkManifest.sections.map((s) => s.htmlMarkup ?? "").join("\n");
+    expect(daymarkHtml).toContain('class="dm-warm" style="opacity:0.08"');
+    expect(daymarkHtml).not.toContain('dm-warm" style="opacity:0.08" data-ol-static-reveal');
   }, 60_000);
 });

@@ -1,9 +1,11 @@
 @import "tailwindcss" source("..");
 
 @theme inline {
-  --font-display: var(--font-display), var(--font-crimson-pro), 'Crimson Pro', Georgia, serif;
-  --font-sans: var(--font-sans), "Sora", system-ui, sans-serif;
-  --font-mono: var(--font-mono), var(--font-inconsolata), 'Inconsolata', ui-monospace, monospace;
+  --font-crimson-pro: 'Crimson Pro', Georgia, serif;
+  --font-inconsolata: 'Inconsolata', ui-monospace, monospace;
+  --font-display: var(--font-crimson-pro), Georgia, serif;
+  --font-sans: "Sora", system-ui, sans-serif;
+  --font-mono: var(--font-inconsolata), ui-monospace, monospace;
 
   --color-charred: #121110;
   --color-basalt: #1C1A18;

@@ -417,8 +417,8 @@ ${staticScope} [data-ol-static-reveal] {
   visibility: visible !important;
 }
 ${staticScope} .ol-static-canvas-stage {
-  position: relative;
-  width: 100%;
+  position: relative !important;
+  width: 100% !important;
   min-height: 75svh;
   overflow: hidden;
 }
@@ -431,6 +431,7 @@ ${staticScope} .ol-static-canvas-fallback {
   height: 100%;
   object-fit: cover;
 }
+${scopeClass}[data-ol-runtime-mounted="true"] .ol-static-canvas-fallback,
 ${scopeClass}[data-ol-live-ready="true"] .ol-static-canvas-fallback {
   display: none !important;
 }
@@ -521,7 +522,7 @@ export function scopeShopifyCss(rawCss: string, options: ScopeShopifyCssOptions)
   if (options.staticOnlyCss?.trim()) {
     const sanitizedStatic = sanitizeCssDataUrls(options.staticOnlyCss);
     const staticNodes = parseCssNodes(sanitizedStatic);
-    const staticScope = `${scopeClass}:not([data-ol-live-ready="true"])`;
+    const staticScope = `${scopeClass}:not([data-ol-runtime-mounted="true"])`;
     const emittedStatic = emitScopedNodes(staticNodes, staticScope);
     if (emittedStatic.trim()) {
       parts.push(emittedStatic);

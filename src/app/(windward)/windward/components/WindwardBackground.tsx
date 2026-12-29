@@ -16,6 +16,11 @@ import {
   hexToRgba,
   lerpPalette,
 } from '../utils/palette';
+import {
+  addHostScrollListener,
+  getHostScrollRange,
+  getHostScrollY,
+} from '../utils/hostScroll';
 import { getPaperGrainDataUrl } from '../geometry/paperTexture';
 import {
   SCENE_ANCHORS,
@@ -272,14 +277,11 @@ export default function WindwardBackground({
     let dampedScroll = 0;
 
     const updateScrollProgress = () => {
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      windowScrollProgress = clamp(window.scrollY / maxScroll, 0, 1);
+      const maxScroll = Math.max(1, getHostScrollRange());
+      windowScrollProgress = clamp(getHostScrollY() / maxScroll, 0, 1);
     };
     updateScrollProgress();
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    const removeScroll = addHostScrollListener(updateScrollProgress, { passive: true });
 
     // Animation loop state
     let rafId = 0;
@@ -740,7 +742,7 @@ export default function WindwardBackground({
       resizeObserver.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerleave', handlePointerLeave);
-      window.removeEventListener('scroll', updateScrollProgress);
+      removeScroll();
       document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);

@@ -185,8 +185,20 @@ describe("shopify runtime-shim & vendor chunks", () => {
       expect((renderedContainer as { className: string } | null)?.className).toBe(
         "ol-voxvault-canvas vv-body",
       );
+      expect(section.attrs["data-ol-runtime-mounted"]).toBe("true");
       expect(section.attrs["data-ol-live-ready"]).toBe("true");
       expect(ssrCanvas.attrs["data-ol-ssr-superseded"]).toBe("true");
+
+      // Reduced-motion mounts still mark data-ol-runtime-mounted so no-script control rules disable.
+      (window as unknown as { matchMedia: () => { matches: boolean } }).matchMedia = () => ({ matches: true });
+      section.attrs = {};
+      mountShopifyReactExperience(() => null, {
+        slug: "voxvault",
+        React,
+        createRoot: () => ({ render: vi.fn(), unmount: vi.fn() }),
+      });
+      expect(section.attrs["data-ol-runtime-mounted"]).toBe("true");
+      expect(section.attrs["data-ol-live-ready"]).toBeUndefined();
     } finally {
       vi.unstubAllGlobals();
     }
