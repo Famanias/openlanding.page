@@ -304,13 +304,20 @@ export function mountShopifyReactExperience(
     const liveRoot = document.createElement("div");
     liveRoot.className = `ol-${slug}-live-root`;
     liveRoot.setAttribute("data-ol-hide-chrome", hideChrome ? "true" : "false");
+    const inheritedCanvasClasses =
+      canvasClasses ||
+      (ssrCanvases[0]?.className ?? "")
+        .split(/\s+/)
+        .filter((cls) => cls && cls !== `ol-${slug}-canvas`)
+        .join(" ");
     const innerCanvas = document.createElement("div");
-    innerCanvas.className = `ol-${slug}-canvas${canvasClasses ? ` ${canvasClasses}` : ""}`;
+    innerCanvas.className = `ol-${slug}-canvas${inheritedCanvasClasses ? ` ${inheritedCanvasClasses}` : ""}`;
     liveRoot.appendChild(innerCanvas);
     first.insertBefore(liveRoot, first.firstChild);
 
     const restoreSsr = () => {
       first.removeAttribute("data-ol-live-ready");
+      first.removeAttribute("data-ol-runtime-mounted");
       for (const c of ssrCanvases) c.removeAttribute("data-ol-ssr-superseded");
       liveRoot.remove();
     };
@@ -331,6 +338,7 @@ export function mountShopifyReactExperience(
       })
     );
 
+    first.setAttribute("data-ol-runtime-mounted", "true");
     const reducedMotion =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -402,6 +410,7 @@ export function runShopifyVanillaExperience(
     const hostDoc = createHostDocument(first, slug, cleanupFns);
     activeContexts.set(slug, { window: hostWin, document: hostDoc, cleanupFns });
 
+    first.setAttribute("data-ol-runtime-mounted", "true");
     const reducedMotion =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -426,6 +435,7 @@ export function runShopifyVanillaExperience(
       }
       activeContexts.delete(slug);
       first.removeAttribute("data-ol-live-ready");
+      first.removeAttribute("data-ol-runtime-mounted");
     };
     winAny.__olRuntime[slug] = { dispose } satisfies ShopifyMountCleanup;
   };

@@ -40,30 +40,128 @@ export function resolveRequestAttribution(
   return { project_type, ai_source: undefined };
 }
 
+function createSubmissionId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `sub-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function readFormValues(form: HTMLFormElement) {
+  const projectTypeRadio = form.querySelector<HTMLInputElement>('input[name="project_type"]:checked');
+  const emailEl = form.elements.namedItem("email") as HTMLInputElement | null;
+  const ideaEl = form.elements.namedItem("idea") as HTMLTextAreaElement | null;
+  const heardFromEl = form.elements.namedItem("heard_from") as HTMLSelectElement | null;
+  const heardFromDetailEl = form.elements.namedItem("heard_from_detail") as HTMLInputElement | null;
+  return {
+    projectType: projectTypeRadio?.value ?? "",
+    email: emailEl?.value ?? "",
+    idea: ideaEl?.value ?? "",
+    heardFrom: heardFromEl?.value ?? "",
+    heardFromDetail: heardFromDetailEl?.value ?? "",
+  };
+}
+
 export function ContributeForm({ defaultProjectType = "free" }: { defaultProjectType?: "free" | "private" } = {}) {
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = React.useState<"idle" | "submitting" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = React.useState("");
+  const submissionIdRef = React.useRef<string | null>(null);
+  const isSubmitting = status === "submitting";
+
+  const handleFieldChange = () => {
+    if (!isSubmitting) {
+      submissionIdRef.current = null;
+    }
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "submitting") return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const projectType = String(formData.get("project_type") ?? "");
+    const email = String(formData.get("email") ?? "");
+    const idea = String(formData.get("idea") ?? "");
+    const heardFrom = String(formData.get("heard_from") ?? "");
+    const heardFromDetail = String(formData.get("heard_from_detail") ?? "");
+    const website = String(formData.get("website") ?? "");
+    const submissionId = submissionIdRef.current ?? createSubmissionId();
+    submissionIdRef.current = submissionId;
+
     try {
-      const formData = new FormData(event.currentTarget);
-      const heardFrom = String(formData.get("heard_from") ?? "");
-      const projectType = String(formData.get("project_type") ?? "");
       trackAiEvent(
         "template_request_submit",
         resolveRequestAttribution(heardFrom, projectType, getSessionAiSource()),
       );
     } catch {
-      // Telemetry must never block FormSubmit submission.
+      // Telemetry must never block request submission.
+    }
+
+    setStatus("submitting");
+    setErrorMessage("");
+    try {
+      const response = await fetch("/api/requests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          submission_id: submissionId,
+          project_type: projectType,
+          email,
+          idea,
+          heard_from: heardFrom,
+          heard_from_detail: heardFromDetail,
+          website,
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!response.ok || !result?.ok) {
+        throw new Error(
+          typeof result?.error === "string"
+            ? result.error
+            : "Could not send your request. Please try again or email famianas.dev@gmail.com.",
+        );
+      }
+      const current = readFormValues(form);
+      const unchanged =
+        current.projectType === projectType &&
+        current.email === email &&
+        current.idea === idea &&
+        current.heardFrom === heardFrom &&
+        current.heardFromDetail === heardFromDetail;
+      if (unchanged) {
+        form.reset();
+      }
+      submissionIdRef.current = null;
+      setStatus("sent");
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Could not send your request. Please email famianas.dev@gmail.com.",
+      );
     }
   };
 
   return (
     <form
       className="request-form"
-      action="https://formsubmit.co/famianas.dev@gmail.com"
+      action="/api/requests"
       method="POST"
       onSubmit={handleSubmit}
+      onInput={handleFieldChange}
+      onChange={handleFieldChange}
     >
-      <input type="hidden" name="_subject" value="New OpenLanding.page template request" />
-      <fieldset className="request-options">
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
+      />
+      <fieldset className="request-options" disabled={isSubmitting}>
         <legend>Choose your project</legend>
         <div className="request-options-grid">
           <label className="request-option">
@@ -79,8 +177,11 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
           <label className="request-option">
             <input type="radio" name="project_type" value="Paid private commission" defaultChecked={defaultProjectType === "private"} />
             <span>
-              <strong>Paid private commission</strong>
-              <small>You own the code, and your design stays out of the gallery.</small>
+              <strong>Paid private commission ($50 USD–$100 USD)</strong>
+              <small>
+                Finished in 2 days max, from design to live deployment. You own the code, and your
+                design stays out of the gallery.
+              </small>
             </span>
           </label>
         </div>
@@ -95,6 +196,7 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
         autoComplete="email"
         placeholder="you@example.com"
         maxLength={254}
+        disabled={isSubmitting}
         required
       />
       <label htmlFor="request-idea">
@@ -106,10 +208,11 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
         rows={4}
         maxLength={3000}
         placeholder="What are you building? Share a link or an idea."
+        disabled={isSubmitting}
         required
       />
       <label htmlFor="request-heard-from">How did you hear about us? (optional)</label>
-      <select id="request-heard-from" name="heard_from" defaultValue="">
+      <select id="request-heard-from" name="heard_from" defaultValue="" disabled={isSubmitting}>
         <option value="">Select an option (optional)</option>
         {HEARD_FROM_OPTIONS.map((option) => (
           <option key={option.value} value={option.value}>
@@ -126,17 +229,25 @@ export function ContributeForm({ defaultProjectType = "free" }: { defaultProject
         name="heard_from_detail"
         maxLength={200}
         placeholder="e.g. best free MIT Next.js landing page templates"
+        disabled={isSubmitting}
       />
-      <button type="submit" className="primary-action">
-        <ActionLabel>Send request</ActionLabel>
+      <button type="submit" className="primary-action" disabled={isSubmitting} aria-busy={isSubmitting}>
+        <ActionLabel>{status === "submitting" ? "Sending…" : "Send request"}</ActionLabel>
         <ArrowUpRight size={16} aria-hidden="true" />
       </button>
+      {status === "sent" && (
+        <p className="request-privacy" role="status">
+          Request received. I&apos;ll reply to your email soon.
+        </p>
+      )}
+      {status === "error" && (
+        <p className="copy-error" role="alert">
+          {errorMessage}{" "}
+          <a href="mailto:famianas.dev@gmail.com">famianas.dev@gmail.com</a>
+        </p>
+      )}
       <p className="request-privacy">
-        Your request is sent through{" "}
-        <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">
-          FormSubmit
-        </a>{" "}
-        to our inbox.
+        Sent directly to OpenLandingPage — no third-party form broker.
       </p>
     </form>
   );

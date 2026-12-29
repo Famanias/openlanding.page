@@ -1,8 +1,10 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { deflateSync } from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
+  crc32,
   resolveImportedFavicon,
   resolveTemplateFavicon,
   upsertFaviconLink,
@@ -17,6 +19,7 @@ function makePngChunk(type: string, data: Buffer): Buffer {
   chunk.writeUInt32BE(data.length, 0);
   chunk.write(type, 4, 4, "ascii");
   data.copy(chunk, 8);
+  chunk.writeUInt32BE(crc32(chunk.subarray(4, 8 + data.length)), 8 + data.length);
   return chunk;
 }
 
@@ -27,10 +30,11 @@ function makeMinimalPng(width: number, height: number): Buffer {
   ihdrData.writeUInt32BE(height, 4);
   ihdrData[8] = 8;
   ihdrData[9] = 6;
+  const rawScanlines = Buffer.alloc(height * (1 + width * 4));
   return Buffer.concat([
     sig,
     makePngChunk("IHDR", ihdrData),
-    makePngChunk("IDAT", Buffer.from([0x78, 0x9c, 0x63, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01])),
+    makePngChunk("IDAT", deflateSync(rawScanlines)),
     makePngChunk("IEND", Buffer.alloc(0)),
   ]);
 }
@@ -196,6 +200,23 @@ describe("favicon module", () => {
       expect(
         validateFaviconBytes("overflow", "image/png", Buffer.concat([sig, validIhdr, overflowChunk])).ok,
       ).toBe(false);
+
+      // Corrupt CRC32
+      const badCrcPng = Buffer.from(makeMinimalPng(128, 128));
+      badCrcPng[badCrcPng.length - 1] ^= 0xff;
+      expect(validateFaviconBytes("badCrc", "image/png", badCrcPng).ok).toBe(false);
+
+      // Valid CRC32 on corrupt (non-zlib) IDAT payload
+      const corruptIdat = makePngChunk("IDAT", Buffer.from([0x01, 0x02, 0x03, 0x04]));
+      expect(
+        validateFaviconBytes("badZlib", "image/png", Buffer.concat([sig, validIhdr, corruptIdat, validIend])).ok,
+      ).toBe(false);
+
+      // Valid CRC32 PNG zip-bomb whose decompressed IDAT exceeds the 1 MiB cap
+      const bombIdat = makePngChunk("IDAT", deflateSync(Buffer.alloc(4 * 1024 * 1024)));
+      const bombPng = Buffer.concat([sig, validIhdr, bombIdat, validIend]);
+      expect(bombPng.length).toBeLessThan(100_000);
+      expect(validateFaviconBytes("zipBomb", "image/png", bombPng).ok).toBe(false);
     });
 
     it("passes Bucket A sanity checks on koji, amaoto, and metal-tv", () => {
@@ -274,6 +295,11 @@ describe("favicon module", () => {
       expect(patched).toContain('<title>Guide: <link rel="icon" href="/not-a-real-link.ico"> demo</title>');
       expect(patched).toContain(`</title>\n${newLink}`);
       expect(validateHtmlFavicon("demo", patched)).toEqual({ ok: true, errors: [] });
+
+      const slashClose = `<!DOCTYPE html><html><head><title>A</title/></head><body></body></html>`;
+      const patchedSlash = upsertFaviconLink(slashClose, newLink);
+      expect(patchedSlash).toContain(`</title/>\n${newLink}`);
+      expect(validateHtmlFavicon("demo", patchedSlash)).toEqual({ ok: true, errors: [] });
     });
   });
 });

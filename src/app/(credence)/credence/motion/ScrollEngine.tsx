@@ -2,6 +2,14 @@
 
 import { useEffect } from "react";
 import { overlayPhase, sheetOffset } from "../overlay/report";
+import {
+  addHostScrollListener,
+  getElementScrollTop,
+  getHostScrollerElement,
+  getHostScrollRange,
+  getHostScrollY,
+  getHostViewportHeight,
+} from "./hostScroll";
 import { clamp, pinnedProgress } from "./math";
 import { useReducedMotion } from "./useReducedMotion";
 
@@ -22,10 +30,11 @@ export function ScrollEngine() {
 
     const write = () => {
       frame = 0;
-      const y = window.scrollY;
+      const y = getHostScrollY();
+      const vh = getHostViewportHeight();
       header?.style.setProperty("--page-p", clamp(y / maxScroll, 0, 1).toFixed(4));
       if (header) header.dataset.scrolled = String(y > 60);
-      const p = reduced ? 1 : pinnedProgress(y, trackTop, trackHeight, window.innerHeight - headerHeight);
+      const p = reduced ? 1 : pinnedProgress(y, trackTop, trackHeight, vh - headerHeight);
       sheets.forEach((sheet, i) => sheet.style.setProperty("--o", sheetOffset(i, p).toFixed(4)));
       if (stage) stage.dataset.phase = String(overlayPhase(p));
     };
@@ -33,10 +42,10 @@ export function ScrollEngine() {
       if (!frame) frame = requestAnimationFrame(write);
     };
     const measure = () => {
-      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      maxScroll = Math.max(1, getHostScrollRange());
       headerHeight = header?.offsetHeight ?? 0;
       if (track) {
-        trackTop = track.getBoundingClientRect().top + window.scrollY - headerHeight;
+        trackTop = getElementScrollTop(track) - headerHeight;
         trackHeight = track.offsetHeight;
       }
       schedule();
@@ -45,12 +54,14 @@ export function ScrollEngine() {
     // Accordions and fonts change the page height, so watch the body rather than only the window.
     const observer = new ResizeObserver(measure);
     observer.observe(document.body);
+    const hostEl = getHostScrollerElement();
+    if (hostEl && hostEl !== document.body) observer.observe(hostEl);
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const removeScroll = addHostScrollListener(schedule, { passive: true });
     window.addEventListener("resize", measure, { passive: true });
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", schedule);
+      removeScroll();
       window.removeEventListener("resize", measure);
       cancelAnimationFrame(frame);
     };

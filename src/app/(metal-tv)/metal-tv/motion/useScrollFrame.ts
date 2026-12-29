@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import {
+  addHostScrollListener,
+  getHostScrollerElement,
+  getHostViewportHeight,
+} from "./hostScroll";
 import { useReducedMotion } from "./useReducedMotion";
 
 /** Calls `update` once per frame while the page scrolls and the element is near the screen. */
@@ -13,7 +18,13 @@ export function useScrollFrame(ref: RefObject<HTMLElement | null>, update: (box:
     let near = false;
     const run = () => {
       frame = 0;
-      update(element.getBoundingClientRect(), window.innerHeight);
+      const box = element.getBoundingClientRect();
+      const hostEl = getHostScrollerElement();
+      const hostTop = hostEl ? hostEl.getBoundingClientRect().top : 0;
+      const adjustedBox = hostTop
+        ? new DOMRect(box.left, box.top - hostTop, box.width, box.height)
+        : box;
+      update(adjustedBox, getHostViewportHeight());
     };
     const ask = () => {
       if (near) frame ||= requestAnimationFrame(run);
@@ -23,15 +34,15 @@ export function useScrollFrame(ref: RefObject<HTMLElement | null>, update: (box:
         near = entry.isIntersecting;
         ask();
       },
-      { rootMargin: "25%" },
+      { root: getHostScrollerElement(), rootMargin: "25%" },
     );
     io.observe(element);
-    window.addEventListener("scroll", ask, { passive: true });
+    const removeScroll = addHostScrollListener(ask, { passive: true });
     window.addEventListener("resize", ask);
     return () => {
       cancelAnimationFrame(frame);
       io.disconnect();
-      window.removeEventListener("scroll", ask);
+      removeScroll();
       window.removeEventListener("resize", ask);
     };
     // `update` only touches refs, so the first one stays valid.

@@ -39,7 +39,13 @@ export function OverlayDialog({
   useEffect(() => {
     if (!open) return;
 
-    const mainEl = document.getElementById('main') as (HTMLElement & { inert: boolean }) | null;
+    const candidateMain = document.getElementById('latah-main') as
+      | (HTMLElement & { inert: boolean })
+      | null;
+    const mainEl =
+      candidateMain && (!panelRef.current || !candidateMain.contains(panelRef.current))
+        ? candidateMain
+        : null;
     const prevOverflow = document.body.style.overflow;
     const prevActive = document.activeElement as HTMLElement | null;
     const explicitReturnTarget = returnFocusRef?.current ?? null;

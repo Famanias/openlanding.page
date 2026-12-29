@@ -19,6 +19,7 @@ interface CateringSectionProps {
   prefillNote?: string;
   prefillPackage?: 'pastries' | 'sourdough' | 'coffee';
   prefillCounter?: number;
+  endpoint?: string;
 }
 
 interface SubmissionReceipt {
@@ -30,6 +31,7 @@ interface SubmissionReceipt {
   eventType: string;
   selections: Array<'pastries' | 'sourdough' | 'coffee'>;
   estimate: { min: number; max: number };
+  localDemo?: boolean;
 }
 
 const EVENT_TYPES = [
@@ -43,12 +45,16 @@ const EVENT_TYPES = [
 const RECEIPT_STORAGE_KEY = 'alder_crumb_last_catering_receipt';
 const emptySubscribe = () => () => {};
 
-function readStoredReceipt(): SubmissionReceipt | null {
+function readStoredReceipt(defaultLocalDemo: boolean): SubmissionReceipt | null {
   try {
     const saved = window.localStorage.getItem(RECEIPT_STORAGE_KEY);
     if (!saved) return null;
     const parsed = JSON.parse(saved) as SubmissionReceipt;
-    return parsed && parsed.reference ? parsed : null;
+    if (!parsed || !parsed.reference) return null;
+    return {
+      ...parsed,
+      localDemo: typeof parsed.localDemo === 'boolean' ? parsed.localDemo : defaultLocalDemo,
+    };
   } catch {
     return null;
   }
@@ -58,6 +64,7 @@ export default function CateringSection({
   prefillNote,
   prefillPackage,
   prefillCounter = 0,
+  endpoint,
 }: CateringSectionProps) {
   const isClient = useSyncExternalStore(
     emptySubscribe,
@@ -93,9 +100,19 @@ export default function CateringSection({
   const [localReceipt, setLocalReceipt] = useState<SubmissionReceipt | null>(null);
   const [dismissedStoredReceipt, setDismissedStoredReceipt] = useState(false);
 
+  const hasConfiguredEndpoint = Boolean(
+    endpoint?.trim() ||
+      (isClient &&
+        (
+          window as unknown as {
+            __alderCrumbCateringEndpoint?: string;
+          }
+        ).__alderCrumbCateringEndpoint?.trim())
+  );
+
   const storedReceipt =
     isClient && prefillCounter === 0 && !dismissedStoredReceipt
-      ? readStoredReceipt()
+      ? readStoredReceipt(!hasConfiguredEndpoint)
       : null;
   const receipt = localReceipt ?? storedReceipt;
 
@@ -142,37 +159,69 @@ export default function CateringSection({
     setErrors({});
     setSubmitting(true);
 
+    const resolvedEndpoint =
+      endpoint?.trim() ||
+      (typeof window !== 'undefined'
+        ? (
+            window as unknown as {
+              __alderCrumbCateringEndpoint?: string;
+            }
+          ).__alderCrumbCateringEndpoint?.trim()
+        : undefined);
+
     try {
-      const response = await fetch('/api/catering', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...form,
-          guestCount: Number(form.guestCount),
-        }),
-      });
+      let nextReceipt: SubmissionReceipt;
+      if (resolvedEndpoint) {
+        const response = await fetch(resolvedEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...form,
+            guestCount: Number(form.guestCount),
+          }),
+        });
 
-      const data = await response.json();
-      if (!response.ok || !data.ok) {
-        if (data.errors) {
-          setErrors(data.errors);
+        const data = await response.json();
+        if (!response.ok || !data.ok) {
+          if (data.errors) {
+            setErrors(data.errors);
+          }
+          setServerError(
+            data.message || 'Unable to submit your inquiry. Please try again.'
+          );
+          return;
         }
-        setServerError(
-          data.message || 'Unable to submit your inquiry. Please try again.'
-        );
-        return;
-      }
 
-      const nextReceipt: SubmissionReceipt = {
-        reference: data.reference,
-        name: data.summary.name,
-        email: data.summary.email,
-        eventDate: data.summary.eventDate,
-        guestCount: data.summary.guestCount,
-        eventType: data.summary.eventType,
-        selections: data.summary.selections,
-        estimate: data.summary.estimate,
-      };
+        nextReceipt = {
+          reference: data.reference,
+          name: data.summary.name,
+          email: data.summary.email,
+          eventDate: data.summary.eventDate,
+          guestCount: data.summary.guestCount,
+          eventType: data.summary.eventType,
+          selections: data.summary.selections,
+          estimate: data.summary.estimate,
+          localDemo: false,
+        };
+      } else {
+        const guestCount = Number(form.guestCount);
+        const receiptEstimate = estimateCateringRange(
+          form.selections,
+          guestCount
+        );
+        const suffix = String(Date.now() % 10000).padStart(4, '0');
+        nextReceipt = {
+          reference: `AC-${todayIso.slice(0, 4)}-${suffix}`,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          eventDate: form.eventDate,
+          guestCount,
+          eventType: form.eventType,
+          selections: [...form.selections],
+          estimate: receiptEstimate,
+          localDemo: true,
+        };
+      }
       setReceipt(nextReceipt);
       try {
         window.localStorage.setItem(
@@ -266,14 +315,24 @@ export default function CateringSection({
                         <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
                       </motion.span>
                       <h3 className="font-display text-2xl font-medium text-ink">
-                        Inquiry received
+                        {receipt.localDemo ? 'Local demo estimate' : 'Inquiry received'}
                       </h3>
                     </div>
 
                     <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                      Thanks, <span className="font-semibold">{receipt.name}</span>. We&apos;ll
-                      reply to <span className="font-medium">{receipt.email}</span> within one
-                      business day.
+                      {receipt.localDemo ? (
+                        <>
+                          Thanks, <span className="font-semibold">{receipt.name}</span>. This
+                          summary is an unsent local demo saved only in your browser — nothing
+                          was sent to a server or emailed.
+                        </>
+                      ) : (
+                        <>
+                          Thanks, <span className="font-semibold">{receipt.name}</span>. We&apos;ll
+                          reply to <span className="font-medium">{receipt.email}</span> within one
+                          business day.
+                        </>
+                      )}
                     </p>
 
                     <dl className="mt-6 divide-y divide-rule border-y border-rule text-sm">

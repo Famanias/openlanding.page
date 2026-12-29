@@ -2,6 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { bathFrameUrl } from "../assets";
+import {
+  getElementScrollTop,
+  getHostScrollY,
+  getHostViewportHeight,
+} from "../motion/hostScroll";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { publishBathState } from "./bus";
 import { BATH_BEATS, sampleBathProgress, TOTAL_BATH_FRAMES } from "./choreography";
@@ -121,8 +126,8 @@ export function DevelopStage({ trackRef }: DevelopStageProps) {
         el.style.pointerEvents = s.beatOpacities[i] > 0.35 ? "auto" : "none";
       }
 
-      const rect = track.getBoundingClientRect();
-      const inStage = rect.bottom > 110;
+      const trackBottom = getElementScrollTop(track) + track.offsetHeight - getHostScrollY();
+      const inStage = trackBottom > 110;
       publishBathState({
         beatIndex: s.beatIndex,
         beatId: s.beat.id,
@@ -158,9 +163,8 @@ export function DevelopStage({ trackRef }: DevelopStageProps) {
     }, 120);
 
     const tick = () => {
-      const rect = track.getBoundingClientRect();
-      const span = Math.max(1, track.offsetHeight - window.innerHeight);
-      const target = Math.max(0, Math.min(1, -rect.top / span));
+      const span = Math.max(1, track.offsetHeight - getHostViewportHeight());
+      const target = Math.max(0, Math.min(1, (getHostScrollY() - getElementScrollTop(track)) / span));
       currentProgress += (target - currentProgress) * 0.28;
       if (Math.abs(target - currentProgress) < 0.0008) currentProgress = target;
       applyState(currentProgress);

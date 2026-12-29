@@ -1,10 +1,11 @@
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   DownloadsStorageConfigError,
   headTemplateDownload,
+  isPathInsideDir,
   resolveLocalDownloadsDir,
   resolveR2ConfigFromEnv,
   resolveSafeLocalHtmlPath,
@@ -91,13 +92,44 @@ describe("downloads storage", () => {
     });
   });
 
-  it("resolves local downloads directory from env or default", () => {
+  it("resolves local downloads directory from env or default and blocks public/", () => {
     expect(resolveLocalDownloadsDir("/repo", {})).toBe(
       path.resolve("/repo", ".local-downloads"),
     );
     expect(
       resolveLocalDownloadsDir("/repo", { DOWNLOADS_LOCAL_DIR: "custom-dl" }),
     ).toBe(path.resolve("/repo", "custom-dl"));
+
+    for (const bad of ["public", "public/downloads", "public/bundles", "public/..bundles", "../repo/public/tmp"]) {
+      expect(
+        () => resolveLocalDownloadsDir("/repo", { DOWNLOADS_LOCAL_DIR: bad }),
+        bad,
+      ).toThrow(DownloadsStorageConfigError);
+    }
+    expect(isPathInsideDir("/repo/public/..bundles", "/repo/public")).toBe(true);
+    expect(isPathInsideDir("/repo/public-extra", "/repo/public")).toBe(false);
+    expect(
+      resolveLocalDownloadsDir("/repo", { DOWNLOADS_LOCAL_DIR: "public/downloads" }, { allowPublic: true }),
+    ).toBe(path.resolve("/repo", "public/downloads"));
+
+    // Symlinked/junctioned .local-downloads pointing into public/bundles must be rejected.
+    const repoDir = makeTempDir("olp-symlink-repo-");
+    const publicBundles = path.join(repoDir, "public", "bundles");
+    mkdirSync(publicBundles, { recursive: true });
+    const linkedLocal = path.join(repoDir, ".local-downloads");
+    let dirLinkCreated = false;
+    try {
+      symlinkSync(publicBundles, linkedLocal, process.platform === "win32" ? "junction" : "dir");
+      dirLinkCreated = true;
+    } catch {
+      // Skip if platform disallows directory links.
+    }
+    if (dirLinkCreated) {
+      expect(() => resolveLocalDownloadsDir(repoDir, {})).toThrow(DownloadsStorageConfigError);
+      expect(() =>
+        resolveLocalDownloadsDir(repoDir, { DOWNLOADS_LOCAL_DIR: ".local-downloads/nested" }),
+      ).toThrow(DownloadsStorageConfigError);
+    }
   });
 
   it("rejects traversal, malformed slugs, and escaping symlinks in resolveSafeLocalHtmlPath", () => {
@@ -116,11 +148,15 @@ describe("downloads storage", () => {
     expect(resolveSafeLocalHtmlPath("missing", baseDir)).toBeNull();
 
     const symlinkPath = path.join(baseDir, "escape.html");
+    let fileLinkCreated = false;
     try {
       symlinkSync(outsideSecret, symlinkPath);
-      expect(resolveSafeLocalHtmlPath("escape", baseDir)).toBeNull();
+      fileLinkCreated = true;
     } catch {
       // On Windows without Developer Mode / symlink privilege, symlink creation can fail with EPERM.
+    }
+    if (fileLinkCreated) {
+      expect(resolveSafeLocalHtmlPath("escape", baseDir)).toBeNull();
     }
   });
 

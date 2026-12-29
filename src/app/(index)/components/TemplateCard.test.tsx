@@ -30,24 +30,27 @@ describe("TemplateCard", () => {
     expect(html).toMatch(/<button[^>]*aria-label="Download HTML"[^>]*disabled=""/);
     expect(html).not.toContain("download-count-badge");
   });
-  it("renders the download count circle inside the Download HTML button", () => {
+  it("renders the download count circle only when downloads are greater than zero", () => {
     const template = TEMPLATES.find(t => t.slug === "orrery")!;
     const zeroHtml = renderToStaticMarkup(<TemplateCard template={template} downloadCount={0} />);
-    expect(zeroHtml).toContain('class="download-count-badge" data-has-downloads="false" aria-hidden="true">0</span>');
+    expect(zeroHtml).not.toContain("download-count-badge");
 
     const countHtml = renderToStaticMarkup(<TemplateCard template={template} downloadCount={7} />);
     expect(countHtml).toContain('class="download-count-badge" data-has-downloads="true" aria-hidden="true">7</span>');
     expect(countHtml).toContain('title="Download HTML (7)"');
   });
-  it("shows a dash while counts are unknown and a real zero as 0", () => {
+  it("omits visible vote and download counters when unknown or zero while keeping accessible counts", () => {
     const template = TEMPLATES.find(t => t.slug === "orrery")!;
     const unknown = renderToStaticMarkup(<TemplateCard template={template} />);
-    expect(unknown).toContain('data-has-downloads="false" aria-hidden="true">–</span>');
-    expect(unknown.match(/aria-atomic="true">–<\/span>/g)).toHaveLength(2);
+    expect(unknown).not.toContain("download-count-badge");
+    expect(unknown).not.toContain('aria-atomic="true"');
     expect(unknown).toContain('aria-label="Like Orrery"');
     const zero = renderToStaticMarkup(<TemplateCard template={template} counts={{ up: 0, down: 0 }} votesReady />);
-    expect(zero.match(/aria-atomic="true">0<\/span>/g)).toHaveLength(2);
+    expect(zero).not.toContain('aria-atomic="true"');
     expect(zero).toContain('aria-label="Like Orrery (0)"');
+    const nonzero = renderToStaticMarkup(<TemplateCard template={template} counts={{ up: 4, down: 1 }} votesReady />);
+    expect(nonzero).toContain('aria-atomic="true">4</span>');
+    expect(nonzero).toContain('aria-atomic="true">1</span>');
   });
   it("keeps the selected thumb available for revocation and disables the opposite thumb", () => {
     const template = TEMPLATES.find(t => t.slug === "orrery")!;
@@ -57,6 +60,15 @@ describe("TemplateCard", () => {
     expect(html).toContain('aria-pressed="true"');
     expect((html.slice(html.indexOf('class="card-votes"')).match(/disabled=""/g) ?? []).length).toBe(1);
     expect(html).toContain("Click again to remove");
+  });
+  it("keeps vote buttons clickable to trigger retry when voting is unavailable without showing a passive banner", () => {
+    const template = TEMPLATES.find(t => t.slug === "orrery")!;
+    const loading = renderToStaticMarkup(<TemplateCard template={template} votesReady={false} votesUnavailable={false} />);
+    expect((loading.slice(loading.indexOf('class="card-votes"')).match(/disabled=""/g) ?? []).length).toBe(2);
+
+    const unavailable = renderToStaticMarkup(<TemplateCard template={template} votesReady={false} votesUnavailable={true} />);
+    expect((unavailable.slice(unavailable.indexOf('class="card-votes"')).match(/disabled=""/g) ?? []).length).toBe(0);
+    expect(unavailable).toContain('title="Voting unavailable — click to retry"');
   });
   it("renders a video-aspect preview frame with correct live template link", () => {
     const orrery = TEMPLATES.find((t) => t.slug === "orrery")!;

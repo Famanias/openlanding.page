@@ -260,6 +260,19 @@ describe("gallery search stemming, synonyms, and diacritics", () => {
     expect(searchSlugs("hotel train")).toEqual(["nightline", "aubade"]);
     expect(searchSlugs("   ")).toHaveLength(TEMPLATES.length);
   });
+
+  it("rebuilds the search index when categories or badges are mutated in place", () => {
+    const clone = {
+      ...TEMPLATES[0],
+      categories: [...TEMPLATES[0].categories],
+      badges: [...TEMPLATES[0].badges],
+    };
+    expect(filterTemplates([clone], { category: "all", model: "all", query: "zxqbadge" })).toEqual([]);
+    clone.badges.push("zxqbadge");
+    expect(filterTemplates([clone], { category: "all", model: "all", query: "zxqbadge" })).toEqual([clone]);
+    clone.categories.push("food");
+    expect(filterTemplates([clone], { category: "all", model: "all", query: "culinary" })).toEqual([clone]);
+  });
 });
 
 describe("gallery sorting", () => {

@@ -8,6 +8,7 @@ export interface ExtractedStandaloneTemplate {
   rootStateClasses: string;
   canvasClasses: string;
   extractedCss: string | null;
+  noscriptCss?: string | null;
   headerHtml: string | null;
   footerHtml: string | null;
   contentSections: string[];
@@ -19,6 +20,7 @@ export interface ShopifySsrSnapshot {
   rootStateClasses: string;
   canvasClasses: string;
   extractedCss: string;
+  noscriptCss?: string;
   headerHtml: string | null;
   footerHtml: string | null;
   contentSections: string[];
@@ -28,11 +30,14 @@ export interface ShopifySsrSnapshot {
 const ROOT_STATE_CLASS_RE = /^(?:dark|light|hero-entered|is-loaded|is-ready|loaded)$/i;
 const READY_STATE_CLASSES = ["is-loaded", "hero-entered", "is-ready"] as const;
 
-/**
- * Scan top-level balanced tags (e.g. <section>...</section>) without splitting nested tags of the same name.
- */
-export function extractTopLevelTags(html: string, tagName: string): string[] {
-  const results: string[] = [];
+interface TagRange {
+  start: number;
+  end: number;
+  html: string;
+}
+
+function extractTopLevelTagRanges(html: string, tagName: string): TagRange[] {
+  const results: TagRange[] = [];
   const tokenRe = new RegExp(`<(\\/?)${tagName}(?=[\\s>/])[^>]*>`, "gi");
   let depth = 0;
   let startIndex = -1;
@@ -46,12 +51,20 @@ export function extractTopLevelTags(html: string, tagName: string): string[] {
     } else if (depth > 0) {
       depth -= 1;
       if (depth === 0 && startIndex !== -1) {
-        results.push(html.slice(startIndex, idx + match[0].length));
+        const endIndex = idx + match[0].length;
+        results.push({ start: startIndex, end: endIndex, html: html.slice(startIndex, endIndex) });
         startIndex = -1;
       }
     }
   }
   return results;
+}
+
+/**
+ * Scan top-level balanced tags (e.g. <section>...</section>) without splitting nested tags of the same name.
+ */
+export function extractTopLevelTags(html: string, tagName: string): string[] {
+  return extractTopLevelTagRanges(html, tagName).map((r) => r.html);
 }
 
 function decodeBasicEntities(value: string): string {
@@ -134,12 +147,120 @@ function deduplicateImageAssets(assets: readonly WebflowAssetEntry[]): WebflowAs
   return [...byStem.values()];
 }
 
+export function canonicalizeAssetUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return trimmed;
+  const decodedAmp = trimmed.replace(/&amp;/gi, "&");
+  const nextImageMatch = /^(?:https?:\/\/[^/]+)?\/_next\/image\?(.*)$/i.exec(decodedAmp);
+  if (nextImageMatch) {
+    const params = new URLSearchParams(nextImageMatch[1]);
+    const inner = params.get("url")?.trim();
+    if (inner) {
+      if (inner.startsWith("/") && !inner.startsWith("//")) {
+        return `${SITE_URL}${inner}`;
+      }
+      if (/^https?:\/\//i.test(inner)) {
+        return inner;
+      }
+    }
+  }
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
+    return `${SITE_URL}${trimmed}`;
+  }
+  return trimmed;
+}
+
+export function canonicalizeSrcSet(rawSrcSet: string): string | null {
+  const candidates = rawSrcSet
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (candidates.length === 0) return null;
+
+  let allNextImage = true;
+  const rewritten: Array<{ url: string; descriptor: string }> = [];
+
+  for (const candidate of candidates) {
+    const spaceIdx = candidate.search(/\s/);
+    const rawUrl = spaceIdx === -1 ? candidate : candidate.slice(0, spaceIdx);
+    const descriptor = spaceIdx === -1 ? "" : candidate.slice(spaceIdx).trim();
+    if (!/(?:^|\/)_next\/image\?/i.test(rawUrl)) {
+      allNextImage = false;
+    }
+    rewritten.push({
+      url: canonicalizeAssetUrl(rawUrl),
+      descriptor,
+    });
+  }
+
+  // Drop synthetic /_next/image srcset lists when every candidate unwraps to the same static asset URL.
+  if (allNextImage) {
+    const uniqueUrls = new Set(rewritten.map((entry) => entry.url));
+    if (uniqueUrls.size === 1) {
+      return null;
+    }
+  }
+
+  return rewritten
+    .map((entry) => (entry.descriptor ? `${entry.url} ${entry.descriptor}` : entry.url))
+    .join(", ");
+}
+
+const SKIP_STATIC_REVEAL_TAGS = new Set([
+  "script",
+  "style",
+  "input",
+  "select",
+  "textarea",
+  "option",
+  "source",
+  "link",
+  "meta",
+  "br",
+  "hr",
+]);
+
+const HIDDEN_OPACITY_STYLE_RE = /(?:^|;)\s*opacity\s*:\s*(?:0(?:\.0+)?|0\.00\d*)\s*(?:;|$)/i;
+const FULL_CLIP_STYLE_RE =
+  /(?:^|;)\s*clip-path\s*:\s*inset\(\s*(?:100%|0%?\s+100%|0%?\s+0%?\s+100%|0%?\s+0%?\s+0%?\s+100%)/i;
+
+function stripQuotedAttrValues(attrs: string): string {
+  return attrs.replace(/=\s*(?:"[^"]*"|'[^']*'|[^\s/>]+)/g, "");
+}
+
+function hasBooleanOrNamedAttr(attrs: string, name: string): boolean {
+  const namesOnly = stripQuotedAttrValues(attrs);
+  return new RegExp(`(?:^|\\s)${name}(?:\\s|$)`, "i").test(namesOnly);
+}
+
+function markStaticRevealElements(html: string): string {
+  return html.replace(/<([a-z][a-z0-9-]*)(\b[^>]*?)(\/?)>/gi, (full, tag: string, attrs: string, selfClose: string) => {
+    if (SKIP_STATIC_REVEAL_TAGS.has(tag.toLowerCase())) return full;
+    if (hasBooleanOrNamedAttr(attrs, "data-ol-static-reveal")) return full;
+    if (hasBooleanOrNamedAttr(attrs, "data-ol-static-keep")) return full;
+    if (/(?:^|\s)aria-hidden\s*=\s*["']true["']/i.test(attrs)) return full;
+    if (hasBooleanOrNamedAttr(attrs, "hidden")) return full;
+    if (/(?:^|\s)data-layer-state\s*=\s*["']hidden["']/i.test(attrs)) return full;
+
+    const styleMatch = /\bstyle\s*=\s*(["'])([^"']*)\1/i.exec(attrs);
+    if (!styleMatch) return full;
+    const styleVal = styleMatch[2];
+    if (/(?:^|;)\s*display\s*:\s*none\b/i.test(styleVal)) return full;
+    if (!HIDDEN_OPACITY_STYLE_RE.test(styleVal) && !FULL_CLIP_STYLE_RE.test(styleVal)) {
+      return full;
+    }
+
+    return `<${tag}${attrs} data-ol-static-reveal=""${selfClose}>`;
+  });
+}
+
 export function sanitizeExtractedHtml(html: string, assets: readonly WebflowAssetEntry[]): string {
   const imageAssets = deduplicateImageAssets(assets);
   let assetIdx = 0;
 
   let clean = html
     .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+    .replace(/<noscript\b[^>]*>\s*<style\b[\s\S]*?<\/style>\s*<\/noscript>/gi, "")
     .replace(/\{\{/g, "&#123;&#123;")
     .replace(/\}\}/g, "&#125;&#125;")
     .replace(/\{%/g, "&#123;%")
@@ -155,13 +276,89 @@ export function sanitizeExtractedHtml(html: string, assets: readonly WebflowAsse
     return "about:blank";
   });
 
-  // Rewrite root-relative src="/..." and href="/..." (preserving //...) to canonical SITE_URL.
+  // Canonicalize src/poster (including unwrapping /_next/image?url=...) and root-relative href="/...".
   clean = clean.replace(
-    /\b(src|href|poster)=(["'])(\/(?!\/)[^"']*)\2/gi,
+    /\b(src|poster)=(["'])([^"']*)\2/gi,
+    (_m, attr: string, quote: string, rawPath: string) =>
+      `${attr}=${quote}${canonicalizeAssetUrl(rawPath)}${quote}`
+  );
+  clean = clean.replace(
+    /\b(href)=(["'])(\/(?!\/)[^"']*)\2/gi,
     (_m, attr: string, quote: string, relPath: string) => `${attr}=${quote}${SITE_URL}${relPath}${quote}`
   );
 
+  // Canonicalize responsive srcSet/srcset attributes on <img> and <source>, dropping redundant /_next/image lists.
+  clean = clean.replace(
+    /\s+\b(srcset)=(["'])([^"']*)\2/gi,
+    (_m, attr: string, quote: string, rawVal: string) => {
+      const rewritten = canonicalizeSrcSet(rawVal);
+      return rewritten ? ` ${attr}=${quote}${rewritten}${quote}` : "";
+    }
+  );
+
+  clean = markStaticRevealElements(clean);
+
   return clean.trim();
+}
+
+export function injectCanvasStaticFallback(
+  fallbackBodyHtml: string | null,
+  slug: string,
+  title: string,
+  cwd = process.cwd()
+): string | null {
+  if (!fallbackBodyHtml) return fallbackBodyHtml;
+  if (!/<canvas\b/i.test(fallbackBodyHtml) || /<img\b/i.test(fallbackBodyHtml)) {
+    return fallbackBodyHtml;
+  }
+
+  const templatePreview = path.join(cwd, "public", "templates", slug, "preview-1600.webp");
+  const galleryPreview = path.join(cwd, "public", "gallery", `${slug}.webp`);
+  let previewUrl: string | null = null;
+  if (fs.existsSync(templatePreview)) {
+    previewUrl = `${SITE_URL}/templates/${slug}/preview-1600.webp`;
+  } else if (fs.existsSync(galleryPreview)) {
+    previewUrl = `${SITE_URL}/gallery/${slug}.webp`;
+  }
+  if (!previewUrl) return fallbackBodyHtml;
+
+  const safeAlt = title.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const imgTag = `<img src="${previewUrl}" alt="${safeAlt} static artwork" class="ol-static-canvas-fallback" loading="eager" decoding="async" />`;
+
+  // Remove non-functional fixed floating controls from static canvas fallbacks.
+  let staticHtml = fallbackBodyHtml
+    .replace(/<aside\b[^>]*\bclass=(["'])[^"']*\bfixed\b[^"']*\1[^>]*>[\s\S]*?<\/aside>/gi, "")
+    .replace(
+      /<div\b[^>]*\bclass=(["'])[^"']*\bfixed\b[^"']*\1[^>]*>\s*<button\b[\s\S]*?<\/button>\s*<\/div>/gi,
+      ""
+    )
+    .trim();
+
+  // If the markup has bare <canvas> elements at root, wrap them in a section-contained stage.
+  if (
+    /^\s*<canvas\b/i.test(
+      staticHtml.replace(/^(?:<!--[\s\S]*?-->|<div\b[^>]*hidden[^>]*>[\s\S]*?<\/div>|\s)*/i, "")
+    )
+  ) {
+    return `<div class="ol-static-canvas-stage">${staticHtml}${imgTag}</div>`;
+  }
+
+  // Constrain viewport-fixed or full-screen sticky canvas wrappers to their Shopify section.
+  staticHtml = staticHtml.replace(
+    /<div\b([^>]*)\bclass=(["'])([^"']*)\2([^>]*)>(?=\s*<canvas\b)/i,
+    (full, before: string, quote: string, rawClasses: string, after: string) => {
+      const tokens = rawClasses.split(/\s+/).filter(Boolean);
+      const filtered = tokens.filter(
+        (t) => t !== "fixed" && t !== "sticky" && t !== "inset-0" && t !== "h-screen" && t !== "w-screen"
+      );
+      if (!filtered.includes("relative")) filtered.unshift("relative");
+      if (!filtered.includes("w-full")) filtered.push("w-full");
+      if (!filtered.includes("ol-static-canvas-stage")) filtered.push("ol-static-canvas-stage");
+      return `<div${before}class=${quote}${filtered.join(" ")}${quote}${after}>`;
+    }
+  );
+
+  return staticHtml.replace(/(<canvas\b[^>]*><\/canvas>)/i, `$1${imgTag}`);
 }
 
 function splitWrapperClasses(
@@ -198,7 +395,8 @@ function splitWrapperClasses(
 export function extractFromHtmlDocument(
   rawHtml: string,
   extractedCss: string | null,
-  assets: readonly WebflowAssetEntry[] = []
+  assets: readonly WebflowAssetEntry[] = [],
+  noscriptCss: string | null = null
 ): ExtractedStandaloneTemplate | null {
   const bodyMatch = /<body([^>]*)>([\s\S]*?)<\/body>/i.exec(rawHtml);
   if (!bodyMatch) return null;
@@ -218,19 +416,50 @@ export function extractFromHtmlDocument(
     extractedCss
   );
 
-  const headers = extractTopLevelTags(bodyContent, "header");
-  const footers = extractTopLevelTags(bodyContent, "footer");
+  const headerRanges = extractTopLevelTagRanges(bodyContent, "header");
+  const footerRanges = extractTopLevelTagRanges(bodyContent, "footer");
 
   const mainMatch = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(bodyContent);
-  const mainSections = mainMatch ? extractTopLevelTags(mainMatch[1], "section") : [];
-  const allBodySections = extractTopLevelTags(bodyContent, "section");
-  const rawSections = allBodySections.length > mainSections.length ? allBodySections : mainSections;
+  const mainInnerOffset = mainMatch
+    ? (mainMatch.index ?? 0) + mainMatch[0].indexOf(">") + 1
+    : 0;
+  const mainSectionRanges = mainMatch
+    ? extractTopLevelTagRanges(mainMatch[1], "section").map((r) => ({
+        start: r.start + mainInnerOffset,
+        end: r.end + mainInnerOffset,
+        html: r.html,
+      }))
+    : [];
+  const allBodySectionRanges = extractTopLevelTagRanges(bodyContent, "section");
+  const rawSectionRanges =
+    allBodySectionRanges.length > mainSectionRanges.length
+      ? allBodySectionRanges
+      : mainSectionRanges;
   const contentScope = mainMatch ? mainMatch[1] : bodyContent;
 
-  const contentSections = rawSections.map((s) => sanitizeExtractedHtml(s, assets)).filter(Boolean);
-  const headerHtml = headers[0] ? sanitizeExtractedHtml(headers[0], assets) : null;
-  const footerHtml =
-    footers.length > 0 ? sanitizeExtractedHtml(footers[footers.length - 1], assets) : null;
+  // Distinguish standalone page chrome from headers/footers that belong inside or between content sections.
+  // Section-local headers/footers stay in their original section and ancestor scope.
+  const isInsideContentSection = (range: TagRange) =>
+    rawSectionRanges.some((sec) => range.start >= sec.start && range.end <= sec.end);
+  const firstSectionStart = rawSectionRanges.length > 0 ? rawSectionRanges[0].start : Infinity;
+  const lastSectionEnd =
+    rawSectionRanges.length > 0 ? rawSectionRanges[rawSectionRanges.length - 1].end : -1;
+
+  const standaloneHeaders = headerRanges.filter(
+    (h) => !isInsideContentSection(h) && h.end <= firstSectionStart
+  );
+  const standaloneFooters = footerRanges.filter(
+    (f) => !isInsideContentSection(f) && f.start >= lastSectionEnd
+  );
+  const rawHeader = standaloneHeaders[0]?.html ?? null;
+  const rawFooter =
+    standaloneFooters.length > 0 ? standaloneFooters[standaloneFooters.length - 1].html : null;
+
+  const contentSections = rawSectionRanges
+    .map((sec) => sanitizeExtractedHtml(sec.html, assets))
+    .filter(Boolean);
+  const headerHtml = rawHeader ? sanitizeExtractedHtml(rawHeader, assets) : null;
+  const footerHtml = rawFooter ? sanitizeExtractedHtml(rawFooter, assets) : null;
 
   const isClientOnlyStub =
     contentSections.length === 0 &&
@@ -247,6 +476,7 @@ export function extractFromHtmlDocument(
     rootStateClasses,
     canvasClasses,
     extractedCss,
+    ...(noscriptCss ? { noscriptCss } : {}),
     headerHtml,
     footerHtml,
     contentSections,
@@ -269,6 +499,7 @@ export function loadFromSsrSnapshot(slug: string, cwd = process.cwd()): Extracte
       rootStateClasses: snap.rootStateClasses ?? "",
       canvasClasses: snap.canvasClasses ?? "",
       extractedCss: snap.extractedCss || null,
+      noscriptCss: snap.noscriptCss || null,
       headerHtml: snap.headerHtml ?? null,
       footerHtml: snap.footerHtml ?? null,
       contentSections: Array.isArray(snap.contentSections) ? snap.contentSections : [],

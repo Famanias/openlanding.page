@@ -325,7 +325,8 @@ describe("publish workflow", () => {
 
   it("runs only for master, one at a time, and always builds the newest master", () => {
     expect(workflow).toContain("\non:\n  push:\n    branches: [master]\n\npermissions:\n  contents: read\n  actions: read");
-    expect(workflow).toContain("\nconcurrency:\n  group: publish\n  cancel-in-progress: false\n");
+    expect(workflow).toContain("    concurrency:\n      group: publish\n      cancel-in-progress: false\n");
+    expect(workflow).toContain("  notify-indexnow:\n    needs: publish\n");
     expect(workflow).toContain("          ref: master\n");
     expect(workflow).toContain("    environment: cloudflare\n");
   });

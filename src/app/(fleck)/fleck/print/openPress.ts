@@ -20,7 +20,10 @@ function newCanvas(holder: HTMLElement) {
   return canvas;
 }
 
-export const canUseWorker = () => typeof Worker !== "undefined" && "transferControlToOffscreen" in HTMLCanvasElement.prototype;
+export const canUseWorker = () =>
+  process.env.NEXT_PUBLIC_SHOPIFY_RUNTIME !== "1" &&
+  typeof Worker !== "undefined" &&
+  "transferControlToOffscreen" in HTMLCanvasElement.prototype;
 
 /** The press in a worker. Starting WebGL can take a quarter of a second, and here nobody has to wait for it. */
 export function openInWorker(holder: HTMLElement, onFailed: () => void, onLost: () => void): PressHandle {

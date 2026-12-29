@@ -11,6 +11,7 @@ import {
   validateDispatchEmail,
   type WaterRipple,
 } from '../lib/motion-physics';
+import { scrollToHostY } from '../lib/hostScroll';
 import { MagneticButton, TactileLink } from './MotionPrimitives';
 
 interface WaterReflectionFooterProps {
@@ -366,10 +367,7 @@ export default function WaterReflectionFooter({
   };
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
+    scrollToHostY(0, prefersReducedMotion ? 'auto' : 'smooth');
   };
 
   return (

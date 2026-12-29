@@ -157,18 +157,18 @@ export function buildPricingPageData(templateCount: number = TEMPLATE_COUNT): Pr
       },
       {
         name: "Paid private commission",
-        price: "Custom quote (typical 5–10 business days)",
+        price: "$50 USD–$100 USD (2 days max)",
         license: "Exclusive ownership (stays out of public gallery)",
         included:
-          "Bespoke landing page designed and engineered privately for your brand with handoff to your repository",
-        bestFor: "Teams needing exclusive brand code and art direction kept private",
+          "Bespoke landing page designed, engineered, and deployed live for your brand ($50 USD focused page or $100 USD signature interactive page; see /hire-me)",
+        bestFor: "Founders and teams needing private code ownership and a 2-day turnaround",
       },
     ],
     competitorRows: [
       {
         product: SITE_NAME,
         freeTier: `$0 for all ${templateCount} complete templates`,
-        paidPricing: "$0 (no pro pass; optional private commission quote)",
+        paidPricing: "$0 (no pro pass; optional $50 USD–$100 USD private commission)",
         license: "MIT License",
         notes: `Includes AI rebuild prompts, ${MCP_TOOL_COUNT}-tool MCP server, Webflow/WordPress/Elementor/Shopify exports, and HTML-to-Figma plugin.`,
       },
@@ -233,7 +233,7 @@ export function buildPricingPageData(templateCount: number = TEMPLATE_COUNT): Pr
       {
         question: "How does a Paid private commission work?",
         answer:
-          "Email famianas.dev@gmail.com or submit the request form at the bottom of any page with your project link and goals. Private commissions are scoped with a fixed custom quote (typically delivered in 5–10 business days), stay completely out of the public gallery, and transfer full code ownership to you.",
+          "Email famianas.dev@gmail.com, submit the request form at the bottom of any page, or review tiers at /hire-me. Flat pricing is $50 USD for a focused landing page (1–2 days max) or $100 USD for a signature interactive page (2 days max), from design to live deployment with full private code ownership.",
       },
     ],
   };

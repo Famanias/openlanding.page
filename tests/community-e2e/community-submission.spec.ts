@@ -374,9 +374,9 @@ test.describe("Community public submission dialog (Task 8)", () => {
 
     await dialog.getByRole("button", { name: "Close", exact: true }).click();
 
-    // Commission form regression: existing POST action and options remain intact
+    // Commission form regression: native /api/requests POST action and options remain intact
     const commissionForm = page.locator(
-      'form.request-form[action="https://formsubmit.co/famianas.dev@gmail.com"][method="POST"]',
+      'form.request-form[action="/api/requests"][method="POST"]',
     );
     await expect(commissionForm).toBeVisible();
     await expect(

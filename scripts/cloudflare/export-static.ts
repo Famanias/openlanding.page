@@ -109,6 +109,7 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
     rule("/*.txt", "Content-Type: text/plain; charset=utf-8"),
     rule("/*.md", "Content-Type: text/markdown; charset=utf-8"),
     rule("/templates/:slug", "Content-Type: text/html; charset=utf-8"),
+    rule("/templates/:slug/*", "Access-Control-Allow-Origin: *"),
     ...["/templates/:slug", "/loyly-and-alder", "/mega-city"].flatMap(page => [
       rule(page, noindex),
       rule(`${page}/opengraph-image-*`, "X-Robots-Tag: noindex"),

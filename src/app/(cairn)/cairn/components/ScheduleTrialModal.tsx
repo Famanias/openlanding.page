@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, CheckCircle2, X } from 'lucide-react';
 import {
@@ -11,6 +11,15 @@ import {
 } from '../lib/fleet-data';
 
 const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
 
 interface ScheduleTrialModalProps {
   isOpen: boolean;
@@ -36,17 +45,96 @@ export function ScheduleTrialModal({
     workEmail?: string;
   }>({});
   const [confirmed, setConfirmed] = useState<ConfirmedTrial | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const confirmedRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     if (!isOpen) return;
+
+    const prevFocus = document.activeElement as HTMLElement | null;
+    const overlay = overlayRef.current;
+    const card = cardRef.current;
+
+    const restores: Array<() => void> = [];
+    if (overlay) {
+      let cur: HTMLElement | null = overlay;
+      while (cur && cur !== document.body) {
+        const parent: HTMLElement | null = cur.parentElement;
+        if (!parent) break;
+        for (const sibling of Array.from(parent.children)) {
+          if (sibling === cur || !(sibling instanceof HTMLElement)) continue;
+          const el = sibling as HTMLElement & { inert: boolean };
+          const prevInert = el.inert;
+          const prevAriaHidden = el.getAttribute('aria-hidden');
+          el.inert = true;
+          el.setAttribute('aria-hidden', 'true');
+          restores.push(() => {
+            el.inert = prevInert;
+            if (prevAriaHidden === null) el.removeAttribute('aria-hidden');
+            else el.setAttribute('aria-hidden', prevAriaHidden);
+          });
+        }
+        cur = parent;
+      }
+    }
+
+    const focusTimer = window.setTimeout(() => {
+      (closeButtonRef.current ?? cardRef.current)?.focus();
+    }, 20);
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key === 'Tab' && card) {
+        const focusables = Array.from(
+          card.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        ).filter((el) => !el.hasAttribute('disabled') && el.tabIndex !== -1);
+        if (focusables.length === 0) {
+          e.preventDefault();
+          card.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+        if (e.shiftKey) {
+          if (!active || active === first || !card.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !card.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKeyDown);
+      for (const restore of restores) restore();
+      prevFocus?.focus?.();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || !confirmed) return;
+    const focusTimer = window.setTimeout(() => {
+      (confirmedRef.current ?? closeButtonRef.current)?.focus();
+    }, 20);
+    return () => window.clearTimeout(focusTimer);
+  }, [isOpen, confirmed]);
 
   const handleClose = () => {
     onClose();
@@ -87,6 +175,7 @@ export function ScheduleTrialModal({
     <AnimatePresence>
       {isOpen && (
         <div
+          ref={overlayRef}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
@@ -104,6 +193,8 @@ export function ScheduleTrialModal({
 
           {/* Modal Card */}
           <motion.div
+            ref={cardRef}
+            tabIndex={-1}
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
@@ -124,6 +215,7 @@ export function ScheduleTrialModal({
                 </h2>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={handleClose}
                 aria-label="Close field trial modal"
@@ -136,7 +228,7 @@ export function ScheduleTrialModal({
             {/* Body */}
             <div className="p-6 sm:p-7">
               {confirmed ? (
-                <div role="status" className="space-y-5">
+                <div ref={confirmedRef} tabIndex={-1} role="status" className="space-y-5">
                   <div className="rounded-xl bg-[#F7F9FC] border border-[#E5E9F0] p-5 flex items-start gap-3">
                     <CheckCircle2
                       className="w-5 h-5 text-[#1D5BBF] shrink-0 mt-0.5"

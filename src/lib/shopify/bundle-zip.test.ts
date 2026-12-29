@@ -206,5 +206,113 @@ describe("shopify bundle-zip", () => {
     expect(strataCss).not.toMatch(/\.ol-strata\s*\{[^}]*overflow-x:\s*hidden/i);
     const strataJs = strataFiles[`${strataManifest.bundleFolder}/assets/ol-strata.js`] as string;
     expect(strataJs).toContain("runShopifyVanillaExperience");
+
+    // Verify font URLs (including Lylyalder) resolve via Google Fonts with zero relative ../media/*.woff2 rules
+    for (const slug of ["clearwater", "credence", "crux", "ferrule", "fleck", "kurotakifoundry", "lylyalder"] as const) {
+      const m = loadShopifyManifest(slug)!;
+      expect(m.googleFontsUrl, `${slug} googleFontsUrl`).toBeTruthy();
+      const files = buildShopifyBundleFiles(m);
+      const css = files[`${m.bundleFolder}/assets/${m.stylesheetAsset}`] as string;
+      expect(css, `${slug} relative woff2`).not.toContain(".woff2");
+    }
+
+    // Verify <noscript> overrides are scoped to inactive-runtime fallback and disabled once runtime mounts (even in reduced motion)
+    for (const [slug, marker] of [
+      ["allhands", ".ah-work-track"],
+      ["breaker", ".bk-door-leaf"],
+      ["crux", ".cx-wall-canvas"],
+      ["credence", ".crd-answer"],
+      ["ferrule", ".fr-chapter"],
+      ["hoick", ".hk-pull"],
+      ["largo", ".lg-stage"],
+      ["panchro", ".pn-canvas-frame"],
+    ] as const) {
+      const m = loadShopifyManifest(slug)!;
+      const files = buildShopifyBundleFiles(m);
+      const css = files[`${m.bundleFolder}/assets/${m.stylesheetAsset}`] as string;
+      expect(css, `${slug} scoped static rule`).toContain(`.ol-${slug}:not([data-ol-runtime-mounted="true"])`);
+      expect(css, `${slug} keeps fallback selector ${marker}`).toContain(marker);
+    }
+
+    // Verify Baro removes shadowing zero --hero-p default from .ol-baro
+    const baroManifest = loadShopifyManifest("baro")!;
+    const baroCss = buildShopifyBundleFiles(baroManifest)[`${baroManifest.bundleFolder}/assets/${baroManifest.stylesheetAsset}`] as string;
+    expect(baroCss).not.toMatch(/--hero-p\s*:\s*0\b/);
+
+    // Verify Calera Tileworks ships a compiled React runtime and visible static fallback markup
+    const caleraManifest = loadShopifyManifest("caleratileworks")!;
+    expect(caleraManifest.runtime?.kind).toBe("react-esm");
+    expect(caleraManifest.runtime?.entryAsset).toBe("ol-caleratileworks.js");
+    const caleraFiles = buildShopifyBundleFiles(caleraManifest);
+    expect(caleraFiles[`${caleraManifest.bundleFolder}/assets/ol-caleratileworks.js`]).toBeTruthy();
+    const caleraHero = caleraFiles[`${caleraManifest.bundleFolder}/${caleraManifest.sections[0].filePath}`] as string;
+    expect(caleraHero).toContain("data-ol-static-reveal");
+
+    // Verify Windward has a single content section (no placeholder spec sections) and no fixed controls in static fallback
+    const windwardManifest = loadShopifyManifest("windward")!;
+    expect(windwardManifest.pageTemplateSectionIds).toEqual(["section-1"]);
+    expect(windwardManifest.sections.filter((s) => s.role === "content")).toHaveLength(1);
+    expect(windwardManifest.sections[0].htmlMarkup).not.toContain("Illustration controls");
+    expect(windwardManifest.sections[0].htmlMarkup).toContain("ol-static-canvas-fallback");
+
+    // Verify Herbanium constrains static fallback artwork to its section instead of viewport-fixed positioning
+    const herbaniumManifest = loadShopifyManifest("herbanium")!;
+    expect(herbaniumManifest.pageTemplateSectionIds).toEqual(["section-1"]);
+    expect(herbaniumManifest.sections[0].htmlMarkup).toContain("ol-static-canvas-stage");
+    expect(herbaniumManifest.sections[0].htmlMarkup).not.toContain("fixed inset-0 h-screen w-screen");
+
+    // Verify Fleck retains its section-local footer inside #start without duplicating optional chrome, and omits press.worker.ts
+    const fleckManifest = loadShopifyManifest("fleck")!;
+    const fleckContent = fleckManifest.sections.filter((s) => s.role === "content");
+    expect(fleckContent.filter((s) => (s.htmlMarkup ?? "").includes("<footer"))).toHaveLength(1);
+    expect(fleckManifest.sections.some((s) => s.role === "chrome-footer")).toBe(false);
+    const fleckFiles = buildShopifyBundleFiles(fleckManifest);
+    expect(fleckFiles[`${fleckManifest.bundleFolder}/assets/ol-fleck.js`] as string).not.toContain("press.worker");
+
+    // Verify section-local headers/footers stay in content sections with original scope (R3 Target 12)
+    const kineticManifest = loadShopifyManifest("kinetic")!;
+    expect(
+      kineticManifest.sections
+        .filter((s) => s.role === "content")
+        .map((s) => s.htmlMarkup ?? "")
+        .join("\n")
+    ).toContain("cardHead");
+    expect(kineticManifest.sections.some((s) => s.role === "chrome-header")).toBe(false);
+    expect(loadShopifyManifest("avel")!.sections[0].htmlMarkup).toContain("avl-header");
+    expect(loadShopifyManifest("landingx")!.sections[0].htmlMarkup).toContain("lx-header");
+    expect(loadShopifyManifest("savepoint")!.sections[0].htmlMarkup).toContain("site-header");
+    expect(loadShopifyManifest("orrery")!.sections.some((s) => s.role === "content" && (s.htmlMarkup ?? "").includes("orr-cta__footer"))).toBe(true);
+    const mercerManifest = loadShopifyManifest("mercer")!;
+    expect(mercerManifest.sections.some((s) => s.role === "content" && (s.htmlMarkup ?? "").includes("jmc-footer"))).toBe(true);
+    expect(mercerManifest.sections.some((s) => s.role === "chrome-footer")).toBe(false);
+
+    // Verify Hoick runtime fallback CSS beats scoped .ol-hoick rules (R3 Body Target 1)
+    const hoickManifest = loadShopifyManifest("hoick")!;
+    const hoickJs = buildShopifyBundleFiles(hoickManifest)[`${hoickManifest.bundleFolder}/assets/ol-hoick.js`] as string;
+    expect(hoickJs).toContain('.ol-hoick) .hk-track[data-mode="still"]');
+
+    // Verify Clearwater Tab trap uses membership check and Marvo passes explicit instant scroll behavior
+    const clearwaterManifest = loadShopifyManifest("clearwater")!;
+    const clearwaterJs = buildShopifyBundleFiles(clearwaterManifest)[`${clearwaterManifest.bundleFolder}/assets/ol-clearwater.js`] as string;
+    expect(clearwaterJs).toContain(".includes(");
+    const marvoManifest = loadShopifyManifest("marvo")!;
+    const marvoJs = buildShopifyBundleFiles(marvoManifest)[`${marvoManifest.bundleFolder}/assets/ol-marvo.js`] as string;
+    expect(marvoJs).toContain('"instant"');
+    expect(marvoJs).toMatch(/scrollTo\(\{top:[^,]+,behavior:/);
+
+    // Verify Daymark decorative opacity:0.08 overlay is preserved without static-reveal override
+    const daymarkManifest = loadShopifyManifest("daymark")!;
+    const daymarkHtml = daymarkManifest.sections.map((s) => s.htmlMarkup ?? "").join("\n");
+    expect(daymarkHtml).toContain('class="dm-warm" style="opacity:0.08"');
+    expect(daymarkHtml).not.toContain('dm-warm" style="opacity:0.08" data-ol-static-reveal');
+
+    // Verify Baro unselected grinder group is not forced visible by static-reveal (R3 Target 11)
+    const baroHtml = baroManifest.sections.map((s) => s.htmlMarkup ?? "").join("\n");
+    expect(baroHtml).toContain('data-ol-static-keep="true"');
+    expect(baroHtml).not.toMatch(/data-ol-static-keep="true"[^>]*data-ol-static-reveal/);
+
+    // Verify Alder & Crumb Visit map with overflow-hidden + opacity:0 IS marked data-ol-static-reveal (R3 Target 10)
+    const alderHtml = loadShopifyManifest("aldercrumb")!.sections.map((s) => s.htmlMarkup ?? "").join("\n");
+    expect(alderHtml).toMatch(/overflow-hidden[^>]*style="opacity:0[^"]*"[^>]*data-ol-static-reveal/);
   }, 60_000);
 });

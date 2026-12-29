@@ -595,7 +595,22 @@ export function BootSelectorStage({
 
       fitBox.appendChild(img);
       flyer.appendChild(fitBox);
-      document.body.appendChild(flyer);
+      const scopedSection = sectionRef.current?.closest<HTMLElement>(
+        '[data-ol-template="latahbootworks"], .ol-latahbootworks',
+      );
+      let flyerHost: HTMLElement = document.body;
+      if (scopedSection) {
+        const portalId = 'ol-latahbootworks-portal';
+        let portal = document.getElementById(portalId);
+        if (!portal) {
+          portal = document.createElement('div');
+          portal.id = portalId;
+          portal.className = 'ol-latahbootworks ol-latahbootworks-portal';
+          document.body.appendChild(portal);
+        }
+        flyerHost = portal;
+      }
+      flyerHost.appendChild(flyer);
       activeFlyerRef.current = flyer;
 
       const frames = computeBezierFlightKeyframes(startRect, endRect, 16);

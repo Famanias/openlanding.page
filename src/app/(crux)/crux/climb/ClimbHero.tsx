@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Picture } from "../assets";
+import {
+  addHostScrollListener,
+  getElementScrollTop,
+  getHostScrollY,
+  getHostViewportHeight,
+} from "../motion/hostScroll";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { publishClimbStatus } from "./bus";
 import { buildRoutePath, climbAt, HERO_PROBLEM, trackProgress } from "./routeData";
@@ -61,9 +67,9 @@ export function ClimbHero() {
       if (!needsDraw) return;
       needsDraw = false;
 
-      const rect = track.getBoundingClientRect();
-      const top = rect.top + window.scrollY;
-      const p = trackProgress(window.scrollY, top, track.offsetHeight, window.innerHeight);
+      const scrollY = getHostScrollY();
+      const top = getElementScrollTop(track);
+      const p = trackProgress(scrollY, top, track.offsetHeight, getHostViewportHeight());
       const frame = climbAt(p);
 
       stage.style.setProperty("--cx-p", p.toFixed(4));
@@ -116,11 +122,11 @@ export function ClimbHero() {
     };
 
     applyFrame();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const removeScroll = addHostScrollListener(schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     return () => {
       if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", schedule);
+      removeScroll();
       window.removeEventListener("resize", schedule);
     };
   }, [reduced, manualStep]);

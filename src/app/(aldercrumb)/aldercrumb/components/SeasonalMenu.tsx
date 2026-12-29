@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import SafeImage from './SafeImage';
@@ -45,12 +45,27 @@ const CATEGORY_LABELS: Record<MenuCategory, string> = {
   espresso: 'Espresso',
 };
 
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
 export default function SeasonalMenu({ onSelectForCatering }: SeasonalMenuProps) {
   const [category, setCategory] = useState<MenuFilterCategory>('all');
   const [dietary, setDietary] = useState<MenuFilterDietary>('all');
   const [query, setQuery] = useState('');
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
+  const drawerOverlayRef = useRef<HTMLDivElement | null>(null);
+  const drawerPanelRef = useRef<HTMLDivElement | null>(null);
+  const drawerCloseRef = useRef<HTMLButtonElement | null>(null);
+  const skipReturnFocusRef = useRef(false);
+
+  const isDrawerOpen = selectedItem !== null;
 
   const filteredItems = useMemo(
     () => filterMenuItems(MENU_ITEMS, category, dietary, query),
@@ -72,14 +87,80 @@ export default function SeasonalMenu({ onSelectForCatering }: SeasonalMenuProps)
   }, [filteredItems, hoveredItemId]);
 
   useEffect(() => {
+    if (!isDrawerOpen) return;
+
+    const prevFocus = document.activeElement as HTMLElement | null;
+    skipReturnFocusRef.current = false;
+    const overlay = drawerOverlayRef.current;
+    const panel = drawerPanelRef.current;
+
+    const restores: Array<() => void> = [];
+    if (overlay) {
+      let cur: HTMLElement | null = overlay;
+      while (cur && cur !== document.body) {
+        const parent: HTMLElement | null = cur.parentElement;
+        if (!parent) break;
+        for (const sibling of Array.from(parent.children)) {
+          if (sibling === cur || !(sibling instanceof HTMLElement)) continue;
+          const el = sibling as HTMLElement & { inert: boolean };
+          const prevInert = el.inert;
+          const prevAriaHidden = el.getAttribute('aria-hidden');
+          el.inert = true;
+          el.setAttribute('aria-hidden', 'true');
+          restores.push(() => {
+            el.inert = prevInert;
+            if (prevAriaHidden === null) el.removeAttribute('aria-hidden');
+            else el.setAttribute('aria-hidden', prevAriaHidden);
+          });
+        }
+        cur = parent;
+      }
+    }
+
+    const focusTimer = window.setTimeout(() => {
+      (drawerCloseRef.current ?? drawerPanelRef.current)?.focus();
+    }, 20);
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setSelectedItem(null);
+        return;
+      }
+      if (event.key === 'Tab' && panel) {
+        const focusables = Array.from(
+          panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => !el.hasAttribute('disabled') && el.tabIndex !== -1);
+        if (focusables.length === 0) {
+          event.preventDefault();
+          panel.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+        if (event.shiftKey) {
+          if (!active || active === first || !panel.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !panel.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKeyDown);
+      for (const restore of restores) restore();
+      if (!skipReturnFocusRef.current) {
+        prevFocus?.focus?.();
+      }
+    };
+  }, [isDrawerOpen]);
 
   const resetFilters = () => {
     setCategory('all');
@@ -493,6 +574,7 @@ export default function SeasonalMenu({ onSelectForCatering }: SeasonalMenuProps)
       <AnimatePresence>
         {selectedItem && (
           <div
+            ref={drawerOverlayRef}
             className="fixed inset-0 z-50 flex items-center justify-end"
             role="dialog"
             aria-modal="true"
@@ -508,6 +590,8 @@ export default function SeasonalMenu({ onSelectForCatering }: SeasonalMenuProps)
             />
 
             <motion.div
+              ref={drawerPanelRef}
+              tabIndex={-1}
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -531,6 +615,7 @@ export default function SeasonalMenu({ onSelectForCatering }: SeasonalMenuProps)
                   </h3>
                 </div>
                 <motion.button
+                  ref={drawerCloseRef}
                   type="button"
                   whileHover={{ rotate: 90 }}
                   whileTap={{ scale: 0.92 }}
@@ -616,6 +701,7 @@ export default function SeasonalMenu({ onSelectForCatering }: SeasonalMenuProps)
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => {
+                    skipReturnFocusRef.current = true;
                     onSelectForCatering(selectedItem);
                     setSelectedItem(null);
                   }}

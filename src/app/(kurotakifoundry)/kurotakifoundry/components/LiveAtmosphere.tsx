@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'motion/react';
+import { addHostScrollListener } from '../lib/hostScroll';
 import {
   createParticleField,
   resolveBackgroundZone,
@@ -78,10 +79,10 @@ export default function LiveAtmosphere() {
     if (prefersReducedMotion) {
       const drawStatic = () => drawBands(readBounds());
       drawStatic();
-      window.addEventListener('scroll', drawStatic, { passive: true });
+      const removeScroll = addHostScrollListener(drawStatic, { passive: true });
       window.addEventListener('resize', drawStatic, { passive: true });
       return () => {
-        window.removeEventListener('scroll', drawStatic);
+        removeScroll();
         window.removeEventListener('resize', drawStatic);
       };
     }

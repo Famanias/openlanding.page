@@ -8,7 +8,7 @@ import { COVERS, HIGHEST, heightOf, LOWEST, mixRoof, pitch, points, ROOFS, roofS
 import { COVERINGS } from "../house/roofing";
 import { endGlide, glideTo, jumpTo, smoothWheel } from "../motion/scroll";
 import { useReducedMotion } from "../motion/useReducedMotion";
-import { SILENT, STILL } from "../still";
+import { STILL_RUNTIME } from "../still";
 import { Dock, type Choices } from "../ui/Dock";
 import { Actions, CLOSING } from "../ui/Finale";
 import { BRICKS, dollars, priceOf } from "../ui/price";
@@ -430,7 +430,7 @@ export function Stage() {
   return (
     <>
       <section ref={track} id="top" className="hk-track" data-mode={mode} style={{ "--screens": LENGTH + 1 } as React.CSSProperties} aria-label="A house you can change">
-        {mode === "still" && <style>{STILL + SILENT}</style>}
+        {mode === "still" && <style>{STILL_RUNTIME}</style>}
         <div id="book" className="hk-anchor" style={{ "--at": LENGTH } as React.CSSProperties} />
         <div ref={stage} className="hk-stage" onPointerDown={grab} onPointerMove={drag} onPointerUp={release} onPointerCancel={release}>
           <div ref={sky} className="hk-sky" aria-hidden="true">

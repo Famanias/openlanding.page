@@ -10,6 +10,7 @@ interface ScrollEngineProps {
 }
 
 export function ScrollEngine({ onTelemetryUpdate, telemetry }: ScrollEngineProps) {
+  const asideRef = useRef<HTMLElement | null>(null);
   const onTelemetryRef = useRef(onTelemetryUpdate);
 
   useEffect(() => {
@@ -17,14 +18,53 @@ export function ScrollEngine({ onTelemetryUpdate, telemetry }: ScrollEngineProps
   }, [onTelemetryUpdate]);
 
   useEffect(() => {
-    const root = document.documentElement;
+    const scopedSection = asideRef.current?.closest<HTMLElement>(
+      '[data-ol-template="baro"], .ol-baro'
+    );
+    const getVarTargets = (): HTMLElement[] => {
+      if (!scopedSection) return [document.documentElement];
+      const portal = document.getElementById('ol-baro-portal');
+      return portal ? [scopedSection, portal] : [scopedSection];
+    };
+    const setScrollVar = (name: string, value: string) => {
+      for (const el of getVarTargets()) {
+        el.style.setProperty(name, value);
+      }
+    };
+    const getHostScroller = (): Window | HTMLElement => {
+      const wrapper = document.querySelector<HTMLElement>('.page-wrapper');
+      if (wrapper) {
+        const oy = window.getComputedStyle(wrapper).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && wrapper.scrollHeight > wrapper.clientHeight + 2) {
+          return wrapper;
+        }
+      }
+      return window;
+    };
+    const getScrollMetrics = () => {
+      const scroller = getHostScroller();
+      if (scroller === window) {
+        return {
+          scrollY: window.scrollY,
+          viewportHeight: Math.max(1, window.innerHeight),
+          scrollHeight: document.documentElement.scrollHeight,
+        };
+      }
+      const el = scroller as HTMLElement;
+      return {
+        scrollY: el.scrollTop,
+        viewportHeight: Math.max(1, el.clientHeight || window.innerHeight),
+        scrollHeight: el.scrollHeight,
+      };
+    };
+
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced) {
-      root.style.setProperty('--scroll-p', '1');
-      root.style.setProperty('--bar-p', '1');
-      root.style.setProperty('--hero-p', '0');
-      root.style.setProperty('--scroll-vel', '0');
+      setScrollVar('--scroll-p', '1');
+      setScrollVar('--bar-p', '1');
+      setScrollVar('--hero-p', '0');
+      setScrollVar('--scroll-vel', '0');
       onTelemetryRef.current(computeScrollTelemetry(1));
 
       // Mark all reveal elements visible immediately under reduced motion
@@ -63,19 +103,16 @@ export function ScrollEngine({ onTelemetryUpdate, telemetry }: ScrollEngineProps
     };
 
     let rafId: number | null = null;
-    let lastScrollY = window.scrollY;
+    let lastScrollY = getScrollMetrics().scrollY;
     let smoothedVel = 0;
     let lastTelemetryBucket = -1;
 
     const tick = () => {
       rafId = null;
-      const scrollY = window.scrollY;
-      const docHeight = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
+      const { scrollY, viewportHeight, scrollHeight } = getScrollMetrics();
+      const docHeight = Math.max(1, scrollHeight - viewportHeight);
       const scrollP = Math.max(0, Math.min(1, scrollY / docHeight));
-      const heroP = Math.max(0, Math.min(1, scrollY / Math.max(1, window.innerHeight)));
+      const heroP = Math.max(0, Math.min(1, scrollY / viewportHeight));
 
       // Smooth velocity skew clamped to ±2.5deg
       const rawDelta = scrollY - lastScrollY;
@@ -84,10 +121,10 @@ export function ScrollEngine({ onTelemetryUpdate, telemetry }: ScrollEngineProps
       smoothedVel += (targetVel - smoothedVel) * 0.22;
       if (Math.abs(smoothedVel) < 0.02) smoothedVel = 0;
 
-      root.style.setProperty('--scroll-p', scrollP.toFixed(4));
-      root.style.setProperty('--hero-p', heroP.toFixed(4));
-      root.style.setProperty('--bar-p', Math.min(1, scrollP / 0.32).toFixed(4));
-      root.style.setProperty('--scroll-vel', smoothedVel.toFixed(3));
+      setScrollVar('--scroll-p', scrollP.toFixed(4));
+      setScrollVar('--hero-p', heroP.toFixed(4));
+      setScrollVar('--bar-p', Math.min(1, scrollP / 0.32).toFixed(4));
+      setScrollVar('--scroll-vel', smoothedVel.toFixed(3));
 
       sweepReveals();
 
@@ -109,12 +146,15 @@ export function ScrollEngine({ onTelemetryUpdate, telemetry }: ScrollEngineProps
       }
     };
 
+    const wrapper = document.querySelector<HTMLElement>('.page-wrapper');
     window.addEventListener('scroll', handleScroll, { passive: true });
+    wrapper?.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
     tick();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      wrapper?.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
       revealObserver.disconnect();
       if (rafId !== null) cancelAnimationFrame(rafId);
@@ -125,6 +165,7 @@ export function ScrollEngine({ onTelemetryUpdate, telemetry }: ScrollEngineProps
 
   return (
     <aside
+      ref={asideRef}
       aria-label="Scroll extraction progress gauge"
       className="hidden 2xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3 pointer-events-none select-none"
     >

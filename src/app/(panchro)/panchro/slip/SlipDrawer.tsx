@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { useModalFocus } from "../motion/useModalFocus";
 import { slipSummary, type SlipItem } from "./state";
 
 type SlipDrawerProps = {
@@ -11,28 +12,24 @@ type SlipDrawerProps = {
 };
 
 export function SlipDrawer({ open, items, onClose, onUpdateQty }: SlipDrawerProps) {
+  const backdropRef = useRef<HTMLDivElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const summary = slipSummary(items);
 
-  useEffect(() => {
-    if (!open) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      prevFocus?.focus?.();
-    };
-  }, [open, onClose]);
+  useModalFocus({
+    open,
+    backdropRef,
+    dialogRef,
+    initialFocusRef: closeRef,
+    onClose,
+  });
 
   if (!open) return null;
 
   return (
     <div
+      ref={backdropRef}
       className="pn-drawer-backdrop"
       role="presentation"
       onClick={(e) => {
@@ -40,10 +37,12 @@ export function SlipDrawer({ open, items, onClose, onUpdateQty }: SlipDrawerProp
       }}
     >
       <div
+        ref={dialogRef}
         className="pn-drawer"
         role="dialog"
         aria-modal="true"
         aria-label="Mail-in slip"
+        tabIndex={-1}
       >
         <div className="pn-drawer-head">
           <div>
