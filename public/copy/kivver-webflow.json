@@ -5,7 +5,7 @@
   "description": "See both sides. A directory of licensed care homes sewn into one quilt, modelled in code: pull the cloth, watch the homes that fit fill with stuffing, then turn a patch over for the record on its back.",
   "stack": "Next.js 16 · React 19 · Three.js · Lenis · Tailwind v4",
   "liveUrl": "https://www.openlanding.page/templates/kivver",
-  "downloadUrl": null,
+  "downloadUrl": "https://www.openlanding.page/api/downloads/kivver",
   "manifestUrl": "https://www.openlanding.page/copy/kivver-webflow.json",
   "webflowPromptUrl": "https://www.openlanding.page/copy/kivver-webflow-prompt.md",
   "variables": {

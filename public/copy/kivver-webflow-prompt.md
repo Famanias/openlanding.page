@@ -4,6 +4,7 @@ Import the **Kivver** (Licensed Care Directory) landing page template from OpenL
 
 - **Live Reference:** https://www.openlanding.page/templates/kivver
 - **Structured Webflow Manifest (JSON):** https://www.openlanding.page/copy/kivver-webflow.json
+- **Standalone HTML Export (DOM & CSS source of truth):** https://www.openlanding.page/api/downloads/kivver
 
 ## 0. Retrieve the Template Data (OpenLanding MCP or Direct Fetch)
 
