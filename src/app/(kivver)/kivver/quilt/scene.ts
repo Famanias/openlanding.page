@@ -430,6 +430,10 @@ export async function createScene(canvas: HTMLCanvasElement, o: { small: boolean
     get level() { return level; },
     setLevel(l: number) {
       level = Math.min(3, Math.max(0, l));
+      if (level > 1 && lens) {
+        lens.dispose();
+        lens = null;
+      }
       const size = [2048, 2048, 1024, 1024][level] / (o.small ? 2 : 1);
       if (sun.shadow.mapSize.x !== size) {
         sun.shadow.mapSize.set(size, size);

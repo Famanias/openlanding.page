@@ -230,7 +230,7 @@ export class Cloth {
   hit(from: Vector3, way: Vector3): { x: number; z: number } | null {
     const p = new Vector3();
     let before = 1;
-    for (let t = 0.3; t < 26; t += 0.12) {
+    for (let t = 0.3; t < 50; t += 0.12) {
       const x = from.x + way.x * t, y = from.y + way.y * t, z = from.z + way.z * t;
       if (Math.abs(x) > BED.half + 0.3 || z < TOP || z > BED.foot + 0.3) { before = 1; continue; }
       const gap = y - this.at(x, z, p).y;

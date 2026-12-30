@@ -9,7 +9,8 @@ export function startScroll() {
   const stop = () => {
     if (!gliding) return;
     gliding = false;
-    lenis?.scrollTo(window.scrollY, { immediate: true });
+    lenis?.stop();
+    lenis?.start();
   };
   const inputs = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
   inputs.forEach((name) => window.addEventListener(name, stop, { passive: true, capture: true }));

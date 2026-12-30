@@ -38,6 +38,7 @@ export function Stage() {
   const scene = useRef<QuiltScene | null>(null);
   const reduced = useReducedMotion();
   const [mode, setMode] = useState<"poster" | "live" | "still">("poster");
+  const effectiveMode = reduced ? "still" : mode;
   const [needs, setNeeds] = useState<Need[]>(["steps"]);
   const [free, setFree] = useState(false);
   const [chosen, setChosen] = useState(0);
@@ -56,10 +57,10 @@ export function Stage() {
 
   const goTo = useCallback((u: number, seconds?: number) => {
     const box = track.current!;
-    if (box.dataset.mode === "still") return document.getElementById(u === AT.sew ? "your-home" : "homes")?.scrollIntoView();
+    if (effectiveMode === "still" || box.dataset.mode === "still") return document.getElementById(u === AT.sew ? "your-home" : "homes")?.scrollIntoView();
     const from = hand.current.u;
     glideTo(box.offsetTop + u * stage.current!.offsetHeight, seconds ?? clamp(Math.abs(u - from) * 0.55, 1.1, 3.2));
-  }, []);
+  }, [effectiveMode]);
   const choose = useCallback((i: number) => {
     setChosen(i);
     setList(false);
@@ -75,6 +76,8 @@ export function Stage() {
 
   useEffect(() => {
     if (reduced) return;
+    setMode("poster");
+    delete track.current?.dataset.why;
     const box = stage.current!;
     let cancelled = false, raf = 0, visible = true, vw = 1, vh = 1, u = -1, last = 0, slow = 0, drawn = "", quiet = 0;
     let train = 0, facing = false, live = false, above = 0.47, room = 0.47, looked = 0;
@@ -224,7 +227,8 @@ export function Stage() {
 
     const tick = (time: number) => {
       raf = visible ? requestAnimationFrame(tick) : 0;
-      const s = scene.current!;
+      const s = scene.current;
+      if (!s) return;
       const took = Math.max(0, time - last);
       const dt = Math.min(took / 1000, 0.04);
       last = time;
@@ -258,11 +262,21 @@ export function Stage() {
       if (visible && live && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     });
     const ro = new ResizeObserver(measure);
+    let failed = false;
+    const clearGesture = () => {
+      hand.current.pull = null;
+      hand.current.held = false;
+      hand.current.tug = [0, 0];
+      hand.current.mouse = null;
+      delete box.dataset.grab;
+    };
     const fail = (why: string) => {
-      if (cancelled) return;
+      if (cancelled || failed) return;
+      failed = true;
       cancelAnimationFrame(raf);
       raf = 0;
       live = false;
+      clearGesture();
       scene.current?.dispose();
       scene.current = null;
       stopScroll();
@@ -280,16 +294,16 @@ export function Stage() {
         const style = getComputedStyle(box);
         const fonts = { display: style.getPropertyValue("--font-kv-display").trim() || "serif", text: style.getPropertyValue("--font-kv-text").trim() || "sans-serif" };
         const [{ createScene }, { Vector3 }] = await Promise.all([import("../quilt/scene"), import("three"), document.fonts.load(`40px ${fonts.display}`).catch(() => []), document.fonts.load(`600 40px ${fonts.text}`).catch(() => [])]);
-        if (cancelled) return;
+        if (cancelled || failed) return;
         v3 = new Vector3();
         v3b = new Vector3();
         const small = Math.min(window.innerWidth, window.innerHeight) < 600;
         const made = await createScene(surface, { small, fonts });
-        if (cancelled) return made.dispose();
+        if (cancelled || failed) return made.dispose();
         scene.current = made;
         measure();
         await made.compile();
-        if (cancelled) return;
+        if (cancelled || failed) return;
         // One look at the quilt from above and one at the start: the speed of this machine is known then.
         const goal = clamp(-track.current!.getBoundingClientRect().top / vh, 0, LENGTH);
         u = 2.4;
@@ -299,6 +313,7 @@ export function Stage() {
         if (first > 2500) throw new Error("slow");
         const speed = Math.min(...[0, 0.02, 0].map((v) => { u = v; return made.time(step(0.001)); }));
         if (speed > TOO_SLOW) throw new Error("slow");
+        if (cancelled || failed) return;
         made.setLevel(speed > 60 ? 3 : speed > 34 ? 2 : speed > 20 || small ? 1 : 0);
         box.dataset.level = String(made.level);
         u = goal;
@@ -309,6 +324,7 @@ export function Stage() {
         raf ||= requestAnimationFrame(tick);
         setMode("live");
       } catch (error) {
+        if (cancelled || failed) return;
         const why = error instanceof Error && error.message === "slow" ? "slow" : "error";
         if (why === "error" && process.env.NODE_ENV !== "production") console.error(error);
         fail(why);
@@ -318,10 +334,12 @@ export function Stage() {
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
+      clearGesture();
       stopScroll();
       surface.removeEventListener("webglcontextlost", lost);
       io.disconnect();
       ro.disconnect();
+      written.forEach((names, el) => Object.keys(names).forEach((n) => el.style.removeProperty(n)));
       scene.current?.dispose();
       scene.current = null;
     };
@@ -365,15 +383,18 @@ export function Stage() {
   const up = (e: PointerEvent) => {
     const h = hand.current;
     if (h.pull) {
+      const s = scene.current;
       const strength = Math.min(1.2, Math.hypot(...h.tug));
-      if (h.moved < 6 && e.type === "pointerup") {
-        // A tap: on a house it is picked up, on the cloth it leaves a ripple.
-        const p = local(e);
-        let best = -1, near = 1e9;
-        HOMES.forEach((_, i) => { const s = scene.current!.spot(i, 0.5); const d = Math.hypot(s.x - p.x, s.y - p.y) * s.away; if (d < near) { near = d; best = i; } });
-        if (near < 260) choose(best);
-        else h.thumps.push({ x: h.pull.x, z: h.pull.z, k: -1.6 });
-      } else h.thumps.push({ x: h.pull.x, z: h.pull.z, k: strength * 2.6 });
+      if (s) {
+        if (h.moved < 6 && e.type === "pointerup") {
+          // A tap: on a house it is picked up, on the cloth it leaves a ripple.
+          const p = local(e);
+          let best = -1, near = 1e9;
+          HOMES.forEach((_, i) => { const pt = s.spot(i, 0.5); const d = Math.hypot(pt.x - p.x, pt.y - p.y) * pt.away; if (d < near) { near = d; best = i; } });
+          if (near < 260) choose(best);
+          else h.thumps.push({ x: h.pull.x, z: h.pull.z, k: -1.6 });
+        } else h.thumps.push({ x: h.pull.x, z: h.pull.z, k: strength * 2.6 });
+      }
       h.pull = null;
     }
     h.held = false;
@@ -391,8 +412,8 @@ export function Stage() {
 
   return (
     <>
-      <section ref={track} className="kv-track" data-mode={mode} style={{ "--length": LENGTH + 1 } as CSSProperties} aria-label="The quilt">
-        {(mode === "still" || reduced) && <style>{STILL}</style>}
+      <section ref={track} className="kv-track" data-mode={effectiveMode} style={{ "--length": LENGTH + 1 } as CSSProperties} aria-label="The quilt">
+        {effectiveMode === "still" && <style>{STILL}</style>}
         <noscript><style>{STILL + SILENT}</style></noscript>
         <div ref={stage} className="kv-stage" data-scene="top" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={() => { if (!hand.current.held && !hand.current.pull) hand.current.mouse = null; }}>
           <picture className="kv-poster">
@@ -411,7 +432,16 @@ export function Stage() {
             </h1>
             <p className="kv-lead">Kentucky’s licensed care homes. Their words on the front, the record on the back.</p>
             <div className="kv-actions">
-              <Button onClick={() => goTo(AT.find)}>Find a home</Button>
+              <Button
+                href="#homes"
+                onClick={(e) => {
+                  if (effectiveMode !== "live") return;
+                  e.preventDefault();
+                  goTo(AT.find);
+                }}
+              >
+                Find a home
+              </Button>
             </div>
           </div>
           <p className="kv-tug" data-done={pulled} aria-hidden="true">

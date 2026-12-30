@@ -1,12 +1,64 @@
-import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
 import { fits, HOMES, KINDS, NEEDS, PLOT } from "./homes";
+import { glideTo, startScroll } from "./motion/scroll";
 import { BED, centre, Cloth, lay, PATCHES, relief } from "./quilt/cloth";
 import { fabric } from "./quilt/fabrics";
 import { blockAt, BLOCKS } from "./quilt/top";
 import { shotAt } from "./stage/camera";
+import { Stage } from "./stage/Stage";
 import { LENGTH, momentAt } from "./stage/timeline";
 import { BACK, FRONT, settle, showsBack } from "./stage/turn";
+import { Header } from "./ui/Header";
 import { Vector3 } from "three";
+
+const lenisState = vi.hoisted(() => ({
+  instances: [] as Array<{
+    targetScroll: number;
+    animating: boolean;
+    stopped: boolean;
+    calls: string[];
+    scrollTo: ReturnType<typeof vi.fn>;
+    stop: ReturnType<typeof vi.fn>;
+    start: ReturnType<typeof vi.fn>;
+    destroy: ReturnType<typeof vi.fn>;
+  }>,
+}));
+
+vi.mock("lenis", () => ({
+  default: class MockLenis {
+    targetScroll = 0;
+    animating = false;
+    stopped = false;
+    calls: string[] = [];
+    scrollTo = vi.fn((target: number, opts?: { immediate?: boolean; onComplete?: () => void }) => {
+      this.calls.push(`scrollTo:${target}:${Boolean(opts?.immediate)}`);
+      // Mirror Lenis's equal-target early return before handling `immediate`.
+      if (target === this.targetScroll) {
+        opts?.onComplete?.();
+        return;
+      }
+      this.animating = !opts?.immediate;
+    });
+    stop = vi.fn(() => {
+      this.calls.push("stop");
+      this.animating = false;
+      this.stopped = true;
+    });
+    start = vi.fn(() => {
+      this.calls.push("start");
+      this.stopped = false;
+    });
+    destroy = vi.fn(() => {
+      this.calls.push("destroy");
+      this.animating = false;
+    });
+    constructor() {
+      lenisState.instances.push(this);
+    }
+  },
+}));
 
 const area = (p: [number, number][]) => Math.abs(p.reduce((s, [x, y], i) => { const [a, b] = p[(i + 1) % p.length]; return s + x * b - a * y; }, 0)) / 2;
 const inside = ([px, py]: [number, number], p: [number, number][]) => {
@@ -82,6 +134,35 @@ describe("Kivver's quilt", () => {
     for (let i = 0; i < 400; i++) cloth.update(0.016, 1, null, null);
     expect(cloth.moving).toBe(false);
     expect(cloth.at(1, 1, at).y).toBeCloseTo(calm, 2);
+    cloth.dispose();
+  });
+  it("can be hit from every supported camera position, including a phone at u=2.4", () => {
+    const cloth = new Cloth();
+    const target = new Vector3();
+    const from = new Vector3();
+    const way = new Vector3();
+    const phoneShot = shotAt(2.4, 0.46, centre(HOMES[0].at));
+    from.set(...phoneShot.eye);
+    cloth.at(2.6, -2.8, target);
+    way.copy(target).sub(from).normalize();
+    const phoneHit = cloth.hit(from, way);
+    expect(phoneHit).not.toBeNull();
+    expect(phoneHit!.x).toBeCloseTo(2.6, 1);
+    expect(phoneHit!.z).toBeCloseTo(-2.8, 1);
+
+    for (const aspect of [0.46, 0.7, 1.6]) {
+      for (const u of [1.9, 2.4, 3.45, 10.7]) {
+        const shot = shotAt(u, aspect, centre(HOMES[0].at));
+        from.set(...shot.eye);
+        for (const home of HOMES) {
+          const [hx, hz] = centre(home.at);
+          cloth.at(hx, hz, target);
+          way.copy(target).sub(from).normalize();
+          expect(cloth.hit(from, way), `u=${u} aspect=${aspect} home=${home.name}`).not.toBeNull();
+        }
+      }
+    }
+    cloth.dispose();
   });
 });
 
@@ -117,5 +198,64 @@ describe("Kivver's story", () => {
       expect(showsBack(settle(a, true))).toBe(true);
       expect(showsBack(settle(a, false))).toBe(false);
     }
+  });
+});
+
+describe("Kivver's navigation and fallback markup", () => {
+  it("interrupts an active glide on keyboard or pointer input before the first animation tick", () => {
+    const listeners = new Map<string, Set<() => void>>();
+    const frames: Array<() => void> = [];
+    lenisState.instances.length = 0;
+
+    vi.stubGlobal("window", {
+      scrollY: 0,
+      scrollTo: vi.fn(),
+      addEventListener: (name: string, fn: () => void) => {
+        if (!listeners.has(name)) listeners.set(name, new Set());
+        listeners.get(name)!.add(fn);
+      },
+      removeEventListener: (name: string, fn: () => void) => {
+        listeners.get(name)?.delete(fn);
+      },
+    });
+    vi.stubGlobal("requestAnimationFrame", (cb: () => void) => {
+      frames.push(cb);
+      return frames.length;
+    });
+
+    try {
+      const cleanup = startScroll();
+      const instance = lenisState.instances[0];
+      expect(instance).toBeDefined();
+
+      for (const input of ["keydown", "pointerdown"] as const) {
+        glideTo(1200, 1.6);
+        frames.splice(0).forEach((cb) => cb());
+        expect(instance.animating).toBe(true);
+
+        listeners.get(input)?.forEach((fn) => fn());
+        expect(instance.animating).toBe(false);
+        expect(instance.stopped).toBe(false);
+        expect(instance.calls.slice(-2)).toEqual(["stop", "start"]);
+      }
+
+      cleanup();
+      expect(instance.destroy).toHaveBeenCalledTimes(1);
+      for (const set of listeners.values()) expect(set.size).toBe(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("renders native top and #homes anchor links for still and no-JavaScript visitors", () => {
+    const headerHtml = renderToStaticMarkup(createElement(Header));
+    expect(headerHtml).toContain('href="#top"');
+    expect(headerHtml).not.toContain('id="top"');
+
+    const stageHtml = renderToStaticMarkup(createElement(Stage));
+    const heroMatch = /<div class="kv-layer kv-hero"[\s\S]*?<\/div><p class="kv-tug"/.exec(stageHtml);
+    expect(heroMatch).not.toBeNull();
+    expect(heroMatch![0]).toMatch(/<a\b[^>]*href="#homes"[^>]*>[\s\S]*Find a home[\s\S]*<\/a>/);
+    expect(heroMatch![0]).not.toMatch(/<button\b[^>]*>[\s\S]*Find a home[\s\S]*<\/button>/);
   });
 });

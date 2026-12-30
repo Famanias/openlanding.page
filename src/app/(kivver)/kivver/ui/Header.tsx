@@ -15,7 +15,7 @@ export function Header() {
   };
   return (
     <header className="kv-header">
-      <a href="#top" id="top" aria-label="Kivver, back to the start" onClick={fly(AT.top)}><Logo /></a>
+      <a href="#top" aria-label="Kivver, back to the start" onClick={fly(AT.top)}><Logo /></a>
       <nav aria-label="Main">
         <a className="kv-link" href="#your-home" onClick={fly(AT.sew)}>Run a home?</a>
         <Button tone="cloth" href="#homes" onClick={fly(AT.find)}>Find a home</Button>

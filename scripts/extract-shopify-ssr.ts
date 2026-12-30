@@ -85,6 +85,25 @@ function loadFromStandaloneDownload(
   return extractFromHtmlDocument(raw, extractedCss, assets);
 }
 
+const slugIdx = process.argv.indexOf("--slug");
+let targetSlug: string | undefined;
+if (slugIdx !== -1) {
+  targetSlug = process.argv[slugIdx + 1]?.trim().toLowerCase();
+  if (!targetSlug || targetSlug.startsWith("--")) {
+    console.error("Missing value for --slug");
+    process.exit(1);
+  }
+}
+
+const templates = targetSlug
+  ? PUBLIC_TEMPLATES.filter((template) => template.slug === targetSlug)
+  : PUBLIC_TEMPLATES;
+
+if (targetSlug && templates.length === 0) {
+  console.error(`Unknown template slug: ${targetSlug}`);
+  process.exit(1);
+}
+
 const outDir = path.join(process.cwd(), "public", "copy", "shopify-ssr");
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -92,7 +111,7 @@ let written = 0;
 let unchanged = 0;
 const failures: string[] = [];
 
-for (const template of PUBLIC_TEMPLATES) {
+for (const template of templates) {
   const slug = template.slug;
   const webflow = loadOrBuildWebflowManifest(slug);
   const assets = webflow?.assets ?? [];
@@ -131,4 +150,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`shopify-ssr snapshots: ${written} written, ${unchanged} unchanged (${PUBLIC_TEMPLATES.length} total)`);
+console.log(`shopify-ssr snapshots: ${written} written, ${unchanged} unchanged (${templates.length} total)`);

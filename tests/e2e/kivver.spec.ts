@@ -11,6 +11,8 @@ async function live(page: Page) {
   await page.goto(PATH);
   const track = page.locator(".kv-track");
   await expect(track).toHaveAttribute("data-mode", /live|still/, { timeout: 90_000 });
+  const why = await track.getAttribute("data-why");
+  expect(why, "the live quilt broke while it started").not.toBe("error");
   test.skip((await track.getAttribute("data-mode")) === "still", "This machine draws too slowly for the live quilt.");
 }
 const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -19,14 +21,14 @@ const scene = (page: Page, name: string) => expect(page.locator(".kv-stage")).to
 test.describe("Kivver on desktop", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("has one headline, a clean console, and a button that flies to the homes", async ({ page }) => {
+  test("has one headline, a clean console, and a link that flies to the homes", async ({ page }) => {
     const problems: string[] = [];
     page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
     page.on("pageerror", (e) => problems.push(e.message));
     await live(page);
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("See both sides");
     expect(await sideways(page)).toBeLessThanOrEqual(0);
-    await page.getByRole("main").getByRole("button", { name: "Find a home" }).first().click();
+    await page.locator(".kv-hero").getByRole("link", { name: "Find a home" }).click();
     await scene(page, "find");
     expect(problems).toEqual([]);
   });
@@ -118,11 +120,16 @@ test.describe("Kivver without motion or scripts", () => {
         await expect(stills.locator(".kv-cards li:visible")).toHaveCount(15);
         await expect(stills.getByText("DEMO-0417")).toBeVisible();
       } else {
+        await expect(page.locator(".kv-track")).toHaveAttribute("data-mode", "still");
         await stills.getByRole("checkbox", { name: "Memory care" }).check();
         await expect(stills.locator(".kv-cards li:visible")).toHaveCount(5);
         const card = stills.locator(".kv-cards li:visible").first();
+        await expect(card.locator('[data-side="front"]')).toBeVisible();
+        await expect(card.locator('[data-side="back"]')).toBeHidden();
         await card.getByRole("button", { name: "Turn it over" }).click();
-        await expect(card).toContainText("DEMO-");
+        await expect(card.locator('[data-side="back"]')).toBeVisible();
+        await expect(card.locator('[data-side="back"]')).toContainText("DEMO-");
+        await expect(card.locator('[data-side="front"]')).toBeHidden();
       }
       await page.setViewportSize({ width: 390, height: 844 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);

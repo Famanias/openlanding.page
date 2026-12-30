@@ -161,6 +161,18 @@ export function sanitizeExtractedHtml(html: string, assets: readonly WebflowAsse
     (_m, attr: string, quote: string, relPath: string) => `${attr}=${quote}${SITE_URL}${relPath}${quote}`
   );
 
+  // Rewrite root-relative image candidate URLs inside srcset / srcSet attributes.
+  clean = clean.replace(
+    /\b(srcset)=(["'])([^"']+)\2/gi,
+    (_m, attr: string, quote: string, value: string) => {
+      const rewritten = value
+        .split(",")
+        .map((candidate) => candidate.replace(/^(\s*)(\/(?!\/)\S+)/, `$1${SITE_URL}$2`))
+        .join(",");
+      return `${attr}=${quote}${rewritten}${quote}`;
+    }
+  );
+
   return clean.trim();
 }
 
