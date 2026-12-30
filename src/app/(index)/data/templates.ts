@@ -6970,6 +6970,7 @@ Kentucky is quilt country, and "kivver" is mountain talk for a cover. The direct
 RAW_TEMPLATES.push({
   slug: "kivver",
   createdAt: "2026-12-29",
+  hasDownload: true,
   title: "Kivver",
   description: "See both sides. A directory of licensed care homes sewn into one quilt, modelled in code: pull the cloth, watch the homes that fit fill with stuffing, then turn a patch over for the record on its back.",
   category: "3d",
