@@ -34,7 +34,7 @@ export function Finale() {
         <span>Download for Windows</span>
       </a>
       <p className="mt-small">
-        Free for Windows 10 and 11, and open source under the MIT licence. The <a href={REPOSITORY}>code is on GitHub</a>. The games in these clips are made up.
+        Free for Windows 10 and 11, and open source under the MIT licence. The <a href={REPOSITORY}>code is on GitHub</a>. The Android app isn&apos;t out yet. Clips on the PC screens are from made-up games. Metal TV isn&apos;t affiliated with Google, Discord or the makers of the games named here.
       </p>
     </footer>
   );

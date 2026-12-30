@@ -26,9 +26,11 @@ Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing p
 ## Sections
 
 1. **The stage.** A pinned 3D crash that scrolling rewinds. Headline over the rubble and a "Rewind" key that scrolls for you. "Not" and "anymore." on either side of the standing tower. A steel F8 key. The app with "It was already recording."
-2. **Find, Cut, Hide, Send.** Four huge words as tabs over one large screenshot. The chosen word stretches from 50% to 122% width. One short line per tool.
-3. **No account, no watermark, no telemetry, no injection.** Chrome balls roll through the rows and knock the letters over. "No" stays standing.
-4. **Next time, press F8.** The robot stands on a big F8 key and jumps when you press it. "Download for Windows", one honest note with a link to the code, done.
+2. **Find, Cut, Hide, Send.** Four huge words as tabs over one large screenshot. The chosen word stretches from 50% to 122% width, and scrolling pins and steps through all four tools. One short line per tool.
+3. **Or press nothing (Auto Clips).** Dark iron section with a scroll-pinned reel: four gameplay highlights wipe in full-bleed and settle into a 2x2 grid while showing the auto-saved notification.
+4. **Then it sends itself (Drive, Phone, Discord).** Split showcase on plate steel: sticky visual rail on desktop (stacked on smaller screens) covering Google Drive sync, the upcoming Android companion app, and Discord webhook posting.
+5. **No account, no watermark, no telemetry, no injection.** Chrome balls roll through the rows and knock the letters over. "No" stays standing.
+6. **Next time, press F8.** The robot stands on a big F8 key and jumps when you press it. "Download for Windows", one honest note with a link to the code, done.
 
 ## Interactive mechanics and logic
 
