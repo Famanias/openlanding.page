@@ -2,14 +2,22 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { R2Client } from "../src/lib/downloads/r2-client";
 import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html";
 import { watermarkHtml } from "./standalone/watermark";
-import { syncDownloadsToR2 } from "./sync-downloads-r2";
-import { fetchImportedHtmlFromR2 } from "./fetch-imported-html";
+import { syncDownloadsToR2, enableSyncedDownloads } from "./sync-downloads-r2";
+import { fetchImportedHtmlFromR2, readR2SnapshotMeta, writeR2SnapshotMeta } from "./fetch-imported-html";
+import { parseExportCliArgs, resolveSlugsToEnableDownload } from "./export-templates";
+import { patchImportedFavicons } from "./patch-imported-favicons";
 
 const tempDirs: string[] = [];
+let originalDownloadsLocalDir: string | undefined;
+
+beforeEach(() => {
+  originalDownloadsLocalDir = process.env.DOWNLOADS_LOCAL_DIR;
+  delete process.env.DOWNLOADS_LOCAL_DIR;
+});
 
 function makeTempDir(prefix: string): string {
   const dir = mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -29,6 +37,11 @@ function sha256(content: string): string {
 }
 
 afterEach(() => {
+  if (originalDownloadsLocalDir === undefined) {
+    delete process.env.DOWNLOADS_LOCAL_DIR;
+  } else {
+    process.env.DOWNLOADS_LOCAL_DIR = originalDownloadsLocalDir;
+  }
   while (tempDirs.length > 0) {
     rmSync(tempDirs.pop()!, { recursive: true, force: true });
   }
@@ -103,6 +116,44 @@ describe("syncDownloadsToR2", () => {
 
     expect(result.uploaded).toEqual(["calder"]);
     expect(client.putObjectHtml).toHaveBeenCalledTimes(1);
+  });
+
+  it("refuses stale snapshot overwrite when remote R2 object drifted unless force is set, and sends If-Match on live overwrite", async () => {
+    const dir = makeTempDir("olp-stale-");
+    const patchedHtml = makeValidHtml("calder", "Calder Patched");
+    const filePath = path.join(dir, "calder.html");
+    writeFileSync(filePath, patchedHtml, "utf8");
+    writeR2SnapshotMeta(filePath, { baseSha256: "1".repeat(64), baseEtag: '"etag-old"' });
+
+    const client: R2Client = {
+      headObject: vi.fn(async () => ({
+        exists: true,
+        contentLength: 500,
+        contentType: "text/html; charset=utf-8",
+        etag: '"etag-newer"',
+        sha256: "2".repeat(64),
+      })),
+      getObjectText: vi.fn(),
+      putObjectHtml: vi.fn(async () => {}),
+      presignGetUrl: vi.fn(),
+    };
+
+    await expect(
+      syncDownloadsToR2({ fromDir: dir, slugs: ["calder"], client }),
+    ).rejects.toThrow(/stale local snapshot/i);
+    expect(client.putObjectHtml).not.toHaveBeenCalled();
+
+    // Matching ancestry succeeds and passes If-Match from the HEAD response.
+    writeR2SnapshotMeta(filePath, { baseSha256: "2".repeat(64), baseEtag: '"etag-newer"' });
+    const ok = await syncDownloadsToR2({ fromDir: dir, slugs: ["calder"], client });
+    expect(ok.uploaded).toEqual(["calder"]);
+    expect(client.putObjectHtml).toHaveBeenCalledWith(
+      "calder",
+      expect.any(Buffer),
+      sha256(patchedHtml),
+      undefined,
+      { ifMatch: '"etag-newer"' },
+    );
   });
 
   it("rejects unwatermarked HTML before calling putObjectHtml", async () => {
@@ -322,5 +373,301 @@ describe("fetchImportedHtmlFromR2", () => {
 
     expect(result).toEqual({ downloaded: [], skipped: [], fallbackUsed: true });
     expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it("captures ETag atomically from GET without assigning a later HEAD ETag to older HTML", async () => {
+    const cwd = makeTempDir("olp-atomic-etag-");
+    const htmlA = "<!doctype html><html><head><title>A</title></head><body><h1>Version A</h1></body></html>";
+    const client: R2Client = {
+      headObject: vi.fn(async () => ({
+        exists: true,
+        contentLength: 100,
+        contentType: "text/html; charset=utf-8",
+        etag: '"etag-B-newer"',
+        sha256: null,
+      })),
+      getObject: vi.fn(async () => ({
+        text: htmlA,
+        etag: '"etag-A"',
+        sha256: null,
+      })),
+      getObjectText: vi.fn(async () => htmlA),
+      putObjectHtml: vi.fn(),
+      presignGetUrl: vi.fn(),
+    };
+
+    const res = await fetchImportedHtmlFromR2({
+      cwd,
+      slugs: ["auven"],
+      force: true,
+      client,
+    });
+    expect(res.downloaded).toEqual(["auven"]);
+    expect(client.headObject).not.toHaveBeenCalled();
+
+    const cacheFile = path.join(resolveImportedHtmlCacheDir(cwd), "auven.html");
+    expect(readR2SnapshotMeta(cacheFile)).toEqual({
+      baseSha256: sha256(htmlA),
+      baseEtag: '"etag-A"',
+    });
+  });
+
+  it("enables hasDownload for both uploaded and unchanged skipped slugs, and export CLI requires upload or explicit flag", () => {
+    const calls: string[] = [];
+    const enabled = enableSyncedDownloads(
+      { uploaded: ["calder"], skipped: ["koji"] },
+      ".",
+      (slug) => {
+        calls.push(slug);
+        return true;
+      },
+    );
+    expect(enabled).toEqual(["calder", "koji"]);
+    expect(calls).toEqual(["calder", "koji"]);
+
+    expect(
+      resolveSlugsToEnableDownload({ slugs: ["calder"], upload: false, enableDownload: false }),
+    ).toEqual([]);
+    expect(
+      resolveSlugsToEnableDownload({ slugs: ["calder"], upload: false, enableDownload: true }),
+    ).toEqual(["calder"]);
+    expect(
+      resolveSlugsToEnableDownload({
+        slugs: ["calder", "koji"],
+        upload: true,
+        enableDownload: false,
+        syncResult: { uploaded: ["calder"], skipped: ["koji"] },
+      }),
+    ).toEqual(["calder", "koji"]);
+
+    expect(() => parseExportCliArgs(["--output", "public/..bundles", "calder"], "/repo")).toThrow(
+      /public\//i,
+    );
+  });
+
+  it("rebases ancestry metadata on both local and cache copies after upload so consecutive favicon edits sync without --force", async () => {
+    const cwd = makeTempDir("olp-rebase-");
+    const svgA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#111"/><circle cx="32" cy="32" r="14" fill="#fff"/></svg>`;
+    const svgB = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#222"/><circle cx="32" cy="32" r="18" fill="#0f0"/></svg>`;
+    const initialHtml = makeValidHtml("echolog", "Echolog");
+
+    let remoteHtml = initialHtml;
+    let remoteEtag = '"etag-1"';
+    let remoteSha = sha256(initialHtml);
+
+    const client: R2Client = {
+      headObject: vi.fn(async () => ({
+        exists: true,
+        contentLength: Buffer.byteLength(remoteHtml),
+        contentType: "text/html; charset=utf-8",
+        etag: remoteEtag,
+        sha256: remoteSha,
+      })),
+      getObject: vi.fn(async () => ({
+        text: remoteHtml,
+        etag: remoteEtag,
+        sha256: remoteSha,
+      })),
+      getObjectText: vi.fn(async () => remoteHtml),
+      putObjectHtml: vi.fn(async (_slug, body, digest, _sig, opts) => {
+        if (opts?.ifMatch && opts.ifMatch !== remoteEtag) {
+          throw new Error("412");
+        }
+        remoteHtml = typeof body === "string" ? body : body.toString("utf8");
+        remoteSha = digest;
+        remoteEtag = `"etag-${remoteSha.slice(0, 8)}"`;
+        return { etag: remoteEtag };
+      }),
+      presignGetUrl: vi.fn(),
+    };
+
+    // 1. Fetch snapshot A
+    await fetchImportedHtmlFromR2({ cwd, slugs: ["echolog"], force: true, client });
+
+    // 2. Patch favicon A -> B and sync
+    const iconDir = path.join(cwd, "assets", "imported-favicons");
+    mkdirSync(iconDir, { recursive: true });
+    writeFileSync(path.join(iconDir, "echolog.svg"), svgA, "utf8");
+    await patchImportedFavicons({ root: cwd, slugs: ["echolog"], logger: { log: () => {}, warn: () => {} } });
+
+    const localDir = path.join(cwd, ".local-downloads");
+    const firstSync = await syncDownloadsToR2({ fromDir: localDir, cwd, slugs: ["echolog"], client });
+    expect(firstSync.uploaded).toEqual(["echolog"]);
+
+    // 3. Edit favicon B -> C, patch again, and sync WITHOUT --force
+    writeFileSync(path.join(iconDir, "echolog.svg"), svgB, "utf8");
+    await patchImportedFavicons({ root: cwd, slugs: ["echolog"], logger: { log: () => {}, warn: () => {} } });
+
+    const secondSync = await syncDownloadsToR2({ fromDir: localDir, cwd, slugs: ["echolog"], client });
+    expect(secondSync.uploaded).toEqual(["echolog"]);
+  });
+
+  it("deduplicates repeated slugs before scheduling conditional uploads", async () => {
+    const dir = makeTempDir("olp-dedupe-");
+    const html = makeValidHtml("calder", "Calder");
+    writeFileSync(path.join(dir, "calder.html"), html, "utf8");
+
+    let remoteEtag = '"etag-initial"';
+    const client: R2Client = {
+      headObject: vi.fn(async () => ({
+        exists: true,
+        contentLength: 100,
+        contentType: "text/html; charset=utf-8",
+        etag: remoteEtag,
+        sha256: "old-remote-sha",
+      })),
+      getObjectText: vi.fn(),
+      putObjectHtml: vi.fn(async (_slug, _body, _digest, _sig, opts) => {
+        if (opts?.ifMatch !== remoteEtag) {
+          throw new Error("412 Precondition Failed");
+        }
+        remoteEtag = '"etag-updated"';
+        return { etag: remoteEtag };
+      }),
+      presignGetUrl: vi.fn(),
+    };
+
+    const result = await syncDownloadsToR2({
+      fromDir: dir,
+      cwd: dir,
+      slugs: ["calder", "calder"],
+      client,
+    });
+    expect(result.uploaded).toEqual(["calder"]);
+    expect(client.putObjectHtml).toHaveBeenCalledTimes(1);
+  });
+
+  it("rechecks cached HTML before committing HEAD ancestry metadata so concurrent fetches cannot assign stale ancestry", async () => {
+    const cwd = makeTempDir("olp-race-");
+    const cacheDir = resolveImportedHtmlCacheDir(cwd);
+    mkdirSync(cacheDir, { recursive: true });
+    const htmlA = makeValidHtml("auven", "Version A");
+    const htmlB = makeValidHtml("auven", "Version B");
+    const cacheFile = path.join(cacheDir, "auven.html");
+    writeFileSync(cacheFile, htmlA, "utf8");
+
+    let releaseHeadA!: () => void;
+    const headAGate = new Promise<void>((resolve) => {
+      releaseHeadA = resolve;
+    });
+    let headStarted!: () => void;
+    const headStartedPromise = new Promise<void>((resolve) => {
+      headStarted = resolve;
+    });
+
+    const clientA: R2Client = {
+      headObject: vi.fn(async () => {
+        headStarted();
+        await headAGate;
+        return {
+          exists: true,
+          contentLength: Buffer.byteLength(htmlA),
+          contentType: "text/html; charset=utf-8",
+          etag: '"etag-A"',
+          sha256: sha256(htmlA),
+        };
+      }),
+      getObject: vi.fn(),
+      getObjectText: vi.fn(),
+      putObjectHtml: vi.fn(),
+      presignGetUrl: vi.fn(),
+    };
+
+    const clientB: R2Client = {
+      headObject: vi.fn(),
+      getObject: vi.fn(async () => ({
+        text: htmlB,
+        etag: '"etag-B"',
+        sha256: sha256(htmlB),
+      })),
+      getObjectText: vi.fn(async () => htmlB),
+      putObjectHtml: vi.fn(),
+      presignGetUrl: vi.fn(),
+    };
+
+    const fetchA = fetchImportedHtmlFromR2({ cwd, slugs: ["auven"], client: clientA });
+    await headStartedPromise;
+    await fetchImportedHtmlFromR2({ cwd, slugs: ["auven"], force: true, client: clientB });
+    releaseHeadA();
+    await fetchA;
+
+    expect(readFileSync(cacheFile, "utf8")).toBe(htmlB);
+    expect(readR2SnapshotMeta(cacheFile)).toEqual({
+      baseSha256: sha256(htmlB),
+      baseEtag: '"etag-B"',
+    });
+  });
+
+  it("does not overwrite replacement source ancestry when a concurrent fetch replaces the file during PUT", async () => {
+    const cwd = makeTempDir("olp-put-race-");
+    const cacheDir = resolveImportedHtmlCacheDir(cwd);
+    mkdirSync(cacheDir, { recursive: true });
+    const htmlA = makeValidHtml("auven", "Remote A");
+    const htmlB = makeValidHtml("auven", "Local B");
+    const sourceFile = path.join(cacheDir, "auven.html");
+    writeFileSync(sourceFile, htmlB, "utf8");
+    writeR2SnapshotMeta(sourceFile, { baseSha256: sha256(htmlA), baseEtag: '"etag-A"' });
+
+    const client: R2Client = {
+      headObject: vi.fn(async () => ({
+        exists: true,
+        contentLength: Buffer.byteLength(htmlA),
+        contentType: "text/html; charset=utf-8",
+        etag: '"etag-A"',
+        sha256: sha256(htmlA),
+      })),
+      getObjectText: vi.fn(),
+      putObjectHtml: vi.fn(async () => {
+        // Simulate concurrent forced fetch replacing sourceFile with htmlA + A's sidecar while PUT is pending.
+        writeFileSync(sourceFile, htmlA, "utf8");
+        writeR2SnapshotMeta(sourceFile, { baseSha256: sha256(htmlA), baseEtag: '"etag-A"' });
+        return { etag: '"etag-B"' };
+      }),
+      presignGetUrl: vi.fn(),
+    };
+
+    const res = await syncDownloadsToR2({ fromDir: cacheDir, cwd, slugs: ["auven"], client });
+    expect(res.uploaded).toEqual(["auven"]);
+    // Replaced source must retain A's ancestry, not B's uploaded ancestry.
+    expect(readFileSync(sourceFile, "utf8")).toBe(htmlA);
+    expect(readR2SnapshotMeta(sourceFile)).toEqual({
+      baseSha256: sha256(htmlA),
+      baseEtag: '"etag-A"',
+    });
+  });
+
+  it("captures HTML and ancestry together before awaiting HEAD so concurrent cache replacement cannot authorize stale uploads", async () => {
+    const cwd = makeTempDir("olp-head-race-");
+    const cacheDir = resolveImportedHtmlCacheDir(cwd);
+    mkdirSync(cacheDir, { recursive: true });
+    const htmlA = makeValidHtml("auven", "Base A");
+    const htmlB = makeValidHtml("auven", "Stale Edited B");
+    const htmlC = makeValidHtml("auven", "Newer Remote C");
+    const sourceFile = path.join(cacheDir, "auven.html");
+    writeFileSync(sourceFile, htmlB, "utf8");
+    writeR2SnapshotMeta(sourceFile, { baseSha256: sha256(htmlA), baseEtag: '"etag-A"' });
+
+    const client: R2Client = {
+      headObject: vi.fn(async () => {
+        // While HEAD is awaited, a concurrent fetch replaces both HTML and sidecar with remote C.
+        writeFileSync(sourceFile, htmlC, "utf8");
+        writeR2SnapshotMeta(sourceFile, { baseSha256: sha256(htmlC), baseEtag: '"etag-C"' });
+        return {
+          exists: true,
+          contentLength: Buffer.byteLength(htmlC),
+          contentType: "text/html; charset=utf-8",
+          etag: '"etag-C"',
+          sha256: sha256(htmlC),
+        };
+      }),
+      getObjectText: vi.fn(),
+      putObjectHtml: vi.fn(),
+      presignGetUrl: vi.fn(),
+    };
+
+    await expect(
+      syncDownloadsToR2({ fromDir: cacheDir, cwd, slugs: ["auven"], client }),
+    ).rejects.toThrow(/stale local snapshot/i);
+    expect(client.putObjectHtml).not.toHaveBeenCalled();
   });
 });

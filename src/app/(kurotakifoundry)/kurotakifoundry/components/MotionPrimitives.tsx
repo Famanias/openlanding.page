@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -10,6 +10,11 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
+import {
+  addHostScrollListener,
+  getHostScrollRange,
+  getHostScrollY,
+} from '../lib/hostScroll';
 import { computeMagneticOffset } from '../lib/motion-physics';
 
 interface RippleStamp {
@@ -178,7 +183,20 @@ export function TactileLink({
  * Ultra-thin molten-bronze reading filament pinned directly beneath the top bar.
  */
 export function ScrollProgressFilament() {
-  const { scrollYProgress } = useScroll();
+  const scrollYProgress = useMotionValue(0);
+  useEffect(() => {
+    const update = () => {
+      const max = getHostScrollRange();
+      scrollYProgress.set(max > 0 ? Math.min(1, Math.max(0, getHostScrollY() / max)) : 0);
+    };
+    update();
+    const removeScroll = addHostScrollListener(update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    return () => {
+      removeScroll();
+      window.removeEventListener('resize', update);
+    };
+  }, [scrollYProgress]);
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 160,
     damping: 30,

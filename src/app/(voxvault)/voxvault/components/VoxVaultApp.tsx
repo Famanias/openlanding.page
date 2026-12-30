@@ -16,6 +16,13 @@ import {
   generatePassword,
 } from "../data/voxvaultData";
 import { HeroWebglCore } from "./HeroWebglCore";
+import {
+  addHostScrollListener,
+  getElementScrollTop,
+  getHostScrollRange,
+  getHostScrollY,
+  getHostViewportHeight,
+} from "./hostScroll";
 
 const SCRAMBLE_CHARS = "01ABCDEF#$%*X9";
 
@@ -240,24 +247,26 @@ export function VoxVaultApp() {
     // 2. Scroll progress & nav spy
     const spyIds = ["bento", "airgap", "steps"];
     const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      const scrollY = getHostScrollY();
+      const max = getHostScrollRange();
+      const pct = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
       setScrollPct(pct * 100);
-      setScrolled(window.scrollY > 36);
+      setScrolled(scrollY > 36);
 
-      const triggerY = window.scrollY + window.innerHeight * 0.36;
+      const triggerY = scrollY + getHostViewportHeight() * 0.36;
       let nextActive: string | null = null;
       for (const id of spyIds) {
         const el = document.getElementById(id);
         if (!el) continue;
-        if (triggerY >= el.offsetTop && triggerY < el.offsetTop + el.offsetHeight) {
+        const top = getElementScrollTop(el);
+        if (triggerY >= top && triggerY < top + el.offsetHeight) {
           nextActive = id;
           break;
         }
       }
       setActiveNav(nextActive);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const removeScroll = addHostScrollListener(onScroll, { passive: true });
     onScroll();
 
     // 3. GSAP animations scoped to root
@@ -371,7 +380,8 @@ export function VoxVaultApp() {
       const ring = root.querySelector<HTMLElement>(".vv-c-ring");
       const lbl = root.querySelector<HTMLElement>(".vv-c-label");
       if (dot && ring && lbl) {
-        document.body.classList.add("cursor-active");
+        const cursorTarget = root.closest<HTMLElement>(".vv-body") ?? document.body;
+        cursorTarget.classList.add("cursor-active");
         let cx = -100;
         let cy = -100;
         let rx = -100;
@@ -388,8 +398,8 @@ export function VoxVaultApp() {
           }
           dot.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
         };
-        const onDown = () => document.body.classList.add("cursor-down");
-        const onUp = () => document.body.classList.remove("cursor-down");
+        const onDown = () => cursorTarget.classList.add("cursor-down");
+        const onUp = () => cursorTarget.classList.remove("cursor-down");
 
         window.addEventListener("pointermove", onMove, { passive: true });
         window.addEventListener("pointerdown", onDown);
@@ -405,10 +415,10 @@ export function VoxVaultApp() {
 
         root.querySelectorAll<HTMLElement>("a, button, [data-cursor]").forEach((el) => {
           const onEnter = () => {
-            document.body.classList.add("cursor-hover");
+            cursorTarget.classList.add("cursor-hover");
             lbl.textContent = el.dataset.cursor || "OPEN";
           };
-          const onLeave = () => document.body.classList.remove("cursor-hover");
+          const onLeave = () => cursorTarget.classList.remove("cursor-hover");
           el.addEventListener("mouseenter", onEnter);
           el.addEventListener("mouseleave", onLeave);
           cleanups.push(() => {
@@ -422,7 +432,7 @@ export function VoxVaultApp() {
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerdown", onDown);
           window.removeEventListener("pointerup", onUp);
-          document.body.classList.remove("cursor-active", "cursor-hover", "cursor-down");
+          cursorTarget.classList.remove("cursor-active", "cursor-hover", "cursor-down");
         });
       }
     }
@@ -523,7 +533,7 @@ export function VoxVaultApp() {
     });
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      removeScroll();
       anchorCleanups.forEach((fn) => fn());
       cleanups.forEach((fn) => fn());
       ctx.revert();
@@ -1007,8 +1017,10 @@ export function VoxVaultApp() {
                                 e.stopPropagation();
                                 try {
                                   await navigator.clipboard.writeText(forge.password);
-                                } catch {}
-                                showToast("Copied · Auto-clears in 30s inside VoxVault");
+                                  showToast("Copied · Auto-clears in 30s inside VoxVault");
+                                } catch {
+                                  showToast("Copy failed · clipboard access was denied");
+                                }
                               }}
                             >
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">

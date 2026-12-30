@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  getElementScrollTop,
+  getHostScrollerElement,
+  getHostScrollY,
+} from "../motion/hostScroll";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { pull } from "./conveyor";
 import { createRenderer, type Renderer } from "./renderer";
@@ -39,7 +44,10 @@ export function Ride() {
     const tick = (now: number) => {
       raf = seen ? requestAnimationFrame(tick) : 0;
       if (!renderer) return;
-      const u = Math.min(RIDE_LENGTH, Math.max(0, -$track.getBoundingClientRect().top / $stage.offsetHeight));
+      const u = Math.min(
+        RIDE_LENGTH,
+        Math.max(0, (getHostScrollY() - getElementScrollTop($track)) / $stage.offsetHeight)
+      );
       started ||= now;
       const writing = Math.min(1, (now - started - 350) / (WRITE_SECONDS * 1000));
       if (writing > 0) renderer.writeTo(u > 0.4 ? 1 : writing);
@@ -96,10 +104,13 @@ export function Ride() {
       dirty = true;
     });
     ro.observe($stage);
-    const io = new IntersectionObserver(([entry]) => {
-      seen = entry.isIntersecting;
-      if (seen && !raf) raf = requestAnimationFrame(tick);
-    });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        seen = entry.isIntersecting;
+        if (seen && !raf) raf = requestAnimationFrame(tick);
+      },
+      { root: getHostScrollerElement() }
+    );
     io.observe($track);
     raf = requestAnimationFrame(tick);
     return () => {
@@ -118,7 +129,7 @@ export function Ride() {
 
   const start = () => {
     const el = track.current!;
-    const end = el.getBoundingClientRect().top + window.scrollY + stage.current!.offsetHeight * RIDE_LENGTH;
+    const end = getElementScrollTop(el) + stage.current!.offsetHeight * RIDE_LENGTH;
     stopBelt.current();
     stopBelt.current = pull(end, RIDE_SECONDS);
   };

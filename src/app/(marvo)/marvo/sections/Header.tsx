@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+  addHostScrollListener,
+  getHostScrollerElement,
+  getHostScrollY,
+  getHostViewportHeight,
+} from "../motion/hostScroll";
 
 export function Header() {
   const [button, setButton] = useState(false);
@@ -8,21 +14,35 @@ export function Header() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const vh = window.innerHeight;
-      const bay = document.querySelector("#washes")!.getBoundingClientRect();
-      const end = document.querySelector(".mv-finale")!.getBoundingClientRect();
-      const squeaky = document.querySelector<HTMLElement>(".mv-stage")!.dataset.caption === "squeaky";
+      const vh = getHostViewportHeight();
+      const hostEl = getHostScrollerElement();
+      const hostTop = hostEl ? hostEl.getBoundingClientRect().top : 0;
+      const bayEl = document.querySelector("#washes");
+      const endEl = document.querySelector(".mv-finale");
+      const stageEl = document.querySelector<HTMLElement>(".mv-stage");
+      if (!bayEl || !endEl || !stageEl) return;
+      const bayRect = bayEl.getBoundingClientRect();
+      const endRect = endEl.getBoundingClientRect();
+      const bayTop = bayRect.top - hostTop;
+      const bayBottom = bayRect.bottom - hostTop;
+      const endTop = endRect.top - hostTop;
+      const squeaky = stageEl.dataset.caption === "squeaky";
       // Out of the way whenever another button on screen already does the job.
-      setButton(window.scrollY > vh * 0.6 && !(squeaky && bay.top > 0) && !(bay.top < vh * 0.8 && bay.bottom > vh * 0.3) && end.top > vh * 0.5);
+      setButton(
+        getHostScrollY() > vh * 0.6 &&
+          !(squeaky && bayTop > 0) &&
+          !(bayTop < vh * 0.8 && bayBottom > vh * 0.3) &&
+          endTop > vh * 0.5
+      );
     };
     const onScroll = () => {
       frame ||= requestAnimationFrame(update);
     };
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const removeScroll = addHostScrollListener(onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
+      removeScroll();
     };
   }, []);
   return (

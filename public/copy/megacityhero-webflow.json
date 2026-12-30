@@ -78,6 +78,16 @@
   ],
   "customCodeBlocks": [
     {
+      "id": "megacityhero-styles-1",
+      "location": "head",
+      "title": "Cyberpunk Megacity Scoped Styles",
+      "maxChars": 45000,
+      "charCount": 121,
+      "description": "Authored custom CSS variables, pseudo-elements, and keyframe rules that supplement native Webflow styles.",
+      "dependencies": [],
+      "code": "html,\nbody {\n  margin: 0;\n  padding: 0;\n  width: 100%;\n  height: 100%;\n  overflow: hidden;\n  background-color: #141312;\n}"
+    },
+    {
       "id": "megacityhero-runtime-1",
       "location": "footer",
       "title": "Cyberpunk Megacity Interactive Runtime Bridge",

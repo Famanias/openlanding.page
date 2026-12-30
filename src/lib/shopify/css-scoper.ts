@@ -4,6 +4,7 @@ import { sanitizeFontFallback } from "../wordpress/manifest";
 export interface ScopeShopifyCssOptions {
   slug: string;
   fonts?: ReadonlyArray<{ cssVar: string; googleFont?: string; fallback: string }>;
+  staticOnlyCss?: string;
   includeHostNeutralizer?: boolean;
   includeVisibilityFloor?: boolean;
 }
@@ -25,9 +26,9 @@ function escapeRegExp(value: string): string {
  * string/paren scanner so SVG XML data URLs with spaces or viewBox='...' never leave stray fragments.
  */
 export function sanitizeCssDataUrls(css: string): string {
-  // Remove @font-face blocks referencing data:font/ or inaccessible /_next/static/media/ paths.
+  // Remove @font-face blocks referencing data:font/ or inaccessible Next.js media paths (../media/ or /_next/static/media/).
   let out = css
-    .replace(/@font-face\s*\{[^}]*(?:data:font\/|\/_next\/static\/media\/)[^}]*\}/gi, "")
+    .replace(/@font-face\s*\{[^}]*(?:data:font\/|\/_next\/static\/media\/|\.\.\/media\/)[^}]*\}/gi, "")
     .replace(/@charset\s+[^;]+;/gi, "")
     .replace(/@import\s+[^;]+;/gi, "");
 
@@ -397,15 +398,42 @@ ${scopeClass} .page-width {
 function buildVisibilityFloor(scopeClass: string, hasScrollP: boolean): string {
   const staticScope = `${scopeClass}:not([data-ol-live-ready="true"])`;
   const base = `${staticScope} .reveal,
+${staticScope} .reveal-item,
+${staticScope} .contour-rule,
 ${staticScope} [data-reveal],
+${staticScope} [data-reveal] .reveal-line,
+${staticScope} [data-reveal] .photo-wipe-inner,
+${staticScope} [data-reveal] .clip-media,
+${staticScope} [data-reveal] .reveal-img,
 ${staticScope} [data-hf-reveal],
 ${staticScope} [data-sx-reveal],
 ${staticScope} [data-cr-reveal],
 ${staticScope} [data-anim-reveal],
-${staticScope} [class*="reveal-hidden"] {
+${staticScope} [class*="reveal-hidden"],
+${staticScope} [data-ol-static-reveal] {
   opacity: 1 !important;
   transform: none !important;
+  clip-path: none !important;
   visibility: visible !important;
+}
+${staticScope} .ol-static-canvas-stage {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 75svh;
+  overflow: hidden;
+}
+${staticScope} .ol-static-canvas-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+${scopeClass}[data-ol-runtime-mounted="true"] .ol-static-canvas-fallback,
+${scopeClass}[data-ol-live-ready="true"] .ol-static-canvas-fallback {
+  display: none !important;
 }
 ${scopeClass} [data-ol-ssr-superseded="true"] {
   display: none !important;
@@ -489,6 +517,16 @@ export function scopeShopifyCss(rawCss: string, options: ScopeShopifyCssOptions)
 
   if (options.includeVisibilityFloor !== false) {
     parts.push(buildVisibilityFloor(scopeClass, /var\(\s*--p\b/.test(sanitized)));
+  }
+
+  if (options.staticOnlyCss?.trim()) {
+    const sanitizedStatic = sanitizeCssDataUrls(options.staticOnlyCss);
+    const staticNodes = parseCssNodes(sanitizedStatic);
+    const staticScope = `${scopeClass}:not([data-ol-runtime-mounted="true"])`;
+    const emittedStatic = emitScopedNodes(staticNodes, staticScope);
+    if (emittedStatic.trim()) {
+      parts.push(emittedStatic);
+    }
   }
 
   // Append resolved Google Font variable bindings inside .ol-<slug>

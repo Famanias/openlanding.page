@@ -175,6 +175,76 @@ export function readAttribute(attrsSlice: string, targetName: string): { found: 
   return { found: false, value: "" };
 }
 
+type NamespaceKind = "html" | "svg" | "math";
+type NamespaceEntry = { tag: string; ns: NamespaceKind };
+
+const MATHML_TEXT_INTEGRATION_TAGS = new Set(["mi", "mo", "mn", "ms", "mtext"]);
+const HTML_ANNOTATION_ENCODING_RE = /^(?:text\/html|application\/xhtml\+xml)$/i;
+
+function currentNamespace(stack: readonly NamespaceEntry[]): NamespaceKind {
+  return stack.length > 0 ? stack[stack.length - 1].ns : "html";
+}
+
+function isInForeignNamespace(stack: readonly NamespaceEntry[]): boolean {
+  return currentNamespace(stack) !== "html";
+}
+
+function updateNamespaceForOpen(
+  stack: NamespaceEntry[],
+  tagName: string,
+  isSelfClosing: boolean,
+  attrsSlice = "",
+): void {
+  if (isSelfClosing) return;
+  const ns = currentNamespace(stack);
+  if (tagName === "svg") {
+    stack.push({ tag: tagName, ns: "svg" });
+  } else if (tagName === "math") {
+    stack.push({ tag: tagName, ns: "math" });
+  } else if (ns === "svg") {
+    if (tagName === "foreignobject" || tagName === "desc" || tagName === "title") {
+      stack.push({ tag: tagName, ns: "html" });
+    }
+  } else if (ns === "math") {
+    if (MATHML_TEXT_INTEGRATION_TAGS.has(tagName)) {
+      stack.push({ tag: tagName, ns: "html" });
+    } else if (tagName === "annotation-xml") {
+      const encoding = readAttribute(attrsSlice, "encoding");
+      if (encoding.found && HTML_ANNOTATION_ENCODING_RE.test(encoding.value.trim())) {
+        stack.push({ tag: tagName, ns: "html" });
+      }
+    }
+  }
+}
+
+function updateNamespaceForClose(stack: NamespaceEntry[], closeName: string): void {
+  for (let i = stack.length - 1; i >= 0; i--) {
+    if (stack[i].tag === closeName) {
+      stack.length = i;
+      return;
+    }
+  }
+}
+
+function isTagNameTerminator(ch: string | undefined): boolean {
+  return ch === ">" || ch === "/" || (ch !== undefined && /\s/.test(ch));
+}
+
+export function findTitleClose(html: string, from: number): number {
+  let idx = from;
+  while (idx < html.length) {
+    const found = html.indexOf("</", idx);
+    if (found === -1) return html.length;
+    const candidate = html.slice(found + 2, found + 7).toLowerCase();
+    const after = html[found + 7];
+    if (candidate === "title" && isTagNameTerminator(after)) {
+      return findTagEnd(html, found);
+    }
+    idx = found + 2;
+  }
+  return html.length;
+}
+
 export function findRawTextClose(html: string, from: number, tagName: "script" | "style"): number {
   let idx = from;
   while (idx < html.length) {
@@ -183,7 +253,7 @@ export function findRawTextClose(html: string, from: number, tagName: "script" |
     if (found === -1) return html.length;
     const candidate = html.slice(found + 2, found + 2 + tagName.length).toLowerCase();
     const after = html[found + 2 + tagName.length];
-    if (candidate === tagName && (after === ">" || (after !== undefined && /\s/.test(after)))) {
+    if (candidate === tagName && isTagNameTerminator(after)) {
       return findTagEnd(html, found);
     }
     idx = found + 2;
@@ -192,10 +262,22 @@ export function findRawTextClose(html: string, from: number, tagName: "script" |
 }
 
 /** Find the closing end offset for an open non-void element starting right after its start tag. */
-function findMatchingElementClose(html: string, afterOpenTag: number, tagName: string): number {
+function findMatchingElementClose(
+  html: string,
+  afterOpenTag: number,
+  tagName: string,
+  initialNsStack: readonly NamespaceEntry[] = [],
+  openAttrsSlice = "",
+): number {
+  const nsStack: NamespaceEntry[] = [...initialNsStack];
+  const openerInForeign = isInForeignNamespace(nsStack);
   if (tagName === "script" || tagName === "style") {
     return findRawTextClose(html, afterOpenTag, tagName);
   }
+  if (tagName === "title" && !openerInForeign) {
+    return findTitleClose(html, afterOpenTag);
+  }
+  updateNamespaceForOpen(nsStack, tagName, false, openAttrsSlice);
   let depth = 1;
   let pos = afterOpenTag;
   while (pos < html.length) {
@@ -211,11 +293,15 @@ function findMatchingElementClose(html: string, afterOpenTag: number, tagName: s
       continue;
     }
     if (html[lt + 1] === "/") {
-      const closeMatch = html.slice(lt, lt + tagName.length + 16).match(/^<\/([a-zA-Z][a-zA-Z0-9:-]*)\s*>/);
+      const closeMatch = html.slice(lt, lt + 64).match(/^<\/([a-zA-Z][a-zA-Z0-9:-]*)(?=[\s/>])/);
       const tagEnd = findTagEnd(html, lt);
-      if (closeMatch && closeMatch[1].toLowerCase() === tagName) {
-        depth--;
-        if (depth === 0) return tagEnd;
+      if (closeMatch) {
+        const closedName = closeMatch[1].toLowerCase();
+        updateNamespaceForClose(nsStack, closedName);
+        if (closedName === tagName) {
+          depth--;
+          if (depth === 0) return tagEnd;
+        }
       }
       pos = tagEnd;
       continue;
@@ -228,11 +314,22 @@ function findMatchingElementClose(html: string, afterOpenTag: number, tagName: s
     }
     const childTag = nameMatch[1].toLowerCase();
     const attrsSlice = html.slice(lt + 1 + childTag.length, tagEnd - 1);
-    const isSelfClosing = attrsSlice.trimEnd().endsWith("/") || VOID_ELEMENTS.has(childTag);
-    if (!isSelfClosing && (childTag === "script" || childTag === "style")) {
-      pos = findRawTextClose(html, tagEnd, childTag);
+    const hasTrailingSlash = attrsSlice.trimEnd().endsWith("/");
+    const inForeign = isInForeignNamespace(nsStack);
+    if (childTag === "script" || childTag === "style") {
+      if (!(inForeign && hasTrailingSlash)) {
+        pos = findRawTextClose(html, tagEnd, childTag);
+        continue;
+      }
+      pos = tagEnd;
       continue;
     }
+    if (childTag === "title" && !inForeign) {
+      pos = findTitleClose(html, tagEnd);
+      continue;
+    }
+    const isSelfClosing = hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(childTag));
+    updateNamespaceForOpen(nsStack, childTag, isSelfClosing, attrsSlice);
     if (!isSelfClosing && childTag === tagName) {
       depth++;
     }
@@ -252,6 +349,7 @@ export function stripOlpChrome(html: string): string {
   let out = "";
   let cursor = 0;
   let pos = 0;
+  const nsStack: NamespaceEntry[] = [];
 
   while (pos < html.length) {
     const lt = html.indexOf("<", pos);
@@ -261,8 +359,15 @@ export function stripOlpChrome(html: string): string {
       pos = commentEnd === -1 ? html.length : commentEnd + 3;
       continue;
     }
-    if (html[lt + 1] === "!" || html[lt + 1] === "?" || html[lt + 1] === "/") {
+    if (html[lt + 1] === "!" || html[lt + 1] === "?") {
       pos = findTagEnd(html, lt);
+      continue;
+    }
+    if (html[lt + 1] === "/") {
+      const tagEnd = findTagEnd(html, lt);
+      const closeMatch = html.slice(lt, tagEnd).match(/^<\/([a-zA-Z][a-zA-Z0-9:-]*)(?=[\s/>])/);
+      if (closeMatch) updateNamespaceForClose(nsStack, closeMatch[1].toLowerCase());
+      pos = tagEnd;
       continue;
     }
     const nameMatch = html.slice(lt + 1, lt + 65).match(/^([a-zA-Z][a-zA-Z0-9:-]*)(?=[\s/>])/);
@@ -273,18 +378,36 @@ export function stripOlpChrome(html: string): string {
     }
     const tagName = nameMatch[1].toLowerCase();
     const attrsSlice = html.slice(lt + 1 + tagName.length, tagEnd - 1);
+    const hasTrailingSlash = attrsSlice.trimEnd().endsWith("/");
+    const inForeign = isInForeignNamespace(nsStack);
     if (readAttribute(attrsSlice, CHROME_ATTRIBUTE).found) {
-      const isSelfClosing = attrsSlice.trimEnd().endsWith("/") || VOID_ELEMENTS.has(tagName);
-      const elementEnd = isSelfClosing ? tagEnd : findMatchingElementClose(html, tagEnd, tagName);
+      const isSelfClosing = inForeign
+        ? hasTrailingSlash
+        : tagName !== "script" &&
+          tagName !== "style" &&
+          tagName !== "title" &&
+          (hasTrailingSlash || VOID_ELEMENTS.has(tagName));
+      const elementEnd = isSelfClosing
+        ? tagEnd
+        : findMatchingElementClose(html, tagEnd, tagName, nsStack, attrsSlice);
       out += html.slice(cursor, lt);
       cursor = elementEnd;
       pos = elementEnd;
       continue;
     }
-    if ((tagName === "script" || tagName === "style") && !attrsSlice.trimEnd().endsWith("/")) {
-      pos = findRawTextClose(html, tagEnd, tagName);
+    if (tagName === "script" || tagName === "style") {
+      if (!(inForeign && hasTrailingSlash)) {
+        pos = findRawTextClose(html, tagEnd, tagName);
+        continue;
+      }
+      pos = tagEnd;
       continue;
     }
+    if (tagName === "title" && !inForeign) {
+      pos = findTitleClose(html, tagEnd);
+      continue;
+    }
+    updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)), attrsSlice);
     pos = tagEnd;
   }
 
@@ -334,6 +457,9 @@ export function findHeadRange(
       return null;
     } else if (tagName === "script" || tagName === "style") {
       pos = findRawTextClose(html, tagEnd, tagName);
+      continue;
+    } else if (tagName === "title") {
+      pos = findTitleClose(html, tagEnd);
       continue;
     }
     pos = tagEnd;
@@ -396,6 +522,10 @@ export function upsertGeneratorMeta(html: string): string {
       pos = findRawTextClose(headInner, tagEnd, tagName);
       continue;
     }
+    if (tagName === "title") {
+      pos = findTitleClose(headInner, tagEnd);
+      continue;
+    }
     if (tagName === "meta") {
       const attrsSlice = headInner.slice(lt + 5, tagEnd - 1);
       const nameAttr = readAttribute(attrsSlice, "name");
@@ -453,6 +583,7 @@ function findClosingBodyIndex(html: string): number {
 
 function isInsideRawTextOrComment(html: string, targetIndex: number): boolean {
   let pos = 0;
+  const nsStack: NamespaceEntry[] = [];
   while (pos < targetIndex) {
     const lt = html.indexOf("<", pos);
     if (lt === -1 || lt >= targetIndex) return false;
@@ -462,17 +593,41 @@ function isInsideRawTextOrComment(html: string, targetIndex: number): boolean {
       pos = commentEnd + 3;
       continue;
     }
+    if (html[lt + 1] === "!" || html[lt + 1] === "?") {
+      pos = findTagEnd(html, lt);
+      continue;
+    }
+    if (html[lt + 1] === "/") {
+      const tagEnd = findTagEnd(html, lt);
+      const closeMatch = html.slice(lt, tagEnd).match(/^<\/([a-zA-Z][a-zA-Z0-9:-]*)(?=[\s/>])/);
+      if (closeMatch) updateNamespaceForClose(nsStack, closeMatch[1].toLowerCase());
+      pos = tagEnd;
+      continue;
+    }
     const tagEnd = findTagEnd(html, lt);
-    const nameMatch = html.slice(lt + 1, lt + 16).match(/^(script|style)(?=[\s/>])/i);
+    const nameMatch = html.slice(lt + 1, lt + 32).match(/^([a-zA-Z][a-zA-Z0-9:-]*)(?=[\s/>])/);
     if (nameMatch) {
-      const tagName = nameMatch[1].toLowerCase() as "script" | "style";
+      const tagName = nameMatch[1].toLowerCase();
       const attrsSlice = html.slice(lt + 1 + tagName.length, tagEnd - 1);
-      if (!attrsSlice.trimEnd().endsWith("/")) {
-        const closeEnd = findRawTextClose(html, tagEnd, tagName);
+      const hasTrailingSlash = attrsSlice.trimEnd().endsWith("/");
+      const inForeign = isInForeignNamespace(nsStack);
+      if (tagName === "script" || tagName === "style") {
+        if (!(inForeign && hasTrailingSlash)) {
+          const closeEnd = findRawTextClose(html, tagEnd, tagName);
+          if (targetIndex >= tagEnd && targetIndex < closeEnd) return true;
+          pos = closeEnd;
+          continue;
+        }
+        pos = tagEnd;
+        continue;
+      }
+      if (tagName === "title" && !inForeign) {
+        const closeEnd = findTitleClose(html, tagEnd);
         if (targetIndex >= tagEnd && targetIndex < closeEnd) return true;
         pos = closeEnd;
         continue;
       }
+      updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)), attrsSlice);
     }
     pos = tagEnd;
   }
@@ -536,6 +691,7 @@ export function validateWatermarkedDocument(html: string): {
   let creditCount = 0;
   let chromeCount = 0;
   let pos = 0;
+  const nsStack: NamespaceEntry[] = [];
 
   while (pos < html.length) {
     const lt = html.indexOf("<", pos);
@@ -551,7 +707,9 @@ export function validateWatermarkedDocument(html: string): {
     }
     if (html[lt + 1] === "/") {
       const tagEnd = findTagEnd(html, lt);
-      const closeName = html.slice(lt + 2, tagEnd - 1).trim().toLowerCase();
+      const closeMatch = html.slice(lt, tagEnd).match(/^<\/([a-zA-Z][a-zA-Z0-9:-]*)(?=[\s/>])/);
+      const closeName = closeMatch ? closeMatch[1].toLowerCase() : "";
+      if (closeName) updateNamespaceForClose(nsStack, closeName);
       if (closeName === "head") headClose++;
       else if (closeName === "body") bodyClose++;
       pos = tagEnd;
@@ -565,19 +723,30 @@ export function validateWatermarkedDocument(html: string): {
     }
     const tagName = nameMatch[1].toLowerCase();
     const attrsSlice = html.slice(lt + 1 + tagName.length, tagEnd - 1);
-    if (tagName === "head") headOpen++;
-    else if (tagName === "body") bodyOpen++;
-    else if (tagName === "meta") {
+    const hasTrailingSlash = attrsSlice.trimEnd().endsWith("/");
+    const inForeign = isInForeignNamespace(nsStack);
+    if (!inForeign && tagName === "head") headOpen++;
+    else if (!inForeign && tagName === "body") bodyOpen++;
+    else if (!inForeign && tagName === "meta") {
       const nameAttr = readAttribute(attrsSlice, "name");
       if (nameAttr.found && nameAttr.value.toLowerCase() === "generator") generatorCount++;
     }
     if (readAttribute(attrsSlice, CREDIT_ATTRIBUTE).found) creditCount++;
     if (readAttribute(attrsSlice, CHROME_ATTRIBUTE).found) chromeCount++;
 
-    if ((tagName === "script" || tagName === "style") && !attrsSlice.trimEnd().endsWith("/")) {
-      pos = findRawTextClose(html, tagEnd, tagName);
+    if (tagName === "script" || tagName === "style") {
+      if (!(inForeign && hasTrailingSlash)) {
+        pos = findRawTextClose(html, tagEnd, tagName);
+        continue;
+      }
+      pos = tagEnd;
       continue;
     }
+    if (tagName === "title" && !inForeign) {
+      pos = findTitleClose(html, tagEnd);
+      continue;
+    }
+    updateNamespaceForOpen(nsStack, tagName, hasTrailingSlash || (!inForeign && VOID_ELEMENTS.has(tagName)), attrsSlice);
     pos = tagEnd;
   }
 

@@ -5,6 +5,13 @@ import { Logo } from "../brand/Logo";
 import { INSTRUMENTS, type InkSpec } from "../instruments/catalog";
 import { subscribeStageHud, type StageHudSnapshot } from "../instruments/bus";
 import { chapterAnchorProgress } from "../instruments/choreography";
+import {
+  addHostScrollListener,
+  getElementScrollTop,
+  getHostScrollY,
+  getHostViewportHeight,
+  scrollToHostY,
+} from "../motion/hostScroll";
 
 interface HeaderProps {
   activeInk: InkSpec;
@@ -42,10 +49,9 @@ export function Header({
   useEffect(() => subscribeStageHud(setHud), []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(getHostScrollY() > 36);
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return addHostScrollListener(onScroll, { passive: true });
   }, []);
 
   useLayoutEffect(() => {
@@ -76,10 +82,10 @@ export function Header({
       plate?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    const top = track.getBoundingClientRect().top + window.scrollY;
-    const span = Math.max(0, track.offsetHeight - window.innerHeight);
+    const top = getElementScrollTop(track);
+    const span = Math.max(0, track.offsetHeight - getHostViewportHeight());
     const targetY = top + span * chapterAnchorProgress(index);
-    window.scrollTo({ top: targetY, behavior: "smooth" });
+    scrollToHostY(targetY, "smooth");
   };
 
   return (

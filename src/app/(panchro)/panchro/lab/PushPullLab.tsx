@@ -27,6 +27,7 @@ export function PushPullLab({ onSelectRecipe }: PushPullLabProps) {
   const stock = FILM_STOCKS[stockIndex];
   const activeStop = stock.stops[stop];
   const assetKey = getExposureAsset(stockId, stop);
+  const loupeUrl = `/templates/panchro/${assetKey}-1600.webp`;
 
   const handleStockChange = (next: FilmStockId) => {
     setStockId(next);
@@ -147,7 +148,7 @@ export function PushPullLab({ onSelectRecipe }: PushPullLabProps) {
                   aria-hidden="true"
                   style={{
                     transform: `translate3d(${loupe.x - 84}px, ${loupe.y - 84}px, 0)`,
-                    backgroundImage: `url(/templates/panchro/${assetKey}-1600.webp)`,
+                    backgroundImage: `url("${loupeUrl}")`,
                     backgroundPosition: `${loupe.px}% ${loupe.py}%`,
                   }}
                 >

@@ -3,6 +3,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import fg from "fast-glob";
 import { TEMPLATES, type TemplateSlug } from "./templates.config";
+import { resolveRouteDir } from "./template-files";
 import { RAW_TEMPLATES } from "../src/app/(index)/data/templates";
 import {
   buildWebflowManifest,
@@ -276,11 +277,12 @@ export const TEMPLATE_METADATA = Object.fromEntries(Object.entries(COPY_METADATA
 }])) as Record<TemplateSlug, { name: string; dependencies: string[]; createdAt: string; downloadPath: string | null }>;
 
 export function readTemplatePrompt(slug: string): string {
-  const directPath = path.join(process.cwd(), "src", "app", `(${slug})`, slug, "PROMPT.md");
+  const routeDir = resolveRouteDir(slug);
+  const directPath = path.join(process.cwd(), "src", "app", `(${routeDir})`, routeDir, "PROMPT.md");
   if (fs.existsSync(directPath)) {
     return fs.readFileSync(directPath, "utf8");
   }
-  const matches = fg.sync(`src/app/\\(${slug}\\)/**/PROMPT.md`, { dot: false });
+  const matches = fg.sync(`src/app/\\(${routeDir}\\)/**/PROMPT.md`, { dot: false });
   if (matches.length > 0) {
     return fs.readFileSync(matches[0], "utf8");
   }
@@ -298,23 +300,25 @@ export function buildTemplateWebflowArtifacts(slug: TemplateSlug): {
   manifest: WebflowTemplateManifest;
   promptMarkdown: string;
 } {
+  const routeDir = resolveRouteDir(slug);
   const raw = RAW_TEMPLATES.find((t) => t.slug === slug);
   const config = TEMPLATES[slug];
   const copyMeta = COPY_METADATA[slug];
   const promptContent = readTemplatePrompt(slug);
 
-  const cssPaths = fg.sync(`src/app/\\(${slug}\\)/**/*.css`, { dot: false });
+  const cssPaths = fg.sync(`src/app/\\(${routeDir}\\)/**/*.css`, { dot: false });
   const cssSources = cssPaths.map((p) => fs.readFileSync(p, "utf8"));
 
-  const layoutPath = path.join(process.cwd(), "src", "app", `(${slug})`, "layout.tsx");
+  const layoutPath = path.join(process.cwd(), "src", "app", `(${routeDir})`, "layout.tsx");
   const layoutSource = fs.existsSync(layoutPath) ? fs.readFileSync(layoutPath, "utf8") : undefined;
 
+  const assetDirs = routeDir === slug ? [slug] : [slug, routeDir];
   const publicAssetFiles = fg.sync(
-    [
-      `public/templates/${slug}/**/*.{svg,webp,png,jpg,jpeg,avif,mp4,webm,glb}`,
-      `public/assets/${slug}/**/*.{svg,webp,png,jpg,jpeg,avif,mp4,webm,glb}`,
-      `public/${slug}/**/*.{svg,webp,png,jpg,jpeg,avif,mp4,webm,glb}`,
-    ],
+    assetDirs.flatMap((dir) => [
+      `public/templates/${dir}/**/*.{svg,webp,png,jpg,jpeg,avif,mp4,webm,glb}`,
+      `public/assets/${dir}/**/*.{svg,webp,png,jpg,jpeg,avif,mp4,webm,glb}`,
+      `public/${dir}/**/*.{svg,webp,png,jpg,jpeg,avif,mp4,webm,glb}`,
+    ]),
     { dot: false }
   );
   const assetPaths = [

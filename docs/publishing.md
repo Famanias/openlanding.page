@@ -27,18 +27,18 @@ In almost every case visitors still get the version from before. Open the failed
 | `live pages are missing from this build` | Restore the pages. If you removed them on purpose, add a redirect for each in `next.config.ts`. |
 | `Build addresses in ... exported files` | A page or share image points to localhost. Give that template's layout the right `metadataBase`. |
 | `The following required secrets have not been set` | Set that secret on the Worker `openlanding-site` in Cloudflare. |
-| `... in this build is blank` or `have noindex` | A page is empty, or hidden from search engines. Only `/404` and `/login` may be hidden. Fix the page. Nothing was uploaded. |
+| `... in this build is blank` or `have noindex` | A page is empty, or hidden from search engines. Only `/404`, `/login`, and `/request-sent` may be hidden. Fix the page. Nothing was uploaded. |
 | `Not published. The previous version is active.` | The new version failed its check and was taken back. The line above says which address failed. |
 | `Not published. Visitors still get the previous version` | The same, but Cloudflare may still list the new version at 0%. That harms nobody, and the next publish replaces it. |
 | `Visitors are split between versions` | Someone gave two versions a share. In Cloudflare, give one of them 100%, then re-run. |
 | Anything about the network or a time-out | Choose **Re-run all jobs**. |
 
-Do not cancel a run during the **Publish, check the live site, go back if it fails** step. If that happens before the check is done, visitors keep the previous version. After it, they have the checked new version, but without the last short check. Look at the site and re-run it. Canceling the final **Notify IndexNow** step is safe.
+Do not cancel a run during the **Publish, check the live site, go back if it fails** step. If that happens before the check is done, visitors keep the previous version. After it, they have the checked new version, but without the last short check. Look at the site and re-run it. Canceling the separate **notify-indexnow** job is safe (it runs outside the `publish` concurrency lock).
 
 ## Go back by hand
 
 1. On GitHub, choose **Actions > Publish > ... > Disable workflow**, so that no new run starts.
-2. Under **Actions**, check that no Publish run is in progress or waiting. A run that is still going could undo your go-back. Wait for it, or cancel it if it has not reached **Publish, check the live site, go back if it fails** (or if it has already moved on to **Notify IndexNow**).
+2. Under **Actions**, check that no Publish run is in progress or waiting. A run that is still going could undo your go-back. Wait for it, or cancel it if it has not reached **Publish, check the live site, go back if it fails** (or if it has already moved on to **notify-indexnow**).
 3. In Cloudflare, open **Workers & Pages > openlanding-site > Deployments**.
 4. Find the version that worked. Its tag is the start of the commit it was built from. Choose **Rollback** in its menu.
 5. Undo the bad change on `master`.

@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BATH_BEATS } from "./bath/choreography";
 import { DevelopStage } from "./bath/DevelopStage";
 import type { FilmStockId, StopShift } from "./lab/exposures";
 import { PushPullLab } from "./lab/PushPullLab";
 import { SmoothScroll } from "./motion/SmoothScroll";
+import {
+  getElementScrollTop,
+  getHostViewportHeight,
+  scrollToHostY,
+} from "./motion/hostScroll";
 import { Header } from "./sections/Header";
 import { ContactSheet } from "./sheet/ContactSheet";
 import type { SheetPlate } from "./sheet/plates";
@@ -64,9 +69,9 @@ export function PanchroApp() {
     if (!track) return;
     const beat = BATH_BEATS[beatIndex];
     const targetFrac = Math.min(0.96, (beat.start + beat.end) * 0.5);
-    const span = Math.max(1, track.offsetHeight - window.innerHeight);
-    const top = track.getBoundingClientRect().top + window.scrollY + span * targetFrac;
-    window.scrollTo({ top, behavior: "smooth" });
+    const span = Math.max(1, track.offsetHeight - getHostViewportHeight());
+    const top = getElementScrollTop(track) + span * targetFrac;
+    scrollToHostY(top, "smooth");
   };
 
   const handleSelectRecipe = (nextStock: FilmStockId, nextStop: StopShift) => {
@@ -97,6 +102,14 @@ export function PanchroApp() {
     setItems((prev) => upsertSlipItem(prev, item));
     setSlipOpen(true);
   };
+
+  const handleCloseSlip = useCallback(() => {
+    setSlipOpen(false);
+  }, []);
+
+  const handleUpdateQty = useCallback((id: string, delta: number) => {
+    setItems((prev) => updateSlipQty(prev, id, delta));
+  }, []);
 
   return (
     <div className="pn-root">
@@ -166,8 +179,8 @@ export function PanchroApp() {
       <SlipDrawer
         open={slipOpen}
         items={items}
-        onClose={() => setSlipOpen(false)}
-        onUpdateQty={(id, delta) => setItems((prev) => updateSlipQty(prev, id, delta))}
+        onClose={handleCloseSlip}
+        onUpdateQty={handleUpdateQty}
       />
     </div>
   );

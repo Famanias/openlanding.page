@@ -65,4 +65,26 @@ body { overflow-x: hidden; color: #fff; }
     expect(out).toContain(".ol-strata .loader");
     expect(hasUnscopedCssSelectors(out, "strata")).toEqual([]);
   });
+
+  it("strips relative ../media/*.woff2 @font-face rules and scopes staticOnlyCss under :not([data-ol-runtime-mounted=\"true\"])", () => {
+    const raw = `
+@font-face{font-family:DM Sans;src:url(../media/abc123.woff2)format("woff2")}
+.ah-work-track{height:640svh}
+`;
+    const out = scopeShopifyCss(raw, {
+      slug: "allhands",
+      staticOnlyCss: ".ah-work-track{height:auto!important}.ah-project{pointer-events:auto!important}",
+    });
+    expect(out).not.toContain("../media/");
+    expect(out).not.toContain(".woff2");
+    expect(out).toContain(".ol-allhands .ah-work-track { height:640svh }");
+    expect(out).toContain('.ol-allhands:not([data-ol-runtime-mounted="true"]) .ah-work-track { height:auto!important }');
+    expect(out).toContain('.ol-allhands:not([data-ol-runtime-mounted="true"]) .ah-project { pointer-events:auto!important }');
+    expect(out).toContain('.ol-allhands:not([data-ol-live-ready="true"]) .reveal-item');
+    expect(out).toContain('.ol-allhands:not([data-ol-live-ready="true"]) [data-reveal] .reveal-line');
+    expect(out).toContain('.ol-allhands:not([data-ol-live-ready="true"]) [data-reveal] .photo-wipe-inner');
+    expect(out).toContain('.ol-allhands:not([data-ol-live-ready="true"]) [data-ol-static-reveal]');
+    expect(out).toContain('.ol-allhands:not([data-ol-live-ready="true"]) .ol-static-canvas-fallback');
+    expect(hasUnscopedCssSelectors(out, "allhands")).toEqual([]);
+  });
 });

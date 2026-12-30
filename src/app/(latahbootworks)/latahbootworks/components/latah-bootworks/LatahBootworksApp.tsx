@@ -132,7 +132,7 @@ export function LatahBootworksApp() {
   return (
     <MotionConfig reducedMotion="user">
       <div>
-        <a className="skip-link" href="#main">
+        <a className="skip-link" href="#latah-main">
           Skip to content
         </a>
 
@@ -190,7 +190,7 @@ export function LatahBootworksApp() {
           />
         </header>
 
-        <main id="main">
+        <main id="latah-main">
           {/* Full-Bleed Sticky Scroll-Driven Walk-In Stage (#top Hero -> #inside 1.0 Inside Latah) */}
           <HeroWalkInStage />
 

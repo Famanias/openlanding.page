@@ -1,5 +1,36 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Plugin } from "esbuild";
 import { SITE_URL } from "../../src/lib/site";
+
+function buildCaleraMediaMap(): Record<string, string> {
+  const allowed = [".webp", ".jpg", ".jpeg", ".png"];
+  const imagesDir = path.join(process.cwd(), "public", "templates", "caleratileworks", "images");
+  const map: Record<string, string> = {};
+  if (!fs.existsSync(imagesDir)) return map;
+  let entries: string[] = [];
+  try {
+    entries = fs.readdirSync(imagesDir);
+  } catch {
+    return map;
+  }
+  for (const file of entries) {
+    const ext = path.extname(file).toLowerCase();
+    if (!allowed.includes(ext)) continue;
+    const baseId = path.basename(file, path.extname(file));
+    if (!baseId) continue;
+    const existing = map[baseId];
+    if (!existing) {
+      map[baseId] = `${SITE_URL}/templates/caleratileworks/images/${file}`;
+    } else {
+      const existingExt = path.extname(existing).toLowerCase();
+      if (allowed.indexOf(ext) < allowed.indexOf(existingExt)) {
+        map[baseId] = `${SITE_URL}/templates/caleratileworks/images/${file}`;
+      }
+    }
+  }
+  return map;
+}
 
 export function shopifyNextAdapters(slug: string): Plugin {
   const siteBase = JSON.stringify(SITE_URL);
@@ -117,6 +148,18 @@ export function shopifyNextAdapters(slug: string): Plugin {
         contents: "",
         loader: "js",
       }));
+
+      // Replace server-side fs image discovery in Calera Tileworks with a static bundle-time media map.
+      if (slug === "caleratileworks") {
+        build.onResolve({ filter: /mediaRegistry(?:\.ts)?$/ }, (args) => ({
+          path: args.path,
+          namespace: "shopify-calera-media",
+        }));
+        build.onLoad({ filter: /.*/, namespace: "shopify-calera-media" }, () => ({
+          contents: `export function discoverUploadedMedia() { return ${JSON.stringify(buildCaleraMediaMap())}; }`,
+          loader: "js",
+        }));
+      }
     },
   };
 }

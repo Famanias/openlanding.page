@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { Picture } from "../assets";
 import { Shutter } from "../motion/Shutter";
 import { useProgress } from "../motion/useProgress";
@@ -8,10 +8,17 @@ import { PROFILE } from "../profile";
 import { RollLink } from "../RollLink";
 import { ALSO, boardAt, PROJECTS, raise } from "./projects";
 
+const emptySubscribe = () => () => {};
+
 export function Work() {
   const track = useRef<HTMLDivElement>(null);
   const boards = useRef<(HTMLDivElement | null)[]>([]);
   const [on, setOn] = useState(0);
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   const draw = useCallback((p: number, reduced: boolean) => {
     const { index, local } = boardAt(p);
@@ -53,7 +60,7 @@ export function Work() {
                     </div>
                   ))}
                 </dl>
-                {project.url && <RollLink href={project.url} target="_blank" rel="noreferrer" label={project.label!} truth="Go and see" tabIndex={i === on ? undefined : -1} />}
+                {project.url && <RollLink href={project.url} target="_blank" rel="noreferrer" label={project.label!} truth="Go and see" tabIndex={!isClient || i === on ? undefined : -1} />}
               </div>
               <div
                 ref={(el) => {

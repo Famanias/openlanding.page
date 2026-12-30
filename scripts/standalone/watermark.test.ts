@@ -154,4 +154,96 @@ describe("download watermarking", () => {
     expect(second).toBe(first);
     expect(validateWatermarkedDocument(second)).toEqual({ ok: true, errors: [] });
   });
+
+  it("respects <title> RCDATA and non-self-closing <script .../> tags during watermarking and validation", () => {
+    const doc =
+      '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Docs </head> <meta name="generator" content="fake"></title>' +
+      '<script type="text/plain"/>const fake = "<div data-olp-chrome></head><body>";</script></head>' +
+      '<body><h1>Hi</h1></body></html>';
+    const watermarked = watermarkHtml(doc, { slug: "tolvar" });
+    expect(watermarked).toContain('<title>Docs </head> <meta name="generator" content="fake"></title>');
+    expect(watermarked).toContain('const fake = "<div data-olp-chrome></head><body>";');
+    expect(validateWatermarkedDocument(watermarked)).toEqual({ ok: true, errors: [] });
+  });
+
+  it("accepts </title/> end tags and preserves self-closing <style/> and <title/> inside <svg>", () => {
+    const slashTitleDoc =
+      "<!DOCTYPE html><html><head><title>A</title/></head><body><main><h1>Hi</h1></main></body></html>";
+    const watermarkedSlash = watermarkHtml(slashTitleDoc, { slug: "tolvar" });
+    expect(validateWatermarkedDocument(watermarkedSlash)).toEqual({ ok: true, errors: [] });
+
+    const svgStyleDoc =
+      "<!DOCTYPE html><html><head><title>S</title></head><body><svg><style/></svg><main><h1>Hi</h1></main></body></html>";
+    const watermarkedSvgStyle = watermarkHtml(svgStyleDoc, { slug: "tolvar" });
+    expect(validateWatermarkedDocument(watermarkedSvgStyle)).toEqual({ ok: true, errors: [] });
+
+    const svgTitleDoc =
+      "<!DOCTYPE html><html><head><title>S</title></head><body><svg><title/></svg><main><h1>Hi</h1></main></body></html>";
+    const watermarkedSvgTitle = watermarkHtml(svgTitleDoc, { slug: "tolvar" });
+    expect(validateWatermarkedDocument(watermarkedSvgTitle)).toEqual({ ok: true, errors: [] });
+
+    const svgChromeDoc =
+      '<!DOCTYPE html><html><head><title>S</title></head><body><div data-olp-chrome><svg><style/></svg></div><svg><style data-olp-chrome/></svg><main><h1>Keep</h1></main></body></html>';
+    const cleaned = stripOlpChrome(svgChromeDoc);
+    expect(cleaned).not.toContain("data-olp-chrome");
+    expect(cleaned).toContain("<main><h1>Keep</h1></main>");
+    expect(validateWatermarkedDocument(watermarkHtml(svgChromeDoc, { slug: "tolvar" }))).toEqual({
+      ok: true,
+      errors: [],
+    });
+  });
+
+  it("treats SVG <title> and <desc> as HTML integration points rather than HTML RCDATA or foreign-only tags", () => {
+    const svgTitleChrome =
+      '<!DOCTYPE html><html><head><title>Doc</title></head><body><svg><title>Logo <span data-olp-chrome>Remove</span></title></svg><main><h1>Keep</h1></main></body></html>';
+    const strippedTitle = stripOlpChrome(svgTitleChrome);
+    expect(strippedTitle).not.toContain("data-olp-chrome");
+    expect(strippedTitle).not.toContain("Remove");
+    expect(strippedTitle).toContain("<svg><title>Logo </title></svg>");
+    expect(validateWatermarkedDocument(watermarkHtml(svgTitleChrome, { slug: "tolvar" }))).toEqual({
+      ok: true,
+      errors: [],
+    });
+    // Validation must also catch unstripped chrome inside SVG <title>.
+    const unstrippedValid = validateWatermarkedDocument(
+      watermarkHtml(
+        "<!DOCTYPE html><html><head><title>Doc</title></head><body><main><h1>Keep</h1></main></body></html>",
+        { slug: "tolvar" },
+      ).replace("<main>", '<svg><title>Logo <span data-olp-chrome>Remove</span></title></svg><main>'),
+    );
+    expect(unstrippedValid.ok).toBe(false);
+
+    const svgDescVoid =
+      '<!DOCTYPE html><html><head><title>Doc</title></head><body><svg><desc><br data-olp-chrome>Description</desc></svg><main>Keep</main></body></html>';
+    const strippedDesc = stripOlpChrome(svgDescVoid);
+    expect(strippedDesc).not.toContain("data-olp-chrome");
+    expect(strippedDesc).toContain("<svg><desc>Description</desc></svg><main>Keep</main>");
+    expect(validateWatermarkedDocument(watermarkHtml(svgDescVoid, { slug: "tolvar" }))).toEqual({
+      ok: true,
+      errors: [],
+    });
+
+    const mathMtextVoid =
+      '<!DOCTYPE html><html><head><title>Doc</title></head><body><math><mtext><br data-olp-chrome>KEEP</mtext></math><main>MAIN</main></body></html>';
+    const strippedMathMtext = stripOlpChrome(mathMtextVoid);
+    expect(strippedMathMtext).not.toContain("data-olp-chrome");
+    expect(strippedMathMtext).toContain("<math><mtext>KEEP</mtext></math><main>MAIN</main>");
+    expect(validateWatermarkedDocument(watermarkHtml(mathMtextVoid, { slug: "tolvar" }))).toEqual({
+      ok: true,
+      errors: [],
+    });
+
+    for (const encoding of ["text/html", "application/xhtml+xml"]) {
+      const mathAnnotationVoid =
+        `<!DOCTYPE html><html><head><title>Doc</title></head><body><math><annotation-xml encoding="${encoding}"><br data-olp-chrome>KEEP</annotation-xml></math><main>MAIN</main></body></html>`;
+      const stripped = stripOlpChrome(mathAnnotationVoid);
+      expect(stripped).not.toContain("data-olp-chrome");
+      expect(stripped).toContain(
+        `<math><annotation-xml encoding="${encoding}">KEEP</annotation-xml></math><main>MAIN</main>`,
+      );
+      expect(
+        validateWatermarkedDocument(watermarkHtml(mathAnnotationVoid, { slug: "tolvar" })),
+      ).toEqual({ ok: true, errors: [] });
+    }
+  });
 });

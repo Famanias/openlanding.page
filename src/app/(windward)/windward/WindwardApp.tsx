@@ -7,6 +7,7 @@ import WindwardBackground, {
 import ControlsDock from './components/ControlsDock';
 import { AtmospherePresetId } from './utils/palette';
 import { clamp } from './utils/math';
+import { getHostScrollY, scrollToHostY } from './utils/hostScroll';
 import { getIntroStageMeta } from './systems/IntroRevealTimeline';
 
 function subscribeReducedMotion(callback: () => void): () => void {
@@ -98,8 +99,8 @@ export default function WindwardApp() {
     setScrollOverride(null);
     setScrubReveal(null);
     setSkipNonce((n) => n + 1);
-    if (typeof window !== 'undefined' && window.scrollY > 0) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined' && getHostScrollY() > 0) {
+      scrollToHostY(0, 'smooth');
     }
   }, [reducedMotion]);
 

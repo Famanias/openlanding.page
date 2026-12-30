@@ -54,6 +54,7 @@ export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | nul
     ? scopeShopifyCss(standalone.extractedCss, {
         slug: manifest.slug,
         fonts: webflow.variables.fonts,
+        staticOnlyCss: standalone.noscriptCss ?? undefined,
       })
     : undefined;
 
@@ -146,6 +147,87 @@ export function loadShopifyManifest(slug: string): ShopifyTemplateManifest | nul
         handle,
         sectionType,
         filePath: `sections/${sectionType}.liquid`,
+        summary: "Optional standalone footer.",
+        role: "chrome-footer",
+        includedInPageTemplate: false,
+        deliveryMode: "native-liquid",
+        cssSelectors: [],
+        htmlMarkup: standalone.footerHtml,
+      });
+      excludedChromeSectionIds.push(id);
+    }
+  } else if (standalone.fallbackBodyHtml) {
+    const usedHandles = new Set<string>();
+    const baseContent = manifest.sections.find((s) => s.role === "content") ?? manifest.sections[0];
+    const title =
+      baseContent && !/^Main Landing Page$/i.test(baseContent.title.trim())
+        ? baseContent.title
+        : manifest.title;
+    const handle = dedupeHandle(toShopifyHandle(title), usedHandles);
+    const sectionType = `${manifest.assetPrefix}-${handle}`;
+    const summary = inferSectionSummaryFromHtml(
+      standalone.fallbackBodyHtml,
+      baseContent && !/^act as\b/i.test(baseContent.summary.trim())
+        ? baseContent.summary
+        : manifest.description
+    );
+
+    hydratedSections = [
+      {
+        id: "section-1",
+        index: 1,
+        title,
+        schemaName: formatShopifySchemaName(title, 1),
+        handle,
+        sectionType,
+        filePath: `sections/${sectionType}.liquid`,
+        summary,
+        role: "content",
+        includedInPageTemplate: true,
+        deliveryMode: baseContent?.deliveryMode ?? "native-liquid",
+        cssSelectors: baseContent?.cssSelectors ?? [],
+        htmlMarkup: standalone.fallbackBodyHtml,
+      },
+    ];
+    pageTemplateSectionIds = ["section-1"];
+    excludedChromeSectionIds = [];
+
+    if (standalone.headerHtml) {
+      const idx = hydratedSections.length + 1;
+      const chromeHandle = dedupeHandle("header", usedHandles);
+      const chromeType = `${manifest.assetPrefix}-${chromeHandle}`;
+      const id = `section-${idx}`;
+      hydratedSections.push({
+        id,
+        index: idx,
+        title: "Header",
+        schemaName: formatShopifySchemaName("Header", idx),
+        handle: chromeHandle,
+        sectionType: chromeType,
+        filePath: `sections/${chromeType}.liquid`,
+        summary: "Optional standalone header navigation bar.",
+        role: "chrome-header",
+        includedInPageTemplate: false,
+        deliveryMode: "native-liquid",
+        cssSelectors: [],
+        htmlMarkup: standalone.headerHtml,
+      });
+      excludedChromeSectionIds.push(id);
+    }
+
+    if (standalone.footerHtml) {
+      const idx = hydratedSections.length + 1;
+      const chromeHandle = dedupeHandle("footer", usedHandles);
+      const chromeType = `${manifest.assetPrefix}-${chromeHandle}`;
+      const id = `section-${idx}`;
+      hydratedSections.push({
+        id,
+        index: idx,
+        title: "Footer",
+        schemaName: formatShopifySchemaName("Footer", idx),
+        handle: chromeHandle,
+        sectionType: chromeType,
+        filePath: `sections/${chromeType}.liquid`,
         summary: "Optional standalone footer.",
         role: "chrome-footer",
         includedInPageTemplate: false,

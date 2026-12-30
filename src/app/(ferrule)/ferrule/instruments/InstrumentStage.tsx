@@ -2,6 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Picture } from "../assets";
+import {
+  addHostScrollListener,
+  getElementScrollTop,
+  getHostScrollY,
+  getHostViewportHeight,
+  scrollToHostY,
+} from "../motion/hostScroll";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { publishStageHud } from "./bus";
 import {
@@ -109,10 +116,12 @@ export function InstrumentStage({
       if (!dirty) return;
       dirty = false;
 
-      const rect = track.getBoundingClientRect();
-      const top = rect.top + window.scrollY;
-      const p = trackProgress(window.scrollY, top, track.offsetHeight, window.innerHeight);
-      const inStage = rect.bottom > window.innerHeight * 0.35;
+      const scrollY = getHostScrollY();
+      const vh = getHostViewportHeight();
+      const top = getElementScrollTop(track);
+      const p = trackProgress(scrollY, top, track.offsetHeight, vh);
+      const stageBottom = top + track.offsetHeight - scrollY;
+      const inStage = stageBottom > vh * 0.35;
       const state = stageAt(p);
 
       stage.style.setProperty("--fr-p", p.toFixed(4));
@@ -185,12 +194,12 @@ export function InstrumentStage({
     };
 
     renderFrame();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const removeScroll = addHostScrollListener(schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", schedule);
+      removeScroll();
       window.removeEventListener("resize", schedule);
     };
   }, [reduced]);
@@ -199,10 +208,10 @@ export function InstrumentStage({
     const track = trackRef.current;
     if (!track) return;
     if (index < INSTRUMENTS.length - 1) {
-      const top = track.getBoundingClientRect().top + window.scrollY;
-      const span = Math.max(0, track.offsetHeight - window.innerHeight);
+      const top = getElementScrollTop(track);
+      const span = Math.max(0, track.offsetHeight - getHostViewportHeight());
       const nextFrac = (index + 1) / INSTRUMENTS.length + (1 / INSTRUMENTS.length) * 0.72;
-      window.scrollTo({ top: top + span * nextFrac, behavior: "smooth" });
+      scrollToHostY(top + span * nextFrac, "smooth");
     } else {
       document.getElementById("inks")?.scrollIntoView({ behavior: "smooth" });
     }

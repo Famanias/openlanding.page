@@ -5,6 +5,11 @@ import { SaveKey } from "../key/SaveKey";
 import { announceSave } from "../key/save";
 import type { CrashScene, View } from "../crash/scene";
 import { glideTo } from "../motion/glide";
+import {
+  getElementScrollTop,
+  getHostScrollerElement,
+  getHostScrollY,
+} from "../motion/hostScroll";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { STILL } from "../still";
 import { appBox, appTransform, frameAt } from "./frame";
@@ -82,7 +87,10 @@ export function Stage() {
       const took = Math.max(now - last, 0);
       const dt = Math.min(took / 1000, 0.05);
       last = now;
-      const u = Math.min(Math.max(-track.current!.getBoundingClientRect().top / vh, 0), LENGTH);
+      const u = Math.min(
+        Math.max((getHostScrollY() - getElementScrollTop(track.current!)) / vh, 0),
+        LENGTH,
+      );
       const m = momentAt(u);
       // You arrive a moment too late: the page opens in the middle of the crash.
       if (u > 0.1) intro = false;
@@ -123,13 +131,16 @@ export function Stage() {
       saved = m.press > 0.9 || (saved && m.press > 0);
     };
 
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && scene && !raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
-    });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && scene && !raf) {
+          last = performance.now();
+          raf = requestAnimationFrame(tick);
+        }
+      },
+      { root: getHostScrollerElement() },
+    );
     const ro = new ResizeObserver(measure);
 
     void Promise.all([import("../crash/scene"), import("../crash/track")])
@@ -173,7 +184,7 @@ export function Stage() {
   }, [reduced]);
 
   const go = (screens: number, seconds: number) => {
-    const from = track.current!.getBoundingClientRect().top + window.scrollY;
+    const from = getElementScrollTop(track.current!);
     glideTo(from + screens * stage.current!.clientHeight, seconds);
   };
 

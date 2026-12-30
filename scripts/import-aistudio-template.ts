@@ -7,8 +7,11 @@ import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html"
 import { resolveLocalDownloadsDir } from "../src/lib/downloads/storage";
 import { templatePath } from "../src/lib/template-routing";
 import { AssetStore } from "./standalone/assets";
+import { enableTemplateDownload } from "./standalone/config";
 import { watermarkHtml } from "./standalone/watermark";
 import { validateFaviconBytes } from "./standalone/favicon";
+
+export { enableTemplateDownload };
 
 // Supported Google fonts in next/font/google with standard configurations
 const KNOWN_GOOGLE_FONTS: Record<
@@ -973,18 +976,6 @@ Build a complete, responsive, interaction-rich landing page for **${meta.brandNa
   }
 }
 
-export function enableTemplateDownload(slug: string, repoRoot: string): boolean {
-  const templatesDataPath = path.join(repoRoot, "src", "app", "(index)", "data", "templates.ts");
-  if (!fs.existsSync(templatesDataPath)) return false;
-  const content = fs.readFileSync(templatesDataPath, "utf8");
-  const escapedSlug = slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const entryPattern = new RegExp(`(slug:\\s*"${escapedSlug}",[^}]*?hasDownload:\\s*)false`);
-  const updated = content.replace(entryPattern, "$1true");
-  if (updated === content) return false;
-  fs.writeFileSync(templatesDataPath, updated, "utf8");
-  return true;
-}
-
 export async function importTemplate() {
   const { repoOrPath, slug: cliSlug, title: cliTitle, category, dryRun, force, noRegister, noExport } = parseCliArgs();
 
@@ -1289,7 +1280,7 @@ export async function importTemplate() {
         `[import] Skipped auto-export: no valid brand favicon was found in source project.`,
       );
       console.log(
-        `[import] Next: Add src/app/(${slug})/${slug}/icon.svg or icon.png, then run bun run check && bun run build && bun run export:templates -- ${slug}`,
+        `[import] Next: Add src/app/(${slug})/${slug}/icon.svg or icon.png, then run bun run check && bun run build && bun run export:templates -- ${slug} --upload`,
       );
     } else {
       const downloadFile = path.join(resolveLocalDownloadsDir(repoRoot), `${slug}.html`);

@@ -64,10 +64,13 @@ describe("landing page sections", () => {
     const html = renderToStaticMarkup(<Contribute />);
     expect(html).toContain("Your site, templated.");
     expect(html).toContain("official OpenLandingPage gallery template, open source under the MIT license");
-    expect(html).toContain("Paid private commission");
+    expect(html).toContain("Paid private commission ($50 USD–$100 USD)");
+    expect(html).toContain("Finished in 2 days max");
     expect(html).toContain("You own the code, and your design stays out of the gallery.");
+    expect(html).toContain('href="/hire-me"');
     expect(html).toContain('name="project_type"');
-    expect(html).toContain('action="https://formsubmit.co/famianas.dev@gmail.com"');
+    expect(html).toContain('action="/api/requests"');
+    expect(html).not.toContain("formsubmit.co");
     expect(html).toContain('name="email"');
     expect(html).toContain('name="heard_from"');
     expect(html).toContain("ChatGPT");

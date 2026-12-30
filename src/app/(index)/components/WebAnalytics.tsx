@@ -5,7 +5,7 @@ import { SITE_URL } from "../../../lib/site";
 
 const BEACON_URL = "https://static.cloudflareinsights.com/beacon.min.js";
 /** Public: every visitor's browser gets it. */
-const TOKEN = "ecb8fe5454ba41d7b59ba3766f3e8265";
+const TOKEN = "bf3506a4fa004918ac975ade6039a5cd";
 
 /** Test copies serve the same files as the real site, so only the browser knows which one this is. */
 export function loadBeacon() {

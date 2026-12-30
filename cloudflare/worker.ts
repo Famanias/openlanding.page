@@ -11,6 +11,7 @@ import * as recentDownloads from "../src/app/api/downloads/recent/route";
 import * as downloads from "../src/app/api/downloads/route";
 import * as githubStars from "../src/app/api/github-stars/route";
 import * as mcp from "../src/app/api/mcp/route";
+import * as requests from "../src/app/api/requests/route";
 import * as vote from "../src/app/api/votes/[slug]/route";
 import * as myVotes from "../src/app/api/votes/me/route";
 import * as votes from "../src/app/api/votes/route";
@@ -51,6 +52,7 @@ const ROUTES: Record<string, Route> = {
   "/api/auth/logout": logout,
   "/api/auth/session": session,
   "/api/mcp": mcp,
+  "/api/requests": requests,
   "/api/votes/me": myVotes,
 };
 /** The same answer for everyone, so one visitor's request can serve the next ones. */

@@ -29,7 +29,10 @@ export function Close() {
     // The dot takes 0.75 s to land. Nothing is sent anywhere.
     setState("saving");
     stage.drop();
-    const live = document.documentElement.dataset.print === "live";
+    const scope =
+      input.current?.closest<HTMLElement>('[data-ol-template="fleck"], .ol-fleck') ??
+      document.documentElement;
+    const live = scope.dataset.print === "live";
     timer.current = window.setTimeout(() => {
       stage.ripple(window.innerWidth / 2, window.innerHeight * 0.78);
       setState("done");

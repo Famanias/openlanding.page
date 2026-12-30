@@ -1,8 +1,10 @@
+import { getHostScrollY, scrollToHostY } from "../motion/hostScroll";
+
 /** The conveyor: pulls the page along at a steady speed, like a car in neutral. Any input from the visitor stops it. */
 const STOPPERS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
 
 export function pull(to: number, seconds: number): () => void {
-  const from = window.scrollY;
+  const from = getHostScrollY();
   const start = performance.now();
   let raf = 0;
   const stop = () => {
@@ -11,7 +13,7 @@ export function pull(to: number, seconds: number): () => void {
   };
   const step = (now: number) => {
     const t = Math.min(1, (now - start) / (seconds * 1000));
-    window.scrollTo({ top: from + (to - from) * conveyorEase(t), behavior: "instant" });
+    scrollToHostY(from + (to - from) * conveyorEase(t), "instant");
     if (t < 1) raf = requestAnimationFrame(step);
     else stop();
   };

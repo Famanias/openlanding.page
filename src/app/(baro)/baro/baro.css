@@ -33,12 +33,6 @@
   --dur-slow: 840ms;
   --dur-hero: 1250ms;
   --stagger: 60ms;
-
-  /* Live scroll CSS variables (updated by rAF ScrollEngine) */
-  --scroll-p: 0;
-  --hero-p: 0;
-  --bar-p: 0;
-  --scroll-vel: 0;
 }
 
 html {

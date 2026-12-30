@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { addHostScrollListener, getHostScrollY } from '../lib/hostScroll';
 import {
   MagneticButton,
   ScrollProgressFilament,
@@ -26,11 +27,10 @@ export default function SiteHeader({ onOpenDossier }: SiteHeaderProps) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 48);
+      setScrolled(getHostScrollY() > 48);
     };
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return addHostScrollListener(onScroll, { passive: true });
   }, []);
 
   return (

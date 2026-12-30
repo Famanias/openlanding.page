@@ -1,12 +1,12 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
   motion,
+  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
-  useScroll,
   useSpring,
 } from 'motion/react';
 import {
@@ -14,6 +14,13 @@ import {
   computeApertureState,
   type ApertureState,
 } from '../lib/foundry';
+import {
+  addHostScrollListener,
+  getElementScrollTop,
+  getHostScrollY,
+  getHostViewportHeight,
+  scrollToHostY,
+} from '../lib/hostScroll';
 
 const BLADE_COUNT = 6;
 
@@ -21,10 +28,27 @@ export default function KineticAperture() {
   const trackRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ['start start', 'end end'],
-  });
+  const scrollYProgress = useMotionValue(0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const update = () => {
+      const el = trackRef.current;
+      if (!el) return;
+      const vh = getHostViewportHeight();
+      const span = Math.max(1, el.offsetHeight - vh);
+      const top = getElementScrollTop(el);
+      const y = getHostScrollY();
+      scrollYProgress.set(Math.min(1, Math.max(0, (y - top) / span)));
+    };
+    update();
+    const removeScroll = addHostScrollListener(update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    return () => {
+      removeScroll();
+      window.removeEventListener('resize', update);
+    };
+  }, [prefersReducedMotion, scrollYProgress]);
 
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 110,
@@ -44,13 +68,12 @@ export default function KineticAperture() {
     const el = trackRef.current;
     if (!el) return;
     const targets = [0.16, 0.51, 0.9];
-    const rect = el.getBoundingClientRect();
-    const top = window.scrollY + rect.top;
-    const maxScroll = Math.max(0, el.offsetHeight - window.innerHeight);
-    window.scrollTo({
-      top: top + maxScroll * targets[index],
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
+    const top = getElementScrollTop(el);
+    const maxScroll = Math.max(0, el.offsetHeight - getHostViewportHeight());
+    scrollToHostY(
+      top + maxScroll * targets[index],
+      prefersReducedMotion ? 'auto' : 'smooth'
+    );
   };
 
   // Reduced-motion users get a crisp stacked monograph without aggressive pinned transforms.

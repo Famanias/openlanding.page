@@ -67,6 +67,7 @@ describe("scripts/indexnow", () => {
         keyLocation: INDEXNOW_KEY_URL,
         urlList: ["https://www.openlanding.page/"],
       }),
+      signal: expect.any(AbortSignal),
     });
     expect(logs[0]).toContain("HTTP 202");
   });
