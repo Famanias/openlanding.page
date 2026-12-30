@@ -6,7 +6,7 @@ import "./metal-tv/metal-tv.css";
 const type = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mt", display: "swap" });
 
 const TITLE = "Metal TV: you had to be there. Not anymore.";
-const DESCRIPTION = "A free, open-source clip recorder for Windows games. It's already recording. Press F8 after the good part and keep it.";
+const DESCRIPTION = "A free, open-source clip recorder for Windows games. Press F8 after the good part, or let Auto Clips save your best kills. Sends clips to your own Google Drive and Discord channel.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.openlanding.page"),

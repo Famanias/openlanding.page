@@ -62,7 +62,7 @@ export function Knockdown() {
           <Row key={word} word={word} index={i} />
         ))}
       </ul>
-      <p>Nothing goes into your game, and your clips stay on your PC until you send them.</p>
+      <p>Nothing goes into your game, and your clips stay on your PC until you send them or switch on Drive or Discord.</p>
     </section>
   );
 }

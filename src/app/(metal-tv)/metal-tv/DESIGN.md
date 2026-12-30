@@ -53,7 +53,9 @@ Anybody, alone. Its letters are rounded rectangles like the screen in the logo, 
 | Notification | slides in | none | none | once per saved clip |
 | Section edges | none | racks driven sideways | none | none |
 | Logo | none | gear turns, name steps aside | name returns | none |
-| Tools | none | none | word widens | word stretches, screen is wiped |
+| Tools | none | scroll pins and steps through all four | word widens | word stretches, screen is wiped |
+| Auto clips | none | full-bleed wipe shrinks into 2x2 grid | none | quiet clip-saved notification on land |
+| Drive / Phone / Discord | none | sticky right showcase slides and fans | none | none |
 | "No" words | none | knocked over by a ball | none | none |
 | Robot | none | none | none | jumps off the key |
 
@@ -61,8 +63,9 @@ With reduced motion, without JavaScript or without WebGL, `still.ts` replaces th
 
 ## Images
 
-- **App:** `player`, `player-strip`, `find`, `cut`, `hide`, `send` and `toast` are captures of Metal TV 0.2.0 in its demo mode. Nothing in them was drawn or generated.
-- **Game:** the crash clip in them is this page's own scene. The other clips are eight stills generated with Google's `gemini-nano-banana-3`, using renders of the robot as references. All games and titles are invented.
+- **App:** `player`, `player-strip`, `find`, `cut`, `hide`, `send`, `toast`, `toast-auto`, `phone-drive`, `phone-library`, `phone-player` and `discord-clip` are captures of Metal TV. Nothing in the PC or phone UI was drawn or generated.
+- **Auto Clips:** `auto-rivals-1`, `auto-valorant`, `auto-league` and `auto-rivals-2` show gameplay highlights from Valorant, Marvel Rivals and League of Legends.
+- **Game:** the crash clip in the PC screens is this page's own scene. The other PC clips are invented games.
 - **Robot and ball:** `robot-*`, `ball` and `rubble*` are renders of the page's own models.
 
 ## Before use as the real site

@@ -203,10 +203,10 @@ export function Stage() {
           <span>Not</span> <span>anymore.</span>
         </p>
         <div ref={app} className="mt-app">
-          <img src={`${BASE}/player.webp`} width={1728} height={1026} alt="Metal TV with the clip of the crash open in its player, above the timeline, the three sound tracks and the export sizes" loading="lazy" draggable={false} />
+          <img src={`${BASE}/player.webp`} width={1728} height={1026} alt="Metal TV with the clip of the crash open in its player, with the timeline below and the title, sound tracks and export sizes beside it" loading="lazy" draggable={false} />
           <div className="mt-hole" />
           <div className="mt-strip">
-            <img ref={strip} src={`${BASE}/player-strip.webp`} width={1728} height={3860} alt="" draggable={false} />
+            <img ref={strip} src={`${BASE}/player-strip.webp`} width={1728} height={2690} alt="" draggable={false} />
           </div>
         </div>
         <canvas ref={canvas} className="mt-canvas" aria-hidden="true" />

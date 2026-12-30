@@ -1,6 +1,6 @@
 /** The screenshot of the player and the picture inside it, in pixels of the file. */
 export const SHOT = { w: 1728, h: 1026 };
-export const PICTURE = { x: 464, y: 190, w: 800, h: 450 };
+export const PICTURE = { x: 43.2, y: 64.8, w: 1231.2, h: 692.55 };
 
 export type Box = { x: number; y: number; w: number; h: number };
 
@@ -8,9 +8,9 @@ export type Box = { x: number; y: number; w: number; h: number };
 export function appBox(vw: number, vh: number): Box {
   const tall = vw / vh < 0.9;
   // On a phone the picture fills the width and the rest of the window runs off both sides.
-  const w = tall ? ((vw * 0.92) / PICTURE.w) * SHOT.w : Math.min(1360, vw * 0.88, ((vh * 0.7) / SHOT.h) * SHOT.w);
+  const w = tall ? ((vw * 0.945) / PICTURE.w) * SHOT.w : Math.min(1360, vw * 0.88, ((vh * 0.7) / SHOT.h) * SHOT.w);
   const h = (w / SHOT.w) * SHOT.h;
-  return { x: (vw - w) / 2, y: tall ? vh * 0.56 - h * 0.45 : vh * 0.95 - h, w, h };
+  return { x: tall ? vw / 2 - ((PICTURE.x + PICTURE.w / 2) * w) / SHOT.w : (vw - w) / 2, y: tall ? vh * 0.56 - h * 0.45 : vh * 0.95 - h, w, h };
 }
 
 /** The picture of the player inside a window that was drawn at `app`. */
