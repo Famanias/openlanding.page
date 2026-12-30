@@ -3264,7 +3264,7 @@
         "ol-vendor-lenis-13.js",
         "ol-vendor-three-186.js"
       ],
-      "entryBytes": 36972,
+      "entryBytes": 37151,
       "vendorBytes": {
         "ol-vendor-host-v1.js": 6669,
         "ol-vendor-react-19.js": 225349,

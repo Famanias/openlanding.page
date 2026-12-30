@@ -55,7 +55,10 @@ export function Tools() {
 
   const onKeyDown = (event: KeyboardEvent) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-    const next = event.key === "Home" ? 0 : event.key === "End" ? TOOLS.length - 1 : step ? (active + step + TOOLS.length) % TOOLS.length : null;
+    const targetTab = (event.target as HTMLElement | null)?.closest("button") ?? null;
+    const focused = tabs.current.indexOf(targetTab);
+    const current = focused !== -1 ? focused : active;
+    const next = event.key === "Home" ? 0 : event.key === "End" ? TOOLS.length - 1 : step ? (current + step + TOOLS.length) % TOOLS.length : null;
     if (next === null) return;
     event.preventDefault();
     go(next);

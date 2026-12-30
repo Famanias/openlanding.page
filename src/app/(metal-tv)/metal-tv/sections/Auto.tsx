@@ -51,19 +51,30 @@ export function Auto() {
 
   useEffect(() => {
     const root = section.current;
+    const reelEl = reel.current;
     if (!root) return;
     const shotNodes = shots.current;
-    const syncPin = () => root.toggleAttribute("data-pin", !reduced && getHostViewportHeight() >= 520);
-    syncPin();
-    window.addEventListener("resize", syncPin);
-    return () => {
-      window.removeEventListener("resize", syncPin);
-      root.removeAttribute("data-pin");
+    const clearShots = () => {
       shotNodes.forEach((shot) => {
         if (!shot) return;
         shot.removeAttribute("style");
         shot.removeAttribute("data-fly");
       });
+    };
+    const syncPin = () => {
+      clearShots();
+      const canPin = !reduced && getHostViewportHeight() >= 520;
+      root.toggleAttribute("data-pin", canPin);
+      if (canPin && reelEl && reelEl.scrollHeight > reelEl.clientHeight + 1) {
+        root.removeAttribute("data-pin");
+      }
+    };
+    syncPin();
+    window.addEventListener("resize", syncPin);
+    return () => {
+      window.removeEventListener("resize", syncPin);
+      root.removeAttribute("data-pin");
+      clearShots();
     };
   }, [reduced]);
 

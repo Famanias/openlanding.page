@@ -655,6 +655,24 @@
 .mt-auto[data-pin] .mt-shot[data-fly] {
   z-index: 3;
 }
+@media (min-aspect-ratio: 9/10) and (max-width: 800px) {
+  .mt-auto[data-pin] .mt-reel {
+    gap: 1rem;
+    padding-top: 5rem;
+    padding-bottom: 1.5rem;
+  }
+  .mt-auto[data-pin] h2 {
+    font-size: clamp(2.2rem, min(7vw, 7svh), 3.6rem);
+  }
+  .mt-auto[data-pin] .mt-reel-text p {
+    margin-top: 0.7rem;
+    font-size: clamp(0.95rem, 2.2svh, 1.25rem);
+  }
+  .mt-auto[data-pin] .mt-slots {
+    width: min(100%, 72svh);
+    margin-inline: auto;
+  }
+}
 @media (min-aspect-ratio: 9/10) and (min-width: 801px) {
   .mt-reel {
     grid-template-columns: minmax(0, 0.52fr) minmax(0, 1fr);

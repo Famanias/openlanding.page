@@ -6824,13 +6824,13 @@ Build an isolated Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 landing p
 - One \`requestAnimationFrame\` loop for the stage. It stops off screen and draws only when something changed.
 - Lenis smooths the wheel on desktop. Touch scrolling is native.
 - Keys sink on hover while light sweeps across them, and go down on press.
-- **Reduced motion, no JavaScript or no WebGL:** nothing is pinned. The rubble with the headline, then the app, as stills. Every control still works, and without JavaScript the four tool screens stand below each other.
+- **Reduced motion, no JavaScript or no WebGL:** with reduced motion or without JavaScript, nothing is pinned and the stage becomes two stills (the rubble with the headline, then the app); without WebGL (when JavaScript is enabled and reduced motion is off), only the 3D stage falls back to those two stills while Tools, Auto Clips, and Drive/Phone/Discord keep their scroll-pinned behavior. Every control still works, and without JavaScript the four tool screens stand below each other.
 
 ## Assets and verification
 
-- Screenshots come from the real program in its demo mode, with clips from invented games. Never draw or generate its interface.
+- PC app screenshots come from the real program in its demo mode, with clips from invented games; the Auto Clips highlights and phone companion screenshots (\`phone-library\`, \`phone-player\`) show real captures with clips from the named games (Valorant, Marvel Rivals, and League of Legends). Never draw or generate the PC or phone interface.
 - Capture the player ten times while the clip plays and stack the lower halves in one file, so that the real playhead follows the scroll.
-- Generated stills of the invented games share one look: bevelled gunmetal blocks, chrome, one flat colour per world, always the same robot. Use renders of the page's own scene as references.
+- Generated stills of the invented games on the PC screens share one look: bevelled gunmetal blocks, chrome, one flat colour per world, always the same robot. Use renders of the page's own scene as references.
 - Unit-test the timeline, the layout and the recording. In a browser, check 390px, 820px, 1440px and 2560px, reduced motion, no JavaScript, keyboard use, no sideways scrolling and a clean console.`;
 
 RAW_TEMPLATES.push({
