@@ -91,4 +91,17 @@ describe("findIsolationViolations", () => {
       },
     ]);
   });
+
+  test("knows the templates whose folder is not named after their slug, and still guards them", () => {
+    for (const [slug, dir] of [["megacityhero", "mega-city"], ["lylyalder", "loyly-and-alder"]]) {
+      const page = `src/app/(${dir})/${dir}/page.tsx`;
+      expect(findIsolationViolations(slug, [
+        { path: page, source: 'import { App } from "./App";' },
+        { path: `src/app/(${dir})/${dir}/app.css`, source: '@import "tailwindcss" source("..");' },
+      ])).toEqual([]);
+      expect(findIsolationViolations(slug, [{ path: page, source: 'import { x } from "../../(keytu)/keytu/x";' }])).toEqual([
+        { path: page, specifier: "../../(keytu)/keytu/x" },
+      ]);
+    }
+  });
 });

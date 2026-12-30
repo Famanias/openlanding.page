@@ -3,8 +3,8 @@ import { TEMPLATE_PATHS } from "./templates";
 
 test.use({ reducedMotion: "reduce" });
 
-/** Headings of a moving scene that its still version shows again elsewhere. hoick.spec.ts checks those. */
-const LIVE_ONLY: Record<string, string> = { "/templates/hoick": ".hk-stage :is(.hk-title--end, .hk-line, .hk-ledger) h2" };
+/** Headings of a moving scene that its still version shows again elsewhere. hoick.spec.ts and kivver.spec.ts check those. */
+const LIVE_ONLY: Record<string, string> = { "/templates/kivver": ".kv-stage h2", "/templates/hoick": ".hk-stage :is(.hk-title--end, .hk-line, .hk-ledger) h2" };
 
 for (const path of TEMPLATE_PATHS) {
   test(`${path}: every heading is visible with reduced motion`, async ({ page }) => {

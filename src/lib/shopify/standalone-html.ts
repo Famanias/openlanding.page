@@ -297,7 +297,6 @@ export function sanitizeExtractedHtml(html: string, assets: readonly WebflowAsse
   );
 
   clean = markStaticRevealElements(clean);
-
   return clean.trim();
 }
 

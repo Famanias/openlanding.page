@@ -54,6 +54,45 @@ describe("shopify standalone-html 3-tier extraction", () => {
     );
   });
 
+  it("rewrites root-relative srcset and srcSet candidate URLs to SITE_URL while preserving absolute and protocol-relative URLs", () => {
+    const input = [
+      '<picture>',
+      '<source media="(max-aspect-ratio: 4/5)" srcSet="/templates/kivver/still-tall.webp"/>',
+      '<source srcset="/img/a.webp 1x, /img/b.webp 2x, //cdn.example.com/c.webp 3x, https://example.com/d.webp 4x"/>',
+      '<img src="/templates/kivver/still.webp" alt="Quilt"/>',
+      "</picture>",
+    ].join("");
+    const sanitized = sanitizeExtractedHtml(input, []);
+
+    expect(sanitized).toContain(`srcSet="${SITE_URL}/templates/kivver/still-tall.webp"`);
+    expect(sanitized).toContain(
+      `srcset="${SITE_URL}/img/a.webp 1x, ${SITE_URL}/img/b.webp 2x, //cdn.example.com/c.webp 3x, https://example.com/d.webp 4x"`
+    );
+    expect(sanitized).toContain(`src="${SITE_URL}/templates/kivver/still.webp"`);
+  });
+
+  it("exports kivver snapshot with absolute portrait srcSet, #homes hero link, and top-scrolling logo link", () => {
+    const snap = loadFromSsrSnapshot("kivver");
+    expect(snap).not.toBeNull();
+    expect(snap!.headerHtml).toContain('href="#top"');
+    expect(snap!.headerHtml).not.toContain('id="top"');
+
+    const heroSection = snap!.contentSections[0] ?? "";
+    expect(heroSection).toContain(`srcSet="${SITE_URL}/templates/kivver/still-tall.webp"`);
+    expect(heroSection).not.toContain('srcSet="/templates/kivver/still-tall.webp"');
+
+    const heroBlock = /<div class="kv-layer kv-hero"[\s\S]*?<\/div><p class="kv-tug"/.exec(heroSection);
+    expect(heroBlock).not.toBeNull();
+    expect(heroBlock![0]).toMatch(/<a\b[^>]*href="#homes"[^>]*>[\s\S]*Find a home[\s\S]*<\/a>/);
+    expect(heroBlock![0]).not.toMatch(/<button\b[^>]*>[\s\S]*Find a home[\s\S]*<\/button>/);
+
+    for (const part of [snap!.headerHtml, snap!.footerHtml, snap!.fallbackBodyHtml, ...snap!.contentSections, snap!.extractedCss]) {
+      if (!part) continue;
+      expect(part).not.toContain("data:image/");
+      expect(part).not.toContain("data:font/");
+    }
+  });
+
   it("loads a non-null snapshot with no data URI leaks for every PUBLIC_TEMPLATES slug", () => {
     for (const template of PUBLIC_TEMPLATES) {
       const slug = template.slug;

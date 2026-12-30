@@ -33,6 +33,7 @@ export const TECHNOLOGY_TAGS = {
     "surface08",
     "datum",
     "hoick",
+    "kivver",
     "metal-tv"
   ],
   "gsap": [
@@ -87,6 +88,7 @@ export const TECHNOLOGY_TAGS = {
     "sonde",
     "fleck",
     "hoick",
+    "kivver",
     "marvo"
   ]
 } as const;
