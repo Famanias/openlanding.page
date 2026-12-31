@@ -109,6 +109,8 @@ describe("exportStatic", () => {
     const headers = read("_headers");
     expect(headers).toMatch(/^\/\*\n  Strict-Transport-Security: max-age=63072000\n/);
     expect(headers).not.toContain('rel="canonical"');
+    expect(headers).not.toContain("/api/github-stars");
+    expect(exists("api/github-stars")).toBe(false);
     for (const page of ["/templates/:slug", "/loyly-and-alder", "/mega-city"]) {
       expect(headers).toContain(`${page}\n  X-Robots-Tag: noindex, nofollow\n`);
     }

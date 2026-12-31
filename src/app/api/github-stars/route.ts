@@ -3,13 +3,15 @@ import { connection } from "next/server";
 
 async function getRepositoryStars(): Promise<number> {
   "use cache";
-  cacheLife({ stale: 300, revalidate: 300, expire: 86400 });
+  cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
 
+  const token = process.env.GITHUB_TOKEN?.trim();
   const response = await fetch("https://api.github.com/repos/Famanias/openlanding.page", {
     headers: {
       Accept: "application/vnd.github+json",
-      "User-Agent": "openlandingpage",
+      "User-Agent": "openlanding.page",
       "X-GitHub-Api-Version": "2026-03-10",
+      ...(token && { Authorization: `Bearer ${token}` }),
     },
     signal: AbortSignal.timeout(5000),
   });
@@ -27,7 +29,7 @@ export async function GET() {
   try {
     const stars = await getRepositoryStars();
     return Response.json({ stars }, {
-      headers: { "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=3600" },
+      headers: { "Cache-Control": "public, max-age=300, s-maxage=900, stale-while-revalidate=3600" },
     });
   } catch {
     return Response.json({ error: "Star count unavailable" }, {
