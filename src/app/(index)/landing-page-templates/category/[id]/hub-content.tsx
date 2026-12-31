@@ -11,7 +11,7 @@ import { templatePath } from "../../../../../lib/template-routing";
 import { getCategoryHubById, getCategoryHubSummaries, type CategoryHubSummary } from "../../../data/category-copy";
 import { sortTemplates } from "../../../data/filters";
 import { getPreviewVideoUrl, PREVIEW_VIDEO_BASE_URL } from "../../../data/preview-videos";
-import { HoverPreviewMedia } from "../../../components/HoverPreviewMedia";
+import { AutoplayPreviewMedia } from "../../../components/AutoplayPreviewMedia";
 import { CatalogBreadcrumb } from "../../CatalogChrome";
 import "../../catalog.css";
 
@@ -68,7 +68,7 @@ function CategoryHubView({ hub }: { hub: CategoryHubSummary }) {
                 className="hub-card-preview"
                 aria-label={`${template.title} template details`}
               >
-                <HoverPreviewMedia
+                <AutoplayPreviewMedia
                   videoUrl={getPreviewVideoUrl(template.slug)}
                   posterSrc={`/gallery/${template.slug}.webp`}
                   alt={`${template.title} — ${template.industry} landing page preview`}

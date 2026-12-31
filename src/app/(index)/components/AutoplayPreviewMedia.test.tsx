@@ -6,15 +6,11 @@ import { PREVIEW_VIDEO_BASE_URL, getPreviewVideoUrl } from "../data/preview-vide
 import { CategoryHubContent } from "../landing-page-templates/category/[id]/hub-content";
 import IndexPage from "../page";
 import { TemplateCard } from "./TemplateCard";
-import {
-  HOVER_INTENT_MS,
-  HoverPreviewMedia,
-  canPlayHoverVideo,
-  isPermanentVideoError,
-} from "./HoverPreviewMedia";
+import { AutoplayPreviewMedia, canAutoplayPreview } from "./AutoplayPreviewMedia";
 
-function fakeWindow(matches: Record<string, boolean>): Pick<Window, "matchMedia"> {
+function fakeWindow(matches: Record<string, boolean>, saveData = false) {
   return {
+    navigator: { connection: { saveData } },
     matchMedia: (query: string) =>
       ({
         matches: Boolean(matches[query]),
@@ -23,11 +19,10 @@ function fakeWindow(matches: Record<string, boolean>): Pick<Window, "matchMedia"
   };
 }
 
-describe("HoverPreviewMedia", () => {
-  it("exports HOVER_INTENT_MS = 180 and renders static img with exact attribute order and zero <video> on SSR", () => {
-    expect(HOVER_INTENT_MS).toBe(180);
+describe("AutoplayPreviewMedia", () => {
+  it("renders static img with exact attribute order and zero <video> on SSR", () => {
     const html = renderToStaticMarkup(
-      <HoverPreviewMedia
+      <AutoplayPreviewMedia
         videoUrl="https://previews.openlanding.page/videos/kivver.mp4?v=12345678"
         posterSrc="/gallery/kivver.webp"
         alt="Kivver preview"
@@ -40,15 +35,15 @@ describe("HoverPreviewMedia", () => {
     );
 
     expect(html).not.toContain("<video");
-    expect(html).toContain('class="hover-preview-media"');
+    expect(html).toContain('class="autoplay-preview-media"');
     expect(html).toMatch(/<img[^>]*width="1600"[^>]*height="900"[^>]*class="hub-card-img"/);
     expect(html).toContain('loading="eager"');
     expect(html).toMatch(/fetchpriority="high"/i);
   });
 
-  it("gates playback behind desktop fine-pointer hover and non-reduced motion", () => {
+  it("plays only on desktop fine pointers without reduced motion or data saver", () => {
     expect(
-      canPlayHoverVideo(
+      canAutoplayPreview(
         fakeWindow({
           "(hover: hover) and (pointer: fine)": true,
           "(prefers-reduced-motion: reduce)": false,
@@ -57,7 +52,7 @@ describe("HoverPreviewMedia", () => {
     ).toBe(true);
 
     expect(
-      canPlayHoverVideo(
+      canAutoplayPreview(
         fakeWindow({
           "(hover: hover) and (pointer: fine)": true,
           "(prefers-reduced-motion: reduce)": true,
@@ -66,7 +61,7 @@ describe("HoverPreviewMedia", () => {
     ).toBe(false);
 
     expect(
-      canPlayHoverVideo(
+      canAutoplayPreview(
         fakeWindow({
           "(hover: hover) and (pointer: fine)": false,
           "(prefers-reduced-motion: reduce)": false,
@@ -74,14 +69,19 @@ describe("HoverPreviewMedia", () => {
       ),
     ).toBe(false);
 
-    expect(canPlayHoverVideo({} as Pick<Window, "matchMedia">)).toBe(false);
-  });
+    expect(
+      canAutoplayPreview(
+        fakeWindow(
+          {
+            "(hover: hover) and (pointer: fine)": true,
+            "(prefers-reduced-motion: reduce)": false,
+          },
+          true,
+        ),
+      ),
+    ).toBe(false);
 
-  it("treats AbortError and NotAllowedError as transient, and decode/unsupported errors as permanent", () => {
-    expect(isPermanentVideoError(new DOMException("aborted", "AbortError"))).toBe(false);
-    expect(isPermanentVideoError(new DOMException("autoplay blocked", "NotAllowedError"))).toBe(false);
-    expect(isPermanentVideoError(new DOMException("unsupported", "NotSupportedError"))).toBe(true);
-    expect(isPermanentVideoError(new Error("decode failure"))).toBe(true);
+    expect(canAutoplayPreview({} as Pick<Window, "matchMedia">)).toBe(false);
   });
 
   it("resolves preview video URLs safely and guards against prototype keys", async () => {
@@ -107,7 +107,7 @@ describe("HoverPreviewMedia", () => {
     const kivver = TEMPLATES.find((t) => t.slug === "kivver")!;
     const cardHtml = renderToStaticMarkup(<TemplateCard template={kivver} isEager />);
     expect(cardHtml).not.toContain("<video");
-    expect(cardHtml).toContain('class="hover-preview-media"');
+    expect(cardHtml).toContain('class="autoplay-preview-media"');
     expect(cardHtml).toContain('class="template-image"');
 
     const hubHtml = renderToStaticMarkup(

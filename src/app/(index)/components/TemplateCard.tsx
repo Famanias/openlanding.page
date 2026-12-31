@@ -7,7 +7,7 @@ import type { GalleryTemplate } from "../data/categories";
 import { getPreviewVideoUrl } from "../data/preview-videos";
 import { AuthRequiredError, downloadStandalone, isLocalDownloadClient } from "../lib/download";
 import { useAuth } from "./auth/AuthProvider";
-import { HoverPreviewMedia } from "./HoverPreviewMedia";
+import { AutoplayPreviewMedia } from "./AutoplayPreviewMedia";
 import { templatePath } from "../../../lib/template-routing";
 import { templateDetailPath } from "../../../lib/catalog-routes";
 import { McpSetupDialog, type PromptCopyKind } from "./McpSetupDialog";
@@ -81,7 +81,7 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
           <a href={templatePath(template.slug)} target="_blank" rel="noopener noreferrer" tabIndex={0}
             aria-label={`Open live ${template.title} template in new tab`}>
             {/* Gallery captures show the top of each template. */}
-            <HoverPreviewMedia
+            <AutoplayPreviewMedia
               videoUrl={getPreviewVideoUrl(template.slug)}
               posterSrc={`/gallery/${template.slug}.webp`}
               fallbackSrc={template.previewImage}

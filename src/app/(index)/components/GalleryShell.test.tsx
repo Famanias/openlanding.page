@@ -67,7 +67,7 @@ describe("GalleryShell", () => {
       "GalleryShell.tsx",
       "TemplateGallery.tsx",
       "TemplateCard.tsx",
-      "HoverPreviewMedia.tsx",
+      "AutoplayPreviewMedia.tsx",
       "FilterBar.tsx",
       "McpSetupDialog.tsx",
       "useGalleryDownloads.ts",
