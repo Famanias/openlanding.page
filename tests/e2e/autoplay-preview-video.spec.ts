@@ -154,27 +154,21 @@ test.describe("Autoplaying R2 preview videos", () => {
     await homeCard(page, "kivver").scrollIntoViewIfNeeded();
     await expectPlaying(video);
 
-    const steps = await video.evaluate(
+    const replay = await video.evaluate(
       (el: HTMLVideoElement) =>
-        new Promise<string[]>((resolve) => {
-          const log: string[] = [];
-          el.addEventListener("ended", () => log.push("ended"));
-          el.addEventListener("transitionend", () => log.push(`opacity ${getComputedStyle(el).opacity}`));
-          el.addEventListener("playing", () => {
-            log.push(el.currentTime < 0.5 ? "replayed from start" : `resumed at ${el.currentTime}`);
-          });
-          const poll = setInterval(() => {
-            if (log.length < 4) return;
-            clearInterval(poll);
-            resolve(log.slice(0, 4));
-          }, 50);
+        new Promise<{ time: number; opacity: string }>((resolve) => {
+          el.addEventListener("ended", () => {
+            el.addEventListener("playing", () => resolve({ time: el.currentTime, opacity: getComputedStyle(el).opacity }), {
+              once: true,
+            });
+            // A fade-in that finishes just after the end must not be mistaken for the fade-out.
+            el.dispatchEvent(new TransitionEvent("transitionend", { bubbles: true, propertyName: "opacity" }));
+          }, { once: true });
           el.currentTime = Math.max(0, el.duration - 0.2);
         }),
     );
-    // Seeking near the end can fire one extra `playing` first.
-    expect(steps.slice(steps.indexOf("ended"))).toEqual(
-      ["ended", "opacity 0", "replayed from start", "opacity 1"].slice(0, 4 - steps.indexOf("ended")),
-    );
+    expect(replay.opacity).toBe("0");
+    expect(replay.time).toBeLessThan(0.5);
     await expectPlaying(video);
   });
 

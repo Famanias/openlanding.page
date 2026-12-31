@@ -115,7 +115,9 @@ export function AutoplayPreviewMedia({
 
   // The clip ends at the footer: fade out to the still image first, then play() restarts an ended video from 0.
   const handleFadedOut = (e: React.TransitionEvent<HTMLVideoElement>) => {
-    if (e.currentTarget.ended && onScreenRef.current) play(e.currentTarget);
+    const video = e.currentTarget;
+    // A late fade-in can also finish after the clip ends, so check that this was the fade-out.
+    if (video.ended && onScreenRef.current && getComputedStyle(video).opacity === "0") play(video);
   };
 
   return (
