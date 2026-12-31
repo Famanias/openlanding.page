@@ -2,4 +2,14 @@
 export const PREVIEW_VIDEO_BASE_URL = "https://previews.openlanding.page";
 
 /** Maps template slugs with uploaded R2 hover preview videos to their 8-char SHA-256 content version. */
-export const PREVIEW_VIDEOS: Readonly<Record<string, string>> = {};
+export const PREVIEW_VIDEOS: Readonly<Record<string, string>> = {
+  aldercrumb: "39337a4a",
+  axios: "2497595f",
+  clearwater: "af49304f",
+  ferrule: "81a2c54a",
+  herbanium: "ca9f5429",
+  hoick: "5a37e940",
+  kivver: "37d31345",
+  marvo: "021feb2d",
+  voxvault: "0ec2a2f3",
+};
