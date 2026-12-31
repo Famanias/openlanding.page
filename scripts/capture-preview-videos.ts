@@ -34,11 +34,6 @@ export const CANDIDATE_VIEWPORTS: readonly ViewportSize[] = [
   { width: 1920, height: 1080 },
 ];
 
-const VIEWPORT_OVERRIDES: Readonly<Record<string, ViewportSize>> = {
-  // The poster is separate artwork, not a page render, so every candidate scores the same. Use the poster's own size.
-  herbanium: { width: 1376, height: 768 },
-};
-
 // Same framing as the card's `object-fit: cover; object-position: top center`.
 const COVER_FILTER = `scale=${OUTPUT_WIDTH}:${OUTPUT_HEIGHT}:force_original_aspect_ratio=increase:flags=lanczos,crop=${OUTPUT_WIDTH}:${OUTPUT_HEIGHT}:(iw-ow)/2:0,setsar=1`;
 
@@ -189,8 +184,6 @@ interface ViewportScore {
 }
 
 export function chooseViewport(slug: string, scores: readonly ViewportScore[]): ViewportSize {
-  const override = VIEWPORT_OVERRIDES[slug];
-  if (override) return override;
   if (scores.length === 0) throw new Error(`No viewport scores for "${slug}".`);
   return scores.reduce((best, next) => (next.score > best.score ? next : best)).viewport;
 }
@@ -620,7 +613,7 @@ async function findPosterViewport(
   }
   const chosen = chooseViewport(slug, scores);
   console.log(
-    `[viewport] ${slug} -> ${chosen.width}x${chosen.height}${slug in VIEWPORT_OVERRIDES ? " (override)" : ""} | ${scores
+    `[viewport] ${slug} -> ${chosen.width}x${chosen.height} | ${scores
       .map(({ viewport, score }) => `${viewport.width}x${viewport.height}=${score.toFixed(3)}`)
       .join(" ")}`,
   );

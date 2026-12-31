@@ -126,7 +126,6 @@ describe("capture-preview-videos", () => {
       score: viewport.width === 1600 ? 0.92 : 0.75,
     }));
     expect(chooseViewport("ferrule", scores)).toEqual({ width: 1600, height: 900 });
-    expect(chooseViewport("herbanium", scores)).toEqual({ width: 1376, height: 768 });
     expect(() => chooseViewport("ferrule", [])).toThrow(/ferrule/);
   });
 
