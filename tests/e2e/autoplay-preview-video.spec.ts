@@ -10,7 +10,7 @@ const LIVE_R2 = process.env.LIVE_R2_E2E === "1";
 const FIXTURE_MP4 = readFileSync(
   path.resolve(process.cwd(), "tests/e2e/fixtures/preview-sample.mp4"),
 );
-const R2_VIDEO_GLOB = "https://previews.openlanding.page/videos/*.mp4*";
+const R2_VIDEO_GLOB = "https://previews.openlanding.page/videos/*.mp4";
 
 async function installOfflineFixture(page: Page): Promise<void> {
   if (LIVE_R2) return;
@@ -89,7 +89,9 @@ test.describe("Autoplaying R2 preview videos", () => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await card.scrollIntoViewIfNeeded();
       await expectPlaying(video);
-      expect(videoRequests.some((url) => url.includes("/videos/kivver.mp4?v="))).toBe(true);
+      expect(videoRequests).toContain(
+        `https://previews.openlanding.page/videos/kivver.${PREVIEW_VIDEOS.kivver}.mp4`,
+      );
 
       const layers = await card.evaluate((el) => {
         const v = el.querySelector("video")!.getBoundingClientRect();
@@ -237,7 +239,7 @@ test.describe("Autoplaying R2 preview videos", () => {
     await card.hover();
     await page.waitForTimeout(600);
     await expect(card.locator("video")).toHaveCount(0);
-    expect(videoRequests.filter((url) => url.includes(`/${unmapped!.slug}.mp4`))).toEqual([]);
+    expect(videoRequests.filter((url) => url.includes(`/${unmapped!.slug}.`))).toEqual([]);
   });
 
   test("7. filtering cards away removes their videos without errors", async ({ page }) => {

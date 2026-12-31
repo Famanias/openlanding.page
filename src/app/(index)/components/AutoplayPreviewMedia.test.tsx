@@ -23,7 +23,7 @@ describe("AutoplayPreviewMedia", () => {
   it("renders static img with exact attribute order and zero <video> on SSR", () => {
     const html = renderToStaticMarkup(
       <AutoplayPreviewMedia
-        videoUrl="https://previews.openlanding.page/videos/kivver.mp4?v=12345678"
+        videoUrl="https://previews.openlanding.page/videos/kivver.12345678.mp4"
         posterSrc="/gallery/kivver.webp"
         alt="Kivver preview"
         width={1600}
@@ -96,7 +96,7 @@ describe("AutoplayPreviewMedia", () => {
     }));
     const mod = await import("../data/preview-videos");
     expect(mod.getPreviewVideoUrl("kivver")).toBe(
-      "https://previews.openlanding.page/videos/kivver.mp4?v=deadbeef",
+      "https://previews.openlanding.page/videos/kivver.deadbeef.mp4",
     );
     expect(mod.getPreviewVideoUrl("toString")).toBeNull();
     vi.doUnmock("../data/preview-videos.generated");

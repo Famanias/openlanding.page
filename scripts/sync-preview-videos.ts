@@ -10,6 +10,7 @@ import { readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "no
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  buildPreviewObjectKey,
   PREVIEW_VIDEOS,
   PREVIEW_VIDEO_BASE_URL,
 } from "../src/app/(index)/data/preview-videos";
@@ -27,13 +28,32 @@ const DEFAULT_MANIFEST_PATH = path.resolve(
   "src/app/(index)/data/preview-videos.generated.ts",
 );
 const MIN_MP4_BYTES = 1024;
-const MOOV_NEEDLE = Buffer.from("moov", "ascii");
 const IDENTIFIER_KEY_RE = /^[a-z][a-z0-9_]*$/;
 
 export function isValidMp4Buffer(buf: Buffer): boolean {
   if (buf.byteLength < MIN_MP4_BYTES) return false;
   if (buf.subarray(4, 8).toString("ascii") !== "ftyp") return false;
-  return buf.includes(MOOV_NEEDLE);
+
+  // Walk the top-level atoms: a truncated file has one that runs past the end.
+  const types = new Set<string>();
+  let offset = 0;
+  while (offset < buf.byteLength) {
+    const left = buf.byteLength - offset;
+    if (left < 8) return false;
+    let headerSize = 8;
+    let size = buf.readUInt32BE(offset);
+    if (size === 0) {
+      size = left; // Runs to the end of the file.
+    } else if (size === 1) {
+      if (left < 16) return false;
+      headerSize = 16;
+      size = Number(buf.readBigUInt64BE(offset + 8));
+    }
+    if (size < headerSize || size > left) return false;
+    types.add(buf.toString("ascii", offset + 4, offset + 8));
+    offset += size;
+  }
+  return types.has("moov") && types.has("mdat");
 }
 
 export function renderPreviewVideosModule(
@@ -107,24 +127,44 @@ export async function syncPreviewVideos(
   const failed: Array<{ slug: string; reason: string }> = [];
   const syncedVersions: Record<string, string> = {};
 
+  const throwIfFailed = () => {
+    if (failed.length === 0) return;
+    const details = failed.map((f) => `- ${f.slug}: ${f.reason}`).join("\n");
+    throw new Error(
+      `Preview video sync failed for ${failed.length} slug(s); manifest was NOT modified:\n${details}`,
+    );
+  };
+
+  // Check every file before the first upload.
+  const files: Array<{ slug: string; buf: Buffer }> = [];
+  for (const slug of options.slugs) {
+    try {
+      const buf = readFileSync(path.join(options.fromDir, `${slug}.mp4`));
+      if (!isValidMp4Buffer(buf)) {
+        throw new Error(
+          `Invalid MP4 (${buf.byteLength} bytes; requires >= 1024 bytes, a leading ftyp atom, and complete moov and mdat atoms).`,
+        );
+      }
+      files.push({ slug, buf });
+    } catch (err) {
+      failed.push({ slug, reason: err instanceof Error ? err.message : String(err) });
+    }
+  }
+  throwIfFailed();
+
   let cursor = 0;
   const worker = async () => {
-    while (cursor < options.slugs.length) {
-      const slug = options.slugs[cursor];
+    while (cursor < files.length) {
+      const { slug, buf } = files[cursor];
       cursor += 1;
-      const filePath = path.join(options.fromDir, `${slug}.mp4`);
       try {
-        const buf = readFileSync(filePath);
-        if (!isValidMp4Buffer(buf)) {
-          throw new Error(
-            `Invalid MP4 buffer (${buf.byteLength} bytes; requires >= 1024 bytes, ftyp header, and moov atom).`,
-          );
-        }
         const sha256 = createHash("sha256").update(buf).digest("hex");
         const hash8 = sha256.slice(0, 8);
-        const head = await options.client.headVideo(slug);
-        const unchanged =
-          !options.force && head.exists && head.sha256?.toLowerCase() === sha256;
+        const head = await options.client.headVideo(slug, sha256);
+        if (head.exists && head.sha256?.toLowerCase() !== sha256) {
+          throw new Error(`${buildPreviewObjectKey(slug, hash8)} already exists with different content; not overwriting it.`);
+        }
+        const unchanged = !options.force && head.exists;
         if (unchanged) {
           skipped.push(slug);
         } else {
@@ -143,12 +183,7 @@ export async function syncPreviewVideos(
 
   await Promise.all(Array.from({ length: Math.min(concurrency, Math.max(1, options.slugs.length)) }, () => worker()));
 
-  if (failed.length > 0) {
-    const details = failed.map((f) => `- ${f.slug}: ${f.reason}`).join("\n");
-    throw new Error(
-      `Preview video sync failed for ${failed.length} slug(s); manifest was NOT modified:\n${details}`,
-    );
-  }
+  throwIfFailed();
 
   const merged: Record<string, string> = {
     ...(options.existingManifest ?? PREVIEW_VIDEOS),
@@ -174,6 +209,19 @@ export async function syncPreviewVideos(
   };
 }
 
+/** Manifest entries for the requested slugs (`null` means all). Throws if any of them has no entry. */
+export function selectManifestEntries(
+  manifest: Readonly<Record<string, string>>,
+  slugs: readonly string[] | null,
+): Record<string, string> {
+  if (!slugs) return { ...manifest };
+  const missing = slugs.filter((slug) => !Object.hasOwn(manifest, slug));
+  if (missing.length > 0) {
+    throw new Error(`Not in the preview video manifest:\n${missing.map((slug) => `- ${slug}`).join("\n")}`);
+  }
+  return Object.fromEntries(slugs.map((slug) => [slug, manifest[slug]]));
+}
+
 export async function verifyPreviewVideosCdn(
   entries: Readonly<Record<string, string>>,
   baseUrl: string = PREVIEW_VIDEO_BASE_URL,
@@ -184,7 +232,7 @@ export async function verifyPreviewVideosCdn(
   const cleanBase = baseUrl.replace(/\/+$/, "");
 
   for (const [slug, version] of Object.entries(entries)) {
-    const url = `${cleanBase}/videos/${slug}.mp4?v=${version}`;
+    const url = `${cleanBase}/${buildPreviewObjectKey(slug, version)}`;
     try {
       const res = await fetchImpl(url, {
         method: "HEAD",
@@ -298,18 +346,10 @@ async function main(): Promise<void> {
   const opts = parseSyncCliArgs(process.argv.slice(2), validSlugs);
 
   if (opts.verify) {
-    const entries: Record<string, string> = {};
-    const filterSlugs =
-      opts.mode === "pilot"
-        ? new Set<string>(PILOT_PREVIEW_SLUGS)
-        : opts.mode === "slugs"
-          ? new Set<string>(opts.slugs)
-          : null;
-    for (const [slug, version] of Object.entries(PREVIEW_VIDEOS)) {
-      if (!filterSlugs || filterSlugs.has(slug)) {
-        entries[slug] = version;
-      }
-    }
+    const entries = selectManifestEntries(
+      PREVIEW_VIDEOS,
+      opts.mode === "pilot" ? PILOT_PREVIEW_SLUGS : opts.mode === "slugs" ? opts.slugs : null,
+    );
     const total = Object.keys(entries).length;
     if (total === 0) {
       throw new Error("No entries in PREVIEW_VIDEOS matched the verification filter.");

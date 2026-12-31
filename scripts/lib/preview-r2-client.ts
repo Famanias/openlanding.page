@@ -1,6 +1,6 @@
 import { createHash, createHmac } from "node:crypto";
+import { buildPreviewObjectKey } from "../../src/app/(index)/data/preview-videos";
 
-const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SHA256_RE = /^[a-f0-9]{64}$/;
 const EMPTY_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
 const DEFAULT_BUCKET = "openlanding-previews";
@@ -25,7 +25,7 @@ export interface PreviewsR2HeadResult {
 }
 
 export interface PreviewsR2Client {
-  headVideo(slug: string, signal?: AbortSignal): Promise<PreviewsR2HeadResult>;
+  headVideo(slug: string, sha256Hex: string, signal?: AbortSignal): Promise<PreviewsR2HeadResult>;
   putVideo(slug: string, body: Buffer, sha256Hex: string, signal?: AbortSignal): Promise<{ etag: string | null }>;
 }
 
@@ -48,11 +48,6 @@ export function resolvePreviewsR2Config(
     sessionToken: env.R2_PREVIEWS_SESSION_TOKEN?.trim() || undefined,
     endpoint: env.R2_PREVIEWS_ENDPOINT?.trim() || undefined,
   };
-}
-
-export function buildPreviewObjectKey(slug: string): string {
-  if (!SLUG_RE.test(slug)) throw new Error(`Invalid preview video slug: "${slug}".`);
-  return `videos/${slug}.mp4`;
 }
 
 function hmac(key: Buffer | string, data: string): Buffer {
@@ -123,11 +118,13 @@ export function createPreviewsR2Client(
     throw new Error(`Refusing to target private R2 bucket "${config.bucket}".`);
   }
   const base = (config.endpoint?.trim() || `https://${config.accountId.trim()}.r2.cloudflarestorage.com`).replace(/\/+$/, "");
-  const objectUrl = (slug: string) => new URL(`${base}/${config.bucket}/${buildPreviewObjectKey(slug)}`);
+  if (new URL(base).protocol !== "https:") throw new Error("R2_PREVIEWS_ENDPOINT must use https.");
+  const objectUrl = (slug: string, sha256Hex: string) =>
+    new URL(`${base}/${config.bucket}/${buildPreviewObjectKey(slug, sha256Hex.slice(0, 8))}`);
 
   return {
-    async headVideo(slug, signal) {
-      const url = objectUrl(slug);
+    async headVideo(slug, sha256Hex, signal) {
+      const url = objectUrl(slug, sha256Hex);
       const res = await fetchRetry(
         fetchImpl,
         url.toString(),
@@ -152,7 +149,7 @@ export function createPreviewsR2Client(
     async putVideo(slug, body, sha256Hex, signal) {
       const sha = sha256Hex.trim().toLowerCase();
       if (!SHA256_RE.test(sha)) throw new Error(`Invalid sha256 digest for "${slug}".`);
-      const url = objectUrl(slug);
+      const url = objectUrl(slug, sha);
       const res = await fetchRetry(
         fetchImpl,
         url.toString(),
