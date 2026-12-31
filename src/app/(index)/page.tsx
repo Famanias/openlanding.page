@@ -9,6 +9,7 @@ import { Footer } from "./components/Footer";
 import { buildFaq } from "./data/faq";
 import { CATEGORIES, toGalleryTemplate, type TemplateCategory } from "./data/categories";
 import { sortTemplates } from "./data/filters";
+import { PREVIEW_VIDEO_BASE_URL } from "./data/preview-videos";
 import { catalogIndexPath, categoryHubPath } from "../../lib/catalog-routes";
 import { faqJsonLd, galleryJsonLd, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "../../lib/json-ld";
 import { PUBLIC_TEMPLATES } from "../../lib/seo";
@@ -46,6 +47,7 @@ export default async function IndexPage() {
 
   return (
     <div className="site-shell">
+      <link rel="dns-prefetch" href={PREVIEW_VIDEO_BASE_URL} />
       {firstTemplate && (
         <link
           rel="preload"

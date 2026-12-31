@@ -67,11 +67,13 @@ describe("GalleryShell", () => {
       "GalleryShell.tsx",
       "TemplateGallery.tsx",
       "TemplateCard.tsx",
+      "HoverPreviewMedia.tsx",
       "FilterBar.tsx",
       "McpSetupDialog.tsx",
       "useGalleryDownloads.ts",
       "useGalleryVotes.ts",
       "../data/filters.ts",
+      "../data/preview-videos.ts",
       "detail/detail-content.ts",
     ];
     for (const rel of clientFiles) {
