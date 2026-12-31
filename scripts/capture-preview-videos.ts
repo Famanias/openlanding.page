@@ -4,22 +4,43 @@
  * Run against a production server (`next start`):
  *   tsx scripts/capture-preview-videos.ts [origin] [--pilot | --all | --slugs a,b,c] [--out-dir <dir>] [--force]
  */
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { mkdirSync, renameSync, rmSync, statSync } from "node:fs";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
-import { chromium, type Page } from "@playwright/test";
+import { chromium, type Browser, type Page, type ViewportSize } from "@playwright/test";
 import { TEMPLATES } from "../src/app/(index)/data/templates";
 import { TEMPLATE_BAR_STORAGE_KEY } from "../src/lib/template-bar";
 import { templatePath } from "../src/lib/template-routing";
 import { PILOT_PREVIEW_SLUGS } from "./lib/preview-pilot";
 
-export const VIEWPORT_WIDTH = 880;
-export const VIEWPORT_HEIGHT = 496;
+export const OUTPUT_WIDTH = 880;
+export const OUTPUT_HEIGHT = 496;
 export const DEFAULT_FPS = 24;
 export const DEFAULT_OUT_DIR = ".openlanding-page/preview-videos";
+
+/** Posters were rendered at different desktop sizes and then scaled down, so their pixel size does not say which. */
+export const CANDIDATE_VIEWPORTS: readonly ViewportSize[] = [
+  { width: 880, height: 496 },
+  { width: 1200, height: 675 },
+  { width: 1280, height: 720 },
+  { width: 1376, height: 768 },
+  { width: 1440, height: 810 },
+  { width: 1440, height: 900 },
+  { width: 1600, height: 900 },
+  { width: 1680, height: 1080 },
+  { width: 1920, height: 1080 },
+];
+
+const VIEWPORT_OVERRIDES: Readonly<Record<string, ViewportSize>> = {
+  // The poster is separate artwork, not a page render, so every candidate scores the same. Use the poster's own size.
+  herbanium: { width: 1376, height: 768 },
+};
+
+// Same framing as the card's `object-fit: cover; object-position: top center`.
+const COVER_FILTER = `scale=${OUTPUT_WIDTH}:${OUTPUT_HEIGHT}:force_original_aspect_ratio=increase:flags=lanczos,crop=${OUTPUT_WIDTH}:${OUTPUT_HEIGHT}:(iw-ow)/2:0,setsar=1`;
 
 const AMBIENT_SCROLL_THRESHOLD_PX = 100;
 const AMBIENT_DURATION_SECONDS = 5;
@@ -32,6 +53,7 @@ const STAGE_READY_TIMEOUT_MS = 15_000;
 const STAGE_LIVE_FADE_MS = 1_000;
 const XIBALBA_SETTLE_MS = 8_000;
 const DEFAULT_SETTLE_MS = 600;
+const HERO_ENTRANCE_MS = 1_500;
 const MAX_STDERR_CHARS = 4_000;
 
 export interface CapturePlan {
@@ -64,7 +86,7 @@ function clamp(value: number, min: number, max: number): number {
 
 export function computeCapturePlan(
   maxScrollPx: number,
-  viewportHeight: number = VIEWPORT_HEIGHT,
+  viewportHeight: number = OUTPUT_HEIGHT,
 ): CapturePlan {
   const fps = DEFAULT_FPS;
   if (maxScrollPx <= AMBIENT_SCROLL_THRESHOLD_PX) {
@@ -129,7 +151,7 @@ export function buildFfmpegArgs(outputPath: string, fps: number = DEFAULT_FPS): 
     "-i",
     "pipe:0",
     "-vf",
-    `scale=${VIEWPORT_WIDTH}:${VIEWPORT_HEIGHT}:flags=lanczos,setsar=1`,
+    COVER_FILTER,
     "-c:v",
     "libx264",
     "-profile:v",
@@ -159,6 +181,40 @@ export function buildFfmpegArgs(outputPath: string, fps: number = DEFAULT_FPS): 
     "+faststart",
     outputPath,
   ];
+}
+
+interface ViewportScore {
+  viewport: ViewportSize;
+  score: number;
+}
+
+export function chooseViewport(slug: string, scores: readonly ViewportScore[]): ViewportSize {
+  const override = VIEWPORT_OVERRIDES[slug];
+  if (override) return override;
+  if (scores.length === 0) throw new Error(`No viewport scores for "${slug}".`);
+  return scores.reduce((best, next) => (next.score > best.score ? next : best)).viewport;
+}
+
+/** SSIM (0..1) between a page screenshot and the gallery poster, both framed like the card. */
+function scoreAgainstPoster(png: Buffer, slug: string): number {
+  const res = spawnSync(
+    "ffmpeg",
+    [
+      "-hide_banner", "-nostats",
+      "-f", "image2pipe", "-vcodec", "png", "-i", "pipe:0",
+      "-i", path.resolve("public/gallery", `${slug}.webp`),
+      "-lavfi", `[0]${COVER_FILTER},format=gray[a];[1]${COVER_FILTER},format=gray[b];[a][b]ssim`,
+      "-f", "null", "-",
+    ],
+    { input: png, encoding: "utf8", windowsHide: true },
+  );
+  const match = /All:([\d.]+)/.exec(res.stderr ?? "");
+  if (res.status !== 0 || !match) {
+    throw new Error(
+      `Could not compare "${slug}" with its poster: ${res.error?.message ?? res.stderr.slice(-MAX_STDERR_CHARS)}`,
+    );
+  }
+  return Number(match[1]);
 }
 
 export function parseCaptureCliArgs(
@@ -356,10 +412,11 @@ async function waitForPageReadiness(page: Page, slug: string): Promise<void> {
 async function prewarmScrollablePage(
   page: Page,
   initial: ScrollTargetMeasurement,
+  viewportHeight: number,
 ): Promise<ScrollTargetMeasurement> {
   if (initial.maxScrollPx <= AMBIENT_SCROLL_THRESHOLD_PX) return initial;
 
-  for (let y = VIEWPORT_HEIGHT; y <= initial.maxScrollPx; y += VIEWPORT_HEIGHT) {
+  for (let y = viewportHeight; y <= initial.maxScrollPx; y += viewportHeight) {
     await scrollTargetTo(page, initial.target, Math.min(y, initial.maxScrollPx));
     await page.waitForTimeout(60);
   }
@@ -485,6 +542,7 @@ async function runFfmpegPipe(
 
 interface CaptureMetrics {
   slug: string;
+  viewport?: ViewportSize;
   mode: CapturePlan["mode"] | "skipped";
   maxScrollPx: number;
   durationSeconds: number;
@@ -493,17 +551,14 @@ interface CaptureMetrics {
   error?: string;
 }
 
-async function captureTemplateVideo(
-  browser: Awaited<ReturnType<typeof chromium.launch>>,
+async function openTemplatePage(
+  browser: Browser,
   origin: string,
   slug: string,
-  outPath: string,
-): Promise<CaptureMetrics> {
-  const tmpPath = outPath.replace(/\.mp4$/, ".tmp.mp4");
-  rmSync(tmpPath, { force: true });
-
+  viewport: ViewportSize,
+): Promise<Page> {
   const page = await browser.newPage({
-    viewport: { width: VIEWPORT_WIDTH, height: VIEWPORT_HEIGHT },
+    viewport,
     deviceScaleFactor: 1,
     reducedMotion: "no-preference",
   });
@@ -541,10 +596,53 @@ async function captureTemplateVideo(
     });
 
     await waitForPageReadiness(page, slug);
+    return page;
+  } catch (err) {
+    await page.close();
+    throw err;
+  }
+}
 
+async function findPosterViewport(
+  browser: Browser,
+  origin: string,
+  slug: string,
+): Promise<ViewportSize> {
+  const scores: ViewportScore[] = [];
+  for (const viewport of CANDIDATE_VIEWPORTS) {
+    const page = await openTemplatePage(browser, origin, slug, viewport);
+    try {
+      await page.waitForTimeout(HERO_ENTRANCE_MS);
+      scores.push({ viewport, score: scoreAgainstPoster(await page.screenshot(), slug) });
+    } finally {
+      await page.close();
+    }
+  }
+  const chosen = chooseViewport(slug, scores);
+  console.log(
+    `[viewport] ${slug} -> ${chosen.width}x${chosen.height}${slug in VIEWPORT_OVERRIDES ? " (override)" : ""} | ${scores
+      .map(({ viewport, score }) => `${viewport.width}x${viewport.height}=${score.toFixed(3)}`)
+      .join(" ")}`,
+  );
+  return chosen;
+}
+
+async function captureTemplateVideo(
+  browser: Browser,
+  origin: string,
+  slug: string,
+  outPath: string,
+): Promise<CaptureMetrics> {
+  const tmpPath = outPath.replace(/\.mp4$/, ".tmp.mp4");
+  rmSync(tmpPath, { force: true });
+
+  const viewport = await findPosterViewport(browser, origin, slug);
+  const page = await openTemplatePage(browser, origin, slug, viewport);
+
+  try {
     const initialScroll = await measureScrollTarget(page);
-    const settledScroll = await prewarmScrollablePage(page, initialScroll);
-    const plan = computeCapturePlan(settledScroll.maxScrollPx, VIEWPORT_HEIGHT);
+    const settledScroll = await prewarmScrollablePage(page, initialScroll, viewport.height);
+    const plan = computeCapturePlan(settledScroll.maxScrollPx, viewport.height);
 
     const cdp = await page.context().newCDPSession(page);
 
@@ -581,6 +679,7 @@ async function captureTemplateVideo(
 
     return {
       slug,
+      viewport,
       mode: plan.mode,
       maxScrollPx: settledScroll.maxScrollPx,
       durationSeconds: plan.durationSeconds,
@@ -648,7 +747,7 @@ async function main(): Promise<void> {
         const metric = await captureTemplateVideo(browser, options.origin, slug, outPath);
         results.push(metric);
         console.log(
-          `[ok] ${metric.slug} | mode=${metric.mode} | maxScroll=${metric.maxScrollPx}px | duration=${metric.durationSeconds.toFixed(2)}s | size=${formatKB(metric.sizeBytes)}`,
+          `[ok] ${metric.slug} | viewport=${metric.viewport?.width}x${metric.viewport?.height} | mode=${metric.mode} | maxScroll=${metric.maxScrollPx}px | duration=${metric.durationSeconds.toFixed(2)}s | size=${formatKB(metric.sizeBytes)}`,
         );
       } catch (err) {
         failedCount += 1;

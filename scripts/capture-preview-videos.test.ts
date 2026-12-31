@@ -3,6 +3,8 @@ import { TEMPLATES } from "../src/app/(index)/data/templates";
 import { PILOT_PREVIEW_SLUGS } from "./lib/preview-pilot";
 import {
   buildFfmpegArgs,
+  CANDIDATE_VIEWPORTS,
+  chooseViewport,
   computeAmbientSleepMs,
   computeCapturePlan,
   parseCaptureCliArgs,
@@ -101,7 +103,7 @@ describe("capture-preview-videos", () => {
     const joined = args.join(" ");
     expect(joined).toContain("-loglevel error");
     expect(args).toContain("-nostats");
-    expect(joined).toContain("-vf scale=880:496:flags=lanczos,setsar=1");
+    expect(joined).toContain("crop=880:496:");
     expect(joined).toContain("-c:v libx264");
     expect(joined).toContain("-pix_fmt yuv420p");
     expect(joined).toContain("-movflags +faststart");
@@ -109,6 +111,23 @@ describe("capture-preview-videos", () => {
     expect(joined).toContain("-maxrate 850k");
     expect(args).toContain("-an");
     expect(args[args.length - 1]).toBe("out.mp4");
+  });
+
+  it("covers and crops from the top center instead of stretching, like the card's object-fit", () => {
+    const args = buildFfmpegArgs("out.mp4");
+    expect(args[args.indexOf("-vf") + 1]).toBe(
+      "scale=880:496:force_original_aspect_ratio=increase:flags=lanczos,crop=880:496:(iw-ow)/2:0,setsar=1",
+    );
+  });
+
+  it("records at the candidate viewport whose render best matches the poster", () => {
+    const scores = CANDIDATE_VIEWPORTS.map((viewport) => ({
+      viewport,
+      score: viewport.width === 1600 ? 0.92 : 0.75,
+    }));
+    expect(chooseViewport("ferrule", scores)).toEqual({ width: 1600, height: 900 });
+    expect(chooseViewport("herbanium", scores)).toEqual({ width: 1376, height: 768 });
+    expect(() => chooseViewport("ferrule", [])).toThrow(/ferrule/);
   });
 
   it("parses valid CLI options and rejects unknown flags, --concurrency, unknown slugs, missing mode, and non-HTTP origins", () => {
