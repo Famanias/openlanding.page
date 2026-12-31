@@ -3,13 +3,13 @@ export const PREVIEW_VIDEO_BASE_URL = "https://previews.openlanding.page";
 
 /** Maps template slugs with uploaded R2 hover preview videos to their 8-char SHA-256 content version. */
 export const PREVIEW_VIDEOS: Readonly<Record<string, string>> = {
-  aldercrumb: "39337a4a",
-  axios: "2497595f",
-  clearwater: "af49304f",
-  ferrule: "81a2c54a",
-  herbanium: "ca9f5429",
-  hoick: "5a37e940",
-  kivver: "37d31345",
-  marvo: "021feb2d",
-  voxvault: "0ec2a2f3",
+  aldercrumb: "7d3f2552",
+  axios: "fdf098b0",
+  clearwater: "6e1054ce",
+  ferrule: "4a6dafd1",
+  herbanium: "dd016f30",
+  hoick: "95275635",
+  kivver: "04146dd1",
+  marvo: "14843df3",
+  voxvault: "a4b139f6",
 };
