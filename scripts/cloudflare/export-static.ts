@@ -100,7 +100,6 @@ export function exportStatic(options: ExportOptions): { files: number; redirects
   const noindex = "X-Robots-Tag: noindex, nofollow";
   const headers = [
     rule("/*", HSTS),
-    rule("/api/github-stars", "Content-Type: application/json", "Cache-Control: public, max-age=3600"),
     rule("/_next/static/*", "Cache-Control: public, max-age=31536000, immutable"),
     rule("/gallery/*", "Cache-Control: public, max-age=86400"),
     // Each video request runs the Worker, so repeat visits should use the browser's copy.
@@ -165,21 +164,6 @@ export function assertNoBuildAddresses(outDir: string): void {
   if (bad.length > 0) throw new Error(`Build addresses in ${bad.length} exported files:\n${bad.slice(0, 20).join("\n")}`);
 }
 
-/** GitHub refuses most calls from Cloudflare's shared addresses, so the star count is read once per build. */
-async function exportStars(outDir: string): Promise<void> {
-  const reply = await fetch("https://api.github.com/repos/Famanias/openlanding.page", {
-    headers: {
-      Accept: "application/vnd.github+json", "User-Agent": "openlandingpage",
-      ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }), // Shared build machines run out of anonymous calls.
-    },
-  }).then(response => response.json() as Promise<{ stargazers_count?: number }>, () => null);
-  if (!Number.isSafeInteger(reply?.stargazers_count)) {
-    return console.warn("GitHub did not answer: the star count will show as unavailable.");
-  }
-  fs.mkdirSync(path.join(outDir, "api"), { recursive: true });
-  fs.writeFileSync(path.join(outDir, "api", "github-stars"), JSON.stringify({ stars: reply!.stargazers_count }));
-}
-
 // cf:build builds the site first; add --test-copy for a copy that search engines must not list.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes("--build")) {
@@ -188,8 +172,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const testCopy = process.argv.includes("--test-copy");
   const target = { outDir: "dist-cloudflare", generatedDir: "cloudflare/generated" };
   const result = exportStatic({ nextDir: ".next", publicDir: "public", ...target, testCopy });
-  void exportGated(target).then(async exports => {
-    await exportStars(target.outDir);
+  void exportGated(target).then(exports => {
     assertNoBuildAddresses(target.outDir);
     if (result.files + exports >= MAX_FILES) throw new Error(`Over the Cloudflare limit: ${result.files + exports} files.`);
     console.log(

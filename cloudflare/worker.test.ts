@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { exportGated } from "../scripts/cloudflare/export-gated";
 import { handleJsonRpcPayload } from "../src/lib/mcp/openlanding-mcp";
 
@@ -38,6 +38,11 @@ beforeAll(async () => {
   const generated = (name: string) => JSON.parse(fs.readFileSync(path.join(root, "gen", name), "utf8")) as unknown;
   vi.resetModules();
   vi.doMock("node:fs", () => import("./fs-shim"));
+  vi.doMock("next/cache", () => import("./next-cache-shim"));
+  vi.doMock("next/server", async (load) => ({
+    ...(await load<typeof import("next/server")>()),
+    connection: vi.fn(async () => {}),
+  }));
   vi.doMock("./generated/gated.json", () => ({ default: generated("gated.json") }));
   vi.doMock("./generated/mcp.json", () => ({ default: generated("mcp.json") }));
   vi.doMock("./generated/redirects.json", () => ({ default: [RULE] }));
@@ -45,8 +50,13 @@ beforeAll(async () => {
   worker = (await import("./worker")).default as unknown as typeof worker;
 }, 60_000);
 beforeEach(() => { loaded = []; });
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 afterAll(() => {
   vi.doUnmock("node:fs");
+  vi.doUnmock("next/cache");
+  vi.doUnmock("next/server");
   fs.rmSync(root, { recursive: true, force: true });
 });
 
@@ -77,4 +87,79 @@ it("marks every answer with the release it belongs to", async () => {
     const answer = await worker.fetch(new Request(`https://www.openlanding.page${address}`), { ASSETS, RELEASE: "r1" }, { waitUntil: () => {} });
     expect(answer.headers.get("X-Release")).toBe("r1");
   }
+});
+
+function stubWorkerCache() {
+  const entries = new Map<string, { body: string; status: number; headers: [string, string][] }>();
+  const pending: Promise<unknown>[] = [];
+  const defaultCache = {
+    async match(key: Request) {
+      const hit = entries.get(key.url);
+      if (!hit) return undefined;
+      const headers = new Headers(hit.headers);
+      headers.set("Age", "42");
+      return new Response(hit.body, { status: hit.status, headers });
+    },
+    async put(key: Request, response: Response) {
+      entries.set(key.url, {
+        body: await response.text(),
+        status: response.status,
+        headers: [...response.headers.entries()],
+      });
+    },
+  };
+  vi.stubGlobal("caches", { default: defaultCache });
+  return {
+    entries,
+    ctx: { waitUntil: (promise: Promise<unknown>) => { pending.push(promise); } },
+    flush: async () => { await Promise.all(pending.splice(0)); },
+  };
+}
+
+it("normalizes /api/github-stars cache keys so query strings cannot bypass caches.default", async () => {
+  const cache = stubWorkerCache();
+  const fetchMock = vi.fn().mockResolvedValue(
+    new Response(JSON.stringify({ stargazers_count: 26 }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    }),
+  );
+  vi.stubGlobal("fetch", fetchMock);
+
+  const first = await worker.fetch(new Request("https://www.openlanding.page/api/github-stars"), { ASSETS }, cache.ctx);
+  await cache.flush();
+  const busted = await worker.fetch(new Request("https://www.openlanding.page/api/github-stars?_cb=12345"), { ASSETS }, cache.ctx);
+  const another = await worker.fetch(new Request("https://www.openlanding.page/api/github-stars?foo=bar&baz=1"), { ASSETS }, cache.ctx);
+
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect([...cache.entries.keys()]).toEqual(["https://www.openlanding.page/api/github-stars"]);
+  for (const res of [first, busted, another]) {
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ stars: 26 });
+  }
+  expect(busted.headers.get("Age")).toBeNull();
+});
+
+it("does not cache 503 responses for /api/github-stars in caches.default", async () => {
+  const cache = stubWorkerCache();
+  const fetchMock = vi.fn()
+    .mockResolvedValueOnce(new Response("rate limited", { status: 403 }))
+    .mockResolvedValueOnce(new Response(JSON.stringify({ stargazers_count: 27 }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    }));
+  vi.stubGlobal("fetch", fetchMock);
+
+  const failed = await worker.fetch(new Request("https://www.openlanding.page/api/github-stars?_cb=1"), { ASSETS }, cache.ctx);
+  await cache.flush();
+  expect(failed.status).toBe(503);
+  expect(failed.headers.get("Cache-Control")).toBe("no-store");
+  expect(cache.entries.size).toBe(0);
+
+  const recovered = await worker.fetch(new Request("https://www.openlanding.page/api/github-stars?_cb=2"), { ASSETS }, cache.ctx);
+  await cache.flush();
+  expect(recovered.status).toBe(200);
+  expect(await recovered.json()).toEqual({ stars: 27 });
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+  expect([...cache.entries.keys()]).toEqual(["https://www.openlanding.page/api/github-stars"]);
 });

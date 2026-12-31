@@ -75,10 +75,12 @@ async function call(route: Route, request: Request, slug = ""): Promise<Response
   return head ? new Response(null, response) : response;
 }
 
-async function cached(route: Route, request: Request, context: Context): Promise<Response> {
+async function cached(route: Route, request: Request, url: URL, context: Context): Promise<Response> {
   if (request.method !== "GET") return call(route, request);
   const cache = (caches as unknown as { default: Cache }).default;
-  const key = new Request(request.url);
+  // Strip query strings on /api/github-stars so cache-busting params cannot burn GitHub API quota;
+  // other public count routes keep them so publish.ts can bypass shared cache per release.
+  const key = new Request(url.pathname === "/api/github-stars" ? `${url.origin}${url.pathname}` : request.url);
   const hit = await cache.match(key);
   if (hit) {
     // With the stored copy's age the browser would call its own 60-second copy expired and ask again.
@@ -87,7 +89,7 @@ async function cached(route: Route, request: Request, context: Context): Promise
     return copy;
   }
   const response = await call(route, request);
-  // Each route's own s-maxage=300 decides how long the copy lives.
+  // Each route's own s-maxage decides how long the copy lives; errors (e.g. 503) are never stored.
   if (response.status === 200) context.waitUntil(cache.put(key, response.clone()));
   return response;
 }
@@ -145,7 +147,7 @@ const unknownSlug = () =>
 async function api(request: Request, url: URL, env: Env, context: Context): Promise<Response> {
   const path = url.pathname;
   if (path === "/api/mcp") return callMcp(request, env.ASSETS, context);
-  if (Object.hasOwn(PUBLIC_ROUTES, path)) return cached(PUBLIC_ROUTES[path], request, context);
+  if (Object.hasOwn(PUBLIC_ROUTES, path)) return cached(PUBLIC_ROUTES[path], request, url, context);
   if (Object.hasOwn(ROUTES, path)) return call(ROUTES[path], request);
 
   const [, , group, slug = "", action, extra] = path.split("/");

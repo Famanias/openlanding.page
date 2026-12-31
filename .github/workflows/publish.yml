@@ -77,7 +77,6 @@ jobs:
           # Both are public: every visitor's browser gets them.
           NEXT_PUBLIC_COMMUNITY_API_URL: https://openlanding-community.famianas.workers.dev
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 0x4AAAAAAHGqjzjglEEUO41N
-          GITHUB_TOKEN: ${{ github.token }} # Read only, for the star count.
         run: bun run cf:build
 
       - name: Publish, check the live site, go back if it fails
