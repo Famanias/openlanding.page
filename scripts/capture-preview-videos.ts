@@ -400,42 +400,55 @@ async function runFfmpegPipe(
     stderrBuf = (stderrBuf + chunk.toString()).slice(-MAX_STDERR_CHARS);
   });
 
-  let stdinError: Error | null = null;
-  child.stdin.on("error", (err: Error) => {
-    stdinError = err;
-  });
+  const procState: {
+    exited: boolean;
+    exitCode: number | null;
+    exitSignal: NodeJS.Signals | null;
+    spawnError: Error | null;
+    stdinError: Error | null;
+  } = {
+    exited: false,
+    exitCode: null,
+    exitSignal: null,
+    spawnError: null,
+    stdinError: null,
+  };
 
-  let exited = false;
-  let exitCode: number | null = null;
-  let exitSignal: NodeJS.Signals | null = null;
-  let spawnError: Error | null = null;
+  child.stdin.on("error", (err: Error) => {
+    procState.stdinError = err;
+  });
 
   const exitPromise = new Promise<void>((resolve) => {
     child.once("error", (err) => {
-      spawnError = err;
-      exited = true;
+      procState.spawnError = err;
+      procState.exited = true;
       resolve();
     });
     child.once("close", (code, signal) => {
-      exitCode = code;
-      exitSignal = signal;
-      exited = true;
+      procState.exitCode = code;
+      procState.exitSignal = signal;
+      procState.exited = true;
       resolve();
     });
   });
 
+  const earlyReason = (): string =>
+    procState.spawnError?.message ??
+    procState.stdinError?.message ??
+    `code=${procState.exitCode}`;
+
   const writePng = async (png: Buffer): Promise<void> => {
-    if (exited || spawnError || stdinError) {
+    if (procState.exited || procState.spawnError || procState.stdinError) {
       throw new Error(
-        `ffmpeg terminated early while encoding (${spawnError?.message ?? stdinError?.message ?? `code=${exitCode}`}). ${stderrBuf}`.trim(),
+        `ffmpeg terminated early while encoding (${earlyReason()}). ${stderrBuf}`.trim(),
       );
     }
     const ok = child.stdin.write(png);
     if (!ok) {
       await Promise.race([once(child.stdin, "drain").catch(() => {}), exitPromise]);
-      if (exited || spawnError || stdinError) {
+      if (procState.exited || procState.spawnError || procState.stdinError) {
         throw new Error(
-          `ffmpeg terminated early on backpressure (${spawnError?.message ?? stdinError?.message ?? `code=${exitCode}`}). ${stderrBuf}`.trim(),
+          `ffmpeg terminated early on backpressure (${earlyReason()}). ${stderrBuf}`.trim(),
         );
       }
     }
@@ -457,15 +470,15 @@ async function runFfmpegPipe(
   if (producerError) {
     throw producerError;
   }
-  if (spawnError) {
-    throw new Error(`Failed to spawn ffmpeg: ${(spawnError as Error).message}`);
+  if (procState.spawnError) {
+    throw new Error(`Failed to spawn ffmpeg: ${procState.spawnError.message}`);
   }
-  if (stdinError) {
-    throw new Error(`ffmpeg stdin error: ${(stdinError as Error).message}. ${stderrBuf}`.trim());
+  if (procState.stdinError) {
+    throw new Error(`ffmpeg stdin error: ${procState.stdinError.message}. ${stderrBuf}`.trim());
   }
-  if (exitCode !== 0) {
+  if (procState.exitCode !== 0) {
     throw new Error(
-      `ffmpeg exited with code ${exitCode} (signal=${exitSignal ?? "none"}). ${stderrBuf}`.trim(),
+      `ffmpeg exited with code ${procState.exitCode} (signal=${procState.exitSignal ?? "none"}). ${stderrBuf}`.trim(),
     );
   }
 }

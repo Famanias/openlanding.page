@@ -338,7 +338,7 @@ async function main(): Promise<void> {
   } else if (opts.mode === "slugs") {
     targetSlugs = opts.slugs;
   } else {
-    const validSet = new Set(validSlugs);
+    const validSet = new Set<string>(validSlugs);
     targetSlugs = readdirSync(fromDirAbs)
       .filter((name) => name.endsWith(".mp4") && !name.endsWith(".tmp.mp4"))
       .map((name) => name.slice(0, -4))
