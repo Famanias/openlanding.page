@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Copy, DownloadSimple, Check, ThumbsUp, ThumbsDown, Info } from "@phosphor-icons/react/dist/ssr";
 import type { GalleryTemplate } from "../data/categories";
+import { getPreviewVideoUrl } from "../data/preview-videos";
 import { AuthRequiredError, downloadStandalone, isLocalDownloadClient } from "../lib/download";
 import { useAuth } from "./auth/AuthProvider";
+import { AutoplayPreviewMedia } from "./AutoplayPreviewMedia";
 import { templatePath } from "../../../lib/template-routing";
 import { templateDetailPath } from "../../../lib/catalog-routes";
 import { McpSetupDialog, type PromptCopyKind } from "./McpSetupDialog";
@@ -33,12 +35,7 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
   const [copyError, setCopyError] = useState("");
   const [busy, setBusy] = useState(false);
   const [promptDialogOpen, setPromptDialogOpen] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const attachPreviewImage = useCallback((img: HTMLImageElement | null) => {
-    // A missing capture can fail before hydration attaches onError.
-    if (img?.complete && img.naturalWidth === 0) setImageFailed(true);
-  }, []);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -84,12 +81,17 @@ export function TemplateCard({ template, isEager = false, instantMotion = false,
           <a href={templatePath(template.slug)} target="_blank" rel="noopener noreferrer" tabIndex={0}
             aria-label={`Open live ${template.title} template in new tab`}>
             {/* Gallery captures show the top of each template. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img ref={attachPreviewImage} src={imageFailed ? template.previewImage : `/gallery/${template.slug}.webp`}
-              width={1600} height={900}
-              onError={() => setImageFailed(true)} alt={`${template.title} preview`}
-              loading={isEager ? "eager" : "lazy"} fetchPriority={isEager ? "high" : undefined}
-              className="template-image" />
+            <AutoplayPreviewMedia
+              videoUrl={getPreviewVideoUrl(template.slug)}
+              posterSrc={`/gallery/${template.slug}.webp`}
+              fallbackSrc={template.previewImage}
+              alt={`${template.title} preview`}
+              width={1600}
+              height={900}
+              loading={isEager ? "eager" : "lazy"}
+              fetchPriority={isEager ? "high" : undefined}
+              imgClassName="template-image"
+            />
 
           </a>
           {template.model && <div className="model-tag"><span data-testid="model-tag">{template.model}</span></div>}
