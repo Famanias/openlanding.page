@@ -40,7 +40,7 @@ function isCssSourceViolation(sourceArg: string | undefined, filePath: string, r
   return resolved !== rootNoSlash && !resolved.startsWith(root);
 }
 
-const IMPORTED_HTML_HELPER_PATH = "src/lib/downloads/imported-html";
+const IMPORTED_HTML_HELPER_PATH = "src/lib/imported-html";
 
 function isViolation(specifier: string, filePath: string, root: string, dir: string): boolean {
   if (specifier.startsWith("@/") || specifier.startsWith("~/") || specifier.startsWith("/")) return true;

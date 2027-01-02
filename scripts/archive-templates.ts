@@ -12,7 +12,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import ts from "typescript";
-import { generateCopyBundles } from "./generate-copy-bundles";
 import { templatePath } from "../src/lib/template-routing";
 
 export interface TemplateInfo {
@@ -389,8 +388,6 @@ Examples:
   const actionName = isArchive ? "Archiving" : "Restoring";
   console.log(`\n${actionName} ${matched.length} template(s)...\n`);
 
-  let anyChanged = false;
-
   for (const template of matched) {
     const pagePath = path.resolve(process.cwd(), `src/app/(${template.slug})/${template.slug}/page.tsx`);
 
@@ -400,7 +397,6 @@ Examples:
 
     const changed = dataResult.changed || pageResult.changed;
     if (changed) {
-      anyChanged = true;
       if (isArchive) {
         console.log(`  ✓ Archived "${template.title}" (${template.slug}): hidden from gallery and disabled at ${templatePath(template.slug)} (404)`);
       } else {
@@ -412,16 +408,6 @@ Examples:
       } else {
         console.log(`  ℹ "${template.title}" (${template.slug}) is already active.`);
       }
-    }
-  }
-
-  if (anyChanged) {
-    console.log("\nSynchronizing copy bundles...");
-    try {
-      generateCopyBundles();
-      console.log("✓ Copy bundles synchronized.");
-    } catch (err) {
-      console.warn("⚠ Notice: copy bundle generation skipped or encountered an error:", err);
     }
   }
 

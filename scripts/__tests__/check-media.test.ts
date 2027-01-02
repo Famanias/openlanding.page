@@ -2,7 +2,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { findMediaViolations, findMislabelledWebp, findPublicDownloadLeakFiles } from "../check-media";
+import {
+  findImportedHtmlViolations,
+  findMediaViolations,
+  findMislabelledWebp,
+  findPublicDownloadLeakFiles,
+} from "../check-media";
 import type { SourceFile } from "../templates.config";
 
 describe("findMediaViolations", () => {
@@ -166,5 +171,25 @@ describe("findMediaViolations", () => {
       "public/assets/png.webp",
       "public/templates/test/nested/jpeg.webp",
     ]);
+  });
+
+  test("fails loudly when imported-html files are missing or tainted with beacons/bars/fixtures", () => {
+    const missing = findImportedHtmlViolations(tempDir, ["vyra"]);
+    expect(missing).toHaveLength(1);
+    expect(missing[0]).toMatchObject({ slug: "vyra", type: "missing_file" });
+
+    mkdirSync("imported-html", { recursive: true });
+    writeFileSync(
+      "imported-html/vyra.html",
+      `<!DOCTYPE html><html><head></head><body><h1>VYRA</h1><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"x"}'></script></body></html>`,
+    );
+    const tainted = findImportedHtmlViolations(tempDir, ["vyra"]);
+    expect(tainted.some((v) => v.type === "invalid_imported_html" && /beacon/i.test(v.message))).toBe(true);
+
+    writeFileSync(
+      "imported-html/vyra.html",
+      `<!DOCTYPE html><html><head></head><body><h1>VYRA</h1></body></html>`,
+    );
+    expect(findImportedHtmlViolations(tempDir, ["vyra"])).toEqual([]);
   });
 });

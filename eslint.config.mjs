@@ -12,8 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    "dist-cloudflare/**",
-    ".wrangler/**",
+    "imported-html/**",
     // create-landing-template scratch (brand boards, screenshots, helper scripts).
     ".openlanding-page/**",
     "*-session*/**",

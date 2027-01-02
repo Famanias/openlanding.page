@@ -1,78 +1,30 @@
-import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { preload } from "react-dom";
-import IndexPage from "./page";
+import { describe, expect, it } from "vitest";
+import { templatePath } from "../../lib/template-routing";
 import { TEMPLATES } from "./data/templates";
-import { sortTemplates } from "./data/filters";
-import { toGalleryTemplate } from "./data/categories";
+import IndexPage from "./page";
 
-vi.mock("react-dom", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("react-dom")>();
-  return { ...actual, preload: vi.fn(actual.preload) };
-});
+describe("IndexPage (local zero-backend runner)", () => {
+  it("renders all 156 templates with direct templatePath links and zero hosting routes", () => {
+    const html = renderToStaticMarkup(IndexPage());
 
-describe("IndexPage", () => {
-  it("renders full landing page assembly with Header, Hero, Gallery, Category hubs, Contribute, and Footer", async () => {
-    vi.mocked(preload).mockClear();
-    const element = await IndexPage();
-    const html = renderToStaticMarkup(element);
-    const firstTemplate = sortTemplates(TEMPLATES.map(toGalleryTemplate), "date", "desc")[0];
-    expect(preload).toHaveBeenCalledWith(`/gallery/${firstTemplate.slug}.webp`, {
-      as: "image",
-      fetchPriority: "high",
-    });
-    expect(html).toContain(`<link rel="preload" as="image" href="/gallery/${firstTemplate.slug}.webp"`);
-    expect(html).toMatch(new RegExp(`<link rel="preload" as="image" href="/gallery/${firstTemplate.slug}\\.webp"[^>]*fetchpriority="high"`, "i"));
+    expect(html).toContain(`${TEMPLATES.length} MIT Templates`);
+    expect(html).toContain("https://www.openlanding.page");
+    expect(html).toContain("https://github.com/Famanias/openlanding.page");
 
-    expect(html).toContain("openlandingpage");
-    expect(html).toContain("Landing Pages, from Header to Footer.");
-    expect(html).toContain('id="gallery"');
-    expect(html).toContain('<h2 class="sr-only">Landing page template gallery</h2>');
-    expect(html).toContain('id="contact"');
-    expect(html).toContain("Your site, templated.");
-    expect(html).toContain("Alder &amp; Crumb");
-    expect(html).toContain(`Show all ${TEMPLATES.length} templates`);
-    expect(html).not.toContain("MORROW");
-    expect(html).toContain("GitHub");
-    expect(html).toContain("OpenLandingPage. MIT Licensed.");
-  });
+    for (const template of TEMPLATES) {
+      expect(html, template.slug).toContain(`href="${templatePath(template.slug)}"`);
+    }
 
-  it("server-renders category hub links, guides, comparisons, FAQ, and slim structured data", async () => {
-    const html = renderToStaticMarkup(await IndexPage());
-    expect(html).toContain('href="/landing-page-templates"');
-    for (const cat of [
-      "saas",
-      "portfolio",
-      "threejs",
-      "gsap",
-      "3d",
-      "ai",
-      "marketing",
-      "commerce",
-      "editorial",
-      "hospitality",
-      "minimalistic",
-      "motion",
-      "brutalist",
-    ]) {
-      expect(html).toContain(`href="/landing-page-templates/category/${cat}"`);
-    }
-    for (const guide of [
-      "claude-code-landing-page-prompts",
-      "threejs-gsap-nextjs-landing-pages",
-      "free-html-to-figma",
-    ]) {
-      expect(html).toContain(`href="/guides/${guide}"`);
-    }
-    for (const vs of ["cruip", "magic-ui", "shadcnblocks", "tailark"]) {
-      expect(html).toContain(`href="/vs/${vs}"`);
-    }
-    expect(html).toContain('id="faq"');
-    expect(html).toContain("What is Open Landing Page?");
-    expect(html).toContain('type="application/ld+json"');
-    for (const type of ["Organization", "WebSite", "CollectionPage", "ItemList", "FAQPage"]) {
-      expect(html).toContain(`"${type}"`);
-    }
-    expect(html).not.toContain('"SoftwareSourceCode"');
+    expect(html).toContain('href="/templates/orrery"');
+    expect(html).toContain('href="/templates/velora"');
+    expect(html).toContain('href="/loyly-and-alder"');
+    expect(html).toContain('href="/mega-city"');
+
+    expect(html).not.toContain("/api/");
+    expect(html).not.toContain("/landing-page-templates");
+    expect(html).not.toContain("/login");
+    expect(html).not.toContain("/downloads/");
+    expect(html).not.toContain("/olp-template-bar.js");
   });
 });

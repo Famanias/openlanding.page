@@ -1,29 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { TEMPLATES } from "../../src/app/(index)/data/templates";
-import { SESSION_COOKIE_NAME, signSessionToken } from "../../src/lib/auth/session";
-import { resolveLocalDownloadsDir } from "../../src/lib/downloads/storage";
-import { withTemplateBar } from "./template-bar.helpers";
-
-const TEST_SECRET =
-  process.env.AUTH_SESSION_SECRET ??
-  "playwright-local-test-secret-32-bytes-min";
-
-async function createSessionCookie() {
-  const token = await signSessionToken(
-    { id: "google:e2e-routing", provider: "google", name: "E2E Tester", email: "e2e@example.com", avatarUrl: null },
-    TEST_SECRET,
-  );
-  return { name: SESSION_COOKIE_NAME, value: token, domain: "localhost", path: "/", httpOnly: true, sameSite: "Lax" as const };
-}
-
-const localDownloadsDir = resolveLocalDownloadsDir();
+import { templatePath } from "../../src/lib/template-routing";
 
 for (const template of TEMPLATES) {
   test(`${template.slug}: new URL is direct and old URL redirects once`, async ({ request }) => {
-    const destination = `/templates/${template.slug}`;
+    const destination = templatePath(template.slug);
     const current = await request.get(destination, { maxRedirects: 0 });
     expect(current.status()).toBe(200);
     expect(current.headers().location).toBeUndefined();
@@ -78,30 +61,21 @@ test("public media wins over the template rewrite", async ({ request }) => {
 });
 
 for (const slug of ["stillwater", "cirro"]) {
-  test(`${slug}: imported HTML bytes and downloads stay intact`, async ({ context }) => {
-    const localFile = path.join(localDownloadsDir, `${slug}.html`);
-    test.skip(!existsSync(localFile), `Local export ${localFile} not present in this environment`);
-
-    await context.addCookies([await createSessionCookie()]);
-    const original = await readFile(localFile, "utf8");
-    // The live route only adds the openlanding.page info bar script; the download stays byte-identical.
-    for (const [href, expected] of [[`/templates/${slug}`, withTemplateBar(original)], [`/api/downloads/${slug}`, original]] as const) {
-      const response = await context.request.get(href, { maxRedirects: 0 });
-      expect(response.status()).toBe(200);
-      expect(response.headers()["content-type"]).toContain("text/html");
-      expect(await response.text()).toEqual(expected);
-    }
+  test(`${slug}: imported HTML bytes stay intact`, async ({ request }) => {
+    const original = await readFile(path.resolve(`imported-html/${slug}.html`), "utf8");
+    const response = await request.get(`/templates/${slug}`, { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("text/html");
+    expect(await response.text()).toEqual(original);
   });
 }
 
-test("unrelated routes remain available and unknown templates stay missing", async ({ request }) => {
-  for (const href of ["/", "/community-terms", "/community-privacy"]) {
-    expect((await request.get(href, { maxRedirects: 0 })).status()).toBe(200);
-  }
-  const votes = await request.get("/api/votes", { maxRedirects: 0 });
-  expect(votes.status()).toBe(200);
-  expect(votes.headers().location).toBeUndefined();
-  expect(Object.keys(await votes.json()).sort()).toEqual(TEMPLATES.map(template => template.slug).sort());
+test("index route resolves, /templates redirects to /, and unknown templates stay 404", async ({ request }) => {
+  expect((await request.get("/", { maxRedirects: 0 })).status()).toBe(200);
+  const templatesRedirect = await request.get("/templates", { maxRedirects: 0 });
+  expect(templatesRedirect.status()).toBe(308);
+  expect(new URL(templatesRedirect.headers().location, templatesRedirect.url()).pathname).toBe("/");
+
   for (const href of ["/templates/not-a-registered-template", "/not-a-registered-template", "/templates/orrery/not-a-real-page"]) {
     const response = await request.get(href, { maxRedirects: 0 });
     expect(response.status()).toBe(404);

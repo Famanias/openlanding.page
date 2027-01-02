@@ -1,37 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { SESSION_COOKIE_NAME, signSessionToken } from "../../src/lib/auth/session";
-import { resolveLocalDownloadsDir } from "../../src/lib/downloads/storage";
-import { withTemplateBar } from "./template-bar.helpers";
-
-const TEST_SECRET =
-  process.env.AUTH_SESSION_SECRET ??
-  "playwright-local-test-secret-32-bytes-min";
-
-async function createSessionCookie() {
-  const token = await signSessionToken(
-    {
-      id: "google:e2e-imported",
-      provider: "google",
-      name: "E2E Tester",
-      email: "e2e@example.com",
-      avatarUrl: null,
-    },
-    TEST_SECRET,
-  );
-  return {
-    name: SESSION_COOKIE_NAME,
-    value: token,
-    domain: "localhost",
-    path: "/",
-    httpOnly: true,
-    sameSite: "Lax" as const,
-  };
-}
-
-const localDownloadsDir = resolveLocalDownloadsDir();
 
 const imports = [
   { slug: "cirro", title: "CIRRO", menu: "#menuButton", section: "#manifesto" },
@@ -44,50 +13,28 @@ const imports = [
 
 for (const template of imports) {
   test.describe(template.title, () => {
-    test("gallery search, prompt, preview, live link, and HTML download work", async ({ page, context }) => {
-      await context.addCookies([await createSessionCookie()]);
+    test("local index search, preview, and direct link work", async ({ page }) => {
       await page.goto("/");
       await page.getByRole("searchbox").fill(template.title);
       const card = page.locator("article").filter({ has: page.getByRole("heading", { name: template.title, exact: true }) });
       await expect(card).toBeVisible();
       await expect(card.getByRole("link", { name: template.title, exact: true })).toHaveAttribute("href", `/templates/${template.slug}`);
       await expect.poll(() => card.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-      await card.getByRole("button", { name: "Copy prompt", exact: true }).click();
-      await expect(card.getByRole("button", { name: "Copied prompt", exact: true })).toBeVisible();
-      expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`# Rebuild ${template.title}`);
 
-      const localFile = path.join(localDownloadsDir, `${template.slug}.html`);
-      if (existsSync(localFile)) {
-        const event = page.waitForEvent("download");
-        await card.getByRole("button", { name: "Download HTML", exact: true }).click();
-        const download = await event;
-        expect(download.suggestedFilename()).toBe(`${template.slug}.html`);
-        expect(await readFile((await download.path())!, "utf8")).toBe(
-          await readFile(localFile, "utf8"),
-        );
-      }
-      const popupEvent = page.waitForEvent("popup");
       await card.getByRole("link", { name: template.title, exact: true }).click();
-      const popup = await popupEvent;
-      await expect(popup).toHaveURL(url => url.pathname === `/templates/${template.slug}`);
-      await expect(popup.locator("h1")).toBeVisible();
+      await expect(page).toHaveURL((url) => url.pathname === `/templates/${template.slug}`);
+      await expect(page.locator("h1")).toBeVisible();
     });
 
-    test("live route and download return the same original HTML without runtime errors", async ({ page, context }) => {
-      const localFile = path.join(localDownloadsDir, `${template.slug}.html`);
-      if (existsSync(localFile)) {
-        await context.addCookies([await createSessionCookie()]);
-        const original = await readFile(localFile, "utf8");
-        // The live route only adds the openlanding.page info bar script; the download stays byte-identical.
-        for (const [url, expected] of [[`/templates/${template.slug}`, withTemplateBar(original)], [`/api/downloads/${template.slug}`, original]] as const) {
-          const response = await context.request.get(url);
-          expect(response.ok()).toBe(true);
-          expect(response.headers()["content-type"]).toContain("text/html");
-          expect(await response.text()).toBe(expected);
-        }
-      }
+    test("live route returns imported-html/<slug>.html verbatim without runtime errors", async ({ page, request }) => {
+      const original = await readFile(path.resolve(`imported-html/${template.slug}.html`), "utf8");
+      const response = await request.get(`/templates/${template.slug}`);
+      expect(response.ok()).toBe(true);
+      expect(response.headers()["content-type"]).toContain("text/html");
+      expect(await response.text()).toBe(original);
+
       const errors: string[] = [];
-      page.on("pageerror", error => errors.push(error.message));
+      page.on("pageerror", (error) => errors.push(error.message));
       await page.goto(`/templates/${template.slug}`);
       await expect(page.locator("h1")).toBeVisible();
       await page.locator("#contact, #final, #app, #plans, footer, .site-footer").first().scrollIntoViewIfNeeded();
@@ -123,7 +70,7 @@ for (const template of imports) {
 
 test("CIRRO growth lab, project dialog, and local inquiry work", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/cirro");
+  await page.goto("/templates/cirro");
   await page.locator('[data-case="fuse"]').click();
   await expect(page.locator("#caseDialog")).toBeVisible();
   await expect(page.locator("#caseDialogTitle")).toHaveText("FUSE");
@@ -144,7 +91,7 @@ test("CIRRO growth lab, project dialog, and local inquiry work", async ({ page }
 
 test("OROVA project viewer and expertise accordion work", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/orova");
+  await page.goto("/templates/orova");
   await page.locator(".project-button").first().click();
   await expect(page.locator("#projectViewer")).toBeVisible();
   await expect(page.locator("#viewerTitle")).toHaveText("A study in form.");
@@ -158,15 +105,19 @@ test("OROVA project viewer and expertise accordion work", async ({ page }) => {
 
 test("VYRA studio presets, library filters, pricing, and local waitlist work", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/vyra");
+  await page.goto("/templates/vyra");
   await page.locator('[data-field="1"]').click();
   await expect(page.locator('[data-field="1"]')).toHaveAttribute("aria-pressed", "true");
   await page.locator('[data-character="Focus"]').click();
   await expect(page.locator('[data-character="Focus"]')).toHaveAttribute("aria-pressed", "true");
   await page.locator('[data-filter="Ambient"]').click();
   await expect(page.locator('.preset-card:not([hidden])')).not.toHaveCount(0);
-  expect(await page.locator('.preset-card:not([hidden])').evaluateAll(cards => cards.every(card => (card as HTMLElement).dataset.cat === "Ambient"))).toBe(true);
-  const paidPrice = page.locator('[data-month]').nth(1);
+  expect(
+    await page
+      .locator('.preset-card:not([hidden])')
+      .evaluateAll((cards) => cards.every((card) => (card as HTMLElement).dataset.cat === "Ambient")),
+  ).toBe(true);
+  const paidPrice = page.locator("[data-month]").nth(1);
   const annualPrice = await paidPrice.getAttribute("data-year");
   await page.locator('[data-cycle="annual"]').click();
   await expect(paidPrice).toHaveText(annualPrice!);
@@ -177,7 +128,7 @@ test("VYRA studio presets, library filters, pricing, and local waitlist work", a
 
 test("AUVEN capability explorer and local inquiry work", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/auven");
+  await page.goto("/templates/auven");
   await page.locator('.cap-option[data-cap="1"]').click();
   await expect(page.locator("#capCount")).toHaveText("02 / 04");
   await expect(page.locator("#capName")).toHaveText("BUSINESS OPERATIONS");
@@ -190,7 +141,7 @@ test("AUVEN capability explorer and local inquiry work", async ({ page }) => {
 
 test("NEMA conversation chips, artifact dialog, and research tabs work", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/nema");
+  await page.goto("/templates/nema");
   await page.locator('.suggestions button[data-demo="brand"]').click();
   await expect(page.locator("#demoQuestion")).toContainText("identity for a thoughtful new design studio");
   await page.locator("#openArtifact").click();
@@ -206,7 +157,7 @@ test("NEMA conversation chips, artifact dialog, and research tabs work", async (
 
 test("VELORA exchange calculator, flow steps, and local signup work", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/velora");
+  await page.goto("/templates/velora");
   const initialReceive = await page.locator("#receiveAmount").inputValue();
   await page.locator("#sendAmount").fill("2500");
   await expect(page.locator("#receiveAmount")).not.toHaveValue(initialReceive);

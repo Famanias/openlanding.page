@@ -53,12 +53,12 @@ describe("findIsolationViolations", () => {
     ]);
   });
 
-  test("allows only src/app/(<slug>)/<slug>/route.ts to import src/lib/downloads/imported-html", () => {
+  test("allows only src/app/(<slug>)/<slug>/route.ts to import src/lib/imported-html", () => {
     expect(
       findIsolationViolations("auven", [
         {
           path: "src/app/(auven)/auven/route.ts",
-          source: `import { serveImportedTemplateHtml } from "../../../lib/downloads/imported-html";`,
+          source: `import { serveImportedTemplateHtml } from "../../../lib/imported-html";`,
         },
       ]),
     ).toEqual([]);
@@ -67,13 +67,13 @@ describe("findIsolationViolations", () => {
       findIsolationViolations("auven", [
         {
           path: "src/app/(auven)/auven/page.tsx",
-          source: `import { serveImportedTemplateHtml } from "../../../lib/downloads/imported-html";`,
+          source: `import { serveImportedTemplateHtml } from "../../../lib/imported-html";`,
         },
       ]),
     ).toEqual([
       {
         path: "src/app/(auven)/auven/page.tsx",
-        specifier: "../../../lib/downloads/imported-html",
+        specifier: "../../../lib/imported-html",
       },
     ]);
 

@@ -1,13 +1,6 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SITE_NAME, SITE_NAME_SPACED, SITE_URL } from "@/lib/site";
-import { AuthProvider } from "./components/auth/AuthProvider";
-import { AttributionCapture } from "./components/AttributionCapture";
-import { HireMePopup } from "./components/HireMePopup";
-import { WebAnalytics } from "./components/WebAnalytics";
 import "./index.css";
-import "./components/auth/auth.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,61 +12,21 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
-const bingSiteVerification = process.env.BING_SITE_VERIFICATION?.trim();
-const siteVerification: Metadata["verification"] | undefined =
-  googleSiteVerification || bingSiteVerification
-    ? {
-        ...(googleSiteVerification ? { google: googleSiteVerification } : {}),
-        ...(bingSiteVerification ? { other: { "msvalidate.01": bingSiteVerification } } : {}),
-      }
-    : undefined;
-
-// The spaced name is in the title so "open landing page" searches can match it; see docs/seo.md, "Brand name".
-const HOME_TITLE = `${SITE_NAME_SPACED} (${SITE_NAME}): Free Landing Page Templates`;
-const HOME_DESCRIPTION = `${SITE_NAME} (${SITE_NAME_SPACED}): free, MIT-licensed landing page templates from header to footer, not just a hero section. AI rebuild prompts, free sign-in downloads, no paywalls.`;
-
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: HOME_TITLE,
-  description:
-    HOME_DESCRIPTION,
-  openGraph: {
-    title: HOME_TITLE,
-    description:
-      HOME_DESCRIPTION,
-    type: "website",
-    siteName: SITE_NAME,
-    url: "/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: HOME_TITLE,
-    description:
-      HOME_DESCRIPTION,
-  },
+  title: "OpenLandingPage — Local MIT Templates",
+  description: "156 open-source MIT Next.js & standalone HTML landing page templates.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "32x32" },
     ],
   },
-  ...(siteVerification ? { verification: siteVerification } : {}),
 };
 
 export default function IndexLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`scroll-smooth dark ${geistSans.variable} ${geistMono.variable}`}>
-      <body className="antialiased">
-        <AuthProvider>
-          {children}
-          <Suspense fallback={null}>
-            <AttributionCapture />
-            <HireMePopup />
-            <WebAnalytics />
-          </Suspense>
-        </AuthProvider>
-      </body>
+    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable}`}>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

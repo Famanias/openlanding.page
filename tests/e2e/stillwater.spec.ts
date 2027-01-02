@@ -1,60 +1,23 @@
 import { expect, test } from "@playwright/test";
-import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { SESSION_COOKIE_NAME, signSessionToken } from "../../src/lib/auth/session";
-import { resolveLocalDownloadsDir } from "../../src/lib/downloads/storage";
-import { withTemplateBar } from "./template-bar.helpers";
 
-const TEST_SECRET =
-  process.env.AUTH_SESSION_SECRET ??
-  "playwright-local-test-secret-32-bytes-min";
-
-async function createSessionCookie() {
-  const token = await signSessionToken(
-    { id: "google:e2e-stillwater", provider: "google", name: "E2E Tester", email: "e2e@example.com", avatarUrl: null },
-    TEST_SECRET,
-  );
-  return { name: SESSION_COOKIE_NAME, value: token, domain: "localhost", path: "/", httpOnly: true, sameSite: "Lax" as const };
-}
-
-const localDownloadsDir = resolveLocalDownloadsDir();
-
-test("gallery card opens Stillwater and downloads the standalone document", async ({ page, context }) => {
-  await context.addCookies([await createSessionCookie()]);
+test("local index card opens Stillwater", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox").fill("Stillwater");
   const card = page.locator("article").filter({ hasText: "Stillwater" });
   await expect(card).toBeVisible();
   await expect(card.getByRole("link", { name: "Stillwater", exact: true })).toHaveAttribute("href", "/templates/stillwater");
   await expect.poll(() => card.locator("img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  await card.getByRole("button", { name: "Copy prompt", exact: true }).click();
-  await expect(card.getByRole("button", { name: "Copied prompt", exact: true })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("private coastal sanctuaries");
-
-  const localFile = path.join(localDownloadsDir, "stillwater.html");
-  if (existsSync(localFile)) {
-    const downloadEvent = page.waitForEvent("download");
-    await card.getByRole("button", { name: "Download HTML", exact: true }).click();
-    const download = await downloadEvent;
-    expect(download.suggestedFilename()).toBe("stillwater.html");
-    const downloaded = await readFile((await download.path())!, "utf8");
-    const canonical = await readFile(localFile, "utf8");
-    expect(downloaded).toBe(canonical);
-  }
 });
 
-test("live route serves the downloadable page and keeps the inquiry local", async ({ page, request }) => {
-  const response = await request.get("/stillwater");
+test("live route serves imported-html/stillwater.html verbatim and keeps the inquiry local", async ({ page, request }) => {
+  const response = await request.get("/templates/stillwater");
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("text/html");
-  // The live route only adds the openlanding.page info bar script to the download's HTML.
-  const localFile = path.join(localDownloadsDir, "stillwater.html");
-  if (existsSync(localFile)) {
-    expect(await response.text()).toBe(withTemplateBar(await readFile(localFile, "utf8")));
-  }
+  expect(await response.text()).toBe(await readFile(path.resolve("imported-html/stillwater.html"), "utf8"));
 
-  await page.goto("/stillwater");
+  await page.goto("/templates/stillwater");
   await expect(page.locator("h1")).toContainText("Another");
   await page.locator('[data-retreat="sera"]').click();
   await expect(page.locator("#retreat-dialog")).toBeVisible();
@@ -87,7 +50,7 @@ test("live route serves the downloadable page and keeps the inquiry local", asyn
 test("mobile controls and reduced motion remain usable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/stillwater");
+  await page.goto("/templates/stillwater");
   await page.getByRole("button", { name: "Open menu" }).click();
   await expect(page.locator("#mobile-menu")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -103,7 +66,7 @@ test("mobile controls and reduced motion remain usable", async ({ page }) => {
 test("standalone page has a no-script navigation fallback", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto("/stillwater");
+  await page.goto("/templates/stillwater");
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator(".no-script-nav")).toBeVisible();
   await expect(page.locator("#inquiry-form noscript p")).toContainText("Enable JavaScript");

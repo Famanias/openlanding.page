@@ -1,4 +1,4 @@
-import { serveImportedTemplateHtml } from "../../../lib/downloads/imported-html";
+import { serveImportedTemplateHtml } from "../../../lib/imported-html";
 
 export function GET() {
   return serveImportedTemplateHtml("vyra");

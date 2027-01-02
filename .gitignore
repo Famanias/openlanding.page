@@ -30,11 +30,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
-
-# vercel
-.vercel
 
 # typescript
 *.tsbuildinfo
@@ -46,15 +43,9 @@ next-env.d.ts
 /playwright-report/
 /artifacts/
 /.openlanding-page/
-/public/downloads/
-/.local-downloads/
 open-*-session/
 *-session*/
 *-session*
-
-
-.vercel
-.env*
 
 .claude
 .agents
@@ -69,8 +60,3 @@ aeo/
 openlanding.page/*
 
 taste/*
-
-# Cloudflare build output
-/dist-cloudflare/
-/cloudflare/generated/
-/.wrangler/

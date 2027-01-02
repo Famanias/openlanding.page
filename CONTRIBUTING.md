@@ -1,16 +1,12 @@
 # Contributing to OpenLandingPage
 
-Thank you for your interest in contributing to OpenLandingPage! We welcome contributions, bug fixes, new templates, and improvements.
+Thank you for your interest in contributing to OpenLandingPage! We welcome bug fixes, new MIT landing page templates, and improvements.
 
-To ensure the repository remains legally sound, maintainable, and reliable for everyone, please review these guidelines before submitting a pull request.
+Please review these guidelines before submitting a pull request.
 
 ---
 
 ## 1. Contributor License Agreement & Intellectual Property
-
-OpenLandingPage supports two distinct contribution paths with different licensing scopes:
-
-### A. Repository Code & Pull Request Contributions
 
 By submitting a Pull Request or code patch to this repository, you agree to the following terms for the code and assets included in your contribution:
 
@@ -25,18 +21,11 @@ By submitting a Pull Request or code patch to this repository, you agree to the 
    - Closed-source or proprietary libraries.
 4. **Respect Creator Rights:** Do not submit a design or template copied from another creator and claim it as your own.
 
-### B. Community Gallery Submissions (No GitHub PR Required)
-
-Creators can share live landing pages through the in-app **Add your website** dialog without opening a Pull Request:
-
-1. **Website Listing Only:** Submitting a live HTTPS URL, creator credit, and optional preview screenshot grants OpenLandingPage permission to display the listing, attribution, and screenshot in the Community gallery. **Linked websites keep their own terms**—a listing does not license the external website's source code, copy, or brand assets under MIT.
-2. **Optional Standalone HTML Upload:** If you also upload an optional standalone HTML file and accept the HTML contribution consent, that uploaded HTML file is contributed under the [MIT License](LICENSE) (including personal and commercial reuse, modification, and redistribution with required copyright and license notices). You must hold the rights to distribute the uploaded HTML and any included assets; separately licensed third-party libraries or fonts do not automatically become MIT-licensed.
-
 ---
 
 ## 2. Development Setup
 
-This project uses **[Bun](https://bun.sh)** (version `1.3.11`+) as its primary package manager and runtime runner.
+This project uses **[Bun](https://bun.sh)** (version `1.3.11`+) and requires zero environment variables or external services.
 
 ```bash
 # Clone the repository
@@ -50,8 +39,6 @@ bun install
 bun run dev
 ```
 
-For more details on scripts and architecture, see [`docs/development.md`](docs/development.md).
-
 ---
 
 ## 3. Pull Request Guidelines
@@ -60,16 +47,16 @@ Before submitting your pull request:
 
 1. **Run verification commands:**
    ```bash
-   bun run check      # Verify template isolation and palette rules
+   bun run check      # Verify template isolation, palette, media, and favicon rules
    bun run lint       # ESLint checks
    bun run test       # Unit tests (Vitest)
    bun run build      # Next.js production build
    ```
 2. **Template Isolation:**
-   - Register a literal `createdAt: "YYYY-MM-DD"` in gallery metadata and append the item to `RAW_TEMPLATES` (same-day ties follow append order).
-   - Export a readable standalone `.local-downloads/<slug>.html` (`bun run export:templates -- <slug> --upload`), upload it to private R2 (see [`docs/r2-downloads.md`](docs/r2-downloads.md)), and set `hasDownload: true`. Never commit `.html` files into `public/downloads/`. See [`docs/gallery.md`](docs/gallery.md).
-   - Templates must remain strictly self-contained within their respective route groups `src/app/(template_name)/`.
+   - Register a literal `createdAt: "YYYY-MM-DD"` in `src/app/(index)/data/templates.ts` and append the item to `RAW_TEMPLATES` (same-day ties follow append order).
+   - Templates must remain strictly self-contained within their respective route groups `src/app/(template_name)/` (or committed under `imported-html/<slug>.html` for standalone HTML templates).
    - Do not introduce cross-template dependencies or pollute global styles.
+   - Never commit `.html` files into `public/downloads/`.
 3. **Keep Commits Focused:**
    - Write clear, descriptive commit messages.
    - Avoid bundling unrelated changes or formatting overhauls into a feature/fix PR.

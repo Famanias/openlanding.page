@@ -146,14 +146,8 @@ describe("template URL routing", () => {
   it("derives config routes from raw registrations after public files", async () => {
     const rules = createTemplateRouting(RAW_TEMPLATES.map(template => template.slug));
     const redirects = await nextConfig.redirects!();
-    expect(redirects[0]).toEqual({
-      source: "/:path*",
-      has: [{ type: "host", value: "openlanding\\.page" }],
-      destination: "https://www.openlanding.page/:path*",
-      permanent: true,
-    });
-    expect(redirects.slice(1)).toEqual([
-      { source: "/templates", destination: "/landing-page-templates", permanent: true },
+    expect(redirects).toEqual([
+      { source: "/templates", destination: "/", permanent: true },
       { source: "/templates/forum/forum/:file", destination: "/templates/forum/:file", permanent: true },
       { source: "/templates/orbitbeyond/orbit-beyond/:file", destination: "/templates/orbitbeyond/:file", permanent: true },
       ...MOVED_FILES.map(([source, destination]) => ({ source, destination, permanent: true })),
@@ -167,8 +161,8 @@ describe("template URL routing", () => {
   });
 
   it("sends all 81 removed media addresses straight to their kept files, and catches no existing file", async () => {
-    // Everything but the www host rule, first match wins, as Next applies them.
-    const rules = (await nextConfig.redirects!()).slice(1).map(({ source, destination }) => ({ match: getPathMatch(source, { strict: true }), destination }));
+    // First match wins, as Next applies them.
+    const rules = (await nextConfig.redirects!()).map(({ source, destination }) => ({ match: getPathMatch(source, { strict: true }), destination }));
     const redirect = (url: string) => {
       for (const rule of rules) {
         const params = rule.match(url);
@@ -185,29 +179,5 @@ describe("template URL routing", () => {
       .map(entry => `${entry.parentPath}/${entry.name}`.replaceAll("\\", "/").replace(/^public/, "")));
     expect(media.length).toBeGreaterThan(1000);
     expect(media.filter(url => redirect(url) !== null)).toEqual([]);
-  });
-
-  it("configures apex host regex, download private headers, and OG noindex headers", async () => {
-    const redirects = await nextConfig.redirects!();
-    const apexRule = redirects[0] as { has?: Array<{ type: string; value: string }> };
-    const hostRegex = new RegExp(`^${apexRule.has![0].value}$`);
-    expect(hostRegex.test("openlanding.page")).toBe(true);
-    expect(hostRegex.test("openlandingXpage")).toBe(false);
-    expect(hostRegex.test("www.openlanding.page")).toBe(false);
-
-    const headers = await nextConfig.headers!();
-    const downloadsRule = headers.find(h => h.source === "/downloads/:path*");
-    expect(downloadsRule?.headers).toContainEqual({ key: "x-robots-tag", value: "noindex, nofollow" });
-
-    const ogRule = headers.find(h => h.source === "/:prefix+/:og(opengraph-image.*|twitter-image.*)");
-    expect(ogRule).toEqual({
-      source: "/:prefix+/:og(opengraph-image.*|twitter-image.*)",
-      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-    });
-    const ogRegex = /^\/.+\/(opengraph-image.*|twitter-image.*)$/;
-    expect(ogRegex.test("/verane/opengraph-image-fk59ti")).toBe(true);
-    expect(ogRegex.test("/templates/verane/opengraph-image-fk59ti")).toBe(true);
-    expect(ogRegex.test("/opengraph-image")).toBe(false);
-    expect(ogRegex.test("/templates/calder/preview-1600.webp")).toBe(false);
   });
 });

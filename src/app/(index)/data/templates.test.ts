@@ -1,9 +1,50 @@
 import { describe, it, expect } from "vitest";
-import { TEMPLATES, ARCHIVED_TEMPLATES, CATEGORIES } from "./templates";
+import { TEMPLATES, ARCHIVED_TEMPLATES, CATEGORIES, type TemplateSlug } from "./templates";
 import fs from "node:fs";
 import path from "node:path";
-import { SHORT_PROMPT_SLUGS } from "../../../lib/prompt-completeness";
-import { DOWNLOAD_SLUG_RE } from "../../../lib/downloads/storage";
+
+const DOWNLOAD_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SHORT_PROMPT_SLUGS = [
+  "glyphwork",
+  "mizunowa",
+  "arcsignal",
+  "aurel",
+  "tessera",
+  "corbel",
+  "forum",
+  "postmark",
+  "holloway",
+  "zeno",
+  "albedo",
+  "asagiri",
+  "penumbra",
+  "kairok",
+  "celestial-horizon",
+  "coursegrade",
+  "orbitbeyond",
+  "solstice",
+  "talus",
+  "bloom-decay",
+  "kirigami",
+  "solway",
+  "weft",
+  "thelastlight",
+  "serraform",
+  "dither-city",
+  "surface08",
+  "poppypatch",
+  "stillwater",
+  "handoff",
+  "nightline",
+  "vector",
+  "daymark",
+  "alpine-reel",
+  "waypoint",
+  "trace",
+  "mercer",
+  "pitchlane",
+  "openhouse",
+] as const satisfies readonly TemplateSlug[];
 
 describe("gallery template data", () => {
   it("has real ISO creation dates for active and archived templates", () => {

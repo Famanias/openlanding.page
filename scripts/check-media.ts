@@ -4,12 +4,11 @@ import { pathToFileURL } from "node:url";
 import { readTemplateFiles } from "./template-files";
 import { TEMPLATES, type SourceFile, type TemplateSlug } from "./templates.config";
 import { RAW_TEMPLATES } from "../src/app/(index)/data/templates";
-import { resolveImportedHtmlCacheDir } from "../src/lib/downloads/imported-html";
-import { resolveLocalDownloadsDir } from "../src/lib/downloads/storage";
+import { IMPORTED_HTML_SLUGS, resolveImportedHtmlDir } from "../src/lib/imported-html";
 
 export type MediaViolation = {
   slug: string;
-  type: "missing_file" | "missing_picture_usage" | "unregistered_asset_key";
+  type: "missing_file" | "missing_picture_usage" | "unregistered_asset_key" | "invalid_imported_html";
   message: string;
 };
 
@@ -137,12 +136,61 @@ export function findMislabelledWebp(): string[] {
   );
 }
 
-function findLocalDownloadHtml(slug: string): string | null {
-  const candidates = [
-    path.join(resolveLocalDownloadsDir(), `${slug}.html`),
-    path.join(resolveImportedHtmlCacheDir(), `${slug}.html`),
-  ];
-  return candidates.find((candidate) => existsSync(candidate)) ?? null;
+const FORBIDDEN_IMPORTED_MARKERS: ReadonlyArray<{ label: string; pattern: RegExp }> = [
+  { label: "/_next/ asset reference", pattern: /\/_next\// },
+  { label: "<base> tag", pattern: /<base[\s>]/i },
+  { label: "Offline CI fixture", pattern: /Offline CI fixture/ },
+  { label: "Cloudflare analytics beacon", pattern: /cloudflareinsights|cf-beacon/i },
+  { label: "olp-template-bar injection", pattern: /olp-template-bar/i },
+];
+
+export function findImportedHtmlViolations(
+  cwd: string = process.cwd(),
+  slugs: readonly string[] = IMPORTED_HTML_SLUGS,
+): MediaViolation[] {
+  const dir = resolveImportedHtmlDir(cwd);
+  const violations: MediaViolation[] = [];
+
+  for (const slug of slugs) {
+    const filePath = path.join(dir, `${slug}.html`);
+    if (!existsSync(filePath)) {
+      violations.push({
+        slug,
+        type: "missing_file",
+        message: `Missing imported HTML file at imported-html/${slug}.html`,
+      });
+      continue;
+    }
+
+    const html = readFileSync(filePath, "utf8");
+    const registration = RAW_TEMPLATES.find((t) => t.slug === slug);
+    const isHeroBackground =
+      registration?.categories?.includes("hero-background") ||
+      registration?.category === "hero-background";
+    const hasMarkup = isHeroBackground
+      ? /<(?:h1|main|canvas|svg|div)[\s>]/i.test(html)
+      : /<h1[\s>]/i.test(html);
+
+    if (!hasMarkup) {
+      violations.push({
+        slug,
+        type: "invalid_imported_html",
+        message: `imported-html/${slug}.html is missing an <h1> element`,
+      });
+    }
+
+    for (const marker of FORBIDDEN_IMPORTED_MARKERS) {
+      if (marker.pattern.test(html)) {
+        violations.push({
+          slug,
+          type: "invalid_imported_html",
+          message: `imported-html/${slug}.html contains forbidden ${marker.label}`,
+        });
+      }
+    }
+  }
+
+  return violations;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
@@ -160,26 +208,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     failed = true;
   }
 
+  for (const v of findImportedHtmlViolations()) {
+    console.error(`media [${v.slug}]: ${v.message}`);
+    failed = true;
+  }
+
   for (const slug of Object.keys(TEMPLATES) as TemplateSlug[]) {
-    if (TEMPLATES[slug].hasDownload) {
-      const download = findLocalDownloadHtml(slug);
-      if (download) {
-        const html = readFileSync(download, "utf8");
-        const registration = RAW_TEMPLATES.find((t) => t.slug === slug);
-        const isHeroBackground =
-          registration?.categories?.includes("hero-background") ||
-          registration?.category === "hero-background";
-        const hasMarkup = isHeroBackground
-          ? /<(?:h1|main|canvas|svg|div)[\s>]/i.test(html)
-          : /<h1[\s>]/i.test(html);
-        if (!hasMarkup || /\/_next\//.test(html) || /<base[\s>]/i.test(html)) {
-          console.error(
-            `media [${slug}]: standalone HTML needs an h1 and must not depend on Next or a base URL`,
-          );
-          failed = true;
-        }
-      }
-    }
     const violations = findMediaViolations(slug, readTemplateFiles(slug));
     for (const v of violations) {
       console.error(`media [${v.slug}]: ${v.message}`);
